@@ -1,6 +1,6 @@
 # Skill Status and Evaluation Standard
 
-Version: 1.0.0 (on `main` since merge commit `030657d`; owner adoption status of its contents: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md))
+Version: 1.1.0 (1.0.0 on `main` since merge commit `030657d`; 1.1.0 machine-checkable evidence rules incorporated through PR #2 and PR #3, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md); owner adoption status of its contents: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md); the owner explicitly required machine-checkable evaluation evidence, see 0003)
 
 A skill's status in `catalog.json` is a claim. Each status requires the evidence below. A skill does not advance without it, and `scripts/validate.py` enforces the parts that can be checked mechanically.
 

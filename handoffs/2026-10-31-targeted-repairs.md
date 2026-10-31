@@ -1,6 +1,6 @@
 # Handoff — Targeted repairs (PR #2 and PR #3)
 
-- **Status:** open
+- **Status:** closed (2026-10-31: PR #3 and PR #2 merged on the owner's instruction, decision 0004; later work continues from `main`)
 - **From → to:** Claude cloud session → owner (review; Tier 2 decisions), then ChatGPT/Codex or a later Claude session
 - **Date:** 2026-10-31
 

@@ -1,6 +1,6 @@
 # Operating Method
 
-Version: 1.0.0 (proposed in PR #2; merging would incorporate it into `main`, not make each item an owner decision; see [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md))
+Version: 1.0.0 (incorporated into `main` through PR #2 on the owner's instruction of 2026-10-31, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md); incorporation is not owner adoption of each item, see [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md))
 
 How work actually moves through WeaverSkills, on either platform. [FOUNDATION.md](FOUNDATION.md) says what the firm is and how it judges; [AUTHORIZATION.md](AUTHORIZATION.md) says what needs approval; this file says how to start, track, hand off, and finish work. Keep it proportional: most requests need only a few of these steps.
 

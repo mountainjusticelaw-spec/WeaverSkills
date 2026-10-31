@@ -1,12 +1,12 @@
 # Implementation status
 
-Last updated: 2026-10-31 after targeted repairs (branch `claude/weaverskills-foundation-byneh5`, draft PR #2; validator repairs on stacked draft PR #3, `fix/validator-review-findings`; neither merged). Handoff: [handoffs/2026-10-31-targeted-repairs.md](handoffs/2026-10-31-targeted-repairs.md)
+Last updated: 2026-10-31. PR #3 merged into PR #2's branch and PR #2 merged into `main` on the owner's instruction ([decision 0004](decisions/0004-merge-to-main-is-incorporation.md)); incorporation is not adoption of proposed policies ([decision 0003](decisions/0003-owner-decisions-versus-incorporation.md)).
 
 ## In place
 
 | Area | State |
 |---|---|
-| Foundation | `foundation/` FOUNDATION 1.0.0, AUTHORIZATION, EVALUATION on `main`; FOUNDATION 1.1.0, OPERATING, CAPABILITIES, INTEGRATIONS proposed in PR #2. Owner decisions versus implemented conventions, proposals, and open questions: [decisions/0003](decisions/0003-owner-decisions-versus-incorporation.md) |
+| Foundation | `foundation/` FOUNDATION 1.1.0, AUTHORIZATION 1.0.0, EVALUATION 1.1.0, OPERATING, CAPABILITIES, INTEGRATIONS incorporated on `main`. Owner decisions versus implemented conventions, proposals, and open questions: [decisions/0003](decisions/0003-owner-decisions-versus-incorporation.md) |
 | Entry points | `CLAUDE.md` (imports foundation) and `AGENTS.md` (directs Codex to the same files) |
 | Tooling | On PR #2: `scripts/validate.py` (catalog, frontmatter, links, secrets, upstream provenance hashes, declared changes, license presence), `scripts/upstream.py` (pinned retrieval, upstream-to-local diff), 29 unit tests. On PR #3 (stacked): safe YAML with duplicate-key and type checks (PyYAML), full package inventory with caches and installs prohibited, local-change records, portability rule for imported packages, machine-checkable evaluation evidence (`evals/results.json` tied to version and content digest), `upstream.py record-local`, 49 unit tests including an isolated-copy boundary test. CI on every PR |
 | Skill catalog | **29 packages**: 7 firm originals, 22 upstream (14 adapted, 8 unchanged). All structurally checked; none evaluated or installed. Imported packages carry portable spending, disclosure, and authority boundaries where they run paid or outward actions. Per-package evidence: [skills/VERIFICATION.md](skills/VERIFICATION.md) |

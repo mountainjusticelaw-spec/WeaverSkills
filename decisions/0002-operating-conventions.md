@@ -1,6 +1,6 @@
 # 0002 — Operating conventions for tasks, branches, candidates, and skill structure
 
-- **Status:** proposed. The conventions are in use on the PR #2 branch as implemented conventions; merging PR #2 would incorporate them into `main` but would not by itself make them owner decisions (decision 0003). Any item can be rejected separately in review. _Originally read "proposed (takes effect if the owner merges the foundation-setup PR; ...)"; corrected 2026-10-31._
+- **Status:** proposed; incorporated into `main` through PR #2 on the owner's instruction of 2026-10-31 ([decision 0004](0004-merge-to-main-is-incorporation.md)), which did not adopt these items. They are in use as implemented conventions, not owner decisions ([decision 0003](0003-owner-decisions-versus-incorporation.md)). Any item can be rejected separately. _Earlier wording (2026-10-31): "proposed. The conventions are in use on the PR #2 branch as implemented conventions; merging PR #2 would incorporate them into `main` but would not by itself make them owner decisions"; originally "proposed (takes effect if the owner merges the foundation-setup PR; ...)"._
 - **Date:** 2026-10-31
 - **Decided by:** not yet decided. Items are conventions proposed by Claude during foundation setup. _Originally read "owner, on merge"; corrected 2026-10-31._
 - **Engagement:** firm-wide

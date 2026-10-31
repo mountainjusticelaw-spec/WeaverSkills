@@ -1,6 +1,6 @@
 # Integration Requirements
 
-Version: 1.0.0 (proposed in PR #2; merging would incorporate it into `main`, not make each item an owner decision; see [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md))
+Version: 1.0.0 (incorporated into `main` through PR #2 on the owner's instruction of 2026-10-31, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md); incorporation is not owner adoption of each item, see [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md))
 
 Requirements for the three systems named in [FOUNDATION.md](FOUNDATION.md) "Repositories, Storage, and Connections". GitHub is in use. Dropbox and Supabase are **not connected to any WeaverSkills workflow yet**; this file documents what must be true before they are, and what was observed when they were checked.
 
