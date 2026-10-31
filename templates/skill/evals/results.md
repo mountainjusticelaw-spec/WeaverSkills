@@ -1,6 +1,6 @@
 # Evaluation results — skill-name
 
-Append one section per run. Do not edit past runs; record corrections as a new run.
+Readable narrative of runs. The evidence the validator checks is `evals/results.json` (see foundation/EVALUATION.md and templates/skill/evals/results.json). Append one section per run. Do not edit past runs; record corrections as a new run.
 
 <!--
 ## Run YYYY-MM-DD

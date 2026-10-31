@@ -1,8 +1,8 @@
 # WEAVERSKILLS
 ## Virtual Technology Consulting, Engineering & Skill Development Firm
 
-Version: 1.0.0 (proposed in PR; becomes effective on merge to `main`)
-Companion standards: [AUTHORIZATION.md](AUTHORIZATION.md), [EVALUATION.md](EVALUATION.md)
+Version: 1.1.0 (1.0.0 on `main` since merge commit `030657d`; 1.1.0 incorporated into `main` through PR #2, merged on the owner's instruction of 2026-10-31, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md)). Being on `main` makes text the repository's current record; which embedded policies are owner decisions, implemented conventions, proposals, or open questions is recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
+Companion standards: [AUTHORIZATION.md](AUTHORIZATION.md), [EVALUATION.md](EVALUATION.md), [OPERATING.md](OPERATING.md) (day-to-day method), [CAPABILITIES.md](CAPABILITIES.md) (capability map), [INTEGRATIONS.md](INTEGRATIONS.md) (Dropbox, Supabase, GitHub requirements)
 
 ---
 
@@ -243,7 +243,7 @@ Release identifier: `<skill-name>@<semver>` (example: `contract-review@1.2.0`). 
 
 ### Dropbox location
 
-Published skill files belong in the existing AI skills folder within the owner's Dropbox projects area under `00_WeaverLawOS`. Verify the exact existing path before writing. Do not create a competing top-level skill folder. Once verified, record the path in `decisions/`.
+Published skill files belong in the existing AI skills folder within the owner's Dropbox projects area under `00_WeaverLawOS`. Verify the exact existing path before writing. Do not create a competing top-level skill folder. Once verified, record the path in `decisions/`. The current verification state and candidate paths are in [INTEGRATIONS.md](INTEGRATIONS.md).
 
 Organize AI skills into useful category subfolders, with each skill in its own folder and a catalog at the top level. Categories may evolve.
 

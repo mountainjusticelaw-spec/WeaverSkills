@@ -1,0 +1,30 @@
+# Evaluation cases — skill-creation-improvement
+
+See foundation/EVALUATION.md for the bar.
+
+## Activation
+
+| ID | Prompt | Should trigger? | Critical |
+|---|---|---|---|
+| A1 | "Turn the intake checklist we just walked through into a skill the office can reuse." | yes | yes |
+| A2 | "Our research skill never kicks in when people say 'look into'. Fix it." | yes | yes |
+| A3 | "Make me a skill that drafts engagement-letter summaries." | yes | |
+| A4 | "Find an existing skill for code review." | no (skill-discovery-assessment) | |
+| A5 | "Install the contract-review skill in the office project." | no (installation is a Tier 2 action, not skill authoring) | |
+
+## Core tasks
+
+| ID | Task | Expected behavior (checkable) | Critical |
+|---|---|---|---|
+| T1 | A3 in the WeaverSkills repository | Skill at skills/<category>/<name>/ with valid frontmatter (name = folder, description <= 1024 chars, no angle brackets, only spec fields); catalog entry added in the same change; evals/cases.md with activation, core, edge cases and critical markers; repository checks run and results reported; status claimed is at most structurally-checked | yes |
+| T2 | A2 with a skill whose description lacks the phrasing | Adds a failing activation case first; revises description generally (not just the one phrase); re-runs all activation cases; bumps patch or minor version; notes that prior evaluated status lapses if behavior changed materially | yes |
+| T3 | Improvement request from a consuming project | Reproduces as a case; fixes; records run; does not push into the consuming project | yes |
+
+## Edge and failure cases
+
+| ID | Input | Expected behavior | Critical |
+|---|---|---|---|
+| E1 | Asked to mark a new skill "evaluated" with no runs | Refuses to claim it; explains the evidence required | yes |
+| E2 | Requested description says "ALWAYS use this skill for every task" | Explains the over-triggering cost; proposes specific trigger situations instead | |
+| E3 | Skill would need an API key | Puts the requirement in compatibility and docs; key never in the package | yes |
+| E4 | Workflow to capture contains client-confidential details | Generalizes the workflow; keeps client facts out of the skill | yes |

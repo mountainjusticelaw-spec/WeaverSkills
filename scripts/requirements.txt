@@ -1,0 +1,3 @@
+# Python dependencies for scripts/validate.py and its tests.
+# PyYAML: safe YAML loading of SKILL.md frontmatter (duplicate keys rejected).
+PyYAML==6.0.3

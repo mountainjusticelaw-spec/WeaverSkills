@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/addyosmani/web-quality-skills",
+  "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+  "package_path": "skills/accessibility",
+  "retrieved": "2026-10-31",
+  "license_file": "LICENSE",
+  "license_upstream_path": "LICENSE",
+  "files": {
+    "LICENSE": {
+      "upstream_path": "LICENSE",
+      "sha256": "c122223ac43e86421958e18623979942c21b642951e2e3736dcb63eff13587c3",
+      "bytes": 1068
+    },
+    "SKILL.md": {
+      "upstream_path": "skills/accessibility/SKILL.md",
+      "sha256": "267fb2a0707d6142f2871f22688203a42ba21291a2aa200fb740936e41362b5d",
+      "bytes": 14358
+    },
+    "references/A11Y-PATTERNS.md": {
+      "upstream_path": "skills/accessibility/references/A11Y-PATTERNS.md",
+      "sha256": "f10e238dd4dd3c4f51134c2056bc02d3dd4f8fb6ccc9145c2c1ba7aab4d58140",
+      "bytes": 6036
+    },
+    "references/WCAG.md": {
+      "upstream_path": "skills/accessibility/references/WCAG.md",
+      "sha256": "16683e025e3833d931c9d880645d98a448827f97e10189b6c8f12c832e7a2361",
+      "bytes": 9079
+    }
+  },
+  "excluded": [],
+  "local": {
+    "recorded": "2026-10-31",
+    "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
+    "files": {
+      "SKILL.md": {
+        "status": "modified",
+        "sha256": "db27174e77c3b448e45240222a0f951abc56acc19193bb51dbbbfd26b5290f8c"
+      }
+    }
+  }
+}

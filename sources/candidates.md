@@ -1,0 +1,113 @@
+# Skill candidate register
+
+One deduplicated register of every skill candidate named in the research inputs or found during inspection. **Imported** candidates are packages in `skills/` with a catalog entry; everything else stays outside the operational catalog with the reason recorded. Pipeline and license policy: [README.md](README.md). Executable tools and MCP servers are a separate register: [tools.md](tools.md). Proposed custom skills are backlog items B-020 to B-029 in `BACKLOG.md`.
+
+Last updated 2026-10-31. Supersedes the first-pass register of the same date (former IDs C-001 to C-014 are kept below).
+
+## Source inputs (codes used in the tables)
+
+| Code | Input |
+|---|---|
+| M | `inputs/2026-10-31-research/skills-manifest.md` (uploaded twice, byte-identical) |
+| R | `inputs/2026-10-31-research/remaining-skills-manifest.md` |
+| Z | Aetherworks ZIP, `PROJECT/SKILLS_MANIFEST.md` and status files |
+| T | `inputs/2026-10-31-research/text-2-enterprise-catalog-report.txt` |
+| P | First-pass examination recorded in this register earlier on 2026-10-31 |
+| I | Found by an inspector during this import (read-only comparison) |
+
+Claims attributed to an input are that input's claims. "Verified" columns are what this firm checked against the repository at the pinned revision (git object lookup, license files read). Method: [inputs README](inputs/2026-10-31-research/README.md) and each package's `INSPECTION.md`.
+
+## Verified upstream revisions
+
+| Repo | Full SHA used | Commit date | Reported by inputs | Result |
+|---|---|---|---|---|
+| obra/superpowers | `2ce8aa15d05bd57213e6f746f953aafb7ded7a8b` | 2026-10-21 | M: same | Exists; paths present |
+| addyosmani/agent-skills | `8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e` | 2026-10-30 | M/R: same, "or consistent main"/"pin at install"; api-and-interface-design "around eb07f19" | Exists. `eb07f19` resolves to `eb07f19f52c2669f2364897aaa293e2aaddd7b1c`; the package is identical there and at `8bfcc1f` (git diff empty), so `8bfcc1f` was pinned |
+| addyosmani/web-quality-skills | `afa8da942115f2961fdbfa80807ea0b232ff6c00` | 2026-08-24 | M/R: same | Exists |
+| mattpocock/skills | `4ae2317ddb22b046e26455e4f9c9b3aaaf62212d` | 2026-10-31 | M: same; Z: "TBD" | Exists |
+| Jeffallan/claude-skills | `078a25cc5bfd8011459be7b91d004e900c1d02d3` | 2026-10-30 | M: same | Exists |
+| cloudflare/security-audit-skill | `c1c8a8c1471069fb0e188eeaff69b8e8db6564a8` | 2026-09-14 | M: same | Exists |
+| bikundo/greenfield-migration-skill | `cf89717b82fba07bf67dc3bc53c05ca2cbdbfe08` | 2026-10-24 | R: same | Exists |
+| anthropics/skills | `ca45fc496a3436251f191354091d557da31c15b5` | 2026-10-28 | M/R: same; Z: "ca45fc4 (noted)" | Exists |
+| anthropics/knowledge-work-plugins | `2574e29377c7173d0cecffef29a6ecbd7f8ccb5d` | 2026-10-27 | Z: "TBD (inspect)" | Resolved to HEAD on 2026-10-31 |
+| promptfoo/promptfoo | `5582f347bbc5359b201ce2d48c9c7fbebd8dcbd9` | 2026-10-30 | T: no revision | Resolved to HEAD on 2026-10-31 |
+| getsentry/skills | `d12f250460ffd961f549dbebf7eeb0cf4afd4c2e` | 2026-10-23 | Z: "TBD" | HEAD recorded; not retrieved |
+| SpecterOps/skills | `7855143c16a5f578123edf2dd61d88e6d3255945` | 2026-10-29 | Z: "TBD" | HEAD recorded; not retrieved |
+| vercel-labs/agent-skills | `1a2c79d4e6c4a2283dc2c614b6538cbe1ed5ca62` | 2026-10-27 | T: `main` | HEAD recorded; not retrieved |
+| mukul975/Anthropic-Cybersecurity-Skills | `54a798831d2266a3ca61ce68a7acb80b81160d57` | 2026-08-31 | Z: "TBD (latest main)" | HEAD recorded; 818 skill folders; not retrieved |
+| openai/skills (deprecated by its owner) | `49f948faa9258a0c61caceaf225e179651397431` | 2026-06-23 | P | Recorded in first pass |
+
+## Agent skill packages
+
+Dispositions: **imported**, **deferred** (suitable in principle; a named step remains), **unavailable** (source or license cannot be obtained), **unsuitable** (should not be used as a package), **redundant** (another imported package covers the role).
+
+| ID | Candidate (as named) | Sources and attributed claims | Upstream repo and path | Reported revision / license | Verified revision / license | Disposition | Reason and evidence | Package path |
+|---|---|---|---|---|---|---|---|---|
+| K-01 | verification-before-completion | M (adopt unchanged; MIT); P C-005 | obra/superpowers `skills/verification-before-completion` | `2ce8aa1…` / MIT | `2ce8aa1…` / MIT, root `LICENSE` (c) 2025 Jesse Vincent | imported, unchanged | Aligned with firm rule on claiming results. INSPECTION.md | `skills/engineering/verification-before-completion` |
+| K-02 | systematic-debugging | M (adopt unchanged); P C-006 | obra/superpowers `skills/systematic-debugging` | `2ce8aa1…` / MIT | same / MIT | imported, adapted | Plugin-namespaced sibling names; script path. Primary debugging skill. CHANGES.md | `skills/engineering/systematic-debugging` |
+| K-03 | test-driven-development (obra) | M ("delete any code written before test", "human approval for rare exceptions"); P C-008 | obra/superpowers `skills/test-driven-development` | `2ce8aa1…` / MIT | same / MIT | imported, adapted | Primary TDD skill. "Delete" scoped to code written in the current task; listed exceptions proceed without asking. CHANGES.md | `skills/engineering/test-driven-development` |
+| K-04 | test-driven-development (Addy Osmani) | T (80/15/5 pyramid; adopt, critical) | addyosmani/agent-skills `skills/test-driven-development` | none / MIT | `8bfcc1f…` / MIT | redundant | Same role as K-03; contains the 80/15/5 quota the firm does not adopt; assumes Chrome DevTools MCP; links an outside reference. Its "discover the stack first" guidance is a candidate note for testing-strategy. Inspector comparison | — |
+| K-05 | tdd (Matt Pocock) | Z (listed among mattpocock skills) | mattpocock/skills `skills/engineering/tdd` | — | `4ae2317…` / MIT | redundant | Requires confirming test seams with the user before any test (conflicts with standing authorization); depends on other collection skills | — |
+| K-06 | code-review (Matt Pocock) | M (parallel sub-agents with fresh contexts; adopt); Z (primary candidate) | mattpocock/skills `skills/engineering/code-review` | `4ae2317…` / MIT | same / MIT (c) 2026 Matt Pocock | imported, adapted, **renamed** `two-axis-code-review` | Name collides with Claude Code's built-in `/code-review`; sub-agent split labelled not independent; sequential fallback added. CHANGES.md | `skills/engineering/two-axis-code-review` |
+| K-07 | code-review (Anthropic knowledge-work-plugins) | Z ("code-review variants") | anthropics/knowledge-work-plugins `engineering/skills/code-review` | TBD | `2574e29…` / Apache-2.0 (root) | deferred | Distinct single-pass bug/security/performance review with a verdict; needs the same fixes as incident-response (CONNECTORS.md link, `argument-hint`) and a non-colliding name | — |
+| K-08 | code-review-and-quality (Addy Osmani) | T (§8 "dedicated review subagent running … code-review-and-quality") | addyosmani/agent-skills `skills/code-review-and-quality` | — / MIT | `8bfcc1f…` / MIT | deferred | Distinct five-axis rubric; links repo-root references and a non-imported skill that would need retrieval. The report's mandatory maker/checker rule is not adopted | — |
+| K-09 | security-and-hardening | M (adopt unchanged; Always/Ask First/Never); T (critical) | addyosmani/agent-skills `skills/security-and-hardening` (+ root `references/security-checklist.md`) | `8bfcc1f…` or "consistent main" / MIT | `8bfcc1f…` / MIT (c) 2025 Addy Osmani | imported, adapted | Root checklist retrieved into package; credential rotation and history rewrite need owner approval. CHANGES.md | `skills/security/security-and-hardening` |
+| K-10 | security-audit | M (subagents required; sandbox for full mode; defer full mode) | cloudflare/security-audit-skill `skills/security-audit` | `c1c8a8c…` / MIT | same / MIT (c) 2025-2026 Cloudflare | imported, adapted | Sandbox-dependent execution and "confirmed" findings gated off; single-agent fallback labelled not independent. Supplied tests 65/65 pass. CHANGES.md | `skills/security/security-audit` |
+| K-11 | architecture-designer | M (adopt unchanged) | Jeffallan/claude-skills `skills/architecture-designer` | `078a25c…` / MIT | same / MIT, copyright line names no holder | imported, unchanged | Persona line ("15+ years") recorded as role framing only. INSPECTION.md | `skills/architecture/architecture-designer` |
+| K-12 | api-and-interface-design | M ("around eb07f19"); T | addyosmani/agent-skills `skills/api-and-interface-design` | approx. / MIT | `8bfcc1f…` / MIT | imported, unchanged | Reported short hash resolved; identical package | `skills/architecture/api-and-interface-design` |
+| K-13 | sql-pro | M (adopt unchanged) | Jeffallan/claude-skills `skills/sql-pro` | `078a25c…` / MIT | same / MIT | imported, adapted | EXPLAIN ANALYZE limited to non-production; several SQL accuracy issues recorded. CHANGES.md | `skills/data/sql-pro` |
+| K-14 | accessibility | M (WCAG 2.2; adopt unchanged) | addyosmani/web-quality-skills `skills/accessibility` | `afa8da9…` / MIT | same / MIT (c) 2026 Addy Osmani | imported, adapted | Link to non-imported sibling removed; checklist fallback added; no compliance guarantee. CHANGES.md | `skills/web/accessibility` |
+| K-15 | frontend-design | M, R (adopt unchanged) | anthropics/skills `skills/frontend-design` | `ca45fc4…` / Apache-2.0 | same / Apache-2.0 (per-folder `LICENSE.txt`) | imported, unchanged | — | `skills/web/frontend-design` |
+| K-16 | mcp-builder | M, R, Z; P C-002 | anthropics/skills `skills/mcp-builder` | `ca45fc4…` / Apache-2.0 | same / Apache-2.0 (per-folder) | imported, adapted | Notes on unpinned npx tools, secret-store keys, billable harness; Python SDK drift recorded. CHANGES.md | `skills/integrations/mcp-builder` |
+| K-17 | documentation-and-adrs | R (adopt unchanged); T | addyosmani/agent-skills `skills/documentation-and-adrs` | `8bfcc1f…` / MIT | same / MIT | imported, unchanged | Yields to existing decision-record conventions | `skills/architecture/documentation-and-adrs` |
+| K-18 | observability-and-instrumentation (T table: "observability-and-telemetry") | R; T | addyosmani/agent-skills `skills/observability-and-instrumentation` (+ root `references/observability-checklist.md`) | `8bfcc1f…` / MIT | same / MIT | imported, adapted | Root checklist retrieved; sibling references fixed. CHANGES.md | `skills/reliability/observability-and-instrumentation` |
+| K-19 | core-web-vitals | R | addyosmani/web-quality-skills `skills/core-web-vitals` | `afa8da9…` / MIT | same / MIT | imported, unchanged | Mutual dependency with K-20 | `skills/web/core-web-vitals` |
+| K-20 | performance (web) | R ("adopt or defer in favor of core-web-vitals") | addyosmani/web-quality-skills `skills/performance` | `afa8da9…` / MIT | same / MIT | imported, unchanged | Needed by K-19's links; broader web loading work | `skills/web/performance` |
+| K-21 | greenfield-migration | R (adopt) | bikundo/greenfield-migration-skill (repository root) | `cf89717…` / MIT | same / MIT (c) 2026 Peter Bikundo | imported, adapted | AGENTS.md standards made proposals for the decision owner; production cutover needs approval. CHANGES.md | `skills/data/greenfield-migration` |
+| K-22 | performance-optimization | T (adopt; LCP/INP/CLS targets) | addyosmani/agent-skills `skills/performance-optimization` (+ root `references/performance-checklist.md`) | none / MIT | `8bfcc1f…` / MIT | imported, adapted | Distinct backend/database specialist; example budgets labelled; EXPLAIN ANALYZE safeguard. CHANGES.md | `skills/engineering/performance-optimization` |
+| K-23 | deprecation-and-migration | T (medium) | addyosmani/agent-skills `skills/deprecation-and-migration` | none / MIT | `8bfcc1f…` / MIT | imported, adapted | Reference to non-imported sibling marked | `skills/data/deprecation-and-migration` |
+| K-24 | debugging-and-error-recovery | T (adopt, critical) | addyosmani/agent-skills `skills/debugging-and-error-recovery` | none / MIT | `8bfcc1f…` / MIT | redundant | Same loop as K-02. Its "treat error output as untrusted data" section is worth a later firm note (B-031) | — |
+| K-25 | diagnosing-bugs | Z (strong candidate) | mattpocock/skills `skills/engineering/diagnosing-bugs` | TBD / MIT | `4ae2317…` / MIT | deferred | Distinct strength (tight feedback loop for hard or intermittent bugs); depends on a human-in-the-loop script template and glossary conventions; includes a temporary production instrumentation step (Tier 2). B-032 | — |
+| K-26 | debug (knowledge-work-plugins) | I | anthropics/knowledge-work-plugins `engineering/skills/debug` | — | `2574e29…` / Apache-2.0 | redundant | Thin slash-command wrapper | — |
+| K-27 | system-design | Z (primary for design) | anthropics/knowledge-work-plugins `engineering/skills/system-design` | TBD | `2574e29…` / Apache-2.0 | redundant | Thinner than K-11 | — |
+| K-28 | architecture (knowledge-work-plugins) | Z | anthropics/knowledge-work-plugins `engineering/skills/architecture` | TBD | `2574e29…` / Apache-2.0 | redundant | ADR template covered by K-17; spec problems (`argument-hint`, outside link) | — |
+| K-29 | testing-strategy | Z | anthropics/knowledge-work-plugins `engineering/skills/testing-strategy` | TBD | `2574e29…` / Apache-2.0 | imported, unchanged | Thin; recorded as limitation | `skills/engineering/testing-strategy` |
+| K-30 | incident-response | Z | anthropics/knowledge-work-plugins `engineering/skills/incident-response` | TBD | `2574e29…` / Apache-2.0 | imported, adapted | Frontmatter to spec; plugin link replaced; authority boundaries for production and outward communication. CHANGES.md | `skills/reliability/incident-response` |
+| K-31 | documentation (knowledge-work-plugins) | Z | anthropics/knowledge-work-plugins `engineering/skills/documentation` | TBD | `2574e29…` / Apache-2.0 | redundant | Covered by K-17 | — |
+| K-32 | security-review (Sentry) | Z (excellent for application security) | getsentry/skills `skills/security-review` | TBD / "See repo" | `d12f250…` / per-folder LICENSE: reference material derived from the OWASP Cheat Sheet Series, **CC BY-SA 4.0** | deferred | Share-alike terms need an owner decision before redistribution in packages (license policy); overlaps K-09 and K-10 | — |
+| K-33 | owasp-security-code-review | Z (complementary) | SpecterOps/skills `skills/owasp-security-code-review` | TBD | `7855143…` / Apache-2.0 (root) | deferred | Overlaps K-09 and K-10; references appear OWASP-derived, so their terms need checking before import | — |
+| K-34 | Anthropic-Cybersecurity-Skills | Z (800+ skills; "adopt selected domains or full library") | mukul975/Anthropic-Cybersecurity-Skills `skills/` | latest main / Apache-2.0 | `54a7988…` / Apache-2.0 root, per-skill LICENSE files; 818 skill folders | deferred (collection) | Collections are not imported or enabled whole; select individual skills when an engagement needs one | — |
+| K-35 | General research | Z ("custom or community") | none identified | — | — | redundant | Covered by the firm's `research-evidence-assessment` | — |
+| K-36 | docx, pdf, pptx, xlsx | Z ("use as-is") | anthropics/skills `skills/{docx,pdf,pptx,xlsx}` | TBD / "source-available" | `ca45fc4…` / "© 2025 Anthropic, PBC. All rights reserved." | unsuitable (for redistribution) | Proprietary terms; not copied. Claude hosts may provide them built in | — |
+| K-37 | react-best-practices | T (adopt, critical; MIT) | vercel-labs/agent-skills `skills/react-best-practices` | main / MIT | `1a2c79d…` / no license file or copyright notice; README says "MIT"; frontmatter `license: MIT`; frontmatter name `vercel-react-best-practices` differs from its folder | deferred | Owner decision needed on attribution without a license text; React is not a firm default (specialist only) | — |
+| K-38 | web-design-guidelines | T (adopt; WCAG 2.1 AA guarantee) | vercel-labs/agent-skills `skills/web-design-guidelines` | main / MIT | `1a2c79d…` / no license file | unsuitable | Fetches its rules at run time from an unpinned `main` URL; no license text; the report's compliance guarantee is not adopted | — |
+| K-39 | writing-guidelines | T (adopt) | vercel-labs/agent-skills `skills/writing-guidelines` | main / MIT | `1a2c79d…` / no license file | unsuitable | Same runtime fetch of unpinned rules; no license text | — |
+| K-40 | Promptfoo agent skill | T (agent skill integration) | promptfoo/promptfoo `plugins/promptfoo/skills/promptfoo-evals` | — / MIT | `5582f34…` / MIT (c) Promptfoo 2025 | imported, adapted | Pinned npx version; non-imported siblings marked. CLI and MCP server are in tools.md. CHANGES.md | `skills/ai-engineering/promptfoo-evals` |
+| K-41 | promptfoo-provider-setup | I | promptfoo/promptfoo `plugins/promptfoo/skills/promptfoo-provider-setup` | — | `5582f34…` / MIT; vendored js-yaml with its own LICENSE | deferred | Recommended if real HTTP targets are evaluated; three .mjs scripts and vendored js-yaml need full inspection; remote validation helper is a data-egress point. B-033 | — |
+| K-42 | promptfoo-redteam-setup, promptfoo-redteam-run | I | promptfoo/promptfoo `plugins/promptfoo/skills/` | — | `5582f34…` / MIT | deferred | Adversarial scanning only when an engagement needs it | — |
+| K-43 | skill-creator (Anthropic) | P C-001 | anthropics/skills `skills/skill-creator` | — | `ca45fc4…` / Apache-2.0 | deferred | Eval tooling candidate (B-007) | — |
+| K-44 | doc-coauthoring | P C-003 | anthropics/skills `skills/doc-coauthoring` | — | `ca45fc4…` / none stated | unavailable | No license | — |
+| K-45 | webapp-testing | P C-004 | anthropics/skills `skills/webapp-testing` | — | `ca45fc4…` / Apache-2.0 | deferred | "Run before reading source" instruction; web-app engagements only | — |
+| K-46 | writing-plans | P C-007 | obra/superpowers `skills/writing-plans` | — | `2ce8aa1…` / MIT | deferred | Needs decoupling from collection skills | — |
+| K-47 | brainstorming | P C-009 | obra/superpowers `skills/brainstorming` | — | `2ce8aa1…` / MIT | unsuitable (as package) | Mandatory trigger and hard gate; remote logo telemetry; covered by firm idea and opportunity skills | — |
+| K-48 | writing-skills | P C-010 | obra/superpowers `skills/writing-skills` | — | `2ce8aa1…` / MIT; contains Anthropic-derived text | deferred (reference only) | Mandatory chains; third-party text | — |
+| K-49 | superpowers (collection and hook) | P C-011 | obra/superpowers `hooks/`, `skills/using-superpowers` | — | `2ce8aa1…` / MIT | unsuitable (collection) | Session hook forces skill use; only individual skills imported, without the hook | — |
+| K-50 | skill-creator (Codex) | P C-012 | openai/skills `skills/.system/skill-creator` | — | `49f948f…` / Apache-2.0 | deferred | Repository deprecated; re-locate in openai/plugins first | — |
+| K-51 | define-goal | P C-013 | openai/skills `skills/.curated/define-goal` | — | `49f948f…` / Apache-2.0 | deferred | Codex-specific tool dependency | — |
+| K-52 | skill-installer | P C-014 | openai/skills `skills/.system/skill-installer` | — | `49f948f…` / Apache-2.0 | unsuitable | Installs into consuming hosts (Tier 2) | — |
+
+## Firm original skills that absorbed archive packages
+
+| Archive package (Z) | Firm package | Disposition |
+|---|---|---|
+| idea-assessment, opportunity-development, engagement-handoff, institutional-learning | `skills/consulting/…`, `skills/operations/…` | Reconciled into existing firm originals (version 0.2.0); see [inputs README](inputs/2026-10-31-research/README.md) |
+
+## Other asset types named in the inputs
+
+| Type | Items | Where recorded | Disposition |
+|---|---|---|---|
+| Project instructions | Aetherworks `PROJECT_INSTRUCTIONS.md`, `PROJECT_DESCRIPTION.md` (Z); report §8 "outer-loop" operating rules (T) | inputs README | Not installed; WeaverSkills `foundation/` governs. Compatible ideas (evidence before claims, human ownership of production and merges) already exist there |
+| Executable tools and integrations | GitHub, PostgreSQL, Playwright, Semgrep (MCP and Guardian), Sentry, AWS, Kubernetes MCP servers; Promptfoo CLI and MCP | [tools.md](tools.md) | None installed or connected |
+| Frameworks and libraries | LangChain, LlamaIndex, Prisma, Alembic, Flyway, OpenTelemetry SDKs, web-vitals, Lighthouse, axe-core (T and package references) | Package `INSPECTION.md` dependency sections | Not catalogued; chosen per engagement |
+| Reference material | Agent Skills specification; OWASP Top 10 and Cheat Sheets; WCAG; 12-Factor App; SRE disaster recovery; Stripe webhook guidance; PostgreSQL docs (T) | [upstream/agentskills-specification.md](upstream/agentskills-specification.md); cited inside packages | Used as sources, not packages |
+| Proposed custom skills | Distributed system architecture, clean backend architecture, relational modeling, webhook resilience, auth verification, Terraform safety, zero-downtime migration, disaster recovery, production RAG, documentation sync (T) | `BACKLOG.md` B-020 to B-029 | Proposals only; the report's claim that no suitable existing skills exist is unverified |

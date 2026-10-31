@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/Jeffallan/claude-skills",
+  "revision": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+  "package_path": "skills/architecture-designer",
+  "retrieved": "2026-10-31",
+  "license_file": "LICENSE",
+  "license_upstream_path": "LICENSE",
+  "files": {
+    "LICENSE": {
+      "upstream_path": "LICENSE",
+      "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241",
+      "bytes": 1056
+    },
+    "SKILL.md": {
+      "upstream_path": "skills/architecture-designer/SKILL.md",
+      "sha256": "d8f3d98c54bbf35ad07e068c7ae4c9b570a3e0e51041d7669e91e8593a7655c7",
+      "bytes": 4926
+    },
+    "references/adr-template.md": {
+      "upstream_path": "skills/architecture-designer/references/adr-template.md",
+      "sha256": "cada2aa2f8fa039ba63ab95499cbe653a28110f9f406040a06966552026fea4b",
+      "bytes": 2752
+    },
+    "references/architecture-patterns.md": {
+      "upstream_path": "skills/architecture-designer/references/architecture-patterns.md",
+      "sha256": "954bde741cffe6dec00acb63840bbb79654d2647ca8f7c9a8f99f5888b94c5f9",
+      "bytes": 4605
+    },
+    "references/database-selection.md": {
+      "upstream_path": "skills/architecture-designer/references/database-selection.md",
+      "sha256": "6439a36138654947acb808eeff1fff5862894ef94a7210e8fd540bb2641c5a80",
+      "bytes": 2569
+    },
+    "references/nfr-checklist.md": {
+      "upstream_path": "skills/architecture-designer/references/nfr-checklist.md",
+      "sha256": "37b9b0f083bd224acccb04eec86edc09a494c693a4ad0ec32ea24f472c122d70",
+      "bytes": 3046
+    },
+    "references/system-design.md": {
+      "upstream_path": "skills/architecture-designer/references/system-design.md",
+      "sha256": "b33ff621c6461eb321d18fc9923c4bba689776e1cd0f0c00945584c2698319a1",
+      "bytes": 3009
+    }
+  },
+  "excluded": []
+}

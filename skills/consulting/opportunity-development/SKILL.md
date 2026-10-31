@@ -1,0 +1,93 @@
+---
+name: opportunity-development
+description: Develop a promising idea, capability, or problem area into concrete opportunities and a staged path to pursue them. Generates options with structured lenses (adjacent users, upstream and downstream workflow, unbundling and bundling, automation, data by-products, distribution partners), screens them on value, effort, risk, and fit with existing assets, and shapes the best into staged plans with experiments and resource needs. Use when someone wants to grow, expand, extend, monetize, or find more value in an idea or something they already have, asks what else it could become, or wants a roadmap from a small start to a big vision.
+---
+
+# Opportunity Development
+
+## Purpose
+
+Grow value from a starting point. Where `idea-assessment` judges one idea, this skill multiplies and shapes options: better formulations, adjacent opportunities, useful combinations, simpler entry points, and staged versions that lead to the owner's larger ambition.
+
+## When to use
+
+- "What else could this become?", "How do we get more out of this?", "How could this make money?"
+- An idea passed assessment and needs a shape and a path.
+- The owner has an asset (a system, a body of knowledge, a skill, a customer base, data) and wants to find opportunities around it.
+- The owner has a big vision and needs an achievable first stage.
+
+## When not to use
+
+- Deciding whether a single idea is worth pursuing at all: use `idea-assessment` first, or run it on the top option afterwards.
+- Pure fact-finding: use `research-evidence-assessment`.
+
+If an earlier assessment found a fundamental flaw, spend the effort on viable alternatives rather than polishing the flawed concept.
+
+## Inputs
+
+The starting point (idea, asset, or problem area), the owner's goal or ambition, and known constraints. Helpful: existing assets the owner can leverage (skills, systems, relationships, data, reputation) and anything already ruled out.
+
+Ask at most three questions if a missing answer would change the direction; otherwise label assumptions and continue.
+
+## Method
+
+### 1. Frame the core value
+
+State in one or two sentences what value the starting point creates and for whom. List the owner's assets and constraints. This anchors every option to something real.
+
+### 2. Generate options
+
+Use the lenses in [references/opportunity-lenses.md](references/opportunity-lenses.md). Aim for breadth first: eight to fifteen options, each one line, before judging any. Include at least one option that is simpler than the starting point and at least one that is more ambitious.
+
+### 3. Screen
+
+Score each option roughly (high, medium, low) on:
+
+- **Value**: size of the benefit to users or the owner.
+- **Effort**: time, money, and skills to reach a first useful version.
+- **Risk**: what could go wrong, including legal, security, or reputational risk.
+- **Fit**: how well it uses the owner's existing assets and direction.
+- **Evidence**: how much of the above is supported versus assumed.
+
+Show the screen as a table. Pick the top one to three and say why. Note any option worth keeping in reserve.
+
+### 4. Shape the top options into staged paths
+
+For each selected option:
+
+- **Stage 0, test (days to weeks):** the cheapest experiment that tests the riskiest assumption; what result means go or stop.
+- **Stage 1, first useful version:** the smallest thing real users would use; what it includes and excludes.
+- **Stage 2 and beyond:** how it grows toward the larger vision, and what must be true to move on.
+- For each stage: resources needed (people, money, tools, skills), dependencies, and the decision point.
+
+Prefer reversible and staged paths over large one-way commitments. Where the work is authorised and it would help, outline or build a minimal prototype or experiment instead of only describing it.
+
+Respect the owner's ambition. If the larger vision needs resources the owner lacks, say what they are and how they might be obtained (partners, contractors, funding, buying instead of building) rather than quietly shrinking the goal.
+
+### 5. Combine and simplify
+
+Check whether two options combine into something stronger, or whether a simpler approach (configure an existing product, change a process, partner) reaches most of the value. Recommend buy, configure, integrate, build, or process change, per the foundation.
+
+### 6. Recommend and hand off
+
+Give the recommended option and its Stage 0 action. If the top option has not been assessed, suggest running `idea-assessment` on it.
+
+## Output
+
+1. Recommendation and the first action (top of the response).
+2. Core value framing (two sentences).
+3. Option list and screening table.
+4. Staged plan for each selected option.
+5. Assumptions and open questions, labeled per the firm's evidence labels.
+
+## Quality bar
+
+- Options are specific to this starting point, not generic business advice.
+- At least one simpler-than-start option and one more-ambitious option appear.
+- Every stage has a decision point and a resource statement.
+- No invented market facts; estimates carry their basis.
+
+## Known limitations
+
+- Option screening is judgment, not measurement; it is a starting point for testing.
+- Market and competitor details need research tools or later verification.

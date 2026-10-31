@@ -1,8 +1,8 @@
 # 0001 — Bootstrap structure, record authority, and staging
 
-- **Status:** proposed (accepted when the bootstrap PR merges to `main`)
+- **Status:** implemented on `main` (incorporated by merge commit `030657d`); owner adoption of individual items is classified in [decision 0003](0003-owner-decisions-versus-incorporation.md). _Corrected 2026-10-31; this line originally read "accepted (bootstrap merged to `main` in merge commit `030657d`)", but a merge is not by itself owner acceptance of every item._
 - **Date:** 2026-10-31
-- **Decided by:** owner, on merge
+- **Decided by:** proposed by the bootstrap author (Claude, commit `139e5b8`); incorporated through the owner's GitHub account (merge commit `030657d`); not individually confirmed by the owner. _Originally read "owner, on merge"; corrected 2026-10-31 per decision 0003._
 - **Engagement:** firm-wide
 
 ## Context

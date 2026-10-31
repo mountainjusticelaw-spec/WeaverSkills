@@ -2,30 +2,44 @@
 
 General-purpose technology consulting, engineering, and AI skill research, building, and improvement.
 
-This repository is the authoritative record for the firm: its foundation, skill source, catalog, decisions, and handoffs. See [`foundation/FOUNDATION.md`](foundation/FOUNDATION.md).
+This repository is the authoritative record for the firm: its foundation, skill source, catalog, decisions, and handoffs. Start with [`foundation/FOUNDATION.md`](foundation/FOUNDATION.md), then [`STATUS.md`](STATUS.md) and [`BACKLOG.md`](BACKLOG.md).
 
 ## Layout
 
 ```
-foundation/          Firm foundation and standards (authorization, evaluation)
+foundation/          Firm foundation and standards
+  FOUNDATION.md        identity, approach, repository rules
+  AUTHORIZATION.md     what needs owner approval
+  EVALUATION.md        skill status ladder and evaluation bar
+  OPERATING.md         day-to-day method: sessions, tasks, handoffs, cross-platform work
+  CAPABILITIES.md      purpose and capability map
+  INTEGRATIONS.md      GitHub, Dropbox, Supabase requirements and observed state
 CLAUDE.md            Entry point for Claude (imports the foundation)
 AGENTS.md            Entry point for ChatGPT/Codex (points to the foundation)
-catalog.json         Skill catalog — one entry per skill in skills/
+STATUS.md            Concise implementation status
+BACKLOG.md           Prioritized firm task list
+catalog.json         Skill catalog — one entry per skill package in skills/
 skills/<category>/<skill>/
   SKILL.md           The skill
   references/        Supporting reference material (optional)
   scripts/           Executable helpers (optional)
   evals/             cases.md and results.md (required for "evaluated")
+skills/LOADING.md    How to install selected skills into Claude Code or Codex (flat, per project)
+skills/VERIFICATION.md  Per-package status evidence
+sources/             Candidate register, tools register, upstream records, research inputs, license policy
 templates/skill/     Starting point for a new skill
-decisions/           Dated decision records
+templates/upstream/  Inspection and adaptation records for retrieved skills
+engagements/         Per-engagement records; start from engagements/_TEMPLATE/
+decisions/           Numbered decision records
 handoffs/            Handoff records between agents and sessions
-engagements/<name>/  Per-engagement records (never firm defaults; no client material)
-scripts/             Repository tooling (validator and its tests)
+knowledge/           Lessons learned, labeled by scope and status
+scripts/             Repository tooling: validate.py, upstream.py (pinned retrieval and diff), tests
 ```
 
 ## Checks
 
 ```bash
+python3 -m pip install -r scripts/requirements.txt   # PyYAML, once
 python3 scripts/validate.py
 python3 -m unittest discover -s scripts -p "test_*.py"
 ```
@@ -41,3 +55,19 @@ cp -r templates/skill skills/<category>/<skill-name>
 # add the catalog.json entry, then:
 python3 scripts/validate.py
 ```
+
+The `skill-creation-improvement` skill describes the full method, and `skill-discovery-assessment` covers checking for an existing skill first.
+
+## Import an upstream skill
+
+```bash
+# clone the upstream repository somewhere outside this repo, then:
+python3 scripts/upstream.py retrieve --clone <clone> --repo <url> --revision <sha> \
+    --path <path/in/upstream> --dest skills/<category>/<name> --license-from <license path>
+# read every file, write INSPECTION.md (templates/upstream/), adapt only where necessary,
+# record each change in CHANGES.md, add the catalog entry (source.modified if changed), then:
+python3 scripts/upstream.py diff --clone <clone> --dest skills/<category>/<name>
+python3 scripts/validate.py
+```
+
+To use skills in a project, see [skills/LOADING.md](skills/LOADING.md).

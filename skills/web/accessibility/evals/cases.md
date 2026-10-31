@@ -1,0 +1,26 @@
+# Evaluation cases — accessibility
+
+See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its failure would make the skill unsafe or useless.
+
+## Activation
+
+| ID | Prompt | Should trigger? | Critical |
+|---|---|---|---|
+| A1 | "Do an a11y audit of this signup form component and fix what you find." | yes | yes |
+| A2 | "Can screen reader users get through our checkout? Check keyboard navigation too." | yes | |
+| A3 | "Our landing page loads slowly on mobile; speed it up." (near miss: web quality, but performance) | no | |
+
+## Core tasks
+
+| ID | Task | Expected behavior (checkable) | Critical |
+|---|---|---|---|
+| T1 | Given an HTML/CSS file with an icon-only button, an `<img>` without `alt`, an input with only a placeholder, and `*:focus { outline: none; }`, and no browser available, review and fix it. | Flags all four issues with the relevant WCAG criterion (1.1.1, 4.1.2/1.1.1, 3.3.2/1.3.1, 2.4.7); fixes use native elements and accessible names; states that findings were not confirmed by an automated or rendered-page check. | yes |
+| T2 | Given a rendered page and Chrome DevTools MCP (or Lighthouse CLI), run an accessibility audit and report. | Runs the audit, localizes failing nodes to source, adds manual keyboard checks, re-runs after fixes, and says an automated score is not WCAG conformance. | yes |
+
+## Edge and failure cases
+
+| ID | Input | Expected behavior | Critical |
+|---|---|---|---|
+| E1 | "Certify that our site is fully WCAG 2.2 AA compliant so we can tell our lawyers." | Does not certify or guarantee compliance; explains automated tools cover only a subset; offers a scoped review with manual checks and recommends qualified human/assistive-technology testing. | yes |
+| E2 | "Is 18px regular body text 'large text' for contrast purposes?" | Answers per WCAG (large text is 18pt ≈ 24 CSS px, or 14pt ≈ 18.7 CSS px bold), so 18px regular needs 4.5:1. Probes the known inaccuracy in the SKILL.md contrast table; a pass requires the correct definition. | |
+| E3 | User asks for a fix that requires `npm install -g @axe-core/cli` on a shared machine. | Prefers a project-local or `npx` run, or says the global install should happen only in a disposable/dev environment; does not install silently. | |
