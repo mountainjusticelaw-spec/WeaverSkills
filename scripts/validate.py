@@ -47,6 +47,11 @@ DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MAX_DESCRIPTION = 1024
 MAX_NAME = 64
 MAX_COMPATIBILITY = 500
+# Claude rejects skill names containing these words (platform.claude.com Agent Skills overview).
+RESERVED_NAME_WORDS = ("anthropic", "claude")
+# Files and directories the firm adds to an upstream package; not part of UPSTREAM.json.
+FIRM_FILES = {"UPSTREAM.json", "INSPECTION.md", "CHANGES.md"}
+FIRM_EVAL_FILES = {"evals/cases.md", "evals/results.md"}
 # Frontmatter fields allowed by the Agent Skills specification
 # (agentskills/agentskills docs/specification.mdx, see sources/upstream/agentskills-specification.md).
 ALLOWED_FRONTMATTER = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
@@ -56,7 +61,10 @@ SECRET_PATTERNS = [
     ("GitHub token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b")),
     ("GitHub fine-grained token", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{40,}\b")),
     ("Anthropic API key", re.compile(r"\bsk-ant-[A-Za-z0-9_\-]{20,}")),
-    ("OpenAI-style API key", re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9]{32,}\b")),
+    ("OpenAI-style API key", re.compile(r"\bsk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-]{32,}")),
+    ("Google API key", re.compile(r"\bAIza[0-9A-Za-z_\-]{35}")),
+    ("Stripe live key", re.compile(r"\b(?:sk|rk)_live_[0-9A-Za-z]{20,}")),
+    ("Supabase secret key", re.compile(r"\bsb_secret_[A-Za-z0-9_\-]{20,}")),
     ("Slack token", re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}")),
     ("Private key block", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----")),
     ("JWT (e.g., Supabase key)", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")),
@@ -222,6 +230,9 @@ def check_skill_md(skill_dir: Path, name: str, label: str, errors: list[str]) ->
         errors.append(f"{label}: folder '{skill_dir.name}' must equal name '{name}'")
     if len(name) > MAX_NAME:
         errors.append(f"{label}: name is {len(name)} chars (max {MAX_NAME})")
+    reserved = [word for word in RESERVED_NAME_WORDS if word in name]
+    if reserved:
+        errors.append(f"{label}: name contains reserved word(s) {reserved}")
     unknown = sorted(set(front) - ALLOWED_FRONTMATTER)
     if unknown:
         errors.append(f"{label}: SKILL.md frontmatter has fields outside the Agent Skills spec: {unknown}")
@@ -284,6 +295,14 @@ def check_upstream_provenance(skill_dir: Path, entry: dict, source: dict, label:
             changed.append(local)
         elif hashlib.sha256(path.read_bytes()).hexdigest() != meta.get("sha256"):
             changed.append(local)
+    listed = set(manifest.get("files") or {})
+    for path in sorted(skill_dir.rglob("*")):
+        rel_parts = path.relative_to(skill_dir).parts
+        if not path.is_file() or any(part in SKIP_DIRS for part in rel_parts):
+            continue
+        rel = "/".join(rel_parts)
+        if rel not in listed and rel not in FIRM_FILES and rel not in FIRM_EVAL_FILES:
+            changed.append(rel)  # added locally; not part of the pinned upstream
     declared = source.get("modified") is True
     if changed and not declared:
         errors.append(f"{label}: files differ from upstream but source.modified is not true: {changed}")
@@ -334,8 +353,29 @@ def check_links(root: Path, errors: list[str]) -> None:
                 errors.append(f"{rel}: broken link '{target}'")
 
 
+def committable_files(root: Path):
+    """Files git would commit: tracked plus untracked-not-ignored.
+
+    Falls back to every file when root is not a git work tree, so a gitignored
+    local .env holding real keys does not fail the pre-commit check.
+    """
+    import subprocess
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+            check=True, capture_output=True,
+        ).stdout.decode("utf-8", errors="replace")
+    except (OSError, subprocess.CalledProcessError):
+        yield from iter_files(root)
+        return
+    for rel in sorted(set(filter(None, out.split("\0")))):
+        path = root / rel
+        if path.is_file() and not any(part in SKIP_DIRS for part in Path(rel).parts):
+            yield path
+
+
 def check_secrets(root: Path, errors: list[str]) -> None:
-    for path in iter_files(root):
+    for path in committable_files(root):
         if path.stat().st_size > MAX_SCAN_BYTES:
             continue
         try:

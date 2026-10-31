@@ -130,7 +130,7 @@ class ValidatorTests(unittest.TestCase):
     def write_upstream_manifest(self, **overrides) -> dict:
         (self.skill / "LICENSE").write_text("MIT License\n", encoding="utf-8")
         files = {}
-        for local in ("SKILL.md", "references/guide.md"):
+        for local in ("SKILL.md", "references/guide.md", "LICENSE"):  # upstream.py hashes the license too
             data = (self.skill / local).read_bytes()
             files[local] = {"upstream_path": f"skills/demo-skill/{local}", "sha256": hashlib.sha256(data).hexdigest()}
         manifest = {"schema": 1, "repository": "https://example.com", "revision": "abc123",
@@ -181,6 +181,50 @@ class ValidatorTests(unittest.TestCase):
         self.write_upstream_manifest()
         self.write_catalog([entry(status="retrieved", source=dict(self.UPSTREAM, modified=True))])
         self.assert_error("every file matches upstream")
+
+    def test_unlisted_file_in_upstream_package_counts_as_change(self):
+        self.write_upstream_manifest()
+        self.write_catalog([entry(status="retrieved", source=self.UPSTREAM)])
+        (self.skill / "helper.sh").write_text("#!/bin/sh\necho added\n", encoding="utf-8")
+        self.assert_error("source.modified is not true: ['helper.sh']")
+        # Firm-added records are exempt; anything else under evals/ is not.
+        (self.skill / "helper.sh").unlink()
+        (self.skill / "INSPECTION.md").write_text("Read everything.\n", encoding="utf-8")
+        (self.skill / "evals").mkdir()
+        (self.skill / "evals" / "cases.md").write_text("cases\n", encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+        (self.skill / "evals" / "run.sh").write_text("echo x\n", encoding="utf-8")
+        self.assert_error("source.modified is not true: ['evals/run.sh']")
+
+    def test_reserved_word_in_name_fails(self):
+        md = SKILL_MD.replace("demo-skill", "claude-helper")
+        target = self.root / "skills" / "general" / "claude-helper"
+        target.mkdir(parents=True)
+        (target / "SKILL.md").write_text(md.replace("See [guide](references/guide.md).", ""), encoding="utf-8")
+        self.write_catalog([entry(), entry(name="claude-helper", path="skills/general/claude-helper")])
+        self.assert_error("reserved word(s) ['claude']")
+
+    def test_additional_secret_formats_detected(self):
+        samples = {
+            "Google API key": "AIza" + "S" * 35,
+            "Stripe live key": "sk_" + "live_" + "5" * 24,
+            "Supabase secret key": "sb_" + "secret_" + "Q" * 32,
+            "OpenAI-style API key": "sk-" + "proj-" + "ab_cd-" + "E" * 60,
+        }
+        for label, value in samples.items():
+            with self.subTest(label=label):
+                (self.root / "cfg.txt").write_text(f"K={value}\n", encoding="utf-8")
+                self.assert_error(f"possible {label}")
+
+    def test_gitignored_secret_file_is_not_scanned_in_a_git_repo(self):
+        key = "sk-" + "ant-" + "b" * 30
+        (self.root / ".gitignore").write_text(".env\n", encoding="utf-8")
+        (self.root / ".env").write_text(f"ANTHROPIC_API_KEY={key}\n", encoding="utf-8")
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        self.assertEqual(self.errors(), [])
+        # An untracked, non-ignored file would be committed by `git add .`, so it is scanned.
+        (self.root / "notes.txt").write_text(f"{key}\n", encoding="utf-8")
+        self.assert_error("notes.txt:1: possible Anthropic API key")
 
     def test_evidence_paths_must_exist(self):
         self.write_catalog([entry(evidence=["skills/general/demo-skill/INSPECTION.md"])])
