@@ -1,6 +1,6 @@
 # Skill verification record
 
-Per-package status evidence as of 2026-10-31 (branch `claude/weaverskills-foundation-byneh5`). The four dimensions are separate claims; each needs its own evidence.
+Per-package status evidence as of 2026-10-31 (updated after the targeted repairs) (branch `claude/weaverskills-foundation-byneh5`). The four dimensions are separate claims; each needs its own evidence.
 
 | Dimension | Meaning | Evidence used here |
 |---|---|---|
@@ -21,23 +21,23 @@ Inspection: every upstream package was read in full by an inspector before adapt
 | `institutional-learning` | operations | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `skill-discovery-assessment` | skill-engineering | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `skill-creation-improvement` | skill-engineering | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `security-audit` | security | 0.1.0 | cloudflare/security-audit-skill @ `c1c8a8c` (adapted) | yes | yes | yes | written, not run (yes) | no | 2 validators + 2 test files: `node --check` ok; supplied tests **65/65 pass** (Node 22.23.4, scratch copy) |
+| `security-audit` | security | 0.2.0 | cloudflare/security-audit-skill @ `c1c8a8c` (adapted) | yes | yes | yes | written, not run (yes) | no | 2 validators + 2 test files: `node --check` ok; supplied tests **65/65 pass** (Node 22.23.4, scratch copy) |
 | `verification-before-completion` | engineering | 0.1.0 | obra/superpowers @ `2ce8aa1` | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `systematic-debugging` | engineering | 0.1.0 | obra/superpowers @ `2ce8aa1` (adapted) | yes | yes | yes | written, not run (yes) | no | `find-polluter.sh`: `bash -n` ok (not run) |
-| `test-driven-development` | engineering | 0.1.0 | obra/superpowers @ `2ce8aa1` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `accessibility` | web | 0.1.0 | addyosmani/web-quality-skills @ `afa8da9` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `test-driven-development` | engineering | 0.2.0 | obra/superpowers @ `2ce8aa1` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `accessibility` | web | 0.2.0 | addyosmani/web-quality-skills @ `afa8da9` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `core-web-vitals` | web | 0.1.0 | addyosmani/web-quality-skills @ `afa8da9` | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `performance` | web | 0.1.0 | addyosmani/web-quality-skills @ `afa8da9` | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `frontend-design` | web | 0.1.0 | anthropics/skills @ `ca45fc4` | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `mcp-builder` | integrations | 0.1.0 | anthropics/skills @ `ca45fc4` (adapted) | yes | yes | yes | written, not run (yes) | no | `connections.py`, `evaluation.py`: Python AST parse ok (not run) |
+| `mcp-builder` | integrations | 0.2.0 | anthropics/skills @ `ca45fc4` (adapted) | yes | yes | yes | written, not run (yes) | no | `connections.py`, `evaluation.py`: Python AST parse ok (not run) |
 | `architecture-designer` | architecture | 0.1.0 | Jeffallan/claude-skills @ `078a25c` | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `sql-pro` | data | 0.1.0 | Jeffallan/claude-skills @ `078a25c` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `sql-pro` | data | 0.2.0 | Jeffallan/claude-skills @ `078a25c` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `greenfield-migration` | data | 0.1.0 | bikundo/greenfield-migration-skill @ `cf89717` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `two-axis-code-review` | engineering | 0.1.0 | mattpocock/skills @ `4ae2317` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `testing-strategy` | engineering | 0.1.0 | anthropics/knowledge-work-plugins @ `2574e29` | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `incident-response` | reliability | 0.1.0 | anthropics/knowledge-work-plugins @ `2574e29` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `promptfoo-evals` | ai-engineering | 0.1.0 | promptfoo/promptfoo @ `5582f34` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `security-and-hardening` | security | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `incident-response` | reliability | 0.2.0 | anthropics/knowledge-work-plugins @ `2574e29` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `promptfoo-evals` | ai-engineering | 0.2.0 | promptfoo/promptfoo @ `5582f34` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `security-and-hardening` | security | 0.2.0 | addyosmani/agent-skills @ `8bfcc1f` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `api-and-interface-design` | architecture | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `documentation-and-adrs` | architecture | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `observability-and-instrumentation` | reliability | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |

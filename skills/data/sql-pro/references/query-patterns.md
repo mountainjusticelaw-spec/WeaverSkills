@@ -278,7 +278,7 @@ SELECT email FROM unsubscribed_users;
 
 ## Performance Tips
 
-1. **CTE Materialization**: PostgreSQL 12+ materializes CTEs by default. Use `WITH cte AS MATERIALIZED` or `NOT MATERIALIZED` to control
+1. **CTE Materialization**: In PostgreSQL 12+, a non-recursive, side-effect-free CTE (a `SELECT` with no volatile functions) is folded into the parent query by default when the parent references it once, and computed separately when it is referenced more than once; data-modifying CTEs run exactly once. Use `WITH cte AS MATERIALIZED` or `NOT MATERIALIZED` to control
 2. **JOIN Order**: Database optimizers handle this, but put smaller tables first in manual optimization
 3. **EXISTS vs IN**: Use EXISTS for correlated checks, IN for small static lists
 4. **Subquery vs JOIN**: Prefer JOINs for readability and optimizer friendliness

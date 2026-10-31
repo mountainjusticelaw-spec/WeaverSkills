@@ -141,8 +141,8 @@ Provide clear, factual updates at regular cadence. Include: what's happening, wh
 
 ## Authority Boundaries
 
-- This skill assesses, drafts, and records. It does not change production systems: mitigation steps are proposed for, and carried out by, people with that access, and the skill documents what they did. Any production action by the agent needs the owner's explicit approval naming that action.
-- Reading alerts, metrics, and logs through a connected tool the session is already authorized to use is fine. Posting to channels, paging people, creating incidents in an external tool, or sending customer communication is a message that leaves the firm when the incident belongs to a client or third party: draft it, then send only with explicit approval naming that action.
+- This skill assesses, drafts, and records. It does not change production systems: mitigation steps are proposed for, and carried out by, people with that access, and the skill documents what they did. Any production action by the agent needs explicit approval, naming that action, from whoever is responsible for that system.
+- Reading alerts, metrics, and logs through a connected tool the session is already authorized to use is fine. Posting to channels, paging people, creating incidents in an external tool, or sending customer communication is a disclosure outside your organization when the incident belongs to a client or third party: draft it, then send only with explicit approval naming the message and its recipients. A connected tool or credential is not that approval.
 - Incident data may contain confidential client material; keep it out of repositories and shared reports.
 - The severity table and response times above are generic examples; use the organization's own severity policy where one exists.
 

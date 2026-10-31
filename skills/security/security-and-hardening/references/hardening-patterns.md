@@ -299,7 +299,7 @@ if (!success) return res.status(429).end();
 git diff --cached -i -G'password|secret|api_key|token' --name-only
 ```
 
-**If a secret is ever committed, rotate it.** Deleting the line or rewriting history is not enough — assume it's compromised the moment it reaches a remote. Revoke and reissue the key first, then purge it from history. Rotating credentials and rewriting published history (force-push) require the owner's explicit approval: prepare the steps and ask before performing them.
+**If a secret is ever committed, rotate it.** Deleting the line or rewriting history is not enough — assume it's compromised the moment it reaches a remote. Revoke and reissue the key first, then purge it from history. Rotating credentials and rewriting published history (force-push) need explicit approval from whoever is responsible for those credentials and that repository: prepare the steps and ask before performing them unless that approval was already given for this incident.
 
 ## Data Classification
 

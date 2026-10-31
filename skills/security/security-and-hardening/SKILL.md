@@ -54,6 +54,10 @@ If you can't name the trust boundaries for a feature, you're not ready to secure
 
 ### Ask First (Requires Human Approval)
 
+_WeaverSkills note:_ approval already given counts. If the person directing the work has asked for one of the changes below, or approved it, proceed and name it in your report; do not ask again. Routine development edits on a working branch (code, tests, local or development configuration) need no separate approval. Explicit approval naming the action is always required before consequential actions: deploying or changing production systems or data, granting or changing access, credentials, or permissions, spending money or enabling billable services, and sending data to a new external destination.
+
+Design changes that need an explicit request or approval:
+
 - Adding new authentication flows or changing auth logic
 - Storing new categories of sensitive data (PII, payment info)
 - Adding new external service integrations
@@ -126,7 +130,7 @@ Pattern: [Rate limiting](references/hardening-patterns.md#rate-limiting).
 
 ### Secrets
 
-Secrets come from the environment. `.env.example` is committed with placeholders; real `.env*` files and key material are gitignored; grep the staged diff before committing. **A secret that reaches a remote is compromised the moment it lands: rotate it first, then purge history.** Rotating credentials and rewriting published history (force-push) require the owner's explicit approval: prepare the steps and ask before performing them.
+Secrets come from the environment. `.env.example` is committed with placeholders; real `.env*` files and key material are gitignored; grep the staged diff before committing. **A secret that reaches a remote is compromised the moment it lands: rotate it first, then purge history.** Rotating credentials and rewriting published history (force-push) need explicit approval from whoever is responsible for those credentials and that repository: prepare the steps and ask before performing them unless that approval was already given for this incident.
 
 Pattern: [Secrets management](references/hardening-patterns.md#secrets-management).
 

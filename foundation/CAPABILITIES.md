@@ -1,6 +1,6 @@
 # Purpose and Capability Map
 
-Version: 1.0.0 (proposed; effective on merge to `main`)
+Version: 1.0.0 (proposed in PR #2; merging would incorporate it into `main`, not make each item an owner decision; see [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md))
 
 ## Purpose
 

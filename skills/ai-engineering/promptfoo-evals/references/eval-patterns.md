@@ -1,5 +1,12 @@
 # Eval Patterns
 
+Examples below that name a hosted provider (`openai:…`, `anthropic:…`), a model
+grader, or run `promptfoo eval` against one make paid calls and send the suite's
+data to those providers. Run them only under an approved budget or a specific
+spending authorization, and only with data authorized for those destinations;
+otherwise use the local calibration pattern. See "Spending and data boundary" in
+`SKILL.md`. An available API key is not authorization.
+
 ## Config Structure
 
 Use this order so configs stay easy to scan:
@@ -72,7 +79,8 @@ wrappers as the `options` argument to `call_api`.
 
 ## Known Provider Examples
 
-Use these when the provider is already known and does not need discovery:
+Use these when the provider is already known and does not need discovery.
+`openai:` and `anthropic:` providers are hosted and billable; `echo` runs locally.
 
 ```yaml
 providers:
@@ -154,7 +162,9 @@ options:
 ## Calibrate Assertions
 
 Use an echo target to check the assertions themselves before paying for model
-calls. This config intentionally produces one pass and two failures:
+calls. With no hosted target or model grader, this runs without paid calls; set
+`PROMPTFOO_DISABLE_TELEMETRY=1` and `PROMPTFOO_DISABLE_UPDATE=1` to keep the
+run fully local. This config intentionally produces one pass and two failures:
 
 ```yaml
 prompts:
@@ -183,6 +193,8 @@ or always-fail check is not useful evidence.
 ## Model-Graded Rubric
 
 Use a real grader for semantic requirements and supply its source evidence.
+A hosted grader is a paid call that receives the source evidence and the
+candidate output: both need authorization (see the note at the top).
 Prefer a model snapshot when available; record the model/settings for comparisons.
 
 ```yaml
@@ -222,6 +234,9 @@ otherwise inline the source in the rubric as shown.
 
 ## Focused Reruns
 
+Each rerun calls the configured providers again; it counts against the same
+spending authorization.
+
 ```bash
 npx promptfoo eval -c promptfooconfig.yaml --filter-pattern invoice -o /tmp/invoice.json --no-cache --no-share
 npx promptfoo eval -c promptfooconfig.yaml --filter-metadata area=billing -o /tmp/billing.json --no-cache --no-share
@@ -230,6 +245,8 @@ npx promptfoo eval -c promptfooconfig.yaml --filter-failing /tmp/eval-results.js
 
 ## CI Gate
 
+A CI gate spends on every run and sends the suite's data to the configured
+providers each time; set it up only under a standing budget and data approval.
 Use a fresh artifact and preserve command failures. This gate requires at least
 one graded result and rejects missing/invalid counters as well as failed cases:
 
