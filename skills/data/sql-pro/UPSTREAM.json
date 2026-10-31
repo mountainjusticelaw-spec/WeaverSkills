@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/Jeffallan/claude-skills",
+  "revision": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+  "package_path": "skills/sql-pro",
+  "retrieved": "2026-10-31",
+  "license_file": "LICENSE",
+  "license_upstream_path": "LICENSE",
+  "files": {
+    "LICENSE": {
+      "upstream_path": "LICENSE",
+      "sha256": "06dcddbb6908a0c6dd4a9e8ec822eea41d5a460a53089fecccc8a68049e99241",
+      "bytes": 1056
+    },
+    "SKILL.md": {
+      "upstream_path": "skills/sql-pro/SKILL.md",
+      "sha256": "c2916129aa5624e1d0d56dde8722bfe05bcf4a0d49df308ebf1ede5b53676feb",
+      "bytes": 5400
+    },
+    "references/database-design.md": {
+      "upstream_path": "skills/sql-pro/references/database-design.md",
+      "sha256": "b8d0676ac91213999c28e03dae2a7685d78dda05b6abe3f6b34690d2ae19d0f6",
+      "bytes": 12540
+    },
+    "references/dialect-differences.md": {
+      "upstream_path": "skills/sql-pro/references/dialect-differences.md",
+      "sha256": "5eac1a75d44e65dab3877353bf9e5963fa95dd990b5b1d853b17f744761f9586",
+      "bytes": 11951
+    },
+    "references/optimization.md": {
+      "upstream_path": "skills/sql-pro/references/optimization.md",
+      "sha256": "dd197a02491cda9e1d26e2f0fdff4a5a90f4a54ccf4f6d57e5041a62c06be9a6",
+      "bytes": 10820
+    },
+    "references/query-patterns.md": {
+      "upstream_path": "skills/sql-pro/references/query-patterns.md",
+      "sha256": "19c3b2e803336b5de9edb9fb663d2942f010459bf50f0d2961d5b0c1da6e3a8f",
+      "bytes": 7439
+    },
+    "references/window-functions.md": {
+      "upstream_path": "skills/sql-pro/references/window-functions.md",
+      "sha256": "23f1987aa8223d256502f9ef1504b5aff35999ad6917d85a62c6df4ede7b1769",
+      "bytes": 8860
+    }
+  },
+  "excluded": []
+}

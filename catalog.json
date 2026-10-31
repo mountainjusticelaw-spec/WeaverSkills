@@ -115,6 +115,465 @@
         "type": "original"
       },
       "updated": "2026-10-31"
+    },
+    {
+      "name": "security-audit",
+      "category": "security",
+      "path": "skills/security/security-audit",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/cloudflare/security-audit-skill",
+        "revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+        "license": "MIT",
+        "path": "skills/security-audit",
+        "retrieved": "2026-10-31",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "file read and search (guidance mode)"
+        ],
+        "optional": [
+          "parallel delegated agents with separate contexts (full audit mode)",
+          "Node.js 16+ with full ICU on a POSIX host (validators; tests need Node 18+)",
+          "OS-enforced sandbox and evidence promotion (unavailable until recorded in a decision)"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/security/security-audit/INSPECTION.md",
+        "skills/security/security-audit/CHANGES.md"
+      ],
+      "limitations": [
+        "No sandbox recorded, so no finding may be labelled confirmed; source-only review",
+        "Single-agent fallback is labelled not independent",
+        "Full-mode default output is under the home directory; the engagement must name an output folder outside this repository"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "verification-before-completion",
+      "category": "engineering",
+      "path": "skills/engineering/verification-before-completion",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/obra/superpowers",
+        "revision": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "license": "MIT",
+        "path": "skills/verification-before-completion",
+        "retrieved": "2026-10-31",
+        "modified": false
+      },
+      "dependencies": {
+        "required": [
+          "the project's own test and build commands"
+        ],
+        "optional": [
+          "git"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/engineering/verification-before-completion/INSPECTION.md"
+      ],
+      "limitations": [
+        "Does not say what to do when a check cannot be run (production-only, missing credentials); report the actual status instead"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "systematic-debugging",
+      "category": "engineering",
+      "path": "skills/engineering/systematic-debugging",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/obra/superpowers",
+        "revision": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "license": "MIT",
+        "path": "skills/systematic-debugging",
+        "retrieved": "2026-10-31",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "bash, find, npm (find-polluter.sh, npm projects only)"
+        ],
+        "skills": [
+          "test-driven-development",
+          "verification-before-completion"
+        ],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/engineering/systematic-debugging/INSPECTION.md",
+        "skills/engineering/systematic-debugging/CHANGES.md"
+      ],
+      "limitations": [
+        "find-polluter.sh works only with npm and is a linear search, not bisection",
+        "TypeScript example is illustrative and not runnable as-is",
+        "Pressure-test prompts reference an outdated upstream path"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "test-driven-development",
+      "category": "engineering",
+      "path": "skills/engineering/test-driven-development",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/obra/superpowers",
+        "revision": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "license": "MIT",
+        "path": "skills/test-driven-development",
+        "retrieved": "2026-10-31",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "a project test runner"
+        ],
+        "optional": [],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/engineering/test-driven-development/INSPECTION.md",
+        "skills/engineering/test-driven-development/CHANGES.md"
+      ],
+      "limitations": [
+        "Examples assume TypeScript and npm",
+        "Broad description may trigger on config or documentation edits, which are listed exceptions"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "accessibility",
+      "category": "web",
+      "path": "skills/web/accessibility",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/addyosmani/web-quality-skills",
+        "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+        "license": "MIT",
+        "path": "skills/accessibility",
+        "retrieved": "2026-10-31",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Chrome DevTools MCP with Chrome",
+          "Lighthouse CLI (Node.js, Chrome)",
+          "axe-core CLI",
+          "manual screen-reader and contrast tools"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "only for optional tools and the site under audit"
+      },
+      "evidence": [
+        "skills/web/accessibility/INSPECTION.md",
+        "skills/web/accessibility/CHANGES.md"
+      ],
+      "limitations": [
+        "No compliance guarantee; findings without a rendered-page check are labelled unconfirmed",
+        "Large-text threshold stated in px rather than WCAG pt; some example contrast ratios are approximate",
+        "Level AAA list is partial (23 of 31)",
+        "Upstream example installs axe-core CLI globally; use npx or a disposable environment"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "core-web-vitals",
+      "category": "web",
+      "path": "skills/web/core-web-vitals",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/addyosmani/web-quality-skills",
+        "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+        "license": "MIT",
+        "path": "skills/core-web-vitals",
+        "retrieved": "2026-10-31",
+        "modified": false
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Chrome DevTools MCP trace",
+          "CrUX via PageSpeed Insights, Search Console, or CrUX API (API key optional, from a secret store)",
+          "Lighthouse CLI",
+          "web-vitals library"
+        ],
+        "skills": [
+          "performance"
+        ],
+        "credentials": [],
+        "network": "only for optional field-data and lab tools"
+      },
+      "evidence": [
+        "skills/web/core-web-vitals/INSPECTION.md"
+      ],
+      "limitations": [
+        "Must be installed together with performance (relative links in both directions)",
+        "Browser-version claims are time-sensitive"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "performance",
+      "category": "web",
+      "path": "skills/web/performance",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/addyosmani/web-quality-skills",
+        "revision": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+        "license": "MIT",
+        "path": "skills/performance",
+        "retrieved": "2026-10-31",
+        "modified": false
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Chrome DevTools MCP",
+          "Lighthouse CLI",
+          "PageSpeed Insights",
+          "CrUX API (API key optional)",
+          "web-vitals library"
+        ],
+        "skills": [
+          "core-web-vitals"
+        ],
+        "credentials": [],
+        "network": "only for optional tools"
+      },
+      "evidence": [
+        "skills/web/performance/INSPECTION.md"
+      ],
+      "limitations": [
+        "Must be installed together with core-web-vitals",
+        "Budget numbers are starting guardrails, not firm pass/fail policy",
+        "Time-sensitive platform claims"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "frontend-design",
+      "category": "web",
+      "path": "skills/web/frontend-design",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/anthropics/skills",
+        "revision": "ca45fc496a3436251f191354091d557da31c15b5",
+        "license": "Apache-2.0",
+        "path": "skills/frontend-design",
+        "retrieved": "2026-10-31",
+        "modified": false
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "screenshots of rendered UI"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/web/frontend-design/INSPECTION.md"
+      ],
+      "limitations": [
+        "Memory hints about client preferences must come from the same engagement only",
+        "Visual quality floor is not an accessibility review; pair with accessibility when needed"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "mcp-builder",
+      "category": "integrations",
+      "path": "skills/integrations/mcp-builder",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/anthropics/skills",
+        "revision": "ca45fc496a3436251f191354091d557da31c15b5",
+        "license": "Apache-2.0",
+        "path": "skills/mcp-builder",
+        "retrieved": "2026-10-31",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Node.js 20+ and the MCP TypeScript SDK v2 (recommended path), or Python with the MCP Python SDK"
+        ],
+        "optional": [
+          "MCP Inspector and codemod via npx (unpinned; host command approval)",
+          "evaluation harness: Python 3.10+, anthropic, mcp, ANTHROPIC_API_KEY (billable; owner approval; test data only)"
+        ],
+        "skills": [],
+        "credentials": [
+          "target service API key",
+          "ANTHROPIC_API_KEY for the optional harness (secret store only)"
+        ],
+        "network": "modelcontextprotocol.io, raw.githubusercontent.com, ts.sdk.modelcontextprotocol.io, github.com, npm/PyPI, api.anthropic.com (harness)"
+      },
+      "evidence": [
+        "skills/integrations/mcp-builder/INSPECTION.md",
+        "skills/integrations/mcp-builder/CHANGES.md"
+      ],
+      "limitations": [
+        "Python guide targets SDK v1 while the live README it fetches now describes v2; requirements.txt has no upper bound",
+        "Several Python and v1 TypeScript API details appear outdated (found by reading, not running)",
+        "evaluation.py handles only the first tool call per turn and defaults to an older model"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "architecture-designer",
+      "category": "architecture",
+      "path": "skills/architecture/architecture-designer",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/Jeffallan/claude-skills",
+        "revision": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+        "license": "MIT",
+        "path": "skills/architecture-designer",
+        "retrieved": "2026-10-31",
+        "modified": false
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "a Mermaid renderer to view diagrams"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/architecture/architecture-designer/INSPECTION.md"
+      ],
+      "limitations": [
+        "Persona line claims 15+ years of experience; role framing only, the firm does not claim experience",
+        "Template example values (technologies, latency and uptime targets) are examples, not requirements",
+        "Some technology claims are dated (for example MongoDB transactions)",
+        "Upstream license copyright line names no holder; attribution kept via metadata"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "sql-pro",
+      "category": "data",
+      "path": "skills/data/sql-pro",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/Jeffallan/claude-skills",
+        "revision": "078a25cc5bfd8011459be7b91d004e900c1d02d3",
+        "license": "MIT",
+        "path": "skills/sql-pro",
+        "retrieved": "2026-10-31",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "a non-production database for EXPLAIN and timings",
+          "PostgreSQL extensions used in some examples (tablefunc, pg_stat_statements, temporal_tables, pg_hint_plan)"
+        ],
+        "skills": [],
+        "credentials": [
+          "database credentials only if the user provides a non-production database"
+        ],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/data/sql-pro/INSPECTION.md",
+        "skills/data/sql-pro/CHANGES.md"
+      ],
+      "limitations": [
+        "Several SQL accuracy problems found by reading (CTE materialization in PostgreSQL 12+, a window function in WHERE, PERCENTILE_CONT with OVER, a MySQL RANGE claim); verify generated SQL",
+        "Sub-100ms target is an upstream default; the user's target governs",
+        "SQLite, MariaDB specifics, and cloud warehouses not covered",
+        "Upstream license copyright line names no holder"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "greenfield-migration",
+      "category": "data",
+      "path": "skills/data/greenfield-migration",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/bikundo/greenfield-migration-skill",
+        "revision": "cf89717b82fba07bf67dc3bc53c05ca2cbdbfe08",
+        "license": "MIT",
+        "path": ".",
+        "retrieved": "2026-10-31",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "read access to the old system's code, logs, and traffic",
+          "delegated agents for the inventory sweep (fallback stated)",
+          "a ticket tracker"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/data/greenfield-migration/INSPECTION.md",
+        "skills/data/greenfield-migration/CHANGES.md"
+      ],
+      "limitations": [
+        "Produces plans; production cutover and production data handling need owner approval",
+        "README.md is repository documentation; its global install command is not used",
+        "Disposition list and runbook horizon drift slightly between files; reconcile in each plan"
+      ],
+      "updated": "2026-10-31"
     }
   ]
 }

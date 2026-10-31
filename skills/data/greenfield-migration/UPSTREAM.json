@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/bikundo/greenfield-migration-skill",
+  "revision": "cf89717b82fba07bf67dc3bc53c05ca2cbdbfe08",
+  "package_path": ".",
+  "retrieved": "2026-10-31",
+  "license_file": "LICENSE",
+  "license_upstream_path": "LICENSE",
+  "files": {
+    "LICENSE": {
+      "upstream_path": "LICENSE",
+      "sha256": "5b4412eb32ab0d381049e27006fc48192afb765aa5d31662ef96bbf56516fe1a",
+      "bytes": 1070
+    },
+    "README.md": {
+      "upstream_path": "README.md",
+      "sha256": "3b41f3dd3d795b2a05c9b0e22896858a029e9173dd1cce48b6b58a077d1a3a28",
+      "bytes": 4493
+    },
+    "SKILL.md": {
+      "upstream_path": "SKILL.md",
+      "sha256": "f0b1aecbd00a36e389792aef4702e2294ae87b656bd75582bb44c489eedb922b",
+      "bytes": 25306
+    },
+    "assets/agents-template.md": {
+      "upstream_path": "assets/agents-template.md",
+      "sha256": "ee2d02961f029db2bd7728a9a7d0266b6dd32948218e92b9c66abc641b3cb5e1",
+      "bytes": 3249
+    },
+    "assets/inventory-template.md": {
+      "upstream_path": "assets/inventory-template.md",
+      "sha256": "793a2f96364ab2bf674b21af01c4732fa0a410d717cf845fae462ddfd326aacd",
+      "bytes": 2381
+    },
+    "assets/runbook-template.md": {
+      "upstream_path": "assets/runbook-template.md",
+      "sha256": "4c281c62b29a4ee2b5a7e62e4246740ecfc9e8607d702bbba344b2cc1bd49b2a",
+      "bytes": 3244
+    },
+    "references/data-migration.md": {
+      "upstream_path": "references/data-migration.md",
+      "sha256": "b79aa3e4c04c8bcc6996e47721b7f1e9ae938e54376e51812cd0c3bc94cf7a1d",
+      "bytes": 6914
+    },
+    "references/mobile-apps.md": {
+      "upstream_path": "references/mobile-apps.md",
+      "sha256": "03c9c615e489ce0c18bdb15fd3ba2203f9ad9d449afa01d5cfe27b04ae2a14db",
+      "bytes": 7820
+    },
+    "references/strategy-and-assessment.md": {
+      "upstream_path": "references/strategy-and-assessment.md",
+      "sha256": "f5dd6f49d9e4672197978080cbc011482e44b25865df972389695bf28ce7463f",
+      "bytes": 6797
+    }
+  },
+  "excluded": [
+    ".gitignore"
+  ]
+}
