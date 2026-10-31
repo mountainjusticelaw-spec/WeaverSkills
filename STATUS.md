@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-10-31. PR #3 merged into PR #2's branch and PR #2 merged into `main` on the owner's instruction ([decision 0004](decisions/0004-merge-to-main-is-incorporation.md)); incorporation is not adoption of proposed policies ([decision 0003](decisions/0003-owner-decisions-versus-incorporation.md)).
+Last updated: 2026-10-31. PR #3 merged into PR #2's branch and PR #2 merged into `main` on the owner's instruction ([decision 0004](decisions/0004-merge-to-main-is-incorporation.md)); incorporation is not adoption of proposed policies ([decision 0003](decisions/0003-owner-decisions-versus-incorporation.md)). Three-skill pilot recorded the same day ([knowledge/pilots/2026-10-31-three-skills](knowledge/pilots/2026-10-31-three-skills/README.md)); Dropbox publication blocked on the destination folder (B-002).
 
 ## In place
 
@@ -8,12 +8,13 @@ Last updated: 2026-10-31. PR #3 merged into PR #2's branch and PR #2 merged into
 |---|---|
 | Foundation | `foundation/` FOUNDATION 1.1.0, AUTHORIZATION 1.0.0, EVALUATION 1.1.0, OPERATING, CAPABILITIES, INTEGRATIONS incorporated on `main`. Owner decisions versus implemented conventions, proposals, and open questions: [decisions/0003](decisions/0003-owner-decisions-versus-incorporation.md) |
 | Entry points | `CLAUDE.md` (imports foundation) and `AGENTS.md` (directs Codex to the same files) |
-| Tooling | On PR #2: `scripts/validate.py` (catalog, frontmatter, links, secrets, upstream provenance hashes, declared changes, license presence), `scripts/upstream.py` (pinned retrieval, upstream-to-local diff), 29 unit tests. On PR #3 (stacked): safe YAML with duplicate-key and type checks (PyYAML), full package inventory with caches and installs prohibited, local-change records, portability rule for imported packages, machine-checkable evaluation evidence (`evals/results.json` tied to version and content digest), `upstream.py record-local`, 49 unit tests including an isolated-copy boundary test. CI on every PR |
+| Tooling | On `main`: `scripts/validate.py` (catalog, frontmatter via safe YAML with duplicate-key and type checks, links, git-aware secret scan, upstream provenance hashes and local-change records, declared changes, license presence, full package inventory with caches and installs prohibited, portability rule for imported packages, machine-checkable evaluation evidence in `evals/results.json` tied to catalog version and an evaluation fingerprint covering package content and case definitions), `scripts/upstream.py` (pinned retrieval, upstream-to-local diff, `record-local`), 52 unit tests including an isolated-copy boundary test. CI on every PR |
 | Skill catalog | **29 packages**: 7 firm originals, 22 upstream (14 adapted, 8 unchanged). All structurally checked; none evaluated or installed. Imported packages carry portable spending, disclosure, and authority boundaries where they run paid or outward actions. Per-package evidence: [skills/VERIFICATION.md](skills/VERIFICATION.md) |
 | Loading | [skills/LOADING.md](skills/LOADING.md): Claude Code and Codex instructions verified against current docs; Claude Code discovery observed in a scratch project (flat layout discovered, category layout not) |
 | Candidates | [sources/candidates.md](sources/candidates.md): 52 deduplicated skill candidates with dispositions; [sources/tools.md](sources/tools.md): 9 executable tools, none installed |
 | Research inputs | [sources/inputs/2026-10-31-research/](sources/inputs/2026-10-31-research/README.md) with hashes and contradictions |
-| Knowledge | 2 lessons in `knowledge/lessons/` |
+| Knowledge | 4 lessons in `knowledge/lessons/`; 1 pilot in `knowledge/pilots/` |
+| Pilot | verification-before-completion, systematic-debugging, idea-assessment run on small tasks in Claude Code 2.1.316 scratch projects with and without the skills ([record](knowledge/pilots/2026-10-31-three-skills/README.md)). idea-assessment activated on its own and improved the answer, with one unlabeled-claim failure; the two process skills did not activate on easy tasks, so no effect either way. Builder judge; not evaluation evidence; statuses unchanged. Codex not tested |
 
 ## Skills by category
 
@@ -37,15 +38,15 @@ Last updated: 2026-10-31. PR #3 merged into PR #2's branch and PR #2 merged into
 | System | State |
 |---|---|
 | GitHub | In use (Stage 1) |
-| Dropbox | Not in use. No "AI skills" folder exists under `00_WeaverLawOS` (re-checked 2026-10-31; the only projects area, `05_WorkSpace/01_George Weaver Jr/04_Projects`, has none). Nothing written. Publication also needs a release tag and Tier 2 approval (B-002) |
+| Dropbox | Not in use. No "AI skills" folder exists under `00_WeaverLawOS` (checked three times on 2026-10-31, the last after the owner's instruction to publish; the only projects area, `05_WorkSpace/01_George Weaver Jr/04_Projects`, has none). Nothing written and no release tag created: publication waits for the owner to name the destination (B-002) |
 | Supabase | Not in use; no implementation dependency arose (Stage 3, on trigger) |
 
 ## Known issues
 
-- Cloud environment setup script fails at session start (B-004).
+- Cloud environment setup script fails at session start with "Start this session with the WeaverSkills repository selected" (B-004; seen again 2026-10-31).
 - `main` is not branch-protected (B-005).
 - `claude plugin validate` (Claude Code 2.1.316) does not check skill packages; do not use it as evidence.
 
 ## Next milestone
 
-**First evaluated skills:** record runs in `evals/results.json` (format in foundation/EVALUATION.md on PR #3) for the highest-use packages (verification-before-completion, systematic-debugging, test-driven-development, two-axis-code-review, security-and-hardening, idea-assessment) on a named platform and model with a judge who did not build or adapt them, record results, and move passing skills to `evaluated` (B-003).
+**First evaluated skills:** record runs in `evals/results.json` (format in foundation/EVALUATION.md) for the highest-use packages (verification-before-completion, systematic-debugging, test-driven-development, two-axis-code-review, security-and-hardening, idea-assessment) on a named platform and model with a judge who did not build or adapt them, record results, and move passing skills to `evaluated` (B-003).

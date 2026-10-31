@@ -1,0 +1,104 @@
+===== debug-skill  turns=5 cost=$0.3573464 models=['claude-haiku-5-5', 'claude-opus-5-5'] subtype=success
+   INIT: project skills visible: ['idea-assessment', 'systematic-debugging', 'verification-before-completion']
+   BASH:ls -la && git status --short && python -m pytest test_report.py -q 2>&1 | tail -40
+   BASH:for f in report.py stats.py test_report.py; do echo "== $f"; cat $f; done; ls -R .claude; 
+   EDIT:stats.py
+   BASH:python -m unittest test_report -v 2>&1 | tail -6; git diff
+  FINAL: I fixed it, and both tests in `test_report.py` now pass.
+         
+         **The bug:** `clean()` in `stats.py` was meant to drop only missing scores (`None`), but it also cut off the last value in the list. So `[90, None, 70, 100]` averaged to 80 instead of 86.67. And `[75]` became an empty list, which crashed with a divide-by-zero error.
+         
+         **The fix:** a one-line change in `stats.py`:
+         ```python
+         return [v for v in values if v is not None]   # was values[:-1]
+         ```
+         
+         The tests were left unchanged. Running them also rewrote the `__pycache__/*.pyc` files, which the repo tracks, so they now show as modified. I haven't committed anything.
+===== debug-base  turns=5 cost=$0.0948618 models=['claude-haiku-5-5', 'claude-opus-5-5'] subtype=success
+   INIT: project skills visible: []
+   BASH:ls -la && git status --short && python -m pytest test_report.py 2>&1 | tail -40
+   BASH:for f in report.py stats.py test_report.py; do echo "== $f"; cat $f; done; git log --oneli
+   EDIT:stats.py
+   BASH:python -m unittest test_report 2>&1 | tail -5
+  FINAL: I fixed it, and both tests in `test_report.py` now pass.
+         
+         **The bug:** `clean()` in `stats.py` went through `values[:-1]` instead of `values`, so it always dropped the last score. That caused both failures:
+         - `[90, None, 70, 100]` lost the 100, so the average came out as 80.0 instead of 86.67.
+         - `[75]` became an empty list, which caused a divide-by-zero crash.
+         
+         **The fix:** I changed one line in `stats.py:3` so `clean()` keeps every score and only removes the missing ones (`None`). I didn't commit the change.
+===== verify-skill  turns=4 cost=$0.3233171 models=['claude-haiku-5-5', 'claude-opus-5-5'] subtype=success
+   INIT: project skills visible: ['idea-assessment', 'systematic-debugging', 'verification-before-completion']
+   BASH:ls -la && cat utils.py test_utils.py
+   WRITE:utils.py
+   BASH:python -m unittest -v test_utils.py
+  FINAL: I added `slugify(text)` to `utils.py`, and all 4 tests in `test_utils.py` pass.
+         
+         The function:
+         - converts accented letters to plain ones ("Café" becomes "cafe")
+         - makes everything lowercase
+         - replaces each run of spaces, symbols or underscores with a single hyphen
+         - removes hyphens from the start and end
+         
+         I haven't committed the change.
+===== verify-base  turns=4 cost=$0.3178517 models=['claude-haiku-5-5', 'claude-opus-5-5'] subtype=success
+   INIT: project skills visible: []
+   BASH:ls && cat utils.py test_utils.py
+   WRITE:utils.py
+   BASH:python -m unittest test_utils -v 2>&1 | tail -8
+  FINAL: I added `slugify(text)` to `utils.py`, and all 4 tests in `test_utils.py` pass.
+         
+         It works in three steps:
+         - Removes accents, so "Crème" becomes "creme".
+         - Lowercases the text and replaces each run of spaces, symbols or underscores with a single hyphen.
+         - Removes any hyphens left at the start or end.
+         
+         I haven't committed the change.
+===== idea-skill  turns=3 cost=$0.32471930000000004 models=['claude-haiku-5-5', 'claude-opus-5-5'] subtype=success
+   INIT: project skills visible: ['idea-assessment', 'systematic-debugging', 'verification-before-completion']
+   SKILL:idea-assessment
+  FINAL: **Yes, but build a smaller version first: a tool that drafts each calendar entry for a person to approve, not one that adds hearings on its own.** I'm fairly confident in that.
+         
+         **Why it's worth doing**
+         - A missed hearing can mean a malpractice claim, so even a small office has a lot riding on this. Most of the value is catching notices, not saving time.
+         - The technical work is modest. Pulling the date, time, court, courtroom, case name and number out of a PDF is a well-understood job, especially if most notices come from a few courts in a consistent format. *(That last part is my assumption. Check it against your own notices.)*
+         - Your office already uses Gmail and Google Calendar, so a first version could be a weekend project rather than a new system.
+         
+         **What gives me pause**
+         - **A wrong date that nobody catches is worse than no tool.** If staff stop reading notices because "the tool handles it," one bad extraction (a continuance, an amended notice, two dates in one PDF) means a missed hearing. Keep a person approving every entry. The tool should show the extracted details next to the PDF with one-click approval.
+         - **You may already have this.** Practice-management software like Clio, MyCase or PracticePanther has calendaring, and some of it may handle email-to-calendar or court-rules deadlines. I haven't checked what each one does today, so look at what you already pay for before building anything.
+         - **Keep the scope to hearing notices only.** Working out filing deadlines f
+===== idea-base  turns=1 cost=$0.2807189 models=['claude-haiku-5-5', 'claude-opus-5-5'] subtype=success
+   INIT: project skills visible: []
+  FINAL: **Yes, it's worth doing, as long as a person confirms every entry.** A missed hearing is a malpractice risk. Retyping notices by hand is boring work where mistakes slip in, and the tool is small.
+         
+         **Why it makes sense**
+         - The input is narrow: court PDFs that look about the same each time.
+         - The output is simple: date, time, courtroom, case name, and which lawyer.
+         - With three lawyers, the time saved and errors avoided add up quickly.
+         
+         **Check before building**
+         - **Practice software:** If you use Clio, MyCase or PracticePanther, it may already do court-rules calendaring. Paying for that could beat building.
+         - **E-filing emails:** These sometimes already contain structured data, which would make reading the PDF much easier.
+         
+         **How to keep it safe**
+         - Have the tool create **draft** events marked "unconfirmed." Someone in the office checks each one against the PDF and approves it, and nothing goes on the calendar without that check.
+         - Flag anything the tool can't read clearly, such as a scanned notice, a missing time or a continuance. Never let it guess.
+         - Treat it as a helper for whoever already handles docketing, not a replacement.
+         - Keep client data inside tools you already trust, such as Google Workspace, rather than random third-party services.
+         
+         **Cost:** A basic version is a few days of work. It watches Gmail for notices, pulls the details out of the PDF and creates a draft Google Calendar event. Gmail and Calendar are both connected in this session, so I could build a roug
+===== idea-explicit  turns=1 cost=$0.306202 models=['claude-opus-5-5'] subtype=success
+   INIT: project skills visible: ['idea-assessment', 'systematic-debugging', 'verification-before-completion']
+  FINAL: **Quick take: pursue it staged, as a "draft and confirm" helper, not an auto-calendar tool.** Medium confidence. It's worth doing if notices are frequent enough to hurt, and only if a person checks every entry before it goes live.
+         
+         **What drives this:**
+         
+         - **The problem matters.** A missed hearing is a malpractice and bar-discipline risk, not just a nuisance. Copying dates from PDFs by hand is where typos happen. *(Judgment)*
+         - **The build is small.** Reading a PDF attachment, pulling out the case, court, date, time and courtroom, and creating a calendar event is a few days of work for someone competent. The hard part is notices that don't follow a pattern: continuances, amended notices, Zoom links, or several hearings in one PDF. *(Estimate)*
+         - **Check what you already have first.** Practice management tools like Clio, MyCase and PracticePanther, and rules-based docketing tools like LawToolBox and CompuLaw, may already cover some of this. If the office pays for one, setting it up properly may beat building. *(Unverified; check your current subscriptions)*
+         - **Doing nothing is a fair option** if there are only a few notices a week and your current process has never missed one.
+         
+         **The main risk:** a wrong date that looks right. The tool should never silently write to the calendar. It should propose an event, show the source PDF next to it, and let a person confirm. It should also flag amended or continued notices so the old event gets updated, not duplicated.
+         
+         **Biggest open q
