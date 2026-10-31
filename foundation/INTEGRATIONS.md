@@ -2,16 +2,16 @@
 
 Version: 1.0.0 (incorporated into `main` through PR #2 on the owner's instruction of 2026-10-31, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md); incorporation is not owner adoption of each item, see [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md))
 
-Requirements for the three systems named in [FOUNDATION.md](FOUNDATION.md) "Repositories, Storage, and Connections". GitHub is in use. Dropbox and Supabase are **not connected to any WeaverSkills workflow yet**; this file documents what must be true before they are, and what was observed when they were checked.
+Requirements for the three systems named in [FOUNDATION.md](FOUNDATION.md) "Repositories, Storage, and Connections". GitHub is in use. Dropbox is in use as a storage folder since 2026-10-31 ([decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)). Supabase is **not connected to any WeaverSkills workflow yet**. This file documents requirements and what was observed when each was checked.
 
-Nothing here grants access. Changing access, scopes, keys, or credentials is Tier 2 ([AUTHORIZATION.md](AUTHORIZATION.md) item 5). Creating billable resources is Tier 2 item 6. Writing the Dropbox mirror is Tier 2 item 2.
+Nothing here grants access. Changing access, scopes, keys, or credentials is Tier 2 ([AUTHORIZATION.md](AUTHORIZATION.md) item 5). Creating billable resources is Tier 2 item 6. Adding new files or version folders to the Dropbox AI skills folder is Tier 1 under decision 0005; overwriting, moving, or deleting there is Tier 2 item 4.
 
 ## Summary
 
 | System | Role | Stage | State on 2026-10-31 |
 |---|---|---|---|
 | GitHub `mountainjusticelaw-spec/WeaverSkills` | Authoritative source | 1 (now) | In use. Private. CI runs validator and tests on PRs. |
-| Dropbox | Published mirror of releases | 2 (first release) | Connector reachable from a Claude session; target folder **not verified** (see below). |
+| Dropbox | Storage and reference resource (decision 0005) | 2 (begun 2026-10-31) | Folder verified; three skill versions and their records stored and byte-verified (see below). |
 | Supabase | Searchable index and operational records | 3 (on recorded trigger) | Connector reachable; **no WeaverSkills project exists**. |
 
 ## GitHub (Stage 1, in use)
@@ -20,9 +20,28 @@ Nothing here grants access. Changing access, scopes, keys, or credentials is Tie
 - **Access needed:** read/write to this one repository for agents doing Tier 1 work (branches, commits, PRs). Agents never need admin, settings, or other repositories.
 - **CI:** [`.github/workflows/validate.yml`](../.github/workflows/validate.yml) runs on every PR and on pushes to `main`.
 - **Recommended owner settings (Tier 2, owner action):** protect `main` (require PR and passing `validate` check; no force-push). This makes "never commit to main" enforceable rather than a convention.
-- **Releases (Stage 2):** tag `<skill-name>/v<semver>` on `main` only, per FOUNDATION "Releases".
+- **Releases (optional):** tag `<skill-name>/v<semver>`, per FOUNDATION "Releases". Not required for Dropbox storage (decision 0005). Cloud sessions may be unable to push tags (observed 2026-10-31: HTTP 403 from the session's git access policy); the owner can create a tag in GitHub instead.
 
-## Dropbox (Stage 2: published mirror)
+## Dropbox (Stage 2: storage folder)
+
+### Current state (2026-10-31)
+
+- **Location (verified):** `/00_WeaverLawOS/05_WorkSpace/01_George Weaver Jr/04_Projects/AI skills`, created by ChatGPT on the owner's instruction (not by this session). A fresh non-recursive listing showed 12 empty category folders and no files.
+- **Role:** storage and potential intelligence resource, not publication ([decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)).
+- **Layout and rules:** each version in its own `<category>/<skill>/<skill>@<version>/` folder, never overwritten; `RECORDS/` beside it holds the stage, provenance, license, dependencies, evidence, and SHA-256 per file; `WEAVERSKILLS-INDEX.md` at the top lists what is stored. List the target before writing. Label each item's stage (candidate, draft, structurally checked, evaluated).
+- **Stored:**
+
+  | Path under `AI skills/` | Source revision | Stage |
+  |---|---|---|
+  | `consulting/idea-assessment/idea-assessment@0.3.0/` | `f3863de2f10fd94dc889ffb10b8f28c1cca8a1ae` (PR #4 branch) | structurally checked; behavioral effectiveness not established; destination-host installation not verified |
+  | `engineering/verification-before-completion/verification-before-completion@0.1.0/` | `885b53747992622e32a119d3c7fe58d9487e7ed8` (`main`) | same |
+  | `engineering/systematic-debugging/systematic-debugging@0.1.0/` | `885b53747992622e32a119d3c7fe58d9487e7ed8` (`main`) | same |
+  | `consulting/idea-assessment/RECORDS/pilot-2026-10-31-three-skills.md` | `f3863de` copy of `knowledge/pilots/2026-10-31-three-skills/README.md` | pilot evidence (builder judge; not an evaluation) |
+
+- **Verification:** all 36 stored files match the source bundle (Dropbox `content_hash` equals the locally computed hash; sizes equal). Details in decision 0005.
+- **Tooling:** written through the Dropbox connector's text-file tool, which keeps no file permissions; a script's executable bit must be restored after copying out (none of the stored scripts is executable in git). A repository script that builds storage bundles is BACKLOG B-009; indexing is B-046.
+
+### Earlier checks (history)
 
 ### What was observed (2026-10-31, Claude session, read-only)
 
@@ -41,9 +60,11 @@ Method: Dropbox connector `who_am_i`, title-only searches for "skills" and "AI" 
 
 **Third check (2026-10-31, after the owner instructed publication):** title-only folder search for "skills" across the account. Results unchanged: under `00_WeaverLawOS` only the law-office skill-update registers match; the skill-named folders elsewhere (the owner's personal folder, a `WeaverLawOS-clean` copy, an admin portal standards folder) are outside the named destination and were not opened or written. Nothing was written to Dropbox.
 
-**Conclusion:** the "existing AI skills folder" named in the instructions was not found. **Open question for the owner:** which folder is it? Options: (a) a folder not matched by these searches, (b) one of the empty AI folders above, (c) a new folder the owner names. Per FOUNDATION, no competing folder will be created; the answer gets recorded as a decision before Stage 2.
+**Conclusion at the time:** the "existing AI skills folder" was not found, and no competing folder was created. **Resolved** the same day: the owner had ChatGPT create the folder and named it (decision 0005).
 
-### Requirements before first publish
+### Original publication requirements (superseded in part by decision 0005)
+
+Kept for history. Items 1, 3 (layout, now with `RECORDS/` instead of `CURRENT.md`), 5, and 6 still apply. Item 4 (publish only from a release tag) and the Tier 2 approval for each write in item 2 no longer apply to storage.
 
 1. Owner confirms the exact folder path; record it in `decisions/`.
 2. Access scope: write access limited to that folder if the platform allows; otherwise the publishing agent writes only there and each publish is Tier 2 approved.

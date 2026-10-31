@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-10-31. PR #3 merged into PR #2's branch and PR #2 merged into `main` on the owner's instruction ([decision 0004](decisions/0004-merge-to-main-is-incorporation.md)); incorporation is not adoption of proposed policies ([decision 0003](decisions/0003-owner-decisions-versus-incorporation.md)). Three-skill pilot recorded the same day ([knowledge/pilots/2026-10-31-three-skills](knowledge/pilots/2026-10-31-three-skills/README.md)); Dropbox publication blocked on the destination folder (B-002).
+Last updated: 2026-10-31. PR #3 merged into PR #2's branch and PR #2 merged into `main` on the owner's instruction ([decision 0004](decisions/0004-merge-to-main-is-incorporation.md)); incorporation is not adoption of proposed policies ([decision 0003](decisions/0003-owner-decisions-versus-incorporation.md)). Three-skill pilot recorded the same day ([knowledge/pilots/2026-10-31-three-skills](knowledge/pilots/2026-10-31-three-skills/README.md)); Same day: idea-assessment 0.3.0 repairs the pilot's unlabeled-assumption failure (B-042), and the Dropbox AI skills folder was verified and adopted as storage (decision 0005), holding three skill versions with records.
 
 ## In place
 
@@ -9,7 +9,7 @@ Last updated: 2026-10-31. PR #3 merged into PR #2's branch and PR #2 merged into
 | Foundation | `foundation/` FOUNDATION 1.1.0, AUTHORIZATION 1.0.0, EVALUATION 1.1.0, OPERATING, CAPABILITIES, INTEGRATIONS incorporated on `main`. Owner decisions versus implemented conventions, proposals, and open questions: [decisions/0003](decisions/0003-owner-decisions-versus-incorporation.md) |
 | Entry points | `CLAUDE.md` (imports foundation) and `AGENTS.md` (directs Codex to the same files) |
 | Tooling | On `main`: `scripts/validate.py` (catalog, frontmatter via safe YAML with duplicate-key and type checks, links, git-aware secret scan, upstream provenance hashes and local-change records, declared changes, license presence, full package inventory with caches and installs prohibited, portability rule for imported packages, machine-checkable evaluation evidence in `evals/results.json` tied to catalog version and an evaluation fingerprint covering package content and case definitions), `scripts/upstream.py` (pinned retrieval, upstream-to-local diff, `record-local`), 52 unit tests including an isolated-copy boundary test. CI on every PR |
-| Skill catalog | **29 packages**: 7 firm originals, 22 upstream (14 adapted, 8 unchanged). All structurally checked; none evaluated or installed. Imported packages carry portable spending, disclosure, and authority boundaries where they run paid or outward actions. Per-package evidence: [skills/VERIFICATION.md](skills/VERIFICATION.md) |
+| Skill catalog | **29 packages**: 7 firm originals, 22 upstream (14 adapted, 8 unchanged). All structurally checked; none evaluated or installed (three have stored copies in Dropbox, which is not installation). Imported packages carry portable spending, disclosure, and authority boundaries where they run paid or outward actions. Per-package evidence: [skills/VERIFICATION.md](skills/VERIFICATION.md) |
 | Loading | [skills/LOADING.md](skills/LOADING.md): Claude Code and Codex instructions verified against current docs; Claude Code discovery observed in a scratch project (flat layout discovered, category layout not) |
 | Candidates | [sources/candidates.md](sources/candidates.md): 52 deduplicated skill candidates with dispositions; [sources/tools.md](sources/tools.md): 9 executable tools, none installed |
 | Research inputs | [sources/inputs/2026-10-31-research/](sources/inputs/2026-10-31-research/README.md) with hashes and contradictions |
@@ -38,12 +38,12 @@ Last updated: 2026-10-31. PR #3 merged into PR #2's branch and PR #2 merged into
 | System | State |
 |---|---|
 | GitHub | In use (Stage 1) |
-| Dropbox | Not in use. No "AI skills" folder exists under `00_WeaverLawOS` (checked three times on 2026-10-31, the last after the owner's instruction to publish; the only projects area, `05_WorkSpace/01_George Weaver Jr/04_Projects`, has none). Nothing written and no release tag created: publication waits for the owner to name the destination (B-002) |
+| Dropbox | Storage folder in use (decision 0005): `/00_WeaverLawOS/05_WorkSpace/01_George Weaver Jr/04_Projects/AI skills`. Stored and byte-verified: idea-assessment@0.3.0, verification-before-completion@0.1.0, systematic-debugging@0.1.0, each with records, plus the pilot record. Storage is not publication or installation. No release tags exist |
 | Supabase | Not in use; no implementation dependency arose (Stage 3, on trigger) |
 
 ## Known issues
 
-- Cloud environment setup script fails at session start with "Start this session with the WeaverSkills repository selected" (B-004; seen again 2026-10-31).
+- Cloud environment setup script fails at session start with "Start this session with the WeaverSkills repository selected" (B-004; seen again 2026-10-31). A tested replacement is in `scripts/cloud-environment-setup.sh`; the owner pastes it into the environment settings.
 - `main` is not branch-protected (B-005).
 - `claude plugin validate` (Claude Code 2.1.316) does not check skill packages; do not use it as evidence.
 

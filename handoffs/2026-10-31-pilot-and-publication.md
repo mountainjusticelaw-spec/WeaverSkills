@@ -1,6 +1,6 @@
 # Handoff — Final check, merge, three-skill pilot, Dropbox publication
 
-- **Status:** open (waiting on the owner for the Dropbox destination)
+- **Status:** closed (2026-10-31: resumed by the same Claude session at `b402410` after the owner named the Dropbox folder and clarified that it is storage; see Outcome)
 - **From → to:** Claude cloud session → owner (Dropbox folder), then a later Claude or Codex session (publication, B-042, B-043, B-003)
 - **Date:** 2026-10-31
 
@@ -62,3 +62,12 @@ After the owner answers: a decision record with the verified Dropbox path; relea
 ## Applicable authorization
 
 The owner's 2026-10-31 brief named the merges (done) and Dropbox publication of selected versions after verifying the existing folder (not done, because the precondition failed). Release tags are part of that publication and were held so they are not created for a release that cannot be published. Creating a new Dropbox folder was not authorized. Model usage: nine headless pilot runs reporting about $2.81 in total `total_cost_usd`.
+
+## Outcome (2026-10-31, same session)
+
+- The owner named `/00_WeaverLawOS/05_WorkSpace/01_George Weaver Jr/04_Projects/AI skills` (created by ChatGPT) and clarified that it is a storage and reference resource, not publication; no tags or completed evaluation are needed to store ([decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)).
+- B-042 repaired first: idea-assessment 0.3.0 at `f3863de2f10fd94dc889ffb10b8f28c1cca8a1ae` (regression case E6 added; not run; no model calls). The pilot record is unchanged apart from a note that it describes 0.2.0.
+- Stored and byte-verified: idea-assessment@0.3.0, verification-before-completion@0.1.0, systematic-debugging@0.1.0, their records, the pilot record, and an index (36 files). Details and verification in decision 0005 and INTEGRATIONS.md.
+- Tags: none on GitHub. A tag push was refused by the session's git access policy (HTTP 403); the local tags were deleted after the owner's clarification.
+- Setup script (B-004): the existing script could not be read from this session; a tested replacement is in `scripts/cloud-environment-setup.sh` for the owner to paste into the environment settings.
+- Follow-up stays open: the harder debugging and verification pilot (B-043), evaluations (B-003), storing the remaining packages and research (B-045), indexing (B-046).
