@@ -37,6 +37,8 @@ Method: Dropbox connector `who_am_i`, title-only searches for "skills" and "AI" 
 - **Verified:** the owner's projects area `/00_WeaverLawOS/05_WorkSpace/01_George Weaver Jr/04_Projects` exists and holds one unrelated project folder; no AI skills folder.
 - **Observed, not read:** law-office practice folders contain `08_PROPOSED_SKILL_UPDATES` registers. These belong to the law-office engagement. They may become a feedback channel (FOUNDATION "Shared Skill Access") but were not imported.
 
+**Re-check (2026-10-31, later the same day):** title-only folder searches for "skill" and "projects" across the account. Under `00_WeaverLawOS` the only projects area is `05_WorkSpace/01_George Weaver Jr/04_Projects` (one unrelated project folder, no skills folder); the only skill-named folders there are law-office `08_PROPOSED_SKILL_UPDATES` and `09_VERIFIED_SKILL_UPDATES` registers. Skill-named folders exist elsewhere in the account (outside `00_WeaverLawOS`, for example under the owner's personal folder and an admin portal); they are not the named destination and were not opened. Client matter folders that matched the search terms were not opened or recorded.
+
 **Conclusion:** the "existing AI skills folder" named in the instructions was not found. **Open question for the owner:** which folder is it? Options: (a) a folder not matched by these searches, (b) one of the empty AI folders above, (c) a new folder the owner names. Per FOUNDATION, no competing folder will be created; the answer gets recorded as a decision before Stage 2.
 
 ### Requirements before first publish

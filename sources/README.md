@@ -1,12 +1,14 @@
 # Sources: candidates, upstream records, and license policy
 
-This folder holds the Skill Division's research records about **skills that are not in the catalog**. It keeps candidates separate from packages we actually hold.
+This folder holds the Skill Division's research records. It keeps candidates separate from packages we actually hold: the register lists every candidate with its disposition, and only those marked **imported** are packages in `skills/` with a catalog entry.
 
 | Record | What it is | What it is not |
 |---|---|---|
-| [`candidates.md`](candidates.md) | Register of skills identified as possibly useful, each pinned to an exact source path and revision, with license and conflicts noted | Not adopted. Not retrieved. Not a recommendation to install. |
+| [`candidates.md`](candidates.md) | Deduplicated register of every skill candidate, pinned to an exact source path and revision, with reported versus verified revision and license, and a disposition (imported, deferred, unavailable, unsuitable, redundant) | Not a recommendation to install. Non-imported entries are not adopted. |
 | [`upstream/`](upstream/) | One record per upstream repository: revision examined, license layout, structure, how it was examined | Not an inspection of every skill in it |
 | [`/catalog.json`](../catalog.json) | Skills that exist as packages in this repository's `skills/` folder | Not a wish list |
+| [`tools.md`](tools.md) | Executable tools and MCP servers named in research | Not installed or connected |
+| [`inputs/`](inputs/) | Research inputs as supplied, with hashes | Not adopted requirements |
 
 ## Pipeline
 
@@ -18,8 +20,8 @@ identified ──► examined ──► retrieved ──► inspected ──► 
 
 - **identified**: we know where it is (exact repository path) and which revision we looked at.
 - **examined**: someone read its SKILL.md and listed its files, license, dependencies, and conflicts, but did not read every file. This is the most a quick survey reaches. It is **not** the EVALUATION.md `inspected` status.
-- **retrieved** and beyond: the package is copied into `skills/<category>/<name>/` with a catalog entry carrying `source.url`, `source.revision`, `source.license`. From here the EVALUATION.md ladder governs, starting with an `INSPECTION.md` from [the template](../templates/upstream/INSPECTION.md).
-- **rejected**: not suitable; the reason stays in the register so nobody repeats the work.
+- **retrieved** and beyond: the package is copied into `skills/<category>/<name>/` with `scripts/upstream.py retrieve` (which writes `UPSTREAM.json`) and a catalog entry carrying `source.url`, `source.revision`, `source.license`, `source.path`, and `source.modified`. From here the EVALUATION.md ladder governs, starting with an `INSPECTION.md` from [the template](../templates/upstream/INSPECTION.md).
+- **deferred, unavailable, unsuitable, redundant**: not imported; the reason stays in the register so nobody repeats the work.
 
 Retrieval is a Tier 1 action (it happens on a branch). Installing into any consuming project is Tier 2.
 

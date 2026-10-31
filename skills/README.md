@@ -10,5 +10,15 @@ Categories are lowercase, hyphenated, and may evolve. Current categories:
 | `research` | Research and evidence handling |
 | `operations` | How the firm runs: handoffs, learning |
 | `skill-engineering` | Finding, building, and improving skills |
+| `engineering` | Verification, debugging, TDD, code review, test strategy, performance |
+| `security` | Secure building and security audits |
+| `architecture` | System and interface design, decision records |
+| `data` | SQL, migrations, deprecations |
+| `web` | Accessibility, web performance, visual design |
+| `reliability` | Observability and incident response |
+| `integrations` | MCP servers and tool integrations |
+| `ai-engineering` | LLM and prompt evaluation |
+
+Packages from upstream sources keep their upstream files, license, and identity, plus `UPSTREAM.json` (provenance and hashes), `INSPECTION.md`, and, if changed, `CHANGES.md`. Installing: [LOADING.md](LOADING.md). Status evidence: [VERIFICATION.md](VERIFICATION.md).
 
 Start new skills from `templates/skill/`. Skills retrieved from upstream also need the records in `templates/upstream/`. Keep each package self-contained (links stay inside the skill folder) so it still works when published.

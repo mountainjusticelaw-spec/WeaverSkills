@@ -1,6 +1,6 @@
 # Handoff — Foundation setup and first skills
 
-- **Status:** open
+- **Status:** closed (2026-10-31: resumed by the same Claude session for the researched-skills import; superseded by handoffs/2026-10-31-researched-skills-import.md)
 - **From → to:** Claude cloud session → owner (review), then ChatGPT/Codex or a later Claude session (evaluation)
 - **Date:** 2026-10-31
 

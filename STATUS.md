@@ -1,44 +1,51 @@
 # Implementation status
 
-Last updated: 2026-10-31 (foundation-setup branch `claude/weaverskills-foundation-byneh5`; not yet merged)
+Last updated: 2026-10-31 (branch `claude/weaverskills-foundation-byneh5`, draft PR #2; not merged)
 
 ## In place
 
 | Area | State |
 |---|---|
-| Foundation | `foundation/` FOUNDATION 1.1.0, AUTHORIZATION, EVALUATION (effective on `main`); OPERATING, CAPABILITIES, INTEGRATIONS (proposed in this PR) |
+| Foundation | `foundation/` FOUNDATION 1.1.0, AUTHORIZATION, EVALUATION (effective on `main`); OPERATING, CAPABILITIES, INTEGRATIONS (proposed in PR #2) |
 | Entry points | `CLAUDE.md` (imports foundation) and `AGENTS.md` (directs Codex to the same files) |
-| Validator and CI | `scripts/validate.py` with 21 unit tests; GitHub Actions runs both on every PR |
-| Records | Templates for skills, upstream inspection and adaptation, engagements, handoffs, decisions, lessons |
-| Skill catalog | 7 firm-built skills, all **structurally-checked**; none evaluated or installed |
-| Candidates | 14 upstream candidates in `sources/candidates.md`, at most "examined"; none retrieved |
+| Tooling | `scripts/validate.py` (catalog, frontmatter, links, secrets, upstream provenance hashes, declared changes, license presence); `scripts/upstream.py` (pinned retrieval and upstream-to-local diff); 29 unit tests; CI on every PR |
+| Skill catalog | **29 packages**: 7 firm originals, 22 upstream (14 adapted, 8 unchanged). All structurally checked; none evaluated or installed. Per-package evidence: [skills/VERIFICATION.md](skills/VERIFICATION.md) |
+| Loading | [skills/LOADING.md](skills/LOADING.md): Claude Code and Codex instructions verified against current docs; Claude Code discovery observed in a scratch project (flat layout discovered, category layout not) |
+| Candidates | [sources/candidates.md](sources/candidates.md): 52 deduplicated skill candidates with dispositions; [sources/tools.md](sources/tools.md): 9 executable tools, none installed |
+| Research inputs | [sources/inputs/2026-10-31-research/](sources/inputs/2026-10-31-research/README.md) with hashes and contradictions |
 | Knowledge | 2 lessons in `knowledge/lessons/` |
 
-## Skills
+## Skills by category
 
-| Skill | Category | Status | Eval cases written | Eval runs |
-|---|---|---|---|---|
-| idea-assessment | consulting | structurally-checked | yes | none |
-| opportunity-development | consulting | structurally-checked | yes | none |
-| research-evidence-assessment | research | structurally-checked | yes | none |
-| engagement-handoff | operations | structurally-checked | yes | none |
-| institutional-learning | operations | structurally-checked | yes | none |
-| skill-discovery-assessment | skill-engineering | structurally-checked | yes | none |
-| skill-creation-improvement | skill-engineering | structurally-checked | yes | none |
+| Category | Skills |
+|---|---|
+| consulting | idea-assessment, opportunity-development |
+| research | research-evidence-assessment |
+| operations | engagement-handoff, institutional-learning |
+| skill-engineering | skill-discovery-assessment, skill-creation-improvement |
+| engineering | verification-before-completion, systematic-debugging, test-driven-development, two-axis-code-review, testing-strategy, performance-optimization |
+| security | security-and-hardening, security-audit |
+| architecture | architecture-designer, api-and-interface-design, documentation-and-adrs |
+| data | sql-pro, greenfield-migration, deprecation-and-migration |
+| web | accessibility, core-web-vitals, performance, frontend-design |
+| reliability | observability-and-instrumentation, incident-response |
+| integrations | mcp-builder |
+| ai-engineering | promptfoo-evals |
 
 ## Integrations
 
 | System | State |
 |---|---|
 | GitHub | In use (Stage 1) |
-| Dropbox | Not in use. Target "AI skills folder" not found; owner to confirm path (BACKLOG B-002) |
-| Supabase | Not in use. No WeaverSkills project exists (Stage 3, on trigger) |
+| Dropbox | Not in use. No "AI skills" folder exists under `00_WeaverLawOS` (re-checked 2026-10-31; the only projects area, `05_WorkSpace/01_George Weaver Jr/04_Projects`, has none). Nothing written. Publication also needs a release tag and Tier 2 approval (B-002) |
+| Supabase | Not in use; no implementation dependency arose (Stage 3, on trigger) |
 
 ## Known issues
 
-- The cloud environment setup script for Claude sessions exits with an error ("Start this session with the WeaverSkills repository selected") even when the repository is present; owner to fix in environment settings (B-004).
+- Cloud environment setup script fails at session start (B-004).
 - `main` is not branch-protected (B-005).
+- `claude plugin validate` (Claude Code 2.1.316) does not check skill packages; do not use it as evidence.
 
 ## Next milestone
 
-**First evaluated skills:** run the evaluation cases for the seven skills on at least one named platform and model with a judge who did not build them, record results, and move passing skills to `evaluated` (B-003).
+**First evaluated skills:** run evaluation cases for the highest-use packages (verification-before-completion, systematic-debugging, test-driven-development, two-axis-code-review, security-and-hardening, idea-assessment) on a named platform and model with a judge who did not build or adapt them, record results, and move passing skills to `evaluated` (B-003).

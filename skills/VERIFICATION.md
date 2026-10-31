@@ -1,0 +1,54 @@
+# Skill verification record
+
+Per-package status evidence as of 2026-10-31 (branch `claude/weaverskills-foundation-byneh5`). The four dimensions are separate claims; each needs its own evidence.
+
+| Dimension | Meaning | Evidence used here |
+|---|---|---|
+| **Packaged** | Every required package file is present | `scripts/validate.py`: SKILL.md present; upstream packages carry UPSTREAM.json, every retrieved file's SHA-256 matches or the change is declared and named in CHANGES.md, license file present; all relative links resolve |
+| **Structurally checked** | Package and repository checks pass | `scripts/validate.py` (frontmatter per the Agent Skills spec, name equals folder, catalog consistency, evidence paths, secret scan) and its 29 unit tests; CI `validate` on every push; script syntax checks below |
+| **Host discovery (scratch)** | A host lists the skill when the package is placed where it scans | Claude Code 2.1.316 listed all 29 skills from flat copies in a scratch project; category-nested copies were not discovered ([LOADING.md](LOADING.md)). Codex not tested |
+| **Evaluated** | Behavior cases were run and results recorded | None. Cases are written in each `evals/cases.md`; no run recorded |
+| **Installed** | An exact version is loaded into a named consuming project and discovery confirmed there | None. Installation is Tier 2 |
+
+Inspection: every upstream package was read in full by an inspector before adaptation (coverage in each `INSPECTION.md`). Inspectors were separate agents from the lead except for `performance-optimization`, which the lead both inspected and adapted. None of this is behavioral evidence.
+
+| Skill | Category | Version | Origin | Packaged | Structurally checked | Claude Code discovery (scratch) | Eval cases | Evaluated / installed | Script checks |
+|---|---|---|---|---|---|---|---|---|---|
+| `idea-assessment` | consulting | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `opportunity-development` | consulting | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `research-evidence-assessment` | research | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `engagement-handoff` | operations | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `institutional-learning` | operations | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `skill-discovery-assessment` | skill-engineering | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `skill-creation-improvement` | skill-engineering | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `security-audit` | security | 0.1.0 | cloudflare/security-audit-skill @ `c1c8a8c` (adapted) | yes | yes | yes | written, not run (yes) | no | 2 validators + 2 test files: `node --check` ok; supplied tests **65/65 pass** (Node 22.23.4, scratch copy) |
+| `verification-before-completion` | engineering | 0.1.0 | obra/superpowers @ `2ce8aa1` | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `systematic-debugging` | engineering | 0.1.0 | obra/superpowers @ `2ce8aa1` (adapted) | yes | yes | yes | written, not run (yes) | no | `find-polluter.sh`: `bash -n` ok (not run) |
+| `test-driven-development` | engineering | 0.1.0 | obra/superpowers @ `2ce8aa1` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `accessibility` | web | 0.1.0 | addyosmani/web-quality-skills @ `afa8da9` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `core-web-vitals` | web | 0.1.0 | addyosmani/web-quality-skills @ `afa8da9` | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `performance` | web | 0.1.0 | addyosmani/web-quality-skills @ `afa8da9` | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `frontend-design` | web | 0.1.0 | anthropics/skills @ `ca45fc4` | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `mcp-builder` | integrations | 0.1.0 | anthropics/skills @ `ca45fc4` (adapted) | yes | yes | yes | written, not run (yes) | no | `connections.py`, `evaluation.py`: Python AST parse ok (not run) |
+| `architecture-designer` | architecture | 0.1.0 | Jeffallan/claude-skills @ `078a25c` | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `sql-pro` | data | 0.1.0 | Jeffallan/claude-skills @ `078a25c` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `greenfield-migration` | data | 0.1.0 | bikundo/greenfield-migration-skill @ `cf89717` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `two-axis-code-review` | engineering | 0.1.0 | mattpocock/skills @ `4ae2317` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `testing-strategy` | engineering | 0.1.0 | anthropics/knowledge-work-plugins @ `2574e29` | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `incident-response` | reliability | 0.1.0 | anthropics/knowledge-work-plugins @ `2574e29` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `promptfoo-evals` | ai-engineering | 0.1.0 | promptfoo/promptfoo @ `5582f34` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `security-and-hardening` | security | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `api-and-interface-design` | architecture | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `documentation-and-adrs` | architecture | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `observability-and-instrumentation` | reliability | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `deprecation-and-migration` | data | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `performance-optimization` | engineering | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+
+Column "Evaluated / installed" reads "no" for both in every row.
+
+## Not checked
+
+- Behavior of any skill (no evaluation runs).
+- Codex discovery and invocation.
+- Explicit invocation in Claude Code.
+- Running any package script other than security-audit's supplied tests.

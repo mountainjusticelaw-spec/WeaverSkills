@@ -17,7 +17,7 @@ It is independent of any one client, industry, architecture, or technology stack
 
 Each capability lists what the firm does, typical deliverables, the skills that support it, and gaps. A capability without a skill is still offered: the foundation's general method applies. Skills make recurring work more consistent; they are not a precondition for doing the work.
 
-Skill status comes from [`catalog.json`](../catalog.json) and means exactly what [EVALUATION.md](EVALUATION.md) says. As of this version, **no skill is evaluated or installed**.
+Skill status comes from [`catalog.json`](../catalog.json) and means exactly what [EVALUATION.md](EVALUATION.md) says. As of 2026-10-31, 29 packages are structurally checked; **no skill is evaluated or installed**. Per-package evidence: [skills/VERIFICATION.md](../skills/VERIFICATION.md).
 
 ## Service lines
 
@@ -37,21 +37,21 @@ Skill status comes from [`catalog.json`](../catalog.json) and means exactly what
 | Opportunity development | Generate and shape options, staged paths, experiments | Option set, staged plan, experiment plan | `opportunity-development` (drafted) | Evaluate skill |
 | Research and evidence | Plan research, grade sources and claims, synthesize | Findings with evidence labels, source list, open questions | `research-evidence-assessment` (drafted) | Connector-specific research guides |
 | Strategy and product | Business/technology strategy, requirements, roadmaps | Strategy brief, requirements spec, roadmap | none yet | Requirements-engineering skill candidate |
-| UX and accessibility | Interface design, accessibility review | Wireframes, accessibility findings | none yet | Candidate research |
-| Architecture and design | System design, tradeoffs, buy/build/integrate | Architecture decision records, diagrams | none yet | Architecture-review skill candidate |
-| Software development | Build, integrate, debug | Working code with tests, PRs | none yet | Debugging and TDD candidates under inspection (see [sources](../sources/candidates.md)) |
-| Data | Data architecture, migration, reconciliation | Data models, migration plans, reconciliation reports | none yet | Candidate research |
-| Security and privacy | Identity, access control, privacy, secrets handling | Threat notes, access reviews | none yet | Candidate research |
-| Cloud and reliability | Infrastructure, deployment, monitoring | Deployment plans, runbooks | none yet | Candidate research |
-| AI applications | Retrieval, agents, orchestration, evaluation | Agent designs, eval suites | `skill-creation-improvement` (partial) | MCP-server building candidate under inspection |
-| Testing and review | Independent technical review, test strategy | Review findings classified per FOUNDATION | none yet | Review skill (requirements-first) |
+| UX and accessibility | Interface design, accessibility review | Wireframes, accessibility findings | `frontend-design`, `accessibility` | Evaluate; no compliance guarantees |
+| Architecture and design | System design, tradeoffs, buy/build/integrate | Architecture decision records, diagrams | `architecture-designer`, `api-and-interface-design`, `documentation-and-adrs` | Evaluate |
+| Software development | Build, integrate, debug | Working code with tests, PRs | `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `performance-optimization`, `web/*` | Evaluate |
+| Data | Data architecture, migration, reconciliation | Data models, migration plans, reconciliation reports | `sql-pro`, `greenfield-migration`, `deprecation-and-migration` | Zero-downtime migration proposal (B-028) |
+| Security and privacy | Identity, access control, privacy, secrets handling | Threat notes, access reviews, audit reports | `security-and-hardening`, `security-audit` (source-only; sandboxed execution unavailable) | Auth verification proposal (B-024) |
+| Cloud and reliability | Infrastructure, deployment, monitoring | Deployment plans, runbooks, postmortems | `observability-and-instrumentation`, `incident-response` | IaC safety and disaster recovery proposals (B-025, B-026) |
+| AI applications | Retrieval, agents, orchestration, evaluation | Agent designs, MCP servers, eval suites | `mcp-builder`, `promptfoo-evals`, `skill-creation-improvement` | RAG proposal (B-027) |
+| Testing and review | Technical review, test strategy | Review findings classified per FOUNDATION | `two-axis-code-review`, `testing-strategy` | Sub-agent review is not independent verification |
 | Documentation and support | Docs, training, maintenance | Guides, runbooks, training material | none yet | Candidate research |
 | Engagement continuity | Handoffs, resumption, cross-platform work | Handoff records, status updates | `engagement-handoff` (drafted) | Evaluate skill |
 | Institutional knowledge | Capture and reuse lessons, decisions, outcomes | Lesson records, decision records | `institutional-learning` (drafted) | Evaluate skill |
 | Skill discovery | Find and inspect existing skills individually | Candidate register entries, inspection records | `skill-discovery-assessment` (drafted) | Evaluate skill |
 | Skill engineering | Build, adapt, improve, evaluate skills | Skill packages, eval cases and results, releases | `skill-creation-improvement` (drafted) | Release packaging script |
 
-"Drafted" above is shorthand for "not yet evaluated"; the catalog records the exact status of each skill.
+"Drafted" above is shorthand for "not yet evaluated"; the catalog records the exact status of each skill. Capabilities list skills that support the work; none is a precondition for doing it.
 
 ## Engagement types the firm serves
 

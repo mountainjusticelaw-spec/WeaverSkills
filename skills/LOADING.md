@@ -17,7 +17,7 @@ Sources read on 2026-10-31:
 |---|---|---|
 | Project directory | `.claude/skills/<skill-name>/SKILL.md`; also `.claude/skills/` in parent directories up to the repository root | `.agents/skills/<skill-name>/SKILL.md`, in every directory from the working directory up to the repository root |
 | User-wide directory | `~/.claude/skills/<skill-name>/` (all projects on that machine; not cloud sessions) | `$HOME/.agents/skills/` (admin: `/etc/codex/skills`) |
-| Category layer (`skills/<category>/<name>/`) | Not documented; every documented path puts the skill folder directly under `skills/` | Not documented |
+| Category layer (`skills/<category>/<name>/`) | Not documented; **observed not discovered** (see below) | Not documented |
 | Symlinked skill folder | Supported ("can be a symlink to a directory elsewhere on disk") | Supported ("follows the symlink target") |
 | Supporting files | Loaded on demand through relative links; `${CLAUDE_SKILL_DIR}` gives the skill's folder | `scripts/`, `references/`, `assets/`, `agents/openai.yaml` beside `SKILL.md` |
 | Frontmatter | Recognises spec fields plus extensions (`argument-hint`, `disable-model-invocation`, `user-invocable`, `allowed-tools`, `context`, `paths`, and others); ignores unknown fields | Requires `name` and `description`; other fields not documented. Invocation policy goes in `agents/openai.yaml` |
@@ -54,7 +54,7 @@ Always install **flat** (`<skills-dir>/<skill-name>/`). Do not point a host at t
 
 ### Confirm discovery (required before recording `installed`)
 
-- Claude Code: run `/skills` (or ask which skills are available) and confirm the name appears; `claude plugin validate .claude/skills` checks frontmatter (documented for Claude Code 2.1.233 and later).
+- Claude Code: run `/skills` (or ask which skills are available) and confirm the name appears. Do not rely on `claude plugin validate` for skills: in our test it reported success while checking zero skills (see below).
 - Codex: run `/skills` or type `$` and confirm the name appears.
 
 Record in the catalog entry: project, skill version, release tag, host, date, and how discovery was confirmed.
@@ -86,7 +86,20 @@ Replace the installed folder with the folder from the new release tag (or delete
 - Some packages carry Codex metadata in `agents/openai.yaml` (for example `code-review`, `promptfoo-evals`); Claude Code ignores it.
 - Packages whose method assumes subagents, a browser, MCP servers, or a sandbox say so in `INSPECTION.md` and state the fallback.
 
+## Observed host behavior (2026-10-31, Claude Code 2.1.316)
+
+Run in throwaway scratch projects, not in any consuming project; nothing was installed anywhere else.
+
+| Test | Result |
+|---|---|
+| All 29 packages copied **flat** to a scratch project's `.claude/skills/<name>/`; headless `claude -p` asked to list project skills without using tools | All 29 names listed, matching `catalog.json` |
+| Two packages copied under a **category** layer (`.claude/skills/engineering/systematic-debugging/`, `.claude/skills/data/sql-pro/`), nothing flat | No project skills discovered ("NONE") |
+| `claude plugin validate` on `.claude/skills`, on the project root, and on a scratch plugin wrapping the skills | Exit 0 with zero components checked; a copy with deliberately broken frontmatter also passed. Provides no evidence about skill packages |
+
+The discovery listing is the model's report of the skills presented to it, from one run per test (about $0.28 each). It shows the host found the packages; it does not show any skill behaves well (that is evaluation).
+
 ## Not yet verified
 
-- No skill from this repository has been installed or discovery-tested in a consuming project, in either host. The commands above follow the documentation; the first real installation should confirm them and update this guide.
-- Codex was not available in the environment where this guide was written; its behavior is from documentation only.
+- No skill has been installed in a consuming project, in either host.
+- Codex was not available in this environment; its behavior here is from documentation only.
+- Explicit invocation (`/name`, `$name`) was not exercised.

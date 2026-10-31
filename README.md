@@ -24,14 +24,16 @@ skills/<category>/<skill>/
   references/        Supporting reference material (optional)
   scripts/           Executable helpers (optional)
   evals/             cases.md and results.md (required for "evaluated")
-sources/             Skill candidates (not yet retrieved), upstream records, license policy
+skills/LOADING.md    How to install selected skills into Claude Code or Codex (flat, per project)
+skills/VERIFICATION.md  Per-package status evidence
+sources/             Candidate register, tools register, upstream records, research inputs, license policy
 templates/skill/     Starting point for a new skill
 templates/upstream/  Inspection and adaptation records for retrieved skills
 engagements/         Per-engagement records; start from engagements/_TEMPLATE/
 decisions/           Numbered decision records
 handoffs/            Handoff records between agents and sessions
 knowledge/           Lessons learned, labeled by scope and status
-scripts/             Repository tooling (validator and its tests)
+scripts/             Repository tooling: validate.py, upstream.py (pinned retrieval and diff), tests
 ```
 
 ## Checks
@@ -54,3 +56,17 @@ python3 scripts/validate.py
 ```
 
 The `skill-creation-improvement` skill describes the full method, and `skill-discovery-assessment` covers checking for an existing skill first.
+
+## Import an upstream skill
+
+```bash
+# clone the upstream repository somewhere outside this repo, then:
+python3 scripts/upstream.py retrieve --clone <clone> --repo <url> --revision <sha> \
+    --path <path/in/upstream> --dest skills/<category>/<name> --license-from <license path>
+# read every file, write INSPECTION.md (templates/upstream/), adapt only where necessary,
+# record each change in CHANGES.md, add the catalog entry (source.modified if changed), then:
+python3 scripts/upstream.py diff --clone <clone> --dest skills/<category>/<name>
+python3 scripts/validate.py
+```
+
+To use skills in a project, see [skills/LOADING.md](skills/LOADING.md).
