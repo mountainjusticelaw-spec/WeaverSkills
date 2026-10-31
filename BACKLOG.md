@@ -8,7 +8,6 @@ Firm-level tasks, highest priority first. Statuses and claiming: foundation/OPER
 |---|---|---|---|---|---|
 | B-002 | Name the existing Dropbox AI skills folder under `00_WeaverLawOS` (checked three times 2026-10-31, last after the owner's publish instruction: none exists, including in the owner's `04_Projects`); record in a decision; then tag and publish the selected versions (publication already instructed by the owner on 2026-10-31) | blocked | owner | | Release bundles for the three piloted skills can be rebuilt from `main` in minutes; see handoffs/2026-10-31-pilot-and-publication.md |
 | B-003 | Evaluate skills: run `evals/cases.md` on a named platform and model, judged by the owner or an agent that did not build or adapt them; record in `evals/results.json` (and optionally `evals/results.md`); update catalog status. Start with the six named in STATUS.md | open | | | Codex judging Claude-built or Claude-adapted skills satisfies independence. Pilot findings to use: knowledge/pilots/2026-10-31-three-skills |
-| B-042 | idea-assessment: label inferences about the person's own systems (pilot failure: "Your office already uses Gmail and Google Calendar" inferred from session connectors); re-run its cases after the change | open | | | knowledge/pilots/2026-10-31-three-skills, finding 1 |
 | B-043 | Second pilot for systematic-debugging and verification-before-completion with tasks where the unaided model tends to fail, explicit and automatic invocation measured separately, and no account connectors | open | | | knowledge/lessons/2026-10-31-isolate-headless-skill-runs.md |
 | B-004 | Fix the Claude cloud environment setup script, which fails with "Start this session with the WeaverSkills repository selected" | open | owner | | Environment settings, Setup script |
 | B-005 | Protect `main`: require PR and passing `validate` check; block force-push | open | owner | | Tier 2 (access settings) |
@@ -70,6 +69,7 @@ The report's claim that no suitable existing skill exists for these is unverifie
 
 | ID | Task | Evidence |
 |---|---|---|
+| B-042 | idea-assessment 0.3.0: connected tools are capabilities, not facts about the person; client circumstances labeled as assumptions; regression case E6 added (not run; no model calls). Re-running E6 belongs to B-003 | skills/consulting/idea-assessment/CHANGES.md |
 | B-044 | Pilot three skills (owner brief 2026-10-31, item 3): verification-before-completion, systematic-debugging, idea-assessment | knowledge/pilots/2026-10-31-three-skills |
 | B-001 | Review the foundation-setup PR and merge | PR #3 merged into PR #2's branch (`9c9cc20`); PR #2 merged into `main` (`885b537`) on the owner's instruction; decision 0004. Decision 0002 items remain as classified in decision 0003 |
 | B-041 | Close two remaining findings (owner brief 2026-10-31): evaluation fingerprint includes case definitions (PR #3); TDD approval gate replaced by proportionate judgment (PR #2, test-driven-development 0.3.0) | handoffs/2026-10-31-targeted-repairs.md (follow-up section) |

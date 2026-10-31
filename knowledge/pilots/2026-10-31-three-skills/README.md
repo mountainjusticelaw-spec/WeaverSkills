@@ -6,6 +6,8 @@
 - **Repository revision tested:** `main` at `885b53747992622e32a119d3c7fe58d9487e7ed8` (verification-before-completion 0.1.0, systematic-debugging 0.1.0, idea-assessment 0.2.0)
 - **Status effect:** none. This is a usefulness pilot, not an evaluation under [foundation/EVALUATION.md](../../../foundation/EVALUATION.md). It ran three small tasks, not the cases in each `evals/cases.md`, once each, with a builder judge. All three skills stay `structurally-checked`.
 
+> **Later change (2026-10-31):** finding 1 below led to idea-assessment **0.3.0** ([CHANGES.md](../../../skills/consulting/idea-assessment/CHANGES.md), regression case E6). This pilot ran **0.2.0** and says nothing about 0.3.0; the results below are kept as recorded, including the unsupported assumption.
+
 ## Bottom line
 
 | Skill | Activated on its own? | Changed the result? | Pilot verdict |
