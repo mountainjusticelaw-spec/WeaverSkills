@@ -1,0 +1,34 @@
+# 0001 — Bootstrap structure, record authority, and staging
+
+- **Status:** proposed (accepted when the bootstrap PR merges to `main`)
+- **Date:** 2026-10-31
+- **Decided by:** owner, on merge
+- **Engagement:** firm-wide
+
+## Context
+
+The original WeaverSkills instructions proposed GitHub, Dropbox, and Supabase as storage, and required that authoritative records, consequential-action authorization, and skill status evidence be defined. They did not define them.
+
+## Decision
+
+1. **One foundation, two entry points.** `foundation/FOUNDATION.md` is the common foundation. `CLAUDE.md` (imports it) and `AGENTS.md` (directs Codex to read it) are the platform entry points.
+2. **GitHub is authoritative.** Dropbox is a derived published mirror written only from tagged releases. Supabase is a derived index.
+3. **Staged storage.** Stage 1 is GitHub only, with `catalog.json` as the catalog. Dropbox is added at the first release. Supabase is added only when a recorded trigger justifies it.
+4. **Authorization tiers** are defined in `foundation/AUTHORIZATION.md`.
+5. **Status evidence and the evaluation bar** are defined in `foundation/EVALUATION.md` and partly enforced by `scripts/validate.py` in CI.
+
+## Alternatives considered
+
+- **All three systems from day one.** Rejected for now: three records of the same catalog before any skill exists adds synchronization risk with no current benefit.
+- **Supabase as the authoritative catalog.** Rejected: skill source must be version-controlled and reviewable in pull requests; a database copy cannot be the source of truth for files that live in Git.
+- **Separate foundations per platform.** Rejected: guarantees drift between Claude and Codex behavior.
+
+## Consequences
+
+- Catalog search is limited to the JSON file and repository search until Stage 3.
+- Every skill change is reviewable as a pull request.
+- The exact Dropbox path under `00_WeaverLawOS` is still unverified and must be recorded in a later decision before Stage 2.
+
+## Evidence
+
+Repository state at bootstrap: a single `README.md` on `main` (commit `e4677fa`). No prior skills, workflows, or integrations had been imported.

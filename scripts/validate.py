@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""WeaverSkills repository validator.
+
+Enforces the mechanically checkable parts of foundation/EVALUATION.md and the
+repository rules in foundation/FOUNDATION.md:
+
+  1. catalog.json is well-formed and every entry has the required fields.
+  2. Every catalog entry points to a skill folder, and every skill folder has a
+     catalog entry (no orphans in either direction).
+  3. SKILL.md frontmatter is present; name matches folder and catalog entry;
+     description is within limits.
+  4. Status claims have their required evidence files.
+  5. Relative links in Markdown files, and @imports in CLAUDE.md, resolve.
+  6. No credential-shaped strings are committed anywhere in the repository.
+
+Usage:
+  python3 scripts/validate.py            # validate the repository this script is in
+  python3 scripts/validate.py /path/root # validate another checkout
+
+Exit status 0 when clean, 1 when any error is found.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+STATUSES = [
+    "drafted",
+    "retrieved",
+    "inspected",
+    "adapted",
+    "structurally-checked",
+    "evaluated",
+    "installed",
+]
+REQUIRED_FIELDS = ["name", "category", "path", "version", "status", "engagement", "source", "updated"]
+SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
+SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+MAX_DESCRIPTION = 1024
+
+SECRET_PATTERNS = [
+    ("AWS access key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+    ("GitHub token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b")),
+    ("GitHub fine-grained token", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{40,}\b")),
+    ("Anthropic API key", re.compile(r"\bsk-ant-[A-Za-z0-9_\-]{20,}")),
+    ("OpenAI-style API key", re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9]{32,}\b")),
+    ("Slack token", re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}")),
+    ("Private key block", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----")),
+    ("JWT (e.g., Supabase key)", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")),
+]
+SKIP_DIRS = {".git", "__pycache__", ".venv", "node_modules"}
+MAX_SCAN_BYTES = 2 * 1024 * 1024
+
+FENCE = re.compile(r"```.*?```", re.DOTALL)
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
+INLINE_CODE = re.compile(r"`[^`\n]*`")
+MD_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+CLAUDE_IMPORT = re.compile(r"^@(\S+)\s*$", re.MULTILINE)
+
+
+def parse_frontmatter(text: str) -> dict[str, str] | None:
+    """Parse single-line `key: value` YAML frontmatter. Returns None if absent."""
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    data: dict[str, str] = {}
+    for line in lines[1:]:
+        if line.strip() == "---":
+            return data
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if ":" not in line:
+            continue
+        key, _, value = line.partition(":")
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        data[key.strip()] = value
+    return None  # no closing delimiter
+
+
+def strip_non_prose(text: str) -> str:
+    text = FENCE.sub("", text)
+    text = HTML_COMMENT.sub("", text)
+    return INLINE_CODE.sub("", text)
+
+
+def has_recorded_run(results_text: str) -> bool:
+    return bool(re.search(r"^## Run \S", HTML_COMMENT.sub("", results_text), re.MULTILINE))
+
+
+def iter_files(root: Path):
+    for path in sorted(root.rglob("*")):
+        if any(part in SKIP_DIRS for part in path.relative_to(root).parts):
+            continue
+        if path.is_file():
+            yield path
+
+
+def check_catalog(root: Path, errors: list[str]) -> set[str]:
+    """Validate catalog.json and the skills it names. Returns catalogued skill paths."""
+    catalog_path = root / "catalog.json"
+    if not catalog_path.is_file():
+        errors.append("catalog.json: missing")
+        return set()
+    try:
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"catalog.json: invalid JSON ({exc})")
+        return set()
+
+    if not isinstance(catalog.get("catalog_version"), int):
+        errors.append("catalog.json: 'catalog_version' must be an integer")
+    skills = catalog.get("skills")
+    if not isinstance(skills, list):
+        errors.append("catalog.json: 'skills' must be a list")
+        return set()
+
+    catalogued: set[str] = set()
+    seen_names: set[str] = set()
+    for index, entry in enumerate(skills):
+        label = f"catalog.json skills[{index}]"
+        if not isinstance(entry, dict):
+            errors.append(f"{label}: must be an object")
+            continue
+        missing = [field for field in REQUIRED_FIELDS if field not in entry]
+        if missing:
+            errors.append(f"{label}: missing fields {missing}")
+            continue
+
+        name, category, rel_path = entry["name"], entry["category"], entry["path"]
+        label = f"catalog.json '{name}'"
+        if name in seen_names:
+            errors.append(f"{label}: duplicate name")
+        seen_names.add(name)
+        if not SLUG.match(str(name)):
+            errors.append(f"{label}: name must be lowercase-hyphenated")
+        if not SLUG.match(str(category)):
+            errors.append(f"{label}: category must be lowercase-hyphenated")
+        expected_path = f"skills/{category}/{name}"
+        if rel_path != expected_path:
+            errors.append(f"{label}: path must be '{expected_path}', found '{rel_path}'")
+        if not SEMVER.match(str(entry["version"])):
+            errors.append(f"{label}: version '{entry['version']}' is not semver")
+        if not DATE.match(str(entry["updated"])):
+            errors.append(f"{label}: updated must be YYYY-MM-DD")
+
+        status = entry["status"]
+        if status not in STATUSES:
+            errors.append(f"{label}: status '{status}' not one of {STATUSES}")
+            continue
+
+        source = entry["source"]
+        if not isinstance(source, dict) or source.get("type") not in ("original", "upstream"):
+            errors.append(f"{label}: source.type must be 'original' or 'upstream'")
+            source = {}
+        if source.get("type") == "upstream":
+            for field in ("url", "revision", "license"):
+                if not source.get(field):
+                    errors.append(f"{label}: upstream source requires source.{field}")
+
+        skill_dir = root / rel_path
+        catalogued.add(rel_path)
+        if not (skill_dir / "SKILL.md").is_file():
+            errors.append(f"{label}: {rel_path}/SKILL.md not found")
+            continue
+        check_skill_md(skill_dir, name, label, errors)
+        check_status_evidence(skill_dir, entry, status, source, label, errors)
+    return catalogued
+
+
+def check_skill_md(skill_dir: Path, name: str, label: str, errors: list[str]) -> None:
+    text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    front = parse_frontmatter(text)
+    if front is None:
+        errors.append(f"{label}: SKILL.md lacks '---' delimited frontmatter")
+        return
+    if front.get("name") != name:
+        errors.append(f"{label}: SKILL.md name '{front.get('name')}' must equal '{name}'")
+    if skill_dir.name != name:
+        errors.append(f"{label}: folder '{skill_dir.name}' must equal name '{name}'")
+    description = front.get("description", "")
+    if not description:
+        errors.append(f"{label}: SKILL.md description is empty")
+    elif len(description) > MAX_DESCRIPTION:
+        errors.append(f"{label}: description is {len(description)} chars (max {MAX_DESCRIPTION})")
+    elif "<" in description or ">" in description:
+        errors.append(f"{label}: description must not contain angle brackets")
+
+
+def check_status_evidence(skill_dir: Path, entry: dict, status: str, source: dict, label: str, errors: list[str]) -> None:
+    rank = STATUSES.index(status)
+    if source.get("type") == "upstream" and rank >= STATUSES.index("inspected") and not (skill_dir / "INSPECTION.md").is_file():
+        errors.append(f"{label}: status '{status}' for an upstream skill requires INSPECTION.md")
+    if status == "adapted" and not (skill_dir / "CHANGES.md").is_file():
+        errors.append(f"{label}: status 'adapted' requires CHANGES.md")
+    if rank >= STATUSES.index("evaluated"):
+        cases = skill_dir / "evals" / "cases.md"
+        results = skill_dir / "evals" / "results.md"
+        if not cases.is_file():
+            errors.append(f"{label}: status '{status}' requires evals/cases.md")
+        if not results.is_file():
+            errors.append(f"{label}: status '{status}' requires evals/results.md")
+        elif not has_recorded_run(results.read_text(encoding="utf-8")):
+            errors.append(f"{label}: evals/results.md has no recorded '## Run' section")
+    if status == "installed":
+        installed_in = entry.get("installed_in")
+        if not isinstance(installed_in, list) or not installed_in:
+            errors.append(f"{label}: status 'installed' requires a non-empty installed_in list")
+
+
+def check_orphans(root: Path, catalogued: set[str], errors: list[str]) -> None:
+    skills_root = root / "skills"
+    if not skills_root.is_dir():
+        return
+    for skill_md in sorted(skills_root.rglob("SKILL.md")):
+        rel_dir = skill_md.parent.relative_to(root).as_posix()
+        depth = len(skill_md.relative_to(skills_root).parts)
+        if depth != 3:
+            errors.append(f"{rel_dir}/SKILL.md: skills must be at skills/<category>/<skill>/SKILL.md")
+        elif rel_dir not in catalogued:
+            errors.append(f"{rel_dir}: skill folder has no catalog.json entry")
+
+
+def check_links(root: Path, errors: list[str]) -> None:
+    for path in iter_files(root):
+        if path.suffix.lower() != ".md":
+            continue
+        rel = path.relative_to(root).as_posix()
+        text = path.read_text(encoding="utf-8", errors="replace")
+        prose = strip_non_prose(text)
+        targets = [m.group(1) for m in MD_LINK.finditer(prose)]
+        if path.name == "CLAUDE.md":
+            targets += CLAUDE_IMPORT.findall(prose)
+        for target in targets:
+            if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.IGNORECASE) or target.startswith("#"):
+                continue  # external URL, mailto, or in-page anchor
+            target_path = target.split("#", 1)[0]
+            if not target_path:
+                continue
+            base = root if target_path.startswith("/") else path.parent
+            if not (base / target_path.lstrip("/")).exists():
+                errors.append(f"{rel}: broken link '{target}'")
+
+
+def check_secrets(root: Path, errors: list[str]) -> None:
+    for path in iter_files(root):
+        if path.stat().st_size > MAX_SCAN_BYTES:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        rel = path.relative_to(root).as_posix()
+        for line_no, line in enumerate(text.splitlines(), start=1):
+            for label, pattern in SECRET_PATTERNS:
+                if pattern.search(line):
+                    errors.append(f"{rel}:{line_no}: possible {label} committed")
+
+
+def validate(root: Path) -> list[str]:
+    errors: list[str] = []
+    catalogued = check_catalog(root, errors)
+    check_orphans(root, catalogued, errors)
+    check_links(root, errors)
+    check_secrets(root, errors)
+    return errors
+
+
+def main(argv: list[str]) -> int:
+    root = Path(argv[1]).resolve() if len(argv) > 1 else Path(__file__).resolve().parent.parent
+    errors = validate(root)
+    if errors:
+        print(f"validate: {len(errors)} error(s) in {root}")
+        for error in errors:
+            print(f"  - {error}")
+        return 1
+    print(f"validate: OK ({root})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

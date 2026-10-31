@@ -1,0 +1,1 @@
+Place supporting reference material for the skill here. Reference it from SKILL.md with a relative link, for example `[guide](references/guide.md)`; the validator checks that relative links resolve. Delete this file if the skill has no references.
