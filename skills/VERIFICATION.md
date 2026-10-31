@@ -24,7 +24,7 @@ Inspection: every upstream package was read in full by an inspector before adapt
 | `security-audit` | security | 0.2.0 | cloudflare/security-audit-skill @ `c1c8a8c` (adapted) | yes | yes | yes | written, not run (yes) | no | 2 validators + 2 test files: `node --check` ok; supplied tests **65/65 pass** (Node 22.23.4, scratch copy) |
 | `verification-before-completion` | engineering | 0.1.0 | obra/superpowers @ `2ce8aa1` | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `systematic-debugging` | engineering | 0.1.0 | obra/superpowers @ `2ce8aa1` (adapted) | yes | yes | yes | written, not run (yes) | no | `find-polluter.sh`: `bash -n` ok (not run) |
-| `test-driven-development` | engineering | 0.2.0 | obra/superpowers @ `2ce8aa1` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `test-driven-development` | engineering | 0.3.0 | obra/superpowers @ `2ce8aa1` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `accessibility` | web | 0.2.0 | addyosmani/web-quality-skills @ `afa8da9` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `core-web-vitals` | web | 0.1.0 | addyosmani/web-quality-skills @ `afa8da9` | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `performance` | web | 0.1.0 | addyosmani/web-quality-skills @ `afa8da9` | yes | yes | yes | written, not run (yes) | no | no scripts |

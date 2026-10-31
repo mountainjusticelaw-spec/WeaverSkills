@@ -26,7 +26,12 @@ Write the test first. Watch it fail. Write minimal code to pass.
 - Generated code
 - Configuration files
 
-Any other exception needs your human partner's instruction.
+**Other departures from test-first** are an engineering judgment, not a request for fresh approval. Follow the project's own requirements and any instruction already given for this work. When test-first is genuinely impractical (for example, a short spike to learn an unfamiliar API, or behavior that can only be observed in an integrated or manual setting), you may depart from it:
+
+- State the reason in one sentence in your report, and do not describe the change as test-driven.
+- Verify the change another way that fits its risk: a characterization test written afterwards and shown to fail when the change is reverted, a targeted check with its output recorded, or the full existing suite plus a review of the diff.
+
+Prefer test-first whenever it is practical; convenience or time pressure is not a reason. This does not relax any separate limit on spending, sending data outside the project, production systems, or access.
 
 Thinking "skip TDD just this once"? Stop. That's rationalization.
 
@@ -338,4 +343,4 @@ Production code → test exists and failed first
 Otherwise → not TDD
 ```
 
-No exceptions beyond those listed under When to Use without your human partner's instruction.
+Departures beyond those listed under When to Use need a stated reason and alternative verification (see When to Use).
