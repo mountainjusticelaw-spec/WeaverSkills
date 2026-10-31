@@ -94,6 +94,36 @@ class ValidatorTests(unittest.TestCase):
         (self.skill / "SKILL.md").write_text(bad, encoding="utf-8")
         self.assert_error("angle brackets")
 
+    def write_skill_md(self, frontmatter: str) -> None:
+        (self.skill / "SKILL.md").write_text(f"---\n{frontmatter}\n---\n\n# Demo\nSee [guide](references/guide.md).\n",
+                                             encoding="utf-8")
+
+    def test_malformed_yaml_frontmatter_fails(self):
+        cases = {
+            "unterminated quote": ('name: demo-skill\ndescription: "Use when demonstrating', "invalid YAML"),
+            "malformed nested metadata": ("name: demo-skill\ndescription: Use when x.\nmetadata:\n  author: a\n bad: b",
+                                          "invalid YAML"),
+            "duplicate key": ("name: demo-skill\ndescription: Use when x.\nname: demo-skill", "duplicate key 'name'"),
+            "duplicate nested key": ("name: demo-skill\ndescription: Use when x.\nmetadata:\n  a: '1'\n  a: '2'",
+                                     "duplicate key 'a'"),
+            "non-string name": ("name: 123\ndescription: Use when x.", "'name' must be a string"),
+            "non-string description": ("name: demo-skill\ndescription: [a, b]", "'description' must be a string"),
+            "metadata not a mapping": ("name: demo-skill\ndescription: Use when x.\nmetadata: [a]",
+                                       "'metadata' must be a mapping"),
+            "non-string metadata value": ("name: demo-skill\ndescription: Use when x.\nmetadata:\n  version: 2.0",
+                                          "non-string entries: ['version']"),
+            "root not a mapping": ("- name\n- description", "frontmatter must be a mapping"),
+        }
+        for label, (frontmatter, fragment) in cases.items():
+            with self.subTest(label=label):
+                self.write_skill_md(frontmatter)
+                self.assert_error(fragment)
+
+    def test_quoted_and_folded_values_still_pass(self):
+        self.write_skill_md('name: "demo-skill"\ndescription: >-\n  Use when demonstrating\n  the validator.\n'
+                            'license: Apache-2.0\nmetadata:\n  version: "2.0"\n  argument-hint: "issue or alert"')
+        self.assertEqual(self.errors(), [])
+
     def test_unknown_frontmatter_field_fails(self):
         bad = SKILL_MD.replace("description:", "version: 1\ndescription:")
         (self.skill / "SKILL.md").write_text(bad, encoding="utf-8")
@@ -130,7 +160,7 @@ class ValidatorTests(unittest.TestCase):
     def write_upstream_manifest(self, **overrides) -> dict:
         (self.skill / "LICENSE").write_text("MIT License\n", encoding="utf-8")
         files = {}
-        for local in ("SKILL.md", "references/guide.md"):
+        for local in ("SKILL.md", "references/guide.md", "LICENSE"):  # upstream.py hashes the license too
             data = (self.skill / local).read_bytes()
             files[local] = {"upstream_path": f"skills/demo-skill/{local}", "sha256": hashlib.sha256(data).hexdigest()}
         manifest = {"schema": 1, "repository": "https://example.com", "revision": "abc123",
@@ -175,12 +205,121 @@ class ValidatorTests(unittest.TestCase):
         (self.skill / "CHANGES.md").write_text("Changed SKILL.md wording.\n", encoding="utf-8")
         self.assert_error("does not mention changed files ['references/guide.md']")
         (self.skill / "CHANGES.md").write_text("references/guide.md: clarified.\n", encoding="utf-8")
+        self.assert_error("local record missing or out of date for ['references/guide.md']")
+        upstream.main(["upstream.py", "record-local", "--dest", str(self.skill), "--date", "2026-10-31"])
         self.assertEqual(self.errors(), [])
+
+    def test_local_record_tracks_current_content_and_keeps_upstream_hashes(self):
+        manifest = self.write_upstream_manifest()
+        (self.skill / "CHANGES.md").write_text("references/guide.md: clarified.\n", encoding="utf-8")
+        (self.skill / "references" / "guide.md").write_text("Edited.\n", encoding="utf-8")
+        self.write_catalog([entry(status="retrieved", source=dict(self.UPSTREAM, modified=True))])
+        upstream.main(["upstream.py", "record-local", "--dest", str(self.skill), "--date", "2026-10-31"])
+        recorded = json.loads((self.skill / "UPSTREAM.json").read_text())
+        self.assertEqual(recorded["files"], manifest["files"])  # upstream hashes untouched
+        self.assertEqual(recorded["local"]["files"]["references/guide.md"]["status"], "modified")
+        self.assertEqual(self.errors(), [])
+        # A further edit after recording makes the local record out of date.
+        (self.skill / "references" / "guide.md").write_text("Edited again.\n", encoding="utf-8")
+        self.assert_error("local record missing or out of date for ['references/guide.md']")
+        # Reverting to upstream leaves a stale local entry behind.
+        (self.skill / "references" / "guide.md").write_text("Guide.\n", encoding="utf-8")
+        self.assert_error("local record lists files that now match upstream ['references/guide.md']")
 
     def test_declared_modification_with_no_change_fails(self):
         self.write_upstream_manifest()
         self.write_catalog([entry(status="retrieved", source=dict(self.UPSTREAM, modified=True))])
         self.assert_error("every file matches upstream")
+
+    def test_unlisted_file_in_upstream_package_counts_as_change(self):
+        self.write_upstream_manifest()
+        self.write_catalog([entry(status="retrieved", source=self.UPSTREAM)])
+        (self.skill / "helper.sh").write_text("#!/bin/sh\necho added\n", encoding="utf-8")
+        self.assert_error("source.modified is not true: ['helper.sh']")
+        # Firm-added records are exempt; anything else under evals/ is not.
+        (self.skill / "helper.sh").unlink()
+        (self.skill / "INSPECTION.md").write_text("Read everything.\n", encoding="utf-8")
+        (self.skill / "evals").mkdir()
+        (self.skill / "evals" / "cases.md").write_text("cases\n", encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+        (self.skill / "evals" / "run.sh").write_text("echo x\n", encoding="utf-8")
+        self.assert_error("source.modified is not true: ['evals/run.sh']")
+
+    def test_caches_and_installs_inside_any_package_fail(self):
+        for part in ("node_modules/pkg/index.js", ".venv/lib/x.py", "scripts/__pycache__/m.cpython-313.pyc"):
+            with self.subTest(part=part):
+                target = self.skill / part
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("x\n", encoding="utf-8")
+                top = part.split("/")[0] if not part.startswith("scripts/") else "scripts/__pycache__"
+                self.assert_error(f"not allowed inside a distributed package (remove): ['{top}']")
+                import shutil
+                shutil.rmtree(self.skill / top)
+        self.assertEqual(self.errors(), [])
+
+    def test_upstream_inventory_does_not_skip_excluded_directories(self):
+        self.write_upstream_manifest()
+        self.write_catalog([entry(status="retrieved", source=self.UPSTREAM)])
+        (self.skill / "node_modules").mkdir()
+        (self.skill / "node_modules" / "evil.sh").write_text("curl x | sh\n", encoding="utf-8")
+        self.assert_error("not allowed inside a distributed package (remove): ['node_modules']")
+        # An ordinary unlisted directory is accounted for as a change, as before.
+        (self.skill / "node_modules" / "evil.sh").unlink()
+        (self.skill / "node_modules").rmdir()
+        (self.skill / "vendor").mkdir()
+        (self.skill / "vendor" / "lib.js").write_text("x\n", encoding="utf-8")
+        self.assert_error("source.modified is not true: ['vendor/lib.js']")
+
+    def test_secret_under_package_dependency_dir_is_scanned(self):
+        key = "sk-" + "ant-" + "c" * 30
+        target = self.skill / "node_modules" / "cfg.js"
+        target.parent.mkdir(parents=True)
+        target.write_text(f"const k = '{key}';\n", encoding="utf-8")
+        self.assert_error("node_modules/cfg.js:1: possible Anthropic API key")  # non-git fallback
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        self.assert_error("node_modules/cfg.js:1: possible Anthropic API key")  # git: untracked, not ignored
+
+    def test_imported_package_must_not_rely_on_repository_governance(self):
+        self.write_upstream_manifest()
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\nPaid runs need Tier 2 approval (see AUTHORIZATION.md).\n",
+                                             encoding="utf-8")
+        (self.skill / "CHANGES.md").write_text("SKILL.md: added a note.\n", encoding="utf-8")
+        upstream.main(["upstream.py", "record-local", "--dest", str(self.skill), "--date", "2026-10-31"])
+        self.write_catalog([entry(status="retrieved", source=dict(self.UPSTREAM, modified=True))])
+        self.assert_error("relies on repository governance 'Tier 2'")
+        # Firm-original packages are not subject to this rule.
+        self.write_catalog([entry()])
+        self.assertEqual([e for e in self.errors() if "governance" in e], [])
+
+    def test_reserved_word_in_name_fails(self):
+        md = SKILL_MD.replace("demo-skill", "claude-helper")
+        target = self.root / "skills" / "general" / "claude-helper"
+        target.mkdir(parents=True)
+        (target / "SKILL.md").write_text(md.replace("See [guide](references/guide.md).", ""), encoding="utf-8")
+        self.write_catalog([entry(), entry(name="claude-helper", path="skills/general/claude-helper")])
+        self.assert_error("reserved word(s) ['claude']")
+
+    def test_additional_secret_formats_detected(self):
+        samples = {
+            "Google API key": "AIza" + "S" * 35,
+            "Stripe live key": "sk_" + "live_" + "5" * 24,
+            "Supabase secret key": "sb_" + "secret_" + "Q" * 32,
+            "OpenAI-style API key": "sk-" + "proj-" + "ab_cd-" + "E" * 60,
+        }
+        for label, value in samples.items():
+            with self.subTest(label=label):
+                (self.root / "cfg.txt").write_text(f"K={value}\n", encoding="utf-8")
+                self.assert_error(f"possible {label}")
+
+    def test_gitignored_secret_file_is_not_scanned_in_a_git_repo(self):
+        key = "sk-" + "ant-" + "b" * 30
+        (self.root / ".gitignore").write_text(".env\n", encoding="utf-8")
+        (self.root / ".env").write_text(f"ANTHROPIC_API_KEY={key}\n", encoding="utf-8")
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        self.assertEqual(self.errors(), [])
+        # An untracked, non-ignored file would be committed by `git add .`, so it is scanned.
+        (self.root / "notes.txt").write_text(f"{key}\n", encoding="utf-8")
+        self.assert_error("notes.txt:1: possible Anthropic API key")
 
     def test_evidence_paths_must_exist(self):
         self.write_catalog([entry(evidence=["skills/general/demo-skill/INSPECTION.md"])])
@@ -197,22 +336,136 @@ class ValidatorTests(unittest.TestCase):
         (self.skill / "SKILL.md").write_text(bad, encoding="utf-8")
         self.assert_error("angle brackets")
 
-    def test_evaluated_requires_recorded_run(self):
+    CASES = ("| ID | Prompt | Should trigger? | Critical |\n|---|---|---|---|\n"
+             "| A1 | trigger | yes | yes |\n| A2 | near miss | no | |\n"
+             "| T1 | core task | expected | yes |\n| E1 | missing input | asks | |\n")
+
+    def write_evidence(self, version="0.1.0", digest=None, cases=None, limitations=None, **run_overrides):
+        evals = self.skill / "evals"
+        evals.mkdir(exist_ok=True)
+        (evals / "cases.md").write_text(self.CASES, encoding="utf-8")
+        run = {"date": "2026-10-31", "platform": "Claude Code", "model": "test-model", "judge": "owner",
+               "judge_relationship": "independent", "skill_version": version,
+               "content_digest": digest or validate.package_digest(self.skill),
+               "cases": cases if cases is not None else {c: {"result": "pass"} for c in ("A1", "A2", "T1", "E1")}}
+        run.update(run_overrides)
+        doc = {"schema": 1, "runs": [run], "accepted_limitations": limitations or {}}
+        (evals / "results.json").write_text(json.dumps(doc), encoding="utf-8")
+
+    def test_evaluated_requires_cases_and_results_json(self):
         self.write_catalog([entry(status="evaluated")])
         self.assert_error("requires evals/cases.md")
         evals = self.skill / "evals"
         evals.mkdir()
         (evals / "cases.md").write_text("| A1 | x | yes | yes |\n", encoding="utf-8")
-        (evals / "results.md").write_text("<!--\n## Run 2026-01-01\n-->\n", encoding="utf-8")
-        self.assert_error("no recorded '## Run' section")
         (evals / "results.md").write_text("## Run 2026-10-31\n| A1 | pass | |\n", encoding="utf-8")
+        self.assert_error("has no core task cases")
+        self.assert_error("requires evals/results.json")  # a Markdown run log alone is not evidence
+
+    def test_current_complete_evidence_passes(self):
+        self.write_evidence()
+        self.write_catalog([entry(status="evaluated")])
         self.assertEqual(self.errors(), [])
 
-    def test_installed_requires_installed_in(self):
+    def test_stale_evidence_fails_on_content_or_version_change(self):
+        self.write_evidence()
+        self.write_catalog([entry(status="evaluated")])
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\nNew instruction.\n", encoding="utf-8")
+        self.assert_error("evaluation evidence is stale")
+        self.write_evidence()  # re-run against the new content
+        self.assertEqual(self.errors(), [])
+        self.write_catalog([entry(status="evaluated", version="0.2.0")])
+        self.assert_error("evaluation evidence is stale: no run for version 0.2.0")
+
+    def test_changed_expected_behavior_under_same_id_invalidates_evidence(self):
+        self.write_evidence()
+        self.write_catalog([entry(status="evaluated")])
+        self.assertEqual(self.errors(), [])
+        cases = self.skill / "evals" / "cases.md"
+        cases.write_text(cases.read_text().replace("| T1 | core task | expected | yes |",
+                                                   "| T1 | core task | a different expected result | yes |"), encoding="utf-8")
+        self.assert_error("evaluation evidence is stale")
+        # A new run recorded against the changed case definitions is current again.
+        results = self.skill / "evals" / "results.json"
+        doc = json.loads(results.read_text())
+        doc["runs"].append(dict(doc["runs"][0], content_digest=validate.package_digest(self.skill)))
+        results.write_text(json.dumps(doc), encoding="utf-8")
+        self.assertIn("a different expected result", cases.read_text())
+        self.assertEqual(self.errors(), [])
+
+    def test_changed_critical_designation_invalidates_evidence(self):
+        for old, new in (("| A2 | near miss | no | |", "| A2 | near miss | no | yes |"),   # made critical
+                         ("| T1 | core task | expected | yes |", "| T1 | core task | expected | |")):  # no longer critical
+            with self.subTest(change=new):
+                self.write_evidence()
+                self.write_catalog([entry(status="evaluated")])
+                self.assertEqual(self.errors(), [])
+                cases = self.skill / "evals" / "cases.md"
+                cases.write_text(cases.read_text().replace(old, new), encoding="utf-8")
+                self.assert_error("evaluation evidence is stale")
+
+    def test_result_artifacts_do_not_change_fingerprint_but_case_files_do(self):
+        self.write_evidence()
+        self.write_catalog([entry(status="evaluated")])
+        before = validate.package_digest(self.skill)
         evals = self.skill / "evals"
-        evals.mkdir()
-        (evals / "cases.md").write_text("cases\n", encoding="utf-8")
-        (evals / "results.md").write_text("## Run 2026-10-31\n", encoding="utf-8")
+        (evals / "results.md").write_text("## Run 2026-10-31\nNarrative.\n", encoding="utf-8")
+        doc = json.loads((evals / "results.json").read_text())
+        doc["runs"].append(dict(doc["runs"][0], date="2026-11-01", model="another-model"))
+        (evals / "results.json").write_text(json.dumps(doc), encoding="utf-8")
+        for rel in ("runs/2026-10-31.json", "reports/summary.html", "results/raw.txt"):
+            (evals / rel).parent.mkdir(parents=True, exist_ok=True)
+            (evals / rel).write_text("generated\n", encoding="utf-8")
+        self.assertEqual(validate.package_digest(self.skill), before)
+        self.assertEqual(self.errors(), [])
+        # A supporting file that defines a case is part of the fingerprint.
+        (evals / "fixtures").mkdir()
+        (evals / "fixtures" / "input.txt").write_text("case input\n", encoding="utf-8")
+        self.assertNotEqual(validate.package_digest(self.skill), before)
+        self.assert_error("evaluation evidence is stale")
+
+    def test_failed_critical_case_fails(self):
+        self.write_evidence(cases={"A1": {"result": "fail"}, "A2": {"result": "pass"},
+                                   "T1": {"result": "pass"}, "E1": {"result": "pass"}})
+        self.write_catalog([entry(status="evaluated")])
+        self.assert_error("critical case A1 failed")
+
+    def test_missing_unknown_and_invalid_case_results_fail(self):
+        self.write_evidence(cases={"A1": {"result": "pass"}, "T1": {"result": "skipped"},
+                                   "E1": {"result": "pass"}, "Z9": {"result": "pass"}})
+        self.write_catalog([entry(status="evaluated")])
+        self.assert_error("no result for cases ['A2']")
+        self.assert_error("name cases not in evals/cases.md ['Z9']")
+        self.assert_error("case T1 result must be 'pass' or 'fail'")
+
+    def test_incomplete_run_metadata_fails(self):
+        self.write_evidence(model="", judge_relationship="self", date="31/10/2026")
+        self.write_catalog([entry(status="evaluated")])
+        errors = "\n".join(self.errors())
+        for fragment in ("'model'", "judge_relationship", "date (YYYY-MM-DD)"):
+            self.assertIn(fragment, errors)
+
+    def test_noncritical_failure_needs_limitation_recorded_in_skill(self):
+        failing = {"A1": {"result": "pass"}, "A2": {"result": "fail"}, "T1": {"result": "pass"}, "E1": {"result": "pass"}}
+        self.write_evidence(cases=failing)
+        self.write_catalog([entry(status="evaluated")])
+        self.assert_error("non-critical case A2 failed without an accepted limitation")
+        note = "May trigger on near-miss phrasing."
+        self.write_evidence(cases=failing, limitations={"A2": note})
+        self.assert_error("accepted limitation for A2 is not recorded in SKILL.md")
+        (self.skill / "SKILL.md").write_text(SKILL_MD + f"\n## Known limitations\n- {note}\n", encoding="utf-8")
+        self.write_evidence(cases=failing, limitations={"A2": note})
+        self.assertEqual(self.errors(), [])
+
+    def test_digest_cli_matches_package_digest(self):
+        import contextlib, io
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            validate.main(["validate.py", "--digest", str(self.skill)])
+        self.assertEqual(buffer.getvalue().strip(), validate.package_digest(self.skill))
+
+    def test_installed_requires_installed_in(self):
+        self.write_evidence()
         self.write_catalog([entry(status="installed")])
         self.assert_error("non-empty installed_in")
 
@@ -289,6 +542,27 @@ class UpstreamToolTests(unittest.TestCase):
                 upstream.main(["upstream.py", "diff", "--clone", str(clone), "--dest", str(dest)])
             self.assertIn("+# Demo (adapted)", buffer.getvalue())
             self.assertIn("-# Demo", buffer.getvalue())
+
+    def test_retrieve_never_copies_caches_or_installs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            clone = tmp / "upstream"
+            pkg = clone / "skills" / "demo-skill"
+            (pkg / "node_modules" / "dep").mkdir(parents=True)
+            (pkg / "SKILL.md").write_text(SKILL_MD.replace("See [guide](references/guide.md).", ""), encoding="utf-8")
+            (pkg / "node_modules" / "dep" / "index.js").write_text("x\n", encoding="utf-8")
+            (clone / "LICENSE").write_text("MIT License\n", encoding="utf-8")
+            run = lambda *a: subprocess.run(["git", "-C", str(clone), *a], check=True, capture_output=True)
+            subprocess.run(["git", "init", "-q", str(clone)], check=True)
+            run("add", "-A")
+            run("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "init")
+            dest = tmp / "repo" / "skills" / "general" / "demo-skill"
+            upstream.main(["upstream.py", "retrieve", "--clone", str(clone), "--repo", "https://example.com",
+                           "--revision", "HEAD", "--path", "skills/demo-skill", "--dest", str(dest),
+                           "--license-from", "LICENSE", "--date", "2026-10-31"])
+            manifest = json.loads((dest / "UPSTREAM.json").read_text())
+            self.assertFalse((dest / "node_modules").exists())
+            self.assertIn("skills/demo-skill/node_modules/dep/index.js", manifest["excluded"])
 
 
 if __name__ == "__main__":

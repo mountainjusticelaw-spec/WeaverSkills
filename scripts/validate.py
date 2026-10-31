@@ -7,19 +7,33 @@ repository rules in foundation/FOUNDATION.md:
   1. catalog.json is well-formed and every entry has the required fields.
   2. Every catalog entry points to a skill folder, and every skill folder has a
      catalog entry (no orphans in either direction).
-  3. SKILL.md frontmatter is present and follows the Agent Skills spec: name
-     matches folder and catalog entry, name and description within limits,
-     only spec-defined fields.
+  3. SKILL.md frontmatter is safe-loaded YAML (duplicate keys rejected) and
+     follows the Agent Skills spec: name matches folder and catalog entry, typed
+     fields (string name, description, license, compatibility; string-to-string
+     metadata), limits, only spec-defined fields, host reserved words.
   4. Status claims have their required evidence files. Upstream packages carry
      UPSTREAM.json (from scripts/upstream.py); every retrieved file's hash is
-     recomputed, and any local change must be declared (source.modified) and
-     named in CHANGES.md. The recorded license file must be present.
-  5. Relative links in Markdown files, and @imports in CLAUDE.md, resolve.
-  6. No credential-shaped strings are committed anywhere in the repository.
+     recomputed, every file in the package is accounted for (no directory is
+     skipped), and any local change must be declared (source.modified), named in
+     CHANGES.md, and recorded with its current hash under UPSTREAM.json "local".
+     The recorded license file must be present. Caches and dependency installs
+     (node_modules, .venv, __pycache__, ...) are not allowed inside any package.
+     Imported packages' working files must not depend on repository governance
+     files that a copied package would not have.
+  5. `evaluated` and `installed` need machine-checkable evidence in
+     evals/results.json: a run for the current catalog version and evaluation
+     fingerprint (package content plus case definitions), complete metadata, a result for every case in
+     evals/cases.md, every critical case passing, and every non-critical failure
+     recorded as an accepted limitation in SKILL.md.
+  6. Relative links in Markdown files, and @imports in CLAUDE.md, resolve.
+  7. No credential-shaped strings in files git would commit.
+
+Requires PyYAML (pip install -r scripts/requirements.txt).
 
 Usage:
-  python3 scripts/validate.py            # validate the repository this script is in
-  python3 scripts/validate.py /path/root # validate another checkout
+  python3 scripts/validate.py                    # validate the repository this script is in
+  python3 scripts/validate.py /path/root         # validate another checkout
+  python3 scripts/validate.py --digest SKILL_DIR # print a package's evaluation fingerprint
 
 Exit status 0 when clean, 1 when any error is found.
 """
@@ -30,6 +44,11 @@ import json
 import re
 import sys
 from pathlib import Path
+
+try:
+    import yaml
+except ImportError:  # reported by main(); tests import this module directly
+    yaml = None
 
 STATUSES = [
     "drafted",
@@ -47,6 +66,26 @@ DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MAX_DESCRIPTION = 1024
 MAX_NAME = 64
 MAX_COMPATIBILITY = 500
+# Claude rejects skill names containing these words (platform.claude.com Agent Skills overview).
+RESERVED_NAME_WORDS = ("anthropic", "claude")
+# Files and directories the firm adds to an upstream package; not part of UPSTREAM.json.
+FIRM_FILES = {"UPSTREAM.json", "INSPECTION.md", "CHANGES.md"}
+FIRM_EVAL_FILES = {"evals/cases.md", "evals/results.md", "evals/results.json"}
+# Never part of a distributed package: caches, virtual environments, dependency
+# installs, VCS data, OS litter. Unlike SKIP_DIRS (repository scanning), these
+# are reported when found inside a skill package, not silently skipped.
+PROHIBITED_PACKAGE_PARTS = {".git", "__pycache__", ".venv", "venv", "node_modules", ".pytest_cache",
+                            ".mypy_cache", ".ruff_cache", ".tox", ".DS_Store", "Thumbs.db"}
+# Repository governance files a copied package would not carry. Imported packages'
+# working files must state their boundaries without relying on them.
+GOVERNANCE_REFERENCE = re.compile(r"AUTHORIZATION\.md|FOUNDATION\.md|OPERATING\.md|EVALUATION\.md|foundation/|decisions/\d|\bTier [12]\b")
+# Evaluation result artifacts: generated records of runs, excluded from the
+# evaluation fingerprint so it does not depend on itself. Everything else under
+# evals/ (cases.md, fixtures, prompts, graders) defines the cases and is included.
+EVAL_RESULT_FILES = {"evals/results.json", "evals/results.md"}
+EVAL_RESULT_DIRS = {"evals/results", "evals/runs", "evals/reports"}
+CASE_ID = re.compile(r"^([A-Z]{1,3})(\d+[a-z]?)$")
+RESULT_RELATIONSHIPS = {"independent", "builder", "automated"}
 # Frontmatter fields allowed by the Agent Skills specification
 # (agentskills/agentskills docs/specification.mdx, see sources/upstream/agentskills-specification.md).
 ALLOWED_FRONTMATTER = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
@@ -56,7 +95,10 @@ SECRET_PATTERNS = [
     ("GitHub token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}\b")),
     ("GitHub fine-grained token", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{40,}\b")),
     ("Anthropic API key", re.compile(r"\bsk-ant-[A-Za-z0-9_\-]{20,}")),
-    ("OpenAI-style API key", re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9]{32,}\b")),
+    ("OpenAI-style API key", re.compile(r"\bsk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_\-]{32,}")),
+    ("Google API key", re.compile(r"\bAIza[0-9A-Za-z_\-]{35}")),
+    ("Stripe live key", re.compile(r"\b(?:sk|rk)_live_[0-9A-Za-z]{20,}")),
+    ("Supabase secret key", re.compile(r"\bsb_secret_[A-Za-z0-9_\-]{20,}")),
     ("Slack token", re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}")),
     ("Private key block", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----")),
     ("JWT (e.g., Supabase key)", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")),
@@ -71,48 +113,78 @@ MD_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 CLAUDE_IMPORT = re.compile(r"^@(\S+)\s*$", re.MULTILINE)
 
 
-def parse_frontmatter(text: str) -> dict[str, str] | None:
-    """Parse top-level `key: value` YAML frontmatter. Returns None if absent.
+class FrontmatterError(ValueError):
+    """SKILL.md frontmatter is present but not valid YAML for a skill."""
 
-    Supports single-line values and block scalars (`>`, `|`, with optional
-    chomping indicators) whose content is indented on following lines. Other
-    indented lines (nested values such as `metadata` entries) are skipped; they
-    belong to the preceding top-level key.
+
+def _unique_key_loader():
+    class UniqueKeyLoader(yaml.SafeLoader):
+        pass
+
+    def construct_mapping(loader, node, deep=False):
+        seen = set()
+        for key_node, _ in node.value:
+            key = loader.construct_object(key_node, deep=deep)
+            if key in seen:
+                raise FrontmatterError(f"duplicate key '{key}' (line {key_node.start_mark.line + 1})")
+            seen.add(key)
+        return yaml.SafeLoader.construct_mapping(loader, node, deep=deep)
+
+    UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, construct_mapping)
+    return UniqueKeyLoader
+
+
+def parse_frontmatter(text: str) -> dict | None:
+    """Return the SKILL.md frontmatter as a mapping, or None when there is none.
+
+    The block between the opening and closing `---` lines is loaded with YAML's
+    safe loader. Duplicate keys, YAML syntax errors (for example an unterminated
+    quoted value or malformed nested mapping), and a non-mapping root raise
+    FrontmatterError.
     """
+    if yaml is None:
+        raise RuntimeError("PyYAML is required: pip install -r scripts/requirements.txt")
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         return None
-    data: dict[str, str] = {}
-    block_key, block_style, block_lines = None, "", []
-
-    def close_block() -> None:
-        if block_key is not None:
-            joined = " ".join(l.strip() for l in block_lines) if block_style == ">" else "\n".join(l.strip() for l in block_lines)
-            data[block_key] = joined.strip()
-
-    for line in lines[1:]:
+    for end, line in enumerate(lines[1:], start=1):
         if line.strip() == "---":
-            close_block()
-            return data
-        if block_key is not None:
-            if not line.strip() or line[0] in " \t":
-                block_lines.append(line)
-                continue
-            close_block()
-            block_key, block_lines = None, []
-        if not line.strip() or line.lstrip().startswith("#") or line[0] in " \t":
-            continue
-        if ":" not in line:
-            continue
-        key, _, value = line.partition(":")
-        key, value = key.strip(), value.strip()
-        if value[:1] in (">", "|") and value.rstrip("+-") in (">", "|"):
-            block_key, block_style, block_lines = key, value[0], []
-            continue
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-            value = value[1:-1]
-        data[key] = value
-    return None  # no closing delimiter
+            break
+    else:
+        return None  # no closing delimiter
+    block = "\n".join(lines[1:end])
+    try:
+        data = yaml.load(block, Loader=_unique_key_loader())
+    except FrontmatterError:
+        raise
+    except yaml.YAMLError as exc:
+        raise FrontmatterError(f"invalid YAML: {str(exc).splitlines()[0]}") from None
+    if data is None:
+        data = {}
+    if not isinstance(data, dict):
+        raise FrontmatterError("frontmatter must be a mapping of fields")
+    return data
+
+
+def frontmatter_type_errors(front: dict) -> list[str]:
+    """Field-type rules from the Agent Skills specification."""
+    problems = []
+    for field in ("name", "description", "license", "compatibility"):
+        if field in front and not isinstance(front[field], str):
+            problems.append(f"'{field}' must be a string, found {type(front[field]).__name__}")
+    if "allowed-tools" in front:
+        tools = front["allowed-tools"]
+        if not (isinstance(tools, str) or (isinstance(tools, list) and all(isinstance(t, str) for t in tools))):
+            problems.append("'allowed-tools' must be a string (or a list of strings)")
+    if "metadata" in front:
+        meta = front["metadata"]
+        if not isinstance(meta, dict):
+            problems.append(f"'metadata' must be a mapping, found {type(meta).__name__}")
+        else:
+            bad = sorted(str(k) for k, v in meta.items() if not isinstance(k, str) or not isinstance(v, str))
+            if bad:
+                problems.append(f"'metadata' must map strings to strings; non-string entries: {bad}")
+    return problems
 
 
 def strip_non_prose(text: str) -> str:
@@ -121,8 +193,47 @@ def strip_non_prose(text: str) -> str:
     return INLINE_CODE.sub("", text)
 
 
-def has_recorded_run(results_text: str) -> bool:
-    return bool(re.search(r"^## Run \S", HTML_COMMENT.sub("", results_text), re.MULTILINE))
+def is_eval_result_artifact(rel: str) -> bool:
+    return rel in EVAL_RESULT_FILES or any(rel.startswith(d + "/") for d in EVAL_RESULT_DIRS)
+
+
+def package_digest(skill_dir: Path) -> str:
+    """Evaluation fingerprint: the package content plus its case definitions.
+
+    Covers every file in the package, including evals/cases.md and any other
+    files under evals/ that define the cases, except the firm's provenance
+    records (UPSTREAM.json, INSPECTION.md, CHANGES.md) and evaluation result
+    artifacts (EVAL_RESULT_FILES, EVAL_RESULT_DIRS). Evaluation evidence
+    therefore goes stale when the skill's instructions, its supporting files,
+    or any case's expected behavior or critical designation change, but not
+    when results are recorded.
+    """
+    lines = []
+    for path in sorted(skill_dir.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(skill_dir).as_posix()
+        if rel in FIRM_FILES or is_eval_result_artifact(rel):
+            continue
+        lines.append(f"{rel}\0{hashlib.sha256(path.read_bytes()).hexdigest()}\n")
+    return hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
+
+
+def parse_cases(text: str) -> dict[str, bool]:
+    """Case IDs in evals/cases.md tables mapped to their critical flag.
+
+    A case row starts with an ID such as A1, T2, or E3; the last cell marks it
+    critical when it says yes or critical.
+    """
+    cases: dict[str, bool] = {}
+    for line in HTML_COMMENT.sub("", text).splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        case_id = cells[0].strip("*` ")
+        if CASE_ID.match(case_id):
+            cases[case_id] = bool(re.search(r"\byes\b|critical", cells[-1], re.IGNORECASE))
+    return cases
 
 
 def iter_files(root: Path):
@@ -201,9 +312,11 @@ def check_catalog(root: Path, errors: list[str]) -> set[str]:
             errors.append(f"{label}: {rel_path}/SKILL.md not found")
             continue
         check_skill_md(skill_dir, name, label, errors)
+        check_package_contents(skill_dir, label, errors)
         check_status_evidence(skill_dir, entry, status, source, label, errors)
         if source.get("type") == "upstream":
             check_upstream_provenance(skill_dir, entry, source, label, errors)
+            check_portable_boundaries(skill_dir, label, errors)
         for evidence in entry.get("evidence", []) or []:
             if not (root / evidence).exists():
                 errors.append(f"{label}: evidence path '{evidence}' does not exist")
@@ -212,9 +325,18 @@ def check_catalog(root: Path, errors: list[str]) -> set[str]:
 
 def check_skill_md(skill_dir: Path, name: str, label: str, errors: list[str]) -> None:
     text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
-    front = parse_frontmatter(text)
+    try:
+        front = parse_frontmatter(text)
+    except FrontmatterError as exc:
+        errors.append(f"{label}: SKILL.md frontmatter: {exc}")
+        return
     if front is None:
         errors.append(f"{label}: SKILL.md lacks '---' delimited frontmatter")
+        return
+    type_problems = frontmatter_type_errors(front)
+    for problem in type_problems:
+        errors.append(f"{label}: SKILL.md frontmatter {problem}")
+    if type_problems:
         return
     if front.get("name") != name:
         errors.append(f"{label}: SKILL.md name '{front.get('name')}' must equal '{name}'")
@@ -222,6 +344,9 @@ def check_skill_md(skill_dir: Path, name: str, label: str, errors: list[str]) ->
         errors.append(f"{label}: folder '{skill_dir.name}' must equal name '{name}'")
     if len(name) > MAX_NAME:
         errors.append(f"{label}: name is {len(name)} chars (max {MAX_NAME})")
+    reserved = [word for word in RESERVED_NAME_WORDS if word in name]
+    if reserved:
+        errors.append(f"{label}: name contains reserved word(s) {reserved}")
     unknown = sorted(set(front) - ALLOWED_FRONTMATTER)
     if unknown:
         errors.append(f"{label}: SKILL.md frontmatter has fields outside the Agent Skills spec: {unknown}")
@@ -244,18 +369,75 @@ def check_status_evidence(skill_dir: Path, entry: dict, status: str, source: dic
     if status == "adapted" and not (skill_dir / "CHANGES.md").is_file():
         errors.append(f"{label}: status 'adapted' requires CHANGES.md")
     if rank >= STATUSES.index("evaluated"):
-        cases = skill_dir / "evals" / "cases.md"
-        results = skill_dir / "evals" / "results.md"
-        if not cases.is_file():
-            errors.append(f"{label}: status '{status}' requires evals/cases.md")
-        if not results.is_file():
-            errors.append(f"{label}: status '{status}' requires evals/results.md")
-        elif not has_recorded_run(results.read_text(encoding="utf-8")):
-            errors.append(f"{label}: evals/results.md has no recorded '## Run' section")
+        check_evaluation_evidence(skill_dir, entry, label, errors)
     if status == "installed":
         installed_in = entry.get("installed_in")
         if not isinstance(installed_in, list) or not installed_in:
             errors.append(f"{label}: status 'installed' requires a non-empty installed_in list")
+
+
+def check_evaluation_evidence(skill_dir: Path, entry: dict, label: str, errors: list[str]) -> None:
+    """Machine-checkable evidence for `evaluated` (foundation/EVALUATION.md)."""
+    cases_path = skill_dir / "evals" / "cases.md"
+    results_path = skill_dir / "evals" / "results.json"
+    if not cases_path.is_file():
+        errors.append(f"{label}: status '{entry['status']}' requires evals/cases.md")
+        return
+    cases = parse_cases(cases_path.read_text(encoding="utf-8"))
+    kinds = {CASE_ID.match(case).group(1) for case in cases}
+    for kind, meaning in (("A", "activation"), ("T", "core task"), ("E", "edge or failure")):
+        if kind not in kinds:
+            errors.append(f"{label}: evals/cases.md has no {meaning} cases ({kind}1, {kind}2, ...)")
+    if not results_path.is_file():
+        errors.append(f"{label}: status '{entry['status']}' requires evals/results.json")
+        return
+    try:
+        results = json.loads(results_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"{label}: evals/results.json is invalid JSON ({exc})")
+        return
+    runs = results.get("runs") if isinstance(results, dict) else None
+    if not isinstance(runs, list) or not runs:
+        errors.append(f"{label}: evals/results.json has no runs")
+        return
+    digest = package_digest(skill_dir)
+    current = [run for run in runs if isinstance(run, dict)
+               and run.get("skill_version") == entry.get("version") and run.get("content_digest") == digest]
+    if not current:
+        errors.append(f"{label}: evaluation evidence is stale: no run for version {entry.get('version')} "
+                      f"and content/case digest {digest[:12]} (python3 scripts/validate.py --digest {entry['path']})")
+        return
+    run = current[-1]
+    missing_meta = [field for field in ("date", "platform", "model", "judge")
+                    if not isinstance(run.get(field), str) or not run[field].strip()]
+    if isinstance(run.get("date"), str) and run["date"].strip() and not DATE.match(run["date"]):
+        missing_meta.append("date (YYYY-MM-DD)")
+    if run.get("judge_relationship") not in RESULT_RELATIONSHIPS:
+        missing_meta.append(f"judge_relationship (one of {sorted(RESULT_RELATIONSHIPS)})")
+    if missing_meta:
+        errors.append(f"{label}: current evaluation run is missing metadata {missing_meta}")
+    outcomes = run.get("cases") if isinstance(run.get("cases"), dict) else {}
+    limitations = results.get("accepted_limitations") if isinstance(results.get("accepted_limitations"), dict) else {}
+    skill_text = " ".join((skill_dir / "SKILL.md").read_text(encoding="utf-8").split())
+    missing = sorted(set(cases) - set(outcomes))
+    if missing:
+        errors.append(f"{label}: current evaluation run has no result for cases {missing}")
+    unknown = sorted(set(outcomes) - set(cases))
+    if unknown:
+        errors.append(f"{label}: evaluation results name cases not in evals/cases.md {unknown}")
+    for case_id in sorted(set(cases) & set(outcomes)):
+        outcome = outcomes[case_id]
+        result = outcome.get("result") if isinstance(outcome, dict) else None
+        if result not in ("pass", "fail"):
+            errors.append(f"{label}: case {case_id} result must be 'pass' or 'fail'")
+        elif result == "fail" and cases[case_id]:
+            errors.append(f"{label}: critical case {case_id} failed")
+        elif result == "fail":
+            text = limitations.get(case_id)
+            if not isinstance(text, str) or not text.strip():
+                errors.append(f"{label}: non-critical case {case_id} failed without an accepted limitation")
+            elif " ".join(text.split()) not in skill_text:
+                errors.append(f"{label}: accepted limitation for {case_id} is not recorded in SKILL.md")
 
 
 def check_upstream_provenance(skill_dir: Path, entry: dict, source: dict, label: str, errors: list[str]) -> None:
@@ -277,16 +459,28 @@ def check_upstream_provenance(skill_dir: Path, entry: dict, source: dict, label:
     if not license_file or not (skill_dir / license_file).is_file():
         errors.append(f"{label}: upstream license file '{license_file}' is missing from the package")
 
-    changed = []
-    for local, meta in (manifest.get("files") or {}).items():
+    changed: dict[str, dict] = {}
+    upstream_files = manifest.get("files") or {}
+    for local, meta in upstream_files.items():
         path = skill_dir / local
         if not path.is_file():
-            changed.append(local)
-        elif hashlib.sha256(path.read_bytes()).hexdigest() != meta.get("sha256"):
-            changed.append(local)
+            changed[local] = {"status": "removed"}
+        else:
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            if digest != meta.get("sha256"):
+                changed[local] = {"status": "modified", "sha256": digest}
+    # Account for every file in the package; no directory is exempt. Prohibited
+    # caches and installs are reported by check_package_contents.
+    for path in sorted(skill_dir.rglob("*")):
+        rel_parts = path.relative_to(skill_dir).parts
+        if not path.is_file() or any(part in PROHIBITED_PACKAGE_PARTS for part in rel_parts):
+            continue
+        rel = "/".join(rel_parts)
+        if rel not in upstream_files and rel not in FIRM_FILES and rel not in FIRM_EVAL_FILES:
+            changed[rel] = {"status": "added", "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
     declared = source.get("modified") is True
     if changed and not declared:
-        errors.append(f"{label}: files differ from upstream but source.modified is not true: {changed}")
+        errors.append(f"{label}: files differ from upstream but source.modified is not true: {sorted(changed)}")
     if declared and not changed:
         errors.append(f"{label}: source.modified is true but every file matches upstream")
     if declared:
@@ -295,9 +489,47 @@ def check_upstream_provenance(skill_dir: Path, entry: dict, source: dict, label:
             errors.append(f"{label}: source.modified requires CHANGES.md")
         else:
             text = changes.read_text(encoding="utf-8")
-            undocumented = [local for local in changed if local not in text]
+            undocumented = [local for local in sorted(changed) if local not in text]
             if undocumented:
                 errors.append(f"{label}: CHANGES.md does not mention changed files {undocumented}")
+    recorded = ((manifest.get("local") or {}).get("files") or {}) if isinstance(manifest.get("local"), dict) else {}
+    if changed or recorded:
+        mismatched = sorted(rel for rel, actual in changed.items() if recorded.get(rel) != actual)
+        stale = sorted(set(recorded) - set(changed))
+        if mismatched:
+            errors.append(f"{label}: UPSTREAM.json local record missing or out of date for {mismatched} "
+                          f"(python3 scripts/upstream.py record-local --dest {entry['path']})")
+        if stale:
+            errors.append(f"{label}: UPSTREAM.json local record lists files that now match upstream {stale}")
+
+
+def check_package_contents(skill_dir: Path, label: str, errors: list[str]) -> None:
+    """Caches, virtual environments, and dependency installs never ship in a package."""
+    found = sorted({"/".join(path.relative_to(skill_dir).parts[: i + 1])
+                    for path in skill_dir.rglob("*")
+                    for i, part in enumerate(path.relative_to(skill_dir).parts)
+                    if part in PROHIBITED_PACKAGE_PARTS})
+    top = [item for item in found if not any(item != other and item.startswith(other + "/") for other in found)]
+    if top:
+        errors.append(f"{label}: not allowed inside a distributed package (remove): {top}")
+
+
+def check_portable_boundaries(skill_dir: Path, label: str, errors: list[str]) -> None:
+    """Imported packages must not depend on repository governance files for their rules."""
+    for path in sorted(skill_dir.rglob("*")):
+        rel = path.relative_to(skill_dir).as_posix()
+        if (not path.is_file() or rel in FIRM_FILES or rel.split("/", 1)[0] == "evals"
+                or any(part in PROHIBITED_PACKAGE_PARTS for part in path.relative_to(skill_dir).parts)):
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        for line_no, line in enumerate(text.splitlines(), start=1):
+            match = GOVERNANCE_REFERENCE.search(line)
+            if match:
+                errors.append(f"{label}: {rel}:{line_no} relies on repository governance '{match.group(0)}', "
+                              "which a copied package does not carry; state the rule in the package")
 
 
 def check_orphans(root: Path, catalogued: set[str], errors: list[str]) -> None:
@@ -334,8 +566,35 @@ def check_links(root: Path, errors: list[str]) -> None:
                 errors.append(f"{rel}: broken link '{target}'")
 
 
+def committable_files(root: Path):
+    """Files git would commit: tracked plus untracked-not-ignored.
+
+    Directory exclusions do not apply here: if git would commit a file under
+    node_modules or .venv, it is scanned. Outside a git work tree, falls back to
+    repository scanning plus every file under skills/ (packages are never
+    exempt), so a gitignored local .env does not fail the pre-commit check.
+    """
+    import subprocess
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+            check=True, capture_output=True,
+        ).stdout.decode("utf-8", errors="replace")
+    except (OSError, subprocess.CalledProcessError):
+        seen = set()
+        for path in list(iter_files(root)) + sorted((root / "skills").rglob("*")):
+            if path.is_file() and path not in seen:
+                seen.add(path)
+                yield path
+        return
+    for rel in sorted(set(filter(None, out.split("\0")))):
+        path = root / rel
+        if path.is_file():
+            yield path
+
+
 def check_secrets(root: Path, errors: list[str]) -> None:
-    for path in iter_files(root):
+    for path in committable_files(root):
         if path.stat().st_size > MAX_SCAN_BYTES:
             continue
         try:
@@ -359,6 +618,12 @@ def validate(root: Path) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
+    if yaml is None:
+        print("validate: PyYAML is required: pip install -r scripts/requirements.txt")
+        return 2
+    if len(argv) == 3 and argv[1] == "--digest":
+        print(package_digest(Path(argv[2])))
+        return 0
     root = Path(argv[1]).resolve() if len(argv) > 1 else Path(__file__).resolve().parent.parent
     errors = validate(root)
     if errors:

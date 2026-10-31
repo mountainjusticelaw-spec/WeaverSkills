@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "date": "YYYY-MM-DD",
+      "platform": "Claude | ChatGPT/Codex | other",
+      "model": "exact model identifier",
+      "skill_version": "catalog version tested",
+      "content_digest": "evaluation fingerprint (package content + case definitions) from: python3 scripts/validate.py --digest skills/<category>/<name>",
+      "judge": "who judged",
+      "judge_relationship": "independent | builder | automated",
+      "cases": {
+        "A1": {"result": "pass", "note": ""},
+        "T1": {"result": "fail", "note": "short note on the failure"}
+      }
+    }
+  ],
+  "accepted_limitations": {
+    "T1": "exact limitation text that also appears in SKILL.md (only for failed non-critical cases)"
+  }
+}

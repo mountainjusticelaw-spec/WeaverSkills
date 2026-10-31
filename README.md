@@ -39,6 +39,7 @@ scripts/             Repository tooling: validate.py, upstream.py (pinned retrie
 ## Checks
 
 ```bash
+python3 -m pip install -r scripts/requirements.txt   # PyYAML, once
 python3 scripts/validate.py
 python3 -m unittest discover -s scripts -p "test_*.py"
 ```
