@@ -1,6 +1,6 @@
 # Skill Status and Evaluation Standard
 
-Version: 1.0.0 (proposed; effective on merge to `main`)
+Version: 1.0.0 (effective; on `main` since merge commit `030657d`)
 
 A skill's status in `catalog.json` is a claim. Each status requires the evidence below. A skill does not advance without it, and `scripts/validate.py` enforces the parts that can be checked mechanically.
 

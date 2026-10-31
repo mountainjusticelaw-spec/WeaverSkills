@@ -91,6 +91,28 @@ class ValidatorTests(unittest.TestCase):
         (self.skill / "SKILL.md").write_text(bad, encoding="utf-8")
         self.assert_error("angle brackets")
 
+    def test_unknown_frontmatter_field_fails(self):
+        bad = SKILL_MD.replace("description:", "version: 1\ndescription:")
+        (self.skill / "SKILL.md").write_text(bad, encoding="utf-8")
+        self.assert_error("outside the Agent Skills spec: ['version']")
+
+    def test_spec_optional_fields_and_nested_metadata_pass(self):
+        good = SKILL_MD.replace(
+            "description:",
+            "license: Apache-2.0\ncompatibility: Requires git\nmetadata:\n  author: firm\n  tier: one\ndescription:",
+        )
+        (self.skill / "SKILL.md").write_text(good, encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+
+    def test_overlong_name_fails(self):
+        long_name = "a" * 65
+        skill = self.root / "skills" / "general" / long_name
+        skill.mkdir(parents=True)
+        (skill / "SKILL.md").write_text(SKILL_MD.replace("demo-skill", long_name).replace(
+            "See [guide](references/guide.md).", ""), encoding="utf-8")
+        self.write_catalog([entry(), entry(name=long_name, path=f"skills/general/{long_name}")])
+        self.assert_error("name is 65 chars (max 64)")
+
     def test_bad_status_and_version_fail(self):
         self.write_catalog([entry(status="done", version="1.0")])
         errors = self.errors()

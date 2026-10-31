@@ -5,12 +5,17 @@ The firm's common foundation governs all work in this repository. Read it first:
 @foundation/FOUNDATION.md
 @foundation/AUTHORIZATION.md
 @foundation/EVALUATION.md
+@foundation/OPERATING.md
+
+Reference when relevant: `foundation/CAPABILITIES.md` (capability map), `foundation/INTEGRATIONS.md` (Dropbox, Supabase, GitHub requirements).
 
 ## Claude-specific notes
 
+- Start each session per OPERATING.md section 1: check branch, full SHA, and working tree; read `STATUS.md`, `BACKLOG.md`, and open handoffs.
 - Before committing, run `python3 scripts/validate.py` and `python3 -m unittest discover -s scripts -p "test_*.py"`. Do not commit if either fails.
-- Work on a branch named `<type>/<short-topic>` (for example `skill/contract-review`, `fix/catalog-paths`). Never commit to `main`; merging is Tier 2 in AUTHORIZATION.md.
+- Work on a branch named `<type>/<short-topic>` (for example `skill/contract-review`, `fix/catalog-paths`), or the branch a cloud session assigns (decision 0002). Never commit to `main`; merging is Tier 2 in AUTHORIZATION.md.
 - When stopping before a task is finished, write a handoff in `handoffs/` using `handoffs/_TEMPLATE.md` so ChatGPT/Codex or a later Claude session can resume.
 - Record any decision the owner makes in `decisions/` using `decisions/_TEMPLATE.md`.
 - New skills start from `templates/skill/`. Add a `catalog.json` entry in the same commit.
+- Connectors (Dropbox, Supabase, others) are per session. Verify one works before relying on it; never assume Codex has the same access.
 - Never place credentials or confidential client material in this repository. Use cloud-environment network secrets for API keys.

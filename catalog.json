@@ -1,5 +1,6 @@
 {
   "catalog_version": 1,
+  "_note": "Lists only skill packages that exist in skills/. Candidates that have not been retrieved are in sources/candidates.md, not here. Status meanings and required evidence: foundation/EVALUATION.md.",
   "_entry_format": {
     "name": "skill-name (must equal folder name and SKILL.md frontmatter name)",
     "category": "category-name",
@@ -13,8 +14,95 @@
       "revision": "required for upstream",
       "license": "required for upstream"
     },
-    "installed_in": ["required when status is installed: project @ release"],
+    "installed_in": [
+      "required when status is installed: project @ release"
+    ],
     "updated": "YYYY-MM-DD"
   },
-  "skills": []
+  "skills": [
+    {
+      "name": "idea-assessment",
+      "category": "consulting",
+      "path": "skills/consulting/idea-assessment",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "opportunity-development",
+      "category": "consulting",
+      "path": "skills/consulting/opportunity-development",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "research-evidence-assessment",
+      "category": "research",
+      "path": "skills/research/research-evidence-assessment",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "engagement-handoff",
+      "category": "operations",
+      "path": "skills/operations/engagement-handoff",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "institutional-learning",
+      "category": "operations",
+      "path": "skills/operations/institutional-learning",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "skill-discovery-assessment",
+      "category": "skill-engineering",
+      "path": "skills/skill-engineering/skill-discovery-assessment",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "skill-creation-improvement",
+      "category": "skill-engineering",
+      "path": "skills/skill-engineering/skill-creation-improvement",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "updated": "2026-10-31"
+    }
+  ]
 }

@@ -7,8 +7,9 @@ repository rules in foundation/FOUNDATION.md:
   1. catalog.json is well-formed and every entry has the required fields.
   2. Every catalog entry points to a skill folder, and every skill folder has a
      catalog entry (no orphans in either direction).
-  3. SKILL.md frontmatter is present; name matches folder and catalog entry;
-     description is within limits.
+  3. SKILL.md frontmatter is present and follows the Agent Skills spec: name
+     matches folder and catalog entry, name and description within limits,
+     only spec-defined fields.
   4. Status claims have their required evidence files.
   5. Relative links in Markdown files, and @imports in CLAUDE.md, resolve.
   6. No credential-shaped strings are committed anywhere in the repository.
@@ -40,6 +41,11 @@ SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MAX_DESCRIPTION = 1024
+MAX_NAME = 64
+MAX_COMPATIBILITY = 500
+# Frontmatter fields allowed by the Agent Skills specification
+# (agentskills/agentskills docs/specification.mdx, see sources/upstream/agentskills-specification.md).
+ALLOWED_FRONTMATTER = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 
 SECRET_PATTERNS = [
     ("AWS access key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
@@ -62,7 +68,11 @@ CLAUDE_IMPORT = re.compile(r"^@(\S+)\s*$", re.MULTILINE)
 
 
 def parse_frontmatter(text: str) -> dict[str, str] | None:
-    """Parse single-line `key: value` YAML frontmatter. Returns None if absent."""
+    """Parse top-level single-line `key: value` YAML frontmatter. Returns None if absent.
+
+    Indented lines (nested values such as `metadata` entries) are skipped; they
+    belong to the preceding top-level key.
+    """
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         return None
@@ -70,7 +80,7 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
     for line in lines[1:]:
         if line.strip() == "---":
             return data
-        if not line.strip() or line.lstrip().startswith("#"):
+        if not line.strip() or line.lstrip().startswith("#") or line[0] in " \t":
             continue
         if ":" not in line:
             continue
@@ -182,6 +192,14 @@ def check_skill_md(skill_dir: Path, name: str, label: str, errors: list[str]) ->
         errors.append(f"{label}: SKILL.md name '{front.get('name')}' must equal '{name}'")
     if skill_dir.name != name:
         errors.append(f"{label}: folder '{skill_dir.name}' must equal name '{name}'")
+    if len(name) > MAX_NAME:
+        errors.append(f"{label}: name is {len(name)} chars (max {MAX_NAME})")
+    unknown = sorted(set(front) - ALLOWED_FRONTMATTER)
+    if unknown:
+        errors.append(f"{label}: SKILL.md frontmatter has fields outside the Agent Skills spec: {unknown}")
+    compatibility = front.get("compatibility")
+    if compatibility is not None and not 1 <= len(compatibility) <= MAX_COMPATIBILITY:
+        errors.append(f"{label}: compatibility must be 1-{MAX_COMPATIBILITY} chars")
     description = front.get("description", "")
     if not description:
         errors.append(f"{label}: SKILL.md description is empty")

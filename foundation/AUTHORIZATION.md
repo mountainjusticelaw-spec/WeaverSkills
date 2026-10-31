@@ -1,6 +1,6 @@
 # Authorization Standard
 
-Version: 1.0.0 (proposed; effective on merge to `main`)
+Version: 1.0.0 (effective; on `main` since merge commit `030657d`)
 
 Defines which actions proceed on standing authorization and which require the owner's explicit approval. An engagement may tighten these rules in its own `engagements/<name>/README.md`; it may not loosen Tier 2 without a recorded decision.
 

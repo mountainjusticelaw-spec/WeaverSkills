@@ -1,6 +1,6 @@
 ---
 name: skill-name
-description: One sentence saying when to use this skill and what it does. Under 1024 characters, no angle brackets.
+description: What this skill does and the concrete situations that should trigger it. One line, at most 1024 characters, no angle brackets. Optional fields allowed by the spec are license, compatibility, metadata, allowed-tools; keep each on one line.
 ---
 
 # Skill Name
@@ -30,6 +30,14 @@ What this skill accomplishes and for whom.
 
 What the skill produces and in what format.
 
+## Quality bar
+
+- Checkable properties of a good result.
+
 ## Known limitations
 
 - Accepted limitations recorded per foundation/EVALUATION.md.
+
+## Platform notes
+
+- Optional. Anything specific to Claude or ChatGPT/Codex. Keep the method above platform-neutral.

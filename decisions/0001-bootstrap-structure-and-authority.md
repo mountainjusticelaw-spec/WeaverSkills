@@ -1,6 +1,6 @@
 # 0001 — Bootstrap structure, record authority, and staging
 
-- **Status:** proposed (accepted when the bootstrap PR merges to `main`)
+- **Status:** accepted (bootstrap merged to `main` in merge commit `030657d`)
 - **Date:** 2026-10-31
 - **Decided by:** owner, on merge
 - **Engagement:** firm-wide
