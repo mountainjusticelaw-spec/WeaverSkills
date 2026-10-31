@@ -21,6 +21,8 @@ Grow value from a starting point. Where `idea-assessment` judges one idea, this 
 - Deciding whether a single idea is worth pursuing at all: use `idea-assessment` first, or run it on the top option afterwards.
 - Pure fact-finding: use `research-evidence-assessment`.
 
+If an earlier assessment found a fundamental flaw, spend the effort on viable alternatives rather than polishing the flawed concept.
+
 ## Inputs
 
 The starting point (idea, asset, or problem area), the owner's goal or ambition, and known constraints. Helpful: existing assets the owner can leverage (skills, systems, relationships, data, reputation) and anything already ruled out.
@@ -57,6 +59,8 @@ For each selected option:
 - **Stage 1, first useful version:** the smallest thing real users would use; what it includes and excludes.
 - **Stage 2 and beyond:** how it grows toward the larger vision, and what must be true to move on.
 - For each stage: resources needed (people, money, tools, skills), dependencies, and the decision point.
+
+Prefer reversible and staged paths over large one-way commitments. Where the work is authorised and it would help, outline or build a minimal prototype or experiment instead of only describing it.
 
 Respect the owner's ambition. If the larger vision needs resources the owner lacks, say what they are and how they might be obtained (partners, contractors, funding, buying instead of building) rather than quietly shrinking the goal.
 

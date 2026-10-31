@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Retrieve upstream skill packages with provenance, and compare them with local copies.
+
+Retrieval copies files exactly as they exist at a pinned commit of a local clone
+(using `git show`, so nothing in the clone is executed or checked out) and writes
+UPSTREAM.json into the package: repository, full revision, original paths,
+retrieval date, license file, and a SHA-256 for every retrieved file.
+scripts/validate.py later recomputes those hashes, so any local change to an
+upstream file must be declared (catalog `source.modified`) and described in
+CHANGES.md.
+
+Usage:
+  python3 scripts/upstream.py retrieve --clone DIR --repo URL --revision SHA \
+      --path PKG_PATH --dest skills/<category>/<name> [--license-from PATH] \
+      [--extra UPSTREAM_PATH=LOCAL_PATH ...] [--exclude GLOB ...] [--date YYYY-MM-DD]
+  python3 scripts/upstream.py diff --clone DIR --dest skills/<category>/<name>
+
+`diff` prints a unified diff from the pinned upstream files to the local files,
+which is the reviewable upstream-to-local comparison for an adapted package.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import difflib
+import fnmatch
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path, PurePosixPath
+
+MANIFEST = "UPSTREAM.json"
+# Files the firm adds to a package; never part of the upstream comparison.
+FIRM_FILES = {MANIFEST, "INSPECTION.md", "CHANGES.md"}
+FIRM_DIRS = {"evals"}
+
+
+def git(clone: Path, *args: str) -> bytes:
+    return subprocess.run(["git", "-C", str(clone), *args], check=True, capture_output=True).stdout
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def resolve_revision(clone: Path, revision: str) -> str:
+    return git(clone, "rev-parse", "--verify", f"{revision}^{{commit}}").decode().strip()
+
+
+def list_files(clone: Path, revision: str, path: str) -> list[str]:
+    args = ["ls-tree", "-r", "--name-only", revision]
+    if path not in ("", "."):
+        args += ["--", path]
+    return [line for line in git(clone, *args).decode().splitlines() if line]
+
+
+def relative(upstream_path: str, package_path: str) -> str:
+    if package_path in ("", "."):
+        return upstream_path
+    return str(PurePosixPath(upstream_path).relative_to(package_path))
+
+
+def retrieve(args: argparse.Namespace) -> int:
+    clone, dest = Path(args.clone), Path(args.dest)
+    revision = resolve_revision(clone, args.revision)
+    if dest.exists() and any(dest.iterdir()):
+        print(f"refusing to overwrite non-empty {dest}", file=sys.stderr)
+        return 1
+    files: dict[str, dict] = {}
+    excluded: list[str] = []
+
+    def put(upstream_path: str, local: str) -> None:
+        data = git(clone, "show", f"{revision}:{upstream_path}")
+        target = dest / local
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        files[local] = {"upstream_path": upstream_path, "sha256": sha256(data), "bytes": len(data)}
+
+    for upstream_path in list_files(clone, revision, args.path):
+        local = relative(upstream_path, args.path)
+        if any(fnmatch.fnmatch(local, pattern) for pattern in args.exclude):
+            excluded.append(upstream_path)
+            continue
+        put(upstream_path, local)
+    for pair in args.extra:
+        upstream_path, _, local = pair.partition("=")
+        put(upstream_path, local or upstream_path)
+
+    license_local = None
+    if args.license_from:
+        in_package = [local for local, meta in files.items() if meta["upstream_path"] == args.license_from]
+        if in_package:
+            license_local = in_package[0]
+        else:
+            license_local = "LICENSE" if "LICENSE" not in files else "LICENSE.upstream"
+            put(args.license_from, license_local)
+
+    manifest = {
+        "schema": 1,
+        "repository": args.repo,
+        "revision": revision,
+        "package_path": args.path,
+        "retrieved": args.date or dt.date.today().isoformat(),
+        "license_file": license_local,
+        "license_upstream_path": args.license_from,
+        "files": dict(sorted(files.items())),
+        "excluded": excluded,
+    }
+    (dest / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"retrieved {len(files)} files from {args.repo}@{revision[:12]}:{args.path} into {dest}")
+    return 0
+
+
+def diff(args: argparse.Namespace) -> int:
+    clone, dest = Path(args.clone), Path(args.dest)
+    manifest = json.loads((dest / MANIFEST).read_text(encoding="utf-8"))
+    revision = manifest["revision"]
+    out: list[str] = []
+    for local, meta in manifest["files"].items():
+        original = git(clone, "show", f"{revision}:{meta['upstream_path']}").decode("utf-8", errors="replace")
+        target = dest / local
+        current = target.read_text(encoding="utf-8", errors="replace") if target.exists() else ""
+        if original != current:
+            out.extend(difflib.unified_diff(
+                original.splitlines(keepends=True), current.splitlines(keepends=True),
+                fromfile=f"upstream/{meta['upstream_path']}@{revision[:12]}",
+                tofile=f"local/{local}" if target.exists() else "/dev/null (removed locally)"))
+    known = set(manifest["files"]) | FIRM_FILES
+    for path in sorted(dest.rglob("*")):
+        rel = path.relative_to(dest).as_posix()
+        if path.is_file() and rel not in known and rel.split("/", 1)[0] not in FIRM_DIRS:
+            out.extend(difflib.unified_diff([], path.read_text(encoding="utf-8", errors="replace").splitlines(keepends=True),
+                                            fromfile="/dev/null (added locally)", tofile=f"local/{rel}"))
+    sys.stdout.write("".join(out))
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    r = sub.add_parser("retrieve")
+    r.add_argument("--clone", required=True)
+    r.add_argument("--repo", required=True)
+    r.add_argument("--revision", required=True)
+    r.add_argument("--path", required=True)
+    r.add_argument("--dest", required=True)
+    r.add_argument("--license-from")
+    r.add_argument("--extra", action="append", default=[])
+    r.add_argument("--exclude", action="append", default=[])
+    r.add_argument("--date")
+    d = sub.add_parser("diff")
+    d.add_argument("--clone", required=True)
+    d.add_argument("--dest", required=True)
+    args = parser.parse_args(argv[1:])
+    return retrieve(args) if args.command == "retrieve" else diff(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

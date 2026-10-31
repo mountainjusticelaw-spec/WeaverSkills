@@ -29,7 +29,7 @@ Make the firm better over time without pretending to remember more than it does.
 4. **Label the evidence** for each statement: Verified, Source-reported, Assumption, Estimate, Judgment.
 5. **Set scope**: general, industry (name it), technology (name it), or engagement-specific (name it).
 6. **Set status**: `provisional` when seen once or not yet checked; `verified` when confirmed by evidence or repetition, with the evidence linked.
-7. **Record limits and contrary evidence**: where it does not apply, and anything that cuts against it.
+7. **Record limits and contrary evidence**: where it does not apply, and anything that cuts against it. For lessons drawn from an engagement, say explicitly which details stay in the engagement record only.
 8. **File it** using [references/lesson-template.md](references/lesson-template.md) (in WeaverSkills: `knowledge/lessons/YYYY-MM-DD-<topic>.md`, plus a line in the `knowledge/README.md` index) and commit it on the working branch.
 
 Capture during work, not only at the end; details fade fast and sessions end without warning.
@@ -43,6 +43,7 @@ Capture during work, not only at the end; details fade fast and sessions end wit
 ## Review and promote
 
 - When new evidence contradicts a lesson, add it under "Limits and contrary evidence"; if the lesson no longer holds, mark it `superseded` and link its replacement. Do not delete it.
+- When a lesson suggests changing a skill, template, or the foundation, draft the change as a proposal (a branch or a decision record) and leave the existing guidance untouched until it is accepted; never quietly rewrite general skills from one engagement's experience.
 - One experience is not a rule. To make a lesson firm-wide guidance (for example, a change to the foundation or a skill), propose a decision record that cites the evidence. The owner decides.
 
 ## Output
@@ -52,6 +53,7 @@ Capture: the committed lesson file and index line, with a one-line note to the p
 ## Quality bar
 
 - Lesson stated as actionable guidance in one sentence.
+- Fewer, well-supported lessons beat many speculative ones; never invent a lesson to fill a record.
 - Scope and status set; evidence labeled; limits stated.
 - No confidential client material; links instead of copies.
 - Index updated.

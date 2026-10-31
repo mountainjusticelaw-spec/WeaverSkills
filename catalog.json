@@ -24,25 +24,31 @@
       "name": "idea-assessment",
       "category": "consulting",
       "path": "skills/consulting/idea-assessment",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31"
+      "updated": "2026-10-31",
+      "evidence": [
+        "sources/inputs/2026-10-31-research/README.md"
+      ]
     },
     {
       "name": "opportunity-development",
       "category": "consulting",
       "path": "skills/consulting/opportunity-development",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31"
+      "updated": "2026-10-31",
+      "evidence": [
+        "sources/inputs/2026-10-31-research/README.md"
+      ]
     },
     {
       "name": "research-evidence-assessment",
@@ -60,25 +66,31 @@
       "name": "engagement-handoff",
       "category": "operations",
       "path": "skills/operations/engagement-handoff",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31"
+      "updated": "2026-10-31",
+      "evidence": [
+        "sources/inputs/2026-10-31-research/README.md"
+      ]
     },
     {
       "name": "institutional-learning",
       "category": "operations",
       "path": "skills/operations/institutional-learning",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31"
+      "updated": "2026-10-31",
+      "evidence": [
+        "sources/inputs/2026-10-31-research/README.md"
+      ]
     },
     {
       "name": "skill-discovery-assessment",

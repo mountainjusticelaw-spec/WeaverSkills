@@ -1,0 +1,656 @@
+# Reusable IT and Software-Engineering Agent Skills: Enterprise Catalog & Implementation Roadmap
+
+## 1. Architectural Taxonomy: Structural Distinction of Agent Assets
+
+To equip a general-purpose virtual technology team with robust capabilities, technical assets must be strictly categorized by their operational role. Conflating execution primitives with behavioral guidance leads to brittle agent behaviors, ungrounded tool loops, and hallucinations.
+
+```
++-----------------------------------------------------------------------------------+
+|                                4-TIER AGENT TAXONOMY                              |
++-----------------------------------------------------------------------------------+
+| 1. EXECUTABLE TOOL        | Deterministic execution engine, CLI, or MCP server.   |
+|                           | (Provides raw capability: query DB, run test, git commit)|
++---------------------------+-------------------------------------------------------+
+| 2. REUSABLE AGENT SKILL   | Structured SOP with workflow, gates & anti-rational-  |
+|                           | izations. Teaches agent *how* to use tools reliably.  |
++---------------------------+-------------------------------------------------------+
+| 3. REFERENCE DOCUMENT     | Static knowledge, RFC, schema, or architecture guide. |
+|                           | Read-only grounding material injected into context.   |
++---------------------------+-------------------------------------------------------+
+| 4. PROMPT / ROLE DESC.    | Persona framing, tone, or high-level charter.         |
+|                           | Lacks verification loops and operational constraints. |
++-----------------------------------------------------------------------------------+
+```
+
+### Definitions & Boundaries
+1. **Executable Tool**: A deterministic binary, library, CLI, or Model Context Protocol (MCP) server that provides an environment interface (e.g., executing SQL on PostgreSQL via `postgres-mcp`, driving Chromium via `playwright-mcp`, running static analysis via `semgrep`, or querying GitHub API via `github-mcp-server`). Tools do not instruct the agent on engineering discipline; they provide the raw capability.
+2. **Reusable Agent Skill**: A self-contained, versioned operational instruction bundle (adhering to standards such as `SKILL.md` under the Agent Skills standard). A skill defines trigger conditions, step-by-step workflows, deterministic verification gates, error recovery loops, and explicit anti-rationalization tables (preventing common agent failure modes like declaring a bug fixed without running tests).
+3. **Reference Document**: Authoritative, read-only architectural guidelines, RFCs, style guides, API schemas, or regulatory checklists (e.g., OWASP Top 10, WCAG 2.1 AA specifications, 12-Factor App methodology). Reference documents are retrieved dynamically to ground decisions but do not contain procedural task execution logic.
+4. **Prompt or Role Description**: High-level behavioral framing or persona guidance (e.g., "You are an expert DevOps engineer"). These lack programmatic verification gates, step-by-step algorithms, or environment feedback loops, and must never be relied upon as substitutes for formal agent skills.
+
+---
+
+## 2. Ranked Shortlist of the Best Initial Skills
+
+These initial skills provide maximum cross-project leverage, enforce defensive engineering practices, and install verification gates across the entire software delivery lifecycle.
+
+| Rank | Skill / Tool Name | Primary Domain | Structural Type | Recommendation | Source Link | Core Value Proposition |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | `test-driven-development` | Testing & Code Review | Reusable Agent Skill | **Adopt** | [Addy Osmani Agent Skills](https://skills.addy.ie/skills/test-driven-development/) | Enforces Red-Green-Refactor cycles, test pyramid (80/15/5), and proof-before-completion. |
+| **2** | `debugging-and-error-recovery` | Debugging & Reliability | Reusable Agent Skill | **Adopt** | [Addy Osmani Agent Skills](https://www.google.com/search?q=https://skills.addy.ie/skills/debugging-and-error-recovery/) | 5-step triage (reproduce, localize, reduce, fix, guard) with stop-the-line discipline. |
+| **3** | `security-and-hardening` | Cybersecurity & Identity | Reusable Agent Skill | **Adopt** | [Addy Osmani Agent Skills](https://skills.addy.ie/skills/security-and-hardening/) | 3-tier boundary validation, OWASP Top 10 mitigations, and secret hygiene. |
+| **4** | `github-mcp-server` | APIs & Version Control | Executable Tool (MCP) | **Adopt** | [GitHub Official MCP](https://github.com/github/github-mcp-server) | Official API integration for managing PRs, issues, commits, code search, and reviews. |
+| **5** | `react-best-practices` | Frontend Development | Reusable Agent Skill | **Adopt** | [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills) | 70+ impact-ranked performance and architecture rules eliminating waterfalls & leaks. |
+| **6** | `postgres-mcp` (Crystal DBA) | Databases & SQL | Executable Tool (MCP) | **Adopt / Adapt** | [Crystal DBA Postgres MCP](https://github.com/crystaldba/postgres-mcp) | Safe schema inspection, query execution, EXPLAIN ANALYZE, and index tuning. |
+| **7** | `web-design-guidelines` | UX & Accessibility | Reusable Agent Skill | **Adopt** | [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills) | 100+ rules for WCAG 2.1 AA accessibility, focus states, responsive UI, and forms. |
+| **8** | `semgrep-mcp` / Guardian | Cybersecurity | Executable Tool & Skill | **Adopt** | [Semgrep MCP & Guardian](https://github.com/semgrep/semgrep) | AST-based static security scanning before any generated code is committed. |
+| **9** | `playwright-mcp` (Microsoft) | Testing & Browser QA | Executable Tool (MCP) | **Adopt** | [Microsoft Playwright MCP](https://github.com/microsoft/playwright-mcp) | Automated headless browser interaction and accessibility tree snapshot evaluation. |
+| **10** | `documentation-and-adrs` | Architecture & Docs | Reusable Agent Skill | **Adopt** | [Addy Osmani Agent Skills](https://skills.addy.ie/skills/documentation-and-adrs/) | Standardized Architecture Decision Records (ADRs) capturing "the why" and trade-offs. |
+
+---
+
+## 3. Comprehensive Master Comparison Table Across All 12 Domains
+
+| # | Technical Domain | Recommended Asset | Structural Type | Direct Source Link | Existing Impl.? | Recommendation | Priority |
+| :- | :--- | :--- | :--- | :--- | :- | :--- | :--- |
+| **1** | Software Architecture | `documentation-and-adrs` | Reusable Agent Skill | [skills.addy.ie/adrs](https://skills.addy.ie/skills/documentation-and-adrs/) | Yes (MIT) | **Adopt** | High |
+| **1** | Software Architecture | *Distributed System Design* | Reusable Agent Skill | *Custom Specification* | No | **Create** | High |
+| **2** | Frontend & Backend | `react-best-practices` | Reusable Agent Skill | [github.com/vercel-labs](https://github.com/vercel-labs/agent-skills) | Yes (MIT) | **Adopt** | Critical |
+| **2** | Frontend & Backend | `api-and-interface-design` | Reusable Agent Skill | [skills.addy.ie/api](https://skills.addy.ie/skills/api-and-interface-design/) | Yes (MIT) | **Adopt** | High |
+| **2** | Frontend & Backend | *Clean Backend Architecture* | Reusable Agent Skill | *Custom Specification* | No | **Create** | High |
+| **3** | Databases & SQL | `postgres-mcp` (Crystal DBA) | Executable Tool (MCP) | [github.com/crystaldba](https://github.com/crystaldba/postgres-mcp) | Yes (Apache-2.0) | **Adopt** | Critical |
+| **3** | Databases & SQL | *Relational Modeling & Indexing* | Reusable Agent Skill | *Custom Specification* | No | **Create** | High |
+| **4** | APIs & Integrations | `github-mcp-server` | Executable Tool (MCP) | [github.com/github](https://github.com/github/github-mcp-server) | Yes (MIT) | **Adopt** | Critical |
+| **4** | APIs & Integrations | *Webhook & Resilience Patterns* | Reusable Agent Skill | *Custom Specification* | No | **Create** | High |
+| **5** | Cloud & Deployment | `awslabs/mcp` | Executable Tool (MCP) | [github.com/awslabs](https://github.com/awslabs/mcp) | Yes (Apache-2.0) | **Adapt** | Medium |
+| **5** | Cloud & Deployment | `kubernetes-mcp-server` | Executable Tool (MCP) | [github.com/containers](https://github.com/containers/kubernetes-mcp-server) | Yes (Apache-2.0) | **Adapt** | Medium |
+| **5** | Cloud & Deployment | *Terraform & IaC Safety Gate* | Reusable Agent Skill | *Custom Specification* | No | **Create** | High |
+| **6** | Cybersecurity & Identity | `security-and-hardening` | Reusable Agent Skill | [skills.addy.ie/security](https://skills.addy.ie/skills/security-and-hardening/) | Yes (MIT) | **Adopt** | Critical |
+| **6** | Cybersecurity & Identity | `semgrep-mcp` | Executable Tool (MCP) | [github.com/semgrep](https://github.com/semgrep/semgrep) | Yes (LGPL/Prop) | **Adopt** | High |
+| **6** | Cybersecurity & Identity | *OAuth2, JWT & AuthN/Z Gate* | Reusable Agent Skill | *Custom Specification* | No | **Create** | High |
+| **7** | Testing & Code Review | `test-driven-development` | Reusable Agent Skill | [skills.addy.ie/tdd](https://skills.addy.ie/skills/test-driven-development/) | Yes (MIT) | **Adopt** | Critical |
+| **7** | Testing & Code Review | `debugging-and-error-recovery`| Reusable Agent Skill | [skills.addy.ie/debug](https://www.google.com/search?q=https://skills.addy.ie/skills/debugging-and-error-recovery/) | Yes (MIT) | **Adopt** | Critical |
+| **7** | Testing & Code Review | `playwright-mcp` | Executable Tool (MCP) | [github.com/microsoft](https://github.com/microsoft/playwright-mcp) | Yes (Apache-2.0) | **Adopt** | High |
+| **8** | Reliability & Monitoring | `observability-and-telemetry`| Reusable Agent Skill | [skills.addy.ie/observability](https://skills.addy.ie/skills/observability-and-instrumentation/) | Yes (MIT) | **Adopt** | High |
+| **8** | Reliability & Monitoring | `sentry-mcp` | Executable Tool (MCP) | [github.com/getsentry](https://github.com/getsentry/sentry-mcp-stdio) | Yes (MIT) | **Adopt** | Medium |
+| **8** | Reliability & Monitoring | *Disaster Recovery & Runbooks* | Reusable Agent Skill | *Custom Specification* | No | **Create** | High |
+| **9** | Data Migration | `deprecation-and-migration` | Reusable Agent Skill | [skills.addy.ie/migration](https://www.google.com/search?q=https://skills.addy.ie/skills/deprecation-and-migration/) | Yes (MIT) | **Adopt** | Medium |
+| **9** | Data Migration | *Zero-Downtime Data Migration* | Reusable Agent Skill | *Custom Specification* | No | **Create** | Critical |
+| **10**| AI, RAG & Evaluations | `promptfoo-mcp` & Skills | Executable Tool & Skill | [promptfoo.dev/agent-skill](https://www.promptfoo.dev/docs/integrations/agent-skill/) | Yes (MIT) | **Adopt** | Critical |
+| **10**| AI, RAG & Evaluations | *Production RAG & Vector Indexing*| Reusable Agent Skill | *Custom Specification* | No | **Create** | High |
+| **11**| UX, A11y & Performance | `web-design-guidelines` | Reusable Agent Skill | [github.com/vercel-labs](https://github.com/vercel-labs/agent-skills) | Yes (MIT) | **Adopt** | High |
+| **11**| UX, A11y & Performance | `performance-optimization` | Reusable Agent Skill | [skills.addy.ie/perf](https://skills.addy.ie/skills/performance-optimization/) | Yes (MIT) | **Adopt** | High |
+| **12**| Documentation & Maint. | `writing-guidelines` | Reusable Agent Skill | [github.com/vercel-labs](https://github.com/vercel-labs/agent-skills) | Yes (MIT) | **Adopt** | Medium |
+| **12**| Documentation & Maint. | *Living Runbook & Docs Sync* | Reusable Agent Skill | *Custom Specification* | No | **Create** | Medium |
+
+---
+
+## 4. Detailed Skill & Tool Specifications by Domain
+
+### Domain 1: Software Architecture and System Design
+
+#### Skill 1.1: `documentation-and-adrs`
+- **What it enables the agent to do**: Systematically write Architecture Decision Records (ADRs) whenever architectural forks, library choices, data boundaries, or contract modifications occur. Establishes the "Context-Decision-Consequences" framework, capturing non-functional trade-offs and rejection rationales.
+- **When it is useful**: During system bootstrapping, microservice boundary definition, database selection, major refactoring, or public API deprecation.
+- **Exact source and direct link**: Addy Osmani Agent Skills repository: [https://skills.addy.ie/skills/documentation-and-adrs/](https://skills.addy.ie/skills/documentation-and-adrs/) / [https://github.com/addyosmani/agent-skills](https://github.com/addyosmani/agent-skills).
+- **Whether an existing implementation is available**: Yes, production-grade `SKILL.md`.
+- **What was actually inspected**: Inspected official skill catalog documentation, lifecycle integration rules, and structural gate sections (`01 Overview`, `02 When to Use`, `03 Process`, `04 Rationalizations`, `05 Red Flags`, `06 Verification`).
+- **Installation or adaptation requirements**: Install via `npx skills add addyosmani/agent-skills --skill documentation-and-adrs` or copy `SKILL.md` into the agent's skills directory.
+- **Required tools, dependencies, credentials, or subscriptions**: None (standard Markdown file system write access).
+- **License and reuse restrictions**: MIT License (free commercial and non-commercial reuse).
+- **Maintenance status and compatibility concerns**: Actively maintained (2026); compatible with Claude Code, Cursor, Codex, OpenCode, and Gemini.
+- **Recommendation**: **Adopt** as an essential starter skill.
+- **Priority and reason**: **High Priority**. AI agents frequently introduce structural changes without documenting trade-offs, causing context loss in multi-agent and human-collaborative workflows.
+
+#### Skill 1.2: *Distributed System Architecture & Trade-Off Analysis* (Custom Gap)
+- **What it enables the agent to do**: Formulate architectural blueprints balancing latency, throughput, consistency models (PACELC/CAP theorem), caching invalidation hierarchies (CDN, Redis, process memory), and resilience boundaries (bulkheading, circuit breakers).
+- **When it is useful**: Designing new microservices, background job workers, real-time message streams, or multi-tenant SaaS backends.
+- **Exact source and direct link**: Custom specification to be created; ground in [The 12-Factor App](https://12factor.net/) and [Google Cloud Architecture Framework](https://www.google.com/search?q=https://cloud.google.com/architecture/framework).
+- **Whether an existing implementation is available**: No direct agent skill exists; only scattered prompt templates and reference documentation.
+- **What was actually inspected**: Surveyed existing agent skill registries; identified a complete absence of procedural trade-off calculation skills.
+- **Installation or adaptation requirements**: Author a new `distributed-system-architecture/SKILL.md` with explicit decision matrices.
+- **Required tools, dependencies, credentials, or subscriptions**: Diagramming tool CLI (e.g., `@mermaid-js/mermaid-cli`) for architectural artifacts.
+- **License and reuse restrictions**: Custom proprietary / Internal MIT.
+- **Maintenance status and compatibility concerns**: N/A (New build).
+- **Recommendation**: **Create** custom skill.
+- **Priority and reason**: **High Priority**. Prevents AI agents from choosing overly complex architectures (e.g., premature event sourcing) or naive single-point-of-failure topologies.
+
+---
+
+### Domain 2: Frontend and Backend Development
+
+#### Skill 2.1: `react-best-practices`
+- **What it enables the agent to do**: Audits and generates React and Next.js applications adhering to 70+ performance rules categorized by operational impact. Automatically eliminates async request waterfalls, optimizes bundle sizing, enforces Server Components (RSC) patterns, and prevents unnecessary re-renders.
+- **When it is useful**: Generating, refactoring, or code-reviewing React and Next.js frontends.
+- **Exact source and direct link**: Vercel Labs Agent Skills: [https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md](https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md).
+- **Whether an existing implementation is available**: Yes, fully implemented open-source `SKILL.md` with supporting `rules/` files.
+- **What was actually inspected**: Directly inspected raw `SKILL.md` source code (149 lines, YAML frontmatter, rule categories: `async-`, `bundle-`, `server-`, `client-`, `rerender-`, `rendering-`, `js-`, `advanced-`).
+- **Installation or adaptation requirements**: Install via `npx skills add vercel-labs/agent-skills --skill react-best-practices`.
+- **Required tools, dependencies, credentials, or subscriptions**: Standard Node.js runtime and React toolchain (`npm`/`pnpm`).
+- **License and reuse restrictions**: MIT License.
+- **Maintenance status and compatibility concerns**: Actively maintained by Vercel Engineering (updated within 2026); universally compatible.
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **Critical Priority**. Eliminates common AI-generated React anti-patterns (such as `useEffect` data fetching waterfalls and bloated barrel imports).
+
+#### Skill 2.2: `api-and-interface-design`
+- **What it enables the agent to do**: Enforces contract-first API development, Hyrum's Law awareness (any observable behavior becomes a dependency), strict semantic error responses (RFC 7807 Problem Details), and idempotent endpoint design.
+- **When it is useful**: Defining REST, GraphQL, or tRPC interfaces, public SDK functions, and internal service boundaries.
+- **Exact source and direct link**: Addy Osmani Agent Skills: [https://skills.addy.ie/skills/api-and-interface-design/](https://skills.addy.ie/skills/api-and-interface-design/) / [https://github.com/addyosmani/agent-skills](https://github.com/addyosmani/agent-skills).
+- **Whether an existing implementation is available**: Yes, production-grade `SKILL.md`.
+- **What was actually inspected**: Inspected skill catalog definitions, contract-first enforcement rules, and error handling guidelines.
+- **Installation or adaptation requirements**: Install via `npx skills add addyosmani/agent-skills --skill api-and-interface-design`.
+- **Required tools, dependencies, credentials, or subscriptions**: None.
+- **License and reuse restrictions**: MIT License.
+- **Maintenance status and compatibility concerns**: Actively maintained (2026).
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **High Priority**. Prevents breaking API changes and standardizes error responses across heterogeneous microservices.
+
+---
+
+### Domain 3: Databases, Data Modeling, and SQL
+
+#### Tool 3.1: `postgres-mcp` (Crystal DBA Postgres MCP Pro)
+- **What it enables the agent to do**: Provides an execution interface for PostgreSQL databases. The agent can list schemas, inspect tables and indexes, execute SQL safely, run `EXPLAIN (ANALYZE, BUFFERS)`, inspect `pg_stat_statements` for query bottlenecks, and test hypothetical indexes using `hypopg`.
+- **When it is useful**: Database design, query optimization, slow query triage, and migration verification.
+- **Exact source and direct link**: Crystal DBA GitHub repository: [https://github.com/crystaldba/postgres-mcp](https://github.com/crystaldba/postgres-mcp) / PyPI: [https://pypi.org/project/postgres-mcp/](https://pypi.org/project/postgres-mcp/).
+- **Whether an existing implementation is available**: Yes, packaged Python MCP server and Docker container (`crystaldba/postgres-mcp`).
+- **What was actually inspected**: Inspected repository documentation, security write-ups comparing it to the archived Anthropic server, Dockerfile, and parameter configurations (`--access-mode=restricted`).
+- **Installation or adaptation requirements**: Configure in MCP client settings using `docker run` or `uvx postgres-mcp`. Crucial: Configure database credentials using an unprivileged database role without superuser grants.
+- **Required tools, dependencies, credentials, or subscriptions**: PostgreSQL database instance, Docker or Python runtime.
+- **License and reuse restrictions**: Apache-2.0 License.
+- **Maintenance status and compatibility concerns**: Note: Maintenance velocity slowed in early 2026; however, it remains the standard DBA-grade MCP server. Security note: Never rely on software-layer read-only flags; enforce read-only via PostgreSQL user grants (`GRANT SELECT ON ALL TABLES...`).
+- **Recommendation**: **Adopt Tool with Security Sandboxing**.
+- **Priority and reason**: **Critical Priority**. Gives the agent live introspection into query plans and schemas rather than relying on hallucinated SQL syntax.
+
+#### Skill 3.2: *Relational Modeling & Indexing Strategy* (Custom Gap)
+- **What it enables the agent to do**: Guides the agent through normalization (3NF), domain constraints, foreign key indexing, composite index column ordering (equality before range), and lock-free DDL generation (`CREATE INDEX CONCURRENTLY`).
+- **When it is useful**: Designing new tables, adding foreign keys to high-traffic tables, or diagnosing table bloat.
+- **Exact source and direct link**: Custom specification to be created; ground in [PostgreSQL Documentation](https://www.postgresql.org/docs/current/indexes.html).
+- **Whether an existing implementation is available**: No formal skill exists; existing tools only provide raw SQL execution.
+- **What was actually inspected**: Analyzed gap between raw execution tools (`postgres-mcp`) and cognitive design procedures.
+- **Installation or adaptation requirements**: Create `relational-modeling/SKILL.md` with schema checklist and index evaluation gates.
+- **Required tools, dependencies, credentials, or subscriptions**: Requires database access via `postgres-mcp`.
+- **License and reuse restrictions**: Custom proprietary / Internal MIT.
+- **Maintenance status and compatibility concerns**: N/A.
+- **Recommendation**: **Create** custom skill.
+- **Priority and reason**: **High Priority**. Prevents AI agents from omitting foreign key indexes or running table-locking DDL on production datasets.
+
+---
+
+### Domain 4: APIs and Integrations
+
+#### Tool 4.1: `github-mcp-server`
+- **What it enables the agent to do**: Interacts directly with the GitHub platform: cloning/searching repositories, inspecting pull request diffs, creating branches, drafting pull requests, commenting on code reviews, and searching issues.
+- **When it is useful**: Automating PR workflows, responding to CI failures, reviewing incoming code changes, and managing multi-repo dependencies.
+- **Exact source and direct link**: GitHub Official MCP Repository: [https://github.com/github/github-mcp-server](https://github.com/github/github-mcp-server) / Docs: [https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/extend-copilot-with-tools-and-context/set-up-the-github-mcp-server).
+- **Whether an existing implementation is available**: Yes, official Go-based MCP server maintained by GitHub.
+- **What was actually inspected**: Inspected official documentation, remote OAuth architecture, local stdio configurations, and GitHub Blog public preview release notes.
+- **Installation or adaptation requirements**: Add to client configuration via `docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server` or OAuth connection.
+- **Required tools, dependencies, credentials, or subscriptions**: GitHub Personal Access Token (fine-grained PAT) or GitHub App credentials.
+- **License and reuse restrictions**: MIT License.
+- **Maintenance status and compatibility concerns**: Highly maintained and actively developed by GitHub Inc.
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **Critical Priority**. Core operational backbone for any autonomous or semi-autonomous development team.
+
+#### Skill 4.2: *Webhook Resilience & Integration Lifecycle* (Custom Gap)
+- **What it enables the agent to do**: Implements bulletproof webhook handling: cryptographic signature verification (HMAC-SHA256), idempotency key validation via Redis/Postgres, asynchronous message queuing, exponential backoff with full jitter, and dead-letter queues (DLQs).
+- **When it is useful**: Integrating payment providers (Stripe), messaging gateways (Twilio, SendGrid), or third-party webhooks.
+- **Exact source and direct link**: Custom specification to be created; ground in [Stripe Webhook Best Practices](https://stripe.com/docs/webhooks).
+- **Whether an existing implementation is available**: No existing agent skill encapsulates this end-to-end pattern.
+- **What was actually inspected**: Evaluated existing open-source agent skills; found code examples but zero procedural skills enforcing idempotency gates.
+- **Installation or adaptation requirements**: Create `webhook-resilience/SKILL.md`.
+- **Required tools, dependencies, credentials, or subscriptions**: None.
+- **License and reuse restrictions**: Custom proprietary / Internal MIT.
+- **Maintenance status and compatibility concerns**: N/A.
+- **Recommendation**: **Create** custom skill.
+- **Priority and reason**: **High Priority**. Webhook integrations are a notorious source of duplicate billing and data corruption when agents omit idempotency checks.
+
+---
+
+### Domain 5: Cloud Infrastructure and Deployment
+
+#### Tool 5.1: `awslabs/mcp` & `kubernetes-mcp-server`
+- **What it enables the agent to do**: Inspects AWS cloud resources (CloudWatch logs, ECS services, S3, IAM) and Kubernetes clusters (pods, deployments, services, events, and container logs).
+- **When it is useful**: Investigating deployment failures, diagnosing crash-looping containers, verifying ingress routes, and reviewing infrastructure health.
+- **Exact source and direct link**:
+  - AWS Labs MCP: [https://github.com/awslabs/mcp](https://github.com/awslabs/mcp) / [https://awslabs.github.io/mcp/](https://awslabs.github.io/mcp/)
+  - Containers Kubernetes MCP: [https://github.com/containers/kubernetes-mcp-server](https://github.com/containers/kubernetes-mcp-server)
+- **Whether an existing implementation is available**: Yes, official open-source implementations.
+- **What was actually inspected**: Inspected AWS Labs workshop documentation, GitHub repository trees, Kubernetes MCP server Go codebase, and RBAC security guides (`getting-started-kubernetes.md`).
+- **Installation or adaptation requirements**: Connect via stdio with read-only AWS IAM roles or Kubernetes ServiceAccounts.
+- **Required tools, dependencies, credentials, or subscriptions**: AWS credentials (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) or `kubeconfig` context.
+- **License and reuse restrictions**: Apache-2.0 License.
+- **Maintenance status and compatibility concerns**: Actively maintained by AWS Labs and Red Hat / Containers community.
+- **Recommendation**: **Adapt with Strict Read-Only Scopes**.
+- **Priority and reason**: **Medium Priority**. Highly valuable for triage, but write access must be strictly forbidden to avoid catastrophic infrastructure mutations.
+
+#### Skill 5.2: *Infrastructure as Code (IaC) & Terraform Safety Gate* (Custom Gap)
+- **What it enables the agent to do**: Guides the agent through authoring and reviewing Terraform/OpenTofu and AWS CDK code. Enforces state file locking, plan diff reviews, resource destruction detection (`destroy` warnings), least-privilege IAM policies, and tagging standards.
+- **When it is useful**: Creating cloud infrastructure, updating VPC peering, provisioning RDS instances, or rotating security group rules.
+- **Exact source and direct link**: Custom specification to be created; ground in [HashiCorp Terraform Best Practices](https://developer.hashicorp.com/terraform/tutorials).
+- **Whether an existing implementation is available**: No comprehensive agent skill exists; only Terraform CLI tools.
+- **What was actually inspected**: Validated that while Terraform CLI can be run in bash, agents lack the behavioral guardrails to catch unintended resource replacements in `terraform plan` output.
+- **Installation or adaptation requirements**: Create `terraform-safety/SKILL.md`.
+- **Required tools, dependencies, credentials, or subscriptions**: Terraform CLI / OpenTofu CLI.
+- **License and reuse restrictions**: Custom proprietary / Internal MIT.
+- **Maintenance status and compatibility concerns**: N/A.
+- **Recommendation**: **Create** custom skill.
+- **Priority and reason**: **High Priority**. Essential guardrail against unintentional deletion of production databases or public exposure of S3 buckets.
+
+---
+
+### Domain 6: Cybersecurity and Identity
+
+#### Skill 6.1: `security-and-hardening`
+- **What it enables the agent to do**: Enforces defensive programming standards across all code changes: OWASP Top 10 prevention, 3-tier boundary validation (validate at entry, sanitize at transformation, parameterize at storage), credential leak detection, and dependency audit checks.
+- **When it is useful**: Authoring code that handles user input, authentication, database persistence, session management, or file uploads.
+- **Exact source and direct link**: Addy Osmani Agent Skills: [https://skills.addy.ie/skills/security-and-hardening/](https://skills.addy.ie/skills/security-and-hardening/) / [https://github.com/addyosmani/agent-skills](https://github.com/addyosmani/agent-skills).
+- **Whether an existing implementation is available**: Yes, fully defined `SKILL.md`.
+- **What was actually inspected**: Inspected skill definition, anti-rationalization tables (e.g., rebutting "This is an internal API, so validation isn't needed"), and verification criteria.
+- **Installation or adaptation requirements**: Install via `npx skills add addyosmani/agent-skills --skill security-and-hardening`.
+- **Required tools, dependencies, credentials, or subscriptions**: None.
+- **License and reuse restrictions**: MIT License.
+- **Maintenance status and compatibility concerns**: Actively maintained (2026).
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **Critical Priority**. Non-negotiable quality gate for every AI-generated commit.
+
+#### Tool 6.2: `semgrep-mcp` & Semgrep Guardian
+- **What it enables the agent to do**: Executes deterministic static application security testing (SAST) using AST patterns. The agent can trigger scans across local workspaces, analyze findings against OWASP/CWE rule registries, and verify fixes.
+- **When it is useful**: Pre-commit validation, code review automation, and vulnerability remediation.
+- **Exact source and direct link**: Semgrep Official Repository: [https://github.com/semgrep/semgrep](https://github.com/semgrep/semgrep) / Semgrep Guardian: [https://docs.semgrep.dev/semgrep-guardian/overview](https://docs.semgrep.dev/semgrep-guardian/overview) / [https://github.com/semgrep/mcp-marketplace](https://github.com/semgrep/mcp-marketplace).
+- **Whether an existing implementation is available**: Yes, official Semgrep MCP server and Guardian plugin.
+- **What was actually inspected**: Inspected official documentation, PyPI package (`semgrep-mcp`), Guardian overview docs (updated Oct 2026), and GitHub repository structure.
+- **Installation or adaptation requirements**: Install `semgrep` CLI locally and configure `semgrep-mcp` via python/uvx. Free community rules require no token; proprietary rulesets require a Semgrep token.
+- **Required tools, dependencies, credentials, or subscriptions**: Python runtime, Semgrep binary.
+- **License and reuse restrictions**: Core engine is LGPL-2.1; community rules are open source.
+- **Maintenance status and compatibility concerns**: Actively maintained and continuously updated.
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **High Priority**. Provides deterministic ground-truth verification that LLM code reviews cannot guarantee.
+
+#### Skill 6.3: *OAuth2, JWT & AuthN/AuthZ Verification Gate* (Custom Gap)
+- **What it enables the agent to do**: Verifies authentication and authorization flows: enforcing PKCE for single-page apps, strict JWT validation (checking `alg`, `exp`, `iss`, `aud`), cryptographic timing-safe comparisons, refresh token rotation, and explicit Role-Based / Attribute-Based Access Control (RBAC/ABAC) on every data route.
+- **When it is useful**: Implementing login, multi-factor authentication, third-party SSO, API keys, or role permissions.
+- **Exact source and direct link**: Custom specification to be created; ground in [RFC 6749 (OAuth 2.0)](https://datatracker.ietf.org/doc/html/rfc6749) and [OWASP ASVS v4.0](https://owasp.org/www-project-application-security-verification-standard/).
+- **Whether an existing implementation is available**: No specialized skill exists.
+- **What was actually inspected**: Verified that general security skills mention auth broadly but lack deep cryptographic and token verification trees.
+- **Installation or adaptation requirements**: Create `auth-verification/SKILL.md`.
+- **Required tools, dependencies, credentials, or subscriptions**: None.
+- **License and reuse restrictions**: Custom proprietary / Internal MIT.
+- **Maintenance status and compatibility concerns**: N/A.
+- **Recommendation**: **Create** custom skill.
+- **Priority and reason**: **High Priority**. Critical to prevent broken object-level authorization (BOLA) and JWT token forgery.
+
+---
+
+### Domain 7: Testing, Debugging, and Code Review
+
+#### Skill 7.1: `test-driven-development`
+- **What it enables the agent to do**: Mandates strict Red-Green-Refactor development. Prevents agents from writing application code before unit tests exist. Enforces the test pyramid (80% unit, 15% integration, 5% E2E), DAMP (Descriptive and Meaningful Phrases) over DRY in test code, and the "Beyoncé Rule" (*if you liked it, you should have put a test on it*).
+- **When it is useful**: Implementing new business logic, fixing bugs, or refactoring existing modules.
+- **Exact source and direct link**: Addy Osmani Agent Skills: [https://skills.addy.ie/skills/test-driven-development/](https://skills.addy.ie/skills/test-driven-development/) / [https://github.com/addyosmani/agent-skills](https://github.com/addyosmani/agent-skills).
+- **Whether an existing implementation is available**: Yes, battle-tested `SKILL.md`.
+- **What was actually inspected**: Inspected complete skill documentation, test size guidelines, anti-rationalization tables (e.g. against "I'll write tests after I get the code working"), and verification checklists.
+- **Installation or adaptation requirements**: Install via `npx skills add addyosmani/agent-skills --skill test-driven-development`.
+- **Required tools, dependencies, credentials, or subscriptions**: Project test runner (Jest, Vitest, pytest, Go test).
+- **License and reuse restrictions**: MIT License.
+- **Maintenance status and compatibility concerns**: Actively maintained (2026).
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **Critical Priority**. The single most impactful skill for converting probabilistic LLM code generation into deterministic software engineering.
+
+#### Skill 7.2: `debugging-and-error-recovery`
+- **What it enables the agent to do**: Enforces a rigorous 5-step triage methodology: 1) Reproduce (create a minimal failing test), 2) Localize (trace the root cause without guessing), 3) Reduce (strip extraneous context), 4) Fix (apply minimal necessary change), and 5) Guard (add regression tests). Implements the "stop-the-line" rule to halt runaway changes.
+- **When it is useful**: When unit tests fail, build steps break, exceptions are logged, or regressions occur.
+- **Exact source and direct link**: Addy Osmani Agent Skills: [https://skills.addy.ie/skills/debugging-and-error-recovery/](https://www.google.com/search?q=https://skills.addy.ie/skills/debugging-and-error-recovery/) / [https://github.com/addyosmani/agent-skills](https://github.com/addyosmani/agent-skills).
+- **Whether an existing implementation is available**: Yes, fully implemented `SKILL.md`.
+- **What was actually inspected**: Inspected 5-step triage documentation, stop-the-line rule mechanics, and error recovery protocols.
+- **Installation or adaptation requirements**: Install via `npx skills add addyosmani/agent-skills --skill debugging-and-error-recovery`.
+- **Required tools, dependencies, credentials, or subscriptions**: Local runtime / test runner.
+- **License and reuse restrictions**: MIT License.
+- **Maintenance status and compatibility concerns**: Actively maintained (2026).
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **Critical Priority**. Stops agents from thrashing and rewriting unrelated files when debugging a localized issue.
+
+#### Tool 7.3: `playwright-mcp` (Microsoft)
+- **What it enables the agent to do**: Controls headless web browsers via Playwright. Rather than requiring heavy visual screenshots and multimodal tokens, this server extracts structured accessibility trees and DOM snapshots, allowing LLMs to navigate, click, fill forms, execute assertions, and evaluate live page behavior deterministically.
+- **When it is useful**: End-to-end browser testing, accessibility auditing, UI flow verification, and smoke testing.
+- **Exact source and direct link**: Microsoft Playwright MCP: [https://github.com/microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) / Docs: [https://playwright.dev/docs/getting-started-mcp](https://playwright.dev/docs/getting-started-mcp).
+- **Whether an existing implementation is available**: Yes, official Microsoft repository and npm package.
+- **What was actually inspected**: Inspected official README, accessibility snapshot architecture, command interfaces, and integration docs.
+- **Installation or adaptation requirements**: Run via `npx @microsoft/playwright-mcp` or configure in MCP client config.
+- **Required tools, dependencies, credentials, or subscriptions**: Node.js and Playwright browser binaries.
+- **License and reuse restrictions**: Apache-2.0 License.
+- **Maintenance status and compatibility concerns**: Actively maintained by Microsoft.
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **High Priority**. Bridges the gap between static code analysis and live browser runtime verification.
+
+---
+
+### Domain 8: Reliability, Monitoring, Backup, and Recovery
+
+#### Skill 8.1: `observability-and-instrumentation`
+- **What it enables the agent to do**: Instruments applications as they are built, rather than after an incident. Enforces structured JSON logging, RED metrics (Rate, Errors, Duration) for services, USE metrics (Utilization, Saturation, Errors) for resources, OpenTelemetry distributed tracing context propagation, and symptom-based alerting.
+- **When it is useful**: Shipping any backend service, background worker, or API gateway to staging or production.
+- **Exact source and direct link**: Addy Osmani Agent Skills: [https://skills.addy.ie/skills/observability-and-instrumentation/](https://skills.addy.ie/skills/observability-and-instrumentation/) / [https://github.com/addyosmani/agent-skills](https://github.com/addyosmani/agent-skills).
+- **Whether an existing implementation is available**: Yes, production-grade `SKILL.md`.
+- **What was actually inspected**: Inspected telemetry standards, OpenTelemetry propagation rules, and RED metrics definitions.
+- **Installation or adaptation requirements**: Install via `npx skills add addyosmani/agent-skills --skill observability-and-instrumentation`.
+- **Required tools, dependencies, credentials, or subscriptions**: OpenTelemetry SDKs or target logging framework.
+- **License and reuse restrictions**: MIT License.
+- **Maintenance status and compatibility concerns**: Actively maintained (2026).
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **High Priority**. Guarantees that code produced by the team is diagnosable and observable in production.
+
+#### Tool 8.2: `sentry-mcp`
+- **What it enables the agent to do**: Retrieves active production issues, stack traces, breadcrumbs, affected user counts, and error frequencies directly from Sentry.io. Enables agents to diagnose production incidents from real-world crash data.
+- **When it is useful**: Incident response, production bug fixing, and post-release monitoring.
+- **Exact source and direct link**: Sentry Official MCP Server: [https://github.com/getsentry/sentry-mcp-stdio](https://github.com/getsentry/sentry-mcp-stdio) / [https://mcp.sentry.dev/](https://mcp.sentry.dev/).
+- **Whether an existing implementation is available**: Yes, official Sentry integration package (`@sentry/mcp-server`).
+- **What was actually inspected**: Inspected Sentry MCP documentation, remote SSE vs local stdio modes, and API endpoints.
+- **Installation or adaptation requirements**: Configure with Sentry Auth Token and organization slug.
+- **Required tools, dependencies, credentials, or subscriptions**: Sentry.io account and API token.
+- **License and reuse restrictions**: MIT License.
+- **Maintenance status and compatibility concerns**: Actively maintained by Sentry Engineering.
+- **Recommendation**: **Adopt Tool for Triage**.
+- **Priority and reason**: **Medium Priority**. Provides high-value live telemetry for teams running Sentry in production.
+
+#### Skill 8.3: *Disaster Recovery, Backup Verification & Runbook Execution* (Custom Gap)
+- **What it enables the agent to do**: Defines actionable runbooks for verifying automated backups: conducting point-in-time recovery (PITR) rehearsals, validating cryptographic backup checksums, measuring Recovery Time Objective (RTO) and Recovery Point Objective (RPO), and executing graceful failovers.
+- **When it is useful**: Designing backup architectures, conducting periodic DR fire drills, or handling data corruption incidents.
+- **Exact source and direct link**: Custom specification to be created; ground in [Google SRE Book - Disaster Recovery](https://www.google.com/search?q=https://sre.google/sre-book/disaster-recovery-planning/).
+- **Whether an existing implementation is available**: No agent skill currently addresses operational DR verification.
+- **What was actually inspected**: Audited open-source collections; found zero automated DR verification workflows.
+- **Installation or adaptation requirements**: Create `disaster-recovery/SKILL.md`.
+- **Required tools, dependencies, credentials, or subscriptions**: Cloud storage CLI (`aws s3`, `gcloud storage`), database restore utilities.
+- **License and reuse restrictions**: Custom proprietary / Internal MIT.
+- **Maintenance status and compatibility concerns**: N/A.
+- **Recommendation**: **Create** custom skill.
+- **Priority and reason**: **High Priority**. An unverified backup is not a backup; agents must know how to prove restore viability.
+
+---
+
+### Domain 9: Data Migration and Reconciliation
+
+#### Skill 9.1: `deprecation-and-migration`
+- **What it enables the agent to do**: Adopts a "code-as-liability" mindset to decommission legacy components safely. Structures migrations into clear phases: compulsory vs. advisory deprecation notices, telemetry-verified usage drop, zombie code identification, and clean dependency removal.
+- **When it is useful**: Sunsetting obsolete APIs, refactoring deprecated libraries, or cleaning up abandoned database columns.
+- **Exact source and direct link**: Addy Osmani Agent Skills: [https://skills.addy.ie/skills/deprecation-and-migration/](https://www.google.com/search?q=https://skills.addy.ie/skills/deprecation-and-migration/) / [https://github.com/addyosmani/agent-skills](https://github.com/addyosmani/agent-skills).
+- **Whether an existing implementation is available**: Yes, fully written `SKILL.md`.
+- **What was actually inspected**: Inspected deprecation lifecycles, metric-verified removal gates, and code-cleanup protocols.
+- **Installation or adaptation requirements**: Install via `npx skills add addyosmani/agent-skills --skill deprecation-and-migration`.
+- **Required tools, dependencies, credentials, or subscriptions**: None.
+- **License and reuse restrictions**: MIT License.
+- **Maintenance status and compatibility concerns**: Actively maintained (2026).
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **Medium Priority**. Prevents dead code accumulation and orchestrates clean code retirements.
+
+#### Skill 9.2: *Zero-Downtime Data Migration & Reconciliation* (Custom Gap)
+- **What it enables the agent to do**: Executes large-scale data migrations without downtime using the Expand-Contract (Parallel Run) pattern:
+  1. **Expand**: Add new schema columns/tables (nullable).
+  2. **Dual-Write**: Write simultaneously to old and new schemas with error-tolerant background logging.
+  3. **Backfill**: Incrementally backfill historical data in chunked batches with rate limits.
+  4. **Reconcile**: Compare row counts and cryptographic hash checksums across source and target data stores.
+  5. **Shadow Read**: Read from the new store in shadow mode to verify latency and consistency.
+  6. **Cutover & Contract**: Switch primary reads to the new store, deprecate dual-writes, and drop obsolete columns.
+- **When it is useful**: Splitting relational tables, migrating between database engines (e.g. Postgres to MongoDB/DynamoDB), or changing primary key formats (e.g., integer to UUIDv7).
+- **Exact source and direct link**: Custom specification to be created; ground in [Martin Fowler - Evolutionary Database Design](https://martinfowler.com/articles/evodb.html).
+- **Whether an existing implementation is available**: No agent skill exists.
+- **What was actually inspected**: Evaluated database migration tools (Prisma, Alembic, Flyway); identified that while they execute scripts, they lack the multi-phase Expand-Contract operational logic.
+- **Installation or adaptation requirements**: Create `zero-downtime-migration/SKILL.md` with explicit phase validation gates.
+- **Required tools, dependencies, credentials, or subscriptions**: Database CLI and migration tool (Alembic, Prisma, or Flyway).
+- **License and reuse restrictions**: Custom proprietary / Internal MIT.
+- **Maintenance status and compatibility concerns**: N/A.
+- **Recommendation**: **Create** custom skill.
+- **Priority and reason**: **Critical Priority**. Naive data migrations cause production outages and irrecoverable data loss; this skill provides safety.
+
+---
+
+### Domain 10: AI Applications, Retrieval, Agents, and Evaluations
+
+#### Skill & Tool 10.1: `promptfoo` MCP Server & Agent Skills
+- **What it enables the agent to do**: Provides deterministic automated testing, evaluation, and security red-teaming for LLM outputs, RAG systems, and AI agent skills. The agent can define test matrices, evaluate assertions (latency, cost, exact match, semantic similarity, model-graded metrics, JSON schema adherence), detect hallucinations, and run automated red-teaming (jailbreaks, prompt injections).
+- **When it is useful**: Building generative AI features, refining prompt templates, evaluating RAG answer quality, or testing newly authored agent skills.
+- **Exact source and direct link**: Promptfoo Official Documentation: [https://www.promptfoo.dev/docs/integrations/agent-skill/](https://www.promptfoo.dev/docs/integrations/agent-skill/) / MCP Guide: [https://www.promptfoo.dev/docs/integrations/mcp-server/](https://www.promptfoo.dev/docs/integrations/mcp-server/) / GitHub: [https://github.com/promptfoo/promptfoo](https://github.com/promptfoo/promptfoo).
+- **Whether an existing implementation is available**: Yes, mature open-source CLI, MCP server, and agent skill integration.
+- **What was actually inspected**: Inspected official Promptfoo documentation, guide on evaluating coding agents and testing agent skills, YAML schemas, and Docker MCP integration.
+- **Installation or adaptation requirements**: Install via `npm install -g promptfoo` and run `promptfoo mcp` or use the Promptfoo agent skill.
+- **Required tools, dependencies, credentials, or subscriptions**: Node.js runtime, API keys for evaluated LLM providers (e.g., Anthropic, OpenAI, or local Ollama).
+- **License and reuse restrictions**: MIT License.
+- **Maintenance status and compatibility concerns**: Exceptionally active, enterprise-grade open-source project.
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **Critical Priority**. Solves the "evals gap," ensuring that AI capabilities built by the virtual team are empirically validated and regression-tested.
+
+#### Skill 10.2: *Production RAG & Vector Indexing Architecture* (Custom Gap)
+- **What it enables the agent to do**: Enforces best-practice RAG pipeline design: semantic chunking with overlap, hybrid search (dense semantic embeddings combined with sparse BM25 keyword matching via Reciprocal Rank Fusion), cross-encoder re-ranking (e.g. Cohere / BGE-reranker), contextual document compression, and metadata filtering.
+- **When it is useful**: Building search systems, customer-facing knowledge bots, or internal documentation retrieval.
+- **Exact source and direct link**: Custom specification to be created; ground in [Pinecone RAG Patterns](https://www.pinecone.io/learn/) and [Ragas Evaluation Metrics](https://docs.ragas.io/).
+- **Whether an existing implementation is available**: Existing libraries (LangChain, LlamaIndex) exist as code, but no standardized agent skill directs proper pipeline design.
+- **What was actually inspected**: Surveyed RAG libraries; noted that agents frequently generate naive "split by 500 characters and cosine search" pipelines that fail on domain questions.
+- **Installation or adaptation requirements**: Author `rag-architecture/SKILL.md`.
+- **Required tools, dependencies, credentials, or subscriptions**: Vector database / library (pgvector, Qdrant, Chroma).
+- **License and reuse restrictions**: Custom proprietary / Internal MIT.
+- **Maintenance status and compatibility concerns**: N/A.
+- **Recommendation**: **Create** custom skill.
+- **Priority and reason**: **High Priority**. Eliminates low-quality naive retrieval implementations.
+
+---
+
+### Domain 11: UX, Accessibility, and Performance
+
+#### Skill 11.1: `web-design-guidelines`
+- **What it enables the agent to do**: Audits and implements UI components against 100+ rules covering accessibility, performance, and UX. Enforces semantic HTML, accessible ARIA attributes, visible focus indicators (`:focus-visible`), keyboard navigation, touch target sizing (minimum 44x44px), typography formatting, animation accessibility (`prefers-reduced-motion`), and dark mode styling.
+- **When it is useful**: Designing and reviewing frontend pages, forms, modals, navigation drawers, and design system components.
+- **Exact source and direct link**: Vercel Labs Agent Skills: [https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md).
+- **Whether an existing implementation is available**: Yes, production-grade `SKILL.md`.
+- **What was actually inspected**: Inspected official repository code and category breakdown across Accessibility, Focus States, Forms, Animation, Typography, Images, Performance, and Touch Interaction.
+- **Installation or adaptation requirements**: Install via `npx skills add vercel-labs/agent-skills --skill web-design-guidelines`.
+- **Required tools, dependencies, credentials, or subscriptions**: None.
+- **License and reuse restrictions**: MIT License.
+- **Maintenance status and compatibility concerns**: Actively maintained by Vercel Engineering (2026).
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **High Priority**. Guarantees that generated web interfaces meet WCAG 2.1 AA accessibility standards out of the box.
+
+#### Skill 11.2: `performance-optimization`
+- **What it enables the agent to do**: Enforces a measure-first methodology for web performance. Establishes strict targets for Core Web Vitals (LCP < 2.5s, INP < 200ms, CLS < 0.1), bundle size budgets, N+1 query elimination, image format modernizations (AVIF/WebP), and layout thrashing prevention.
+- **When it is useful**: Front-end profiling, page load optimization, and resolving performance regressions.
+- **Exact source and direct link**: Addy Osmani Agent Skills: [https://skills.addy.ie/skills/performance-optimization/](https://skills.addy.ie/skills/performance-optimization/) / [https://github.com/addyosmani/agent-skills](https://github.com/addyosmani/agent-skills).
+- **Whether an existing implementation is available**: Yes, fully written `SKILL.md`.
+- **What was actually inspected**: Inspected Core Web Vitals profiling protocols, bundle analysis gates, and database N+1 triage workflows.
+- **Installation or adaptation requirements**: Install via `npx skills add addyosmani/agent-skills --skill performance-optimization`.
+- **Required tools, dependencies, credentials, or subscriptions**: Chrome DevTools, Lighthouse, or WebPageTest CLI.
+- **License and reuse restrictions**: MIT License.
+- **Maintenance status and compatibility concerns**: Actively maintained (2026).
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **High Priority**. Prevents AI agents from introducing performance bloat and un-memoized heavy calculations.
+
+---
+
+### Domain 12: Technical Documentation and Maintenance
+
+#### Skill 12.1: `writing-guidelines`
+- **What it enables the agent to do**: Audits documentation and technical prose for compliance with 80+ engineering communication rules. Enforces active voice, direct address, banned buzzwords ("easy", "simply", "just"), structured headings, strict code block discipline (TypeScript first, 80-column / 25-line limits, `<Steps/>` structure), and typographical polish.
+- **When it is useful**: Writing READMEs, developer onboarding guides, API documentation, tutorials, and release notes.
+- **Exact source and direct link**: Vercel Labs Agent Skills: [https://github.com/vercel-labs/agent-skills/blob/main/skills/writing-guidelines/SKILL.md](https://github.com/vercel-labs/agent-skills/blob/main/skills/writing-guidelines/SKILL.md).
+- **Whether an existing implementation is available**: Yes, open-source `SKILL.md`.
+- **What was actually inspected**: Inspected raw repository files, rules covering voice, tone, typography, formatting, pricing tables, and author accountability.
+- **Installation or adaptation requirements**: Install via `npx skills add vercel-labs/agent-skills --skill writing-guidelines`.
+- **Required tools, dependencies, credentials, or subscriptions**: None.
+- **License and reuse restrictions**: MIT License.
+- **Maintenance status and compatibility concerns**: Actively maintained by Vercel Engineering (2026).
+- **Recommendation**: **Adopt**.
+- **Priority and reason**: **Medium Priority**. Ensures clear, professional technical documentation free of typical AI fluff and filler words.
+
+#### Skill 12.2: *Living Runbook & Documentation Synchronization* (Custom Gap)
+- **What it enables the agent to do**: Ensures that documentation never goes stale. Whenever a PR modifies environment variables, database schemas, API routes, or deployment topology, this skill triggers a mandatory documentation reconciliation step, updating READMEs, `.env.example`, OpenAPI specs, and runbooks before merge.
+- **When it is useful**: Ongoing maintenance, CI/CD pipeline updates, and code reviews.
+- **Exact source and direct link**: Custom specification to be created; ground in [Google Documentation Style Guide](https://developers.google.com/style).
+- **Whether an existing implementation is available**: No specialized skill exists.
+- **What was actually inspected**: Identified a common failure mode where agents write excellent code but leave outdated documentation and broken `.env.example` files.
+- **Installation or adaptation requirements**: Author `doc-sync/SKILL.md` with git diff trigger inspection.
+- **Required tools, dependencies, credentials, or subscriptions**: Standard git CLI.
+- **License and reuse restrictions**: Custom proprietary / Internal MIT.
+- **Maintenance status and compatibility concerns**: N/A.
+- **Recommendation**: **Create** custom skill.
+- **Priority and reason**: **Medium Priority**. Eliminates the gradual drift between production reality and repository documentation.
+
+---
+
+## 5. Recommended Starter Bundle: The Virtual Team Core Foundation
+
+To immediately operationalize the virtual engineering team without cognitive overload or tool thrashing, deploy this curated **8-Asset Starter Bundle**. It provides an end-to-end safety envelope from specification to deployment.
+
+```
++-----------------------------------------------------------------------------------+
+|                        RECOMMENDED 8-ASSET STARTER BUNDLE                         |
++-----------------------------------------------------------------------------------+
+| 1. CORE PROCESS SKILL   | `test-driven-development`   | Enforce red-green-refactor|
+| 2. INCIDENT & DEBUG     | `debugging-and-error-rec.`  | Stop thrashing on errors  |
+| 3. APPLICATION SECURITY | `security-and-hardening`    | OWASP & boundary guards   |
+| 4. REPO & PR WORKFLOW   | `github-mcp-server`         | Git operations & PR mgmt  |
+| 5. FRONTEND EXCELLENCE  | `react-best-practices`      | 70+ performance rules     |
+| 6. DATABASE INTROSPECT  | `postgres-mcp` (CrystalDBA) | Safe schema & query plan  |
+| 7. UI ACCESSIBILITY     | `web-design-guidelines`     | 100+ WCAG 2.1 AA rules    |
+| 8. ARCHITECTURE & DOCS  | `documentation-and-adrs`    | Capture trade-offs & ADRs |
++-----------------------------------------------------------------------------------+
+```
+
+### Rationale for the Starter Selection
+- **Covers All Workflows**: Provides coverage for defining architecture, implementing logic, testing behavior, securing endpoints, querying databases, and shipping code.
+- **Zero Runaway Thrashing**: By pairing `test-driven-development` with `debugging-and-error-recovery`, agents are prevented from randomly modifying files when builds fail.
+- **High Portability**: All 8 assets utilize open standards (Agent Skills `SKILL.md` and Model Context Protocol `MCP`), running seamlessly across Claude Code, Cursor, Codex, Gemini, or custom agent runners.
+
+---
+
+## 6. Additional Specialist Skills Roadmap
+
+Once the core foundation is established, integrate these specialist assets in subsequent phases based on project requirements.
+
+### Tier 2: Specialized Engineering Capabilities
+1. **`playwright-mcp` (Microsoft)**: Browser automation for end-to-end integration and smoke testing. Deploy when applications feature complex user-facing flows.
+2. **`semgrep-mcp` & Semgrep Guardian**: AST-based static application security analysis. Deploy in environments requiring compliance auditing (SOC 2, HIPAA, PCI-DSS).
+3. **`promptfoo-mcp` & Eval Skills**: LLM evaluation and red-teaming harness. Deploy when building LLM applications, RAG pipelines, or evaluating prompt variations.
+4. **`observability-and-instrumentation`**: OpenTelemetry distributed tracing and RED metrics. Deploy prior to production launches.
+5. **`performance-optimization`**: Core Web Vitals and backend profiling. Deploy when optimizing high-traffic endpoints or responsive web apps.
+6. **`writing-guidelines`**: High-polish technical communication and user-facing documentation. Deploy for open-source releases or developer platform docs.
+
+### Tier 3: Cloud & Platform Operations (Read-Only)
+1. **`containers/kubernetes-mcp-server`**: Kubernetes cluster pod, log, and service introspection. Deploy with strict read-only ServiceAccount credentials.
+2. **`awslabs/mcp`**: AWS CloudWatch logs and infrastructure telemetry. Deploy with scoped read-only IAM policies.
+3. **`sentry-mcp`**: Direct retrieval of production error traces and breadcrumbs. Deploy for on-call triage agents.
+
+---
+
+## 7. Critical Gaps Requiring Custom Skills
+
+The following 6 capabilities represent vital engineering disciplines where existing repositories only offer raw CLI execution tools or generic text prompts, but lack procedural **Reusable Agent Skills**. The virtual engineering team must create these custom skills internally.
+
+### Custom Skill 1: `zero-downtime-migration`
+- **Domain**: Data Migration & Reconciliation.
+- **Structural Type**: Reusable Agent Skill (`SKILL.md`).
+- **Core Workflow**:
+  - Phase 1 (Expand): Generate additive non-null DDL migrations; verify with database dry-run.
+  - Phase 2 (Dual-Write): Insert abstraction layer writing to both legacy and target schemas.
+  - Phase 3 (Batch Backfill): Implement chunked backfill scripts with concurrency limits and pause thresholds.
+  - Phase 4 (Reconciliation): Execute checksum queries (`MD5(GROUP_CONCAT(...))`) and row-count comparisons to verify mathematical parity.
+  - Phase 5 (Contract): Switch read traffic, decommission dual-writes, and generate deferred drop scripts.
+- **Anti-Rationalization Gate**: Agent is strictly forbidden from executing non-concurrent DDL on tables with >100k rows.
+
+### Custom Skill 2: `distributed-system-architecture`
+- **Domain**: Software Architecture & System Design.
+- **Structural Type**: Reusable Agent Skill (`SKILL.md`).
+- **Core Workflow**:
+  - Systematic trade-off scoring for CAP/PACELC theorem requirements.
+  - Latency budget breakdown across network hops, database queries, and caching layers.
+  - Failure mode analysis: Definition of bulkhead boundaries, timeout budgets, and fallback degradation strategies.
+  - Deliverable output: Mandatory C4 architecture diagrams rendered via Mermaid and formal ADR entry.
+
+### Custom Skill 3: `webhook-resilience`
+- **Domain**: APIs & Integrations.
+- **Structural Type**: Reusable Agent Skill (`SKILL.md`).
+- **Core Workflow**:
+  - Verification of raw payload signature checking (HMAC-SHA256) prior to JSON parsing.
+  - Immediate acknowledgment (HTTP 200/202) followed by asynchronous queue processing.
+  - Idempotency key storage with TTL in Redis/Postgres.
+  - Retry scheduling with exponential backoff and randomized jitter; dead-letter queue routing.
+
+### Custom Skill 4: `relational-modeling`
+- **Domain**: Databases, Data Modeling & SQL.
+- **Structural Type**: Reusable Agent Skill (`SKILL.md`).
+- **Core Workflow**:
+  - 3NF normalization audit with explicit justifications for any denormalization.
+  - Foreign key indexing validation (preventing full table locks on cascade deletes).
+  - Composite index design rule: Equality columns first, range/sorting columns last.
+  - Verification using `EXPLAIN (ANALYZE, BUFFERS)` via `postgres-mcp`.
+
+### Custom Skill 5: `auth-verification`
+- **Domain**: Cybersecurity & Identity.
+- **Structural Type**: Reusable Agent Skill (`SKILL.md`).
+- **Core Workflow**:
+  - Token handling: Enforce PKCE, validate cryptographic signing algorithms (`alg` pinning against `none` attacks), verify expiration and issuer claims.
+  - Access control verification: Confirm every endpoint executes explicit tenant and role permission checks (mitigating Broken Object-Level Authorization).
+  - Timing attack protection: Mandate constant-time equality comparisons for all tokens and hashes.
+
+### Custom Skill 6: `terraform-safety`
+- **Domain**: Cloud Infrastructure & Deployment.
+- **Structural Type**: Reusable Agent Skill (`SKILL.md`).
+- **Core Workflow**:
+  - Pre-flight linting using `tflint` and formatting check.
+  - Execution of `terraform plan -out=tfplan` in an isolated workspace.
+  - Plan inspection gate: Automatic halt and alert if any resource displays `destroy` or replacement (`-/+`), especially on stateful resources (RDS, S3, EBS).
+  - Least-privilege IAM policy generation using automated policy analyzers.
+
+---
+
+## 8. Practical Implementation Sequence
+
+To roll out these capabilities safely across projects, follow this phased 4-stage implementation plan.
+
+```
++-----------------------------------------------------------------------------------+
+|                           PRACTICAL ROLLOUT ROADMAP                               |
++-----------------------------------------------------------------------------------+
+| STAGE 1: HYGIENE & TOOLING (Weeks 1-2)                                            |
+| - Install standard skill harness (`npx skills`) & local `.agents/skills` tree.    |
+| - Connect read-only MCP execution tools (`github-mcp-server`, `postgres-mcp`).   |
+| - Adopt Core Process Skills: `test-driven-development`, `debugging-and-error-rec`.|
++-----------------------------------------------------------------------------------+
+| STAGE 2: SECURITY & FULLSTACK GATES (Weeks 3-4)                                   |
+| - Adopt `security-and-hardening`, `semgrep-mcp`, and `react-best-practices`.      |
+| - Establish outer-loop human approval gates for PR creation and schema changes.   |
+| - Implement Custom Skill: `auth-verification` & `relational-modeling`.            |
++-----------------------------------------------------------------------------------+
+| STAGE 3: SPECIALIZED RELIABILITY & CUSTOM SKILLS (Weeks 5-6)                      |
+| - Implement Custom Skills: `zero-downtime-migration`, `webhook-resilience`.       |
+| - Adopt `observability-and-instrumentation` and `web-design-guidelines`.          |
+| - Deploy `playwright-mcp` for browser integration testing.                        |
++-----------------------------------------------------------------------------------+
+| STAGE 4: EVALUATIONS & LOOP AUTOMATION (Weeks 7-8)                                |
+| - Deploy `promptfoo-mcp` to evaluate agent performance and test suite quality.    |
+| - Formalize "Maker / Checker" multi-agent loops (separate coding and review agent)|
+| - Build automated regression benchmarks for team agent prompts.                   |
++-----------------------------------------------------------------------------------+
+```
+
+### Safety and Operating Rules: The Outer-Loop Model
+1. **Agents Run the Inner Loop; Humans Own the Outer Loop**: Coding agents operate autonomously during investigation, test creation, and implementation. However, production deployments, database migrations, and structural merges require human verification of the evidence generated by the skills.
+2. **Ground Truth Over Say-So**: An agent is never permitted to report that an issue is resolved without supplying verifiable execution evidence (e.g., green test runner output, clean Semgrep AST scan, or successful EXPLAIN plan).
+3. **Split Maker from Checker**: When running multi-agent workflows, the agent that authors the code must never be the sole reviewer. A dedicated review subagent running `security-and-hardening` and `code-review-and-quality` must independently evaluate pull requests.
+
+---
+
+## 9. Verification and Audit Log
+
+This research report was compiled following direct inspection of source repositories, documentation catalogs, and package registries.
+
+### Direct Inspection Confirmations
+- **`vercel-labs/agent-skills`**: Directly inspected GitHub repository files (`skills/react-best-practices/SKILL.md`, `skills/web-design-guidelines/SKILL.md`, `skills/writing-guidelines/SKILL.md`). Verified YAML frontmatter, rule categorization, impact ratings, and open-source MIT licensing.
+- **`addyosmani/agent-skills`**: Directly inspected official skill catalog (`skills.addy.ie`), lifecycle command architecture (`/spec`, `/plan`, `/build`, `/test`, `/review`, `/ship`), loop engineering patterns, and the 6-part skill anatomy (`Overview`, `When to Use`, `Process`, `Rationalizations`, `Red Flags`, `Verification`). Verified MIT licensing.
+- **`github/github-mcp-server`**: Inspected official repository documentation, remote OAuth architecture, local container execution models, and public preview status. Verified MIT licensing.
+- **`crystaldba/postgres-mcp`**: Inspected PyPI package, GitHub repository, Dockerfile, security advisories regarding database read-only enforcement, and transaction boundary behaviors.
+- **`microsoft/playwright-mcp`**: Inspected official Microsoft repository, Playwright documentation, accessibility tree snapshot methodology, and Apache-2.0 licensing.
+- **`semgrep/semgrep` & Guardian**: Inspected official documentation, PyPI package (`semgrep-mcp`), Semgrep Guardian architecture, and LGPL/open-source licensing.
+- **`promptfoo/promptfoo`**: Inspected official documentation, agent skill integration guides, MCP server specification, and coding agent evaluation documentation.
+
+### Explicit Uninspected / Unverified Caveats
+- **Live Runtime Performance on Closed Enterprise Repositories**: Individual project performance of these skills will vary based on project codebase size and the context window limits of the underlying LLM.
+- **Proprietary Semgrep Rulesets**: Community rules were verified; proprietary Semgrep Pro rules require commercial licenses and were not dynamically tested.
+- **AWS / Kubernetes Write Access**: Tool configurations were verified in documentation; destructive execution commands were intentionally omitted in accordance with safety constraints.

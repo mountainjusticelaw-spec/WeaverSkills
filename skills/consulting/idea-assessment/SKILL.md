@@ -67,7 +67,7 @@ Before judging, try to improve it: a sharper target user, a simpler first versio
 
 ### 6. Recommend
 
-Give one recommendation: **pursue**, **pursue staged**, **reshape** (say how), **park** (say what would revive it), or **drop**. State confidence (high, medium, low) and the conditions that would change it. Then give **one concrete next action** the owner can take this week.
+Give one recommendation: **pursue**, **pursue staged**, **reshape** (say how), **park** (say what would revive it), or **drop**. Prefer the simplest path that creates the value; if a better alternative to the idea exists, say so. State confidence (high, medium, low) and the conditions that would change it. Then give **one concrete next action** the owner can take this week.
 
 ## Output
 
@@ -78,6 +78,7 @@ Full assessment: use [references/assessment-template.md](references/assessment-t
 ## Quality bar
 
 - The recommendation is stated in the first lines and is unambiguous.
+- Any fatal flaw is named early, not buried after the analysis.
 - Alternatives include at least one existing solution and "do nothing", or say why they do not apply.
 - No unlabeled factual claims about markets, competitors, prices, or laws.
 - Weaknesses and strengths are both specific to this idea; generic risks ("competition", "execution") do not count unless made concrete.

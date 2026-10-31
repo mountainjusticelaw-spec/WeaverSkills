@@ -4,13 +4,16 @@ Run: python3 -m unittest discover -s scripts -p "test_*.py"
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import upstream  # noqa: E402
 import validate  # noqa: E402
 
 SKILL_MD = """---
@@ -124,12 +127,75 @@ class ValidatorTests(unittest.TestCase):
         self.assert_error("requires source.revision")
         self.assert_error("requires source.license")
 
+    def write_upstream_manifest(self, **overrides) -> dict:
+        (self.skill / "LICENSE").write_text("MIT License\n", encoding="utf-8")
+        files = {}
+        for local in ("SKILL.md", "references/guide.md"):
+            data = (self.skill / local).read_bytes()
+            files[local] = {"upstream_path": f"skills/demo-skill/{local}", "sha256": hashlib.sha256(data).hexdigest()}
+        manifest = {"schema": 1, "repository": "https://example.com", "revision": "abc123",
+                    "license_file": "LICENSE", "files": files}
+        manifest.update(overrides)
+        (self.skill / "UPSTREAM.json").write_text(json.dumps(manifest), encoding="utf-8")
+        return manifest
+
+    UPSTREAM = {"type": "upstream", "url": "https://example.com", "revision": "abc123", "license": "MIT"}
+
     def test_inspected_upstream_requires_inspection_record(self):
-        source = {"type": "upstream", "url": "https://example.com", "revision": "abc123", "license": "MIT"}
-        self.write_catalog([entry(status="inspected", source=source)])
+        self.write_upstream_manifest()
+        self.write_catalog([entry(status="inspected", source=self.UPSTREAM)])
         self.assert_error("requires INSPECTION.md")
         (self.skill / "INSPECTION.md").write_text("Read SKILL.md and scripts.\n", encoding="utf-8")
         self.assertEqual(self.errors(), [])
+
+    def test_upstream_requires_manifest_and_license(self):
+        self.write_catalog([entry(status="retrieved", source=self.UPSTREAM)])
+        self.assert_error("requires UPSTREAM.json")
+        self.write_upstream_manifest()
+        (self.skill / "LICENSE").unlink()
+        self.assert_error("license file 'LICENSE' is missing")
+
+    def test_upstream_revision_must_match_catalog(self):
+        self.write_upstream_manifest(revision="def456")
+        self.write_catalog([entry(status="retrieved", source=self.UPSTREAM)])
+        self.assert_error("revision does not match")
+
+    def test_undeclared_upstream_modification_fails(self):
+        self.write_upstream_manifest()
+        self.write_catalog([entry(status="retrieved", source=self.UPSTREAM)])
+        self.assertEqual(self.errors(), [])
+        (self.skill / "references" / "guide.md").write_text("Edited.\n", encoding="utf-8")
+        self.assert_error("source.modified is not true: ['references/guide.md']")
+
+    def test_declared_modification_requires_changes_naming_each_file(self):
+        self.write_upstream_manifest()
+        (self.skill / "references" / "guide.md").write_text("Edited.\n", encoding="utf-8")
+        self.write_catalog([entry(status="retrieved", source=dict(self.UPSTREAM, modified=True))])
+        self.assert_error("source.modified requires CHANGES.md")
+        (self.skill / "CHANGES.md").write_text("Changed SKILL.md wording.\n", encoding="utf-8")
+        self.assert_error("does not mention changed files ['references/guide.md']")
+        (self.skill / "CHANGES.md").write_text("references/guide.md: clarified.\n", encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+
+    def test_declared_modification_with_no_change_fails(self):
+        self.write_upstream_manifest()
+        self.write_catalog([entry(status="retrieved", source=dict(self.UPSTREAM, modified=True))])
+        self.assert_error("every file matches upstream")
+
+    def test_evidence_paths_must_exist(self):
+        self.write_catalog([entry(evidence=["skills/general/demo-skill/INSPECTION.md"])])
+        self.assert_error("evidence path")
+
+    def test_block_scalar_description_is_parsed(self):
+        folded = SKILL_MD.replace("description: Use when demonstrating the validator.",
+                                  "description: >\n  Use when demonstrating\n  the validator.")
+        (self.skill / "SKILL.md").write_text(folded, encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+        front = validate.parse_frontmatter(folded)
+        self.assertEqual(front["description"], "Use when demonstrating the validator.")
+        bad = folded.replace("the validator.", "the <validator>.")
+        (self.skill / "SKILL.md").write_text(bad, encoding="utf-8")
+        self.assert_error("angle brackets")
 
     def test_evaluated_requires_recorded_run(self):
         self.write_catalog([entry(status="evaluated")])
@@ -178,6 +244,51 @@ class ValidatorTests(unittest.TestCase):
         stray.mkdir()
         (stray / "SKILL.md").write_text(SKILL_MD, encoding="utf-8")
         self.assert_error("skills must be at skills/<category>/<skill>/SKILL.md")
+
+
+class UpstreamToolTests(unittest.TestCase):
+    """End-to-end: retrieve from a throwaway git repository, validate, then diff."""
+
+    def test_retrieve_validate_and_diff(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            clone = tmp / "upstream"
+            pkg = clone / "skills" / "demo-skill"
+            (pkg / "references").mkdir(parents=True)
+            (pkg / "SKILL.md").write_text(SKILL_MD, encoding="utf-8")
+            (pkg / "references" / "guide.md").write_text("Guide.\n", encoding="utf-8")
+            (clone / "LICENSE").write_text("MIT License\n", encoding="utf-8")
+            (clone / "CHECKLIST.md").write_text("Checklist.\n", encoding="utf-8")
+            run = lambda *a: subprocess.run(["git", "-C", str(clone), *a], check=True, capture_output=True)
+            subprocess.run(["git", "init", "-q", str(clone)], check=True)
+            run("add", "-A")
+            run("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "init")
+            sha = run("rev-parse", "HEAD").stdout.decode().strip()
+
+            root = tmp / "repo"
+            dest = root / "skills" / "general" / "demo-skill"
+            code = upstream.main(["upstream.py", "retrieve", "--clone", str(clone), "--repo", "https://example.com",
+                                  "--revision", sha[:7], "--path", "skills/demo-skill", "--dest", str(dest),
+                                  "--license-from", "LICENSE", "--extra", "CHECKLIST.md=references/checklist.md",
+                                  "--date", "2026-10-31"])
+            self.assertEqual(code, 0)
+            manifest = json.loads((dest / "UPSTREAM.json").read_text())
+            self.assertEqual(manifest["revision"], sha)  # short hash resolved to full SHA
+            self.assertEqual(manifest["license_file"], "LICENSE")
+            self.assertEqual(manifest["files"]["references/checklist.md"]["upstream_path"], "CHECKLIST.md")
+
+            source = {"type": "upstream", "url": "https://example.com", "revision": sha, "license": "MIT"}
+            catalog = {"catalog_version": 1, "skills": [entry(status="retrieved", source=source)]}
+            (root / "catalog.json").write_text(json.dumps(catalog), encoding="utf-8")
+            self.assertEqual(validate.validate(root), [])
+
+            (dest / "SKILL.md").write_text(SKILL_MD.replace("# Demo", "# Demo (adapted)"), encoding="utf-8")
+            import contextlib, io
+            buffer = io.StringIO()
+            with contextlib.redirect_stdout(buffer):
+                upstream.main(["upstream.py", "diff", "--clone", str(clone), "--dest", str(dest)])
+            self.assertIn("+# Demo (adapted)", buffer.getvalue())
+            self.assertIn("-# Demo", buffer.getvalue())
 
 
 if __name__ == "__main__":

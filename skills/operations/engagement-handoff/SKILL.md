@@ -32,7 +32,7 @@ Commit and push work in progress to the working branch (never to `main`). If som
 
 Use the repository's handoff template if it has one (in WeaverSkills, `handoffs/_TEMPLATE.md`); otherwise [references/handoff-template.md](references/handoff-template.md). File it as `handoffs/YYYY-MM-DD-<topic>.md` with **Status: open**.
 
-Write for a reader who has only the repository:
+Address every template field or mark it **N/A** with a reason; a blank field is ambiguous. Write for a reader who has only the repository:
 
 - **Work completed and evidence**: what was actually run or checked, and the results. Distinguish done, drafted, and attempted. Never write "tested" for something not executed.
 - **Decisions**: link decision records; mark which are owner decisions and which are proposals.
@@ -47,7 +47,7 @@ Read the handoff as the receiver. Could you start within five minutes, without a
 
 ### 4. Commit the handoff
 
-Commit it on the working branch with the work it describes, and mention it in the PR description.
+Commit it on the working branch with the work it describes, and mention it in the PR description. If the work belongs to an engagement, note the transfer in that engagement's task table.
 
 ## Resume mode
 
@@ -55,7 +55,8 @@ Commit it on the working branch with the work it describes, and mention it in th
 2. **Verify, do not trust**: compare the handoff's SHA with the branch head (`git log --oneline <sha>..HEAD`). Anything after it happened later. Re-run the checks. Treat the handoff's claims as source-reported until confirmed.
 3. **Reconcile**: when the handoff and the repository disagree, the repository wins. Note each discrepancy.
 4. **Close it**: set **Status: closed**, add a line with who resumed, on which platform, at which SHA, and any discrepancies.
-5. **Continue** the work from the expected next output, without redoing completed work unless verification showed it was wrong.
+5. **Confirm understanding**: restate the objective and next output in a sentence or two and list any gaps; ask only about gaps that block the work, and never assume authorization the handoff does not state.
+6. **Continue** the work from the expected next output, without redoing completed work unless verification showed it was wrong.
 
 ## Output
 

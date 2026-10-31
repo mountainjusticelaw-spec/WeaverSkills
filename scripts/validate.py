@@ -10,7 +10,10 @@ repository rules in foundation/FOUNDATION.md:
   3. SKILL.md frontmatter is present and follows the Agent Skills spec: name
      matches folder and catalog entry, name and description within limits,
      only spec-defined fields.
-  4. Status claims have their required evidence files.
+  4. Status claims have their required evidence files. Upstream packages carry
+     UPSTREAM.json (from scripts/upstream.py); every retrieved file's hash is
+     recomputed, and any local change must be declared (source.modified) and
+     named in CHANGES.md. The recorded license file must be present.
   5. Relative links in Markdown files, and @imports in CLAUDE.md, resolve.
   6. No credential-shaped strings are committed anywhere in the repository.
 
@@ -22,6 +25,7 @@ Exit status 0 when clean, 1 when any error is found.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -68,27 +72,46 @@ CLAUDE_IMPORT = re.compile(r"^@(\S+)\s*$", re.MULTILINE)
 
 
 def parse_frontmatter(text: str) -> dict[str, str] | None:
-    """Parse top-level single-line `key: value` YAML frontmatter. Returns None if absent.
+    """Parse top-level `key: value` YAML frontmatter. Returns None if absent.
 
-    Indented lines (nested values such as `metadata` entries) are skipped; they
+    Supports single-line values and block scalars (`>`, `|`, with optional
+    chomping indicators) whose content is indented on following lines. Other
+    indented lines (nested values such as `metadata` entries) are skipped; they
     belong to the preceding top-level key.
     """
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         return None
     data: dict[str, str] = {}
+    block_key, block_style, block_lines = None, "", []
+
+    def close_block() -> None:
+        if block_key is not None:
+            joined = " ".join(l.strip() for l in block_lines) if block_style == ">" else "\n".join(l.strip() for l in block_lines)
+            data[block_key] = joined.strip()
+
     for line in lines[1:]:
         if line.strip() == "---":
+            close_block()
             return data
+        if block_key is not None:
+            if not line.strip() or line[0] in " \t":
+                block_lines.append(line)
+                continue
+            close_block()
+            block_key, block_lines = None, []
         if not line.strip() or line.lstrip().startswith("#") or line[0] in " \t":
             continue
         if ":" not in line:
             continue
         key, _, value = line.partition(":")
-        value = value.strip()
+        key, value = key.strip(), value.strip()
+        if value[:1] in (">", "|") and value.rstrip("+-") in (">", "|"):
+            block_key, block_style, block_lines = key, value[0], []
+            continue
         if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
             value = value[1:-1]
-        data[key.strip()] = value
+        data[key] = value
     return None  # no closing delimiter
 
 
@@ -179,6 +202,11 @@ def check_catalog(root: Path, errors: list[str]) -> set[str]:
             continue
         check_skill_md(skill_dir, name, label, errors)
         check_status_evidence(skill_dir, entry, status, source, label, errors)
+        if source.get("type") == "upstream":
+            check_upstream_provenance(skill_dir, entry, source, label, errors)
+        for evidence in entry.get("evidence", []) or []:
+            if not (root / evidence).exists():
+                errors.append(f"{label}: evidence path '{evidence}' does not exist")
     return catalogued
 
 
@@ -228,6 +256,48 @@ def check_status_evidence(skill_dir: Path, entry: dict, status: str, source: dic
         installed_in = entry.get("installed_in")
         if not isinstance(installed_in, list) or not installed_in:
             errors.append(f"{label}: status 'installed' requires a non-empty installed_in list")
+
+
+def check_upstream_provenance(skill_dir: Path, entry: dict, source: dict, label: str, errors: list[str]) -> None:
+    """Verify UPSTREAM.json against the catalog and the files on disk."""
+    manifest_path = skill_dir / "UPSTREAM.json"
+    if not manifest_path.is_file():
+        errors.append(f"{label}: upstream skill requires UPSTREAM.json (create it with scripts/upstream.py retrieve)")
+        return
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"{label}: UPSTREAM.json is invalid JSON ({exc})")
+        return
+    if manifest.get("revision") != source.get("revision"):
+        errors.append(f"{label}: UPSTREAM.json revision does not match catalog source.revision")
+    if manifest.get("repository") != source.get("url"):
+        errors.append(f"{label}: UPSTREAM.json repository does not match catalog source.url")
+    license_file = manifest.get("license_file")
+    if not license_file or not (skill_dir / license_file).is_file():
+        errors.append(f"{label}: upstream license file '{license_file}' is missing from the package")
+
+    changed = []
+    for local, meta in (manifest.get("files") or {}).items():
+        path = skill_dir / local
+        if not path.is_file():
+            changed.append(local)
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != meta.get("sha256"):
+            changed.append(local)
+    declared = source.get("modified") is True
+    if changed and not declared:
+        errors.append(f"{label}: files differ from upstream but source.modified is not true: {changed}")
+    if declared and not changed:
+        errors.append(f"{label}: source.modified is true but every file matches upstream")
+    if declared:
+        changes = skill_dir / "CHANGES.md"
+        if not changes.is_file():
+            errors.append(f"{label}: source.modified requires CHANGES.md")
+        else:
+            text = changes.read_text(encoding="utf-8")
+            undocumented = [local for local in changed if local not in text]
+            if undocumented:
+                errors.append(f"{label}: CHANGES.md does not mention changed files {undocumented}")
 
 
 def check_orphans(root: Path, catalogued: set[str], errors: list[str]) -> None:
