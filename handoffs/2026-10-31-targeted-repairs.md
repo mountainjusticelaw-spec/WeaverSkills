@@ -85,3 +85,31 @@ Owner: review, merge decisions, open questions. CI needs `pip install -r scripts
 ## Applicable authorization
 
 The owner's repair brief authorized the listed repairs and checks on the current branches, including commits to PR #3's branch. No merge, publication, installation, paid model call, Supabase configuration, or settings change was made.
+
+## Follow-up: two remaining findings closed (owner brief "Close two remaining WeaverSkills findings", 2026-10-31)
+
+Branches were not merged into each other this time; the combination was tested only in a disposable scratch worktree.
+
+| | Branch | Base | Head reviewed | Head after follow-up |
+|---|---|---|---|---|
+| PR #2 | `claude/weaverskills-foundation-byneh5` | `main` `030657d7ed959c747904d587c5895cf1b775d44a` | `4470cad169708ff6f01562595e262c21c2bf3558` | `4c3d2c38e69a64d04623aff84ff773165ea648cd` + the commit adding this section (see PR #2 head) |
+| PR #3 | `fix/validator-review-findings` | PR #2 branch (merge-base `bd5d13f`) | `f763dd928f7c26f9012421e3e53bae6c7008410f` | `79967c38a6288f83a323f1a2016e374b62506994` |
+
+**Finding 1, evaluation freshness (PR #3, `4ea6a74`, `79967c3`).** The evaluation fingerprint (`content_digest`, `validate.py --digest`) now covers package content and case definitions: every package file including `evals/cases.md` and other case-defining files under `evals/`, excluding the firm's provenance records and result artifacts (`evals/results.json`, `evals/results.md`, `evals/results/`, `evals/runs/`, `evals/reports/`). Files: `scripts/validate.py`, `scripts/test_validate.py` (3 new tests), `foundation/EVALUATION.md`, `templates/skill/evals/results.json`. Evidence: the 3 new tests fail on the previous validator `f763dd9` (4 failures including subtests) and pass now; on a disposable copy of the combined tree with synthetic evidence for `verification-before-completion`, changing T1's expected behavior or making A3 critical made the evidence stale, and adding result artifacts to the firm-original `idea-assessment` left the fingerprint identical (`7406c286…`) and the evidence accepted. Remaining limitation (documented in EVALUATION.md): in imported packages, PR #3's inventory rule still counts any `evals/` file other than `cases.md`, `results.md`, `results.json` as a local addition to declare; kept so files such as `evals/run.sh` cannot escape accounting.
+
+**Finding 2, TDD approval gate (PR #2, `4c3d2c3`).** `skills/engineering/test-driven-development/SKILL.md`: "Any other exception needs your human partner's instruction" replaced by proportionate judgment (follow project requirements and instructions already given; one-sentence reason; alternative verification fitted to the risk; never described as test-driven; test-first preferred; spending, disclosure, production, and access limits not relaxed); the closing line points to the same rule. "Ask your human partner" under "Don't know how to test" is advice to seek help, not an approval gate, and was kept. Records: CHANGES.md row 7, UPSTREAM.json local hash for SKILL.md (upstream revision and hashes unchanged; `record-local` reproduces the record exactly), catalog and VERIFICATION.md 0.3.0, eval case E2 updated and E3 added (not run).
+
+**Commands and results (follow-up).**
+
+| Check | Where | Result |
+|---|---|---|
+| `python3 scripts/validate.py` | PR #2 `4c3d2c3`; PR #3 `79967c3` | OK; OK |
+| unit tests | PR #2; PR #3 | 29 OK; 52 OK |
+| validator + tests | combined in disposable worktree (`4c3d2c3` merged with `4ea6a74`, local only) | OK; 52 OK |
+| new fingerprint tests against old validator `f763dd9` | scratch | 4 failures (expected) |
+| `upstream.py record-local` on a copy of the TDD package | combined tree | identical to committed record |
+| `upstream.py diff` for TDD | combined tree | reproducible comparison against obra/superpowers `2ce8aa1` |
+| isolated copy of the TDD package | scratch | no approval-gate wording; new rule present |
+| synthetic evidence edits on real packages (`fingerprint_e2e.sh`) | scratch copies | as described under Finding 1 |
+
+No package was promoted; all 29 remain `structurally-checked`. Synthetic records exercised the validator only and were not committed.
