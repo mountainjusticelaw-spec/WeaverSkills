@@ -36,7 +36,7 @@ Case IDs in `evals/cases.md` start with `A` (activation), `T` (core task), or `E
 - `judge` and `judge_relationship`: `independent` (owner, or a separate agent that did not build or adapt the skill), `builder`, or `automated`.
 - `cases`: a `pass` or `fail` result for every case ID in `evals/cases.md`, with a short `note` on each failure.
 
-`accepted_limitations` maps each failed non-critical case ID to the limitation text, which must also appear in the skill's `SKILL.md`. `evals/results.md` may hold a readable narrative of the same runs; it is not evidence on its own. Template: `templates/skill/evals/results.json`.
+`accepted_limitations` maps each failed non-critical case ID to the limitation text, which must also appear in the skill's `SKILL.md`. `evals/results.md` may hold a readable narrative of the same runs; it is not evidence on its own. In a package imported from upstream, only `evals/cases.md`, `evals/results.md`, and `evals/results.json` are exempt from the upstream inventory; any other file added under `evals/` (case fixtures, run artifacts) is a local addition and must be declared like any other change (`source.modified`, `CHANGES.md`, and the `local` record in `UPSTREAM.json`). Template: `templates/skill/evals/results.json`.
 
 A skill reaches `evaluated` when a run for its current catalog version and current evaluation fingerprint (`content_digest`) has complete metadata and a result for every case, every critical case passes, and every non-critical failure is either fixed or recorded as an accepted limitation in the skill's `SKILL.md`. The validator rejects stale, incomplete, or failing evidence.
 
