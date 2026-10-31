@@ -27,16 +27,21 @@ Original skills normally go `drafted → structurally-checked → evaluated`. Up
 3. **Edge and failure cases.** Missing inputs, bad inputs, out-of-scope requests, and anything the skill must refuse or flag.
 4. A **critical** marker on each case whose failure would make the skill unsafe or useless.
 
-`evals/results.md` must record, for each run:
+Case IDs in `evals/cases.md` start with `A` (activation), `T` (core task), or `E` (edge and failure), followed by a number (`A1`, `T2`, `E3`); the last column of each case row says `yes` when the case is critical. At least one case of each kind is required.
 
-- Date, platform (Claude, ChatGPT/Codex, or other), model, and skill version.
-- Pass or fail per case, with a short note on each failure.
-- Who or what judged the result (owner, a separate agent that did not build the skill, or automated check).
+`evals/results.json` is the machine-checkable record that `scripts/validate.py` reads before accepting `evaluated` or `installed`. Each run records:
 
-A skill reaches `evaluated` when every critical case passes on at least one named platform and model, and every non-critical failure is either fixed or recorded as an accepted limitation in the skill's `SKILL.md`.
+- `date` (YYYY-MM-DD), `platform` (Claude, ChatGPT/Codex, or other), `model`, and `skill_version` (the catalog version tested).
+- `content_digest`: the package digest at the time of the run (`python3 scripts/validate.py --digest skills/<category>/<name>`). It covers every package file except the firm's provenance and evaluation records, so any change to the skill's instructions or supporting files makes the run stale.
+- `judge` and `judge_relationship`: `independent` (owner, or a separate agent that did not build or adapt the skill), `builder`, or `automated`.
+- `cases`: a `pass` or `fail` result for every case ID in `evals/cases.md`, with a short `note` on each failure.
+
+`accepted_limitations` maps each failed non-critical case ID to the limitation text, which must also appear in the skill's `SKILL.md`. `evals/results.md` may hold a readable narrative of the same runs; it is not evidence on its own. Template: `templates/skill/evals/results.json`.
+
+A skill reaches `evaluated` when a run for its current catalog version and current content digest has complete metadata and a result for every case, every critical case passes, and every non-critical failure is either fixed or recorded as an accepted limitation in the skill's `SKILL.md`. The validator rejects stale, incomplete, or failing evidence.
 
 Do not use pass-rate percentages as the bar. A judge that also built the skill does not count as independent verification; note it when that is the only judge available.
 
 ## Re-evaluation
 
-Re-run evaluations when the skill's instructions change materially, when its upstream source changes, or when it moves to a new platform or model family. A skill whose last results predate a material change reverts to `structurally-checked` until re-run.
+Re-run evaluations when the skill's instructions change materially, when its upstream source changes, or when it moves to a new platform or model family. A skill whose last results predate a material change reverts to `structurally-checked` until re-run. Any content change, material or not, changes the package digest, so the validator treats earlier runs as stale until a new run for the new digest is recorded.

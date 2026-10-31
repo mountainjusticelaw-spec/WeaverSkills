@@ -14,9 +14,19 @@ Usage:
       --path PKG_PATH --dest skills/<category>/<name> [--license-from PATH] \
       [--extra UPSTREAM_PATH=LOCAL_PATH ...] [--exclude GLOB ...] [--date YYYY-MM-DD]
   python3 scripts/upstream.py diff --clone DIR --dest skills/<category>/<name>
+  python3 scripts/upstream.py record-local --dest skills/<category>/<name> [--date YYYY-MM-DD]
 
 `diff` prints a unified diff from the pinned upstream files to the local files,
 which is the reviewable upstream-to-local comparison for an adapted package.
+
+`record-local` writes, under "local" in UPSTREAM.json, the current SHA-256 of
+every file that differs from the pinned upstream (modified, added, or removed).
+The upstream hashes under "files" are never changed. scripts/validate.py
+requires this record to match the package exactly.
+
+Retrieval never copies caches, virtual environments, or dependency installs
+(node_modules, .venv, __pycache__, ...); any such upstream path is listed under
+"excluded" instead.
 """
 from __future__ import annotations
 
@@ -34,6 +44,9 @@ MANIFEST = "UPSTREAM.json"
 # Files the firm adds to a package; never part of the upstream comparison.
 FIRM_FILES = {MANIFEST, "INSPECTION.md", "CHANGES.md"}
 FIRM_DIRS = {"evals"}
+# Same set as scripts/validate.py PROHIBITED_PACKAGE_PARTS.
+PROHIBITED_PACKAGE_PARTS = {".git", "__pycache__", ".venv", "venv", "node_modules", ".pytest_cache",
+                            ".mypy_cache", ".ruff_cache", ".tox", ".DS_Store", "Thumbs.db"}
 
 
 def git(clone: Path, *args: str) -> bytes:
@@ -79,7 +92,8 @@ def retrieve(args: argparse.Namespace) -> int:
 
     for upstream_path in list_files(clone, revision, args.path):
         local = relative(upstream_path, args.path)
-        if any(fnmatch.fnmatch(local, pattern) for pattern in args.exclude):
+        if (any(fnmatch.fnmatch(local, pattern) for pattern in args.exclude)
+                or any(part in PROHIBITED_PACKAGE_PARTS for part in PurePosixPath(local).parts)):
             excluded.append(upstream_path)
             continue
         put(upstream_path, local)
@@ -136,6 +150,45 @@ def diff(args: argparse.Namespace) -> int:
     return 0
 
 
+def local_changes(dest: Path, manifest: dict) -> dict[str, dict]:
+    """Files whose local content differs from the pinned upstream files."""
+    upstream_files = manifest.get("files") or {}
+    changes: dict[str, dict] = {}
+    for local, meta in upstream_files.items():
+        target = dest / local
+        if not target.is_file():
+            changes[local] = {"status": "removed"}
+        else:
+            digest = sha256(target.read_bytes())
+            if digest != meta["sha256"]:
+                changes[local] = {"status": "modified", "sha256": digest}
+    for path in sorted(dest.rglob("*")):
+        rel = path.relative_to(dest).as_posix()
+        if (path.is_file() and rel not in upstream_files and rel not in FIRM_FILES
+                and rel.split("/", 1)[0] not in FIRM_DIRS
+                and not any(part in PROHIBITED_PACKAGE_PARTS for part in path.relative_to(dest).parts)):
+            changes[rel] = {"status": "added", "sha256": sha256(path.read_bytes())}
+    return dict(sorted(changes.items()))
+
+
+def record_local(args: argparse.Namespace) -> int:
+    dest = Path(args.dest)
+    manifest = json.loads((dest / MANIFEST).read_text(encoding="utf-8"))
+    changes = local_changes(dest, manifest)
+    if changes:
+        manifest["local"] = {
+            "recorded": args.date or dt.date.today().isoformat(),
+            "note": "Hashes of the local package content where it differs from the pinned upstream files above; "
+                    "see CHANGES.md. Upstream hashes in 'files' are unchanged.",
+            "files": changes,
+        }
+    else:
+        manifest.pop("local", None)
+    (dest / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"recorded {len(changes)} local change(s) in {dest / MANIFEST}")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -152,8 +205,11 @@ def main(argv: list[str]) -> int:
     d = sub.add_parser("diff")
     d.add_argument("--clone", required=True)
     d.add_argument("--dest", required=True)
+    rl = sub.add_parser("record-local")
+    rl.add_argument("--dest", required=True)
+    rl.add_argument("--date")
     args = parser.parse_args(argv[1:])
-    return retrieve(args) if args.command == "retrieve" else diff(args)
+    return {"retrieve": retrieve, "diff": diff, "record-local": record_local}[args.command](args)
 
 
 if __name__ == "__main__":
