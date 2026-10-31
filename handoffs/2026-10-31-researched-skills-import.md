@@ -1,6 +1,6 @@
 # Handoff — Researched skills import
 
-- **Status:** open
+- **Status:** closed (2026-10-31: resumed by the same Claude session for the targeted repairs; remaining actions carried by handoffs/2026-10-31-targeted-repairs.md)
 - **From → to:** Claude cloud session → owner (review, Tier 2 decisions), then ChatGPT/Codex or a later Claude session (evaluation, Codex check)
 - **Date:** 2026-10-31
 

@@ -5,7 +5,7 @@ Per-package status evidence as of 2026-10-31 (updated after the targeted repairs
 | Dimension | Meaning | Evidence used here |
 |---|---|---|
 | **Packaged** | Every required package file is present | `scripts/validate.py`: SKILL.md present; upstream packages carry UPSTREAM.json, every retrieved file's SHA-256 matches or the change is declared and named in CHANGES.md, license file present; all relative links resolve |
-| **Structurally checked** | Package and repository checks pass | `scripts/validate.py` (frontmatter per the Agent Skills spec, name equals folder, catalog consistency, evidence paths, secret scan) and its 29 unit tests; CI `validate` on every push; script syntax checks below |
+| **Structurally checked** | Package and repository checks pass | `scripts/validate.py` (frontmatter per the Agent Skills spec, name equals folder, catalog consistency, evidence paths, secret scan) and its 29 unit tests; CI `validate` on every push; script syntax checks below. On stacked PR #3 the same packages also pass safe-YAML, full-inventory, local-record, portability, and isolated-copy boundary checks (49 tests) |
 | **Host discovery (scratch)** | A host lists the skill when the package is placed where it scans | Claude Code 2.1.316 listed all 29 skills from flat copies in a scratch project; category-nested copies were not discovered ([LOADING.md](LOADING.md)). Codex not tested |
 | **Evaluated** | Behavior cases were run and results recorded | None. Cases are written in each `evals/cases.md`; no run recorded |
 | **Installed** | An exact version is loaded into a named consuming project and discovery confirmed there | None. Installation is Tier 2 |
