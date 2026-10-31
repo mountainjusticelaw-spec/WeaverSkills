@@ -6,7 +6,7 @@ Last updated: 2026-10-31 (branch `claude/weaverskills-foundation-byneh5`, draft 
 
 | Area | State |
 |---|---|
-| Foundation | `foundation/` FOUNDATION 1.1.0, AUTHORIZATION, EVALUATION (effective on `main`); OPERATING, CAPABILITIES, INTEGRATIONS (proposed in PR #2) |
+| Foundation | `foundation/` FOUNDATION 1.0.0, AUTHORIZATION, EVALUATION on `main`; FOUNDATION 1.1.0, OPERATING, CAPABILITIES, INTEGRATIONS proposed in PR #2. Owner decisions versus implemented conventions, proposals, and open questions: [decisions/0003](decisions/0003-owner-decisions-versus-incorporation.md) |
 | Entry points | `CLAUDE.md` (imports foundation) and `AGENTS.md` (directs Codex to the same files) |
 | Tooling | `scripts/validate.py` (catalog, frontmatter, links, secrets, upstream provenance hashes, declared changes, license presence); `scripts/upstream.py` (pinned retrieval and upstream-to-local diff); 29 unit tests; CI on every PR |
 | Skill catalog | **29 packages**: 7 firm originals, 22 upstream (14 adapted, 8 unchanged). All structurally checked; none evaluated or installed. Per-package evidence: [skills/VERIFICATION.md](skills/VERIFICATION.md) |

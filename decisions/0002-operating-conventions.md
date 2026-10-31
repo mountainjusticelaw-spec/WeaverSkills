@@ -1,8 +1,8 @@
 # 0002 — Operating conventions for tasks, branches, candidates, and skill structure
 
-- **Status:** proposed (takes effect if the owner merges the foundation-setup PR; any item can be rejected separately in review)
+- **Status:** proposed. The conventions are in use on the PR #2 branch as implemented conventions; merging PR #2 would incorporate them into `main` but would not by itself make them owner decisions (decision 0003). Any item can be rejected separately in review. _Originally read "proposed (takes effect if the owner merges the foundation-setup PR; ...)"; corrected 2026-10-31._
 - **Date:** 2026-10-31
-- **Decided by:** owner, on merge. Items are Tier 1 conventions proposed by Claude during foundation setup.
+- **Decided by:** not yet decided. Items are conventions proposed by Claude during foundation setup. _Originally read "owner, on merge"; corrected 2026-10-31._
 - **Engagement:** firm-wide
 
 ## Context

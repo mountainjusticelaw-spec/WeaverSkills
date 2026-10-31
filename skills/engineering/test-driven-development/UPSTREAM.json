@@ -23,5 +23,19 @@
       "bytes": 8268
     }
   },
-  "excluded": []
+  "excluded": [],
+  "local": {
+    "recorded": "2026-10-31",
+    "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
+    "files": {
+      "SKILL.md": {
+        "status": "modified",
+        "sha256": "094a5c1362b9f07d6cf29e7947a146dd863a242c7fe03e5475713ef3cf94b2d5"
+      },
+      "writing-good-tests.md": {
+        "status": "modified",
+        "sha256": "a2b1a07ae1d2de5e65f212ff122a68b527b502efdd61d8c4e97527a60d45375d"
+      }
+    }
+  }
 }

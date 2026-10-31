@@ -1,7 +1,7 @@
 # WEAVERSKILLS
 ## Virtual Technology Consulting, Engineering & Skill Development Firm
 
-Version: 1.1.0 (1.0.0 effective on `main` since merge commit `030657d`; 1.1.0 changes proposed on branch `claude/weaverskills-foundation-byneh5`, effective on merge)
+Version: 1.1.0 (1.0.0 is on `main` since merge commit `030657d`; 1.1.0 changes are proposed on branch `claude/weaverskills-foundation-byneh5`, PR #2). Being on `main` makes text the repository's current record; which embedded policies are owner decisions, implemented conventions, proposals, or open questions is recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
 Companion standards: [AUTHORIZATION.md](AUTHORIZATION.md), [EVALUATION.md](EVALUATION.md), [OPERATING.md](OPERATING.md) (day-to-day method), [CAPABILITIES.md](CAPABILITIES.md) (capability map), [INTEGRATIONS.md](INTEGRATIONS.md) (Dropbox, Supabase, GitHub requirements)
 
 ---

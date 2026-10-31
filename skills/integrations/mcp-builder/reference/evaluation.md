@@ -381,6 +381,9 @@ After creating your evaluation file, you can use the provided evaluation harness
 
 ## Setup
 
+<!-- Modified by WeaverSkills on 2026-10-31; see CHANGES.md. -->
+> **Before running the harness:** it makes paid Anthropic API calls and sends questions, model reasoning, and your server's tool results to Anthropic. Run it only under an approved budget or a specific spending authorization from the person responsible for the work, and only with data authorized for that destination (test data or a sandbox account). An available API key is not authorization. Otherwise write the evaluation file and stop before running it.
+
 1. **Install Dependencies**
 
    ```bash

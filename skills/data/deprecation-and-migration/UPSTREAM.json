@@ -18,5 +18,15 @@
       "bytes": 12839
     }
   },
-  "excluded": []
+  "excluded": [],
+  "local": {
+    "recorded": "2026-10-31",
+    "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
+    "files": {
+      "SKILL.md": {
+        "status": "modified",
+        "sha256": "028025c995015ac7daae75189585cf0fdfa4b956a68c90c05803985afd9c6506"
+      }
+    }
+  }
 }

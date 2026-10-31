@@ -36,17 +36,24 @@ Thinking "skip TDD just this once"? Stop. That's rationalization.
 NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
 ```
 
-Write code before the test? Delete it. Start over.
+Write code before the test? Set it aside and recover test-first (below).
 
 **No exceptions:**
-- Don't keep it as "reference"
-- Don't "adapt" it while writing tests
-- Don't look at it
-- Delete means delete
+- Write the test from the requirement, not from the code you set aside
+- Don't "adapt" the test until it passes against that code (that is testing after)
+- Watch the test fail with that code out of the build
+- Keep restored code only where a failing test demanded it
 
-Implement fresh from tests. Period.
+Restore or rewrite only what the failing tests require.
 
-**Scope of "delete":** the implementation code *you* wrote in the current task before its failing test. Never delete pre-existing code, other people's work, or anything outside your working branch; for existing code without tests, add tests for it (see "Existing code has no tests" below).
+**Recovering code written before its test** (applies only to implementation code *you* wrote in the current task before its failing test):
+
+1. Set it aside so the build no longer contains it (for example `git stash push -- <files>`, or move the change to a scratch branch).
+2. Write the test from the requirement and watch it fail for the expected reason.
+3. Restore the set-aside code (or rewrite it, if that is simpler) and watch the test pass.
+4. Remove whatever the tests do not require, or write a failing test for it first.
+
+Discarding sound code is not required: if the restored code passes and every behavior it adds is demanded by a test that failed without it, keep it. Never delete or set aside pre-existing code, other people's work, or anything outside your working branch; for existing code without tests, add tests for it (see "Existing code has no tests" below).
 
 ## Red-Green-Refactor
 
@@ -231,8 +238,8 @@ When writing or changing any test, read [writing-good-tests.md](writing-good-tes
 | "I'll test after" | Tests written after pass immediately — which proves nothing. They may test the wrong thing, test the implementation instead of the behavior, or miss the edge case you forgot. You never watched it fail, so you never proved it can catch the bug. Test-first forces that failure. |
 | "Tests after achieve same goals (spirit not ritual)" | Tests-after answer "what does this do?"; tests-first answer "what should this do?" Tests written after are biased by the code you already wrote — you verify the cases you remembered, not the ones you'd have discovered. Coverage without proof the tests work. |
 | "Already manually tested" | Manual testing is ad-hoc: no record of what you covered, no way to re-run it when the code changes, easy to forget cases under pressure. "Worked when I tried it" ≠ comprehensive. Automated tests run the same way every time. |
-| "Deleting X hours is wasteful" | Sunk cost fallacy — that time is already spent either way. The real choice: rewrite with TDD (high confidence) vs. keep it and bolt tests on after (low confidence, likely bugs). Keeping code you can't trust is the waste. |
-| "Keep as reference, write tests first" | You'll adapt it. That's testing after. Delete means delete. |
+| "Deleting X hours is wasteful" | You don't have to delete it, and you can't skip the failing test. Set it aside, write the test from the requirement, watch it fail, then restore only what the test demands. Bolting tests on afterwards (low confidence, likely bugs) is the option to avoid. Keeping code you can't trust is the waste. |
+| "Keep as reference, write tests first" | Reading the code while writing the test is testing after. Set it aside, write the test from the requirement, watch it fail, then restore. |
 | "Need to explore first" | Fine. Throw away exploration, start with TDD. |
 | "Test hard = design unclear" | Listen to test. Hard to test = hard to use. |
 | "TDD will slow me down" | TDD IS the pragmatic path: catches bugs before commit, prevents regressions, lets you refactor without fear. "Pragmatic" shortcuts mean debugging in production — slower, not faster. |
@@ -255,7 +262,7 @@ When writing or changing any test, read [writing-good-tests.md](writing-good-tes
 - "TDD is dogmatic, I'm being pragmatic"
 - "This is different because..."
 
-**All of these mean: Delete the code you wrote before its test. Start over with TDD.**
+**All of these mean: set aside the code you wrote before its test and recover test-first.**
 
 ## Example: Bug Fix
 
@@ -307,7 +314,7 @@ Before marking work complete:
 - [ ] Tests use real code (mocks only if unavoidable)
 - [ ] Edge cases and errors covered
 
-Can't check all boxes? You skipped TDD. Start over.
+Can't check all boxes? You skipped TDD. Recover test-first for the parts you skipped.
 
 ## When Stuck
 

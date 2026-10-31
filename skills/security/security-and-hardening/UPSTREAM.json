@@ -28,5 +28,19 @@
       "bytes": 14503
     }
   },
-  "excluded": []
+  "excluded": [],
+  "local": {
+    "recorded": "2026-10-31",
+    "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
+    "files": {
+      "SKILL.md": {
+        "status": "modified",
+        "sha256": "510186fd21f29e61aabfc61664b2c7d48956e353fa2b7f2f7bc49a77c8d00256"
+      },
+      "references/hardening-patterns.md": {
+        "status": "modified",
+        "sha256": "3d577c7305fb54c47d110a978dc90bdf8fd8135584fcfed84630275d4ffd2c44"
+      }
+    }
+  }
 }

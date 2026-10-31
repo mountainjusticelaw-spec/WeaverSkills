@@ -104,8 +104,8 @@ If neither live tools nor Lighthouse CLI or axe can run (for example, no browser
 
 | Text Size | AA minimum | AAA enhanced |
 |-----------|------------|--------------|
-| Normal text (< 18px / < 14px bold) | 4.5:1 | 7:1 |
-| Large text (≥ 18px / ≥ 14px bold) | 3:1 | 4.5:1 |
+| Normal text (< 18pt / < 14pt bold) | 4.5:1 | 7:1 |
+| Large text (≥ 18pt / ≥ 14pt bold; about 24px / 18.5px bold in CSS pixels) | 3:1 | 4.5:1 |
 | UI components & graphics | 3:1 | 3:1 |
 
 ```css

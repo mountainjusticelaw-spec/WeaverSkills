@@ -120,7 +120,7 @@
       "name": "security-audit",
       "category": "security",
       "path": "skills/security/security-audit",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
@@ -234,7 +234,7 @@
       "name": "test-driven-development",
       "category": "engineering",
       "path": "skills/engineering/test-driven-development",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
@@ -269,7 +269,7 @@
       "name": "accessibility",
       "category": "web",
       "path": "skills/web/accessibility",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
@@ -423,7 +423,7 @@
       "name": "mcp-builder",
       "category": "integrations",
       "path": "skills/integrations/mcp-builder",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
@@ -501,7 +501,7 @@
       "name": "sql-pro",
       "category": "data",
       "path": "skills/data/sql-pro",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
@@ -652,7 +652,7 @@
       "name": "incident-response",
       "category": "reliability",
       "path": "skills/reliability/incident-response",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
@@ -690,7 +690,7 @@
       "name": "promptfoo-evals",
       "category": "ai-engineering",
       "path": "skills/ai-engineering/promptfoo-evals",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
@@ -729,7 +729,7 @@
       "name": "security-and-hardening",
       "category": "security",
       "path": "skills/security/security-and-hardening",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
