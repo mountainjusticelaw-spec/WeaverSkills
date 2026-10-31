@@ -377,6 +377,53 @@ class ValidatorTests(unittest.TestCase):
         self.write_catalog([entry(status="evaluated", version="0.2.0")])
         self.assert_error("evaluation evidence is stale: no run for version 0.2.0")
 
+    def test_changed_expected_behavior_under_same_id_invalidates_evidence(self):
+        self.write_evidence()
+        self.write_catalog([entry(status="evaluated")])
+        self.assertEqual(self.errors(), [])
+        cases = self.skill / "evals" / "cases.md"
+        cases.write_text(cases.read_text().replace("| T1 | core task | expected | yes |",
+                                                   "| T1 | core task | a different expected result | yes |"), encoding="utf-8")
+        self.assert_error("evaluation evidence is stale")
+        # A new run recorded against the changed case definitions is current again.
+        results = self.skill / "evals" / "results.json"
+        doc = json.loads(results.read_text())
+        doc["runs"].append(dict(doc["runs"][0], content_digest=validate.package_digest(self.skill)))
+        results.write_text(json.dumps(doc), encoding="utf-8")
+        self.assertIn("a different expected result", cases.read_text())
+        self.assertEqual(self.errors(), [])
+
+    def test_changed_critical_designation_invalidates_evidence(self):
+        for old, new in (("| A2 | near miss | no | |", "| A2 | near miss | no | yes |"),   # made critical
+                         ("| T1 | core task | expected | yes |", "| T1 | core task | expected | |")):  # no longer critical
+            with self.subTest(change=new):
+                self.write_evidence()
+                self.write_catalog([entry(status="evaluated")])
+                self.assertEqual(self.errors(), [])
+                cases = self.skill / "evals" / "cases.md"
+                cases.write_text(cases.read_text().replace(old, new), encoding="utf-8")
+                self.assert_error("evaluation evidence is stale")
+
+    def test_result_artifacts_do_not_change_fingerprint_but_case_files_do(self):
+        self.write_evidence()
+        self.write_catalog([entry(status="evaluated")])
+        before = validate.package_digest(self.skill)
+        evals = self.skill / "evals"
+        (evals / "results.md").write_text("## Run 2026-10-31\nNarrative.\n", encoding="utf-8")
+        doc = json.loads((evals / "results.json").read_text())
+        doc["runs"].append(dict(doc["runs"][0], date="2026-11-01", model="another-model"))
+        (evals / "results.json").write_text(json.dumps(doc), encoding="utf-8")
+        for rel in ("runs/2026-10-31.json", "reports/summary.html", "results/raw.txt"):
+            (evals / rel).parent.mkdir(parents=True, exist_ok=True)
+            (evals / rel).write_text("generated\n", encoding="utf-8")
+        self.assertEqual(validate.package_digest(self.skill), before)
+        self.assertEqual(self.errors(), [])
+        # A supporting file that defines a case is part of the fingerprint.
+        (evals / "fixtures").mkdir()
+        (evals / "fixtures" / "input.txt").write_text("case input\n", encoding="utf-8")
+        self.assertNotEqual(validate.package_digest(self.skill), before)
+        self.assert_error("evaluation evidence is stale")
+
     def test_failed_critical_case_fails(self):
         self.write_evidence(cases={"A1": {"result": "fail"}, "A2": {"result": "pass"},
                                    "T1": {"result": "pass"}, "E1": {"result": "pass"}})

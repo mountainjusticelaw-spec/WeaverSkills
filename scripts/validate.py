@@ -21,8 +21,8 @@ repository rules in foundation/FOUNDATION.md:
      Imported packages' working files must not depend on repository governance
      files that a copied package would not have.
   5. `evaluated` and `installed` need machine-checkable evidence in
-     evals/results.json: a run for the current catalog version and package
-     content digest, complete metadata, a result for every case in
+     evals/results.json: a run for the current catalog version and evaluation
+     fingerprint (package content plus case definitions), complete metadata, a result for every case in
      evals/cases.md, every critical case passing, and every non-critical failure
      recorded as an accepted limitation in SKILL.md.
   6. Relative links in Markdown files, and @imports in CLAUDE.md, resolve.
@@ -33,7 +33,7 @@ Requires PyYAML (pip install -r scripts/requirements.txt).
 Usage:
   python3 scripts/validate.py                    # validate the repository this script is in
   python3 scripts/validate.py /path/root         # validate another checkout
-  python3 scripts/validate.py --digest SKILL_DIR # print a package's content digest
+  python3 scripts/validate.py --digest SKILL_DIR # print a package's evaluation fingerprint
 
 Exit status 0 when clean, 1 when any error is found.
 """
@@ -79,6 +79,11 @@ PROHIBITED_PACKAGE_PARTS = {".git", "__pycache__", ".venv", "venv", "node_module
 # Repository governance files a copied package would not carry. Imported packages'
 # working files must state their boundaries without relying on them.
 GOVERNANCE_REFERENCE = re.compile(r"AUTHORIZATION\.md|FOUNDATION\.md|OPERATING\.md|EVALUATION\.md|foundation/|decisions/\d|\bTier [12]\b")
+# Evaluation result artifacts: generated records of runs, excluded from the
+# evaluation fingerprint so it does not depend on itself. Everything else under
+# evals/ (cases.md, fixtures, prompts, graders) defines the cases and is included.
+EVAL_RESULT_FILES = {"evals/results.json", "evals/results.md"}
+EVAL_RESULT_DIRS = {"evals/results", "evals/runs", "evals/reports"}
 CASE_ID = re.compile(r"^([A-Z]{1,3})(\d+[a-z]?)$")
 RESULT_RELATIONSHIPS = {"independent", "builder", "automated"}
 # Frontmatter fields allowed by the Agent Skills specification
@@ -188,19 +193,27 @@ def strip_non_prose(text: str) -> str:
     return INLINE_CODE.sub("", text)
 
 
-def package_digest(skill_dir: Path) -> str:
-    """Digest of a package's content as distributed and evaluated.
+def is_eval_result_artifact(rel: str) -> bool:
+    return rel in EVAL_RESULT_FILES or any(rel.startswith(d + "/") for d in EVAL_RESULT_DIRS)
 
-    Covers every file except the firm's provenance and evaluation records
-    (UPSTREAM.json, INSPECTION.md, CHANGES.md, evals/), so evaluation evidence
-    goes stale whenever the skill's instructions or supporting files change.
+
+def package_digest(skill_dir: Path) -> str:
+    """Evaluation fingerprint: the package content plus its case definitions.
+
+    Covers every file in the package, including evals/cases.md and any other
+    files under evals/ that define the cases, except the firm's provenance
+    records (UPSTREAM.json, INSPECTION.md, CHANGES.md) and evaluation result
+    artifacts (EVAL_RESULT_FILES, EVAL_RESULT_DIRS). Evaluation evidence
+    therefore goes stale when the skill's instructions, its supporting files,
+    or any case's expected behavior or critical designation change, but not
+    when results are recorded.
     """
     lines = []
     for path in sorted(skill_dir.rglob("*")):
         if not path.is_file():
             continue
         rel = path.relative_to(skill_dir).as_posix()
-        if rel in FIRM_FILES or rel.split("/", 1)[0] == "evals":
+        if rel in FIRM_FILES or is_eval_result_artifact(rel):
             continue
         lines.append(f"{rel}\0{hashlib.sha256(path.read_bytes()).hexdigest()}\n")
     return hashlib.sha256("".join(lines).encode("utf-8")).hexdigest()
@@ -392,7 +405,7 @@ def check_evaluation_evidence(skill_dir: Path, entry: dict, label: str, errors: 
                and run.get("skill_version") == entry.get("version") and run.get("content_digest") == digest]
     if not current:
         errors.append(f"{label}: evaluation evidence is stale: no run for version {entry.get('version')} "
-                      f"and content digest {digest[:12]} (python3 scripts/validate.py --digest {entry['path']})")
+                      f"and content/case digest {digest[:12]} (python3 scripts/validate.py --digest {entry['path']})")
         return
     run = current[-1]
     missing_meta = [field for field in ("date", "platform", "model", "judge")

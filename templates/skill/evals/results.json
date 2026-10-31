@@ -6,7 +6,7 @@
       "platform": "Claude | ChatGPT/Codex | other",
       "model": "exact model identifier",
       "skill_version": "catalog version tested",
-      "content_digest": "output of: python3 scripts/validate.py --digest skills/<category>/<name>",
+      "content_digest": "evaluation fingerprint (package content + case definitions) from: python3 scripts/validate.py --digest skills/<category>/<name>",
       "judge": "who judged",
       "judge_relationship": "independent | builder | automated",
       "cases": {
