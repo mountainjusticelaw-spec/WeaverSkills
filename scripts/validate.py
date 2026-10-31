@@ -392,7 +392,7 @@ def check_evaluation_evidence(skill_dir: Path, entry: dict, label: str, errors: 
                and run.get("skill_version") == entry.get("version") and run.get("content_digest") == digest]
     if not current:
         errors.append(f"{label}: evaluation evidence is stale: no run for version {entry.get('version')} "
-                      f"and content digest {digest[:12]} (python3 scripts/validate.py --digest {skill_dir.name})")
+                      f"and content digest {digest[:12]} (python3 scripts/validate.py --digest {entry['path']})")
         return
     run = current[-1]
     missing_meta = [field for field in ("date", "platform", "model", "judge")
@@ -485,7 +485,7 @@ def check_upstream_provenance(skill_dir: Path, entry: dict, source: dict, label:
         stale = sorted(set(recorded) - set(changed))
         if mismatched:
             errors.append(f"{label}: UPSTREAM.json local record missing or out of date for {mismatched} "
-                          f"(python3 scripts/upstream.py record-local --dest {skill_dir.as_posix()})")
+                          f"(python3 scripts/upstream.py record-local --dest {entry['path']})")
         if stale:
             errors.append(f"{label}: UPSTREAM.json local record lists files that now match upstream {stale}")
 
