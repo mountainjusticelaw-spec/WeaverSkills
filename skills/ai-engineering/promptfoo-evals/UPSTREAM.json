@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/promptfoo/promptfoo",
+  "revision": "5582f347bbc5359b201ce2d48c9c7fbebd8dcbd9",
+  "package_path": "plugins/promptfoo/skills/promptfoo-evals",
+  "retrieved": "2026-10-31",
+  "license_file": "LICENSE",
+  "license_upstream_path": "LICENSE",
+  "files": {
+    "LICENSE": {
+      "upstream_path": "LICENSE",
+      "sha256": "bf813686553f451e1b833fbd827488aee49b60b189626915bf3108d10b754e44",
+      "bytes": 1053
+    },
+    "SKILL.md": {
+      "upstream_path": "plugins/promptfoo/skills/promptfoo-evals/SKILL.md",
+      "sha256": "897473f598d1b96816f08c755fa83c9cbf85b4012ba0ce28213faaa5f5df63e3",
+      "bytes": 4339
+    },
+    "agents/openai.yaml": {
+      "upstream_path": "plugins/promptfoo/skills/promptfoo-evals/agents/openai.yaml",
+      "sha256": "9632b009a937b9ed6d4c9319e6b0c2a2cc20f3b4d0dac78cc90cbeef1f6f7b83",
+      "bytes": 253
+    },
+    "references/eval-patterns.md": {
+      "upstream_path": "plugins/promptfoo/skills/promptfoo-evals/references/eval-patterns.md",
+      "sha256": "6a546f974d815ad4420ab40884284bf7853b5cdfcdad7c398280be61db7e0f26",
+      "bytes": 6678
+    }
+  },
+  "excluded": []
+}

@@ -574,6 +574,336 @@
         "Disposition list and runbook horizon drift slightly between files; reconcile in each plan"
       ],
       "updated": "2026-10-31"
+    },
+    {
+      "name": "two-axis-code-review",
+      "category": "engineering",
+      "path": "skills/engineering/two-axis-code-review",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/mattpocock/skills",
+        "revision": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+        "license": "MIT",
+        "path": "skills/engineering/code-review",
+        "retrieved": "2026-10-31",
+        "modified": true,
+        "upstream_name": "code-review"
+      },
+      "dependencies": {
+        "required": [
+          "git (read-only commands)"
+        ],
+        "optional": [
+          "sub-agents (a labelled sequential fallback exists)",
+          "issue-tracker access, e.g. gh"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/engineering/two-axis-code-review/INSPECTION.md",
+        "skills/engineering/two-axis-code-review/CHANGES.md"
+      ],
+      "limitations": [
+        "Renamed from upstream code-review to avoid colliding with Claude Code's built-in /code-review",
+        "Sub-agent separation is not independent verification; the sequential fallback is labelled single-context",
+        "Reviews committed work only (fixed point to HEAD)"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "testing-strategy",
+      "category": "engineering",
+      "path": "skills/engineering/testing-strategy",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/anthropics/knowledge-work-plugins",
+        "revision": "2574e29377c7173d0cecffef29a6ecbd7f8ccb5d",
+        "license": "Apache-2.0",
+        "path": "engineering/skills/testing-strategy",
+        "retrieved": "2026-10-31",
+        "modified": false
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/engineering/testing-strategy/INSPECTION.md"
+      ],
+      "limitations": [
+        "Thin generic checklist; replace with a firm-written skill if test strategy becomes regular work",
+        "Trigger phrase 'write tests for' overlaps test-driven-development",
+        "Upstream license has no copyright line; author per plugin.json is Anthropic"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "incident-response",
+      "category": "reliability",
+      "path": "skills/reliability/incident-response",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/anthropics/knowledge-work-plugins",
+        "revision": "2574e29377c7173d0cecffef29a6ecbd7f8ccb5d",
+        "license": "Apache-2.0",
+        "path": "engineering/skills/incident-response",
+        "retrieved": "2026-10-31",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "connected monitoring, incident-management, and chat tools (MCP connectors)"
+        ],
+        "skills": [],
+        "credentials": [
+          "only those of connectors the host already has"
+        ],
+        "network": "only through connected tools"
+      },
+      "evidence": [
+        "skills/reliability/incident-response/INSPECTION.md",
+        "skills/reliability/incident-response/CHANGES.md"
+      ],
+      "limitations": [
+        "Assesses, drafts, and records; production actions and outward communication need explicit owner approval",
+        "Severity table and response times are generic examples",
+        "argument-hint moved under metadata, so Claude Code may not display it"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "promptfoo-evals",
+      "category": "ai-engineering",
+      "path": "skills/ai-engineering/promptfoo-evals",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/promptfoo/promptfoo",
+        "revision": "5582f347bbc5359b201ce2d48c9c7fbebd8dcbd9",
+        "license": "MIT",
+        "path": "plugins/promptfoo/skills/promptfoo-evals",
+        "retrieved": "2026-10-31",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Node.js and the promptfoo CLI pinned to a specific version (to run evals)",
+          "Python (Python providers or datasets)"
+        ],
+        "skills": [],
+        "credentials": [
+          "model and grader provider API keys via {{env.VAR}} from a secret store (running evals)"
+        ],
+        "network": "npm registry and configured model and grader providers when running evals"
+      },
+      "evidence": [
+        "skills/ai-engineering/promptfoo-evals/INSPECTION.md",
+        "skills/ai-engineering/promptfoo-evals/CHANGES.md"
+      ],
+      "limitations": [
+        "Sibling skills promptfoo-provider-setup and the redteam skills are not included",
+        "Running evals sends data to third-party model providers and may bill; owner approval; no confidential material",
+        "A bare npx promptfoo without a local install may download the current registry version"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "security-and-hardening",
+      "category": "security",
+      "path": "skills/security/security-and-hardening",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/addyosmani/agent-skills",
+        "revision": "8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e",
+        "license": "MIT",
+        "path": "skills/security-and-hardening",
+        "retrieved": "2026-10-31",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "libraries named in examples (bcrypt, helmet, zod)",
+          "the project's package manager",
+          "git"
+        ],
+        "skills": [
+          "observability-and-instrumentation",
+          "incident-response"
+        ],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/security/security-and-hardening/INSPECTION.md",
+        "skills/security/security-and-hardening/CHANGES.md"
+      ],
+      "limitations": [
+        "Credential rotation and history rewriting need the owner's explicit approval first",
+        "Package-manager install-script table is a point-in-time snapshot",
+        "Overlaps security-audit triggers for 'auditing an input handler'"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "api-and-interface-design",
+      "category": "architecture",
+      "path": "skills/architecture/api-and-interface-design",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/addyosmani/agent-skills",
+        "revision": "8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e",
+        "license": "MIT",
+        "path": "skills/api-and-interface-design",
+        "retrieved": "2026-10-31",
+        "modified": false
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [],
+        "skills": [
+          "deprecation-and-migration"
+        ],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/architecture/api-and-interface-design/INSPECTION.md"
+      ],
+      "limitations": [
+        "REST and TypeScript centric; naming conventions are defaults",
+        "Reported revision 'around eb07f19' resolves to eb07f19f52c2669f2364897aaa293e2aaddd7b1c; the package is identical at the pinned 8bfcc1f"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "documentation-and-adrs",
+      "category": "architecture",
+      "path": "skills/architecture/documentation-and-adrs",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/addyosmani/agent-skills",
+        "revision": "8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e",
+        "license": "MIT",
+        "path": "skills/documentation-and-adrs",
+        "retrieved": "2026-10-31",
+        "modified": false
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/architecture/documentation-and-adrs/INSPECTION.md"
+      ],
+      "limitations": [
+        "Default docs/decisions/ location yields to existing conventions (in this repository: decisions/ and its template)"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "observability-and-instrumentation",
+      "category": "reliability",
+      "path": "skills/reliability/observability-and-instrumentation",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/addyosmani/agent-skills",
+        "revision": "8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e",
+        "license": "MIT",
+        "path": "skills/observability-and-instrumentation",
+        "retrieved": "2026-10-31",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "structured logger, prom-client, OpenTelemetry SDK",
+          "staging and alerting systems"
+        ],
+        "skills": [
+          "security-and-hardening",
+          "systematic-debugging"
+        ],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/reliability/observability-and-instrumentation/INSPECTION.md",
+        "skills/reliability/observability-and-instrumentation/CHANGES.md"
+      ],
+      "limitations": [
+        "Firing test alerts against production alerting needs owner approval",
+        "References to shipping-and-launch are to a skill not included"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "deprecation-and-migration",
+      "category": "data",
+      "path": "skills/data/deprecation-and-migration",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/addyosmani/agent-skills",
+        "revision": "8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e",
+        "license": "MIT",
+        "path": "skills/deprecation-and-migration",
+        "retrieved": "2026-10-31",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [],
+        "skills": [
+          "api-and-interface-design"
+        ],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/data/deprecation-and-migration/INSPECTION.md",
+        "skills/data/deprecation-and-migration/CHANGES.md"
+      ],
+      "limitations": [
+        "Production steps need owner approval; announcing to outside consumers is an external communication",
+        "References incremental-implementation, which is not included"
+      ],
+      "updated": "2026-10-31"
     }
   ]
 }

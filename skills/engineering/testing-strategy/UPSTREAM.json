@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/anthropics/knowledge-work-plugins",
+  "revision": "2574e29377c7173d0cecffef29a6ecbd7f8ccb5d",
+  "package_path": "engineering/skills/testing-strategy",
+  "retrieved": "2026-10-31",
+  "license_file": "LICENSE",
+  "license_upstream_path": "LICENSE",
+  "files": {
+    "LICENSE": {
+      "upstream_path": "LICENSE",
+      "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+      "bytes": 11607
+    },
+    "SKILL.md": {
+      "upstream_path": "engineering/skills/testing-strategy/SKILL.md",
+      "sha256": "5c5e95830754bbdd838213fa05fc8f07523f591fd558fd3c86031ffd479f7a9e",
+      "bytes": 1279
+    }
+  },
+  "excluded": []
+}

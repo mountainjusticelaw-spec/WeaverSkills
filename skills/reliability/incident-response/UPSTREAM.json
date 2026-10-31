@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/anthropics/knowledge-work-plugins",
+  "revision": "2574e29377c7173d0cecffef29a6ecbd7f8ccb5d",
+  "package_path": "engineering/skills/incident-response",
+  "retrieved": "2026-10-31",
+  "license_file": "LICENSE",
+  "license_upstream_path": "LICENSE",
+  "files": {
+    "LICENSE": {
+      "upstream_path": "LICENSE",
+      "sha256": "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+      "bytes": 11607
+    },
+    "SKILL.md": {
+      "upstream_path": "engineering/skills/incident-response/SKILL.md",
+      "sha256": "9eaa7a974c90395ac7116e82710f74546f38e69f735d78f684ee13fd79646e9a",
+      "bytes": 5669
+    }
+  },
+  "excluded": []
+}
