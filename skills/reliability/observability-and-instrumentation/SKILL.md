@@ -19,7 +19,7 @@ Code you can't observe is code you can't operate. Observability is the ability t
 
 **NOT for:**
 - Diagnosing a failure happening right now — use the `systematic-debugging` skill (upstream names `debugging-and-error-recovery`, which is not included in this repository; observability is what makes that skill fast next time)
-- Profiling and optimizing measured slowness — use the `performance-optimization` skill (not included in this repository; for web front-end performance see `performance`)
+- Profiling and optimizing measured slowness — use the `performance-optimization` skill (for web front-end audits see `performance` and `core-web-vitals`)
 - Launch-day monitoring checklists and rollback triggers — see the `shipping-and-launch` skill (not included in this repository); this skill covers the instrumentation that feeds them
 
 ## Process

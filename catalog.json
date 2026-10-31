@@ -904,6 +904,48 @@
         "References incremental-implementation, which is not included"
       ],
       "updated": "2026-10-31"
+    },
+    {
+      "name": "performance-optimization",
+      "category": "engineering",
+      "path": "skills/engineering/performance-optimization",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/addyosmani/agent-skills",
+        "revision": "8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e",
+        "license": "MIT",
+        "path": "skills/performance-optimization",
+        "retrieved": "2026-10-31",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Chrome DevTools or DevTools MCP",
+          "Lighthouse, Lighthouse CI, bundle analyzers via npx (unpinned; host approval)",
+          "web-vitals library",
+          "APM or query log",
+          "a non-production database for EXPLAIN ANALYZE"
+        ],
+        "skills": [],
+        "credentials": [
+          "non-production database credentials only if the user provides a database"
+        ],
+        "network": "only for optional tools and field data"
+      },
+      "evidence": [
+        "skills/engineering/performance-optimization/INSPECTION.md",
+        "skills/engineering/performance-optimization/CHANGES.md"
+      ],
+      "limitations": [
+        "Inspected and adapted by the same agent (not independent)",
+        "Front-end half overlaps performance and core-web-vitals; use those for web front-end audits",
+        "Budget numbers are upstream examples, not firm policy"
+      ],
+      "updated": "2026-10-31"
     }
   ]
 }
