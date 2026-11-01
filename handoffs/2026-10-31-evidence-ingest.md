@@ -84,3 +84,11 @@ B-050: an agent that did not build the packages runs each package's `evals/cases
 ## Applicable authorization
 
 This update: internal inspection, focused repairs, local checks, branch commits, Dropbox read-back, and new Dropbox note files. Not done: merge, deployment, client data, paid calls, model runs.
+
+## Owner-approved implementation update — 2026-11-01
+
+The owner authorized testing, implementation, installation, repository update, and merge if ready.
+
+Codex completed an installation canary against historical commit `7d660fa`: 67 core regressions, 16 mutation checks with zero survivors, and 15 legal-gate regressions passed. A private four-page compound PDF was ingested twice with stable source identity, complete page coverage, and reproducible OCR metadata. Visual review caused the migration adapter to hold the file for compound-document split/duplicate review. No client bytes, text, identifying filename, matter name, or hash were added to the repository.
+
+The installation also exposed an unsupported `compatibility` frontmatter field in both skills. The final branch removes that field and retains only the supported `name` and `description` metadata. This update does not close B-050: the private canary used a historical package revision and was not a consuming-agent A/B behavioral evaluation of the final head.
