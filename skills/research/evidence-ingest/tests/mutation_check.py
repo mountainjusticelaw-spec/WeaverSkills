@@ -36,6 +36,10 @@ MUTANTS = [
      ["CitationStates.test_tampered_page_text_record_or_stored_copy_is_detected"]),
     ("page timeout ignored", 'reply = self._read(self.limits["page_timeout_s"])', 'reply = self._read(self.limits["page_timeout_s"] * 10)',
      ["BoundedProcessing.test_hanging_page_times_out_is_killed_and_later_pages_are_kept"]),
+    ('transcription comparison blind', '        if any(ch.isdigit() for ch in tok) or (len(tok) >= 3 and tok[0].isupper()):\n',
+     '        if False:\n', ['Transcriptions.test_disagreements_list_names_and_numbers_from_each_reading']),
+    ('transcription outranks extracted text', '    hit = None\n    if page in extraction["_texts"]:\n',
+     '    hit = None\n    for item in extraction.get("_transcriptions", {}).get(page, []):\n        hit = hit or _match_transcription(extraction, page, quote, item, occurrence)\n    if hit is None and page in extraction["_texts"]:\n', ['Transcriptions.test_extracted_text_is_preferred_over_a_transcription']),
     ("tool kill only the direct child", '            os.killpg(proc.pid, signal.SIGKILL)', '            proc.kill()',
      ["BoundedProcessing.test_bounded_tool_is_killed_on_timeout_with_its_children"]),
 ]

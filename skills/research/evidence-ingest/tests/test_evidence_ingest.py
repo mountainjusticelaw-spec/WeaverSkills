@@ -618,6 +618,102 @@ class Corrections(Base):
             self.run_check(["m"], [], corrections=[self.correction(original="43")])
 
 
+# --------------------------------------------------------------------------- transcriptions
+
+class Transcriptions(Base):
+    OCR = "Technician note\nPressure gauge G-3 read 4Z psi after restart.\n"
+
+    def setUp(self):
+        super().setUp()
+        versions = dict(NO_OCR, tesseract="fake", pdftoppm="fake", ocr_language_available=True)
+        self.rec = self.ingest(MIXED, "m", doc_id="mixed", ocr_runner=fake_ocr(self.OCR), versions=versions)
+        self.sha = self.rec["source"]["sha256"]
+
+    def transcription(self, pages, name="T", reader="Visual Reader", kind="model", extraction_id=None):
+        path = self.tmp / f"{name}.json"
+        path.write_text(json.dumps({"schema": ei.TRANSCRIPTIONS_SCHEMA,
+                                    "extraction_id": extraction_id or self.rec["extraction_id"],
+                                    "reader": {"kind": kind, "name": reader},
+                                    "render": {"tool": "pdftoppm", "dpi": 150}, "pages": pages}))
+        return path
+
+    def check_with(self, assertions, transcriptions, out="t"):
+        path = self.tmp / f"{out}-a.json"
+        path.write_text(json.dumps({"schema": ei.ASSERTIONS_SCHEMA, "assertions": assertions}))
+        return ei.check([self.tmp / "m"], path, [], self.tmp / out, None, transcriptions)
+
+    def test_quote_found_only_in_a_transcription_is_labelled_and_left_open(self):
+        tr = self.transcription([{"page": 2, "text": "Pressure gauge G-3 read 42 psi after restart.",
+                                  "uncertain": [{"text": "42", "note": "smudged"}]}])
+        quote = "Pressure gauge G-3 read 42 psi after restart."
+        report = self.check_with([{"id": "A", "statement": "s", "citations": [citation("mixed", self.sha, 2, quote)]}], [tr])
+        c = self.only_citation(report)
+        self.assertEqual((c["passage"]["status"], c["passage"]["text_layer"]), ("exact", "transcription"))
+        self.assertEqual(c["passage"]["reader"]["name"], "Visual Reader")
+        self.assertIn("page image", c["passage"]["warning"])
+        self.assertEqual((c["visual"]["status"], c["visual"]["reason"]), ("unavailable", "transcription_has_no_geometry"))
+        self.assertTrue(any("only in a transcription" in i for i in report["assertions"][0]["open_issues"]))
+        raw = (self.tmp / "m" / "pages" / "page-0002.txt").read_text(encoding="utf-8")
+        self.assertIn("4Z", raw)
+
+    def test_extracted_text_is_preferred_over_a_transcription(self):
+        tr = self.transcription([{"page": 2, "text": "Technician note. Pressure gauge G-3 read 4Z psi after restart."}])
+        report = self.check_with([{"id": "A", "statement": "s", "citations": [
+            citation("mixed", self.sha, 2, "read 4Z psi after restart")]}], [tr])
+        self.assertEqual(self.only_citation(report)["passage"]["text_layer"], "ocr")
+
+    def test_disagreements_list_names_and_numbers_from_each_reading(self):
+        tr = self.transcription([
+            {"page": 2, "text": "Technician note\nPressure gauge G-3 read 42 psi after restart."},
+            {"page": 1, "text": "SYNTHETIC TEST RECORD - FICTIONAL\nValve V-13 was closed at 14:05 for maintenance."}])
+        report = self.check_with([{"id": "A", "statement": "s", "citations": []}], [tr])
+        rows = {r["page"]: r for r in report["inputs"] and report["layer_comparison"]}
+        self.assertIn("42", rows[2]["only_in_transcription"])
+        self.assertIn("4z", rows[2]["only_in_machine_text"])
+        self.assertIn("ocr", rows[2]["machine_layer"])
+        self.assertIn("13", rows[1]["only_in_transcription"])
+        self.assertIn("12", rows[1]["only_in_machine_text"])
+        self.assertTrue(rows[1]["machine_layer"].startswith("native"))
+        self.assertIn("transcription error", rows[1]["note"])
+        md = (self.tmp / "t" / "report.md").read_text(encoding="utf-8")
+        self.assertIn("Transcription versus extracted text", md)
+
+    def test_transcription_can_cover_a_page_with_no_extracted_text(self):
+        shutil.rmtree(self.tmp / "m")
+        self.rec = self.ingest(MIXED, "m", doc_id="mixed", pages="1-2", ocr_runner=fake_ocr(self.OCR),
+                               versions=dict(NO_OCR, tesseract="fake", pdftoppm="fake", ocr_language_available=True))
+        self.assertEqual(self.rec["pages"][2]["status"], "not_extracted")
+        tr = self.transcription([{"page": 3, "text": "Pencil note: recheck valve on Friday."}])
+        report = self.check_with([{"id": "A", "statement": "s", "citations": [
+            citation("mixed", self.sha, 3, "recheck valve on Friday")]}], [tr])
+        c = self.only_citation(report)
+        self.assertEqual(c["existence"]["status"], "ok")
+        self.assertEqual(c["existence"]["text_source"], "transcription_only")
+        self.assertEqual(c["passage"]["text_layer"], "transcription")
+
+    def test_review_of_a_transcription_passage_goes_stale_when_the_reader_changes(self):
+        quote = "read 42 psi after restart"
+        tr = self.transcription([{"page": 2, "text": "Pressure gauge G-3 read 42 psi after restart."}])
+        first = self.check_with([{"id": "A", "statement": "s", "citations": [citation("mixed", self.sha, 2, quote)]}], [tr], out="t1")
+        binding = self.only_citation(first)["passage"]["passage_binding_sha256"]
+        rv = {"support": "supported", "reviewer": "R", "bound_to": {"statement_sha256": sha("s"), "quote_sha256": sha(quote),
+                                                                   "source_sha256": self.sha, "page": 2, "passage_sha256": binding}}
+        same = self.check_with([{"id": "A", "statement": "s", "citations": [citation("mixed", self.sha, 2, quote, rv)]}], [tr], out="t2")
+        self.assertFalse(self.only_citation(same)["support"]["stale"])
+        other = self.transcription([{"page": 2, "text": "Pressure gauge G-3 read 42 psi after restart."}], name="T2", reader="Someone Else")
+        changed = self.check_with([{"id": "A", "statement": "s", "citations": [citation("mixed", self.sha, 2, quote, rv)]}], [other], out="t3")
+        self.assertTrue(self.only_citation(changed)["support"]["stale"])
+
+    def test_invalid_transcription_files_are_refused(self):
+        for kwargs, pages in (({"extraction_id": "0" * 64}, [{"page": 1, "text": "x"}]),
+                              ({"kind": "oracle"}, [{"page": 1, "text": "x"}]),
+                              ({}, [{"page": 9, "text": "x"}]),
+                              ({}, [{"page": 1, "text": "x"}, {"page": 1, "text": "y"}])):
+            tr = self.transcription(pages, name=f"bad{len(list(self.tmp.iterdir()))}", **kwargs)
+            with self.assertRaises(ei.IngestError):
+                self.check_with([], [tr], out=f"bad{len(list(self.tmp.iterdir()))}")
+
+
 # --------------------------------------------------------------------------- versions
 
 class ChangedSourceVersion(Base):

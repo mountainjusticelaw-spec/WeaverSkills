@@ -93,13 +93,15 @@
         "skills/research/evidence-ingest/evals/results.md",
         "skills/research/evidence-ingest/references/gap-and-design.md",
         "skills/research/evidence-ingest/THIRD_PARTY_NOTICES.md",
-        "sources/research/2026-10-31-evidence-ingest-candidates.md"
+        "sources/research/2026-10-31-evidence-ingest-candidates.md",
+        "sources/research/2026-10-31-evidence-ingest-baseline/README.md"
       ],
       "limitations": [
         "PDF only; quotes matched within one page",
+        "Tesseract is weaker than visual reading on faint, handwritten, and stamped text; record visual readings as transcriptions",
         "Visual anchors for OCR text only; native-text geometry deferred",
         "Process limits, not a sandbox; reviewer entries unauthenticated",
-        "Script regressions only; no behavioral evaluation"
+        "Script regressions and one builder-run baseline only; no behavioral evaluation"
       ],
       "updated": "2026-10-31"
     },

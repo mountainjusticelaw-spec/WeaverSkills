@@ -4,9 +4,9 @@
 
 ## 0.2.0 script regression tests — 2026-10-31
 
-Builder: Claude (Opus 5.5). Same command. Core 0.2.0 beside this package. System Python 3.13.18 (pypdf 6.17.0, tesseract 5.3.4, pdftoppm 24.02.0): 14 tests, OK. Isolated venv (pypdf 6.21.4): 14 tests, OK. Without OCR tools on PATH: 14 tests, OK, 2 skipped.
+Builder: Claude (Opus 5.5). Same command. Core 0.2.0 beside this package. System Python 3.13.18 (pypdf 6.17.0, tesseract 5.3.4, pdftoppm 24.02.0): 15 tests, OK. Isolated venv (pypdf 6.21.4): 15 tests, OK. Without OCR tools on PATH: 15 tests, OK, 2 skipped.
 
-Added: prefix required to confirm Bates; generic pattern reports candidates only (form and standard numbers); `--require-bates` without prefix refused; `check@1` refused; ambiguous quote blocked; unresolved and superseded versions blocked; tampered stored original refused; OCR-supplement quote on a native page needs image verification and gets the stamped Bates number.
+Added: prefix required to confirm Bates; generic pattern reports candidates only (form and standard numbers); `--require-bates` without prefix refused; `check@1` refused; ambiguous quote blocked; unresolved and superseded versions blocked; tampered stored original refused; OCR-supplement quote on a native page needs image verification and gets the stamped Bates number; a quote found only in a recorded transcription is blocked until `verified_against_image`.
 
 ## 0.1.0 script regression tests — 2026-10-31
 

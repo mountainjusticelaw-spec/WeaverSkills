@@ -8,14 +8,16 @@ Builder: Claude (Opus 5.5), cloud session. Same command as below.
 
 | Environment | pypdf | tesseract | pdftoppm | Result |
 |---|---|---|---|---|
-| Session system Python 3.13.18 | 6.17.0 | 5.3.4 (eng) | 24.02.0 | 61 tests, OK |
-| Isolated venv (only `scripts/requirements.txt`) | 6.21.4 | 5.3.4 (eng) | 24.02.0 | 61 tests, OK |
-| System Python, PATH without tesseract and pdftoppm | 6.17.0 | absent | absent | 61 tests, OK, 9 skipped (OCR) |
+| Session system Python 3.13.18 | 6.17.0 | 5.3.4 (eng) | 24.02.0 | 67 tests, OK |
+| Isolated venv (only `scripts/requirements.txt`) | 6.21.4 | 5.3.4 (eng) | 24.02.0 | 67 tests, OK |
+| System Python, PATH without tesseract and pdftoppm | 6.17.0 | absent | absent | 67 tests, OK, 9 skipped (OCR) |
 | Same, with `REQUIRE_OCR=1` | 6.17.0 | absent | absent | fails at import, as intended |
 
 New fixtures (`evals/fixtures/make_fixtures.py`): `stamp_scan.pdf` (a native-text production stamp over a scanned body) and `geometry.pdf` with `geometry_expected.json` (two-column page with a repeated line; a `/Rotate 90` page with an offset CropBox; a page with a nonzero MediaBox origin and smaller CropBox). Expected word boxes come from the drawing code, not from the code under test. Measured worst disagreement between OCR word boxes and drawn boxes: 1.85 pt (display and user space); tests allow 3 pt.
 
-Targeted mutation check (`python3 -B tests/mutation_check.py`): 13 mutants, each reintroducing one defect; for each, the unmutated copy passes the target test and the mutant fails it with an AssertionError. All 13 failed as intended: r90 mapping (2 tests), pixel scale from nominal DPI, no column split, first occurrence wins (2 tests), review not bound to claim, images ignored in completeness, NFKC restored, render MediaBox instead of CropBox, no output preflight, coverage outside identity, page timeout ×10, kill only the direct child (caught by elapsed time, not by the grandchild check).
+Targeted mutation check (`python3 -B tests/mutation_check.py`): 15 mutants, each reintroducing one defect; for each, the unmutated copy passes the target test and the mutant fails it with an AssertionError. All 15 failed as intended: r90 mapping (2 tests), pixel scale from nominal DPI, no column split, first occurrence wins (2 tests), review not bound to claim, images ignored in completeness, NFKC restored, render MediaBox instead of CropBox, no output preflight, coverage outside identity, page timeout ×10, kill only the direct child (caught by elapsed time, not by the grandchild check), transcription comparison blind, transcription outranking extracted text.
+
+Baseline comparison against the host's PDF reading, including the model's visual reading of rendered pages, on a blind synthetic matter: `sources/research/2026-10-31-evidence-ingest-baseline/README.md` in the WeaverSkills repository. Builder-run; one seed; downstream agent work not tested. It led to the transcriptions layer (method step 4).
 
 The 0.1.0 results below are kept as history. Their mutation note was not re-run and is superseded by the check above.
 

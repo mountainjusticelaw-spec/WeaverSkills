@@ -152,11 +152,33 @@ Written by a person or a model; read by `check`. Assertion `id` values must be u
 - Corrections on one page must not overlap. They apply only to the named extraction, and only to the primary text layer.
 - Raw page files are never edited. A quote that matches only after corrections reports `view: corrected`, the raw passage (widened to cover each applied correction), the corrected passage, the correction IDs, `corrections_sha256`, and a `passage_binding_sha256` that changes if any applied correction changes.
 
+## Transcriptions — `evidence-ingest/transcriptions@1`
+
+A separate reading of rendered pages by a named reader: a person, or a model reading the page image. It never edits or replaces extracted text, and `check` uses it only after the extracted layers.
+
+```json
+{
+  "schema": "evidence-ingest/transcriptions@1",
+  "extraction_id": "<extraction_id this reading belongs to>",
+  "reader": {"kind": "model | human", "name": "who or what read the pages", "date": "YYYY-MM-DD"},
+  "render": {"tool": "pdftoppm", "dpi": 150, "format": "jpeg"},
+  "pages": [
+    {"page": 3, "text": "the page as read", "image_sha256": "<hash of the image read>",
+     "uncertain": [{"text": "07:55", "note": "handwritten; last digit unclear"}]}
+  ]
+}
+```
+
+- `reader.name` and `reader.kind` are required; a page may appear once per file; the extraction must be loaded.
+- A quote found only in a transcription reports `text_layer: "transcription"`, the reader, the file hash, a warning, an open issue, and visual result `unavailable: transcription_has_no_geometry`. Its `passage_binding_sha256` covers the passage and the reader, so a review goes stale if the reading is replaced by another reader's.
+- A transcription can cover a page with no extracted text; existence then reports `text_source: "transcription_only"`.
+- `check.json` `layer_comparison`: per transcribed page, `machine_layer`, `reader`, `only_in_transcription`, `only_in_machine_text` (names and numbers: tokens containing a digit, or capitalized words of three or more letters, compared case-insensitively as sets), `declared_uncertain`, and a note. On native-text pages a token only in the transcription points to a reading error; on OCR pages either side may be wrong.
+
 ## Check report — `evidence-ingest/check@2`
 
 Written to `<out>/check.json` and `<out>/report.md`. Both names are checked before any work and again before writing; each file is written to a temporary file and hard-linked into place, so an existing file is never replaced and a symlinked output folder is refused.
 
-Top level: `inputs` (assertions path, hash, and schema; per extraction `folder`, `schema`, `extraction_id`, `geometry_id`, `doc_id`, `source_sha256`, `coverage_complete`, `coverage_semantics`, `stored_copy_present`, `stored_copy_matches`; corrections with hashes; `current` version designations), `trust_boundary`, `rules`, `assertions`.
+Top level: `inputs` (assertions path, hash, and schema; transcriptions with hashes, readers, and pages; per extraction `folder`, `schema`, `extraction_id`, `geometry_id`, `doc_id`, `source_sha256`, `coverage_complete`, `coverage_semantics`, `stored_copy_present`, `stored_copy_matches`; corrections with hashes; `current` version designations), `trust_boundary`, `rules`, `assertions`, `layer_comparison`.
 
 Loading two extractions of the same source is refused. When several versions of one `doc_id` are loaded, `--current DOC_ID=SHA256` designates the current one.
 
@@ -173,7 +195,7 @@ Per citation, four separate results plus `summary`:
 
 `passage` for a match: `status`, `view` (`raw` or `corrected`), `text_layer` (`native`, `ocr`, or `ocr_supplement`), `page`, `char_start`, `char_end`, `occurrences`, `segment_ids`, `passage`, `passage_sha256`, `passage_binding_sha256`, `context` (with `[[ ]]` around the match), and `warning` for quotes under 12 characters. For `ambiguous`: `occurrences`, `candidate_starts`. For `not_found`: `found_on_other_pages`. For a version problem: `reanchor_candidates` from other loaded versions (informational).
 
-Matching: exact substring of the cited page's primary layer, then normalized, then normalized with line-wrap hyphens removed; then the same against corrections; then the OCR supplement layer. Normalization folds case and whitespace, curly quotes to straight quotes, typographic dashes to `-`, expands an explicit ligature table, drops soft hyphens and zero-width characters, and strips matching quote marks only at the ends of the quote. It never applies NFKC, never deletes apostrophes or quote marks inside the text, and never decodes HTML entities or backslash escapes. There is no fuzzy matching.
+Matching: exact substring of the cited page's primary layer, then normalized, then normalized with line-wrap hyphens removed; then the same against corrections; then the OCR supplement layer; then any transcriptions, in the order given. Normalization folds case and whitespace, curly quotes to straight quotes, typographic dashes to `-`, expands an explicit ligature table, drops soft hyphens and zero-width characters, and strips matching quote marks only at the ends of the quote. It never applies NFKC, never deletes apostrophes or quote marks inside the text, and never decodes HTML entities or backslash escapes. There is no fuzzy matching.
 
 `visual` for `anchored`: `method` (`word-union-per-ocr-line/1`), `contract`, `geometry_id`, `page`, `text_layer`, `render` (`dpi`, image size), `page_geometry`, `regions[]`, `warnings`, `note`. Each region: `line_key`, `word_ids`, `box_px`, `box_display_pt`, `box_user_pt`, `partial_words` (the passage starts or ends inside a word), `precision` (`word-union-within-one-ocr-line`). A region never spans two OCR lines, and a line is split where the horizontal gap between words exceeds three word heights (columns), with a warning. Multiple regions are separate areas; nothing in between them is claimed.
 

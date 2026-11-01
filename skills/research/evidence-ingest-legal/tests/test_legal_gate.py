@@ -138,6 +138,22 @@ class LegalGate(unittest.TestCase):
         row = self.run_gate([cite], folders=("v1", "v2"), current={"memo": rec2["source"]["sha256"]})["citations"][0]
         self.assertTrue(any("superseded_version" in r for r in row["blocking_reasons"]))
 
+    def test_transcription_only_quote_is_never_quotation_ready(self):
+        path = self.tmp / "tr.json"
+        path.write_text(json.dumps({"schema": ei.TRANSCRIPTIONS_SCHEMA, "extraction_id": self.rec["extraction_id"],
+                                    "reader": {"kind": "model", "name": "Visual Reader"},
+                                    "pages": [{"page": 2, "text": "Handwritten margin: call the plumber."}]}))
+        quote = "call the plumber"
+        assertions = self.tmp / "ta.json"
+        assertions.write_text(json.dumps({"schema": ei.ASSERTIONS_SCHEMA, "assertions": [
+            {"id": "T", "statement": "s", "citations": [{"doc_id": "memo", "source_sha256": self.sha, "page": 2,
+                                                         "quote": quote, "review": self.review(2, quote)}]}]}))
+        out = self.tmp / "tcheck"
+        ei.check([self.tmp / "v1"], assertions, [], out, None, [path])
+        row = lg.gate(out / "check.json", [self.tmp / "v1"], prefixes=["SYNTH"])["citations"][0]
+        self.assertFalse(row["quotation_ready"])
+        self.assertTrue(any("only in a transcription" in r for r in row["blocking_reasons"]), row["blocking_reasons"])
+
     def test_tampered_stored_original_is_refused(self):
         quote = "No leaks were observed at either pump."
         self.run_gate([{"doc_id": "memo", "source_sha256": self.sha, "page": 2, "quote": quote}])

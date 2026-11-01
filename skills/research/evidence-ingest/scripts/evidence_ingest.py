@@ -11,8 +11,11 @@ Commands:
            an immutable extraction record: hashes, tool versions, limits, page
            coverage, line segments, and OCR word geometry.
   check    Resolve each citation in an assertions file against extraction records
-           and report separate results per citation: citation existence and version,
-           passage match, visual anchor, and recorded support review. Support is never
+           (and any recorded page transcriptions, for example a visual reading of the
+           rendered page by a person or model) and report separate results per
+           citation: citation existence and version, passage match, visual anchor,
+           and recorded support review. Where a transcription and a machine text layer
+           cover the same page, list the names and numbers on which they disagree. Support is never
            computed; it is copied from a review record that must be bound to the claim,
            quote, passage, and source version, and that is NOT authenticated.
   passage  Print an exact source passage (page and character offsets) for inspection.
@@ -39,6 +42,7 @@ import math
 import os
 import platform
 import queue
+import re
 import shutil
 import signal
 import struct
@@ -57,6 +61,7 @@ LEGACY_EXTRACTION_SCHEMAS = ("evidence-ingest/extraction@1",)
 ASSERTIONS_SCHEMAS = ("evidence-ingest/assertions@1", "evidence-ingest/assertions@2")
 ASSERTIONS_SCHEMA = "evidence-ingest/assertions@2"
 CORRECTIONS_SCHEMA = "evidence-ingest/corrections@1"
+TRANSCRIPTIONS_SCHEMA = "evidence-ingest/transcriptions@1"
 CHECK_SCHEMA = "evidence-ingest/check@2"
 WORDS_SCHEMA = "evidence-ingest/ocr-words@1"
 GEOMETRY_METHOD = "tesseract-tsv-words/1"
@@ -975,6 +980,78 @@ def corrected_view(raw: str, corrections: list[dict]) -> tuple[str, list[int]]:
     return "".join(out), rmap
 
 
+def load_transcriptions(paths: Iterable[Path], extractions: dict[str, dict]) -> list[dict]:
+    """Attach page transcriptions to their extractions (extraction['_transcriptions'][page]).
+
+    A transcription is a separate reading of the rendered page by a named reader (a person,
+    or a model reading the page image). It never replaces or edits extracted text.
+    """
+    loaded = []
+    for path in paths:
+        raw = Path(path).read_text(encoding="utf-8")
+        payload = json.loads(raw)
+        if payload.get("schema") != TRANSCRIPTIONS_SCHEMA:
+            raise IngestError(f"{path}: unsupported transcriptions schema {payload.get('schema')!r}")
+        extraction = extractions.get(payload.get("extraction_id"))
+        if extraction is None:
+            raise IngestError(f"{path}: transcriptions target extraction {payload.get('extraction_id')} which is not loaded")
+        reader = payload.get("reader") or {}
+        if not reader.get("name") or reader.get("kind") not in ("model", "human"):
+            raise IngestError(f"{path}: reader needs a name and kind 'model' or 'human'")
+        info = {"path": str(path), "sha256": sha256_text(raw), "extraction_id": payload["extraction_id"],
+                "reader": reader, "render": payload.get("render"), "pages": []}
+        seen = set()
+        for item in payload.get("pages", []):
+            page, text = item.get("page"), item.get("text")
+            if not isinstance(page, int) or _page_record(extraction, page) is None or not isinstance(text, str):
+                raise IngestError(f"{path}: each page needs an existing integer 'page' and a 'text' string")
+            if page in seen:
+                raise IngestError(f"{path}: page {page} transcribed twice in one file")
+            seen.add(page)
+            entry = {"text": text, "reader": reader, "file": str(path), "file_sha256": info["sha256"],
+                     "image_sha256": item.get("image_sha256"), "uncertain": item.get("uncertain", [])}
+            extraction.setdefault("_transcriptions", {}).setdefault(page, []).append(entry)
+            info["pages"].append(page)
+        loaded.append(info)
+    return loaded
+
+
+_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9,.:/$']*")
+
+
+def critical_tokens(text: str) -> set[str]:
+    """Names and numbers: tokens containing a digit, or capitalized words of 3+ letters."""
+    out = set()
+    for tok in _TOKEN.findall(text.replace("\u2019", "'")):
+        tok = tok.rstrip(".,:;'")
+        if any(ch.isdigit() for ch in tok) or (len(tok) >= 3 and tok[0].isupper()):
+            out.add(tok.casefold())
+    return out
+
+
+def layer_disagreements(extraction: dict) -> list[dict]:
+    """Per page with a transcription: critical tokens present in one reading and not the other."""
+    rows = []
+    for page, items in sorted(extraction.get("_transcriptions", {}).items()):
+        rec = _page_record(extraction, page)
+        machine = (extraction["_texts"].get(page) or "") + "\n" + (extraction["_supplements"].get(page) or "")
+        layer = rec["method"] or "none"
+        if extraction["_supplements"].get(page):
+            layer += "+ocr_supplement"
+        mtok = critical_tokens(machine)
+        for item in items:
+            ttok = critical_tokens(item["text"])
+            rows.append({"doc_id": extraction["source"]["doc_id"], "source_sha256": extraction["source"]["sha256"],
+                         "page": page, "machine_layer": layer, "reader": item["reader"].get("name"),
+                         "reader_kind": item["reader"].get("kind"),
+                         "only_in_transcription": sorted(ttok - mtok), "only_in_machine_text": sorted(mtok - ttok),
+                         "declared_uncertain": item["uncertain"],
+                         "note": ("native text is the source's own text layer: a token only in the transcription "
+                                  "suggests a transcription error" if layer.startswith("native") else
+                                  "OCR and the transcription disagree; check the page image")})
+    return rows
+
+
 # --------------------------------------------------------------------------- passage matching
 
 _DOUBLE_QUOTES = "“”„‟"
@@ -1214,10 +1291,36 @@ def _match_layer(extraction, page, quote, corrections, layer, occurrence):
                 context=context_snippet(text, s, e))
 
 
+def _match_transcription(extraction, page, quote, item, occurrence):
+    text = item["text"]
+    method, spans = locate(text, quote)
+    if not spans:
+        return None
+    chosen, problem = _choose(spans, occurrence)
+    base = {"view": "raw", "text_layer": "transcription", "page": page, "occurrences": len(spans),
+            "reader": item["reader"], "transcription_file_sha256": item["file_sha256"]}
+    if problem:
+        return dict(base, status=problem, match_method=method, candidate_starts=[a for a, _ in spans][:MAX_AMBIGUOUS_LISTED],
+                    detail="the quote appears more than once in the transcription; add 'occurrence'")
+    s, e = chosen
+    passage = text[s:e]
+    binding = sha256_text(canonical_json({"layer": "transcription", "passage": passage, "reader": item["reader"]}))
+    return dict(base, status=method, char_start=s, char_end=e, segment_ids=[], passage=passage,
+                passage_sha256=sha256_text(passage), passage_binding_sha256=binding,
+                context=context_snippet(text, s, e),
+                warning="located only in a transcription, not in extracted text; confirm against the page image")
+
+
 def _match_on_page(extraction, page, quote, corrections, occurrence=None):
-    hit = _match_layer(extraction, page, quote, corrections, "primary", occurrence)
+    hit = None
+    if page in extraction["_texts"]:
+        hit = _match_layer(extraction, page, quote, corrections, "primary", occurrence)
     if hit is None:
         hit = _match_layer(extraction, page, quote, corrections, "supplement", occurrence)
+    for item in extraction.get("_transcriptions", {}).get(page, []):
+        if hit is not None:
+            break
+        hit = _match_transcription(extraction, page, quote, item, occurrence)
     return hit
 
 
@@ -1248,12 +1351,16 @@ def check_citation(assertion: dict, citation: dict, by_sha, by_doc, corrections,
         if rec is None:
             result["existence"] = {"status": "page_out_of_range",
                                    "detail": f"source has {extraction['coverage']['page_count']} pages"}
-        elif rec["status"] == "extracted":
+        elif rec["status"] == "extracted" or extraction.get("_transcriptions", {}).get(page):
             result["existence"] = {"status": "ok", "extraction_id": extraction["extraction_id"],
                                    "page_method": rec["method"], "page_warnings": rec["warnings"],
                                    "image_coverage": rec.get("image_coverage", "unknown (extraction@1)")}
             if others and doc_id not in current:
                 result["existence"]["other_versions_loaded"] = others
+            if rec["status"] != "extracted":
+                result["existence"]["text_source"] = "transcription_only"
+                result["existence"]["page_warnings"] = rec["warnings"] + [
+                    f"page {rec['status']} in extraction ({rec['reason']}); only a transcription is available"]
         else:
             result["existence"] = {"status": f"page_{rec['status']}", "reason": rec["reason"],
                                    "detail": "the cited page has no usable extracted text, so the quote cannot be checked"}
@@ -1271,7 +1378,8 @@ def check_citation(assertion: dict, citation: dict, by_sha, by_doc, corrections,
                 if len(_strip_outer_quotes(quote)) < SHORT_QUOTE_CHARS:
                     hit["warning"] = f"short quote (< {SHORT_QUOTE_CHARS} characters); location may be coincidental"
             else:
-                elsewhere = [p for p in sorted(set(extraction["_texts"]) | set(extraction["_supplements"]))
+                elsewhere = [p for p in sorted(set(extraction["_texts"]) | set(extraction["_supplements"])
+                                               | set(extraction.get("_transcriptions", {})))
                              if p != page and _match_on_page(extraction, p, quote, corrections, 1)]
                 result["passage"] = {"status": "not_found", "found_on_other_pages": elsewhere}
     if result["existence"]["status"] in ("source_version_mismatch", "superseded_version") and isinstance(quote, str) and quote.strip():
@@ -1288,7 +1396,10 @@ def check_citation(assertion: dict, citation: dict, by_sha, by_doc, corrections,
 
     # 3. Visual anchor, only for a located passage.
     p = result["passage"]
-    if p.get("status") in MATCHED:
+    if p.get("status") in MATCHED and p["text_layer"] == "transcription":
+        result["visual"] = {"status": "unavailable", "reason": "transcription_has_no_geometry",
+                            "method": ANCHOR_METHOD, "page": page, "text_layer": "transcription"}
+    elif p.get("status") in MATCHED:
         layer = "native" if p["text_layer"] == "native" else ("supplement" if p["text_layer"] == "ocr_supplement" else "ocr")
         result["visual"] = visual_anchor(extraction, page, layer, p["char_start"], p["char_end"])
 
@@ -1348,7 +1459,7 @@ def _preflight_outputs(out_dir: Path, names: list[str]) -> None:
 
 
 def check(extraction_dirs: list[Path], assertions_path: Path, correction_paths: list[Path], out_dir: Path,
-          current: dict | None = None) -> dict:
+          current: dict | None = None, transcription_paths: list[Path] | None = None) -> dict:
     out_dir = Path(out_dir)
     _preflight_outputs(out_dir, ["check.json", "report.md"])
     current = dict(current or {})
@@ -1368,6 +1479,7 @@ def check(extraction_dirs: list[Path], assertions_path: Path, correction_paths: 
         if sha not in by_sha or by_sha[sha]["source"]["doc_id"] != doc:
             raise IngestError(f"--current {doc}={sha[:16]} does not name a loaded extraction of that document")
     corrections = load_corrections(correction_paths, by_id)
+    transcriptions = load_transcriptions(transcription_paths or [], by_id)
     payload = json.loads(Path(assertions_path).read_text(encoding="utf-8"))
     if payload.get("schema") not in ASSERTIONS_SCHEMAS:
         raise IngestError(f"{assertions_path}: unsupported assertions schema {payload.get('schema')!r}")
@@ -1396,6 +1508,9 @@ def check(extraction_dirs: list[Path], assertions_path: Path, correction_paths: 
                 issues.append(f"citation {index}: {c['existence']['status']}")
             elif c["passage"].get("status") not in MATCHED:
                 issues.append(f"citation {index}: passage {c['passage'].get('status')}")
+            elif c["passage"].get("text_layer") == "transcription":
+                issues.append(f"citation {index}: located only in a transcription by "
+                              f"{c['passage']['reader'].get('name')}; confirm against the page image")
             if c["existence"].get("other_versions_loaded"):
                 issues.append(f"citation {index}: other versions of this document are loaded; designate the current one with --current")
             if c["support"]["status"] == "unreviewed":
@@ -1429,6 +1544,8 @@ def check(extraction_dirs: list[Path], assertions_path: Path, correction_paths: 
                              "coverage_semantics": "v1: does not account for images on native-text pages"
                              if e["_legacy"] else "v2", **e["_integrity"]} for e in extractions],
             "corrections": [{"path": str(p), "sha256": sha256_file(Path(p))} for p in correction_paths],
+            "transcriptions": [{k: t[k] for k in ("path", "sha256", "extraction_id", "reader", "render", "pages")}
+                               for t in transcriptions],
             "current": current,
         },
         "trust_boundary": "Local recordkeeping. Reviewer labels and review flags are unauthenticated data from the "
@@ -1441,8 +1558,10 @@ def check(extraction_dirs: list[Path], assertions_path: Path, correction_paths: 
             "Upstream confidence scores are recorded and never used for any status.",
             "Quotes are matched only on the cited page; matches elsewhere are reported, never substituted.",
             "A quote found more than once on the page is ambiguous until the citation names an occurrence.",
+            "Transcriptions are separate readings by a named reader; a quote found only there is reported as such.",
         ],
         "assertions": results,
+        "layer_comparison": [row for e in extractions for row in layer_disagreements(e)],
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     _preflight_outputs(out_dir, ["check.json", "report.md"])
@@ -1474,6 +1593,15 @@ def render_report(report: dict, extractions: list[dict]) -> str:
                      f"images not covered {cov.get('images_not_covered', 'unknown (extraction@1)')}; empty "
                      f"{cov['empty']}; failed {cov['failed']}; not extracted {cov['not_extracted']}; extraction "
                      f"coverage complete: {'yes' if cov['complete'] else 'NO'}")
+    if report.get("layer_comparison"):
+        lines += ["", "## Transcription versus extracted text", "",
+                  "Names and numbers that appear in one reading of a page and not the other. Each needs a look at "
+                  "the page image; neither reading is assumed correct.", ""]
+        for row in report["layer_comparison"]:
+            lines.append(f"- `{row['doc_id']}` p.{row['page']} ({row['machine_layer']} vs {row['reader_kind']} "
+                         f"{row['reader']}): only in transcription {row['only_in_transcription'] or 'none'}; "
+                         f"only in extracted text {row['only_in_machine_text'] or 'none'}; reader marked uncertain: "
+                         f"{[u.get('text') for u in row['declared_uncertain']] or 'nothing'}")
     for a in report["assertions"]:
         lines += ["", f"## {a['id']}: {a['statement']}", "",
                   f"- Extracted by: {a['extracted_by'] or 'not stated'}; upstream confidence: "
@@ -1567,6 +1695,8 @@ def main(argv: list[str] | None = None) -> int:
     p_chk.add_argument("--extraction", type=Path, action="append", required=True)
     p_chk.add_argument("--assertions", type=Path, required=True)
     p_chk.add_argument("--corrections", type=Path, action="append", default=[])
+    p_chk.add_argument("--transcription", type=Path, action="append", default=[],
+                       help="page transcriptions by a named reader (transcriptions@1); repeatable")
     p_chk.add_argument("--current", action="append", default=[], metavar="DOC_ID=SHA256",
                        help="designate the current version of a document; citations to other versions are superseded")
     p_chk.add_argument("--out", type=Path, required=True)
@@ -1593,7 +1723,7 @@ def main(argv: list[str] | None = None) -> int:
                     raise IngestError("--current takes DOC_ID=SHA256")
                 doc, sha = item.split("=", 1)
                 current[doc] = sha
-            report = check(args.extraction, args.assertions, args.corrections, args.out, current)
+            report = check(args.extraction, args.assertions, args.corrections, args.out, current, args.transcription)
             for a in report["assertions"]:
                 for c in a["citations"]:
                     print(f"{a['id']}: {c['summary']}")

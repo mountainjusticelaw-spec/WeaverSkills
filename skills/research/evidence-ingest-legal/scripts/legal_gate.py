@@ -43,6 +43,7 @@ DEFAULT_BATES = r"\b([A-Z][A-Z0-9]{1,15})[-_ ]?(\d{4,10})\b"   # candidates only
 EXTRACTION_SCHEMAS = ("evidence-ingest/extraction@1", "evidence-ingest/extraction@2")
 CHECK_SCHEMA = "evidence-ingest/check@2"
 OCR_LAYERS = ("ocr", "ocr_supplement")
+TRANSCRIPTION_LAYERS = ("transcription",)
 
 
 class GateError(Exception):
@@ -171,6 +172,10 @@ def gate(check_path: Path, extraction_dirs: list[Path], *, pattern: str | None =
             elif support.get("stale"):
                 blocks.append(f"support review is stale: {'; '.join(support.get('stale_reasons', []))}")
             layer = passage.get("text_layer") or citation["existence"].get("page_method")
+            if layer in TRANSCRIPTION_LAYERS and review_fields.get("verified_against_image") is not True:
+                blocks.append("quoted text was found only in a transcription by "
+                              f"{passage.get('reader', {}).get('name')}, not in the document's extracted text; "
+                              "a person must confirm it against the page image (review.verified_against_image: true)")
             if layer in OCR_LAYERS and review_fields.get("verified_against_image") is not True:
                 blocks.append("quoted text comes from OCR; the reviewer must confirm it against the page image "
                               "(review.verified_against_image: true)")

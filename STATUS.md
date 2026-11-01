@@ -21,7 +21,7 @@ Last updated: 2026-10-31. PR #3 merged into PR #2's branch and PR #2 merged into
 | Category | Skills |
 |---|---|
 | consulting | idea-assessment, opportunity-development |
-| research | research-evidence-assessment, evidence-ingest, evidence-ingest-legal (branch `skill/evidence-ingest`; script regressions pass, not evaluated) |
+| research | research-evidence-assessment, evidence-ingest 0.2.0, evidence-ingest-legal 0.2.0 (branch `skill/evidence-ingest`; script regressions and a builder-run baseline, not evaluated) |
 | operations | engagement-handoff, institutional-learning |
 | skill-engineering | skill-discovery-assessment, skill-creation-improvement |
 | engineering | verification-before-completion, systematic-debugging, test-driven-development, two-axis-code-review, testing-strategy, performance-optimization |

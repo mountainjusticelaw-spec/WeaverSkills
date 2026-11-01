@@ -61,6 +61,10 @@ Built from Tesseract TSV word boxes, which the OCR step already produced. Page t
 
 Research inputs named in the brief (`evidence_ingest.py.diff`, `ocr_bbox_notes.md`, a replacement `record-formats.md`, and a research report) were not available to this session: they were not among the session's attachments, the claude.ai Project, or the Dropbox AI skills folder. They were not inspected. The brief's list of their defects (corrupt diff, placeholder code, pixel/point confusion, substring alignment, column merging, no repeat handling, swallowed exceptions, geometry missing from identity, "Unchanged" placeholders) was used as a checklist of failure modes; each has a test or a design rule above.
 
+## Baseline comparison and transcriptions (0.2.0)
+
+Measured against the host's PDF reading on a blind synthetic matter (`sources/research/2026-10-31-evidence-ingest-baseline/README.md`): the model's visual reading of rendered pages was the most accurate extractor (38/38 key facts; Tesseract-based routes 30–33/38, with a silently dropped faint line, garbled handwriting, and a misread Bates number). evidence-ingest's measured value was in coverage (no silent loss of scanned pages or stamps on native pages), table-line preservation, and the evidence layer (ambiguity, version change, hashes, locations), not in recognition. Decision: keep visual reading as the primary reader for hard pages and record it (`transcriptions@1`) instead of forcing all text through Tesseract; compare readings and list disagreements on names and numbers. Citation checks rose from 7/10 to 10/10 on that matter. No new skill.
+
 ## Not done
 
 Audio, video, email, office formats, table structure, native-text word boxes, cross-page quotes, and any model-driven assertion extraction.

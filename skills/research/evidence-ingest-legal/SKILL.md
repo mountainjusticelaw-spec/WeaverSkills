@@ -39,7 +39,7 @@ Run from this skill folder.
    - the cited source version and page exist and were extracted;
    - the quote is an **exact** match in the **raw** text at **one** location (normalized, correction-only, and ambiguous matches are blocked: conform the quotation to the source, quote the corrected text with the correction disclosed, or name the occurrence);
    - a current `supported` review is recorded, bound to the statement, quote, passage, page, and source version;
-   - for quotes from OCR text (an OCR page or the OCR supplement of a native page), the review sets `verified_against_image: true`;
+   - for quotes from OCR text (an OCR page or the OCR supplement of a native page) or found only in a recorded transcription, the review sets `verified_against_image: true`;
    - no other loaded version of the document is unresolved, and the cited version is not superseded;
    - with `--require-bates`, the page has exactly one confirmed Bates number.
 5. **Report** each citation's pin cite (`SYNTH-000002 (memo p. 2)`) and every blocking reason. Do not drop blocked citations from the report; the lawyer decides what to do with them.

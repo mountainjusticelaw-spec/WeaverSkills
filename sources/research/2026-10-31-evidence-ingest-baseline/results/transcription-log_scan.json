@@ -1,0 +1,43 @@
+{
+ "schema": "evidence-ingest/transcriptions@1",
+ "extraction_id": "e47eb646863710d1e1644b4c9a435bbc2c27d3ee53b025bac09173be0a6e1dbb",
+ "reader": {
+  "kind": "model",
+  "name": "Claude Opus 5.5 visual reading (builder session)",
+  "date": "2026-10-31"
+ },
+ "render": {
+  "tool": "pdftoppm",
+  "dpi": 150,
+  "format": "jpeg"
+ },
+ "pages": [
+  {
+   "page": 1,
+   "text": "SYNTHETIC TEST RECORD - FICTIONAL\nOperator Log - Page 1 of 4\nDate | Time | Operator | PSI\n20 May 2025 | 17:55 | Halvard Okonkwo-Bell | 55\n12 July 2025 | 16:40 | Halvard Okonkwo-Bell | 37\n2 November 2025 | 17:40 | Halvard Okonkwo-Bell | 59\n6 September 2025 | 06:55 | Ansel Marrable | 69\nSYNTH-000249",
+   "image_sha256": "9b98d3f75944a65c7b245e4fbb8795aea25bbd8c05a01a3eb5b671faa35a5a8f",
+   "uncertain": []
+  },
+  {
+   "page": 2,
+   "text": "SYNTHETIC TEST RECORD - FICTIONAL\nOperator Log - Page 2 of 4\nOperator Ansel Marrable recorded 3,201 gallons discharged.\nDischarge stopped when valve V-485 closed.\nSYNTH-000250",
+   "image_sha256": "615e005a66b6e8c547da616fb70a6251aa33ef0a7bdd58bb19b5c8665017bfeb",
+   "uncertain": []
+  },
+  {
+   "page": 3,
+   "text": "SYNTHETIC TEST RECORD - FICTIONAL\nOperator Log - Page 4 of 4\nSupervisor note: pressure exceeded 69 psi.\nCalled Delphine Hollinger at 07:55\nSYNTH-000251",
+   "image_sha256": "5845a899c6ec906698a83bd459aacfefe79751cda95d0f42081855735364fad7",
+   "uncertain": [
+    {
+     "text": "pressure exceeded 69 psi",
+     "note": "very faint gray text; legible but low contrast"
+    },
+    {
+     "text": "Called Delphine Hollinger at 07:55",
+     "note": "handwriting-like, jittered baseline; final time digits 07:55 read with moderate confidence (characters offset vertically)"
+    }
+   ]
+  }
+ ]
+}
