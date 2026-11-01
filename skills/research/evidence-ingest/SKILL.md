@@ -1,7 +1,6 @@
 ---
 name: evidence-ingest
 description: Turn PDFs into source-linked records and check that each extracted assertion points at a real, inspectable passage. Use when facts, quotes, or summaries drawn from documents must be traceable to an exact page and offset, when some pages may be scanned, or when citations from a person or model need checking. Keeps original bytes and hashes, records page coverage, separates corrections from raw text, and reports citation existence, passage match, and factual support separately.
-compatibility: Python 3.10+ with pypdf 6.x; optional tesseract 5.x and pdftoppm for OCR and OCR word locations; no network
 ---
 
 # Evidence Ingest
