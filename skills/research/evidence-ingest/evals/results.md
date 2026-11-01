@@ -59,3 +59,15 @@ Mutation check (builder): seven deliberate defects were introduced in a scratch 
 ## Walkthrough (0.1.0 records) — 2026-10-31
 
 `evals/results/2026-10-31-walkthrough/` holds the transcript of a CLI run over the fixtures (`transcript.txt`), the resulting `check.json` and `check-report.md`, and the extraction records for `mixed_scan.pdf` with OCR on and off. Observed: exit codes 0 (complete), 3 (`--ocr off`, partial), 4 (open issues); OCR mean confidence 94.9 on the scanned page; the OCR text read "(Scanned page)" where the image says "(scanned page)", an example of why OCR text needs image checks.
+
+## Codex installation and private-document canary — 2026-11-01
+
+Codex independently exercised the installable package at historical commit `7d660fa` in the ChatGPT Work runtime. The exact client document, its text, identifying filename, matter name, and hash are excluded from this repository.
+
+- Core regression suite: 67 tests, OK (Python 3.12.14, pypdf 6.10.0, tesseract 5.3.4, pdftoppm 26.05.0).
+- Targeted mutation suite: 16 of 16 seeded defects caught; zero survivors or setup errors.
+- Private four-page compound PDF: all requested pages produced OCR layers; the second run reproduced the same source hash, page methods, coverage result, and per-page OCR confidence values as the first.
+- Visual review identified different document components and dates within the PDF, so the migration adapter correctly held it for compound-document split/duplicate review instead of treating the PDF as a single filing.
+- The personal-skill validator rejected the unsupported `compatibility` frontmatter key. Both package headers were corrected to the supported `name` and `description` schema.
+
+This is operational canary evidence for `7d660fa`, not B-050, not a consuming-agent A/B evaluation, and not a behavioral evaluation of the later pre-merge head. No client bytes or extracted client content were committed.
