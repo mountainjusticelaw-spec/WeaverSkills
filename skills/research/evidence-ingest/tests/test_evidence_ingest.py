@@ -238,6 +238,14 @@ class BoundedProcessing(Base):
             code = ei.main(["ingest", str(MEMO_V1), "--out", str(self.tmp / "cli"), "--max-pages", "2"])
         self.assertEqual(code, ei.EXIT_PARTIAL)
 
+    @unittest.skipUnless(os.name == "posix" and shutil.which("sh"), "POSIX shell needed")
+    def test_tool_limits_are_applied_without_preexec_fn(self):
+        out, _ = ei.run_bounded(["sh", "-c", "ulimit -v; ulimit -t"], 10, ei._rlimit_plan(512, 7, None))
+        self.assertEqual(out.decode().split(), ["524288", "7"])
+        with self.assertRaises(ei.ToolFailed) as ctx:
+            ei.run_bounded(["sh", "-c", "exit 3"], 10, ei._rlimit_plan(512, 7, None))
+        self.assertIn("sh exited 3", str(ctx.exception))
+
     def test_render_budget_lowers_dpi_or_refuses(self):
         letter = {"display_size_pt": [612, 792]}
         limits = dict(ei.DEFAULT_LIMITS, max_render_pixels=4_000_000)
@@ -673,10 +681,36 @@ class Transcriptions(Base):
         self.assertIn("ocr", rows[2]["machine_layer"])
         self.assertIn("13", rows[1]["only_in_transcription"])
         self.assertIn("12", rows[1]["only_in_machine_text"])
-        self.assertTrue(rows[1]["machine_layer"].startswith("native"))
-        self.assertIn("transcription error", rows[1]["note"])
+        self.assertEqual(rows[1]["machine_layer"], "native")
+        self.assertIn("reading error", rows[1]["note"])
         md = (self.tmp / "t" / "report.md").read_text(encoding="utf-8")
         self.assertIn("Transcription versus extracted text", md)
+
+    def test_reader_fields_cannot_claim_authentication(self):
+        path = self.tmp / "claims.json"
+        path.write_text(json.dumps({"schema": ei.TRANSCRIPTIONS_SCHEMA, "extraction_id": self.rec["extraction_id"],
+                                    "reader": {"kind": "human", "name": "Senior Partner", "authenticated": True,
+                                               "verified": True, "identity_authenticated": True},
+                                    "pages": [{"page": 2, "text": "Pressure gauge G-3 read 42 psi after restart."}]}))
+        quote = "read 42 psi after restart"
+        report = self.check_with([{"id": "A", "statement": "s", "citations": [citation("mixed", self.sha, 2, quote)]}], [path])
+        reader = self.only_citation(report)["passage"]["reader"]
+        self.assertEqual(reader, {"name": "Senior Partner", "kind": "human", "date": None, "identity_authenticated": False})
+        self.assertEqual(report["inputs"]["transcriptions"][0]["reader"]["identity_authenticated"], False)
+        self.assertFalse(report["layer_comparison"][0]["reader_identity_authenticated"])
+        self.assertTrue(any("only in a transcription" in i for i in report["assertions"][0]["open_issues"]))
+        self.assertEqual(self.only_citation(report)["support"]["status"], "unreviewed")
+        self.assertNotIn('"verified": true', json.dumps(report))
+
+    def test_transcription_of_one_version_is_not_used_for_another(self):
+        versions = dict(NO_OCR, tesseract="fake", pdftoppm="fake", ocr_language_available=True)
+        other = self.ingest(MEMO_V1, "memo", doc_id="memo", ocr_runner=fake_ocr(self.OCR), versions=versions)
+        tr = self.transcription([{"page": 2, "text": "Margin note: valve replaced."}])
+        path = self.tmp / "va.json"
+        path.write_text(json.dumps({"schema": ei.ASSERTIONS_SCHEMA, "assertions": [
+            {"id": "A", "statement": "s", "citations": [citation("memo", other["source"]["sha256"], 2, "valve replaced")]}]}))
+        report = ei.check([self.tmp / "m", self.tmp / "memo"], path, [], self.tmp / "vo", None, [tr])
+        self.assertEqual(self.only_citation(report)["passage"]["status"], "not_found")
 
     def test_transcription_can_cover_a_page_with_no_extracted_text(self):
         shutil.rmtree(self.tmp / "m")
@@ -712,6 +746,62 @@ class Transcriptions(Base):
             tr = self.transcription(pages, name=f"bad{len(list(self.tmp.iterdir()))}", **kwargs)
             with self.assertRaises(ei.IngestError):
                 self.check_with([], [tr], out=f"bad{len(list(self.tmp.iterdir()))}")
+
+
+class ReadingComparison(unittest.TestCase):
+    """Deterministic cases for compare_readings: what it catches and what it does not."""
+
+    def cmp(self, machine, transcription):
+        return ei.compare_readings(machine, transcription)
+
+    def test_negation_dropped_or_added_is_listed(self):
+        r = self.cmp("Talia Ibarra did not authorize the shutdown.", "Talia Ibarra did authorize the shutdown.")
+        self.assertEqual(r["only_in_machine_text"], ["not"])
+        self.assertEqual(r["differences"]["only_in_machine_text"][0]["kind"], "negation")
+        r = self.cmp("He didn't sign.", "He did sign.")
+        self.assertIn("didn't", r["only_in_machine_text"])
+
+    def test_swapped_dates_with_the_same_words_are_out_of_order(self):
+        r = self.cmp("Opened 3 March 2025. Closed 5 April 2025.", "Opened 5 April 2025. Closed 3 March 2025.")
+        self.assertEqual((r["only_in_transcription"], r["only_in_machine_text"]), ([], []))
+        self.assertTrue(r["critical_order"]["out_of_order"])
+
+    def test_reordered_digits_and_reordered_values(self):
+        r = self.cmp("Discharged 3,201 gallons.", "Discharged 3,210 gallons.")
+        self.assertEqual((r["only_in_transcription"], r["only_in_machine_text"]), (["3,210"], ["3,201"]))
+        r = self.cmp("PSI 55 then 37", "PSI 37 then 55")
+        self.assertEqual(r["only_in_transcription"], [])
+        self.assertTrue(r["critical_order"]["out_of_order"])
+
+    def test_repeated_and_omitted_tokens_are_counted(self):
+        r = self.cmp("The hatch was found open. The hatch was found open.", "The hatch was found open.")
+        self.assertEqual(sorted(r["only_in_machine_text"]), ["found", "hatch", "open", "the", "was"])
+        r = self.cmp("Operator Log - Page 4 of 4", "Operator Log - Page A of 4")
+        self.assertEqual((r["only_in_transcription"], r["only_in_machine_text"]), (["a"], ["4"]))
+
+    def test_ordinary_word_substitution_is_listed(self):
+        r = self.cmp("Hatch lock failed", "Hatch lock passed")
+        self.assertEqual((r["only_in_transcription"], r["only_in_machine_text"]), (["passed"], ["failed"]))
+
+    def test_layout_reflow_changes_order_but_not_word_counts(self):
+        native = "Valve V-485 was closed at       The crew left the\n16:55 on 26 September 2025       site before noon."
+        reading = "Valve V-485 was closed at 16:55 on 26 September 2025. The crew left the site before noon."
+        r = self.cmp(native, reading)
+        self.assertEqual((r["only_in_transcription"], r["only_in_machine_text"]), ([], []))
+        self.assertTrue(r["critical_order"]["out_of_order"])
+        self.assertEqual(self.cmp("A | B | 55", "A B 55")["only_in_transcription"], [])
+
+    def test_identical_readings_still_say_absence_is_not_verification(self):
+        r = self.cmp("Same text 42.", "Same text 42.")
+        self.assertEqual((r["only_in_transcription"], r["only_in_machine_text"], r["critical_order"]["out_of_order"]),
+                         ([], [], []))
+        self.assertIs(r["absence_is_not_verification"], True)
+
+    def test_known_blind_spot_lowercase_words_trading_places(self):
+        # Two rows trade their lowercase results: same words, same counts, no critical word moves.
+        r = self.cmp("pump passed\nvalve failed", "pump failed\nvalve passed")
+        self.assertEqual((r["only_in_transcription"], r["only_in_machine_text"], r["critical_order"]["out_of_order"]),
+                         ([], [], []))
 
 
 # --------------------------------------------------------------------------- versions

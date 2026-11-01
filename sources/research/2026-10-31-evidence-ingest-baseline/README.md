@@ -99,3 +99,68 @@ With the transcription recorded, `check` lists names and numbers found in one re
 - Downstream agent work (chronology, missing-material list, contradiction table, drafting packet) produced by a separate consuming agent with and without the records. Not run, to avoid additional model usage without explicit authorization. Section 3 measures the inputs such an agent would receive, not its output.
 - Repeatability of the visual reading (one reading, one model, one seed), and its error rate on harder material (real handwriting, low-resolution faxes, dense tables). The fixture's "handwriting" is jittered italic type, easier than real handwriting.
 - Real documents of any kind.
+
+## 7. Corrections and bounds (appended 2026-10-31, pre-merge review of PR #5 at `d6dd3ee`)
+
+Sections 1–6 are kept as first written. This section corrects and bounds them; where the two differ, this section governs.
+
+### 7.1 Sources behind each baseline
+
+| Baseline | Source actually used | Version evidence |
+|---|---|---|
+| Claude `pdf-reading` skill | `/mnt/skills/public/pdf-reading/SKILL.md` (11,374 bytes, SHA-256 `e2081f071b4f56fb0fd994dad13c3b7b1dc35d7f3655707ae38ccaf230b787b6`) and `REFERENCE.md` (SHA-256 `1bb22f980c4c8d483a67df7aae1706e8a50fc4f3151601893248a172097f43e4`) on the session host; license "Proprietary", so not copied here. No version field. Instructions used: `pdffonts` inventory; text via pypdf, `pdftotext -layout`, pdfplumber; for scans, rasterize and read the image, with OCR for bulk text (`pdf2image.convert_from_path` + `pytesseract.image_to_string`, pdf2image 1.17.0, pytesseract 0.3.13); "precision matters → do both (extract text AND rasterize)" | File hashes above; file dated 2026-10-28 on the host |
+| ChatGPT PDF workflow | The excerpt the owner pasted on 2026-10-31 (21:56 ET), titled as an excerpt from the PDF skill in a ChatGPT session. Its steps: (1) prefer visual review: render pages to PNG with Poppler `pdftoppm` and inspect them; (2) use pdfplumber or pypdf for text extraction and quick checks, not for layout fidelity; (3) check rendered pages for alignment, spacing, legibility, tables, clipped text, and missing or unreadable content. Tools listed: pdfplumber, pypdf, pdftoppm, pdfinfo | Excerpt only. The full skill file, its version, and the ChatGPT host's model and pipeline were not available; nothing was run on ChatGPT |
+
+Correction: the section 3 rows "pdf-reading skill, literal routing" and "pdf-reading skill, careful" are the extraction-only and OCR-assisted **portions** of Claude's pdf-reading skill. Neither is that skill's complete workflow, which adds rendering and visual reading for scans and for precision work. Neither row represents the ChatGPT workflow, whose preferred step is rendered-page visual review. The visual-reading row is the core step of both complete workflows.
+
+### 7.2 Workflow classes
+
+| Class | Section 3 rows | Visual review |
+|---|---|---|
+| Extraction-only | pypdf; pdfplumber; `pdftotext -layout`; pdf-reading literal routing | No |
+| OCR-assisted | pdf-reading careful route (OCR on empty pages); evidence-ingest 0.2.0 alone | No |
+| Visual reading | Model reading of 150 dpi renders (the ChatGPT workflow's preferred step; the pdf-reading skill's rasterize step) | Yes |
+| Combined | evidence-ingest + recorded visual reading (citations and comparison only). The "text + visual" combination of the two host workflows was not scored as its own row; under the substring metric its fact recovery cannot be below the visual row (38/38), but that is derived, not run | Yes |
+
+### 7.3 Reference answers and grading
+
+- Reference answers: `fixtures/answer_key.json`, written by `scripts/make_matter.py` from the seed: 38 fields (document, page, value, kind, flags), 7 table rows, 2 column texts, 1 contradiction, 1 missing page, the AI-directed line. The 10 citations and their expected labels are constructed in `scripts/cite.py`.
+- Fact found (`scripts/score.py`): the value is a substring of that method's text for that page after normalization (case fold, whitespace collapse, curly quotes and dashes folded, " | " read as a space). It does not penalize extra or wrong text elsewhere, except one polarity check on the authorization sentence.
+- Table row: all cells, in order, on one line. Column text: the whole column sentence as a substring.
+- Citation labels: located (quote on the cited page), wrong page (only on another page), not in source (nowhere), ambiguous (evidence-ingest only: more than one occurrence). The text-search baselines do not count occurrences, so they cannot return "ambiguous".
+- Scorer adjustment: the first scoring run counted the visual reading at 37/38 because the transcription separated table cells with " | ". The " | " normalization was then added and applied to every method; no other method's count changed.
+
+### 7.4 Bounds
+
+- One visual reading, by the model that also built evidence-ingest and wrote the generator's templates (the seeded values were blind; the templates were not), of one six-page synthetic matter generated from one seed. Synthetic type; the "handwriting" is jittered italic type. Not a rate, not repeatable evidence, not real documents.
+- Four measures are separate and none implies another:
+  1. **Fact recovery**: the section 3 extraction table.
+  2. **Citation classification**: whether each of 10 constructed citations got its constructed location label. It does not test whether any claim is true, whether any support review is correct, or whether any reviewer is who they say.
+  3. **Geometry accuracy**: measured on a different fixture (`skills/research/evidence-ingest/evals/fixtures/geometry.pdf`; worst 1.85 pt), not on this matter.
+  4. **Workflow usefulness** to a consuming agent: not measured.
+- The visual reading's 2/2 on column text reflects that a reading rejoins columns; it is reading order plus reformatting, not verbatim text.
+
+### 7.5 Recorded-reading comparison: revised
+
+The comparison measured in section 3 used sets of names and numbers. Deterministic cases (`skills/research/evidence-ingest/tests/test_evidence_ingest.py`, class `ReadingComparison`) showed it missed dropped negations, swapped dates, reordered values, repeated or omitted occurrences, and ordinary word substitutions. It also missed this matter's "Page A of 4" misread. It was replaced by word counts over all words plus the order of numbers, negation words, and capitalized words, compared per machine layer. Re-run on this matter (`results/run_all-revised-comparison.txt`; extraction and citation results unchanged):
+
+| Page | Layer | Only in reading | Only in machine text | Out of order |
+|---|---|---|---|---|
+| letter 1, 2 | native | — | — | — |
+| log 1 | OCR | psi | pst | — |
+| log 2 | OCR | 000250 | 900250 | — |
+| log 3 | OCR | 07:55, 4, 69, at, called, delphine, exceeded, hollinger, note, pressure, psi, supervisor | 07:5, a, cited, dey, gf, hollinder, rine | — |
+| report 1 | native | 000383, 2025, 4, march, received, synth (stamp image, which native text cannot contain) | — | the (column reflow) |
+| report 1 | OCR supplement | — | — | the (column reflow) |
+
+Still not caught: lowercase words trading places (for example "passed" and "failed" swapping rows), errors both readings share, and same-word meaning changes. An empty row is not verification. Reader names and kinds in a transcription file are now carried as declarations with `identity_authenticated: false`; other reader fields are dropped.
+
+### 7.6 Corrected conclusion
+
+- **Fact recovery:** visual reading recovered the most facts here. evidence-ingest on its own (OCR-assisted) recovered fewer. Relative to the complete host workflows, which include visual review, evidence-ingest showed **no extraction advantage**.
+- **evidence-ingest's measured contribution:**
+  - a per-page coverage record, the kind of record that exposes the silent page loss seen in the extraction-only routes;
+  - hashes and offsets, and word boxes for OCR text;
+  - ambiguity and version-change detection;
+  - with a recorded reading, labelled transcription-only matches and a listed comparison.
+- **Downstream usefulness:** untested.

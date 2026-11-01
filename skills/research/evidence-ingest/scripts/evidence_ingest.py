@@ -191,15 +191,40 @@ def apply_rlimits(plan: list[tuple[str, int]]) -> dict:
     return applied
 
 
-def _preexec(plan):
-    def run():
-        apply_rlimits(plan)
-    return run
+_LIMIT_WRAPPER = (
+    "import json, os, sys\n"
+    "try:\n"
+    "    import resource\n"
+    "    for name, value in json.loads(sys.argv[1]):\n"
+    "        which = getattr(resource, name, None)\n"
+    "        if which is None:\n"
+    "            continue\n"
+    "        soft, hard = resource.getrlimit(which)\n"
+    "        target = value if hard == resource.RLIM_INFINITY else min(value, hard)\n"
+    "        try:\n"
+    "            resource.setrlimit(which, (target, hard))\n"
+    "        except (ValueError, OSError):\n"
+    "            pass\n"
+    "except ImportError:\n"
+    "    pass\n"
+    "os.execvp(sys.argv[2], sys.argv[2:])\n"
+)
 
 
-def _popen_kwargs(plan) -> dict:
+def _limited_command(cmd: list[str], plan: list[tuple[str, int]]) -> list[str]:
+    """On POSIX, run `cmd` through a tiny Python wrapper that sets the limits and then execs the tool.
+
+    This replaces preexec_fn, which the Python documentation warns is unsafe when the parent has
+    threads (the extraction worker's reader thread is running while OCR tools start).
+    """
+    if os.name != "posix" or not plan:
+        return cmd
+    return [sys.executable, "-I", "-S", "-c", _LIMIT_WRAPPER, json.dumps(plan), *cmd]
+
+
+def _popen_kwargs() -> dict:
     if os.name == "posix":
-        return {"start_new_session": True, "preexec_fn": _preexec(plan)}
+        return {"start_new_session": True}
     return {"creationflags": getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)}
 
 
@@ -224,8 +249,8 @@ def _kill_tree(proc: subprocess.Popen) -> None:
 
 def run_bounded(cmd: list[str], timeout_s: float, plan: list[tuple[str, int]]) -> tuple[bytes, bytes]:
     """Run a tool with a wall-clock timeout, resource limits (POSIX), and process-group kill."""
-    proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                            **_popen_kwargs(plan))
+    proc = subprocess.Popen(_limited_command(cmd, plan), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, **_popen_kwargs())
     try:
         out, err = proc.communicate(timeout=timeout_s)
     except subprocess.TimeoutExpired:
@@ -839,7 +864,7 @@ def ingest(pdf_path: Path, out_dir: Path, *, doc_id: str | None = None, ocr_mode
             "wall_clock_timeouts": True,
             "process_group_kill": os.name == "posix",
             "worker_rlimits_applied": header.get("limits_applied", {}),
-            "ocr_tool_rlimits": "requested via preexec on POSIX (RLIMIT_AS, RLIMIT_CPU, RLIMIT_FSIZE)"
+            "ocr_tool_rlimits": "set by an exec wrapper on POSIX (RLIMIT_AS, RLIMIT_CPU, RLIMIT_FSIZE; best effort)"
                                 if os.name == "posix" else "not available on this platform",
             "sandbox": False,
         }
@@ -995,9 +1020,14 @@ def load_transcriptions(paths: Iterable[Path], extractions: dict[str, dict]) -> 
         extraction = extractions.get(payload.get("extraction_id"))
         if extraction is None:
             raise IngestError(f"{path}: transcriptions target extraction {payload.get('extraction_id')} which is not loaded")
-        reader = payload.get("reader") or {}
-        if not reader.get("name") or reader.get("kind") not in ("model", "human"):
+        declared = payload.get("reader") or {}
+        if not isinstance(declared.get("name"), str) or not declared["name"].strip() \
+                or declared.get("kind") not in ("model", "human"):
             raise IngestError(f"{path}: reader needs a name and kind 'model' or 'human'")
+        # Only the declared name, kind, and date are carried forward. Whatever else the file says about
+        # the reader (for example "verified" or "authenticated") is not copied into any output.
+        reader = {"name": declared["name"], "kind": declared["kind"], "date": declared.get("date"),
+                  "identity_authenticated": False}
         info = {"path": str(path), "sha256": sha256_text(raw), "extraction_id": payload["extraction_id"],
                 "reader": reader, "render": payload.get("render"), "pages": []}
         seen = set()
@@ -1016,39 +1046,133 @@ def load_transcriptions(paths: Iterable[Path], extractions: dict[str, dict]) -> 
     return loaded
 
 
-_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9,.:/$']*")
+_WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9,.:/$']*")
+NEGATIONS = frozenset({"not", "no", "never", "none", "nor", "neither", "without", "cannot", "nothing", "nobody"})
 
 
-def critical_tokens(text: str) -> set[str]:
-    """Names and numbers: tokens containing a digit, or capitalized words of 3+ letters."""
-    out = set()
-    for tok in _TOKEN.findall(text.replace("\u2019", "'")):
+def _words(text: str) -> list[tuple[str, str]]:
+    """(case-folded word, original) pairs. Hyphens split words, so "SYNTH-000250" and "SYNTH- 000250"
+    give the same words; separators such as "|" are ignored, so table and column reflow keep the words."""
+    for q in _SINGLE_QUOTES:
+        text = text.replace(q, "'")
+    out = []
+    for tok in _WORD.findall(text):
         tok = tok.rstrip(".,:;'")
-        if any(ch.isdigit() for ch in tok) or (len(tok) >= 3 and tok[0].isupper()):
-            out.add(tok.casefold())
+        if tok:
+            out.append((tok.casefold(), tok))
     return out
 
 
+def _word_kind(folded: str, original: str) -> str:
+    if any(ch.isdigit() for ch in folded):
+        return "number"
+    if folded in NEGATIONS or folded.endswith("n't"):
+        return "negation"
+    if len(original) >= 2 and original[0].isupper():
+        return "name_or_capitalized"
+    return "word"
+
+
+def _lcs_keep(a: list[str], b: list[str]) -> list[bool]:
+    """For each item of b, whether it is part of one longest common subsequence with a."""
+    n, m = len(a), len(b)
+    table = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        for j in range(m - 1, -1, -1):
+            table[i][j] = table[i + 1][j + 1] + 1 if a[i] == b[j] else max(table[i + 1][j], table[i][j + 1])
+    keep, i, j = [False] * m, 0, 0
+    while i < n and j < m:
+        if a[i] == b[j]:
+            keep[j] = True
+            i += 1
+            j += 1
+        elif table[i + 1][j] >= table[i][j + 1]:
+            i += 1
+        else:
+            j += 1
+    return keep
+
+
+def compare_readings(machine: str, transcription: str, max_critical: int = 2000) -> dict:
+    """Compare two readings of one page.
+
+    1. Word counts over all words (case-folded). Layout reflow does not change them, so a difference
+       means a word was added, dropped, repeated, or read differently by one side.
+    2. Order of the critical words (numbers, negation words, capitalized words): those in the
+       transcription that fall outside a longest common subsequence with the machine text. Swapped
+       dates or reordered numbers show up here, and so does legitimate layout reflow (columns, tables).
+    Absence of differences is not verification: both readings can share the same error, and swaps of
+    ordinary lowercase words between positions are not detected.
+    """
+    from collections import Counter
+    mw, tw = _words(machine), _words(transcription)
+    original = {}
+    for folded, orig in mw + tw:
+        original.setdefault(folded, orig)
+    mc, tc = Counter(f for f, _ in mw), Counter(f for f, _ in tw)
+
+    def listing(counter):
+        rows = [{"word": w, "count": c, "kind": _word_kind(w, original[w])} for w, c in sorted(counter.items())]
+        return rows
+
+    only_t, only_m = listing(tc - mc), listing(mc - tc)
+    crit_m = [f for f, o in mw if _word_kind(f, o) != "word"]
+    crit_t = [f for f, o in tw if _word_kind(f, o) != "word"]
+    if len(crit_m) <= max_critical and len(crit_t) <= max_critical:
+        keep = _lcs_keep(crit_m, crit_t)
+        common = Counter(crit_m) & Counter(crit_t)
+        out_of_order, seen = [], Counter()
+        for word, kept in zip(crit_t, keep):
+            seen[word] += 1
+            if not kept and seen[word] <= common[word]:
+                out_of_order.append(word)
+        order = {"checked": True, "out_of_order": out_of_order}
+    else:
+        order = {"checked": False, "out_of_order": [], "reason": f"more than {max_critical} critical words"}
+    return {
+        "only_in_transcription": [w for r in only_t for w in [r["word"]] * r["count"]],
+        "only_in_machine_text": [w for r in only_m for w in [r["word"]] * r["count"]],
+        "differences": {"only_in_transcription": only_t, "only_in_machine_text": only_m},
+        "critical_order": order,
+        "method": "word-counts-all-words+critical-word-order/1",
+        "absence_is_not_verification": True,
+    }
+
+
 def layer_disagreements(extraction: dict) -> list[dict]:
-    """Per page with a transcription: critical tokens present in one reading and not the other."""
+    """Per page with a transcription and per machine text layer: where the two readings differ.
+
+    Each machine layer is compared on its own. An OCR supplement is a reading of the whole rendered
+    page (native text included), so joining it to the native text would count every native word twice.
+    """
     rows = []
     for page, items in sorted(extraction.get("_transcriptions", {}).items()):
         rec = _page_record(extraction, page)
-        machine = (extraction["_texts"].get(page) or "") + "\n" + (extraction["_supplements"].get(page) or "")
-        layer = rec["method"] or "none"
-        if extraction["_supplements"].get(page):
-            layer += "+ocr_supplement"
-        mtok = critical_tokens(machine)
+        layers = []
+        if extraction["_texts"].get(page) is not None:
+            layers.append((rec["method"], extraction["_texts"][page]))
+        if extraction["_supplements"].get(page) is not None:
+            layers.append(("ocr_supplement", extraction["_supplements"][page]))
+        if not layers:
+            layers.append(("none", ""))
         for item in items:
-            ttok = critical_tokens(item["text"])
-            rows.append({"doc_id": extraction["source"]["doc_id"], "source_sha256": extraction["source"]["sha256"],
-                         "page": page, "machine_layer": layer, "reader": item["reader"].get("name"),
-                         "reader_kind": item["reader"].get("kind"),
-                         "only_in_transcription": sorted(ttok - mtok), "only_in_machine_text": sorted(mtok - ttok),
-                         "declared_uncertain": item["uncertain"],
-                         "note": ("native text is the source's own text layer: a token only in the transcription "
-                                  "suggests a transcription error" if layer.startswith("native") else
-                                  "OCR and the transcription disagree; check the page image")})
+            for layer, machine in layers:
+                result = compare_readings(machine, item["text"])
+                notes = ["No listed difference does not mean either reading is correct; check the page image."]
+                if layer == "native":
+                    notes.append("Native text is the source's own text layer: words only in the transcription "
+                                 "suggest a reading error, unless they come from images on the page, which "
+                                 "native text does not contain.")
+                elif layer == "none":
+                    notes.append("No extracted text on this page; the transcription is the only reading.")
+                else:
+                    notes.append("OCR and the transcription are both readings; either can be wrong.")
+                if result["critical_order"]["out_of_order"]:
+                    notes.append("Order differences can come from layout (columns, tables) rather than misreading.")
+                rows.append({"doc_id": extraction["source"]["doc_id"], "source_sha256": extraction["source"]["sha256"],
+                             "page": page, "machine_layer": layer, "reader": item["reader"]["name"],
+                             "reader_kind": item["reader"]["kind"], "reader_identity_authenticated": False,
+                             **result, "declared_uncertain": item["uncertain"], "note": " ".join(notes)})
     return rows
 
 
@@ -1548,9 +1672,10 @@ def check(extraction_dirs: list[Path], assertions_path: Path, correction_paths: 
                                for t in transcriptions],
             "current": current,
         },
-        "trust_boundary": "Local recordkeeping. Reviewer labels and review flags are unauthenticated data from the "
-                          "assertions file. 'support_recorded' means a current review record exists, not that anyone "
-                          "verified who made it.",
+        "trust_boundary": "Local recordkeeping. Reviewer labels and review flags in the assertions file, and the "
+                          "reader names and kinds in transcription files, are unauthenticated data. A transcription is "
+                          "a reading, not a confirmation. 'support_recorded' means a current review record exists, not "
+                          "that anyone verified who made it.",
         "rules": [
             "Citation existence, passage match, visual anchor, and recorded support are reported separately.",
             "A located passage or a visual box does not establish that the statement is true or supported.",
@@ -1595,13 +1720,16 @@ def render_report(report: dict, extractions: list[dict]) -> str:
                      f"coverage complete: {'yes' if cov['complete'] else 'NO'}")
     if report.get("layer_comparison"):
         lines += ["", "## Transcription versus extracted text", "",
-                  "Names and numbers that appear in one reading of a page and not the other. Each needs a look at "
-                  "the page image; neither reading is assumed correct.", ""]
+                  "Words that one reading of a page has and the other lacks (counted, so repeats and omissions "
+                  "show), and names, numbers, or negation words in a different order. Each needs a look at the "
+                  "page image; neither reading is assumed correct, and no listed difference is not verification.", ""]
         for row in report["layer_comparison"]:
             lines.append(f"- `{row['doc_id']}` p.{row['page']} ({row['machine_layer']} vs {row['reader_kind']} "
-                         f"{row['reader']}): only in transcription {row['only_in_transcription'] or 'none'}; "
-                         f"only in extracted text {row['only_in_machine_text'] or 'none'}; reader marked uncertain: "
-                         f"{[u.get('text') for u in row['declared_uncertain']] or 'nothing'}")
+                         f"{row['reader']}, identity not authenticated): only in transcription "
+                         f"{row['only_in_transcription'] or 'none'}; only in extracted text "
+                         f"{row['only_in_machine_text'] or 'none'}; names, numbers, or negations out of order: "
+                         f"{row['critical_order']['out_of_order'] or 'none'}; reader marked uncertain: "
+                         f"{[u.get('text') for u in row['declared_uncertain']] or 'nothing'}. {row['note']}")
     for a in report["assertions"]:
         lines += ["", f"## {a['id']}: {a['statement']}", "",
                   f"- Extracted by: {a['extracted_by'] or 'not stated'}; upstream confidence: "
