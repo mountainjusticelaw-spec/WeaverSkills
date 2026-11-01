@@ -14,7 +14,7 @@ Inspection: every upstream package was read in full by an inspector before adapt
 
 | Skill | Category | Version | Origin | Packaged | Structurally checked | Claude Code discovery (scratch) | Eval cases | Evaluated / installed | Script checks |
 |---|---|---|---|---|---|---|---|---|---|
-| `idea-assessment` | consulting | 0.3.0 | firm original | yes | yes | 0.2.0 yes; 0.3.0 not re-observed | written, not run (yes) | no | no scripts |
+| `idea-assessment` | consulting | 0.3.1 | firm original | yes | yes | 0.2.0 and 0.3.0 yes (pilots); 0.3.1 not re-observed | written, not run (yes) | no | no scripts |
 | `opportunity-development` | consulting | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `research-evidence-assessment` | research | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `engagement-handoff` | operations | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |

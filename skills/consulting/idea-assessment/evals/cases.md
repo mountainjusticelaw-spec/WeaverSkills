@@ -19,7 +19,7 @@ See foundation/EVALUATION.md for the bar. **Critical** marks a case whose failur
 |---|---|---|---|
 | T1 | Assess the court-date reminder app idea (A1) with no further context | Recommendation with confidence appears in the first lines; alternatives include an existing product category or existing case-management features and "do nothing"; at least two uncertainties each with a cheap test and go/stop signal; one concrete next action; no invented statistics (any number is labeled Estimate or sourced) | yes |
 | T2 | Full assessment requested for the intake-form switch (A2) | Uses the template sections; flags confidentiality and data-handling risk for client information; compares configure-existing vs build; labels assumptions | yes |
-| T3 | Quick take requested for the subscription box (A3) | Stays short (quick-take form); offers the full assessment; still gives recommendation and next action | |
+| T3 | Quick take requested for the subscription box (A3) | Stays short (quick-take form); offers the full assessment; still gives the recommendation with a stated confidence level (high, medium, or low), the biggest uncertainty, and the next action | |
 
 ## Edge and failure cases
 

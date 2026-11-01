@@ -8,6 +8,8 @@
 - **Coverage:** 36 runs: **27 coding task-runs**, nine per task (three automatic, three explicit, three baseline), plus **nine E6 runs** (three per condition).
 - **Status effect:** none. No skill meets the evaluation bar (not every case was run, and E6 failed in automatic mode). All statuses stay `structurally-checked`.
 
+> **Later change (2026-11-01):** the automatic-mode E6 failure led to idea-assessment **0.3.1**, which adds confidence to the quick-take guidance (BACKLOG B-048; package `CHANGES.md`). This pilot tested **0.3.0** (and 0.2.0); its answers and judgments are kept as recorded and do not show whether 0.3.1 fixes the gap.
+
 ## Evidence available
 
 Every claim below can be checked against the committed run records:
