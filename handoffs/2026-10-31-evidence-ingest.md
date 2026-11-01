@@ -1,12 +1,12 @@
 # Handoff — evidence-ingest slice and independent evaluation
 
 - **Status:** open
-- **From → to:** Claude cloud session → Codex (B-048 independent evaluation), then owner (PR #5 review)
+- **From → to:** Claude cloud session → Codex (B-050 independent evaluation), then owner (PR #5 review)
 - **Date:** 2026-10-31
 
 ## Engagement and objective
 
-Firm-wide. Owner brief "WeaverSkills — evidence-ingest improvement" (2026-10-31): one reusable improvement to document ingestion and source-linked extraction, general core plus a separate legal extension, one end-to-end synthetic slice, research and evidence stored in Dropbox. Done in this session; the remaining step is independent behavioral evaluation (BACKLOG B-048).
+Firm-wide. Owner brief "WeaverSkills — evidence-ingest improvement" (2026-10-31): one reusable improvement to document ingestion and source-linked extraction, general core plus a separate legal extension, one end-to-end synthetic slice, research and evidence stored in Dropbox. Done in this session; the remaining step is independent behavioral evaluation (BACKLOG B-050).
 
 ## Scope
 
@@ -49,7 +49,7 @@ In: `skills/research/evidence-ingest` and `skills/research/evidence-ingest-legal
 
 ## Expected next output
 
-B-048: `evals/results.json` for each package, recording a run of every case in `evals/cases.md` (Codex judge, synthetic fixtures only, platform and model named, `content_digest` from `python3 scripts/validate.py --digest`), plus `evals/results.md` narrative. Critical failures fixed before any real document is used.
+B-050: `evals/results.json` for each package, recording a run of every case in `evals/cases.md` (Codex judge, synthetic fixtures only, platform and model named, `content_digest` from `python3 scripts/validate.py --digest`), plus `evals/results.md` narrative. Critical failures fixed before any real document is used.
 
 ## Acceptance criteria
 
@@ -58,7 +58,7 @@ B-048: `evals/results.json` for each package, recording a run of every case in `
 
 ## Dependencies and responsibility
 
-- Codex: B-048. Needs Python 3.10+, pypdf 6.x; tesseract and pdftoppm for T1 and E1 contrast (E1 can simulate their absence).
+- Codex: B-050. Needs Python 3.10+, pypdf 6.x; tesseract and pdftoppm for T1 and E1 contrast (E1 can simulate their absence).
 - Owner: PR #5 review and merge (Tier 2), items 1–2 above.
 
 ## Applicable authorization

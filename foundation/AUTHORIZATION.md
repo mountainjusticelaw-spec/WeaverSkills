@@ -1,6 +1,6 @@
 # Authorization Standard
 
-Version: 1.0.0 (on `main` since merge commit `030657d`; unchanged by PR #2, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md); owner adoption status of its contents: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md))
+Version: 1.0.0 (on `main` since merge commit `030657d`; unchanged by PR #2, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md); owner adoption status of its contents: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md)) Items on Dropbox updated on branch `claude/weaverskills-foundation-byneh5` (PR #4) per the owner's decision 0005, which records this change to Tier 2.
 
 Defines which actions proceed on standing authorization and which require the owner's explicit approval. An engagement may tighten these rules in its own `engagements/<name>/README.md`; it may not loosen Tier 2 without a recorded decision.
 
@@ -12,7 +12,8 @@ Defines which actions proceed on standing authorization and which require the ow
 - Opening, updating, and commenting on pull requests.
 - Running builds, tests, validators, and evaluations in sandboxed or development environments.
 - Adding or updating catalog entries, decision records, handoffs, and engagement records on a branch.
-- Reading (not writing) the published Dropbox mirror and any Stage 3 index.
+- Reading the Dropbox AI skills folder and any Stage 3 index.
+- Adding new files or new `<skill>@<version>` folders to the Dropbox AI skills folder, with stages labeled, per [decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md). Overwriting, moving, or deleting there is item 4 below.
 
 Report what was done, what was checked, and the results, per FOUNDATION.md "Engineering and Verification."
 
@@ -21,7 +22,7 @@ Report what was done, what was checked, and the results, per FOUNDATION.md "Engi
 Approval must name the action (or a clearly bounded class of actions) and is not implied by a general instruction to proceed.
 
 1. Merging to `main`, pushing directly to `main`, or rewriting published history (force-push, tag deletion).
-2. Publishing a release: creating a release tag, or writing to the Dropbox published mirror.
+2. Publishing a release: creating a release tag. (Storing copies in the Dropbox AI skills folder is not publication; decision 0005.)
 3. Installing, enabling, or updating a skill in any consuming project, including law-office projects.
 4. Deleting, moving, or overwriting files or records outside a working branch.
 5. Changing access: sharing settings, permissions, collaborators, connector scopes, API keys, or credentials.

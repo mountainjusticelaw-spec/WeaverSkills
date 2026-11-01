@@ -1,0 +1,27 @@
+# Lesson: Headless skill runs inherit the account's connectors and the easy path; isolate both before judging a skill
+
+- **Date:** 2026-10-31
+- **Scope:** technology: Claude Code (headless `claude -p` runs used for skill pilots and evaluations)
+- **Status:** provisional (one pilot, seven runs plus two in a first attempt)
+- **Source:** [knowledge/pilots/2026-10-31-three-skills](../pilots/2026-10-31-three-skills/README.md)
+
+## What happened
+
+A pilot ran three skills in fresh scratch projects. The runs still had the owner's account connectors (Gmail, Calendar, and others) available, and one idea-assessment answer stated "Your office already uses Gmail and Google Calendar" as fact, apparently inferred from those connectors. Separately, the two process skills (systematic-debugging, verification-before-completion) were never invoked because the tasks were easy enough to solve directly. A first attempt also failed for a harness reason: a narrow Bash allowlist blocked the test commands.
+
+## Evidence
+
+- **Verified:** the run transcripts list the skills as visible and show which were invoked (pilot `results/run-summaries.txt`).
+- **Verified:** the idea answer's sentence about Gmail and Calendar, compared with the prompt, which mentions neither (pilot `results/idea-skill-answer.md`).
+- **Judgment:** the connector list caused the inference; the explicit-invocation run attributed the same fact to "the connectors in this session".
+
+## What to do differently
+
+- Start pilot and evaluation runs without account connectors (or record which were present), so answers reflect the prompt and the skill, not the operator's account.
+- Measure activation and usefulness separately: one run where the skill is invoked explicitly, one where it must activate on its own, and a baseline.
+- Pick tasks where the unaided model tends to go wrong; otherwise a process skill shows no effect.
+- Allow the tools a realistic user session would allow in the scratch project, then check the transcript for tool errors before reading any result.
+
+## Limits and contrary evidence
+
+One pilot, one host version (Claude Code 2.1.316), builder judge. Whether connector inheritance applies to Codex or other hosts is untested.

@@ -6,10 +6,9 @@ Firm-level tasks, highest priority first. Statuses and claiming: foundation/OPER
 
 | ID | Task | Status | Owner | Branch | Evidence / notes |
 |---|---|---|---|---|---|
-| B-001 | Review the foundation-setup PR; accept, change, or reject decision 0002 items; merge | open | owner | claude/weaverskills-foundation-byneh5 | Tier 2 (merge) |
-| B-002 | Name the existing Dropbox AI skills folder under `00_WeaverLawOS` (re-checked 2026-10-31: none exists, including in the owner's `04_Projects`); record in a decision; then approve a first release and its publication (Tier 2) | blocked | owner | | Needed before Stage 2 |
-| B-003 | Evaluate skills: run `evals/cases.md` on a named platform and model, judged by the owner or an agent that did not build or adapt them; record in `evals/results.md`; update catalog status. Start with the six named in STATUS.md | open | | | Codex judging Claude-built or Claude-adapted skills satisfies independence |
-| B-004 | Fix the Claude cloud environment setup script, which fails with "Start this session with the WeaverSkills repository selected" | open | owner | | Environment settings, Setup script |
+| B-003 | Evaluate skills: run `evals/cases.md` on a named platform and model, judged by the owner or an agent that did not build or adapt them; record in `evals/results.json` (and optionally `evals/results.md`); update catalog status. Start with the six named in STATUS.md | open | | | Codex judging Claude-built or Claude-adapted skills satisfies independence. Pilot findings to use: knowledge/pilots/2026-10-31-three-skills |
+| B-043 | Second pilot for systematic-debugging and verification-before-completion with tasks where the unaided model tends to fail, explicit and automatic invocation measured separately, and no account connectors | open | | | knowledge/lessons/2026-10-31-isolate-headless-skill-runs.md |
+| B-004 | Fix the Claude cloud environment setup script, which fails with "Start this session with the WeaverSkills repository selected". Replacement written and tested (with and without the repository, fresh home folder): `scripts/cloud-environment-setup.sh`; owner pastes it into the environment's Setup script | open | owner | | The existing script could not be read from the session |
 | B-005 | Protect `main`: require PR and passing `validate` check; block force-push | open | owner | | Tier 2 (access settings) |
 
 ## P2 — soon
@@ -19,10 +18,12 @@ Firm-level tasks, highest priority first. Statuses and claiming: foundation/OPER
 | B-006 | Inspect and retrieve `verification-before-completion` and `systematic-debugging` | done | claude | claude/weaverskills-foundation-byneh5 | Imported with 20 other upstream packages; sources/candidates.md |
 | B-007 | Fully inspect C-001 Anthropic `skill-creator`; decide whether to adapt its eval runner and viewer as firm tooling | open | | | Apache-2.0 |
 | B-008 | Codex compatibility check: open the repository in Codex, confirm it follows AGENTS.md; copy two or three skills flat into a scratch project's `.agents/skills/` and confirm discovery and `$name` invocation; update skills/LOADING.md | open | codex | | Claude Code discovery already observed |
-| B-009 | Release packaging script: from a tag, build the package folder and `CATALOG.md` for the Dropbox mirror | open | | | Depends on B-002 |
+| B-009 | Storage bundle script in `scripts/`: from a revision, build `<skill>@<version>/`, its `RECORDS/` note and `.sha256`, and the index entry for the Dropbox AI skills folder, with tests (a scratch version produced the 2026-10-31 bundles) | open | | | decision 0005 |
+| B-045 | Store the remaining structurally checked packages, the candidate register entries, and research inputs in the Dropbox category folders, stages labeled | open | | | decision 0005; check sizes and avoid confidential material |
+| B-046 | Dropbox indexing or intelligence integration (separate implementation task per the owner) | open | | | decision 0005 |
 | B-010 | Examine openai/plugins (successor to openai/skills) | open | | | Codex skill documentation was read for skills/LOADING.md |
 | B-011 | Open the first real engagement from `engagements/_TEMPLATE/` | open | owner | | Owner chooses the idea or project |
-| B-048 | Independent behavioral evaluation of `evidence-ingest` and `evidence-ingest-legal`: run each package's `evals/cases.md` with an agent that did not build them (Codex), on the synthetic fixtures only, recording `evals/results.json`; fix any critical failure before real documents are used | open | codex | | Script regressions already pass (builder-run); what is unproven is whether an agent following SKILL.md keeps citation existence, passage match, and support separate. sources/research/2026-10-31-evidence-ingest-candidates.md |
+| B-050 | Independent behavioral evaluation of `evidence-ingest` and `evidence-ingest-legal`: run each package's `evals/cases.md` with an agent that did not build them (Codex), on the synthetic fixtures only, recording `evals/results.json`; fix any critical failure before real documents are used | open | codex | | Script regressions already pass (builder-run); what is unproven is whether an agent following SKILL.md keeps citation existence, passage match, and support separate. sources/research/2026-10-31-evidence-ingest-candidates.md |
 
 ## P3 — later
 
@@ -70,8 +71,12 @@ The report's claim that no suitable existing skill exists for these is unverifie
 
 | ID | Task | Evidence |
 |---|---|---|
+| B-042 | idea-assessment 0.3.0: connected tools are capabilities, not facts about the person; client circumstances labeled as assumptions; regression case E6 added (not run; no model calls). Re-running E6 belongs to B-003 | skills/consulting/idea-assessment/CHANGES.md |
+| B-002 | Dropbox AI skills folder verified and adopted as storage; three skill versions with records stored and byte-verified | decision 0005 |
+| B-044 | Pilot three skills (owner brief 2026-10-31, item 3): verification-before-completion, systematic-debugging, idea-assessment | knowledge/pilots/2026-10-31-three-skills |
+| B-001 | Review the foundation-setup PR and merge | PR #3 merged into PR #2's branch (`9c9cc20`); PR #2 merged into `main` (`885b537`) on the owner's instruction; decision 0004. Decision 0002 items remain as classified in decision 0003 |
 | B-041 | Close two remaining findings (owner brief 2026-10-31): evaluation fingerprint includes case definitions (PR #3); TDD approval gate replaced by proportionate judgment (PR #2, test-driven-development 0.3.0) | handoffs/2026-10-31-targeted-repairs.md (follow-up section) |
 | B-039 | Targeted repairs (owner brief 2026-10-31): portable spending and disclosure boundaries; owner decisions versus incorporation (decision 0003); proportional approval and TDD recovery; WCAG and PostgreSQL corrections; local change hashes in UPSTREAM.json; validator YAML, inventory, and evaluation-evidence checks (PR #3) | handoffs/2026-10-31-targeted-repairs.md |
 | B-000 | Foundation setup: operating method, capability map, integration requirements, templates, candidate register, seven skills, validator spec checks | PR from `claude/weaverskills-foundation-byneh5` |
 | B-019 | Implement researched skills: 22 upstream packages retrieved at verified SHAs, inspected, adapted where necessary, catalogued; research inputs retained; tools register; loading guide with observed Claude Code discovery | PR #2, handoffs/2026-10-31-researched-skills-import.md |
-| B-047 | Evidence-ingest slice (owner brief 2026-10-31): four candidate repositories inspected at pinned revisions; `evidence-ingest` (PDF → page-accounted extraction → assertions → inspectable passages; three-way citation status; corrections layer; version staleness) and `evidence-ingest-legal` (Bates pin cites, quotation gate) built with fixtures and 32 script tests | branch `skill/evidence-ingest`; sources/research/2026-10-31-evidence-ingest-candidates.md; skills/research/evidence-ingest/evals/results.md |
+| B-049 | Evidence-ingest slice (owner brief 2026-10-31): four candidate repositories inspected at pinned revisions; `evidence-ingest` (PDF → page-accounted extraction → assertions → inspectable passages; three-way citation status; corrections layer; version staleness) and `evidence-ingest-legal` (Bates pin cites, quotation gate) built with fixtures and 32 script tests | branch `skill/evidence-ingest`; sources/research/2026-10-31-evidence-ingest-candidates.md; skills/research/evidence-ingest/evals/results.md |

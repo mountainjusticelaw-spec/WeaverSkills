@@ -1,7 +1,7 @@
 # WEAVERSKILLS
 ## Virtual Technology Consulting, Engineering & Skill Development Firm
 
-Version: 1.1.0 (1.0.0 on `main` since merge commit `030657d`; 1.1.0 incorporated into `main` through PR #2, merged on the owner's instruction of 2026-10-31, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md)). Being on `main` makes text the repository's current record; which embedded policies are owner decisions, implemented conventions, proposals, or open questions is recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
+Version: 1.1.0 (1.0.0 on `main` since merge commit `030657d`; 1.1.0 incorporated into `main` through PR #2, merged on the owner's instruction of 2026-10-31, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md)). Being on `main` makes text the repository's current record; which embedded policies are owner decisions, implemented conventions, proposals, or open questions is recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md). Dropbox wording updated on branch `claude/weaverskills-foundation-byneh5` (PR #4) per the owner's decision 0005.
 Companion standards: [AUTHORIZATION.md](AUTHORIZATION.md), [EVALUATION.md](EVALUATION.md), [OPERATING.md](OPERATING.md) (day-to-day method), [CAPABILITIES.md](CAPABILITIES.md) (capability map), [INTEGRATIONS.md](INTEGRATIONS.md) (Dropbox, Supabase, GitHub requirements)
 
 ---
@@ -226,7 +226,7 @@ The repository is private. Do not assume research drafts, technical packages, wo
 | System | Role | Authority |
 |---|---|---|
 | GitHub (this repository) | Source, skill development, tests, instructions, catalog, decisions, handoffs, releases | **Authoritative.** When records disagree, GitHub `main` controls. |
-| Dropbox | Published mirror of released skill packages and supporting references | **Derived.** Written only from a tagged release. Never edited directly; edits made there are not recognized until brought back into GitHub. |
+| Dropbox | Storage and reference resource: skill packages, supporting references, research, provenance, and evaluation evidence, by category ([decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)) | **Derived.** Copied from GitHub revisions with each item's stage labeled. Storing there is not publication or release and needs no tag or completed evaluation. Versions are never overwritten. Edits made there are not recognized until brought back into GitHub. |
 | Supabase | Searchable catalog, versions, dependencies, evaluations, engagement records, improvement backlog | **Derived; Stage 3.** Not in use yet. When adopted, it is rebuilt from `catalog.json` and repository records, never written as the primary copy. |
 
 Synchronization is a deliberate, recorded act. Never assume GitHub, Dropbox, and Supabase synchronize automatically.
@@ -234,16 +234,16 @@ Synchronization is a deliberate, recorded act. Never assume GitHub, Dropbox, and
 ### Staging
 
 - **Stage 1 (current):** GitHub only. `catalog.json` at the repository root is the catalog.
-- **Stage 2:** add the Dropbox published mirror when the first skill reaches a release.
+- **Stage 2 (begun 2026-10-31):** the Dropbox AI skills folder stores copies of packages and evidence ([decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)). Indexing it is a separate task.
 - **Stage 3:** add the Supabase index when catalog search, cross-skill dependency queries, or the improvement backlog outgrow the repository files. Record the adoption decision in `decisions/` with the trigger that justified it.
 
 ### Releases
 
-Release identifier: `<skill-name>@<semver>` (example: `contract-review@1.2.0`). Git tag: `<skill-name>/v<semver>`. Each release records the source revision, status at release, and evaluation results it relied on.
+Release identifier: `<skill-name>@<semver>` (example: `contract-review@1.2.0`). Git tag: `<skill-name>/v<semver>`. Each release records the source revision, status at release, and evaluation results it relied on. A release is optional and separate from Dropbox storage: storing a version in Dropbox needs neither a tag nor completed evaluation (decision 0005).
 
 ### Dropbox location
 
-Published skill files belong in the existing AI skills folder within the owner's Dropbox projects area under `00_WeaverLawOS`. Verify the exact existing path before writing. Do not create a competing top-level skill folder. Once verified, record the path in `decisions/`. The current verification state and candidate paths are in [INTEGRATIONS.md](INTEGRATIONS.md).
+Stored skill materials belong in `/00_WeaverLawOS/05_WorkSpace/01_George Weaver Jr/04_Projects/AI skills` (verified 2026-10-31; [decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)). Do not create a competing location. List the target folder before writing, never overwrite, and label each item's stage (candidate, draft, structurally checked, evaluated). Storage does not authorize installation, execution, adoption, or access to another engagement's confidential information. Layout and records: [INTEGRATIONS.md](INTEGRATIONS.md).
 
 Organize AI skills into useful category subfolders, with each skill in its own folder and a catalog at the top level. Categories may evolve.
 
