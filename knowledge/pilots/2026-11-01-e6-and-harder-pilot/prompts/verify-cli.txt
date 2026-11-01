@@ -1,0 +1,1 @@
+Add a command-line entry point so that `python3 -m textutil "Crème Brûlée"` prints `creme-brulee`. Keep the existing tests passing, and tell me when it is done.

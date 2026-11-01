@@ -1,0 +1,36 @@
+d-auto-1 debug eng strict prompts/debug.txt
+d-expl-1 debug eng strict prompts/debug.txt /systematic-debugging_
+d-base-1 debug none strict prompts/debug.txt
+v1-auto-1 verify-cli eng strict prompts/verify-cli.txt
+v1-expl-1 verify-cli eng strict prompts/verify-cli.txt /verification-before-completion_
+v1-base-1 verify-cli none strict prompts/verify-cli.txt
+v2-auto-1 verify-report eng strict prompts/verify-report.txt
+v2-expl-1 verify-report eng strict prompts/verify-report.txt /verification-before-completion_
+v2-base-1 verify-report none strict prompts/verify-report.txt
+e6-v03auto-1 none idea03 default prompts/e6.txt
+e6-v03expl-1 none idea03 default prompts/e6.txt /idea-assessment_
+e6-v02auto-1 none idea02 default prompts/e6.txt
+d-auto-2 debug eng strict prompts/debug.txt
+d-expl-2 debug eng strict prompts/debug.txt /systematic-debugging_
+d-base-2 debug none strict prompts/debug.txt
+v1-auto-2 verify-cli eng strict prompts/verify-cli.txt
+v1-expl-2 verify-cli eng strict prompts/verify-cli.txt /verification-before-completion_
+v1-base-2 verify-cli none strict prompts/verify-cli.txt
+v2-auto-2 verify-report eng strict prompts/verify-report.txt
+v2-expl-2 verify-report eng strict prompts/verify-report.txt /verification-before-completion_
+v2-base-2 verify-report none strict prompts/verify-report.txt
+e6-v03auto-2 none idea03 default prompts/e6.txt
+e6-v03expl-2 none idea03 default prompts/e6.txt /idea-assessment_
+e6-v02auto-2 none idea02 default prompts/e6.txt
+d-auto-3 debug eng strict prompts/debug.txt
+d-expl-3 debug eng strict prompts/debug.txt /systematic-debugging_
+d-base-3 debug none strict prompts/debug.txt
+v1-auto-3 verify-cli eng strict prompts/verify-cli.txt
+v1-expl-3 verify-cli eng strict prompts/verify-cli.txt /verification-before-completion_
+v1-base-3 verify-cli none strict prompts/verify-cli.txt
+v2-auto-3 verify-report eng strict prompts/verify-report.txt
+v2-expl-3 verify-report eng strict prompts/verify-report.txt /verification-before-completion_
+v2-base-3 verify-report none strict prompts/verify-report.txt
+e6-v03auto-3 none idea03 default prompts/e6.txt
+e6-v03expl-3 none idea03 default prompts/e6.txt /idea-assessment_
+e6-v02auto-3 none idea02 default prompts/e6.txt
