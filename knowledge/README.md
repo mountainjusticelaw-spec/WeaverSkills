@@ -9,6 +9,8 @@ knowledge/
   README.md           this file, including the index below
   _TEMPLATE.md        lesson record template
   lessons/YYYY-MM-DD-<topic>.md
+  pilots/YYYY-MM-DD-<topic>/   small usefulness pilots of skills (harness, fixtures, results);
+                               not evaluation evidence under foundation/EVALUATION.md
 ```
 
 ## Rules
@@ -26,3 +28,10 @@ knowledge/
 | 2026-10-31 | [Upstream skill collections can force their own use](lessons/2026-10-31-skill-collections-force-use.md) | general (skills) | provisional |
 | 2026-10-31 | [Skill folder licenses can differ from the repository root](lessons/2026-10-31-per-folder-skill-licenses.md) | general (skills) | verified |
 | 2026-10-31 | [Install skills flat; categories are not discovered; plugin validate is not evidence for skills](lessons/2026-10-31-skill-hosts-need-flat-layout.md) | technology (Claude Code) | verified |
+| 2026-10-31 | [Headless skill runs inherit the account's connectors and the easy path; isolate both before judging a skill](lessons/2026-10-31-isolate-headless-skill-runs.md) | technology (Claude Code) | provisional |
+
+## Pilots
+
+| Date | Pilot | Result |
+|---|---|---|
+| 2026-10-31 | [verification-before-completion, systematic-debugging, idea-assessment](pilots/2026-10-31-three-skills/README.md) | idea-assessment useful (one labeling failure); the two process skills not activated on easy tasks, so no evidence either way. Builder judge; statuses unchanged |

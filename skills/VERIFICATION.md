@@ -5,16 +5,16 @@ Per-package status evidence as of 2026-10-31 (updated after the targeted repairs
 | Dimension | Meaning | Evidence used here |
 |---|---|---|
 | **Packaged** | Every required package file is present | `scripts/validate.py`: SKILL.md present; upstream packages carry UPSTREAM.json, every retrieved file's SHA-256 matches or the change is declared and named in CHANGES.md, license file present; all relative links resolve |
-| **Structurally checked** | Package and repository checks pass | `scripts/validate.py` (frontmatter per the Agent Skills spec, name equals folder, catalog consistency, evidence paths, secret scan) and its 29 unit tests; CI `validate` on every push; script syntax checks below. On stacked PR #3 the same packages also pass safe-YAML, full-inventory, local-record, portability, and isolated-copy boundary checks (49 tests) |
+| **Structurally checked** | Package and repository checks pass | `scripts/validate.py` on `main` (frontmatter per the Agent Skills spec via safe YAML, name equals folder, catalog consistency, evidence paths, secret scan, full inventory, local-change records, portability, evaluation-evidence rules) and its 52 unit tests, including an isolated-copy boundary test; CI `validate` on every push; script syntax checks below |
 | **Host discovery (scratch)** | A host lists the skill when the package is placed where it scans | Claude Code 2.1.316 listed all 29 skills from flat copies in a scratch project; category-nested copies were not discovered ([LOADING.md](LOADING.md)). Codex not tested |
-| **Evaluated** | Behavior cases were run and results recorded | None. Cases are written in each `evals/cases.md`; no run recorded |
-| **Installed** | An exact version is loaded into a named consuming project and discovery confirmed there | None. Installation is Tier 2 |
+| **Evaluated** | Behavior cases were run and results recorded | None. Cases are written in each `evals/cases.md`; no run recorded. A usefulness pilot of three skills (builder judge, small tasks, not the eval cases) is recorded in [knowledge/pilots/2026-10-31-three-skills](../knowledge/pilots/2026-10-31-three-skills/README.md); it is not evaluation evidence |
+| **Installed** | An exact version is loaded into a named consuming project and discovery confirmed there | None. Installation is Tier 2. Copies of three skills are stored in the Dropbox AI skills folder (decision 0005); storage is not installation |
 
 Inspection: every upstream package was read in full by an inspector before adaptation (coverage in each `INSPECTION.md`). Inspectors were separate agents from the lead except for `performance-optimization`, which the lead both inspected and adapted. None of this is behavioral evidence.
 
 | Skill | Category | Version | Origin | Packaged | Structurally checked | Claude Code discovery (scratch) | Eval cases | Evaluated / installed | Script checks |
 |---|---|---|---|---|---|---|---|---|---|
-| `idea-assessment` | consulting | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `idea-assessment` | consulting | 0.3.0 | firm original | yes | yes | 0.2.0 yes; 0.3.0 not re-observed | written, not run (yes) | no | no scripts |
 | `opportunity-development` | consulting | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `research-evidence-assessment` | research | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `engagement-handoff` | operations | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |

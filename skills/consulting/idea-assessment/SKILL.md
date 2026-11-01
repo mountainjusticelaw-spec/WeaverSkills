@@ -57,6 +57,8 @@ Cover what is relevant; skip what is not, and say so.
 
 Label load-bearing statements: Verified, Source-reported, Assumption, Estimate, Judgment, or Open question. Never invent market sizes, statistics, prices, or competitor facts. If research tools are available and a fact matters, look it up and cite it; if not, mark it as something to verify.
 
+Session capabilities are not facts about the person. Connected accounts, integrations, files, and tools available in this session show what you can reach, not what the person or their organization uses, owns, or permits. Do not state the person's circumstances (their systems, vendors, staff, volumes, or practices) as fact unless they said so or a source you checked shows it. Label any such inference as an Assumption and, if it would change the recommendation, ask. When you offer to use a connected tool, say it is available in this session, not that the person uses it.
+
 ### 4. Find the uncertainties that decide the outcome
 
 List the two to five unknowns that would most change the recommendation. For each, propose the cheapest credible way to resolve it (a conversation with five target users, a landing page, a manual "concierge" version, a one-day technical spike, a price test) with what result would mean "go" and what would mean "stop".
@@ -81,6 +83,7 @@ Full assessment: use [references/assessment-template.md](references/assessment-t
 - Any fatal flaw is named early, not buried after the analysis.
 - Alternatives include at least one existing solution and "do nothing", or say why they do not apply.
 - No unlabeled factual claims about markets, competitors, prices, or laws.
+- No unlabeled claims about the person's own circumstances; tools connected to the session are capabilities, not evidence of what the person uses.
 - Weaknesses and strengths are both specific to this idea; generic risks ("competition", "execution") do not count unless made concrete.
 - The next action is small, specific, and doable.
 

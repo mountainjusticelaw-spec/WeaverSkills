@@ -24,7 +24,7 @@
       "name": "idea-assessment",
       "category": "consulting",
       "path": "skills/consulting/idea-assessment",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
@@ -32,7 +32,9 @@
       },
       "updated": "2026-10-31",
       "evidence": [
-        "sources/inputs/2026-10-31-research/README.md"
+        "sources/inputs/2026-10-31-research/README.md",
+        "skills/consulting/idea-assessment/CHANGES.md",
+        "knowledge/pilots/2026-10-31-three-skills/README.md"
       ]
     },
     {
