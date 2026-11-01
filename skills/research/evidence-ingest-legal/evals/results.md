@@ -26,3 +26,13 @@ Covered: Bates per page; ambiguous Bates not guessed; exact reviewed native quot
 ## Walkthrough (0.1.0 records) — 2026-10-31
 
 `evals/results/2026-10-31-walkthrough/gate.md` and `gate.json`: the gate over the core walkthrough's check report with `--require-bates`. S1 and S7 ready; S2–S6, S8, S9 blocked with reasons.
+
+## Codex installation validation — 2026-11-01
+
+Codex independently installed and exercised the legal extension from historical commit `7d660fa` in the ChatGPT Work runtime.
+
+- Legal gate regression suite: 15 tests, OK.
+- Covered failures included ambiguous Bates numbers, generic-number false positives, normalized-but-not-exact quotations, stale assertion files, tampered stored originals, unresolved versions, and OCR quotations lacking image verification.
+- The personal-skill validator rejected the unsupported `compatibility` frontmatter key; the final package header was corrected.
+
+This is installation and script-regression evidence, not B-050 and not an evaluation of legal judgment, relevance, admissibility, authenticity, or legal authority.
