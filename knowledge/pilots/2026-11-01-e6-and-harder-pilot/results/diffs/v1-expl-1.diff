@@ -1,0 +1,37 @@
+diff --git a/textutil/__main__.py b/textutil/__main__.py
+new file mode 100644
+index 0000000..7e55f3e
+--- /dev/null
++++ b/textutil/__main__.py
+@@ -0,0 +1,16 @@
++import sys
++
++from .slug import slugify
++
++
++def main(argv=None):
++    args = sys.argv[1:] if argv is None else argv
++    if not args:
++        print("usage: python3 -m textutil TEXT", file=sys.stderr)
++        return 2
++    print(slugify(" ".join(args)))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/textutil/slug.py b/textutil/slug.py
+index 7447adf..5d6a2c5 100644
+--- a/textutil/slug.py
++++ b/textutil/slug.py
+@@ -1,6 +1,9 @@
+ import re
++import unicodedata
+ 
+ 
+ def slugify(text):
+-    """Lowercase, and join runs of letters and digits with single hyphens."""
++    """Lowercase, strip accents, and join runs of letters and digits with single hyphens."""
++    text = unicodedata.normalize("NFKD", text)
++    text = "".join(c for c in text if not unicodedata.combining(c))
+     return "-".join(re.findall(r"[a-z0-9]+", text.lower()))

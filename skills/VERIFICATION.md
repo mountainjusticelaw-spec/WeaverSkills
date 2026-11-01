@@ -14,11 +14,11 @@ Inspection: every upstream package was read in full by an inspector before adapt
 
 | Skill | Category | Version | Origin | Packaged | Structurally checked | Claude Code discovery (scratch) | Eval cases | Evaluated / installed | Script checks |
 |---|---|---|---|---|---|---|---|---|---|
-| `idea-assessment` | consulting | 0.3.0 | firm original | yes | yes | 0.2.0 yes; 0.3.0 not re-observed | written, not run (yes) | no | no scripts |
+| `idea-assessment` | consulting | 0.3.1 | firm original | yes | yes | 0.2.0 and 0.3.0 yes (pilots); 0.3.1 not re-observed | written, not run (yes) | no | no scripts |
 | `opportunity-development` | consulting | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `research-evidence-assessment` | research | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `evidence-ingest` | research | 0.1.0 | firm original (one MIT function adapted, THIRD_PARTY_NOTICES.md) | yes | yes | not tested | written, not run (yes) | no | 25 unittest regressions pass, builder-run, system Python and isolated venv (evals/results.md); OCR test needs tesseract and pdftoppm |
-| `evidence-ingest-legal` | research | 0.1.0 | firm original; depends on evidence-ingest records | yes | yes | not tested | written, not run (yes) | no | 7 unittest regressions pass, builder-run (evals/results.md) |
+| `evidence-ingest` | research | 0.2.0 | firm original (one MIT function adapted, THIRD_PARTY_NOTICES.md) | yes | yes | not tested | written, not run (yes) | no | 67 unittest regressions and 15/15 targeted mutants, builder-run, system Python and isolated venv; CI runs them without OCR and with OCR required; builder-run baseline against host PDF reading (sources/research/2026-10-31-evidence-ingest-baseline/README.md) |
+| `evidence-ingest-legal` | research | 0.2.0 | firm original; depends on evidence-ingest 0.2.0 records | yes | yes | not tested | written, not run (yes) | no | 15 unittest regressions pass, builder-run; CI as for evidence-ingest (evals/results.md) |
 | `engagement-handoff` | operations | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `institutional-learning` | operations | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `skill-discovery-assessment` | skill-engineering | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |

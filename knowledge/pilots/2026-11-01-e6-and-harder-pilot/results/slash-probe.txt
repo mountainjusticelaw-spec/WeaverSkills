@@ -1,0 +1,3 @@
+/systematic-debugging -> '**Core principle:** ALWAYS find root cause before attempting fixes.' (turns 1, no tools allowed)
+/verification-before-completion -> '**Core principle:** Evidence before claims, always.' (turns 1, no tools allowed)
+/idea-assessment -> 'Help the owner decide what to do with an idea: pursue it, pursue a smaller or staged version, reshape it, park it, or drop it.' (turns 1, no tools allowed)
