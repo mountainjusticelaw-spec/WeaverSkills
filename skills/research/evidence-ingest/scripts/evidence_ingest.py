@@ -55,14 +55,15 @@ from pathlib import Path
 from typing import Callable, Iterable
 
 EXTRACTOR_NAME = "evidence-ingest"
-EXTRACTOR_VERSION = "0.2.0"
+EXTRACTOR_VERSION = "0.3.0"
 EXTRACTION_SCHEMA = "evidence-ingest/extraction@2"
 LEGACY_EXTRACTION_SCHEMAS = ("evidence-ingest/extraction@1",)
 ASSERTIONS_SCHEMAS = ("evidence-ingest/assertions@1", "evidence-ingest/assertions@2")
 ASSERTIONS_SCHEMA = "evidence-ingest/assertions@2"
 CORRECTIONS_SCHEMA = "evidence-ingest/corrections@1"
 TRANSCRIPTIONS_SCHEMA = "evidence-ingest/transcriptions@1"
-CHECK_SCHEMA = "evidence-ingest/check@2"
+CHECK_SCHEMA = "evidence-ingest/check@3"
+REVIEW_LOCATION_SCHEMA = "evidence-ingest/review-location@1"
 WORDS_SCHEMA = "evidence-ingest/ocr-words@1"
 GEOMETRY_METHOD = "tesseract-tsv-words/1"
 ANCHOR_METHOD = "word-union-per-ocr-line/1"
@@ -90,6 +91,8 @@ DEFAULT_LIMITS = {
 MATCHED = ("exact", "normalized", "normalized_dehyphenated")
 SUPPORT_STATUSES = ("unreviewed", "supported", "partially_supported", "not_supported", "contradicted")
 REVIEW_KNOWN_FIELDS = ("support", "reviewer", "date", "note", "bound_to")
+REVIEW_BINDING_FIELDS = ("statement_sha256", "quote_sha256", "source_sha256", "page", "passage_sha256",
+                         "location_sha256")
 
 EXIT_OK = 0
 EXIT_ERROR = 2
@@ -229,7 +232,9 @@ def _popen_kwargs() -> dict:
 
 
 def _kill_tree(proc: subprocess.Popen) -> None:
-    if proc.poll() is not None:
+    # On POSIX the tool runs as the leader of its own process group. Kill the group even when the
+    # leader has already exited: a descendant can outlive it and keep the captured pipes open.
+    if os.name != "posix" and proc.poll() is not None:
         return
     try:
         if os.name == "posix":
@@ -1363,7 +1368,7 @@ def _choose(spans, occurrence):
         if len(spans) > 1:
             return None, "ambiguous"
         return spans[0], None
-    if not isinstance(occurrence, int) or not 1 <= occurrence <= len(spans):
+    if type(occurrence) is not int or not 1 <= occurrence <= len(spans):
         return None, "occurrence_out_of_range"
     return spans[occurrence - 1], None
 
@@ -1448,6 +1453,22 @@ def _match_on_page(extraction, page, quote, corrections, occurrence=None):
     return hit
 
 
+def review_location(extraction: dict, page: int, hit: dict) -> dict | None:
+    """The readable fields a review's location_sha256 covers, or None when no passage was located."""
+    if hit.get("status") not in MATCHED:
+        return None
+    return {"schema": REVIEW_LOCATION_SCHEMA, "doc_id": extraction["source"]["doc_id"],
+            "source_sha256": extraction["source"]["sha256"], "extraction_id": extraction["extraction_id"],
+            "page": page, "text_layer": hit["text_layer"], "view": hit["view"],
+            "char_start": hit["char_start"], "char_end": hit["char_end"],
+            "passage_binding_sha256": hit["passage_binding_sha256"],
+            "transcription_file_sha256": hit.get("transcription_file_sha256")}
+
+
+def location_sha256(location: dict) -> str:
+    return sha256_text(canonical_json(location))
+
+
 def check_citation(assertion: dict, citation: dict, by_sha, by_doc, corrections, current: dict) -> dict:
     doc_id, sha, page, quote = (citation.get(k) for k in ("doc_id", "source_sha256", "page", "quote"))
     occurrence = citation.get("occurrence")
@@ -1455,12 +1476,20 @@ def check_citation(assertion: dict, citation: dict, by_sha, by_doc, corrections,
               "existence": {}, "passage": {"status": "not_checked"}, "visual": {"status": "not_applicable"},
               "support": {}}
 
-    # 1. Citation existence and version.
-    extraction = by_sha.get(sha) if sha else None
-    others = [e["source"]["sha256"] for e in by_doc.get(doc_id, []) if e["source"]["sha256"] != sha]
-    if not sha or not isinstance(page, int) or not isinstance(quote, str):
+    # 1. Citation existence, identity, and version.
+    complete = (isinstance(doc_id, str) and bool(doc_id.strip()) and isinstance(sha, str) and bool(sha)
+                and type(page) is int and isinstance(quote, str))
+    extraction = by_sha.get(sha) if complete else None
+    others = [e["source"]["sha256"] for e in by_doc.get(doc_id, [])
+              if e["source"]["sha256"] != sha] if complete else []
+    if not complete:
         result["existence"] = {"status": "incomplete_citation",
-                               "detail": "citation needs doc_id, source_sha256, integer page, and quote"}
+                               "detail": "citation needs a non-empty doc_id, source_sha256, integer page, and quote"}
+    elif extraction is not None and extraction["source"]["doc_id"] != doc_id:
+        # The hash identifies the bytes, but the pin cite would carry the wrong label. Never substitute it.
+        result["existence"] = {"status": "doc_id_mismatch", "source_doc_id": extraction["source"]["doc_id"],
+                               "detail": f"source hash belongs to doc_id {extraction['source']['doc_id']!r}, "
+                                         f"not {doc_id!r}; correct the citation"}
     elif extraction is None and doc_id in by_doc:
         result["existence"] = {"status": "source_version_mismatch",
                                "detail": "cited source version is not loaded; another version of this document is",
@@ -1488,9 +1517,6 @@ def check_citation(assertion: dict, citation: dict, by_sha, by_doc, corrections,
         else:
             result["existence"] = {"status": f"page_{rec['status']}", "reason": rec["reason"],
                                    "detail": "the cited page has no usable extracted text, so the quote cannot be checked"}
-    if doc_id and extraction is not None and extraction["source"]["doc_id"] != doc_id:
-        result["existence"]["doc_id_note"] = f"source hash belongs to doc_id {extraction['source']['doc_id']!r}"
-
     # 2. Passage match on the cited page only; other pages are reported, never substituted.
     if result["existence"]["status"] == "ok":
         if not quote.strip():
@@ -1506,7 +1532,7 @@ def check_citation(assertion: dict, citation: dict, by_sha, by_doc, corrections,
                                                | set(extraction.get("_transcriptions", {})))
                              if p != page and _match_on_page(extraction, p, quote, corrections, 1)]
                 result["passage"] = {"status": "not_found", "found_on_other_pages": elsewhere}
-    if result["existence"]["status"] in ("source_version_mismatch", "superseded_version") and isinstance(quote, str) and quote.strip():
+    if result["existence"]["status"] in ("source_version_mismatch", "superseded_version") and quote.strip():
         candidates = []
         for other in by_doc.get(doc_id, []):
             if other["source"]["sha256"] == sha:
@@ -1518,8 +1544,18 @@ def check_citation(assertion: dict, citation: dict, by_sha, by_doc, corrections,
         result["passage"] = {"status": "not_checked", "reanchor_candidates": candidates,
                              "detail": "candidates are informational; the citation still points at the cited version"}
 
-    # 3. Visual anchor, only for a located passage.
+    # 3. The exact location a review must be bound to (extraction, layer, view, and character range).
     p = result["passage"]
+    location = review_location(extraction, page, p) if result["existence"]["status"] == "ok" else None
+    binding = None
+    if location is not None:
+        binding = {"statement_sha256": sha256_text(assertion.get("statement") or ""),
+                   "quote_sha256": sha256_text(quote or ""), "source_sha256": sha, "page": page,
+                   "passage_sha256": p["passage_binding_sha256"], "location_sha256": location_sha256(location)}
+    result["review_location"] = location
+    result["review_binding"] = binding
+
+    # 4. Visual anchor, only for a located passage.
     if p.get("status") in MATCHED and p["text_layer"] == "transcription":
         result["visual"] = {"status": "unavailable", "reason": "transcription_has_no_geometry",
                             "method": ANCHOR_METHOD, "page": page, "text_layer": "transcription"}
@@ -1527,7 +1563,7 @@ def check_citation(assertion: dict, citation: dict, by_sha, by_doc, corrections,
         layer = "native" if p["text_layer"] == "native" else ("supplement" if p["text_layer"] == "ocr_supplement" else "ocr")
         result["visual"] = visual_anchor(extraction, page, layer, p["char_start"], p["char_end"])
 
-    # 4. Recorded support review: bound to claim, quote, passage, and version; never authenticated.
+    # 5. Recorded support review: bound to claim, quote, passage, location, and version; never authenticated.
     review = citation.get("review") or {}
     status = review.get("support", "unreviewed")
     if status not in SUPPORT_STATUSES:
@@ -1541,14 +1577,12 @@ def check_citation(assertion: dict, citation: dict, by_sha, by_doc, corrections,
         reasons = []
         if not review.get("reviewer"):
             reasons.append("review has no reviewer label")
-        if not bound:
+        if not bound or not isinstance(bound, dict):
             reasons.append("review is not bound to anything")
+        elif binding is None:
+            reasons.append("no located passage on the cited page to bind the review to")
         else:
-            expected = {"statement_sha256": sha256_text(assertion.get("statement") or ""),
-                        "quote_sha256": sha256_text(quote or ""),
-                        "source_sha256": sha, "page": page,
-                        "passage_sha256": p.get("passage_binding_sha256")}
-            for key, value in expected.items():
+            for key, value in binding.items():
                 if key not in bound:
                     reasons.append(f"review is not bound to {key} (older record format; re-review)")
                 elif bound[key] != value:
@@ -1610,7 +1644,11 @@ def check(extraction_dirs: list[Path], assertions_path: Path, correction_paths: 
     assertions = payload.get("assertions")
     if not isinstance(assertions, list):
         raise IngestError(f"{assertions_path}: 'assertions' must be a list")
+    if not all(isinstance(a, dict) for a in assertions):
+        raise IngestError(f"{assertions_path}: every assertion must be an object")
     ids = [a.get("id") for a in assertions]
+    if not all(isinstance(i, (str, int)) and not isinstance(i, bool) for i in ids):
+        raise IngestError(f"{assertions_path}: every assertion id must be a string or integer")
     dupes = sorted({i for i in ids if ids.count(i) > 1}, key=str)
     if dupes or any(i in (None, "") for i in ids):
         raise IngestError(f"{assertions_path}: every assertion needs a unique id (duplicates: {dupes})")
@@ -1618,8 +1656,8 @@ def check(extraction_dirs: list[Path], assertions_path: Path, correction_paths: 
     results = []
     for assertion in assertions:
         citations = assertion.get("citations", [])
-        if not isinstance(citations, list):
-            raise IngestError(f"assertion {assertion.get('id')}: 'citations' must be a list")
+        if not isinstance(citations, list) or not all(isinstance(c, dict) for c in citations):
+            raise IngestError(f"assertion {assertion.get('id')}: 'citations' must be a list of objects")
         cited = [check_citation(assertion, c, by_sha, by_doc, corrections, current) for c in citations]
         recorded = any(c["existence"]["status"] == "ok" and c["passage"].get("status") in MATCHED
                        and c["support"]["status"] == "supported" and c["support"].get("stale") is False
@@ -1679,7 +1717,9 @@ def check(extraction_dirs: list[Path], assertions_path: Path, correction_paths: 
         "rules": [
             "Citation existence, passage match, visual anchor, and recorded support are reported separately.",
             "A located passage or a visual box does not establish that the statement is true or supported.",
-            "A review counts only when bound to the statement, quote, passage, page, and source version it reviewed.",
+            "A review counts only when bound to the statement, quote, passage, page, source version, and exact "
+            "location (extraction, text layer, view, and character range) it reviewed; copy review_binding.",
+            "A citation whose doc_id does not match the document its source hash identifies is blocked.",
             "Upstream confidence scores are recorded and never used for any status.",
             "Quotes are matched only on the cited page; matches elsewhere are reported, never substituted.",
             "A quote found more than once on the page is ambiguous until the citation names an occurrence.",
@@ -1755,6 +1795,12 @@ def render_report(report: dict, extractions: list[dict]) -> str:
                               f"passage sha256 `{p['passage_sha256'][:16]}`:", "", fence + "text", p["context"], fence]
                 if p.get("view") == "corrected":
                     lines.append(f"Matched only after corrections {p['corrections_applied']}; corrected text: \"{p['corrected_passage']}\"")
+            if c.get("review_binding"):
+                lines.append(f"Review binding for this location (copy all of `review_binding` from check.json into "
+                             f"the review's `bound_to`): extraction `{c['review_location']['extraction_id'][:16]}`, "
+                             f"location sha256 `{c['review_binding']['location_sha256'][:16]}`.")
+            if c["existence"]["status"] == "doc_id_mismatch":
+                lines.append(f"Not checked: {c['existence']['detail']}.")
             if p.get("status") in ("ambiguous", "occurrence_out_of_range"):
                 lines.append(f"The quote occurs {p['occurrences']} times on this page (starts {p['candidate_starts']}); no location was chosen.")
             if p.get("found_on_other_pages"):

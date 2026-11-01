@@ -1,6 +1,6 @@
-"""Targeted mutation checks for evidence-ingest 0.2.0.
+"""Targeted mutation checks for evidence-ingest 0.3.0.
 
-Each mutant reintroduces one defect the 0.2.0 tests are meant to catch. For each, the
+Each mutant reintroduces one defect the tests are meant to catch. For each, the
 unmutated copy must PASS the target test and the mutant must FAIL it with an
 AssertionError (not an import or setup error). Works on a scratch copy; never edits
 the package. Some mutants need OCR (tesseract + pdftoppm).
@@ -21,8 +21,17 @@ MUTANTS = [
     ("first occurrence wins", '        if len(spans) > 1:\n            return None, "ambiguous"\n', "",
      ["CitationStates.test_repeated_quote_is_ambiguous_until_an_occurrence_is_named",
       "VisualAnchors.test_repeated_line_is_ambiguous_and_occurrence_selects_the_right_column"]),
-    ("review not bound to claim", '            expected = {"statement_sha256": sha256_text(assertion.get("statement") or ""),\n',
-     '            expected = {\n', ["CitationStates.test_edited_claim_or_quote_makes_the_review_stale"]),
+    ("review not bound to claim", '        binding = {"statement_sha256": sha256_text(assertion.get("statement") or ""),\n',
+     '        binding = {\n', ["CitationStates.test_edited_claim_or_quote_makes_the_review_stale"]),
+    ("review not bound to location (0.2.0 R1)",
+     '            for key, value in binding.items():\n',
+     '            for key, value in binding.items():\n                if key == "location_sha256":\n                    continue\n',
+     ["ReviewLocation.test_review_does_not_follow_identical_words_to_another_occurrence",
+      "ReviewLocation.test_review_from_another_extraction_of_the_same_pdf_is_stale"]),
+    ("doc_id mismatch only noted (0.2.0 R3)", '    elif extraction is not None and extraction["source"]["doc_id"] != doc_id:\n',
+     '    elif False:\n', ["CitationStates.test_doc_id_that_does_not_match_the_source_hash_is_blocked"]),
+    ("boolean page accepted (0.2.0 R3)", "and type(page) is int and", "and isinstance(page, int) and",
+     ["CitationStates.test_missing_blank_or_unhashable_doc_id_and_boolean_page_are_incomplete"]),
     ("images ignored in completeness", '"complete": processed and not uncovered,', '"complete": processed,',
      ["Coverage.test_native_text_page_with_images_is_not_silently_complete"]),
     ("NFKC restored", "    pairs: list[tuple[str, int]] = []\n    for i, c in enumerate(text):\n",
@@ -46,6 +55,8 @@ MUTANTS = [
      ['BoundedProcessing.test_tool_limits_are_applied_without_preexec_fn']),
     ('transcription outranks extracted text', '    hit = None\n    if page in extraction["_texts"]:\n',
      '    hit = None\n    for item in extraction.get("_transcriptions", {}).get(page, []):\n        hit = hit or _match_transcription(extraction, page, quote, item, occurrence)\n    if hit is None and page in extraction["_texts"]:\n', ['Transcriptions.test_extracted_text_is_preferred_over_a_transcription']),
+    ("no group kill after leader exit (0.2.0 R5)", '    if os.name != "posix" and proc.poll() is not None:\n',
+     '    if proc.poll() is not None:\n', ["BoundedProcessing.test_child_holding_pipes_after_its_leader_exited_is_killed"]),
     ("tool kill only the direct child", '            os.killpg(proc.pid, signal.SIGKILL)', '            proc.kill()',
      ["BoundedProcessing.test_bounded_tool_is_killed_on_timeout_with_its_children"]),
 ]

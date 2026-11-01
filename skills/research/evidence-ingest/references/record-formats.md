@@ -1,6 +1,15 @@
 # Record formats
 
-Load this file when writing assertions or corrections, or when reading records programmatically. All files are UTF-8 JSON. Field names are stable within a schema version; a breaking change gets a new `@N`. Version 0.2.0 writes `extraction@2`, `ocr-words@1`, and `check@2`; it reads `extraction@1` records and `assertions@1` files written for 0.1.0.
+Load this file when writing assertions or corrections, or when reading records programmatically. All files are UTF-8 JSON. Field names are stable within a schema version; a breaking change gets a new `@N`. Version 0.3.0 writes `extraction@2`, `ocr-words@1`, and `check@3`; it reads `extraction@1` and `extraction@2` records and `assertions@1` and `@2` files.
+
+## Schema transitions in 0.3.0
+
+| Record | 0.2.0 | 0.3.0 | Compatibility |
+|---|---|---|---|
+| Extraction | `extraction@2` | unchanged | `@1` and `@2` records still load. The extractor version is part of `extraction_id`, so a new ingest with 0.3.0 gets a new ID; re-ingesting is optional and always goes to a new folder. Original PDF bytes and page files are never rewritten. |
+| Assertions | `assertions@2` | unchanged | Reviews recorded for 0.2.0 lack `location_sha256` in `bound_to`, so they report stale with "review is not bound to location_sha256 (older record format; re-review)". Re-review against the new `review_binding`; never add the field to an old review automatically. |
+| Check report | `check@2` | `check@3` | Breaking: each citation adds `review_location` and `review_binding`; `existence.doc_id_note` is replaced by the blocking status `doc_id_mismatch`; a missing or blank `doc_id` or a boolean `page` is `incomplete_citation`; a boolean `occurrence` is `occurrence_out_of_range`. The legal extension 0.3.0 reads only `check@3` and refuses `check@2` with an instruction to re-run. |
+| Legal gate | `gate@1` | `gate@2` | Adds `assertion_issues`; exit 0 requires every assertion cited, at least one citation, and every citation ready. |
 
 ## Schema transitions in 0.2.0
 
@@ -85,8 +94,20 @@ Conversions:
 | `geometry_id` | SHA-256 of source hash, geometry method, coordinate contract, pypdf/tesseract/pdftoppm versions, `ocr_lang`, `ocr_dpi`, `mixed_ocr`, `max_render_pixels`, and per page its `geometry` plus each OCR layer's `[words_sha256, dpi, image size]` | Any box, render size, or anchoring dependency changes, even when text is unchanged |
 | `passage_sha256` | The raw passage text | The passage text changes |
 | `passage_binding_sha256` | Raw passage, corrected passage, and the correction records applied (equals `passage_sha256` for a raw match) | The passage or any applied correction changes |
+| `location_sha256` | SHA-256 of the canonical JSON of the citation's `review_location` (below) | The occurrence, extraction, text layer, view, character range, passage binding, or transcription file changes |
 
-Reviews bind to text (`passage_binding_sha256`), never to `geometry_id`, so re-rendering does not invalidate a review; a geometry change is visible as a new `geometry_id`. Words files are hash-checked on load.
+Reviews bind to text (`passage_binding_sha256`) and to location (`location_sha256`), never to `geometry_id`, so re-rendering does not invalidate a review; a geometry change is visible as a new `geometry_id`. Because the location includes `extraction_id`, a new extraction of the same PDF also needs a new review: its text, offsets, or OCR may differ. Words files are hash-checked on load.
+
+`review_location` (schema `evidence-ingest/review-location@1`), reported per located citation so the digest stays traceable to readable fields:
+
+| Field | Meaning |
+|---|---|
+| `schema` | `evidence-ingest/review-location@1`, so the digest cannot be confused with another use |
+| `doc_id`, `source_sha256`, `extraction_id`, `page` | The document, version, extraction, and page |
+| `text_layer`, `view` | `native`, `ocr`, `ocr_supplement`, or `transcription`; `raw` or `corrected` |
+| `char_start`, `char_end` | The located range in that layer's text (raw text offsets for a corrected match) |
+| `passage_binding_sha256` | As above |
+| `transcription_file_sha256` | The transcription file's hash for a transcription match; otherwise `null` |
 
 ## Assertions — `evidence-ingest/assertions@2` (also accepts `@1`)
 
@@ -118,7 +139,8 @@ Written by a person or a model; read by `check`. Assertion `id` values must be u
               "quote_sha256": "<SHA-256 of the quote string>",
               "source_sha256": "<same source hash>",
               "page": 2,
-              "passage_sha256": "<passage_binding_sha256 reported by check for this citation>"
+              "passage_sha256": "<passage_binding_sha256 reported by check for this citation>",
+              "location_sha256": "<location_sha256 from the citation's review_binding>"
             }
           }
         }
@@ -131,7 +153,8 @@ Written by a person or a model; read by `check`. Assertion `id` values must be u
 - `quote` must be copied from the page text, not paraphrased. Paraphrases belong in `statement`.
 - `occurrence` (1-based) is needed only when the quote appears more than once on the cited page; without it such a citation is `ambiguous`.
 - `confidence` is optional and is never used for any status.
-- `review` is optional. `support` is one of `unreviewed`, `supported`, `partially_supported`, `not_supported`, `contradicted`. A review counts only when it names a reviewer and every `bound_to` field equals the current value; otherwise `check` marks it stale and lists each reason. Editing the statement or the quote therefore makes the review stale. Get the hashes from a first `check` run, read the passage in `report.md`, then record the review.
+- `review` is optional. `support` is one of `unreviewed`, `supported`, `partially_supported`, `not_supported`, `contradicted`. A review counts only when it names a reviewer and every `bound_to` field equals the current value; otherwise `check` marks it stale and lists each reason. Editing the statement or the quote, naming another occurrence, or checking against a new extraction therefore makes the review stale. Get the binding from a first `check` run: read the passage in `report.md` (and the page image where the layer is OCR or a transcription), then copy that citation's complete `review_binding` from `check.json` as `bound_to`. A review of a citation with no located passage is stale.
+- Citation fields are validated: `doc_id` must be a non-empty string equal to the `doc_id` of the extraction the hash identifies, `page` an integer (not `true`/`false`), and `occurrence`, when given, an integer. Non-object assertions or citations, and assertion IDs that are not strings or integers, stop the check with an error.
 - **Trust boundary.** Reviews are plain data in a file anyone with write access can edit. `check` records them (`source: "recorded_review"`, `authenticated: false`); it does not verify who made them.
 - Extensions may add fields to `review` (for example `verified_against_image`); `check` copies them into `support.review_fields` and otherwise ignores them.
 
@@ -177,7 +200,7 @@ A separate reading of rendered pages by a named reader: a person, or a model rea
 - What the comparison catches: dropped or added words including negations, substituted words, changed digits, repeated or omitted occurrences, and reordered numbers, dates, names, or negations. What it does not: lowercase words trading places (for example "passed" and "failed" swapping rows), errors both readings share, and meaning changes that keep the same words. Order flags also fire on legitimate layout reflow (columns, tables). An empty row is not verification.
 - Revision note: before the pre-merge review, this comparison used sets of names and numbers only (the version measured in the baseline record's section 3). It was replaced because it missed negations, repeats, omissions, swaps, and ordinary word substitutions.
 
-## Check report — `evidence-ingest/check@2`
+## Check report — `evidence-ingest/check@3`
 
 Written to `<out>/check.json` and `<out>/report.md`. Both names are checked before any work and again before writing; each file is written to a temporary file and hard-linked into place, so an existing file is never replaced and a symlinked output folder is refused.
 
@@ -187,11 +210,11 @@ Loading two extractions of the same source is refused. When several versions of 
 
 Per assertion: `statement_sha256`, `extracted_by`, `upstream_confidence`, `upstream_confidence_used: false`, `support_recorded` (true only when at least one citation exists, is `ok`, matches, and has a current `supported` review), `support_authenticated: false`, `open_issues`, `citations`.
 
-Per citation, four separate results plus `summary`:
+Per citation, four separate results plus `summary`, `review_location`, and `review_binding` (both `null` when no passage was located):
 
 | Result | Values |
 |---|---|
-| `existence.status` | `ok`, `incomplete_citation`, `unknown_source`, `source_version_mismatch` (cited version not loaded; another is), `superseded_version` (cited version is not the one `--current` names), `page_out_of_range`, `page_empty`, `page_failed`, `page_not_extracted`. `ok` adds `page_method`, `page_warnings`, `image_coverage`, and `other_versions_loaded` when versions are unresolved. |
+| `existence.status` | `ok`, `incomplete_citation`, `doc_id_mismatch` (with `source_doc_id`; blocks matching), `unknown_source`, `source_version_mismatch` (cited version not loaded; another is), `superseded_version` (cited version is not the one `--current` names), `page_out_of_range`, `page_empty`, `page_failed`, `page_not_extracted`. `ok` adds `page_method`, `page_warnings`, `image_coverage`, and `other_versions_loaded` when versions are unresolved. |
 | `passage.status` | `exact`, `normalized`, `normalized_dehyphenated`, `ambiguous`, `occurrence_out_of_range`, `not_found`, `empty_quote`, `not_checked` |
 | `visual.status` | `anchored`, `unavailable`, `failed`, `alignment_failed`, `not_applicable` |
 | `support.status` | `unreviewed`, a recorded review value, or `invalid_review_status`; with `stale`, `stale_reasons`, `reviewer_label`, `source`, `authenticated: false`, `review_fields` |

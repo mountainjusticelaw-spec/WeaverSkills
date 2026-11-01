@@ -1,4 +1,4 @@
-"""Regression tests for scripts/evidence_ingest.py (0.2.0).
+"""Regression tests for scripts/evidence_ingest.py (0.3.0).
 
 Run from the package folder (no bytecode, so no __pycache__ lands in the package):
     python3 -B -m unittest discover -s tests -v
@@ -75,6 +75,13 @@ def review(support, statement, quote, source_sha, page, passage, reviewer="Test 
     return {"support": support, "reviewer": reviewer, "date": "2026-10-31", "note": "synthetic",
             "bound_to": {"statement_sha256": sha(statement), "quote_sha256": sha(quote),
                          "source_sha256": source_sha, "page": page, "passage_sha256": sha(passage)}, **extra}
+
+
+def bound_review(support, checked, reviewer="Test Reviewer", **extra):
+    """A review bound to the complete review_binding a check reported, as a reviewer records it."""
+    assert checked["review_binding"], "no located passage to bind to"
+    return {"support": support, "reviewer": reviewer, "date": "2026-11-01", "note": "synthetic",
+            "bound_to": dict(checked["review_binding"]), **extra}
 
 
 def box_union(boxes):
@@ -259,20 +266,27 @@ class BoundedProcessing(Base):
         self.assertIn("render_limit", problem)
 
     def test_bounded_tool_is_killed_on_timeout_with_its_children(self):
-        pid_file = self.tmp / "grandchild.pid"
+        # The grandchild inherits the captured stdout and stderr. If it survived the kill, communicate()
+        # would wait for EOF until its own 10-second cleanup timeout, so elapsed time is the observable
+        # contract. (0.2.0 also read /proc/<pid>/status, which inspects the wrong process when the test runs
+        # in a PID namespace with a host-mounted /proc; that lookup was removed.)
         code = ("import subprocess, sys, time; "
-                "p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']); "
-                f"open({str(pid_file)!r}, 'w').write(str(p.pid)); time.sleep(60)")
+                "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']); time.sleep(60)")
         started = time.monotonic()
         with self.assertRaises(ei.ToolTimeout):
             ei.run_bounded([sys.executable, "-c", code], 2, [])
         self.assertLess(time.monotonic() - started, 8)
-        if os.name == "posix" and Path("/proc").is_dir():
-            pid = int(pid_file.read_text())
-            time.sleep(0.5)
-            status = Path(f"/proc/{pid}/status")
-            state = status.read_text().split("State:")[1].split()[0] if status.exists() else "gone"
-            self.assertIn(state, ("gone", "Z", "X"), "grandchild survived the timeout kill")
+
+    @unittest.skipUnless(os.name == "posix", "process-group cleanup after leader exit is POSIX-only")
+    def test_child_holding_pipes_after_its_leader_exited_is_killed(self):
+        # The leader starts a child that keeps the captured pipes open, then exits at once. 0.2.0 returned
+        # from _kill_tree because the leader had exited, so the run took the full 10-second cleanup wait.
+        code = ("import subprocess, sys; "
+                "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])")
+        started = time.monotonic()
+        with self.assertRaises(ei.ToolTimeout):
+            ei.run_bounded([sys.executable, "-c", code], 1, [])
+        self.assertLess(time.monotonic() - started, 8)
 
 
 # --------------------------------------------------------------------------- coverage
@@ -364,9 +378,10 @@ class CitationStates(Base):
     def test_current_bound_review_is_recorded_but_not_authenticated(self):
         statement = "The lock is due for replacement by 30 April 2025."
         quote = "Replace the south hatch lock by 30 April 2025."
+        probe = self.only_citation(self.run_check(["v1"], [{"id": "A3", "statement": statement, "citations": [
+            citation("memo", self.sha, 2, quote)]}], out="probe"))
         report = self.run_check(["v1"], [{"id": "A3", "statement": statement, "citations": [
-            citation("memo", self.sha, 2, quote, review("supported", statement, quote, self.sha, 2, quote,
-                                                        verified_against_image=True))]}])
+            citation("memo", self.sha, 2, quote, bound_review("supported", probe, verified_against_image=True))]}])
         a = report["assertions"][0]
         sup = a["citations"][0]["support"]
         self.assertTrue(a["support_recorded"])
@@ -404,8 +419,10 @@ class CitationStates(Base):
     def test_unrelated_citation_with_exact_quote_stays_separate_from_support(self):
         statement = "A leak was found at the north pump."
         quote = "No leaks were observed at either pump."
+        probe = self.only_citation(self.run_check(["v1"], [{"id": "A2", "statement": statement, "citations": [
+            citation("memo", self.sha, 2, quote)]}], out="probe"))
         report = self.run_check(["v1"], [{"id": "A2", "statement": statement, "citations": [
-            citation("memo", self.sha, 2, quote, review("contradicted", statement, quote, self.sha, 2, quote))]}])
+            citation("memo", self.sha, 2, quote, bound_review("contradicted", probe))]}])
         a = report["assertions"][0]
         c = a["citations"][0]
         self.assertEqual(c["passage"]["status"], "exact")
@@ -478,6 +495,42 @@ class CitationStates(Base):
         statuses = [a["citations"][0]["existence"]["status"] if a["citations"] else None for a in report["assertions"]]
         self.assertEqual(statuses, ["incomplete_citation", "unknown_source", "page_out_of_range", None])
         self.assertIn("no citations", report["assertions"][3]["open_issues"])
+
+    def test_doc_id_that_does_not_match_the_source_hash_is_blocked(self):
+        quote = "No leaks were observed at either pump."
+        report = self.run_check(["v1"], [{"id": "M", "statement": "s", "citations": [
+            citation("unrelated-document", self.sha, 2, quote)]}])
+        c = self.only_citation(report)
+        self.assertEqual(c["existence"]["status"], "doc_id_mismatch")
+        self.assertEqual(c["existence"]["source_doc_id"], "memo")
+        self.assertEqual(c["passage"]["status"], "not_checked")
+        self.assertIsNone(c["review_binding"])
+        self.assertEqual(c["cited"]["doc_id"], "unrelated-document", "the label is reported, never substituted")
+        self.assertIn("citation 1: doc_id_mismatch", report["assertions"][0]["open_issues"])
+
+    def test_missing_blank_or_unhashable_doc_id_and_boolean_page_are_incomplete(self):
+        quote = "No leaks were observed at either pump."
+        report = self.run_check(["v1"], [
+            {"id": "N", "statement": "s", "citations": [{"source_sha256": self.sha, "page": 2, "quote": quote}]},
+            {"id": "B", "statement": "s", "citations": [citation("  ", self.sha, 2, quote)]},
+            {"id": "L", "statement": "s", "citations": [citation(["memo"], self.sha, 2, quote)]},
+            {"id": "P", "statement": "s", "citations": [citation("memo", self.sha, True, quote)]},
+            {"id": "H", "statement": "s", "citations": [citation("memo", ["x"], 2, quote)]}])
+        for a in report["assertions"]:
+            self.assertEqual(a["citations"][0]["existence"]["status"], "incomplete_citation", a["id"])
+
+    def test_boolean_occurrence_does_not_select_an_occurrence(self):
+        c = self.only_citation(self.run_check(["v1"], [{"id": "O", "statement": "s", "citations": [
+            citation("memo", self.sha, 1, "pump", occurrence=True)]}]))
+        self.assertEqual(c["passage"]["status"], "occurrence_out_of_range")
+
+    def test_malformed_assertion_records_are_refused_with_a_domain_error(self):
+        for assertions in ([{"id": "A", "statement": "s", "citations": ["memo p. 2"]}],
+                           ["not an object"],
+                           [{"id": ["A"], "statement": "s", "citations": []}],
+                           [{"id": True, "statement": "s", "citations": []}]):
+            with self.assertRaises(ei.IngestError):
+                self.run_check(["v1"], assertions, out=f"bad-{len(list(self.tmp.iterdir()))}")
 
     def test_duplicate_assertion_ids_and_duplicate_sources_are_rejected(self):
         with self.assertRaises(ei.IngestError):
@@ -608,10 +661,7 @@ class Corrections(Base):
         quote = "read 42 psi after restart"
         first = self.run_check(["m"], [{"id": "C", "statement": "s", "citations": [citation("mixed", self.sha, 2, quote)]}],
                                corrections=[self.correction()], out="first")
-        binding = self.only_citation(first)["passage"]["passage_binding_sha256"]
-        rv = {"support": "supported", "reviewer": "R", "bound_to": {
-            "statement_sha256": sha("s"), "quote_sha256": sha(quote), "source_sha256": self.sha, "page": 2,
-            "passage_sha256": binding}}
+        rv = bound_review("supported", self.only_citation(first))
         ok = self.run_check(["m"], [{"id": "C", "statement": "s", "citations": [citation("mixed", self.sha, 2, quote, rv)]}],
                             corrections=[self.correction()], out="ok")
         self.assertFalse(self.only_citation(ok)["support"]["stale"])
@@ -729,14 +779,27 @@ class Transcriptions(Base):
         quote = "read 42 psi after restart"
         tr = self.transcription([{"page": 2, "text": "Pressure gauge G-3 read 42 psi after restart."}])
         first = self.check_with([{"id": "A", "statement": "s", "citations": [citation("mixed", self.sha, 2, quote)]}], [tr], out="t1")
-        binding = self.only_citation(first)["passage"]["passage_binding_sha256"]
-        rv = {"support": "supported", "reviewer": "R", "bound_to": {"statement_sha256": sha("s"), "quote_sha256": sha(quote),
-                                                                   "source_sha256": self.sha, "page": 2, "passage_sha256": binding}}
+        rv = bound_review("supported", self.only_citation(first))
         same = self.check_with([{"id": "A", "statement": "s", "citations": [citation("mixed", self.sha, 2, quote, rv)]}], [tr], out="t2")
         self.assertFalse(self.only_citation(same)["support"]["stale"])
         other = self.transcription([{"page": 2, "text": "Pressure gauge G-3 read 42 psi after restart."}], name="T2", reader="Someone Else")
         changed = self.check_with([{"id": "A", "statement": "s", "citations": [citation("mixed", self.sha, 2, quote, rv)]}], [other], out="t3")
         self.assertTrue(self.only_citation(changed)["support"]["stale"])
+
+    def test_review_of_a_transcription_passage_is_bound_to_the_transcription_file(self):
+        quote = "read 42 psi after restart"
+        page2 = {"page": 2, "text": "Pressure gauge G-3 read 42 psi after restart."}
+        tr = self.transcription([page2])
+        cite = [{"id": "A", "statement": "s", "citations": [citation("mixed", self.sha, 2, quote)]}]
+        first = self.only_citation(self.check_with(cite, [tr], out="f1"))
+        self.assertEqual(first["review_location"]["transcription_file_sha256"], first["passage"]["transcription_file_sha256"])
+        rv = bound_review("supported", first)
+        # Same reader and the same page-2 text, but the file now also reads page 1 differently.
+        other = self.transcription([page2, {"page": 1, "text": "Unrelated reading."}], name="T3")
+        c = self.only_citation(self.check_with([{"id": "A", "statement": "s", "citations": [
+            citation("mixed", self.sha, 2, quote, rv)]}], [other], out="f2"))
+        self.assertEqual(c["passage"]["passage_binding_sha256"], first["passage"]["passage_binding_sha256"])
+        self.assertEqual(c["support"]["stale_reasons"], ["location_sha256 differs from what was reviewed"])
 
     def test_invalid_transcription_files_are_refused(self):
         for kwargs, pages in (({"extraction_id": "0" * 64}, [{"page": 1, "text": "x"}]),
@@ -805,6 +868,76 @@ class ReadingComparison(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------- versions
+
+class ReviewLocation(Base):
+    """R1: a review is bound to the exact extraction, text layer, view, and character range it reviewed."""
+    TEXT = ("Witness A stated: The light was green.\n"
+            "Witness B denied this and said it was false that The light was green.\n")
+
+    def setUp(self):
+        super().setUp()
+        self.versions = dict(NO_OCR, tesseract="fake", pdftoppm="fake", ocr_language_available=True)
+        self.rec = self.ingest(MIXED, "m", doc_id="mixed", ocr_runner=fake_ocr(self.TEXT), versions=self.versions)
+        self.sha = self.rec["source"]["sha256"]
+        self.quote = "The light was green."
+
+    def check(self, folder, occurrence, rv=None, out=None):
+        return self.only_citation(self.run_check([folder], [{"id": "W", "statement": "Witness A saw a green light.",
+                                                             "citations": [citation("mixed", self.sha, 2, self.quote,
+                                                                                    rv, occurrence)]}],
+                                                 out=out or f"c{len(list(self.tmp.iterdir()))}"))
+
+    def test_location_fields_are_readable_and_the_digest_covers_them(self):
+        c = self.check("m", 1)
+        loc = c["review_location"]
+        self.assertEqual(loc["schema"], ei.REVIEW_LOCATION_SCHEMA)
+        self.assertEqual((loc["doc_id"], loc["source_sha256"], loc["extraction_id"], loc["page"]),
+                         ("mixed", self.sha, self.rec["extraction_id"], 2))
+        self.assertEqual((loc["text_layer"], loc["view"]), ("ocr", "raw"))
+        self.assertEqual((loc["char_start"], loc["char_end"]), (c["passage"]["char_start"], c["passage"]["char_end"]))
+        self.assertIsNone(loc["transcription_file_sha256"])
+        self.assertEqual(c["review_binding"]["location_sha256"], ei.sha256_text(ei.canonical_json(loc)))
+        self.assertEqual(set(c["review_binding"]), set(ei.REVIEW_BINDING_FIELDS))
+
+    def test_unchanged_review_stays_current(self):
+        rv = bound_review("supported", self.check("m", 1))
+        c = self.check("m", 1, rv)
+        self.assertFalse(c["support"]["stale"], c["support"]["stale_reasons"])
+
+    def test_review_does_not_follow_identical_words_to_another_occurrence(self):
+        first = self.check("m", 1)
+        rv = bound_review("supported", first)
+        moved = self.check("m", 2, rv)
+        self.assertEqual(moved["passage"]["passage_sha256"], first["passage"]["passage_sha256"])
+        self.assertNotEqual(moved["passage"]["char_start"], first["passage"]["char_start"])
+        self.assertTrue(moved["support"]["stale"])
+        self.assertIn("location_sha256 differs from what was reviewed", moved["support"]["stale_reasons"])
+
+    def test_review_from_another_extraction_of_the_same_pdf_is_stale(self):
+        rv = bound_review("supported", self.check("m", 1))
+        # Same PDF, same page-2 passage at the same offsets, but a different extraction (text appended).
+        self.ingest(MIXED, "m2", doc_id="mixed", ocr_runner=fake_ocr(self.TEXT + "Signed.\n"), versions=self.versions)
+        c = self.check("m2", 1, rv)
+        self.assertNotEqual(c["review_location"]["extraction_id"], self.rec["extraction_id"])
+        self.assertEqual(c["review_location"]["char_start"], c["passage"]["char_start"])
+        self.assertTrue(c["support"]["stale"])
+        self.assertEqual(c["support"]["stale_reasons"], ["location_sha256 differs from what was reviewed"])
+
+    def test_review_recorded_under_0_2_0_is_stale_and_never_upgraded(self):
+        c0 = self.check("m", 1)
+        old = bound_review("supported", c0)
+        old["bound_to"].pop("location_sha256")
+        c = self.check("m", 1, old)
+        self.assertTrue(c["support"]["stale"])
+        self.assertIn("review is not bound to location_sha256 (older record format; re-review)", c["support"]["stale_reasons"])
+
+    def test_review_of_an_unlocated_passage_is_stale(self):
+        rv = bound_review("supported", self.check("m", 1))
+        c = self.check("m", None, rv)  # ambiguous: no location chosen
+        self.assertEqual(c["passage"]["status"], "ambiguous")
+        self.assertIsNone(c["review_binding"])
+        self.assertIn("no located passage on the cited page to bind the review to", c["support"]["stale_reasons"])
+
 
 class ChangedSourceVersion(Base):
     def setUp(self):
