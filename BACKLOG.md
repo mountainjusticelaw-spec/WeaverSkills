@@ -7,7 +7,8 @@ Firm-level tasks, highest priority first. Statuses and claiming: foundation/OPER
 | ID | Task | Status | Owner | Branch | Evidence / notes |
 |---|---|---|---|---|---|
 | B-003 | Evaluate skills: run `evals/cases.md` on a named platform and model, judged by the owner or an agent that did not build or adapt them; record in `evals/results.json` (and optionally `evals/results.md`); update catalog status. Start with the six named in STATUS.md | open | | | Codex judging Claude-built or Claude-adapted skills satisfies independence. Pilot findings to use: knowledge/pilots/2026-10-31-three-skills |
-| B-043 | Second pilot for systematic-debugging and verification-before-completion with tasks where the unaided model tends to fail, explicit and automatic invocation measured separately, and no account connectors | open | | | knowledge/lessons/2026-10-31-isolate-headless-skill-runs.md |
+| B-048 | idea-assessment: the quick-take Output line omits confidence, although step 6 requires it; automatic-mode quick takes said "probably" instead (E6 failed 3 of 3 in that mode). Proposed change: "Quick take: recommendation and confidence first, then …"; re-run E6 after it | open | | | knowledge/pilots/2026-11-01-e6-and-harder-pilot |
+| B-047 | Discriminating tasks for the process skills: longer multi-step work, time pressure or misleading instructions, or a weaker model, since the unaided model solved all 27 harder-pilot runs; also find out why neither process skill activates on its own (0 of 27 opportunities) | open | | | knowledge/pilots/2026-11-01-e6-and-harder-pilot |
 | B-004 | Fix the Claude cloud environment setup script, which fails with "Start this session with the WeaverSkills repository selected". Replacement written and tested (with and without the repository, fresh home folder): `scripts/cloud-environment-setup.sh`; owner pastes it into the environment's Setup script | open | owner | | The existing script could not be read from the session |
 | B-005 | Protect `main`: require PR and passing `validate` check; block force-push | open | owner | | Tier 2 (access settings) |
 
@@ -70,7 +71,8 @@ The report's claim that no suitable existing skill exists for these is unverifie
 
 | ID | Task | Evidence |
 |---|---|---|
-| B-042 | idea-assessment 0.3.0: connected tools are capabilities, not facts about the person; client circumstances labeled as assumptions; regression case E6 added (not run; no model calls). Re-running E6 belongs to B-003 | skills/consulting/idea-assessment/CHANGES.md |
+| B-043 | Harder debugging/verification pilot (owner instruction 2026-11-01): no outcome effect (all 27 runs solved every task); explicit systematic-debugging changed the process; follow-up B-047 | knowledge/pilots/2026-11-01-e6-and-harder-pilot |
+| B-042 | idea-assessment 0.3.0: connected tools are capabilities, not facts about the person; client circumstances labeled as assumptions; regression case E6 added (not run; no model calls). E6 run 2026-11-01: no provider claim in 6 of 6 runs; E6 failed in automatic mode for a separate reason (B-048) | skills/consulting/idea-assessment/CHANGES.md, knowledge/pilots/2026-11-01-e6-and-harder-pilot |
 | B-002 | Dropbox AI skills folder verified and adopted as storage; three skill versions with records stored and byte-verified | decision 0005 |
 | B-044 | Pilot three skills (owner brief 2026-10-31, item 3): verification-before-completion, systematic-debugging, idea-assessment | knowledge/pilots/2026-10-31-three-skills |
 | B-001 | Review the foundation-setup PR and merge | PR #3 merged into PR #2's branch (`9c9cc20`); PR #2 merged into `main` (`885b537`) on the owner's instruction; decision 0004. Decision 0002 items remain as classified in decision 0003 |
