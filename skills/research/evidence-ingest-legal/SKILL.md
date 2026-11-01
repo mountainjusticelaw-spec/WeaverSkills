@@ -1,7 +1,7 @@
 ---
 name: evidence-ingest-legal
-description: Legal-record extension for evidence-ingest. Adds Bates-number pin cites and a strict quotation gate for record citations in briefs, motions, memos, and discovery review - exact raw-text quotes only, named human support review bound to the passage, and image confirmation for OCR pages. Use after evidence-ingest has produced extraction records and a check report for discovery, exhibits, productions, or transcripts. Does not check legal authority such as cases or statutes.
-compatibility: Python 3.10+ standard library; reads evidence-ingest extraction@1 and check@1 records; no network
+description: Legal-record extension for evidence-ingest. Adds Bates-number pin cites and a strict quotation gate for record citations in briefs, motions, memos, and discovery review - exact raw-text quotes at a single location, a current recorded support review bound to the claim and passage, and image confirmation for OCR text. Use after evidence-ingest has produced extraction records and a check report for discovery, exhibits, productions, or transcripts. Does not check legal authority such as cases or statutes.
+compatibility: Python 3.10+ standard library; reads evidence-ingest extraction@1/@2 records and check@2 reports (evidence-ingest 0.2.0); no network
 ---
 
 # Evidence Ingest — Legal Records Extension
@@ -26,21 +26,22 @@ Apply the conventions legal work needs on top of the general `evidence-ingest` r
 ## Inputs required
 
 - One or more `evidence-ingest` extraction folders and the `check.json` produced from them, with the assertions file still at the path the check recorded.
-- Whether the matter uses Bates numbers, and their pattern if it is not like `ABC-000123` or `ABC000123`.
+- Whether the matter uses Bates numbers, and their prefix (for example `SYNTH`) or an explicit pattern. Without one, matches are reported only as unconfirmed candidates, because a generic pattern also matches form numbers, ZIP codes, and standards.
 
 ## Method
 
 Run from this skill folder.
 
-1. **Confirm the core run.** The check report must be current: if the assertions file changed after the check, the gate refuses; re-run `evidence-ingest` check.
-2. **Bates numbers.** `python3 -B scripts/legal_gate.py bates --extraction <folder> [--pattern '<regex>']`. Each page reports `found`, `none`, `ambiguous` (several candidates; none chosen), or `no_text`. Bates read by OCR carry a note to confirm against the image.
-3. **Gate.** `python3 -B scripts/legal_gate.py gate --check <check.json> --extraction <folder> [...] --out <new folder> [--require-bates]`. Writes `gate.json` and `gate.md`. Exit 0 when every citation is ready, 4 otherwise.
+1. **Confirm the core run.** The check report must be `check@2` and current: if the assertions file changed after the check, or a stored original no longer matches its hash, the gate refuses; re-run `evidence-ingest` check.
+2. **Bates numbers.** `python3 -B scripts/legal_gate.py bates --extraction <folder> --prefix <PREFIX> [--pattern '<regex>']`. Each page reports `found`, `none`, `ambiguous` (several candidates; none chosen), `unconfirmed_candidates` (no prefix configured), or `no_text`. Bates read by OCR carry a note to confirm against the image. Bates stamped as images on a native-text page are found only if the core's OCR supplement read them; the gate searches the primary text layer.
+3. **Gate.** `python3 -B scripts/legal_gate.py gate --check <check.json> --extraction <folder> [...] --out <new folder> [--prefix <PREFIX>] [--require-bates]` (`--require-bates` needs `--prefix` or `--pattern`). Writes `gate.json` and `gate.md`. Exit 0 when every citation is ready, 4 otherwise.
 4. **A citation is quotation-ready only when all hold:**
    - the cited source version and page exist and were extracted;
-   - the quote is an **exact** match in the **raw** text (normalized or correction-only matches are blocked: conform the quotation to the source, or quote the corrected text with the correction disclosed);
-   - a named human reviewed support, bound to the current passage hash, page, and source version, with status `supported`;
-   - for OCR pages, the review sets `verified_against_image: true`;
-   - with `--require-bates`, the page has exactly one Bates number.
+   - the quote is an **exact** match in the **raw** text at **one** location (normalized, correction-only, and ambiguous matches are blocked: conform the quotation to the source, quote the corrected text with the correction disclosed, or name the occurrence);
+   - a current `supported` review is recorded, bound to the statement, quote, passage, page, and source version;
+   - for quotes from OCR text (an OCR page or the OCR supplement of a native page), the review sets `verified_against_image: true`;
+   - no other loaded version of the document is unresolved, and the cited version is not superseded;
+   - with `--require-bates`, the page has exactly one confirmed Bates number.
 5. **Report** each citation's pin cite (`SYNTH-000002 (memo p. 2)`) and every blocking reason. Do not drop blocked citations from the report; the lawyer decides what to do with them.
 
 ## Output
@@ -52,13 +53,13 @@ Run from this skill folder.
 
 - No citation is marked ready on a normalized, corrected-only, wrong-page, or unreviewed match.
 - No Bates number is guessed when the page has none or several.
-- The report states that it covers record citations only, not legal authority.
+- The report states that it covers record citations only, not legal authority, and that readiness is not a judgment of relevance, admissibility, or document authenticity.
 
 ## Known limitations
 
-- Bates detection is a regular expression over extracted text; numbers stamped only as images on native-text pages are missed (the core does not OCR those pages).
+- Bates detection is a regular expression over the primary text layer; numbers that exist only as images on a native-text page are missed.
 - Transcript page:line pin cites are not produced in this version.
-- The gate trusts the reviewer fields in the assertions file; it does not authenticate reviewers.
+- Reviewer names and `verified_against_image` are unauthenticated entries in the assertions file; the gate reports them and does not verify who made them.
 - Evaluation status: structurally checked; script regression tests pass (see `evals/results.md`); no behavioral evaluation has been run.
 
 ## Platform notes

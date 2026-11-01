@@ -37,12 +37,30 @@ Full inspection notes: `sources/research/2026-10-31-evidence-ingest-candidates.m
 
 ## Design choices
 
-- **No fuzzy matching.** A one-word change must not match (`test_near_miss_is_not_matched`). Normalization only removes or canonicalizes characters.
+- **No fuzzy matching.** A one-word change must not match (`test_near_miss_is_not_matched`). Normalization only canonicalizes characters that do not change meaning (see `record-formats.md`).
 - **Cited page only.** A quote found on another page is reported, not substituted.
 - **Confidence never sets status.** Upstream scores are recorded with `upstream_confidence_used: false`.
-- **Write-once records.** `ingest` refuses an existing record folder; `check` refuses existing output files.
+- **Write-once records.** `ingest` refuses any existing path at `--out` (including a symlink) and builds the record in a temporary sibling folder that is renamed into place; `check` refuses existing output files and a symlinked output folder, and links each file into place without replacing anything. (0.1.0 claimed this but wrote outputs with `exist_ok` folder creation and could write through a symlinked folder.)
 - **Standard library plus pypdf.** OCR uses the system `tesseract` and `pdftoppm` as separate programs, so no OCR Python stack is required.
 
-## Not done in this slice
+## 0.2.0 repairs (from the PR #5 self-review)
 
-Audio, video, email, office formats, table structure, bounding boxes for visual highlighting, cross-page quotes, OCR on mixed text-and-image pages, and any model-driven assertion extraction.
+| Finding in 0.1.0 | Repair |
+|---|---|
+| "Support established by human review" from an unauthenticated file field, not bound to the claim | Renamed `support_recorded`; `authenticated: false`; reviews bind to statement and quote hashes as well as passage, page, and source |
+| Stored copy written then not used; record integrity checked only for page text | Exclusive write, re-hash before parsing, parse the stored copy; `extraction_id` (now covering coverage and `doc_id`) recomputed on load; stored-copy match reported |
+| Duplicate sources and assertion IDs accepted; first loaded version won | Both refused; `--current` designates the current version; unresolved versions are an open issue |
+| First occurrence of a repeated quote silently chosen | `ambiguous` until the citation names `occurrence` |
+| NFKC, quote deletion, entity and backslash decoding equated different text | Removed (see THIRD_PARTY_NOTICES.md) |
+| No processing limits | Worker process, per-page timeouts, kill and restart, recorded limits and enforcement |
+| Native-text pages with images reported complete | OCR supplement layer; `images_not_covered`; `complete` false when images are not covered |
+
+## Visual anchors (0.2.0)
+
+Built from Tesseract TSV word boxes, which the OCR step already produced. Page text is assembled from those words, so offsets map to word boxes without aligning two separately generated texts. Native-text geometry is deferred: pypdf's visitor callbacks give text-matrix positions per text run, not per character, and turning those into reliable passage boxes needs font metrics; the lighter route (pdfplumber character boxes) adds a dependency that was not justified within this increment.
+
+Research inputs named in the brief (`evidence_ingest.py.diff`, `ocr_bbox_notes.md`, a replacement `record-formats.md`, and a research report) were not available to this session: they were not among the session's attachments, the claude.ai Project, or the Dropbox AI skills folder. They were not inspected. The brief's list of their defects (corrupt diff, placeholder code, pixel/point confusion, substring alignment, column merging, no repeat handling, swallowed exceptions, geometry missing from identity, "Unchanged" placeholders) was used as a checklist of failure modes; each has a test or a design rule above.
+
+## Not done
+
+Audio, video, email, office formats, table structure, native-text word boxes, cross-page quotes, and any model-driven assertion extraction.

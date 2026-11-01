@@ -68,7 +68,7 @@
       "name": "evidence-ingest",
       "category": "research",
       "path": "skills/research/evidence-ingest",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
@@ -81,7 +81,7 @@
           "shell to run scripts"
         ],
         "optional": [
-          "tesseract 5.x with language data (OCR)",
+          "tesseract 5.x with language data (OCR and OCR word locations)",
           "pdftoppm from poppler-utils (OCR rasterization)",
           "reportlab and Pillow (regenerating test fixtures only)"
         ],
@@ -97,7 +97,8 @@
       ],
       "limitations": [
         "PDF only; quotes matched within one page",
-        "Mixed text-and-image pages are not OCR'd in auto mode (warned)",
+        "Visual anchors for OCR text only; native-text geometry deferred",
+        "Process limits, not a sandbox; reviewer entries unauthenticated",
         "Script regressions only; no behavioral evaluation"
       ],
       "updated": "2026-10-31"
@@ -106,7 +107,7 @@
       "name": "evidence-ingest-legal",
       "category": "research",
       "path": "skills/research/evidence-ingest-legal",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
@@ -115,7 +116,7 @@
       "dependencies": {
         "required": [
           "Python 3.10+ standard library",
-          "evidence-ingest extraction@1 and check@1 records"
+          "evidence-ingest 0.2.0 records (extraction@1/@2, check@2)"
         ],
         "optional": [],
         "skills": [
@@ -129,7 +130,7 @@
       ],
       "limitations": [
         "Record citations only; does not check legal authority",
-        "Bates detection is regex over extracted text",
+        "Bates detection is regex over the primary text layer; prefix required to confirm",
         "No transcript page:line cites yet"
       ],
       "updated": "2026-10-31"

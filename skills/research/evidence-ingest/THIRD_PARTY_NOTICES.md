@@ -6,13 +6,17 @@
 https://github.com/janderswag/docuchat.app at revision `f37a93ec344d93c5d456c84ad954942687779be2`
 (file SHA-256 `c8e9b8436ded3d2aa10df0595b2b8da55f42120ec00e66d1392bbbc4b20d50c4`).
 
-Kept from the original: HTML-entity decoding, dropping backslashes that escape quotes, keeping the
-hyphen when a line wraps at a hyphen, dropping quote characters, collapsing whitespace, lowercasing,
-and the map from each normalized character back to its raw index.
+Kept from the original: keeping the hyphen when a line wraps at a hyphen, collapsing whitespace,
+case folding, and the map from each normalized character back to its raw index.
 
-Changed: Unicode NFKC per character, `casefold` instead of `lower`, typographic dashes folded to `-`,
-and an optional pass that removes a line-wrap hyphen entirely. The result is labelled
-`normalized` or `normalized_dehyphenated`, never `exact`, and is never called "verified".
+Changed in 0.1.0: `casefold` instead of `lower`, typographic dashes folded to `-`, and an optional pass
+that removes a line-wrap hyphen entirely.
+
+Removed in 0.2.0 because they equate characters that carry meaning: Unicode NFKC (replaced by an
+explicit ligature table), deleting quote characters (curly quotes now fold to straight ones; quote
+marks are stripped only at the ends of the quote), HTML-entity decoding, and dropping backslashes.
+The result is labelled `normalized` or `normalized_dehyphenated`, never `exact`, and is never called
+"verified".
 
 Not used: the original module's chunk lookup, answer parsing, and its labelling of a substring match
 as a verified citation.
