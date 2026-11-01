@@ -1,0 +1,171 @@
+{
+  "schema": "evidence-ingest/assertions@1",
+  "_note": "Synthetic, fictional examples for the evidence-ingest walkthrough. Hashes refer to evals/fixtures/*.pdf.",
+  "assertions": [
+    {
+      "id": "S1",
+      "statement": "The south hatch lock is to be replaced by 30 April 2025.",
+      "extracted_by": "human",
+      "citations": [
+        {
+          "doc_id": "memo",
+          "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+          "page": 2,
+          "quote": "Replace the south hatch lock by 30 April 2025.",
+          "review": {
+            "support": "supported",
+            "reviewer": "Synthetic Reviewer",
+            "date": "2026-10-31",
+            "note": "synthetic example",
+            "bound_to": {
+              "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+              "page": 2,
+              "passage_sha256": "8e482887104aa75b10c8af0d6d351c0e542d778f989624c8404339e88d428d9a"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "statement": "The south pump was not inspected.",
+      "extracted_by": "synthetic model",
+      "confidence": 0.97,
+      "citations": [
+        {
+          "doc_id": "memo",
+          "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+          "page": 1,
+          "quote": "The south pump was not inspected because the access hatch was locked."
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "statement": "A leak was found at the north pump.",
+      "extracted_by": "synthetic model",
+      "confidence": 0.91,
+      "citations": [
+        {
+          "doc_id": "memo",
+          "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+          "page": 2,
+          "quote": "No leaks were observed at either pump.",
+          "review": {
+            "support": "contradicted",
+            "reviewer": "Synthetic Reviewer",
+            "date": "2026-10-31",
+            "note": "synthetic example",
+            "bound_to": {
+              "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+              "page": 2,
+              "passage_sha256": "4b2e89cb87493334464c6009cd5429e16129888c24f4ea2d4a06fd693f2fe7f5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "statement": "The north pump failed inspection.",
+      "extracted_by": "synthetic model",
+      "confidence": 0.99,
+      "citations": [
+        {
+          "doc_id": "memo",
+          "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+          "page": 1,
+          "quote": "The north pump failed inspection."
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "statement": "No leaks were observed.",
+      "extracted_by": "synthetic model",
+      "citations": [
+        {
+          "doc_id": "memo",
+          "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+          "page": 1,
+          "quote": "No leaks were observed at either pump."
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "statement": "The filter housing needs maintenance.",
+      "extracted_by": "human",
+      "citations": [
+        {
+          "doc_id": "memo",
+          "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+          "page": 1,
+          "quote": "filter housing showed minor corrosion that needs routine maintenance"
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "statement": "Gauge G-3 read 42 psi after restart.",
+      "extracted_by": "human",
+      "citations": [
+        {
+          "doc_id": "mixed",
+          "source_sha256": "d768c97e4a11230f2166070483439c3e9fa23a14ef13b03b5569236756d5ed6e",
+          "page": 2,
+          "quote": "Pressure gauge G-3 read 42 psi after restart.",
+          "review": {
+            "support": "supported",
+            "reviewer": "Synthetic Reviewer",
+            "date": "2026-10-31",
+            "note": "synthetic example",
+            "bound_to": {
+              "source_sha256": "d768c97e4a11230f2166070483439c3e9fa23a14ef13b03b5569236756d5ed6e",
+              "page": 2,
+              "passage_sha256": "a06254b0ae5897e97cf00e3ed360a3641c20503338450cc5a4ed4dbaf9f08aac"
+            },
+            "verified_against_image": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "statement": "Something is recorded on the third log page.",
+      "extracted_by": "synthetic model",
+      "citations": [
+        {
+          "doc_id": "mixed",
+          "source_sha256": "d768c97e4a11230f2166070483439c3e9fa23a14ef13b03b5569236756d5ed6e",
+          "page": 3,
+          "quote": "anything"
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "statement": "The south pump was inspected at 10:15.",
+      "extracted_by": "human",
+      "citations": [
+        {
+          "doc_id": "memo",
+          "source_sha256": "fc45d67d75397170cc79a93eccd2c347058eca501bc0c02f8dcbaf71e1cfe278",
+          "page": 1,
+          "quote": "The south pump was inspected at 10:15 after the hatch was opened.",
+          "review": {
+            "support": "supported",
+            "reviewer": "Synthetic Reviewer",
+            "date": "2026-10-31",
+            "note": "synthetic example",
+            "bound_to": {
+              "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+              "page": 1,
+              "passage_sha256": "8cbdd27f90c2aa439222f8a14e0cd8b76875c881cdaa98ee03758bba016f376f"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

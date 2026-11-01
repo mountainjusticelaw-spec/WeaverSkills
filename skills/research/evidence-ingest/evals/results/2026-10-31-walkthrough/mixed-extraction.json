@@ -1,0 +1,164 @@
+{
+  "schema": "evidence-ingest/extraction@1",
+  "extraction_id": "2b4ee6e07462ec71bdc72689ff64b1bbf1378438731b66e2d64c1b29b33df9f0",
+  "created_utc": "2026-11-01T00:31:04Z",
+  "extractor": {
+    "name": "evidence-ingest",
+    "version": "0.1.0",
+    "tools": {
+      "python": "3.13.18",
+      "pypdf": "6.17.0",
+      "tesseract": "tesseract 5.3.4",
+      "pdftoppm": "pdftoppm version 24.02.0",
+      "ocr_language_available": true
+    },
+    "config": {
+      "ocr_mode": "auto",
+      "ocr_lang": "eng",
+      "ocr_dpi": 300,
+      "min_native_chars": 20,
+      "pages": null
+    },
+    "ocr_available": true,
+    "ocr_unavailable_reason": null
+  },
+  "source": {
+    "doc_id": "mixed",
+    "original_name": "mixed_scan.pdf",
+    "sha256": "d768c97e4a11230f2166070483439c3e9fa23a14ef13b03b5569236756d5ed6e",
+    "size_bytes": 49030,
+    "stored_copy": "source/d768c97e4a11230f2166070483439c3e9fa23a14ef13b03b5569236756d5ed6e.pdf",
+    "stored_copy_verified": true
+  },
+  "coverage": {
+    "page_count": 3,
+    "requested_pages": [
+      1,
+      2,
+      3
+    ],
+    "requested_out_of_range": [],
+    "extracted": [
+      1,
+      2
+    ],
+    "extracted_native": [
+      1
+    ],
+    "extracted_ocr": [
+      2
+    ],
+    "empty": [
+      3
+    ],
+    "failed": [],
+    "not_extracted": [],
+    "pages_with_warnings": [
+      3
+    ],
+    "complete": true
+  },
+  "pages": [
+    {
+      "page": 1,
+      "status": "extracted",
+      "method": "native",
+      "reason": null,
+      "chars": 150,
+      "text_file": "pages/page-0001.txt",
+      "text_sha256": "07b1c2587d9398ee3f9be64a7512ba47f9604ba236b7c086e69649fd6d6725a1",
+      "images": 0,
+      "ocr_mean_confidence": null,
+      "warnings": [],
+      "segments": [
+        {
+          "id": "p1.l1",
+          "start": 0,
+          "end": 49,
+          "sha256": "9ba555858903a516d1c5ac8490999450ca69c143ed1310e6762b93fe3e6ee286"
+        },
+        {
+          "id": "p1.l2",
+          "start": 50,
+          "end": 88,
+          "sha256": "0be30a19600a9f0502e2bd13b8daebdef6fcd290aa5917eb70ddf9882647c9c3"
+        },
+        {
+          "id": "p1.l3",
+          "start": 89,
+          "end": 136,
+          "sha256": "fa93e0554c01cfbd7915df2fdcbfd7d59a0aa6d31b3327ebf60d05d291a1984e"
+        },
+        {
+          "id": "p1.l4",
+          "start": 137,
+          "end": 149,
+          "sha256": "a114c99fb50e31c9d22da112dc593d0227a74b123cd42f04d9b9031e863692e3"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "status": "extracted",
+      "method": "ocr",
+      "reason": null,
+      "chars": 161,
+      "text_file": "pages/page-0002.txt",
+      "text_sha256": "bedfbc0b327a4a649246d4157928e2acedf840ba84df10c613c1d70c0c456e03",
+      "images": 1,
+      "ocr_mean_confidence": 94.9,
+      "warnings": [],
+      "segments": [
+        {
+          "id": "p2.l1",
+          "start": 0,
+          "end": 33,
+          "sha256": "eba292d294fd77e7e157b8a22f9e287037676cf6279d1625e41b4b465eb75437"
+        },
+        {
+          "id": "p2.l2",
+          "start": 34,
+          "end": 64,
+          "sha256": "f97e3f098f638f31629fbd0111d945306e76a4f368ac854352be063e10426631"
+        },
+        {
+          "id": "p2.l3",
+          "start": 66,
+          "end": 111,
+          "sha256": "a06254b0ae5897e97cf00e3ed360a3641c20503338450cc5a4ed4dbaf9f08aac"
+        },
+        {
+          "id": "p2.l4",
+          "start": 112,
+          "end": 146,
+          "sha256": "d7aa1afcd8278a102774d6ca0820116d98f9b2796cd3e3db2a434a0fb23043be"
+        },
+        {
+          "id": "p2.l5",
+          "start": 148,
+          "end": 160,
+          "sha256": "225ed78ab066bc69f086dbc6011b2a8176b50862df10b84bb750cd603b53fb4c"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "status": "empty",
+      "method": "ocr",
+      "reason": "ocr_returned_no_text",
+      "chars": 0,
+      "text_file": "pages/page-0003.txt",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "images": 1,
+      "ocr_mean_confidence": null,
+      "warnings": [
+        "OCR found no text on this page; confirm visually that it has none"
+      ],
+      "segments": []
+    }
+  ],
+  "notes": [
+    "Raw extraction. Corrections belong in a separate corrections file and never modify pages/.",
+    "OCR mean confidence is the engine's word confidence, not a measure of correctness."
+  ]
+}

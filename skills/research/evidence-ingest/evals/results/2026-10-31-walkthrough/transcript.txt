@@ -1,0 +1,42 @@
+$ ingest memo_v1.pdf
+74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627 True [1, 2, 3]
+exit=0
+$ ingest memo_v2.pdf
+exit=0
+$ ingest mixed_scan.pdf (OCR auto)
+native [1] ocr [2] empty [3] warn [3] complete True
+$ ingest mixed_scan.pdf --ocr off
+exit=3 (3 = partial coverage)
+$ check (v1 + mixed loaded)
+S1: citation ok; passage exact; support supported
+S2: citation ok; passage exact; support unreviewed
+S3: citation ok; passage exact; support contradicted
+S4: citation ok; passage not_found; support unreviewed
+S5: citation ok; passage not_found; support unreviewed
+S6: citation ok; passage normalized_dehyphenated; support unreviewed
+S7: citation ok; passage exact; support supported
+S8: citation page_empty; passage not_checked; support unreviewed
+S9: citation source_version_mismatch; passage not_checked; support supported (stale)
+exit=4
+$ check (v1 + v2 + mixed loaded)
+S9: citation ok; passage exact; support supported (stale)
+$ legal gate
+S1#1 SYNTH-000002 (memo p. 2): ready
+S2#1 SYNTH-000001 (memo p. 1): blocked: support not established by review: unreviewed
+S3#1 SYNTH-000002 (memo p. 2): blocked: support not established by review: contradicted
+S4#1 SYNTH-000001 (memo p. 1): blocked: quotation not located on the cited page: not_found; support not established by review: unreviewed
+S5#1 SYNTH-000001 (memo p. 1): blocked: quotation not located on the cited page: not_found; support not established by review: unreviewed
+S6#1 SYNTH-000001 (memo p. 1): blocked: quotation differs from the source text (spacing, case, quote marks, ligatures, or hyphenation); conform the quotation to the source wording; support not established by review: unreviewed
+S7#1 SYNTH-000102 (mixed p. 2): ready
+S8#1 mixed p. 3: blocked: source or page not usable: page_empty; quotation not located on the cited page: not_checked; support not established by review: unreviewed; no single Bates number on the cited page (none)
+S9#1 memo p. 1: blocked: source or page not usable: source_version_mismatch; quotation not located on the cited page: not_checked; support review is stale: reviewed passage, page, or source version differs from the current match; no single Bates number on the cited page (unknown page)
+exit=4
+$ passage
+memo sha256 74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627 page 2 method native chars 112-150 segments ['p2.l3', 'p2.l4']
+SYNTHETIC TEST RECORD - FICTIONAL - NOT REAL DATA
+Follow-up actions
+1. Replace the south hatch lock by 30 April [[2025.
+2. Schedule a re-inspection of t]]he south pump.
+No leaks were observed at either pump.
+SYNTH-000002
+

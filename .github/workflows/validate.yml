@@ -22,3 +22,57 @@ jobs:
         run: python3 -m unittest discover -s scripts -p "test_*.py" -v
       - name: Validate repository
         run: python3 scripts/validate.py
+
+  # Deterministic package tests: no OCR tools installed, so OCR-dependent tests skip
+  # (and say so). Uses a virtual environment so nothing is installed system-wide.
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolated environment for evidence-ingest
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install -r skills/research/evidence-ingest/scripts/requirements.txt
+      - name: evidence-ingest tests (no OCR)
+        working-directory: skills/research/evidence-ingest
+        run: |
+          if command -v tesseract >/dev/null || command -v pdftoppm >/dev/null; then
+            echo "note: OCR tools present on the runner; OCR tests will run here too"
+          fi
+          "$RUNNER_TEMP/venv/bin/python" -B -m unittest discover -s tests -v
+      - name: evidence-ingest-legal tests (no OCR)
+        working-directory: skills/research/evidence-ingest-legal
+        run: '"$RUNNER_TEMP/venv/bin/python" -B -m unittest discover -s tests -v'
+
+  # The same tests with tesseract and poppler installed. REQUIRE_OCR=1 turns any OCR
+  # skip into a failure, so this job proves the OCR and visual-anchor paths ran.
+  packages-ocr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: OCR tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng poppler-utils
+          tesseract --version
+          pdftoppm -v
+      - name: Isolated environment for evidence-ingest
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install -r skills/research/evidence-ingest/scripts/requirements.txt
+      - name: evidence-ingest tests (OCR required)
+        working-directory: skills/research/evidence-ingest
+        env:
+          REQUIRE_OCR: "1"
+        run: '"$RUNNER_TEMP/venv/bin/python" -B -m unittest discover -s tests -v'
+      - name: evidence-ingest-legal tests (OCR required)
+        working-directory: skills/research/evidence-ingest-legal
+        env:
+          REQUIRE_OCR: "1"
+        run: '"$RUNNER_TEMP/venv/bin/python" -B -m unittest discover -s tests -v'

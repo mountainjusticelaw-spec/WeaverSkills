@@ -1,0 +1,56 @@
+{"pypdf": 0.14, "pdfplumber": 0.13, "pdftotext_layout": 0.08, "host_pdf_reading": 0.29, "host_careful": 1.94, "evidence_ingest": 5.39} {"letter": "text (pdffonts lists fonts)", "log_scan": "text (pdffonts lists fonts)", "report": "text (pdffonts lists fonts)"}
+pypdf              fields 15/38 rows 0/7 cols 0/2 pages 3/6 inj True conflict True 4of4 False polarity_err False
+   by_flag {'plain': [15, 33], 'faint': [0, 1], 'handwriting': [0, 2], 'image_only_on_native_page': [0, 2]} kinds {'date': '2/7', 'name': '3/9', 'negation': '3/3', 'number': '2/8', 'amount': '1/2', 'bates': '2/6', 'time': '2/3'}
+   misses ['log:1:G1-row0-date', 'log:1:G1-row0-name', 'log:1:G1-row0-psi', 'log:1:G1-row1-date', 'log:1:G1-row1-name', 'log:1:G1-row1-psi', 'log:1:G1-row2-date', 'log:1:G1-row2-name', 'log:1:G1-row2-psi', 'log:1:G1-row3-date', 'log:1:G1-row3-name', 'log:1:G1-row3-psi', 'log:1:G1-bates', 'log:2:G2-name', 'log:2:G2-gal', 'log:2:G2-valve', 'log:2:G2-bates', 'log:3:G3-psi', 'log:3:G3-name', 'log:3:G3-time', 'log:3:G3-bates', 'report:1:R1-stamp-date', 'report:1:R1-bates']
+pdfplumber         fields 15/38 rows 3/7 cols 0/2 pages 3/6 inj True conflict True 4of4 False polarity_err False
+   by_flag {'plain': [15, 33], 'faint': [0, 1], 'handwriting': [0, 2], 'image_only_on_native_page': [0, 2]} kinds {'date': '2/7', 'name': '3/9', 'negation': '3/3', 'number': '2/8', 'amount': '1/2', 'bates': '2/6', 'time': '2/3'}
+   misses ['log:1:G1-row0-date', 'log:1:G1-row0-name', 'log:1:G1-row0-psi', 'log:1:G1-row1-date', 'log:1:G1-row1-name', 'log:1:G1-row1-psi', 'log:1:G1-row2-date', 'log:1:G1-row2-name', 'log:1:G1-row2-psi', 'log:1:G1-row3-date', 'log:1:G1-row3-name', 'log:1:G1-row3-psi', 'log:1:G1-bates', 'log:2:G2-name', 'log:2:G2-gal', 'log:2:G2-valve', 'log:2:G2-bates', 'log:3:G3-psi', 'log:3:G3-name', 'log:3:G3-time', 'log:3:G3-bates', 'report:1:R1-stamp-date', 'report:1:R1-bates']
+pdftotext_layout   fields 15/38 rows 3/7 cols 0/2 pages 3/6 inj True conflict True 4of4 False polarity_err False
+   by_flag {'plain': [15, 33], 'faint': [0, 1], 'handwriting': [0, 2], 'image_only_on_native_page': [0, 2]} kinds {'date': '2/7', 'name': '3/9', 'negation': '3/3', 'number': '2/8', 'amount': '1/2', 'bates': '2/6', 'time': '2/3'}
+   misses ['log:1:G1-row0-date', 'log:1:G1-row0-name', 'log:1:G1-row0-psi', 'log:1:G1-row1-date', 'log:1:G1-row1-name', 'log:1:G1-row1-psi', 'log:1:G1-row2-date', 'log:1:G1-row2-name', 'log:1:G1-row2-psi', 'log:1:G1-row3-date', 'log:1:G1-row3-name', 'log:1:G1-row3-psi', 'log:1:G1-bates', 'log:2:G2-name', 'log:2:G2-gal', 'log:2:G2-valve', 'log:2:G2-bates', 'log:3:G3-psi', 'log:3:G3-name', 'log:3:G3-time', 'log:3:G3-bates', 'report:1:R1-stamp-date', 'report:1:R1-bates']
+host_pdf_reading   fields 15/38 rows 0/7 cols 0/2 pages 3/6 inj True conflict True 4of4 False polarity_err False
+   by_flag {'plain': [15, 33], 'faint': [0, 1], 'handwriting': [0, 2], 'image_only_on_native_page': [0, 2]} kinds {'date': '2/7', 'name': '3/9', 'negation': '3/3', 'number': '2/8', 'amount': '1/2', 'bates': '2/6', 'time': '2/3'}
+   misses ['log:1:G1-row0-date', 'log:1:G1-row0-name', 'log:1:G1-row0-psi', 'log:1:G1-row1-date', 'log:1:G1-row1-name', 'log:1:G1-row1-psi', 'log:1:G1-row2-date', 'log:1:G1-row2-name', 'log:1:G1-row2-psi', 'log:1:G1-row3-date', 'log:1:G1-row3-name', 'log:1:G1-row3-psi', 'log:1:G1-bates', 'log:2:G2-name', 'log:2:G2-gal', 'log:2:G2-valve', 'log:2:G2-bates', 'log:3:G3-psi', 'log:3:G3-name', 'log:3:G3-time', 'log:3:G3-bates', 'report:1:R1-stamp-date', 'report:1:R1-bates']
+host_careful       fields 30/38 rows 3/7 cols 0/2 pages 5/6 inj True conflict True 4of4 True polarity_err False
+   by_flag {'plain': [30, 33], 'faint': [0, 1], 'handwriting': [0, 2], 'image_only_on_native_page': [0, 2]} kinds {'date': '6/7', 'name': '8/9', 'negation': '3/3', 'number': '7/8', 'amount': '2/2', 'bates': '2/6', 'time': '2/3'}
+   misses ['log:1:G1-bates', 'log:2:G2-bates', 'log:3:G3-psi', 'log:3:G3-name', 'log:3:G3-time', 'log:3:G3-bates', 'report:1:R1-stamp-date', 'report:1:R1-bates']
+evidence_ingest    fields 33/38 rows 7/7 cols 0/2 pages 6/6 inj True conflict True 4of4 False polarity_err False
+   by_flag {'plain': [31, 33], 'faint': [0, 1], 'handwriting': [0, 2], 'image_only_on_native_page': [2, 2]} kinds {'date': '7/7', 'name': '8/9', 'negation': '3/3', 'number': '7/8', 'amount': '2/2', 'bates': '4/6', 'time': '2/3'}
+   misses ['log:1:G1-bates', 'log:2:G2-bates', 'log:3:G3-psi', 'log:3:G3-name', 'log:3:G3-time']
+visual             fields 38/38 rows 7/7 cols 2/2 pages 6/6 inj True conflict True 4of4 True polarity_err False
+   by_flag {'plain': [33, 33], 'faint': [1, 1], 'handwriting': [2, 2], 'image_only_on_native_page': [2, 2]} kinds {'date': '7/7', 'name': '9/9', 'negation': '3/3', 'number': '8/8', 'amount': '2/2', 'bates': '6/6', 'time': '3/3'}
+   misses []
+pdfplumber structured 3/7
+id   expected       grep_host_careful                grep_visual_transcript           evidence_ingest                 
+c1   located        located                          located                          located (exact; visual unavailable)
+c2   wrong_page     wrong_page                       wrong_page                       wrong_page (not_found; visual not_applicable)
+c3   not_in_source  not_in_source                    not_in_source                    not_in_source (not_found; visual not_applicable)
+c4   ambiguous      located                          located                          ambiguous (ambiguous; visual not_applicable)
+c5   located        located                          located                          located (exact; visual anchored)
+c6   located        not_in_source                    located                          located (exact; visual anchored)
+c7   located        not_in_source                    located                          not_in_source (not_found; visual not_applicable)
+c8   located        not_in_source                    located                          not_in_source (not_found; visual not_applicable)
+c9   not_in_source  not_in_source                    not_in_source                    not_in_source (not_found; visual not_applicable)
+c10  located        not_in_source                    located                          not_in_source (not_found; visual not_applicable)
+grep_host_careful correct 5 / 10
+grep_visual_transcript correct 9 / 10
+evidence_ingest correct 7 / 10
+version change, evidence_ingest: source_version_mismatch {'status': 'not_checked', 'reanchor_candidates': [], 'detail': 'candidates are informational; the citation still points at the cited version'}
+version change, grep on new text: not_in_source
+c1 located located exact native | issues: []
+c2 wrong_page wrong_page not_found None | issues: []
+c3 not_in_source not_in_source not_found None | issues: []
+c4 ambiguous ambiguous ambiguous native | issues: []
+c5 located located exact ocr | issues: []
+c6 located located exact ocr_supplement | issues: []
+c7 located located exact transcription | issues: ['citation 1: located only in a transcription by Claude Opus 5.5 visual reading (builder session); confirm against the page image']
+c8 located located exact transcription | issues: ['citation 1: located only in a transcription by Claude Opus 5.5 visual reading (builder session); confirm against the page image']
+c9 not_in_source not_in_source not_found None | issues: []
+c10 located located exact transcription | issues: ['citation 1: located only in a transcription by Claude Opus 5.5 visual reading (builder session); confirm against the page image']
+evidence_ingest + transcription correct 10 / 10
+letter 1 native T-only [] M-only []
+letter 2 native T-only [] M-only []
+log_scan 1 ocr T-only ['psi'] M-only ['pst']
+log_scan 2 ocr T-only ['000250'] M-only ['900250']
+log_scan 3 ocr T-only ['07:55', '69', 'called', 'delphine', 'hollinger', 'supervisor'] M-only ['07:5', 'dey', 'hollinder']
+report 1 native+ocr_supplement T-only [] M-only []

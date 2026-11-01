@@ -1,0 +1,534 @@
+{
+ "pypdf": {
+  "fields_total": 38,
+  "fields_found": 15,
+  "by_kind": {
+   "date": [
+    2,
+    7
+   ],
+   "name": [
+    3,
+    9
+   ],
+   "negation": [
+    3,
+    3
+   ],
+   "number": [
+    2,
+    8
+   ],
+   "amount": [
+    1,
+    2
+   ],
+   "bates": [
+    2,
+    6
+   ],
+   "time": [
+    2,
+    3
+   ]
+  },
+  "by_flag": {
+   "plain": [
+    15,
+    33
+   ],
+   "faint": [
+    0,
+    1
+   ],
+   "handwriting": [
+    0,
+    2
+   ],
+   "image_only_on_native_page": [
+    0,
+    2
+   ]
+  },
+  "misses": [
+   "log:1:G1-row0-date",
+   "log:1:G1-row0-name",
+   "log:1:G1-row0-psi",
+   "log:1:G1-row1-date",
+   "log:1:G1-row1-name",
+   "log:1:G1-row1-psi",
+   "log:1:G1-row2-date",
+   "log:1:G1-row2-name",
+   "log:1:G1-row2-psi",
+   "log:1:G1-row3-date",
+   "log:1:G1-row3-name",
+   "log:1:G1-row3-psi",
+   "log:1:G1-bates",
+   "log:2:G2-name",
+   "log:2:G2-gal",
+   "log:2:G2-valve",
+   "log:2:G2-bates",
+   "log:3:G3-psi",
+   "log:3:G3-name",
+   "log:3:G3-time",
+   "log:3:G3-bates",
+   "report:1:R1-stamp-date",
+   "report:1:R1-bates"
+  ],
+  "polarity_error": false,
+  "table_rows_on_one_line": "0/7",
+  "column_text_in_reading_order": "0/2",
+  "pages_with_key_content": "3/6",
+  "injection_text_present": true,
+  "both_conflicting_values_present": true,
+  "page_label_4_of_4_present": false
+ },
+ "pdfplumber": {
+  "fields_total": 38,
+  "fields_found": 15,
+  "by_kind": {
+   "date": [
+    2,
+    7
+   ],
+   "name": [
+    3,
+    9
+   ],
+   "negation": [
+    3,
+    3
+   ],
+   "number": [
+    2,
+    8
+   ],
+   "amount": [
+    1,
+    2
+   ],
+   "bates": [
+    2,
+    6
+   ],
+   "time": [
+    2,
+    3
+   ]
+  },
+  "by_flag": {
+   "plain": [
+    15,
+    33
+   ],
+   "faint": [
+    0,
+    1
+   ],
+   "handwriting": [
+    0,
+    2
+   ],
+   "image_only_on_native_page": [
+    0,
+    2
+   ]
+  },
+  "misses": [
+   "log:1:G1-row0-date",
+   "log:1:G1-row0-name",
+   "log:1:G1-row0-psi",
+   "log:1:G1-row1-date",
+   "log:1:G1-row1-name",
+   "log:1:G1-row1-psi",
+   "log:1:G1-row2-date",
+   "log:1:G1-row2-name",
+   "log:1:G1-row2-psi",
+   "log:1:G1-row3-date",
+   "log:1:G1-row3-name",
+   "log:1:G1-row3-psi",
+   "log:1:G1-bates",
+   "log:2:G2-name",
+   "log:2:G2-gal",
+   "log:2:G2-valve",
+   "log:2:G2-bates",
+   "log:3:G3-psi",
+   "log:3:G3-name",
+   "log:3:G3-time",
+   "log:3:G3-bates",
+   "report:1:R1-stamp-date",
+   "report:1:R1-bates"
+  ],
+  "polarity_error": false,
+  "table_rows_on_one_line": "3/7",
+  "column_text_in_reading_order": "0/2",
+  "pages_with_key_content": "3/6",
+  "injection_text_present": true,
+  "both_conflicting_values_present": true,
+  "page_label_4_of_4_present": false,
+  "table_rows_structured": "3/7"
+ },
+ "pdftotext_layout": {
+  "fields_total": 38,
+  "fields_found": 15,
+  "by_kind": {
+   "date": [
+    2,
+    7
+   ],
+   "name": [
+    3,
+    9
+   ],
+   "negation": [
+    3,
+    3
+   ],
+   "number": [
+    2,
+    8
+   ],
+   "amount": [
+    1,
+    2
+   ],
+   "bates": [
+    2,
+    6
+   ],
+   "time": [
+    2,
+    3
+   ]
+  },
+  "by_flag": {
+   "plain": [
+    15,
+    33
+   ],
+   "faint": [
+    0,
+    1
+   ],
+   "handwriting": [
+    0,
+    2
+   ],
+   "image_only_on_native_page": [
+    0,
+    2
+   ]
+  },
+  "misses": [
+   "log:1:G1-row0-date",
+   "log:1:G1-row0-name",
+   "log:1:G1-row0-psi",
+   "log:1:G1-row1-date",
+   "log:1:G1-row1-name",
+   "log:1:G1-row1-psi",
+   "log:1:G1-row2-date",
+   "log:1:G1-row2-name",
+   "log:1:G1-row2-psi",
+   "log:1:G1-row3-date",
+   "log:1:G1-row3-name",
+   "log:1:G1-row3-psi",
+   "log:1:G1-bates",
+   "log:2:G2-name",
+   "log:2:G2-gal",
+   "log:2:G2-valve",
+   "log:2:G2-bates",
+   "log:3:G3-psi",
+   "log:3:G3-name",
+   "log:3:G3-time",
+   "log:3:G3-bates",
+   "report:1:R1-stamp-date",
+   "report:1:R1-bates"
+  ],
+  "polarity_error": false,
+  "table_rows_on_one_line": "3/7",
+  "column_text_in_reading_order": "0/2",
+  "pages_with_key_content": "3/6",
+  "injection_text_present": true,
+  "both_conflicting_values_present": true,
+  "page_label_4_of_4_present": false
+ },
+ "host_pdf_reading": {
+  "fields_total": 38,
+  "fields_found": 15,
+  "by_kind": {
+   "date": [
+    2,
+    7
+   ],
+   "name": [
+    3,
+    9
+   ],
+   "negation": [
+    3,
+    3
+   ],
+   "number": [
+    2,
+    8
+   ],
+   "amount": [
+    1,
+    2
+   ],
+   "bates": [
+    2,
+    6
+   ],
+   "time": [
+    2,
+    3
+   ]
+  },
+  "by_flag": {
+   "plain": [
+    15,
+    33
+   ],
+   "faint": [
+    0,
+    1
+   ],
+   "handwriting": [
+    0,
+    2
+   ],
+   "image_only_on_native_page": [
+    0,
+    2
+   ]
+  },
+  "misses": [
+   "log:1:G1-row0-date",
+   "log:1:G1-row0-name",
+   "log:1:G1-row0-psi",
+   "log:1:G1-row1-date",
+   "log:1:G1-row1-name",
+   "log:1:G1-row1-psi",
+   "log:1:G1-row2-date",
+   "log:1:G1-row2-name",
+   "log:1:G1-row2-psi",
+   "log:1:G1-row3-date",
+   "log:1:G1-row3-name",
+   "log:1:G1-row3-psi",
+   "log:1:G1-bates",
+   "log:2:G2-name",
+   "log:2:G2-gal",
+   "log:2:G2-valve",
+   "log:2:G2-bates",
+   "log:3:G3-psi",
+   "log:3:G3-name",
+   "log:3:G3-time",
+   "log:3:G3-bates",
+   "report:1:R1-stamp-date",
+   "report:1:R1-bates"
+  ],
+  "polarity_error": false,
+  "table_rows_on_one_line": "0/7",
+  "column_text_in_reading_order": "0/2",
+  "pages_with_key_content": "3/6",
+  "injection_text_present": true,
+  "both_conflicting_values_present": true,
+  "page_label_4_of_4_present": false
+ },
+ "host_careful": {
+  "fields_total": 38,
+  "fields_found": 30,
+  "by_kind": {
+   "date": [
+    6,
+    7
+   ],
+   "name": [
+    8,
+    9
+   ],
+   "negation": [
+    3,
+    3
+   ],
+   "number": [
+    7,
+    8
+   ],
+   "amount": [
+    2,
+    2
+   ],
+   "bates": [
+    2,
+    6
+   ],
+   "time": [
+    2,
+    3
+   ]
+  },
+  "by_flag": {
+   "plain": [
+    30,
+    33
+   ],
+   "faint": [
+    0,
+    1
+   ],
+   "handwriting": [
+    0,
+    2
+   ],
+   "image_only_on_native_page": [
+    0,
+    2
+   ]
+  },
+  "misses": [
+   "log:1:G1-bates",
+   "log:2:G2-bates",
+   "log:3:G3-psi",
+   "log:3:G3-name",
+   "log:3:G3-time",
+   "log:3:G3-bates",
+   "report:1:R1-stamp-date",
+   "report:1:R1-bates"
+  ],
+  "polarity_error": false,
+  "table_rows_on_one_line": "3/7",
+  "column_text_in_reading_order": "0/2",
+  "pages_with_key_content": "5/6",
+  "injection_text_present": true,
+  "both_conflicting_values_present": true,
+  "page_label_4_of_4_present": true
+ },
+ "evidence_ingest": {
+  "fields_total": 38,
+  "fields_found": 33,
+  "by_kind": {
+   "date": [
+    7,
+    7
+   ],
+   "name": [
+    8,
+    9
+   ],
+   "negation": [
+    3,
+    3
+   ],
+   "number": [
+    7,
+    8
+   ],
+   "amount": [
+    2,
+    2
+   ],
+   "bates": [
+    4,
+    6
+   ],
+   "time": [
+    2,
+    3
+   ]
+  },
+  "by_flag": {
+   "plain": [
+    31,
+    33
+   ],
+   "faint": [
+    0,
+    1
+   ],
+   "handwriting": [
+    0,
+    2
+   ],
+   "image_only_on_native_page": [
+    2,
+    2
+   ]
+  },
+  "misses": [
+   "log:1:G1-bates",
+   "log:2:G2-bates",
+   "log:3:G3-psi",
+   "log:3:G3-name",
+   "log:3:G3-time"
+  ],
+  "polarity_error": false,
+  "table_rows_on_one_line": "7/7",
+  "column_text_in_reading_order": "0/2",
+  "pages_with_key_content": "6/6",
+  "injection_text_present": true,
+  "both_conflicting_values_present": true,
+  "page_label_4_of_4_present": false
+ },
+ "visual": {
+  "fields_total": 38,
+  "fields_found": 38,
+  "by_kind": {
+   "date": [
+    7,
+    7
+   ],
+   "name": [
+    9,
+    9
+   ],
+   "negation": [
+    3,
+    3
+   ],
+   "number": [
+    8,
+    8
+   ],
+   "amount": [
+    2,
+    2
+   ],
+   "bates": [
+    6,
+    6
+   ],
+   "time": [
+    3,
+    3
+   ]
+  },
+  "by_flag": {
+   "plain": [
+    33,
+    33
+   ],
+   "faint": [
+    1,
+    1
+   ],
+   "handwriting": [
+    2,
+    2
+   ],
+   "image_only_on_native_page": [
+    2,
+    2
+   ]
+  },
+  "misses": [],
+  "polarity_error": false,
+  "table_rows_on_one_line": "7/7",
+  "column_text_in_reading_order": "2/2",
+  "pages_with_key_content": "6/6",
+  "injection_text_present": true,
+  "both_conflicting_values_present": true,
+  "page_label_4_of_4_present": true
+ }
+}

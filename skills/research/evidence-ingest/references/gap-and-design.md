@@ -1,0 +1,72 @@
+# Gap and design record
+
+Load this file when changing the method or scripts. It records why the package works the way it does. Dated 2026-10-31.
+
+## Demonstrated gap
+
+Before this package, WeaverSkills had no document-ingestion capability (no skill, script, engagement, or candidate on `main` at `885b53747992622e32a119d3c7fe58d9487e7ed8` or on the three other remote branches). The general PDF-reading guidance available to agents decides "scanned or not" for a whole document and then concatenates per-page text.
+
+Probe (test `BaselineGap` in `tests/test_evidence_ingest.py`) on `evals/fixtures/mixed_scan.pdf`, a three-page synthetic file whose page 1 has a text layer, page 2 is a scanned image, and page 3 is an image with no text:
+
+- `pdffonts` lists embedded fonts, so the document is treated as text-based.
+- Concatenating `extract_text()` over all pages returns only page 1. The scanned page's sentence ("Pressure gauge G-3 read 42 psi after restart.") is absent, and nothing records that pages 2 and 3 produced no text.
+- A citation to page 2 is then indistinguishable from a fabricated one, and there is no hash, page offset, or extraction version to tie any quote to.
+
+The gap: no page-accounted, hash-anchored extraction record, so silent page loss and unverifiable citations are possible.
+
+## What this package adds
+
+1. Original bytes preserved (read-only copy named by SHA-256) before parsing.
+2. One record per page, always: `extracted`, `empty`, `failed`, or `not_extracted` with a reason. OCR only where native text is unusable, and only if the tools exist; otherwise the precise missing prerequisite is recorded.
+3. Tool versions and configuration in the record and in the extraction ID.
+4. Line segments with offsets and hashes so passages are addressable.
+5. Three separate citation results: existence, passage match, factual support. Support only from a named human review bound to a passage hash.
+6. Corrections as a separate layer that must quote the raw text.
+7. Source-version awareness: citations pin a source hash; new versions are new records; old reviews go stale.
+
+## Candidate comparison (inspected 2026-10-31)
+
+Full inspection notes: `sources/research/2026-10-31-evidence-ingest-candidates.md` in the WeaverSkills repository.
+
+| Candidate | Revision | License | Relevant part | Decision |
+|---|---|---|---|---|
+| contextgem | `c4810412cdb6648c38d114d152711a18a989c7ea` | Apache-2.0 | LLM selects paragraph or sentence IDs; extracted item text is the source unit's raw text | Pattern adopted (citations point at source units; passage text comes from the record). Library not used: needs LLM calls (litellm, openai) and network |
+| exculpata | `bd9fb6156fce7dfd571699cc1d848501a35476df` | Apache-2.0 | Per-page pypdf extraction with image-coverage evidence; `needs_ocr` state; references carry source version and excerpt digest; assertion review status separate from support | Patterns adopted. Code not reused: tightly coupled to a FastAPI workbench and store |
+| docuchat.app | `f37a93ec344d93c5d456c84ad954942687779be2` | MIT | `pipeline/verifier.py` mechanical substring check with a normalized-to-raw offset map | Normalizer adapted (see THIRD_PARTY_NOTICES.md). Its "verified" label for a substring match is not adopted |
+| CiteOrDie | `09be59a56666ea52bb7a6570617df36f3cbaf45c` | MIT | Four-step matcher: exact, similarity ≥0.85, substring, keyword overlap ≥0.70 | Rejected as a pattern: similarity and keyword fallbacks can bind a claim to text that does not say it. Kept as a counter-example |
+
+## Design choices
+
+- **No fuzzy matching.** A one-word change must not match (`test_near_miss_is_not_matched`). Normalization only canonicalizes characters that do not change meaning (see `record-formats.md`).
+- **Cited page only.** A quote found on another page is reported, not substituted.
+- **Confidence never sets status.** Upstream scores are recorded with `upstream_confidence_used: false`.
+- **Write-once records.** `ingest` refuses any existing path at `--out` (including a symlink) and builds the record in a temporary sibling folder that is renamed into place; `check` refuses existing output files and a symlinked output folder, and links each file into place without replacing anything. (0.1.0 claimed this but wrote outputs with `exist_ok` folder creation and could write through a symlinked folder.)
+- **Standard library plus pypdf.** OCR uses the system `tesseract` and `pdftoppm` as separate programs, so no OCR Python stack is required.
+
+## 0.2.0 repairs (from the PR #5 self-review)
+
+| Finding in 0.1.0 | Repair |
+|---|---|
+| "Support established by human review" from an unauthenticated file field, not bound to the claim | Renamed `support_recorded`; `authenticated: false`; reviews bind to statement and quote hashes as well as passage, page, and source |
+| Stored copy written then not used; record integrity checked only for page text | Exclusive write, re-hash before parsing, parse the stored copy; `extraction_id` (now covering coverage and `doc_id`) recomputed on load; stored-copy match reported |
+| Duplicate sources and assertion IDs accepted; first loaded version won | Both refused; `--current` designates the current version; unresolved versions are an open issue |
+| First occurrence of a repeated quote silently chosen | `ambiguous` until the citation names `occurrence` |
+| NFKC, quote deletion, entity and backslash decoding equated different text | Removed (see THIRD_PARTY_NOTICES.md) |
+| No processing limits | Worker process, per-page timeouts, kill and restart, recorded limits and enforcement |
+| Native-text pages with images reported complete | OCR supplement layer; `images_not_covered`; `complete` false when images are not covered |
+
+## Visual anchors (0.2.0)
+
+Built from Tesseract TSV word boxes, which the OCR step already produced. Page text is assembled from those words, so offsets map to word boxes without aligning two separately generated texts. Native-text geometry is deferred: pypdf's visitor callbacks give text-matrix positions per text run, not per character, and turning those into reliable passage boxes needs font metrics; the lighter route (pdfplumber character boxes) adds a dependency that was not justified within this increment.
+
+Research inputs named in the brief (`evidence_ingest.py.diff`, `ocr_bbox_notes.md`, a replacement `record-formats.md`, and a research report) were not available to this session: they were not among the session's attachments, the claude.ai Project, or the Dropbox AI skills folder. They were not inspected. The brief's list of their defects (corrupt diff, placeholder code, pixel/point confusion, substring alignment, column merging, no repeat handling, swallowed exceptions, geometry missing from identity, "Unchanged" placeholders) was used as a checklist of failure modes; each has a test or a design rule above.
+
+## Baseline comparison and transcriptions (0.2.0)
+
+Measured against the host's PDF reading on a blind synthetic matter (`sources/research/2026-10-31-evidence-ingest-baseline/README.md`): the model's visual reading of rendered pages was the most accurate extractor (38/38 key facts; Tesseract-based routes 30–33/38, with a silently dropped faint line, garbled handwriting, and a misread Bates number). evidence-ingest's measured value was in coverage (no silent loss of scanned pages or stamps on native pages), table-line preservation, and the evidence layer (ambiguity, version change, hashes, locations), not in recognition. Decision: keep visual reading as the primary reader for hard pages and record it (`transcriptions@1`) instead of forcing all text through Tesseract; compare readings and list disagreements on names and numbers. Citation checks rose from 7/10 to 10/10 on that matter. No new skill.
+
+Bounds and corrections (pre-merge review, 2026-10-31): those figures come from one visual reading of one six-page synthetic matter, scored by the builder; the complete host workflows (Claude's pdf-reading skill when its rasterize step is followed, and the ChatGPT PDF workflow, which prefers rendered-page review) include visual reading, so evidence-ingest did not out-read them; its contribution relative to those workflows is the record and the checks. Citation classification measures location and ambiguity handling only, not whether a claim is true or a review authentic. The original name-and-number set comparison was replaced by word counts plus critical-word order after deterministic cases showed it missed negations, repeats, omissions, and swaps. Details: section 7 of the baseline record.
+
+## Not done
+
+Audio, video, email, office formats, table structure, native-text word boxes, cross-page quotes, and any model-driven assertion extraction.
