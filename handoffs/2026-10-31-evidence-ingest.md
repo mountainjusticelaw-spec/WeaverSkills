@@ -1,8 +1,8 @@
-# Handoff — evidence-ingest 0.2.0: pre-merge review state
+# Handoff — evidence-ingest 0.2.0 (completed: PR #5 merged)
 
-- **Status:** open
-- **From → to:** Claude cloud session → owner (PR #5 merge decision), then Codex (B-050 independent evaluation)
-- **Date:** 2026-10-31 (pre-merge review update; earlier versions of this handoff are in git history at `44b12de` and `7d660fa`)
+- **Status:** closed — 2026-11-01, Claude: PR #5 merged into `main` at `0f249e539273e2a2b5ae86d1769977bfa7f773bd`. The remaining work, independent behavioral evaluation, is BACKLOG B-050, whose row carries its scope; no separate handoff is open for it.
+- **From → to:** Claude cloud session → owner (merged PR #5; installation recorded in decision 0006); B-050 to Codex through BACKLOG
+- **Date:** 2026-10-31, updated 2026-11-01 after the merge (earlier versions are in git history at `44b12de`, `7d660fa`, and `f8b5188`)
 
 ## Engagement and objective
 
@@ -12,7 +12,7 @@ Firm-wide. Four owner briefs on 2026-10-31:
 3. Measure it against existing PDF capabilities and keep the strongest components.
 4. Prepare PR #5 for a focused pre-merge review.
 
-This handoff records the state after item 4.
+This handoff records the state after item 4 and the merge that followed (see "Outcome").
 
 ## Scope
 
@@ -51,17 +51,16 @@ This handoff records the state after item 4.
 
 ## Locations
 
-- Repository: https://github.com/mountainjusticelaw-spec/WeaverSkills, branch `skill/evidence-ingest`, draft PR #5.
-- Reviewed target: `d6dd3ee714b2ed1e300026248dac62fea33af36c`. Base `main`: `3417af01a9bce953227100e8b5969df8cd229052` (equal to the merge-base; nothing landed on `main` since).
-- This update: the commit after `d6dd3ee` that changes this handoff (see `git log`).
+- Repository: https://github.com/mountainjusticelaw-spec/WeaverSkills. PR #5 (branch `skill/evidence-ingest`) merged into `main` at `0f249e539273e2a2b5ae86d1769977bfa7f773bd` on 2026-11-01; final PR head `86e8be5`.
+- Pre-merge review: target `d6dd3ee714b2ed1e300026248dac62fea33af36c`, base `main` `3417af01a9bce953227100e8b5969df8cd229052`; review update `f8b5188`.
 
 ## Checks run (this update)
 
 - `python3 scripts/validate.py` OK; `python3 -m unittest discover -s scripts -p "test_*.py"` OK.
 - Core package: 78 tests OK; legal package: 15 tests OK (system Python 3.13.18, pypdf 6.17.0, tesseract 5.3.4, pdftoppm 24.02.0).
-- `tests/mutation_check.py`: 18 of 18 mutants caught by assertions.
+- `tests/mutation_check.py`: 17 unique planted defects, all caught by assertions (19 defect-and-target-test checks). Corrected 2026-11-01; first written here as "18 of 18 mutants".
 - Baseline deterministic re-run (`scripts/run_all.sh`): extraction and citation outputs identical to the first run; revised comparison in `results/run_all-revised-comparison.txt`.
-- CI result for this commit: see PR #5 checks.
+- CI: green on `f8b5188` and on the final PR head `86e8be5` (validate; packages; packages-ocr with OCR required).
 
 ## Remaining findings (not blocking a structurally-checked merge)
 
@@ -73,9 +72,12 @@ This handoff records the state after item 4.
 6. Stored Dropbox 0.1.0 records still name the evaluation task "B-048", which is now B-050 (B-048 was later used for idea-assessment); existing files are not edited (Tier 2), and the integrity notes say so.
 7. License for firm-original code is unset.
 
-## Recommendation
+## Outcome
 
-Merge PR #5 as structurally checked development work once its CI is green on the final commit. Merging is Tier 2 and only the owner merges. Do not use either package on client material before B-050.
+- The owner merged PR #5 on 2026-11-01 (merge commit `0f249e5`).
+- Both packages are installed in "ChatGPT Work personal skills — supervised internal use", refreshed from merged `main` (owner-reported), and authorized for supervised use during the Dropbox migration: [decision 0006](../decisions/0006-evidence-ingest-supervised-installation.md).
+- Both stay structurally checked, not evaluated; B-050 stays open.
+- Human visual review remains mandatory for handwriting, low-confidence OCR, compound documents, and legally consequential facts. Evidence Ingest does not make legal judgments.
 
 ## Expected next output
 
@@ -89,6 +91,8 @@ This update: internal inspection, focused repairs, local checks, branch commits,
 
 The owner authorized testing, implementation, installation, repository update, and merge if ready.
 
-Codex completed an installation canary against historical commit `7d660fa`: 67 core regressions, 16 mutation checks with zero survivors, and 15 legal-gate regressions passed. A private four-page compound PDF was ingested twice with stable source identity, complete page coverage, and reproducible OCR metadata. Visual review caused the migration adapter to hold the file for compound-document split/duplicate review. No client bytes, text, identifying filename, matter name, or hash were added to the repository.
+Codex completed an installation canary against historical commit `7d660fa`: 67 core regressions, 16 defect-and-target-test checks (14 unique planted defects) with zero survivors, and 15 legal-gate regressions passed. A private four-page compound PDF was ingested twice with stable source identity, complete page coverage, and reproducible OCR metadata. Visual review caused the migration adapter to hold the file for compound-document split/duplicate review. No client bytes, text, identifying filename, matter name, or hash were added to the repository.
 
-The installation also exposed an unsupported `compatibility` frontmatter field in both skills. The final branch removes that field and retains only the supported `name` and `description` metadata. This update does not close B-050: the private canary used a historical package revision and was not a consuming-agent A/B behavioral evaluation of the final head.
+The installation also exposed an unsupported `compatibility` frontmatter field in both skills. The final branch removes that field and keeps only `name` and `description`. The validator's reported allowed keys also include `license`, `metadata`, and `allowed-tools` (decision 0006). This update does not close B-050: the private canary used a historical package revision and was not a consuming-agent A/B behavioral evaluation of the final head.
+
+After the merge, Codex refreshed both installed copies from `main` `0f249e5` (owner-reported; decision 0006).

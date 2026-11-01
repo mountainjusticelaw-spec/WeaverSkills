@@ -70,6 +70,9 @@
       "path": "skills/research/evidence-ingest",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "installed_in": [
+        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006)"
+      ],
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -94,7 +97,8 @@
         "skills/research/evidence-ingest/references/gap-and-design.md",
         "skills/research/evidence-ingest/THIRD_PARTY_NOTICES.md",
         "sources/research/2026-10-31-evidence-ingest-candidates.md",
-        "sources/research/2026-10-31-evidence-ingest-baseline/README.md"
+        "sources/research/2026-10-31-evidence-ingest-baseline/README.md",
+        "decisions/0006-evidence-ingest-supervised-installation.md"
       ],
       "limitations": [
         "PDF only; quotes matched within one page",
@@ -103,7 +107,7 @@
         "Process limits, not a sandbox; reviewer entries unauthenticated",
         "Script regressions and one builder-run baseline only; no behavioral evaluation"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-01"
     },
     {
       "name": "evidence-ingest-legal",
@@ -111,6 +115,9 @@
       "path": "skills/research/evidence-ingest-legal",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "installed_in": [
+        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006)"
+      ],
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -128,14 +135,15 @@
         "network": "none"
       },
       "evidence": [
-        "skills/research/evidence-ingest-legal/evals/results.md"
+        "skills/research/evidence-ingest-legal/evals/results.md",
+        "decisions/0006-evidence-ingest-supervised-installation.md"
       ],
       "limitations": [
         "Record citations only; does not check legal authority",
         "Bates detection is regex over the primary text layer; prefix required to confirm",
         "No transcript page:line cites yet"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-01"
     },
     {
       "name": "engagement-handoff",
