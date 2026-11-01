@@ -2,7 +2,7 @@
 
 - **Status:** accepted (owner statement cited below)
 - **Date:** 2026-11-01
-- **Decided by:** owner, George W. Weaver, Jr. Owner message in Claude session `session_01AbiQFFuSvL7H2KziiQqFYB`, 2026-11-01 01:42 ET, instructing that the ChatGPT Work personal-skill installation be treated as an installed consuming environment and recorded as an owner decision. The earlier authorization it confirms is also described in `handoffs/2026-10-31-evidence-ingest.md` ("Owner-approved implementation update — 2026-11-01").
+- **Decided by:** owner, George W. Weaver, Jr., in the firm’s supervised project conversation on 2026-11-01, instructing that the ChatGPT Work personal-skill installation be treated as an installed consuming environment and recorded as an owner decision. The earlier authorization it confirms is also described in `handoffs/2026-10-31-evidence-ingest.md` ("Owner-approved implementation update — 2026-11-01").
 - **Engagement:** firm-wide
 
 ## Context
