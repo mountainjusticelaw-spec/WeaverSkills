@@ -1,7 +1,6 @@
 ---
 name: evidence-ingest-legal
 description: Legal-record extension for evidence-ingest. Adds Bates-number pin cites and a strict quotation gate for record citations in briefs, motions, memos, and discovery review - exact raw-text quotes at a single location, a current recorded support review bound to the claim and passage, and image confirmation for OCR text. Use after evidence-ingest has produced extraction records and a check report for discovery, exhibits, productions, or transcripts. Does not check legal authority such as cases or statutes.
-compatibility: Python 3.10+ standard library; reads evidence-ingest extraction@1/@2 records and check@2 reports (evidence-ingest 0.2.0); no network
 ---
 
 # Evidence Ingest — Legal Records Extension
