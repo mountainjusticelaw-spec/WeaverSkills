@@ -8,7 +8,9 @@ OCR tests skip without tesseract and pdftoppm; REQUIRE_OCR=1 makes that an error
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -52,23 +54,60 @@ class LegalGate(unittest.TestCase):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def review(self, page, passage, source=None, quote=None, **extra):
+        """A review recorded in the 0.2.0 form (no location_sha256); 0.3.0 reports it stale."""
         return {"support": "supported", "reviewer": "Test Reviewer", "date": "2026-10-31",
                 "bound_to": {"statement_sha256": sha("s"), "quote_sha256": sha(quote or passage),
                              "source_sha256": source or self.sha, "page": page, "passage_sha256": sha(passage)},
                 **extra}
 
-    def run_gate(self, citations, folders=("v1",), require_bates=False, corrections=None, prefixes=("SYNTH",),
-                 current=None):
-        assertions = self.tmp / "assertions.json"
-        assertions.write_text(json.dumps({"schema": ei.ASSERTIONS_SCHEMA, "assertions": [
-            {"id": f"A{i + 1}", "statement": "s", "citations": [c]} for i, c in enumerate(citations)]}))
+    @staticmethod
+    def reviewed(citation, **extra):
+        """Mark a citation for a review bound to the review_binding a probe check reports."""
+        return dict(citation, review={"support": "supported", "reviewer": "Test Reviewer", "date": "2026-11-01",
+                                      "_bind": True, **extra})
+
+    def write_assertions(self, assertions, name="assertions.json"):
+        path = self.tmp / name
+        path.write_text(json.dumps({"schema": ei.ASSERTIONS_SCHEMA, "assertions": assertions}))
+        return path
+
+    def bind(self, assertions, folders, corr, current, transcriptions=None):
+        """Run a probe check without reviews, then bind each marked review to the reported location."""
+        if not any(c.get("review", {}).get("_bind") for a in assertions for c in a["citations"]):
+            return assertions
+        probe_in = [dict(a, citations=[{k: v for k, v in c.items() if k != "review"} for c in a["citations"]])
+                    for a in assertions]
+        out = self.tmp / f"probe-{len(list(self.tmp.iterdir()))}"
+        report = ei.check([self.tmp / f for f in folders], self.write_assertions(probe_in, f"{out.name}.json"),
+                          corr, out, current, transcriptions)
+        bound = []
+        for a, checked in zip(assertions, report["assertions"]):
+            cites = []
+            for c, result in zip(a["citations"], checked["citations"]):
+                if c.get("review", {}).get("_bind"):
+                    rv = {k: v for k, v in c["review"].items() if k != "_bind"}
+                    rv["bound_to"] = dict(result["review_binding"])
+                    c = dict(c, review=rv)
+                cites.append(c)
+            bound.append(dict(a, citations=cites))
+        return bound
+
+    def run_check(self, assertions, folders=("v1",), corrections=None, current=None, transcriptions=None):
         corr = []
         if corrections:
             corr = [self.tmp / "corr.json"]
             corr[0].write_text(json.dumps(corrections))
+        assertions = self.bind(assertions, folders, corr, current, transcriptions)
+        path = self.write_assertions(assertions)
         out = self.tmp / f"check-{len(list(self.tmp.iterdir()))}"
-        ei.check([self.tmp / f for f in folders], assertions, corr, out, current)
+        ei.check([self.tmp / f for f in folders], path, corr, out, current, transcriptions)
         self.last_check = out / "check.json"
+        return self.last_check
+
+    def run_gate(self, citations, folders=("v1",), require_bates=False, corrections=None, prefixes=("SYNTH",),
+                 current=None):
+        self.run_check([{"id": f"A{i + 1}", "statement": "s", "citations": [c]} for i, c in enumerate(citations)],
+                       folders, corrections, current)
         return lg.gate(self.last_check, [self.tmp / f for f in folders],
                        prefixes=list(prefixes) if prefixes else None, require_bates=require_bates)
 
@@ -107,8 +146,8 @@ class LegalGate(unittest.TestCase):
 
     def test_exact_reviewed_native_quote_is_ready_with_pin_cite(self):
         quote = "No leaks were observed at either pump."
-        row = self.run_gate([{"doc_id": "memo", "source_sha256": self.sha, "page": 2, "quote": quote,
-                              "review": self.review(2, quote)}], require_bates=True)["citations"][0]
+        row = self.run_gate([self.reviewed({"doc_id": "memo", "source_sha256": self.sha, "page": 2, "quote": quote})],
+                            require_bates=True)["citations"][0]
         self.assertTrue(row["quotation_ready"], row["blocking_reasons"])
         self.assertEqual(row["pin"], "SYNTH-000002 (memo p. 2)")
 
@@ -170,6 +209,219 @@ class LegalGate(unittest.TestCase):
         with self.assertRaises(lg.GateError):
             lg.gate(self.last_check, [self.tmp / "v1"])
 
+    # ---- 0.3.0 repairs (engineering memo R1-R4). Synthetic fixtures only.
+
+    def cite(self, page, quote, occurrence=None, doc_id="memo", source=None):
+        c = {"doc_id": doc_id, "source_sha256": source or self.sha, "page": page, "quote": quote}
+        if occurrence is not None:
+            c["occurrence"] = occurrence
+        return c
+
+    def test_r1_unchanged_valid_review_is_ready(self):
+        row = self.run_gate([self.reviewed(self.cite(1, "pump was", 1))])["citations"][0]
+        self.assertTrue(row["quotation_ready"], row["blocking_reasons"])
+
+    def test_r1_review_does_not_follow_identical_words_to_another_occurrence(self):
+        # "pump was" occurs twice on page 1: "north pump was inspected" and "south pump was not inspected".
+        self.run_check([{"id": "A1", "statement": "s", "citations": [self.reviewed(self.cite(1, "pump was", 1))]}])
+        review = json.loads((self.tmp / "assertions.json").read_text())["assertions"][0]["citations"][0]["review"]
+        moved = dict(self.cite(1, "pump was", 2), review=review)
+        row = self.run_gate([moved])["citations"][0]
+        self.assertFalse(row["quotation_ready"])
+        self.assertTrue(any("location_sha256 differs" in r for r in row["blocking_reasons"]), row["blocking_reasons"])
+
+    def test_r1_review_recorded_under_0_2_0_is_stale(self):
+        quote = "No leaks were observed at either pump."
+        row = self.run_gate([dict(self.cite(2, quote), review=self.review(2, quote))])["citations"][0]
+        self.assertFalse(row["quotation_ready"])
+        self.assertTrue(any("not bound to location_sha256" in r for r in row["blocking_reasons"]))
+
+    def test_r1_edited_report_cannot_clear_a_stale_review(self):
+        self.run_check([{"id": "A1", "statement": "s", "citations": [self.reviewed(self.cite(1, "pump was", 1))]}])
+        review = json.loads((self.tmp / "assertions.json").read_text())["assertions"][0]["citations"][0]["review"]
+        self.run_check([{"id": "A1", "statement": "s", "citations": [dict(self.cite(1, "pump was", 2), review=review)]}])
+        report = json.loads(self.last_check.read_text())
+        support = report["assertions"][0]["citations"][0]["support"]
+        self.assertTrue(support["stale"])
+        support.update(stale=False, stale_reasons=[])
+        edited = self.tmp / "edited-check.json"
+        edited.write_text(json.dumps(report))
+        row = lg.gate(edited, [self.tmp / "v1"])["citations"][0]
+        self.assertFalse(row["quotation_ready"])
+        self.assertTrue(any("not bound to this exact location" in r for r in row["blocking_reasons"]))
+
+    def test_r1_review_location_digest_must_match_its_fields(self):
+        self.run_gate([self.reviewed(self.cite(1, "pump was", 1))])
+        report = json.loads(self.last_check.read_text())
+        report["assertions"][0]["citations"][0]["review_location"]["char_end"] += 1
+        edited = self.tmp / "edited-check.json"
+        edited.write_text(json.dumps(report))
+        row = lg.gate(edited, [self.tmp / "v1"])["citations"][0]
+        self.assertFalse(row["quotation_ready"])
+        self.assertTrue(any("re-run check" in r for r in row["blocking_reasons"]), row["blocking_reasons"])
+
+    def test_r2_stored_original_replaced_after_check_is_refused_at_gate_time(self):
+        quote = "No leaks were observed at either pump."
+        self.run_check([{"id": "A1", "statement": "s", "citations": [self.reviewed(self.cite(2, quote))]}])
+        self.assertTrue(lg.gate(self.last_check, [self.tmp / "v1"])["citations"][0]["quotation_ready"])
+        stored = self.tmp / "v1" / self.rec["source"]["stored_copy"]
+        os.chmod(stored, 0o644)
+        stored.write_bytes(b"%PDF-1.7 replaced after the check")
+        with self.assertRaisesRegex(lg.GateError, "does not match its source hash"):
+            lg.gate(self.last_check, [self.tmp / "v1"])
+        stored.unlink()
+        with self.assertRaisesRegex(lg.GateError, "missing"):
+            lg.gate(self.last_check, [self.tmp / "v1"])
+
+    def test_r2_symlinked_or_escaping_stored_original_is_refused(self):
+        self.run_check([{"id": "A1", "statement": "s", "citations": [self.cite(2, "No leaks")]}])
+        stored = self.tmp / "v1" / self.rec["source"]["stored_copy"]
+        real = self.tmp / "elsewhere.pdf"
+        shutil.copy(stored, real)
+        os.chmod(stored, 0o644)
+        stored.unlink()
+        stored.symlink_to(real)
+        with self.assertRaisesRegex(lg.GateError, "symlink"):
+            lg.gate(self.last_check, [self.tmp / "v1"])
+        stored.unlink()
+        shutil.copy(real, stored)
+        record_path = self.tmp / "v1" / "extraction.json"
+        record = json.loads(record_path.read_text())
+        record["source"]["stored_copy"] = "../elsewhere.pdf"   # not part of extraction_id
+        record_path.write_text(json.dumps(record))
+        with self.assertRaisesRegex(lg.GateError, "unsafe path"):
+            lg.gate(self.last_check, [self.tmp / "v1"])
+
+    def test_r2_changed_text_or_record_after_check_is_refused(self):
+        self.run_check([{"id": "A1", "statement": "s", "citations": [self.cite(2, "No leaks")]}])
+        page = self.tmp / "v1" / "pages" / "page-0002.txt"
+        original = page.read_text(encoding="utf-8")
+        os.chmod(page, 0o644)
+        page.write_text(original.replace("No leaks", "Leaks"), encoding="utf-8")
+        with self.assertRaisesRegex(lg.GateError, "text hash mismatch"):
+            lg.gate(self.last_check, [self.tmp / "v1"])
+        page.write_text(original, encoding="utf-8")
+        record_path = self.tmp / "v1" / "extraction.json"
+        os.chmod(record_path, 0o644)
+        record = json.loads(record_path.read_text())
+        record["coverage"]["complete"] = not record["coverage"]["complete"]
+        record_path.write_text(json.dumps(record))
+        with self.assertRaisesRegex(lg.GateError, "extraction_id does not match"):
+            lg.gate(self.last_check, [self.tmp / "v1"])
+
+    def test_r2_changed_transcription_or_corrections_input_is_refused(self):
+        tr = self.tmp / "tr.json"
+        tr.write_text(json.dumps({"schema": ei.TRANSCRIPTIONS_SCHEMA, "extraction_id": self.rec["extraction_id"],
+                                  "reader": {"kind": "model", "name": "Visual Reader"},
+                                  "pages": [{"page": 2, "text": "Handwritten margin: call the plumber."}]}))
+        self.run_check([{"id": "A1", "statement": "s", "citations": [self.cite(2, "call the plumber")]}],
+                       transcriptions=[tr])
+        lg.gate(self.last_check, [self.tmp / "v1"])
+        tr.write_text(tr.read_text().replace("call the plumber", "call nobody"))
+        with self.assertRaisesRegex(lg.GateError, "transcriptions file .* changed"):
+            lg.gate(self.last_check, [self.tmp / "v1"])
+        tr.unlink()
+        with self.assertRaisesRegex(lg.GateError, "missing"):
+            lg.gate(self.last_check, [self.tmp / "v1"])
+        raw = (self.tmp / "v1" / "pages" / "page-0002.txt").read_text(encoding="utf-8")
+        start = raw.index("No leaks")
+        corrections = {"schema": ei.CORRECTIONS_SCHEMA, "extraction_id": self.rec["extraction_id"], "corrections": [
+            {"id": "C1", "page": 2, "start": start, "end": start + 2, "original": "No", "replacement": "No",
+             "author": "R", "date": "2026-11-01", "reason": "synthetic"}]}
+        self.run_check([{"id": "A1", "statement": "s", "citations": [self.cite(2, "No leaks")]}], corrections=corrections)
+        lg.gate(self.last_check, [self.tmp / "v1"])
+        (self.tmp / "corr.json").write_text(json.dumps(dict(corrections, note="edited")))
+        with self.assertRaisesRegex(lg.GateError, "corrections file .* changed"):
+            lg.gate(self.last_check, [self.tmp / "v1"])
+
+    def test_r2_identity_parity_with_the_core_for_both_extraction_schemas(self):
+        v2 = json.loads((self.tmp / "v1" / "extraction.json").read_text())
+        self.assertEqual(v2["schema"], "evidence-ingest/extraction@2")
+        self.assertEqual(lg.extraction_identity(v2), ei._extraction_identity(v2))
+        self.assertEqual(lg.sha256_text(lg.canonical_json(lg.extraction_identity(v2))), v2["extraction_id"])
+        v1 = json.loads(json.dumps(v2))
+        v1["schema"] = "evidence-ingest/extraction@1"
+        v1["extractor"]["version"] = "0.1.0"
+        v1["extractor"].pop("limits")
+        for page in v1["pages"]:
+            for key in ("supplement", "image_coverage"):
+                page.pop(key, None)
+        self.assertEqual(lg.extraction_identity(v1), ei._extraction_identity(v1))
+        self.assertNotIn("doc_id", lg.extraction_identity(v1))
+
+    def test_r3_wrong_document_label_never_yields_a_ready_pin_cite(self):
+        quote = "No leaks were observed at either pump."
+        row = self.run_gate([self.reviewed(self.cite(2, quote))])["citations"][0]
+        self.assertTrue(row["quotation_ready"], row["blocking_reasons"])
+        row = self.run_gate([self.cite(2, quote, doc_id="unrelated-document")])["citations"][0]
+        self.assertFalse(row["quotation_ready"])
+        self.assertTrue(any("does not match the document its source hash identifies" in r
+                            for r in row["blocking_reasons"]), row["blocking_reasons"])
+
+    def test_r3_edited_report_cannot_relabel_a_ready_citation(self):
+        quote = "No leaks were observed at either pump."
+        self.run_gate([self.reviewed(self.cite(2, quote))])
+        report = json.loads(self.last_check.read_text())
+        report["assertions"][0]["citations"][0]["cited"]["doc_id"] = "unrelated-document"
+        edited = self.tmp / "edited-check.json"
+        edited.write_text(json.dumps(report))
+        row = lg.gate(edited, [self.tmp / "v1"])["citations"][0]
+        self.assertFalse(row["quotation_ready"])
+        self.assertTrue(any("does not match" in r for r in row["blocking_reasons"]))
+
+    def test_r3_missing_doc_id_and_boolean_page_are_incomplete(self):
+        quote = "No leaks were observed at either pump."
+        rows = self.run_gate([{"source_sha256": self.sha, "page": 2, "quote": quote},
+                              self.cite(True, quote)])["citations"]
+        for row in rows:
+            self.assertFalse(row["quotation_ready"])
+            self.assertIn("source or page not usable: incomplete_citation", row["blocking_reasons"])
+
+    def gate_cli(self, assertions):
+        self.run_check(assertions)
+        out = self.tmp / f"gate-{len(list(self.tmp.iterdir()))}"
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = lg.main(["gate", "--check", str(self.last_check), "--extraction", str(self.tmp / "v1"),
+                            "--prefix", "SYNTH", "--out", str(out)])
+        return code, json.loads((out / "gate.json").read_text()), (out / "gate.md").read_text()
+
+    def test_r4_uncited_assertion_only_report_fails(self):
+        code, report, md = self.gate_cli([{"id": "U1", "statement": "s", "citations": []}])
+        self.assertEqual(code, 4)
+        self.assertEqual(report["citations"], [])
+        self.assertEqual([i["assertion_id"] for i in report["assertion_issues"]], ["U1"])
+        self.assertIn("| U1 | none | no citation | NO |", md)
+
+    def test_r4_mixed_report_keeps_ready_rows_but_fails(self):
+        quote = "No leaks were observed at either pump."
+        code, report, md = self.gate_cli([
+            {"id": "C1", "statement": "s", "citations": [self.reviewed(self.cite(2, quote))]},
+            {"id": "U1", "statement": "s", "citations": []}])
+        self.assertEqual(code, 4)
+        self.assertTrue(report["citations"][0]["quotation_ready"])
+        self.assertEqual([i["assertion_id"] for i in report["assertion_issues"]], ["U1"])
+        self.assertIn("Complete and ready: NO", md)
+
+    def test_r4_empty_assertion_list_fails(self):
+        code, report, _md = self.gate_cli([])
+        self.assertEqual(code, 4)
+        self.assertEqual(report["assertion_issues"][0]["assertion_id"], None)
+
+    def test_r4_complete_ready_report_exits_zero(self):
+        code, report, md = self.gate_cli([{"id": "C1", "statement": "s", "citations": [
+            self.reviewed(self.cite(2, "No leaks were observed at either pump."))]}])
+        self.assertEqual((code, report["assertion_issues"]), (0, []))
+        self.assertIn("Complete and ready: yes", md)
+
+    def test_check_v2_report_is_refused_with_rerun_instruction(self):
+        self.run_gate([self.cite(2, "No leaks")])
+        report = json.loads(self.last_check.read_text())
+        report["schema"] = "evidence-ingest/check@2"
+        old = self.tmp / "old-check2.json"
+        old.write_text(json.dumps(report))
+        with self.assertRaisesRegex(lg.GateError, "re-run evidence-ingest 0.3.0"):
+            lg.gate(old, [self.tmp / "v1"])
+
     @unittest.skipUnless(HAVE_OCR, "OCR prerequisites missing")
     def test_ocr_page_needs_image_verification(self):
         rec = ei.ingest(CORE / "evals/fixtures/mixed_scan.pdf", self.tmp / "m", doc_id="mixed")
@@ -177,10 +429,8 @@ class LegalGate(unittest.TestCase):
         quote = "Pressure gauge G-3 read 42 psi after restart."
         self.assertIn(quote, raw, "OCR output differs from the fixture; inspect pages/page-0002.txt")
         msha = rec["source"]["sha256"]
-        base = self.review(2, quote, source=msha)
-        cites = [{"doc_id": "mixed", "source_sha256": msha, "page": 2, "quote": quote, "review": base},
-                 {"doc_id": "mixed", "source_sha256": msha, "page": 2, "quote": quote,
-                  "review": dict(base, verified_against_image=True)}]
+        cite = {"doc_id": "mixed", "source_sha256": msha, "page": 2, "quote": quote}
+        cites = [self.reviewed(cite), self.reviewed(cite, verified_against_image=True)]
         rows = self.run_gate(cites, folders=("m",))["citations"]
         self.assertFalse(rows[0]["quotation_ready"])
         self.assertTrue(any("page image" in r for r in rows[0]["blocking_reasons"]))
@@ -193,10 +443,8 @@ class LegalGate(unittest.TestCase):
         rec = ei.ingest(CORE / "evals/fixtures/stamp_scan.pdf", self.tmp / "s", doc_id="stamp")
         ssha = rec["source"]["sha256"]
         quote = "The operator signed the logbook at 3:15 PM."
-        cites = [{"doc_id": "stamp", "source_sha256": ssha, "page": 1, "quote": quote,
-                  "review": self.review(1, quote, source=ssha)},
-                 {"doc_id": "stamp", "source_sha256": ssha, "page": 1, "quote": quote,
-                  "review": self.review(1, quote, source=ssha, verified_against_image=True)}]
+        cite = {"doc_id": "stamp", "source_sha256": ssha, "page": 1, "quote": quote}
+        cites = [self.reviewed(cite), self.reviewed(cite, verified_against_image=True)]
         rows = self.run_gate(cites, folders=("s",), require_bates=True)["citations"]
         self.assertTrue(any("from OCR" in r for r in rows[0]["blocking_reasons"]), rows[0]["blocking_reasons"])
         self.assertTrue(rows[1]["quotation_ready"], rows[1]["blocking_reasons"])

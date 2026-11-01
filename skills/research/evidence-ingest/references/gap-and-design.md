@@ -67,6 +67,20 @@ Measured against the host's PDF reading on a blind synthetic matter (`sources/re
 
 Bounds and corrections (pre-merge review, 2026-10-31): those figures come from one visual reading of one six-page synthetic matter, scored by the builder; the complete host workflows (Claude's pdf-reading skill when its rasterize step is followed, and the ChatGPT PDF workflow, which prefers rendered-page review) include visual reading, so evidence-ingest did not out-read them; its contribution relative to those workflows is the record and the checks. Citation classification measures location and ambiguity handling only, not whether a claim is true or a review authentic. The original name-and-number set comparison was replaced by word counts plus critical-word order after deterministic cases showed it missed negations, repeats, omissions, and swaps. Details: section 7 of the baseline record.
 
+## 0.3.0 repairs (engineering memo of 2026-11-01)
+
+An independent technical review of 0.2.0 at `1eace28` (synthetic documents only) found four defects in what a later gate may conclude and one cleanup gap. Repairs keep the architecture; no rewrite. Old/new demonstrations and test runs: `sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md`.
+
+| Finding in 0.2.0 | Repair |
+|---|---|
+| R1. A review bound to passage text followed identical words to another occurrence (different context) and stayed current | `location_sha256` over a readable `review_location` (doc, source, extraction, page, layer, view, offsets, passage binding, transcription file); `check` emits `review_binding`; a review without it is stale. A new extraction of the same PDF also needs a new review (conservative by design) |
+| R2. The legal gate trusted the check report's `stored_copy_matches`; a stored original changed or removed after the check still passed | The gate re-hashes the stored original (path inside the folder, no symlink), recomputes `extraction_id`, re-hashes primary and supplement text, and re-hashes corrections and transcription inputs on every run |
+| R3. A wrong `doc_id` on a correct hash produced only `doc_id_note` and a ready pin cite with the wrong label; blank `doc_id` and boolean `page` were accepted | `doc_id_mismatch` blocks before matching; the gate re-checks the label against the loaded record; blank or missing `doc_id` and boolean `page` are `incomplete_citation` |
+| R4. The gate iterated citations only; an uncited assertion produced no row, and an empty report exited 0 | `assertion_issues` in `gate.json`, visible rows in `gate.md`; exit 4 unless every assertion is cited, a citation exists, and every row is ready |
+| R5. `_kill_tree` returned when the group leader had exited, so a descendant holding the captured pipes kept the run waiting for the 10-second cleanup | POSIX kills the process group even after the leader exits. The 0.2.0 test's `/proc/<pid>/status` lookup was invalid in a PID namespace with a host-mounted `/proc` (it read an unrelated process); it was removed and the elapsed-time bound kept. That earlier failure was a test portability error, not an observed surviving child |
+
+The gate mirrors the core's identity algorithm instead of importing the core, so the two packages stay independently installable; parity tests cover extraction@1 and @2. Follow-ups not done here: Bates numbers present only in the OCR supplement layer; how a transcription uncertainty or OCR disagreement that touches a proposed quote should surface at the gate; `partially_supported` semantics beyond "not ready"; broader malformed-input hardening; Windows descendant cleanup.
+
 ## Not done
 
 Audio, video, email, office formats, table structure, native-text word boxes, cross-page quotes, and any model-driven assertion extraction.

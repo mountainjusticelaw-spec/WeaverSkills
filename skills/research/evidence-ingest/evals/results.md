@@ -2,6 +2,20 @@
 
 **Status: structurally checked. No behavioral evaluation of the SKILL.md instructions has been run.** The runs below test the scripts, by their builder. They are regression evidence, not an evaluation under the firm's evaluation standard (no independent judge, no agent run against `evals/cases.md`).
 
+## 0.3.0 script regression tests — 2026-11-01
+
+Builder: Claude (Opus 5.5), cloud session, which also built 0.2.0. Repairs R1–R5 from the owner-supplied engineering memorandum of 2026-11-01 (review binding to exact location, blocking `doc_id_mismatch`, citation type checks, process-group cleanup after leader exit); details and old-versus-new demonstrations in `sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md`.
+
+| Environment | pypdf | tesseract | pdftoppm | Result |
+|---|---|---|---|---|
+| Isolated venv, Python 3.13.18, `REQUIRE_OCR=1` | 6.21.4 | 5.3.4 (eng) | 24.02.0 | 90 tests, OK |
+| System Python 3.13.18, `REQUIRE_OCR=1` | 6.17.0 | 5.3.4 (eng) | 24.02.0 | 90 tests, OK |
+| System Python, PATH without tesseract and pdftoppm | 6.17.0 | absent | absent | 90 tests, OK, 10 skipped (OCR) |
+
+Targeted mutation check: 21 unique planted defects, 24 defect-and-target-test checks, all caught by assertions (four added for 0.3.0). The 0.2.0 process-cleanup test's `/proc/<pid>/status` lookup was removed: in a PID namespace with a host-mounted `/proc` it reads an unrelated process (memo R5); that lookup never established a surviving child. It passed on this host before and after the change.
+
+Not evaluated: no agent has run `evals/cases.md`; T8–T9 and E9–E12 were added for 0.3.0 and are unrun (B-050).
+
 ## 0.2.0 pre-merge review update — 2026-10-31
 
 Changes after the review of `d6dd3ee`: transcription reader fields are reduced to name, kind, and date and marked `identity_authenticated: false`; the reading comparison now uses word counts over all words plus the order of numbers, negation words, and capitalized words, per machine layer (the earlier set of names and numbers missed negations, repeats, omissions, swaps, and substitutions). OCR tools now get their resource limits through a small exec wrapper instead of `preexec_fn`, which Python documents as unsafe when the parent has threads. Core tests: 78 OK (system Python 3.13.18, pypdf 6.17.0, tesseract 5.3.4, pdftoppm 24.02.0). Targeted mutation check: 17 unique planted defects, all caught by assertions (19 defect-and-target-test checks, because two defects each have two target tests). Added in this update: set-based comparison, no order check, reader fields passed through, tool limits not applied; the earlier name-and-number defect was retired with the function it targeted. Known blind spot, pinned by `ReadingComparison.test_known_blind_spot_lowercase_words_trading_places`: lowercase words trading places are not detected.

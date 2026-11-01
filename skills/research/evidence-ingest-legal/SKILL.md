@@ -1,6 +1,6 @@
 ---
 name: evidence-ingest-legal
-description: Legal-record extension for evidence-ingest. Adds Bates-number pin cites and a strict quotation gate for record citations in briefs, motions, memos, and discovery review - exact raw-text quotes at a single location, a current recorded support review bound to the claim and passage, and image confirmation for OCR text. Use after evidence-ingest has produced extraction records and a check report for discovery, exhibits, productions, or transcripts. Does not check legal authority such as cases or statutes.
+description: Legal-record extension for evidence-ingest. Adds Bates-number pin cites and a strict quotation gate for record citations in briefs, motions, memos, and discovery review - exact raw-text quotes at a single location, a current recorded support review bound to the claim and exact location, image confirmation for OCR text, and a failing result when any assertion is uncited. Use after evidence-ingest has produced extraction records and a check report for discovery, exhibits, productions, or transcripts. Does not check legal authority such as cases or statutes.
 ---
 
 # Evidence Ingest — Legal Records Extension
@@ -31,27 +31,29 @@ Apply the conventions legal work needs on top of the general `evidence-ingest` r
 
 Run from this skill folder.
 
-1. **Confirm the core run.** The check report must be `check@2` and current: if the assertions file changed after the check, or a stored original no longer matches its hash, the gate refuses; re-run `evidence-ingest` check.
+1. **Confirm the core run.** The check report must be `check@3` (evidence-ingest 0.3.0); an older report is refused with an instruction to re-run the check. Each time it runs, the gate re-verifies what the check relied on instead of trusting the report's flags: the assertions file, each stored original (present, not a symlink, inside its folder, matching its hash), each extraction ID recomputed from its record, the primary and supplement page text, and every corrections and transcription file the check used. Any mismatch stops the gate; re-run `evidence-ingest` check. Never repair a record to make it pass.
 2. **Bates numbers.** `python3 -B scripts/legal_gate.py bates --extraction <folder> --prefix <PREFIX> [--pattern '<regex>']`. Each page reports `found`, `none`, `ambiguous` (several candidates; none chosen), `unconfirmed_candidates` (no prefix configured), or `no_text`. Bates read by OCR carry a note to confirm against the image. Bates stamped as images on a native-text page are found only if the core's OCR supplement read them; the gate searches the primary text layer.
-3. **Gate.** `python3 -B scripts/legal_gate.py gate --check <check.json> --extraction <folder> [...] --out <new folder> [--prefix <PREFIX>] [--require-bates]` (`--require-bates` needs `--prefix` or `--pattern`). Writes `gate.json` and `gate.md`. Exit 0 when every citation is ready, 4 otherwise.
+3. **Gate.** `python3 -B scripts/legal_gate.py gate --check <check.json> --extraction <folder> [...] --out <new folder> [--prefix <PREFIX>] [--require-bates]` (`--require-bates` needs `--prefix` or `--pattern`). Writes `gate.json` and `gate.md`. Exit 0 only when every assertion has at least one citation, at least one citation was gated, and every citation is ready; 4 otherwise. Assertions with no citation (and a report with no assertions) are listed in `assertion_issues`; a ready row means that citation is ready, not that the report is complete.
 4. **A citation is quotation-ready only when all hold:**
    - the cited source version and page exist and were extracted;
    - the quote is an **exact** match in the **raw** text at **one** location (normalized, correction-only, and ambiguous matches are blocked: conform the quotation to the source, quote the corrected text with the correction disclosed, or name the occurrence);
-   - a current `supported` review is recorded, bound to the statement, quote, passage, page, and source version;
+   - the citation's `doc_id` matches the document its source hash identifies (a mislabeled pin cite is blocked; correct the citation);
+   - a current `supported` review is recorded, bound to the statement, quote, passage, page, source version, and exact location (the check's complete `review_binding`), and the review in the assertions file equals that binding;
    - for quotes from OCR text (an OCR page or the OCR supplement of a native page) or found only in a recorded transcription, the review sets `verified_against_image: true`;
    - no other loaded version of the document is unresolved, and the cited version is not superseded;
    - with `--require-bates`, the page has exactly one confirmed Bates number.
-5. **Report** each citation's pin cite (`SYNTH-000002 (memo p. 2)`) and every blocking reason. Do not drop blocked citations from the report; the lawyer decides what to do with them.
+5. **Report** each citation's pin cite (`SYNTH-000002 (memo p. 2)`), every blocking reason, and every uncited assertion by its ID. Do not drop blocked citations or uncited assertions from the report; the lawyer decides what to do with them.
 
 ## Output
 
-- `gate.json` and `gate.md`: per citation, pin cite, Bates number (if found), `quotation_ready`, and blocking reasons.
+- `gate.json` and `gate.md`: per citation, pin cite, Bates number (if found), `quotation_ready`, and blocking reasons; `assertion_issues` for assertions with no citation.
 - A short summary: how many citations are ready, and what blocks the rest.
 
 ## Quality bar
 
 - No citation is marked ready on a normalized, corrected-only, wrong-page, or unreviewed match.
 - No Bates number is guessed when the page has none or several.
+- No uncited assertion disappears from the output, and an incomplete report never exits 0.
 - The report states that it covers record citations only, not legal authority, and that readiness is not a judgment of relevance, admissibility, or document authenticity.
 
 ## Known limitations
@@ -59,6 +61,9 @@ Run from this skill folder.
 - Bates detection is a regular expression over the primary text layer; numbers that exist only as images on a native-text page are missed.
 - Transcript page:line pin cites are not produced in this version.
 - Reviewer names and `verified_against_image` are unauthenticated entries in the assertions file; the gate reports them and does not verify who made them.
+- Hash checks detect inconsistency with recorded identities. They do not authenticate a reviewer, certify a document's origin, or make an arbitrarily rewritten set of records trustworthy.
+- The gate mirrors the core's extraction-identity algorithm rather than importing the core; tests check parity for extraction@1 and @2. A new extraction schema needs a matching gate change.
+- A `partially_supported` review blocks quotation readiness, the same as no review.
 - Evaluation status: structurally checked; script regression tests pass (see `evals/results.md`); no behavioral evaluation has been run.
 
 ## Platform notes

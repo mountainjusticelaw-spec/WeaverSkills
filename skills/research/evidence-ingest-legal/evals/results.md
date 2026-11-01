@@ -2,6 +2,14 @@
 
 **Status: structurally checked. No behavioral evaluation of the SKILL.md instructions has been run.** Below are builder-run script regressions, not an evaluation under the firm's standard.
 
+## 0.3.0 script regression tests — 2026-11-01
+
+Builder: Claude (Opus 5.5). Core 0.3.0 beside this package. Isolated venv (Python 3.13.18, pypdf 6.21.4, tesseract 5.3.4, pdftoppm 24.02.0) with `REQUIRE_OCR=1`: 33 tests, OK. System Python 3.13.18 (pypdf 6.17.0) with `REQUIRE_OCR=1`: 33 tests, OK. Without OCR tools on PATH: 33 tests, OK, 2 skipped.
+
+Added (memo R1–R4): a review reused at another occurrence of the same words is blocked; an edited report cannot clear a stale review (the gate compares the review in the hash-verified assertions file with `review_binding`); a review-location digest that does not match its fields is blocked; a stored original replaced or removed after the check, a symlinked or escaping stored-copy path, changed page text, a changed extraction record, and changed transcription or corrections inputs are all refused at gate time; extraction-identity parity with the core for extraction@1 and @2; a wrong `doc_id` on a correct hash is blocked, also when the report is edited; missing `doc_id` and boolean page are incomplete; uncited-only, mixed, and empty reports exit 4 with `assertion_issues`, and a complete ready report exits 0; `check@2` is refused with the re-run instruction. Old-versus-new demonstrations: `sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md`.
+
+Not evaluated: T4 and E6–E8 were added to `evals/cases.md` for 0.3.0 and are unrun (B-050).
+
 ## 0.2.0 script regression tests — 2026-10-31
 
 Builder: Claude (Opus 5.5). Same command. Core 0.2.0 beside this package. System Python 3.13.18 (pypdf 6.17.0, tesseract 5.3.4, pdftoppm 24.02.0): 15 tests, OK. Isolated venv (pypdf 6.21.4): 15 tests, OK. Without OCR tools on PATH: 15 tests, OK, 2 skipped.

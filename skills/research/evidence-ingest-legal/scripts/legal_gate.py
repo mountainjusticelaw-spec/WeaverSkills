@@ -2,8 +2,9 @@
 """evidence-ingest-legal: legal-record extension for evidence-ingest outputs.
 
 Reads the JSON records written by the evidence-ingest core (extraction@1 or
-extraction@2, and check@2; a check@1 report must be re-run with core 0.2.0).
-It does not import or modify the core and never edits its records.
+extraction@2, and check@3; an older check report must be re-run with core 0.3.0).
+It does not import or modify the core and never edits its records. It re-verifies
+those records when it runs instead of trusting the check report's own integrity flags.
 
 Two commands:
 
@@ -16,8 +17,11 @@ Two commands:
          product to a core check report: a citation is quotation-ready only when
          the source page exists and was extracted, the quote is an exact match
          in the raw text at a single location, a current support review bound to
-         the claim and passage is recorded, OCR-derived text was checked against
-         the page image, and no other loaded version of the document is unresolved.
+         the claim and the exact location is recorded, OCR-derived text was checked
+         against the page image, the document label matches the source hash, and no
+         other loaded version of the document is unresolved. Assertions with no
+         citation are listed as issues, and the command exits 4 unless every
+         assertion is cited and every citation is ready.
 
 Reviewer names and flags are unauthenticated entries in the assertions file.
 
@@ -36,12 +40,17 @@ import re
 import sys
 from pathlib import Path
 
-VERSION = "0.2.0"
-GATE_SCHEMA = "evidence-ingest-legal/gate@1"
+VERSION = "0.3.0"
+GATE_SCHEMA = "evidence-ingest-legal/gate@2"
 BATES_SCHEMA = "evidence-ingest-legal/bates@1"
 DEFAULT_BATES = r"\b([A-Z][A-Z0-9]{1,15})[-_ ]?(\d{4,10})\b"   # candidates only
 EXTRACTION_SCHEMAS = ("evidence-ingest/extraction@1", "evidence-ingest/extraction@2")
-CHECK_SCHEMA = "evidence-ingest/check@2"
+EXTRACTION_SCHEMA_V2 = "evidence-ingest/extraction@2"
+CHECK_SCHEMA = "evidence-ingest/check@3"
+REVIEW_LOCATION_SCHEMA = "evidence-ingest/review-location@1"
+REVIEW_BINDING_FIELDS = ("statement_sha256", "quote_sha256", "source_sha256", "page", "passage_sha256",
+                         "location_sha256")
+MATCHED = ("exact", "normalized", "normalized_dehyphenated")
 OCR_LAYERS = ("ocr", "ocr_supplement")
 TRANSCRIPTION_LAYERS = ("transcription",)
 
@@ -54,6 +63,65 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def canonical_json(value) -> str:
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def extraction_identity(record: dict) -> dict:
+    """The fields the core hashes into extraction_id. Mirrors evidence_ingest._extraction_identity for
+    extraction@1 and @2; tests/test_legal_gate.py checks parity against the core for both schemas."""
+    pages = []
+    for p in record["pages"]:
+        row = [p["page"], p["status"], p["method"], p["text_sha256"]]
+        if record["schema"] == EXTRACTION_SCHEMA_V2:
+            sup = p.get("supplement") or {}
+            row += [sup.get("text_sha256"), p.get("image_coverage")]
+        pages.append(row)
+    ident = {"source_sha256": record["source"]["sha256"], "extractor": record["extractor"]["version"],
+             "config": record["extractor"]["config"], "tools": record["extractor"]["tools"], "pages": pages}
+    if record["schema"] == EXTRACTION_SCHEMA_V2:
+        ident["limits"] = record["extractor"]["limits"]
+        ident["doc_id"] = record["source"]["doc_id"]
+        ident["coverage"] = record["coverage"]
+    return ident
+
+
+def checked_path(folder: Path, rel: str) -> Path:
+    """A path inside the extraction folder, with no absolute part, '..', or symlink along the way."""
+    if not isinstance(rel, str) or not rel or Path(rel).is_absolute() or ".." in Path(rel).parts:
+        raise GateError(f"{folder}: unsafe path {rel!r} in the extraction record")
+    path = Path(folder)
+    for part in Path(rel).parts:
+        path = path / part
+        if path.is_symlink():
+            raise GateError(f"{path} is a symlink; refusing to read through it")
+    return path
+
+
+def verify_stored_original(record: dict) -> None:
+    folder = Path(record["_folder"])
+    stored = checked_path(folder, record["source"].get("stored_copy"))
+    if not stored.is_file():
+        raise GateError(f"stored original for {record['source']['doc_id']} is missing ({stored}); re-run check")
+    if sha256_file(stored) != record["source"]["sha256"]:
+        raise GateError(f"stored original for {record['source']['doc_id']} does not match its source hash; "
+                        "re-run check")
+
+
+def require_current_hash(path_text: str, recorded: str, kind: str, text: bool) -> None:
+    path = Path(path_text)
+    if not path.is_file():
+        raise GateError(f"the {kind} file {path} used by the check is missing; re-run check")
+    # The core hashes a transcription file as decoded text and a corrections file as bytes.
+    actual = sha256_text(path.read_text(encoding="utf-8")) if text else sha256_file(path)
+    if actual != recorded:
+        raise GateError(f"the {kind} file {path} changed since the check; re-run check")
+
+
 def write_new(path: Path, text: str) -> None:
     with Path(path).open("x", encoding="utf-8") as handle:
         handle.write(text)
@@ -61,17 +129,25 @@ def write_new(path: Path, text: str) -> None:
 
 def load_extraction(folder: Path) -> dict:
     folder = Path(folder)
-    record = json.loads((folder / "extraction.json").read_text(encoding="utf-8"))
+    record = json.loads(checked_path(folder, "extraction.json").read_text(encoding="utf-8"))
     if record.get("schema") not in EXTRACTION_SCHEMAS:
         raise GateError(f"{folder}: not an evidence-ingest extraction@1/@2 record")
+    if sha256_text(canonical_json(extraction_identity(record))) != record.get("extraction_id"):
+        raise GateError(f"{folder}: extraction_id does not match the record's contents; re-run check")
     texts = {}
     for page in record["pages"]:
-        if page.get("text_file"):
-            text = (folder / page["text_file"]).read_text(encoding="utf-8")
-            if hashlib.sha256(text.encode("utf-8")).hexdigest() != page["text_sha256"]:
-                raise GateError(f"{folder}/{page['text_file']}: text hash mismatch")
-            texts[page["page"]] = text
+        layers = [("text_file", "text_sha256", page)]
+        if page.get("supplement"):
+            layers.append(("text_file", "text_sha256", page["supplement"]))
+        for file_key, hash_key, info in layers:
+            if info.get(file_key):
+                text = checked_path(folder, info[file_key]).read_text(encoding="utf-8")
+                if sha256_text(text) != info[hash_key]:
+                    raise GateError(f"{folder}/{info[file_key]}: text hash mismatch; re-run check")
+                if info is page:
+                    texts[page["page"]] = text
     record["_texts"] = texts
+    record["_folder"] = str(folder)
     return record
 
 
@@ -122,34 +198,69 @@ def gate(check_path: Path, extraction_dirs: list[Path], *, pattern: str | None =
     check = json.loads(Path(check_path).read_text(encoding="utf-8"))
     if check.get("schema") != CHECK_SCHEMA:
         raise GateError(f"{check_path}: schema {check.get('schema')!r}; this gate needs {CHECK_SCHEMA} "
-                        "(re-run evidence-ingest 0.2.0 check)")
+                        "(re-run evidence-ingest 0.3.0 check; reviews recorded before 0.3.0 must be re-recorded "
+                        "against the new review_binding)")
     if require_bates and not (pattern or prefixes):
         raise GateError("--require-bates needs --prefix or --pattern so a production number can be confirmed")
     assertions_input = check["inputs"]["assertions"]
     assertions_path = Path(assertions_input["path"])
     if not assertions_path.is_file() or sha256_file(assertions_path) != assertions_input["sha256"]:
         raise GateError("the assertions file named in the check report is missing or changed since the check; re-run check")
+    submitted = json.loads(assertions_path.read_text(encoding="utf-8")).get("assertions")
 
+    # Re-verify everything the check relied on, now; never trust the report's earlier integrity flags.
     extractions = {e["source"]["sha256"]: e for e in (load_extraction(d) for d in extraction_dirs)}
     for item in check["inputs"]["extractions"]:
         loaded = extractions.get(item["source_sha256"])
         if loaded is None or loaded["extraction_id"] != item["extraction_id"]:
-            raise GateError(f"extraction {item['extraction_id'][:16]} used by the check is not among --extraction folders")
-        if not item.get("stored_copy_matches", False):
-            raise GateError(f"stored original for {item['doc_id']} is missing or does not match its hash")
+            raise GateError(f"extraction {item['extraction_id'][:16]} used by the check is not among --extraction "
+                            "folders, or its record changed; re-run check")
+        if loaded["source"]["doc_id"] != item["doc_id"]:
+            raise GateError(f"extraction {item['extraction_id'][:16]} now names doc_id "
+                            f"{loaded['source']['doc_id']!r}, not {item['doc_id']!r}; re-run check")
+        verify_stored_original(loaded)
+    for item in check["inputs"].get("corrections", []):
+        require_current_hash(item["path"], item["sha256"], "corrections", text=False)
+    for item in check["inputs"].get("transcriptions", []):
+        require_current_hash(item["path"], item["sha256"], "transcriptions", text=True)
+    by_id = {e["extraction_id"]: e for e in extractions.values()}
     bates = {sha: {p["page"]: p for p in bates_for_extraction(e, pattern, prefixes)["pages"]}
              for sha, e in extractions.items()}
 
     rows = []
+    assertion_issues = []
+    if not check["assertions"]:
+        assertion_issues.append({"assertion_id": None, "issue": "the check report contains no assertions"})
+    original = {a.get("id"): a for a in submitted} if isinstance(submitted, list) else {}
     for assertion in check["assertions"]:
+        if not assertion["citations"]:
+            assertion_issues.append({"assertion_id": assertion["id"],
+                                     "issue": "assertion has no citations, so nothing supports it in the record"})
         for index, citation in enumerate(assertion["citations"]):
             cited = citation["cited"]
             passage = citation["passage"]
             support = citation["support"]
             review_fields = support.get("review_fields", {})
             blocks = []
-            if citation["existence"]["status"] != "ok":
-                blocks.append(f"source or page not usable: {citation['existence']['status']}")
+            status_text = citation["existence"]["status"]
+            if status_text == "doc_id_mismatch":
+                blocks.append(f"the citation's doc_id {cited['doc_id']!r} does not match the document its source hash "
+                              f"identifies ({citation['existence'].get('source_doc_id')!r}); correct the citation")
+            elif status_text != "ok":
+                blocks.append(f"source or page not usable: {status_text}")
+            loaded = extractions.get(cited["source_sha256"]) if isinstance(cited["source_sha256"], str) else None
+            if status_text == "ok":
+                if loaded is None:
+                    blocks.append("the cited source is not among the --extraction folders")
+                elif loaded["source"]["doc_id"] != cited["doc_id"]:
+                    blocks.append(f"the citation's doc_id {cited['doc_id']!r} does not match the document its source "
+                                  f"hash identifies ({loaded['source']['doc_id']!r}); correct the citation")
+                elif citation["existence"].get("extraction_id") != loaded["extraction_id"]:
+                    blocks.append("the check used a different extraction of this source; re-run check")
+            if status_text == "ok" and passage.get("status") in MATCHED:
+                blocks.extend(location_problems(citation, by_id))
+                if support["status"] == "supported" and not support.get("stale"):
+                    blocks.extend(review_binding_problems(citation, original.get(assertion["id"]), index))
             if citation["existence"].get("other_versions_loaded"):
                 blocks.append("other versions of this document were loaded and none was designated current "
                               "(core check --current DOC_ID=SHA256)")
@@ -179,7 +290,8 @@ def gate(check_path: Path, extraction_dirs: list[Path], *, pattern: str | None =
             if layer in OCR_LAYERS and review_fields.get("verified_against_image") is not True:
                 blocks.append("quoted text comes from OCR; the reviewer must confirm it against the page image "
                               "(review.verified_against_image: true)")
-            page_bates = bates.get(cited["source_sha256"], {}).get(cited["page"])
+            page_bates = (bates.get(cited["source_sha256"], {}).get(cited["page"])
+                          if isinstance(cited["source_sha256"], str) and type(cited["page"]) is int else None)
             locator = None
             if page_bates and page_bates["status"] == "found":
                 locator = page_bates["bates"]
@@ -210,7 +322,47 @@ def gate(check_path: Path, extraction_dirs: list[Path], *, pattern: str | None =
                               "the extracted record and a current review is on file. Reviewer names are "
                               "unauthenticated entries. It is not a judgment of relevance, admissibility, "
                               "authenticity of the document, or whether the argument is sound.",
+            "assertion_issues": assertion_issues,
             "citations": rows}
+
+
+def location_problems(citation: dict, by_id: dict) -> list[str]:
+    """The review location must be present, name the loaded extraction, and match its own digest."""
+    loc, binding, cited, passage = (citation.get("review_location"), citation.get("review_binding"),
+                                    citation["cited"], citation["passage"])
+    if not isinstance(loc, dict) or not isinstance(binding, dict):
+        return ["the check report has no review location for this passage; re-run check"]
+    problems = []
+    expected = {"schema": REVIEW_LOCATION_SCHEMA, "doc_id": cited["doc_id"], "source_sha256": cited["source_sha256"],
+                "page": cited["page"], "text_layer": passage.get("text_layer"), "view": passage.get("view"),
+                "char_start": passage.get("char_start"), "char_end": passage.get("char_end"),
+                "passage_binding_sha256": passage.get("passage_binding_sha256")}
+    if any(loc.get(k) != v for k, v in expected.items()) or loc.get("extraction_id") not in by_id:
+        problems.append("the review location does not match the cited passage or a loaded extraction; re-run check")
+    if sha256_text(canonical_json(loc)) != binding.get("location_sha256"):
+        problems.append("the review location digest does not match its fields; re-run check")
+    return problems
+
+
+def review_binding_problems(citation: dict, submitted: dict | None, index: int) -> list[str]:
+    """Compare the review as written in the (hash-verified) assertions file with the checked binding,
+    rather than relying only on the report's stale flag."""
+    try:
+        bound = submitted["citations"][index]["review"]["bound_to"]
+    except (TypeError, KeyError, IndexError):
+        return ["the recorded review could not be found in the assertions file; re-run check"]
+    binding = citation.get("review_binding") or {}
+    if not isinstance(bound, dict) or any(bound.get(k) != binding.get(k) for k in REVIEW_BINDING_FIELDS):
+        return ["the recorded review is not bound to this exact location (review_binding); re-review"]
+    return []
+
+
+def gate_passed(report: dict) -> bool:
+    """Complete (every assertion cited), has work (at least one citation), and every citation ready."""
+    complete = not report["assertion_issues"]
+    has_work = bool(report["citations"])
+    ready = all(row["quotation_ready"] for row in report["citations"])
+    return complete and has_work and ready
 
 
 def render(report: dict) -> str:
@@ -220,6 +372,11 @@ def render(report: dict) -> str:
         reasons = "<br>".join(row["blocking_reasons"]) or "none"
         lines.append(f"| {row['assertion_id']} | {row['citation_index']} | {row['pin']} | "
                      f"{'yes' if row['quotation_ready'] else 'NO'} | {reasons} |")
+    for issue in report["assertion_issues"]:
+        lines.append(f"| {issue['assertion_id'] if issue['assertion_id'] is not None else '(report)'} | none | "
+                     f"no citation | NO | {issue['issue']} |")
+    lines += ["", f"Complete and ready: {'yes' if gate_passed(report) else 'NO'}. Ready rows show quotation readiness "
+                  "for that citation only; an uncited assertion or any blocked row makes the report incomplete."]
     return "\n".join(lines) + "\n"
 
 
@@ -253,7 +410,9 @@ def main(argv: list[str] | None = None) -> int:
         for row in report["citations"]:
             print(f"{row['assertion_id']}#{row['citation_index']} {row['pin']}: "
                   f"{'ready' if row['quotation_ready'] else 'blocked: ' + '; '.join(row['blocking_reasons'])}")
-        return 0 if all(r["quotation_ready"] for r in report["citations"]) else 4
+        for issue in report["assertion_issues"]:
+            print(f"{issue['assertion_id'] if issue['assertion_id'] is not None else '(report)'}: incomplete: {issue['issue']}")
+        return 0 if gate_passed(report) else 4
     except GateError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
