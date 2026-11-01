@@ -63,6 +63,76 @@
       "updated": "2026-10-31"
     },
     {
+      "name": "evidence-ingest",
+      "category": "research",
+      "path": "skills/research/evidence-ingest",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10+",
+          "pypdf>=6,<7 (isolated environment; scripts/requirements.txt)",
+          "shell to run scripts"
+        ],
+        "optional": [
+          "tesseract 5.x with language data (OCR)",
+          "pdftoppm from poppler-utils (OCR rasterization)",
+          "reportlab and Pillow (regenerating test fixtures only)"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/research/evidence-ingest/evals/results.md",
+        "skills/research/evidence-ingest/references/gap-and-design.md",
+        "skills/research/evidence-ingest/THIRD_PARTY_NOTICES.md",
+        "sources/research/2026-10-31-evidence-ingest-candidates.md"
+      ],
+      "limitations": [
+        "PDF only; quotes matched within one page",
+        "Mixed text-and-image pages are not OCR'd in auto mode (warned)",
+        "Script regressions only; no behavioral evaluation"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
+      "name": "evidence-ingest-legal",
+      "category": "research",
+      "path": "skills/research/evidence-ingest-legal",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10+ standard library",
+          "evidence-ingest extraction@1 and check@1 records"
+        ],
+        "optional": [],
+        "skills": [
+          "evidence-ingest"
+        ],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/research/evidence-ingest-legal/evals/results.md"
+      ],
+      "limitations": [
+        "Record citations only; does not check legal authority",
+        "Bates detection is regex over extracted text",
+        "No transcript page:line cites yet"
+      ],
+      "updated": "2026-10-31"
+    },
+    {
       "name": "engagement-handoff",
       "category": "operations",
       "path": "skills/operations/engagement-handoff",

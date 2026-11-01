@@ -22,6 +22,7 @@ Firm-level tasks, highest priority first. Statuses and claiming: foundation/OPER
 | B-009 | Release packaging script: from a tag, build the package folder and `CATALOG.md` for the Dropbox mirror | open | | | Depends on B-002 |
 | B-010 | Examine openai/plugins (successor to openai/skills) | open | | | Codex skill documentation was read for skills/LOADING.md |
 | B-011 | Open the first real engagement from `engagements/_TEMPLATE/` | open | owner | | Owner chooses the idea or project |
+| B-048 | Independent behavioral evaluation of `evidence-ingest` and `evidence-ingest-legal`: run each package's `evals/cases.md` with an agent that did not build them (Codex), on the synthetic fixtures only, recording `evals/results.json`; fix any critical failure before real documents are used | open | codex | | Script regressions already pass (builder-run); what is unproven is whether an agent following SKILL.md keeps citation existence, passage match, and support separate. sources/research/2026-10-31-evidence-ingest-candidates.md |
 
 ## P3 — later
 
@@ -73,3 +74,4 @@ The report's claim that no suitable existing skill exists for these is unverifie
 | B-039 | Targeted repairs (owner brief 2026-10-31): portable spending and disclosure boundaries; owner decisions versus incorporation (decision 0003); proportional approval and TDD recovery; WCAG and PostgreSQL corrections; local change hashes in UPSTREAM.json; validator YAML, inventory, and evaluation-evidence checks (PR #3) | handoffs/2026-10-31-targeted-repairs.md |
 | B-000 | Foundation setup: operating method, capability map, integration requirements, templates, candidate register, seven skills, validator spec checks | PR from `claude/weaverskills-foundation-byneh5` |
 | B-019 | Implement researched skills: 22 upstream packages retrieved at verified SHAs, inspected, adapted where necessary, catalogued; research inputs retained; tools register; loading guide with observed Claude Code discovery | PR #2, handoffs/2026-10-31-researched-skills-import.md |
+| B-047 | Evidence-ingest slice (owner brief 2026-10-31): four candidate repositories inspected at pinned revisions; `evidence-ingest` (PDF → page-accounted extraction → assertions → inspectable passages; three-way citation status; corrections layer; version staleness) and `evidence-ingest-legal` (Bates pin cites, quotation gate) built with fixtures and 32 script tests | branch `skill/evidence-ingest`; sources/research/2026-10-31-evidence-ingest-candidates.md; skills/research/evidence-ingest/evals/results.md |

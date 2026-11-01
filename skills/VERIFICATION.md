@@ -17,6 +17,8 @@ Inspection: every upstream package was read in full by an inspector before adapt
 | `idea-assessment` | consulting | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `opportunity-development` | consulting | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `research-evidence-assessment` | research | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `evidence-ingest` | research | 0.1.0 | firm original (one MIT function adapted, THIRD_PARTY_NOTICES.md) | yes | yes | not tested | written, not run (yes) | no | 25 unittest regressions pass, builder-run, system Python and isolated venv (evals/results.md); OCR test needs tesseract and pdftoppm |
+| `evidence-ingest-legal` | research | 0.1.0 | firm original; depends on evidence-ingest records | yes | yes | not tested | written, not run (yes) | no | 7 unittest regressions pass, builder-run (evals/results.md) |
 | `engagement-handoff` | operations | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `institutional-learning` | operations | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `skill-discovery-assessment` | skill-engineering | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |

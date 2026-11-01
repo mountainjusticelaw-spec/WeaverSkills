@@ -1,0 +1,146 @@
+{
+  "schema": "evidence-ingest-legal/gate@1",
+  "version": "0.1.0",
+  "created_utc": "2026-11-01T00:31:05Z",
+  "check_report": {
+    "path": "out/check_v1/check.json",
+    "sha256": "42c7f430913b7b1cfc12c29d8e657003619907738c226d6d393821750b5742f8"
+  },
+  "require_bates": true,
+  "bates_pattern": "\\b([A-Z][A-Z0-9]{1,15})[-_ ]?(\\d{4,10})\\b",
+  "scope_note": "Record citations only. Legal authority (cases, statutes, rules) is not checked here.",
+  "readiness_note": "quotation_ready means the quotation and its pin cite were mechanically and humanly checked against the record; it is not a judgment that the argument is sound.",
+  "citations": [
+    {
+      "assertion_id": "S1",
+      "citation_index": 1,
+      "doc_id": "memo",
+      "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+      "page": 2,
+      "bates": "SYNTH-000002",
+      "bates_note": null,
+      "pin": "SYNTH-000002 (memo p. 2)",
+      "quotation_ready": true,
+      "blocking_reasons": []
+    },
+    {
+      "assertion_id": "S2",
+      "citation_index": 1,
+      "doc_id": "memo",
+      "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+      "page": 1,
+      "bates": "SYNTH-000001",
+      "bates_note": null,
+      "pin": "SYNTH-000001 (memo p. 1)",
+      "quotation_ready": false,
+      "blocking_reasons": [
+        "support not established by review: unreviewed"
+      ]
+    },
+    {
+      "assertion_id": "S3",
+      "citation_index": 1,
+      "doc_id": "memo",
+      "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+      "page": 2,
+      "bates": "SYNTH-000002",
+      "bates_note": null,
+      "pin": "SYNTH-000002 (memo p. 2)",
+      "quotation_ready": false,
+      "blocking_reasons": [
+        "support not established by review: contradicted"
+      ]
+    },
+    {
+      "assertion_id": "S4",
+      "citation_index": 1,
+      "doc_id": "memo",
+      "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+      "page": 1,
+      "bates": "SYNTH-000001",
+      "bates_note": null,
+      "pin": "SYNTH-000001 (memo p. 1)",
+      "quotation_ready": false,
+      "blocking_reasons": [
+        "quotation not located on the cited page: not_found",
+        "support not established by review: unreviewed"
+      ]
+    },
+    {
+      "assertion_id": "S5",
+      "citation_index": 1,
+      "doc_id": "memo",
+      "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+      "page": 1,
+      "bates": "SYNTH-000001",
+      "bates_note": null,
+      "pin": "SYNTH-000001 (memo p. 1)",
+      "quotation_ready": false,
+      "blocking_reasons": [
+        "quotation not located on the cited page: not_found",
+        "support not established by review: unreviewed"
+      ]
+    },
+    {
+      "assertion_id": "S6",
+      "citation_index": 1,
+      "doc_id": "memo",
+      "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+      "page": 1,
+      "bates": "SYNTH-000001",
+      "bates_note": null,
+      "pin": "SYNTH-000001 (memo p. 1)",
+      "quotation_ready": false,
+      "blocking_reasons": [
+        "quotation differs from the source text (spacing, case, quote marks, ligatures, or hyphenation); conform the quotation to the source wording",
+        "support not established by review: unreviewed"
+      ]
+    },
+    {
+      "assertion_id": "S7",
+      "citation_index": 1,
+      "doc_id": "mixed",
+      "source_sha256": "d768c97e4a11230f2166070483439c3e9fa23a14ef13b03b5569236756d5ed6e",
+      "page": 2,
+      "bates": "SYNTH-000102",
+      "bates_note": "read by OCR; confirm against the page image",
+      "pin": "SYNTH-000102 (mixed p. 2)",
+      "quotation_ready": true,
+      "blocking_reasons": []
+    },
+    {
+      "assertion_id": "S8",
+      "citation_index": 1,
+      "doc_id": "mixed",
+      "source_sha256": "d768c97e4a11230f2166070483439c3e9fa23a14ef13b03b5569236756d5ed6e",
+      "page": 3,
+      "bates": null,
+      "bates_note": null,
+      "pin": "mixed p. 3",
+      "quotation_ready": false,
+      "blocking_reasons": [
+        "source or page not usable: page_empty",
+        "quotation not located on the cited page: not_checked",
+        "support not established by review: unreviewed",
+        "no single Bates number on the cited page (none)"
+      ]
+    },
+    {
+      "assertion_id": "S9",
+      "citation_index": 1,
+      "doc_id": "memo",
+      "source_sha256": "fc45d67d75397170cc79a93eccd2c347058eca501bc0c02f8dcbaf71e1cfe278",
+      "page": 1,
+      "bates": null,
+      "bates_note": null,
+      "pin": "memo p. 1",
+      "quotation_ready": false,
+      "blocking_reasons": [
+        "source or page not usable: source_version_mismatch",
+        "quotation not located on the cited page: not_checked",
+        "support review is stale: reviewed passage, page, or source version differs from the current match",
+        "no single Bates number on the cited page (unknown page)"
+      ]
+    }
+  ]
+}
