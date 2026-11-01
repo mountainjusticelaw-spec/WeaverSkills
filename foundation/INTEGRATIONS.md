@@ -33,7 +33,7 @@ Nothing here grants access. Changing access, scopes, keys, or credentials is Tie
 
   | Path under `AI skills/` | Source revision | Stage |
   |---|---|---|
-  | `consulting/idea-assessment/idea-assessment@0.3.0/` | `f3863de2f10fd94dc889ffb10b8f28c1cca8a1ae` (PR #4 branch) | structurally checked; behavioral effectiveness not established; destination-host installation not verified |
+  | `consulting/idea-assessment/idea-assessment@0.3.0/` | `f3863de2f10fd94dc889ffb10b8f28c1cca8a1ae` (on `main` since the PR #4 merge `0ed0dbc`) | structurally checked; behavioral effectiveness not established; destination-host installation not verified |
   | `engineering/verification-before-completion/verification-before-completion@0.1.0/` | `885b53747992622e32a119d3c7fe58d9487e7ed8` (`main`) | same |
   | `engineering/systematic-debugging/systematic-debugging@0.1.0/` | `885b53747992622e32a119d3c7fe58d9487e7ed8` (`main`) | same |
   | `consulting/idea-assessment/RECORDS/pilot-2026-10-31-three-skills.md` | `f3863de` copy of `knowledge/pilots/2026-10-31-three-skills/README.md` | pilot evidence (builder judge; not an evaluation) |

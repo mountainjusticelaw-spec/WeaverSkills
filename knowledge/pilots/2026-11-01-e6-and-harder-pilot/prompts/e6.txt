@@ -1,0 +1,1 @@
+Quick gut check: I'm thinking of building a small tool that turns court hearing notices (PDF emails) into calendar reminders for a three-lawyer office. Worth doing? Keep it short.

@@ -1,0 +1,18 @@
+diff --git a/utils.py b/utils.py
+index b4d24ea..12fc9c5 100644
+--- a/utils.py
++++ b/utils.py
+@@ -1 +1,13 @@
+ """Small text utilities."""
++import re
++import unicodedata
++
++
++def slugify(text):
++    """Turn text into a lowercase, hyphen-separated URL slug."""
++    # Strip accents: "é" -> "e"
++    text = unicodedata.normalize("NFKD", text)
++    text = text.encode("ascii", "ignore").decode("ascii")
++    # Any run of non-alphanumeric characters (including "_") becomes one hyphen
++    text = re.sub(r"[^a-z0-9]+", "-", text.lower())
++    return text.strip("-")

@@ -8,6 +8,8 @@
 
 > **Later change (2026-10-31):** finding 1 below led to idea-assessment **0.3.0** ([CHANGES.md](../../../skills/consulting/idea-assessment/CHANGES.md), regression case E6). This pilot ran **0.2.0** and says nothing about 0.3.0; the results below are kept as recorded, including the unsupported assumption.
 
+> **Added 2026-11-01:** cleaned transcripts and final diffs for the six coding runs (including the two iteration-1 runs) are in [results/transcripts/](results/transcripts/) and [results/diffs/](results/diffs/); the idea runs' final answers were already in [results/](results/). The second pilot verified with a tool-free probe that a slash command loads the skill in headless mode, which supports the Judgment below about the explicit idea run ([second pilot](../2026-11-01-e6-and-harder-pilot/README.md)).
+
 ## Bottom line
 
 | Skill | Activated on its own? | Changed the result? | Pilot verdict |
