@@ -30,3 +30,7 @@ Append one section per run. Do not edit past runs; record corrections as a new r
 
 Details: `knowledge/pilots/2026-11-01-e6-and-harder-pilot/` in the WeaverSkills repository.
 
+## Version note 2026-11-01 (not a run)
+
+Version 0.3.1 changes the quick-take guidance (B-048; see `CHANGES.md`). The E6 run above tested 0.3.0; it is not evidence about 0.3.1, and no run of 0.3.1 has been recorded.
+

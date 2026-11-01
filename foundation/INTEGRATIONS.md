@@ -38,6 +38,7 @@ Nothing here grants access. Changing access, scopes, keys, or credentials is Tie
   | `engineering/systematic-debugging/systematic-debugging@0.1.0/` | `885b53747992622e32a119d3c7fe58d9487e7ed8` (`main`) | same |
   | `consulting/idea-assessment/RECORDS/pilot-2026-10-31-three-skills.md` | `f3863de` copy of `knowledge/pilots/2026-10-31-three-skills/README.md` | pilot evidence (builder judge; not an evaluation) |
 
+- **Repository versions have moved on:** idea-assessment is 0.3.1 in the repository since 2026-11-01 (B-048); the stored copy is 0.3.0 and stays labeled as 0.3.0. Storing newer versions is BACKLOG B-045.
 - **Verification:** all 36 stored files match the source bundle (Dropbox `content_hash` equals the locally computed hash; sizes equal). Details in decision 0005.
 - **Tooling:** written through the Dropbox connector's text-file tool, which keeps no file permissions; a script's executable bit must be restored after copying out (none of the stored scripts is executable in git). A repository script that builds storage bundles is BACKLOG B-009; indexing is B-046.
 

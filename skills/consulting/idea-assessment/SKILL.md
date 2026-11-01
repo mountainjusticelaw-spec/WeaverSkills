@@ -73,13 +73,13 @@ Give one recommendation: **pursue**, **pursue staged**, **reshape** (say how), *
 
 ## Output
 
-Quick take: recommendation first, then the three or four points that drive it, the biggest uncertainty and how to test it, and the next action.
+Quick take: recommendation and its confidence (high, medium, or low) first, then the three or four points that drive it, the biggest uncertainty and how to test it, and the next action. One confidence level for the recommendation is enough; a hedge such as "probably" is not a confidence level.
 
 Full assessment: use [references/assessment-template.md](references/assessment-template.md). Lead with the recommendation.
 
 ## Quality bar
 
-- The recommendation is stated in the first lines and is unambiguous.
+- The recommendation is stated in the first lines, with its confidence level, and is unambiguous.
 - Any fatal flaw is named early, not buried after the analysis.
 - Alternatives include at least one existing solution and "do nothing", or say why they do not apply.
 - No unlabeled factual claims about markets, competitors, prices, or laws.
