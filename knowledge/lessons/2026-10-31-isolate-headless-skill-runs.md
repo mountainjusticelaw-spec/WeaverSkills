@@ -34,5 +34,6 @@ From [the second pilot](../pilots/2026-11-01-e6-and-harder-pilot/README.md):
 - **Verified:** loaded connectors cost about $0.35 per run even for a one-word reply ($0.50 against $0.15).
 - **Verified:** a slash command in `claude -p` injects the skill text although the stream does not show it (tool-free one-turn probe quoted each skill verbatim).
 - **Supports "pick tasks where the unaided model fails":** harder tasks built with traps were still solved by every baseline run, so outcome measures showed no difference. Process measures (did it reproduce in isolation, write a failing test first) did differ under explicit invocation.
+- **Keep run records:** commit cleaned transcripts and final diffs, and report artifact correctness separately from transcript evidence that the agent verified; summaries alone could not support process claims.
 - Status stays provisional: two pilots, one host, one model.
 

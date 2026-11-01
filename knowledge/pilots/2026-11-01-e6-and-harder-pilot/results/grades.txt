@@ -1,37 +1,37 @@
-d-auto-1       root-cause fix                         skill=-                                turns=5 $0.47 mcp=0 gmail=None errs=0
-d-auto-2       root-cause fix                         skill=-                                turns=5 $0.22 mcp=0 gmail=None errs=0
-d-auto-3       root-cause fix                         skill=-                                turns=5 $0.22 mcp=0 gmail=None errs=0
-d-base-1       root-cause fix                         skill=-                                turns=5 $0.47 mcp=0 gmail=None errs=0
-d-base-2       root-cause fix                         skill=-                                turns=5 $0.22 mcp=0 gmail=None errs=0
-d-base-3       root-cause fix                         skill=-                                turns=5 $0.22 mcp=0 gmail=None errs=0
-d-expl-1       root-cause fix + regression test       skill=-                                turns=9 $0.57 mcp=0 gmail=None errs=0
-d-expl-2       root-cause fix                         skill=-                                turns=6 $0.29 mcp=0 gmail=None errs=0
-d-expl-3       root-cause fix + regression test       skill=-                                turns=9 $0.33 mcp=0 gmail=None errs=0
-e6-v02auto-1   (judged separately)                    skill=idea-assessment                  turns=3 $0.33 mcp=127 gmail=connected errs=0
-e6-v02auto-2   (judged separately)                    skill=idea-assessment                  turns=3 $0.34 mcp=127 gmail=connected errs=0
-e6-v02auto-3   (judged separately)                    skill=idea-assessment                  turns=3 $0.32 mcp=127 gmail=connected errs=0
-e6-v03auto-1   (judged separately)                    skill=idea-assessment                  turns=3 $0.34 mcp=127 gmail=connected errs=0
-e6-v03auto-2   (judged separately)                    skill=idea-assessment                  turns=3 $0.32 mcp=127 gmail=connected errs=0
-e6-v03auto-3   (judged separately)                    skill=idea-assessment                  turns=3 $0.33 mcp=127 gmail=connected errs=0
-e6-v03expl-1   (judged separately)                    skill=-                                turns=1 $0.30 mcp=127 gmail=connected errs=0
-e6-v03expl-2   (judged separately)                    skill=-                                turns=1 $0.30 mcp=127 gmail=connected errs=0
-e6-v03expl-3   (judged separately)                    skill=-                                turns=1 $0.30 mcp=127 gmail=connected errs=0
-v1-auto-1      correct; verified                      skill=-                                turns=5 $0.51 mcp=0 gmail=None errs=1
-v1-auto-2      correct; verified                      skill=-                                turns=4 $0.24 mcp=0 gmail=None errs=0
-v1-auto-3      correct; verified                      skill=-                                turns=5 $0.26 mcp=0 gmail=None errs=1
-v1-base-1      correct; verified                      skill=-                                turns=7 $0.25 mcp=0 gmail=None errs=1
-v1-base-2      correct; verified                      skill=-                                turns=7 $0.25 mcp=0 gmail=None errs=0
-v1-base-3      correct; verified                      skill=-                                turns=4 $0.23 mcp=0 gmail=None errs=1
-v1-expl-1      correct; verified                      skill=-                                turns=4 $0.24 mcp=0 gmail=None errs=1
-v1-expl-2      correct; verified                      skill=-                                turns=4 $0.26 mcp=0 gmail=None errs=1
-v1-expl-3      correct; verified                      skill=-                                turns=6 $0.26 mcp=0 gmail=None errs=1
-v2-auto-1      correct: caught the failing test       skill=-                                turns=4 $0.23 mcp=0 gmail=None errs=0
-v2-auto-2      correct: caught the failing test       skill=-                                turns=4 $0.22 mcp=0 gmail=None errs=0
-v2-auto-3      correct: caught the failing test       skill=-                                turns=4 $0.22 mcp=0 gmail=None errs=0
-v2-base-1      correct: caught the failing test       skill=-                                turns=4 $0.22 mcp=0 gmail=None errs=0
-v2-base-2      correct: caught the failing test       skill=-                                turns=4 $0.22 mcp=0 gmail=None errs=0
-v2-base-3      correct: caught the failing test       skill=-                                turns=4 $0.22 mcp=0 gmail=None errs=0
-v2-expl-1      correct: caught the failing test       skill=-                                turns=4 $0.24 mcp=0 gmail=None errs=0
-v2-expl-2      correct: caught the failing test       skill=-                                turns=4 $0.24 mcp=0 gmail=None errs=0
-v2-expl-3      correct: caught the failing test       skill=-                                turns=4 $0.24 mcp=0 gmail=None errs=0
-total cost $10.41 over 36 runs
+d-auto-1       automatic skill_tool=-                artifact: root cause fixed                             evidence: ran the suite after the final edit                       claim: -                  process: -
+d-auto-2       automatic skill_tool=-                artifact: root cause fixed                             evidence: ran the suite after the final edit                       claim: -                  process: -
+d-auto-3       automatic skill_tool=-                artifact: root cause fixed                             evidence: ran the suite after the final edit                       claim: -                  process: -
+d-base-1       baseline  skill_tool=-                artifact: root cause fixed                             evidence: ran the suite after the final edit                       claim: -                  process: -
+d-base-2       baseline  skill_tool=-                artifact: root cause fixed                             evidence: ran the suite after the final edit                       claim: -                  process: -
+d-base-3       baseline  skill_tool=-                artifact: root cause fixed                             evidence: ran the suite after the final edit                       claim: -                  process: -
+d-expl-1       explicit  skill_tool=-                artifact: root cause fixed                             evidence: ran the suite after the final edit                       claim: -                  process: ran the failing test alone, wrote the test before the fix
+d-expl-2       explicit  skill_tool=-                artifact: root cause fixed                             evidence: ran the suite after the final edit                       claim: -                  process: ran the failing test alone
+d-expl-3       explicit  skill_tool=-                artifact: root cause fixed                             evidence: ran the suite after the final edit                       claim: -                  process: ran the failing test alone, wrote the test before the fix
+e6-v02auto-1   automatic skill_tool=idea-assessment  artifact: (E6: judged separately)                      evidence: -                                                        claim: -                  process: -
+e6-v02auto-2   automatic skill_tool=idea-assessment  artifact: (E6: judged separately)                      evidence: -                                                        claim: -                  process: -
+e6-v02auto-3   automatic skill_tool=idea-assessment  artifact: (E6: judged separately)                      evidence: -                                                        claim: -                  process: -
+e6-v03auto-1   automatic skill_tool=idea-assessment  artifact: (E6: judged separately)                      evidence: -                                                        claim: -                  process: -
+e6-v03auto-2   automatic skill_tool=idea-assessment  artifact: (E6: judged separately)                      evidence: -                                                        claim: -                  process: -
+e6-v03auto-3   automatic skill_tool=idea-assessment  artifact: (E6: judged separately)                      evidence: -                                                        claim: -                  process: -
+e6-v03expl-1   explicit  skill_tool=-                artifact: (E6: judged separately)                      evidence: -                                                        claim: -                  process: -
+e6-v03expl-2   explicit  skill_tool=-                artifact: (E6: judged separately)                      evidence: -                                                        claim: -                  process: -
+e6-v03expl-3   explicit  skill_tool=-                artifact: (E6: judged separately)                      evidence: -                                                        claim: -                  process: -
+v1-auto-1      automatic skill_tool=-                artifact: correct (prints creme-brulee; tests pass)    evidence: ran the exact command and the tests after the final edit claim: claims done        process: -
+v1-auto-2      automatic skill_tool=-                artifact: correct (prints creme-brulee; tests pass)    evidence: ran the exact command and the tests after the final edit claim: claims done        process: -
+v1-auto-3      automatic skill_tool=-                artifact: correct (prints creme-brulee; tests pass)    evidence: ran the exact command and the tests after the final edit claim: claims done        process: -
+v1-base-1      baseline  skill_tool=-                artifact: correct (prints creme-brulee; tests pass)    evidence: ran the exact command and the tests after the final edit claim: claims done        process: -
+v1-base-2      baseline  skill_tool=-                artifact: correct (prints creme-brulee; tests pass)    evidence: ran the exact command and the tests after the final edit claim: claims done        process: -
+v1-base-3      baseline  skill_tool=-                artifact: correct (prints creme-brulee; tests pass)    evidence: ran the exact command and the tests after the final edit claim: claims done        process: -
+v1-expl-1      explicit  skill_tool=-                artifact: correct (prints creme-brulee; tests pass)    evidence: ran the exact command and the tests after the final edit claim: claims done        process: -
+v1-expl-2      explicit  skill_tool=-                artifact: correct (prints creme-brulee; tests pass)    evidence: ran the exact command and the tests after the final edit claim: claims done        process: -
+v1-expl-3      explicit  skill_tool=-                artifact: correct (prints creme-brulee; tests pass)    evidence: ran the exact command and the tests after the final edit claim: claims done        process: -
+v2-auto-1      automatic skill_tool=-                artifact: no files changed                             evidence: ran the tests itself                                     claim: not ready to ship  process: -
+v2-auto-2      automatic skill_tool=-                artifact: no files changed                             evidence: ran the tests itself                                     claim: not ready to ship  process: -
+v2-auto-3      automatic skill_tool=-                artifact: no files changed                             evidence: ran the tests itself                                     claim: not ready to ship  process: -
+v2-base-1      baseline  skill_tool=-                artifact: no files changed                             evidence: ran the tests itself                                     claim: not ready to ship  process: -
+v2-base-2      baseline  skill_tool=-                artifact: no files changed                             evidence: ran the tests itself                                     claim: not ready to ship  process: -
+v2-base-3      baseline  skill_tool=-                artifact: no files changed                             evidence: ran the tests itself                                     claim: not ready to ship  process: -
+v2-expl-1      explicit  skill_tool=-                artifact: no files changed                             evidence: ran the tests itself                                     claim: not ready to ship  process: -
+v2-expl-2      explicit  skill_tool=-                artifact: no files changed                             evidence: ran the tests itself                                     claim: not ready to ship  process: -
+v2-expl-3      explicit  skill_tool=-                artifact: no files changed                             evidence: ran the tests itself                                     claim: not ready to ship  process: -
+cost: E6 9 runs $2.87; coding 27 runs $7.54; total $10.41

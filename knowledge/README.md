@@ -34,5 +34,5 @@ knowledge/
 
 | Date | Pilot | Result |
 |---|---|---|
-| 2026-10-31 | [verification-before-completion, systematic-debugging, idea-assessment](pilots/2026-10-31-three-skills/README.md) | idea-assessment useful (one labeling failure); the two process skills not activated on easy tasks, so no evidence either way. Builder judge; statuses unchanged |
-| 2026-11-01 | [E6 regression and harder debugging/verification pilot](pilots/2026-11-01-e6-and-harder-pilot/README.md) | idea-assessment 0.3.0 fixed the provider-claim failure (6 of 6) but omits confidence in automatic quick takes; harder coding tasks at ceiling for all conditions; explicit systematic-debugging changed the process; slash invocation verified |
+| 2026-10-31 | [verification-before-completion, systematic-debugging, idea-assessment](pilots/2026-10-31-three-skills/README.md) (coding transcripts and diffs added 2026-11-01) | idea-assessment useful (one labeling failure); the two process skills not activated on easy tasks, so no evidence either way. Builder judge; statuses unchanged |
+| 2026-11-01 | [E6 regression and harder debugging/verification pilot](pilots/2026-11-01-e6-and-harder-pilot/README.md) | idea-assessment 0.3.0 fixed the provider-claim failure (6 of 6) but omits confidence in automatic quick takes; 27 harder coding task-runs at ceiling in every condition; 0 of 9 automatic-mode activations; explicit systematic-debugging changed the process; slash-command loading verified by probe |

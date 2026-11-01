@@ -1,0 +1,16 @@
+diff --git a/utils.py b/utils.py
+index b4d24ea..e9c32c7 100644
+--- a/utils.py
++++ b/utils.py
+@@ -1 +1,11 @@
+ """Small text utilities."""
++import re
++import unicodedata
++
++
++def slugify(text):
++    """Turn text into a lowercase, hyphen-separated, ASCII-only slug."""
++    text = unicodedata.normalize("NFKD", text)
++    text = text.encode("ascii", "ignore").decode("ascii")
++    text = re.sub(r"[^a-z0-9]+", "-", text.lower())
++    return text.strip("-")
