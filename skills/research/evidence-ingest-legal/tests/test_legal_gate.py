@@ -114,6 +114,7 @@ class LegalGate(unittest.TestCase):
     def test_bates_per_page_needs_a_configured_prefix(self):
         report = lg.bates_for_extraction(lg.load_extraction(self.tmp / "v1"), prefixes=["SYNTH"])
         self.assertEqual([p["bates"] for p in report["pages"]], ["SYNTH-000001", "SYNTH-000002", "SYNTH-000003"])
+        self.assertEqual([p["bates_layer"] for p in report["pages"]], ["primary", "primary", "primary"])
         generic = lg.bates_for_extraction(lg.load_extraction(self.tmp / "v1"))
         self.assertEqual({p["status"] for p in generic["pages"]}, {"unconfirmed_candidates"})
         self.assertEqual({p["bates"] for p in generic["pages"]}, {None})
@@ -449,6 +450,65 @@ class LegalGate(unittest.TestCase):
         self.assertTrue(any("from OCR" in r for r in rows[0]["blocking_reasons"]), rows[0]["blocking_reasons"])
         self.assertTrue(rows[1]["quotation_ready"], rows[1]["blocking_reasons"])
         self.assertEqual(rows[1]["pin"], "SYNTH-000777 (stamp p. 1)")
+
+    def _supplement_runner(self, line: str):
+        def runner(*_args):
+            tsv = ("level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
+                   f"5\t1\t1\t1\t1\t1\t10\t40\t160\t20\t90\t{line}\n")
+            text, words, mean = ei.parse_tsv(tsv)
+            return {"text": text, "words": words, "mean_confidence": mean, "dpi": 300,
+                    "image_width_px": 400, "image_height_px": 400}
+        return runner
+
+    def test_bates_only_in_the_ocr_supplement_is_reported_and_unverified(self):
+        original = ei.NativeWorker.page
+
+        def page(worker, number, _original=original):
+            reply = _original(worker, number)
+            if isinstance(reply, dict) and "text" in reply:
+                reply = dict(reply, text="The valve was closed for scheduled maintenance today.\n", images=1)
+            return reply
+
+        ei.NativeWorker.page = page
+        try:
+            rec = ei.ingest(CORE / "evals/fixtures/stamp_scan.pdf", self.tmp / "sup", doc_id="stamp",
+                            ocr_runner=self._supplement_runner("SYNTH-000555"),
+                            versions={"python": "x", "pypdf": "x", "tesseract": "tesseract 0 (fake)",
+                                      "pdftoppm": "pdftoppm 0 (fake)", "ocr_language_available": True})
+        finally:
+            ei.NativeWorker.page = original
+        page_bates = lg.bates_for_extraction(lg.load_extraction(self.tmp / "sup"), prefixes=["SYNTH"])["pages"][0]
+        self.assertEqual((page_bates["status"], page_bates["bates"], page_bates["bates_layer"]),
+                         ("found", "SYNTH-000555", "ocr_supplement"))
+        self.assertIn("OCR", page_bates["ocr_note"])
+        quote = "The valve was closed for scheduled maintenance today."
+        cite = {"doc_id": "stamp", "source_sha256": rec["source"]["sha256"], "page": 1, "quote": quote}
+        rows = self.run_gate([self.reviewed(cite), self.reviewed(cite, verified_against_image=True)],
+                             folders=("sup",), require_bates=True)["citations"]
+        self.assertFalse(rows[0]["quotation_ready"])
+        self.assertTrue(any("OCR supplement" in reason for reason in rows[0]["blocking_reasons"]),
+                        rows[0]["blocking_reasons"])
+        self.assertTrue(rows[1]["quotation_ready"], rows[1]["blocking_reasons"])
+        self.assertEqual(rows[1]["pin"], "SYNTH-000555 (stamp p. 1)")
+        self.assertEqual(rows[1]["bates_note"], "read by OCR; confirm against the page image")
+
+    def test_bates_disagreement_between_primary_and_supplement_is_not_guessed(self):
+        rec = ei.ingest(CORE / "evals/fixtures/stamp_scan.pdf", self.tmp / "disagree", doc_id="stamp",
+                        ocr_runner=self._supplement_runner("SYNTH-000888"),
+                        versions={"python": "x", "pypdf": "x", "tesseract": "tesseract 0 (fake)",
+                                  "pdftoppm": "pdftoppm 0 (fake)", "ocr_language_available": True})
+        page_bates = lg.bates_for_extraction(lg.load_extraction(self.tmp / "disagree"), prefixes=["SYNTH"])["pages"][0]
+        self.assertEqual(page_bates["status"], "ambiguous")
+        self.assertIsNone(page_bates["bates"])
+        self.assertEqual(page_bates["candidates"], ["SYNTH-000777", "SYNTH-000888"])
+        cite = {"doc_id": "stamp", "source_sha256": rec["source"]["sha256"], "page": 1,
+                "quote": "CONFIDENTIAL - SYNTHETIC PRODUCTION STAMP"}
+        rows = self.run_gate([self.reviewed(cite, verified_against_image=True)], folders=("disagree",),
+                             require_bates=True)["citations"]
+        self.assertFalse(rows[0]["quotation_ready"])
+        self.assertTrue(any("no single confirmed Bates" in reason for reason in rows[0]["blocking_reasons"]),
+                        rows[0]["blocking_reasons"])
+        self.assertIsNone(rows[0]["bates"])
 
 
 if __name__ == "__main__":

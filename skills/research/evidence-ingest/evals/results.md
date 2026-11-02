@@ -2,6 +2,22 @@
 
 **Status: structurally checked. No behavioral evaluation of the SKILL.md instructions has been run.** The runs below test the scripts, by their builder. They are regression evidence, not an evaluation under the firm's evaluation standard (no independent judge, no agent run against `evals/cases.md`).
 
+## 0.3.1 script regression tests — 2026-11-02
+
+Builder: this session, which also made the 0.3.1 changes. Baseline on `main` `9904b6bd4eb8fc77199a49349d68a988ed86baba` was 90 core tests and 33 legal tests, both OK, and it reproduced two defects (unknown image count treated as complete; Bates only in the OCR supplement reported absent). Record: `sources/research/2026-11-02-evidence-ingest-0.3.1/README.md`.
+
+| Environment | pypdf | tesseract | pdftoppm | Result |
+|---|---|---|---|---|
+| Isolated venv, Python 3.12.3, `REQUIRE_OCR=1` | 6.21.4 | 5.3.4 (eng) | 24.02.0 | 96 tests, OK, 19.443s |
+
+Added: `coverage.images_unassessed` blocks `complete` and the ingest exit code; `batch` on a valid PDF exits 0 and preserves bytes; a mix of that PDF, `.txt`, `.bin`, a corrupt `.docx`, and a corrupt `%PDF-` file exits 3 with every item listed; symlink, directory, and fifo are not followed; a second batch into the same folder exits 2 and leaves the manifest unchanged.
+
+Targeted mutation check: 23 unique planted defects, 26 defect-and-target-test checks, survivors 0. Added for 0.3.1: unknown image count ignored; batch manifest forced complete.
+
+`python3 scripts/validate.py` OK. `python3 -m unittest discover -s scripts -p "test_*.py"` 67 tests OK.
+
+Not evaluated: no agent has run `evals/cases.md`. E13 was added for 0.3.1 and is unrun (B-050). Non-PDF formats are accounted for and not extracted. No hash-locked dependency file was added.
+
 ## 0.3.0 script regression tests — 2026-11-01
 
 Builder: Claude (Opus 5.5), cloud session, which also built 0.2.0. Repairs R1–R5 from the owner-supplied engineering memorandum of 2026-11-01 (review binding to exact location, blocking `doc_id_mismatch`, citation type checks, process-group cleanup after leader exit); details and old-versus-new demonstrations in `sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md`.

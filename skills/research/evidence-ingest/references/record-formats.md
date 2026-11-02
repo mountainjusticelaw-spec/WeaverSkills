@@ -1,6 +1,6 @@
 # Record formats
 
-Load this file when writing assertions or corrections, or when reading records programmatically. All files are UTF-8 JSON. Field names are stable within a schema version; a breaking change gets a new `@N`. Version 0.3.0 writes `extraction@2`, `ocr-words@1`, and `check@3`; it reads `extraction@1` and `extraction@2` records and `assertions@1` and `@2` files.
+Load this file when writing assertions or corrections, or when reading records programmatically. All files are UTF-8 JSON. Field names are stable within a schema version; a breaking change gets a new `@N`. Version 0.3.1 writes `extraction@2`, `ocr-words@1`, `check@3`, and `batch@1`; it reads `extraction@1` and `extraction@2` records and `assertions@1` and `@2` files. 0.3.1 keeps those schemas. It adds `coverage.images_unassessed` and changes `coverage.complete` so an extracted page with an unknown image count is not complete. Because the extractor version is inside `extraction_id`, a 0.3.1 ingest of an unchanged PDF does not reuse a 0.3.0 id.
 
 ## Schema transitions in 0.3.0
 
@@ -33,10 +33,10 @@ Written once by `ingest` into a new folder `<out>/` (the folder must not exist; 
 | `extractor.limits` | `max_input_bytes`, `max_pages`, `open_timeout_s`, `page_timeout_s`, `ocr_timeout_s`, `max_seconds`, `max_page_chars`, `max_render_pixels`, `min_ocr_dpi`, `memory_mb` |
 | `extractor.limit_enforcement` | What this run actually enforced: `platform`, `wall_clock_timeouts`, `process_group_kill`, `worker_rlimits_applied` (per limit: `true`, `"unsupported_on_platform"`, or `"rejected: …"`), `ocr_tool_rlimits`, and `sandbox: false` |
 | `source` | `doc_id`, `original_name`, `sha256`, `size_bytes`, `stored_copy` (read-only copy of the original bytes, written exclusively and re-hashed before parsing), `stored_copy_verified` |
-| `coverage` | `page_count`, `requested_pages`, `requested_out_of_range`, `extracted`, `extracted_native`, `extracted_ocr`, `empty`, `failed`, `not_extracted`, `ocr_supplemented`, `images_not_covered`, `pages_with_warnings`, `all_requested_pages_processed`, `complete`, `meaning` |
+| `coverage` | `page_count`, `requested_pages`, `requested_out_of_range`, `extracted`, `extracted_native`, `extracted_ocr`, `empty`, `failed`, `not_extracted`, `ocr_supplemented`, `images_not_covered`, `images_unassessed` (0.3.1; absent on older records), `pages_with_warnings`, `all_requested_pages_processed`, `complete`, `meaning` |
 | `pages[]` | One entry per page, always, in page order |
 
-`coverage.all_requested_pages_processed` is true when every requested page was extracted or found empty and none failed or was skipped. `coverage.complete` additionally requires that no page with images was left without OCR (`images_not_covered` empty). Neither is a review of content. Empty pages and warnings still need a person's look.
+`coverage.all_requested_pages_processed` is true when every requested page was extracted or found empty and none failed or was skipped. `coverage.complete` additionally requires that no page with images was left without OCR (`images_not_covered` empty) and that no extracted or empty page has an unknown image count (`images_unassessed` empty). Neither is a review of content. Empty pages and warnings still need a person's look. A 0.3.0 record has no `images_unassessed` key; its `complete` flag did not treat an unknown image count as incomplete.
 
 Page entry:
 
@@ -226,3 +226,13 @@ Matching: exact substring of the cited page's primary layer, then normalized, th
 `visual` for `anchored`: `method` (`word-union-per-ocr-line/1`), `contract`, `geometry_id`, `page`, `text_layer`, `render` (`dpi`, image size), `page_geometry`, `regions[]`, `warnings`, `note`. Each region: `line_key`, `word_ids`, `box_px`, `box_display_pt`, `box_user_pt`, `partial_words` (the passage starts or ends inside a word), `precision` (`word-union-within-one-ocr-line`). A region never spans two OCR lines, and a line is split where the horizontal gap between words exceeds three word heights (columns), with a warning. Multiple regions are separate areas; nothing in between them is claimed.
 
 `visual` otherwise: `unavailable` with `reason` `native_text_geometry_not_implemented`, `record_has_no_geometry (extraction@1)`, `unsupported_rotation`, or `user_unit_not_supported`; `failed` with `ocr_words_missing`; `alignment_failed` when the passage overlaps no OCR word. Each may carry `approximate`: the whole page as `box_display_pt`, `precision: "page"`, `approximate: true` — never a passage highlight.
+
+## Batch manifest — `evidence-ingest/batch@1`
+
+Written by `batch` to a new folder's `manifest.json`. The folder must not exist. A failed batch deletes its partial directory; a finished manifest is not overwritten.
+
+`complete` is true only when every item has `status: extracted` and `coverage_complete: true`. `counts` is `requested`, `extracted_complete`, `extracted_partial`, `failed`, `unsupported`.
+
+Each item: `index`, `input` (the path as given), `input_name`, `status` (`extracted`, `failed`, `unsupported`), `reason`, `format`, `sha256`, `size_bytes`, `stored_copy`, `extraction_dir`, `extraction_id`, `coverage_complete`.
+
+A PDF whose header is `%PDF-` is extracted under `item-NNNN/extraction/` (the same layout as `ingest`, including the read-only stored original). Anything else that is a regular file at or under `max_input_bytes` is stored at `item-NNNN/source/<sha256>.bin` and marked `unsupported`, or `failed` when the name ends in `.pdf` but the signature is missing. A file over the size limit is hashed and not copied. A symlink is not opened and is not hashed. A directory is `unsupported`. A fifo or other non-regular file is `failed` and is not read.

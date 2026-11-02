@@ -2,6 +2,14 @@
 
 **Status: structurally checked. No behavioral evaluation of the SKILL.md instructions has been run.** Below are builder-run script regressions, not an evaluation under the firm's standard.
 
+## 0.3.1 script regression tests — 2026-11-02
+
+Builder: this session, which also made the change. Same venv as the core 0.3.1 run (Python 3.12.3, pypdf 6.21.4, tesseract 5.3.4, pdftoppm 24.02.0, `REQUIRE_OCR=1`): 35 tests, OK, 6.973s.
+
+Added: a production number that exists only in the OCR supplement is `found` with `bates_layer: ocr_supplement` and blocks until `verified_against_image`; primary `SYNTH-000777` against supplement `SYNTH-000888` is `ambiguous` and is not used as a pin; memo pages stay `bates_layer: primary`. The real `stamp_scan.pdf` supplement on this host also contains `SYNTH-000777`, so the existing image-verification test still pins that number.
+
+Not evaluated: legal E9 was added for 0.3.1 and is unrun (B-050).
+
 ## 0.3.0 script regression tests — 2026-11-01
 
 Builder: Claude (Opus 5.5). Core 0.3.0 beside this package. Isolated venv (Python 3.13.18, pypdf 6.21.4, tesseract 5.3.4, pdftoppm 24.02.0) with `REQUIRE_OCR=1`: 33 tests, OK. System Python 3.13.18 (pypdf 6.17.0) with `REQUIRE_OCR=1`: 33 tests, OK. Without OCR tools on PATH: 33 tests, OK, 2 skipped.

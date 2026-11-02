@@ -10,6 +10,12 @@ Commands:
            plus a separate OCR supplement on pages that also carry images), and write
            an immutable extraction record: hashes, tool versions, limits, page
            coverage, line segments, and OCR word geometry.
+  batch    Account for every named input. PDFs are extracted with ingest. Other
+           formats, directories, symlinks, and special files are recorded as
+           unsupported or failed and preserved when they are regular files.
+           The batch is complete only when every input extracted with complete
+           page coverage. A mixed valid, unsupported, and corrupt set is never
+           reported as complete.
   check    Resolve each citation in an assertions file against extraction records
            (and any recorded page transcriptions, for example a visual reading of the
            rendered page by a person or model) and report separate results per
@@ -55,8 +61,9 @@ from pathlib import Path
 from typing import Callable, Iterable
 
 EXTRACTOR_NAME = "evidence-ingest"
-EXTRACTOR_VERSION = "0.3.0"
+EXTRACTOR_VERSION = "0.3.1"
 EXTRACTION_SCHEMA = "evidence-ingest/extraction@2"
+BATCH_SCHEMA = "evidence-ingest/batch@1"
 LEGACY_EXTRACTION_SCHEMAS = ("evidence-ingest/extraction@1",)
 ASSERTIONS_SCHEMAS = ("evidence-ingest/assertions@1", "evidence-ingest/assertions@2")
 ASSERTIONS_SCHEMA = "evidence-ingest/assertions@2"
@@ -811,6 +818,9 @@ def ingest(pdf_path: Path, out_dir: Path, *, doc_id: str | None = None, ocr_mode
                 rec["text_file"], rec["text_sha256"] = name, sha256_text(text)
                 if not rec["images"]:
                     rec["image_coverage"] = "none" if rec["images"] == 0 else "unknown"
+                    if rec["images"] is None:
+                        rec["warnings"].append(
+                            "image count could not be read; image content is not known to be covered")
                 elif mixed_ocr == "auto" and can_ocr and ocr_mode != "off":
                     try:
                         result = ocr_runner(stored, number, ocr_lang, ocr_dpi, rec["geometry"], limits)
@@ -842,6 +852,8 @@ def ingest(pdf_path: Path, out_dir: Path, *, doc_id: str | None = None, ocr_mode
         for r in page_records:
             by_status[r["status"]].append(r["page"])
         uncovered = [r["page"] for r in page_records if r["image_coverage"] in ("not_covered", "ocr_failed")]
+        unassessed = [r["page"] for r in page_records
+                      if r["image_coverage"] == "unknown" and r["status"] in ("extracted", "empty")]
         processed = not by_status["failed"] and not by_status["not_extracted"] and not out_of_range
         coverage = {
             "page_count": page_count,
@@ -855,12 +867,13 @@ def ingest(pdf_path: Path, out_dir: Path, *, doc_id: str | None = None, ocr_mode
             "not_extracted": by_status["not_extracted"],
             "ocr_supplemented": [r["page"] for r in page_records if r["image_coverage"] == "ocr_supplement"],
             "images_not_covered": uncovered,
+            "images_unassessed": unassessed,
             "pages_with_warnings": [r["page"] for r in page_records if r["warnings"]],
             "all_requested_pages_processed": processed,
-            "complete": processed and not uncovered,
-            "meaning": "Extraction coverage only. 'complete' means every requested page produced a text layer and "
-                       "no page with images was left without OCR. It is not a review of the content, and OCR text "
-                       "can be wrong.",
+            "complete": processed and not uncovered and not unassessed,
+            "meaning": "Extraction coverage only. 'complete' means every requested page produced a text layer, "
+                       "no page with images was left without OCR, and no extracted page has an unknown image count. "
+                       "It is not a review of the content, and OCR text can be wrong.",
         }
         config = {"ocr_mode": ocr_mode, "mixed_ocr": mixed_ocr, "ocr_lang": ocr_lang, "ocr_dpi": ocr_dpi,
                   "min_native_chars": MIN_NATIVE_CHARS, "pages": pages}
@@ -1755,7 +1768,8 @@ def render_report(report: dict, extractions: list[dict]) -> str:
         lines.append(f"- `{e['source']['doc_id']}` sha256 `{e['source']['sha256']}`; {e['schema']}; extraction "
                      f"`{e['extraction_id'][:16]}`; pages {cov['page_count']}; native {cov['extracted_native']}; "
                      f"OCR {cov['extracted_ocr']}; OCR supplement {cov.get('ocr_supplemented', 'n/a')}; "
-                     f"images not covered {cov.get('images_not_covered', 'unknown (extraction@1)')}; empty "
+                     f"images not covered {cov.get('images_not_covered', 'unknown (extraction@1)')}; "
+                     f"image count unassessed {cov.get('images_unassessed', 'n/a')}; empty "
                      f"{cov['empty']}; failed {cov['failed']}; not extracted {cov['not_extracted']}; extraction "
                      f"coverage complete: {'yes' if cov['complete'] else 'NO'}")
     if report.get("layer_comparison"):
@@ -1843,6 +1857,142 @@ def show_passage(folder: Path, page: int, start: int | None, end: int | None, la
 
 # --------------------------------------------------------------------------- cli
 
+def _classify_input(path: Path) -> tuple[str, str | None]:
+    """What kind of filesystem object a batch input is, without following links or opening fifos."""
+    path = Path(path)
+    try:
+        if os.path.islink(path):
+            return "symlink", "symlink: refusing to read through a link"
+        if not os.path.lexists(path):
+            return "missing", "not found"
+    except OSError as exc:
+        return "error", f"cannot stat: {type(exc).__name__}: {exc}"
+    if path.is_dir():
+        return "directory", "directory: each batch item must be a file"
+    if not path.is_file():
+        return "special", "not a regular file"
+    return "file", None
+
+
+def _write_bytes_new(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("xb") as handle:
+        handle.write(data)
+    os.chmod(path, 0o444)
+
+
+def _batch_item(index: int, path: Path, root: Path, limits: dict, ocr_mode: str, mixed_ocr: str,
+                ocr_lang: str, ocr_dpi: int) -> dict:
+    """One requested input. Never raises for a bad file; the manifest keeps the attempt."""
+    entry = {
+        "index": index, "input": str(path), "input_name": path.name, "status": None, "reason": None,
+        "format": None, "sha256": None, "size_bytes": None, "stored_copy": None, "extraction_dir": None,
+        "extraction_id": None, "coverage_complete": None,
+    }
+    kind, reason = _classify_input(path)
+    if kind != "file":
+        entry.update(status="failed" if kind in ("symlink", "missing", "special", "error") else "unsupported",
+                     reason=reason, format=kind)
+        return entry
+    try:
+        size = path.stat().st_size
+    except OSError as exc:
+        entry.update(status="failed", reason=f"cannot stat: {type(exc).__name__}: {exc}", format="file")
+        return entry
+    entry["size_bytes"] = size
+    if size > limits["max_input_bytes"]:
+        entry.update(status="failed", format="oversized",
+                     reason=f"input is {size} bytes; max_input_bytes is {limits['max_input_bytes']}",
+                     sha256=sha256_file(path))
+        return entry
+    try:
+        data = path.read_bytes()
+    except OSError as exc:
+        entry.update(status="failed", reason=f"cannot read: {type(exc).__name__}: {exc}", format="file")
+        return entry
+    digest = sha256_bytes(data)
+    entry["sha256"] = digest
+    suffix = path.suffix.lower()
+    item_rel = f"item-{index:04d}"
+    if data.startswith(b"%PDF-"):
+        entry["format"] = "pdf"
+        dest = root / item_rel / "extraction"
+        try:
+            record = ingest(path, dest, doc_id=path.stem, ocr_mode=ocr_mode, mixed_ocr=mixed_ocr,
+                            ocr_lang=ocr_lang, ocr_dpi=ocr_dpi, limits=limits)
+        except IngestError as exc:
+            stored = f"{item_rel}/source/{digest}.bin"
+            _write_bytes_new(root / stored, data)
+            entry.update(status="failed", reason=str(exc), stored_copy=stored)
+            return entry
+        if record["source"]["sha256"] != digest:
+            entry.update(status="failed", reason="source changed while the batch was reading it",
+                         extraction_dir=f"{item_rel}/extraction", extraction_id=record["extraction_id"],
+                         stored_copy=f"{item_rel}/extraction/{record['source']['stored_copy']}",
+                         sha256=record["source"]["sha256"], coverage_complete=False)
+            return entry
+        entry.update(status="extracted", extraction_dir=f"{item_rel}/extraction",
+                     extraction_id=record["extraction_id"],
+                     stored_copy=f"{item_rel}/extraction/{record['source']['stored_copy']}",
+                     coverage_complete=bool(record["coverage"]["complete"]))
+        if not entry["coverage_complete"]:
+            entry["reason"] = "extraction coverage is not complete"
+        return entry
+    stored = f"{item_rel}/source/{digest}.bin"
+    _write_bytes_new(root / stored, data)
+    if suffix == ".pdf":
+        entry.update(status="failed", format="pdf", stored_copy=stored,
+                     reason="not a PDF (missing %PDF- signature)")
+    else:
+        entry.update(status="unsupported", format=suffix[1:] if suffix else "unknown", stored_copy=stored,
+                     reason="unsupported format; batch extraction accepts PDF inputs only")
+    return entry
+
+
+def batch(paths: list[Path], out_dir: Path, *, ocr_mode: str = "auto", mixed_ocr: str = "auto",
+          ocr_lang: str = "eng", ocr_dpi: int = 300, limits: dict | None = None) -> dict:
+    """Write a new manifest that accounts for every path. Does not overwrite out_dir."""
+    if not paths:
+        raise IngestError("batch needs at least one input")
+    if ocr_mode not in ("auto", "off", "force") or mixed_ocr not in ("auto", "off"):
+        raise IngestError("ocr mode must be auto|off|force and mixed-ocr auto|off")
+    limits = dict(DEFAULT_LIMITS, **(limits or {}))
+    out_dir = Path(out_dir)
+    if os.path.lexists(out_dir):
+        raise IngestError(f"{out_dir} already exists; each batch goes into a new folder")
+    out_dir.parent.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix=f".{out_dir.name}.partial-", dir=out_dir.parent))
+    try:
+        items = [_batch_item(index, Path(raw), tmp, limits, ocr_mode, mixed_ocr, ocr_lang, ocr_dpi)
+                 for index, raw in enumerate(paths, start=1)]
+        counts = {
+            "requested": len(items),
+            "extracted_complete": sum(i["status"] == "extracted" and i["coverage_complete"] for i in items),
+            "extracted_partial": sum(i["status"] == "extracted" and not i["coverage_complete"] for i in items),
+            "failed": sum(i["status"] == "failed" for i in items),
+            "unsupported": sum(i["status"] == "unsupported" for i in items),
+        }
+        complete = counts["extracted_complete"] == counts["requested"]
+        manifest = {
+            "schema": BATCH_SCHEMA,
+            "created_utc": utc_now(),
+            "extractor": {"name": EXTRACTOR_NAME, "version": EXTRACTOR_VERSION},
+            "complete": complete,
+            "meaning": "Batch accounting for every requested input. complete is true only when every input "
+                       "is a PDF whose extraction coverage is complete. Unsupported, failed, and partial inputs "
+                       "stay in this manifest. complete is not a review of content, and a PDF extraction can still "
+                       "be wrong.",
+            "counts": counts,
+            "items": items,
+        }
+        write_new_text(tmp / "manifest.json", json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+        os.rename(tmp, out_dir)
+        return manifest
+    except BaseException:
+        _remove_tree(tmp)
+        raise
+
+
 def _limit_args(parser):
     for key, value in DEFAULT_LIMITS.items():
         parser.add_argument("--" + key.replace("_", "-"), type=type(value), default=value)
@@ -1865,6 +2015,14 @@ def main(argv: list[str] | None = None) -> int:
     p_ing.add_argument("--ocr-dpi", type=int, default=300)
     p_ing.add_argument("--pages", help="pages to extract, e.g. 1-3,5 (others are recorded as not extracted)")
     _limit_args(p_ing)
+    p_bat = sub.add_parser("batch", help="account for every input; extract PDFs; never call a mixed batch complete")
+    p_bat.add_argument("inputs", type=Path, nargs="+")
+    p_bat.add_argument("--out", type=Path, required=True, help="new folder for manifest.json and per-item records")
+    p_bat.add_argument("--ocr", choices=("auto", "off", "force"), default="auto")
+    p_bat.add_argument("--mixed-ocr", choices=("auto", "off"), default="auto")
+    p_bat.add_argument("--ocr-lang", default="eng")
+    p_bat.add_argument("--ocr-dpi", type=int, default=300)
+    _limit_args(p_bat)
     p_chk = sub.add_parser("check", help="check assertions against extraction records")
     p_chk.add_argument("--extraction", type=Path, action="append", required=True)
     p_chk.add_argument("--assertions", type=Path, required=True)
@@ -1890,6 +2048,17 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps({"extraction_id": record["extraction_id"], "source_sha256": record["source"]["sha256"],
                               "geometry_id": record["geometry"]["geometry_id"], "coverage": cov}, indent=2))
             return EXIT_OK if cov["complete"] else EXIT_PARTIAL
+        if args.command == "batch":
+            limits = {k: getattr(args, k) for k in DEFAULT_LIMITS}
+            manifest = batch(args.inputs, args.out, ocr_mode=args.ocr, mixed_ocr=args.mixed_ocr,
+                             ocr_lang=args.ocr_lang, ocr_dpi=args.ocr_dpi, limits=limits)
+            print(json.dumps({"schema": manifest["schema"], "complete": manifest["complete"],
+                              "counts": manifest["counts"],
+                              "items": [{"index": i["index"], "input_name": i["input_name"], "status": i["status"],
+                                         "reason": i["reason"], "format": i["format"],
+                                         "coverage_complete": i["coverage_complete"]} for i in manifest["items"]]},
+                             indent=2))
+            return EXIT_OK if manifest["complete"] else EXIT_PARTIAL
         if args.command == "check":
             current = {}
             for item in args.current:

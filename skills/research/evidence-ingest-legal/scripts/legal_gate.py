@@ -10,7 +10,10 @@ Two commands:
 
   bates  Find production numbers with a configured prefix (for example SYNTH) on
          each extracted page and report one locator per page, or none, or
-         ambiguous. Without a prefix or explicit pattern, matches are reported
+         ambiguous. The primary text and, when present, the OCR supplement are
+         both searched. A number found only in the supplement is labelled as OCR.
+         If the two layers name different numbers, the page is ambiguous and none
+         is chosen. Without a prefix or explicit pattern, matches are reported
          only as unconfirmed candidates, because a generic letters-plus-digits
          pattern also matches form numbers, ZIP codes, and standards.
   gate   Apply a stricter quotation gate for filings and other legal work
@@ -40,7 +43,7 @@ import re
 import sys
 from pathlib import Path
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 GATE_SCHEMA = "evidence-ingest-legal/gate@2"
 BATES_SCHEMA = "evidence-ingest-legal/bates@1"
 DEFAULT_BATES = r"\b([A-Z][A-Z0-9]{1,15})[-_ ]?(\d{4,10})\b"   # candidates only
@@ -134,7 +137,7 @@ def load_extraction(folder: Path) -> dict:
         raise GateError(f"{folder}: not an evidence-ingest extraction@1/@2 record")
     if sha256_text(canonical_json(extraction_identity(record))) != record.get("extraction_id"):
         raise GateError(f"{folder}: extraction_id does not match the record's contents; re-run check")
-    texts = {}
+    texts, supplements = {}, {}
     for page in record["pages"]:
         layers = [("text_file", "text_sha256", page)]
         if page.get("supplement"):
@@ -146,7 +149,10 @@ def load_extraction(folder: Path) -> dict:
                     raise GateError(f"{folder}/{info[file_key]}: text hash mismatch; re-run check")
                 if info is page:
                     texts[page["page"]] = text
+                else:
+                    supplements[page["page"]] = text
     record["_texts"] = texts
+    record["_supplements"] = supplements
     record["_folder"] = str(folder)
     return record
 
@@ -161,31 +167,56 @@ def bates_pattern(prefixes: list[str] | None, pattern: str | None) -> tuple[str,
     return DEFAULT_BATES, False
 
 
+def _bates_values(text: str | None, regex: re.Pattern) -> list[str]:
+    if not text:
+        return []
+    found = []
+    for match in regex.finditer(text):
+        value = match.group(0)
+        if value not in found:
+            found.append(value)
+    return found
+
+
 def bates_for_extraction(record: dict, pattern: str | None = None, prefixes: list[str] | None = None) -> dict:
     regex_text, confirmed = bates_pattern(prefixes, pattern)
     regex = re.compile(regex_text)
     pages = []
+    supplements = record.get("_supplements") or {}
     for page in record["pages"]:
-        text = record["_texts"].get(page["page"])
+        primary = record["_texts"].get(page["page"])
+        supplement = supplements.get(page["page"])
         entry = {"page": page["page"], "page_status": page["status"], "page_method": page["method"]}
-        if text is None:
-            entry.update(status="no_text", bates=None, candidates=[])
+        if primary is None and supplement is None:
+            entry.update(status="no_text", bates=None, candidates=[], bates_layer=None)
+            pages.append(entry)
+            continue
+        primary_found = _bates_values(primary, regex)
+        supplement_found = _bates_values(supplement, regex)
+        candidates = list(primary_found)
+        for value in supplement_found:
+            if value not in candidates:
+                candidates.append(value)
+        primary_set, supplement_set = set(primary_found), set(supplement_found)
+        if not candidates:
+            entry.update(status="none", bates=None, candidates=[], bates_layer=None)
+        elif not confirmed:
+            entry.update(status="unconfirmed_candidates", bates=None, candidates=candidates, bates_layer=None,
+                         note="no Bates prefix configured; pass --prefix to confirm a production number")
+        elif primary_set and supplement_set and primary_set != supplement_set:
+            entry.update(status="ambiguous", bates=None, candidates=candidates, bates_layer=None,
+                         note="primary text and the OCR supplement do not name the same production number; none chosen")
+        elif len(primary_set | supplement_set) != 1:
+            entry.update(status="ambiguous", bates=None, candidates=candidates, bates_layer=None)
         else:
-            found = []
-            for match in regex.finditer(text):
-                value = match.group(0)
-                if value not in found:
-                    found.append(value)
-            if not found:
-                entry.update(status="none", bates=None, candidates=[])
-            elif not confirmed:
-                entry.update(status="unconfirmed_candidates", bates=None, candidates=found,
-                             note="no Bates prefix configured; pass --prefix to confirm a production number")
-            elif len(found) == 1:
-                entry.update(status="found", bates=found[0], candidates=found)
+            if primary_set and supplement_set:
+                layer = "both"
+            elif primary_set:
+                layer = "primary"
             else:
-                entry.update(status="ambiguous", bates=None, candidates=found)
-            if page["method"] == "ocr" and found:
+                layer = "ocr_supplement"
+            entry.update(status="found", bates=candidates[0], candidates=candidates, bates_layer=layer)
+            if layer == "ocr_supplement" or page["method"] == "ocr":
                 entry["ocr_note"] = "read by OCR; confirm against the page image"
         pages.append(entry)
     return {"schema": BATES_SCHEMA, "version": VERSION, "pattern": regex_text, "confirmed_pattern": confirmed,
@@ -298,6 +329,10 @@ def gate(check_path: Path, extraction_dirs: list[Path], *, pattern: str | None =
             elif require_bates:
                 blocks.append(f"no single confirmed Bates number on the cited page "
                               f"({page_bates['status'] if page_bates else 'unknown page'})")
+            if (page_bates and page_bates.get("bates_layer") == "ocr_supplement"
+                    and review_fields.get("verified_against_image") is not True):
+                blocks.append("the Bates number was read only from the OCR supplement, not from the page's primary "
+                              "text; confirm it against the page image (review.verified_against_image: true)")
             visual = citation.get("visual", {})
             rows.append({
                 "assertion_id": assertion["id"], "citation_index": index + 1,

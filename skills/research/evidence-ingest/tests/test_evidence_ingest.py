@@ -1,4 +1,4 @@
-"""Regression tests for scripts/evidence_ingest.py (0.3.0).
+"""Regression tests for scripts/evidence_ingest.py (0.3.1).
 
 Run from the package folder (no bytecode, so no __pycache__ lands in the package):
     python3 -B -m unittest discover -s tests -v
@@ -328,6 +328,29 @@ class Coverage(Base):
         with contextlib.redirect_stdout(io.StringIO()):
             code = ei.main(["ingest", str(STAMP), "--out", str(self.tmp / "cli"), "--mixed-ocr", "off"])
         self.assertEqual(code, ei.EXIT_PARTIAL)
+
+    def test_unknown_image_count_is_not_complete(self):
+        original = ei.NativeWorker.page
+
+        def page(worker, number, _original=original):
+            reply = _original(worker, number)
+            if isinstance(reply, dict) and "text" in reply:
+                reply = dict(reply, images=None)
+            return reply
+
+        ei.NativeWorker.page = page
+        try:
+            out = self.tmp / "cli"
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = ei.main(["ingest", str(MEMO_V1), "--out", str(out), "--doc-id", "memo"])
+            record = json.loads((out / "extraction.json").read_text(encoding="utf-8"))
+        finally:
+            ei.NativeWorker.page = original
+        self.assertEqual(code, ei.EXIT_PARTIAL)
+        self.assertEqual(record["coverage"]["images_unassessed"], [1, 2, 3])
+        self.assertFalse(record["coverage"]["complete"])
+        self.assertTrue(any("image count could not be read" in w for w in record["pages"][0]["warnings"]))
+        self.assertEqual([p["image_coverage"] for p in record["pages"]], ["unknown", "unknown", "unknown"])
 
     def test_supplement_failure_is_recorded_not_swallowed(self):
         def broken(*_args):
@@ -1243,6 +1266,105 @@ class VisualAnchors(Base):
     def test_partial_word_quote_is_flagged(self):
         c = self.check_one(3, "report filed la")
         self.assertTrue(c["visual"]["regions"][0]["partial_words"])
+
+
+class BatchAccounting(Base):
+    """The public batch command must account for every input and must not call a mixed set complete."""
+
+    def _run(self, paths, name="batch"):
+        out = self.tmp / name
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = ei.main(["batch", *[str(p) for p in paths], "--out", str(out), "--ocr", "off"])
+        manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+        return code, manifest
+
+    def test_valid_pdf_is_complete_and_bytes_match(self):
+        code, manifest = self._run([MEMO_V1], "ok")
+        self.assertEqual(code, ei.EXIT_OK)
+        self.assertTrue(manifest["complete"])
+        item = manifest["items"][0]
+        self.assertEqual((item["status"], item["format"], item["coverage_complete"]), ("extracted", "pdf", True))
+        stored = self.tmp / "ok" / item["stored_copy"]
+        self.assertEqual(stored.read_bytes(), MEMO_V1.read_bytes())
+        self.assertEqual(item["sha256"], sha(MEMO_V1.read_bytes()))
+        self.assertFalse(stored.stat().st_mode & 0o222)
+
+    def test_mixed_txt_bin_and_corrupt_docx_are_not_complete(self):
+        txt = self.tmp / "note.txt"
+        binary = self.tmp / "scan.bin"
+        docx = self.tmp / "broken.docx"
+        corrupt_pdf = self.tmp / "broken.pdf"
+        txt.write_text("Valve V-12 was closed at 14:05.\n", encoding="utf-8")
+        binary.write_bytes(b"\x00\x01\x02not a document")
+        docx.write_bytes(b"PK\x03\x04this is not a valid docx")
+        corrupt_pdf.write_bytes(b"%PDF-1.7\nthis is not a readable pdf")
+        code, manifest = self._run([MEMO_V1, txt, binary, docx, corrupt_pdf], "mixed")
+        self.assertEqual(code, ei.EXIT_PARTIAL)
+        self.assertFalse(manifest["complete"])
+        by_name = {item["input_name"]: item for item in manifest["items"]}
+        self.assertEqual(set(by_name), {"memo_v1.pdf", "note.txt", "scan.bin", "broken.docx", "broken.pdf"})
+        self.assertEqual(by_name["memo_v1.pdf"]["status"], "extracted")
+        self.assertEqual(by_name["note.txt"]["status"], "unsupported")
+        self.assertEqual(by_name["scan.bin"]["status"], "unsupported")
+        self.assertEqual(by_name["broken.docx"]["status"], "unsupported")
+        self.assertEqual(by_name["broken.pdf"]["status"], "failed")
+        self.assertIn("unreadable PDF", by_name["broken.pdf"]["reason"])
+        for name in ("note.txt", "scan.bin", "broken.docx", "broken.pdf"):
+            item = by_name[name]
+            stored = (self.tmp / "mixed" / item["stored_copy"]).read_bytes()
+            self.assertEqual(sha(stored), item["sha256"])
+        self.assertEqual(manifest["counts"]["requested"], 5)
+        self.assertEqual(manifest["counts"]["extracted_complete"], 1)
+        self.assertEqual(manifest["counts"]["unsupported"], 3)
+        self.assertEqual(manifest["counts"]["failed"], 1)
+
+    def test_symlink_directory_and_fifo_are_refused_without_following_them(self):
+        target = self.tmp / "secret.pdf"
+        target.write_bytes(MEMO_V1.read_bytes())
+        link = self.tmp / "linked.pdf"
+        link.symlink_to(target)
+        folder = self.tmp / "folder"
+        folder.mkdir()
+        fifo = self.tmp / "pipe"
+        os.mkfifo(fifo)
+        started = time.monotonic()
+        code, manifest = self._run([link, folder, fifo], "refused")
+        self.assertLess(time.monotonic() - started, 3)
+        self.assertEqual(code, ei.EXIT_PARTIAL)
+        self.assertFalse(manifest["complete"])
+        by_name = {item["input_name"]: item for item in manifest["items"]}
+        self.assertEqual(by_name["linked.pdf"]["status"], "failed")
+        self.assertIn("symlink", by_name["linked.pdf"]["reason"])
+        self.assertIsNone(by_name["linked.pdf"]["sha256"])
+        self.assertIsNone(by_name["linked.pdf"]["stored_copy"])
+        self.assertEqual(by_name["folder"]["status"], "unsupported")
+        self.assertEqual(by_name["pipe"]["status"], "failed")
+        self.assertIn("regular file", by_name["pipe"]["reason"])
+        self.assertFalse(any(p.name.startswith(".refused.partial-") for p in self.tmp.iterdir()))
+
+    def test_retry_does_not_overwrite_the_manifest(self):
+        code, first = self._run([MEMO_V1], "keep")
+        self.assertEqual(code, ei.EXIT_OK)
+        before = (self.tmp / "keep" / "manifest.json").read_bytes()
+        buf = io.StringIO()
+        err = io.StringIO()
+        with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(err):
+            again = ei.main(["batch", str(MEMO_V1), "--out", str(self.tmp / "keep"), "--ocr", "off"])
+        self.assertEqual(again, ei.EXIT_ERROR)
+        self.assertIn("already exists", err.getvalue())
+        self.assertEqual((self.tmp / "keep" / "manifest.json").read_bytes(), before)
+        self.assertEqual(first["items"][0]["sha256"], sha(MEMO_V1.read_bytes()))
+
+    def test_pdf_extension_without_signature_is_failed_not_unsupported(self):
+        fake = self.tmp / "renamed.pdf"
+        fake.write_text("not a pdf\n", encoding="utf-8")
+        code, manifest = self._run([fake], "fake")
+        self.assertEqual(code, ei.EXIT_PARTIAL)
+        item = manifest["items"][0]
+        self.assertEqual(item["status"], "failed")
+        self.assertIn("missing %PDF-", item["reason"])
+        self.assertEqual((self.tmp / "fake" / item["stored_copy"]).read_bytes(), fake.read_bytes())
 
 
 class BaselineGap(unittest.TestCase):
