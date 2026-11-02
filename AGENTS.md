@@ -20,3 +20,11 @@ Reference when relevant: `foundation/CAPABILITIES.md` (capability map), `foundat
 - Skills in `skills/` use the same `SKILL.md` format Codex reads. They are written platform-neutral; report anything that does not work in Codex as a backlog item.
 - Claude-side connectors (Dropbox, Supabase) may not exist in your environment. Do not assume access; say what is missing.
 - Never place credentials or confidential client material in this repository.
+
+## Cursor Cloud notes
+
+There is no application server to start. Cloud Agents get Python 3.12, PyYAML from `scripts/requirements.txt` (user install), Tesseract, and Poppler (`pdftoppm`). evidence-ingest dependencies live in `~/.venvs/weaverskills-evidence-ingest`, outside `skills/`, so a skill package never ships an install.
+
+- Repository checks: `python3 scripts/validate.py` and `python3 -m unittest discover -s scripts -p "test_*.py"`.
+- Package tests, from `skills/research/evidence-ingest` and from `skills/research/evidence-ingest-legal`: `REQUIRE_OCR=1 ~/.venvs/weaverskills-evidence-ingest/bin/python -B -m unittest discover -s tests -v`. `REQUIRE_OCR=1` turns a missing OCR tool into a failure.
+- A product check is ingesting a fixture PDF: `~/.venvs/weaverskills-evidence-ingest/bin/python -B skills/research/evidence-ingest/scripts/evidence_ingest.py ingest <file.pdf> --out <new-folder> --doc-id <id>`.
