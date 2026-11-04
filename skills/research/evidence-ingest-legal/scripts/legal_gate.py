@@ -140,8 +140,9 @@ def load_extraction(folder: Path) -> dict:
     texts, supplements = {}, {}
     for page in record["pages"]:
         layers = [("text_file", "text_sha256", page)]
-        if page.get("supplement"):
-            layers.append(("text_file", "text_sha256", page["supplement"]))
+        supplement = page.get("supplement")
+        if supplement:
+            layers.append(("text_file", "text_sha256", supplement))
         for file_key, hash_key, info in layers:
             if info.get(file_key):
                 text = checked_path(folder, info[file_key]).read_text(encoding="utf-8")
@@ -149,7 +150,7 @@ def load_extraction(folder: Path) -> dict:
                     raise GateError(f"{folder}/{info[file_key]}: text hash mismatch; re-run check")
                 if info is page:
                     texts[page["page"]] = text
-                else:
+                elif info is supplement:
                     supplements[page["page"]] = text
     record["_texts"] = texts
     record["_supplements"] = supplements
@@ -167,7 +168,8 @@ def bates_pattern(prefixes: list[str] | None, pattern: str | None) -> tuple[str,
     return DEFAULT_BATES, False
 
 
-def _bates_values(text: str | None, regex: re.Pattern) -> list[str]:
+def bates_matches(text: str | None, regex: re.Pattern) -> list[str]:
+    """Unique matches in appearance order. Empty or missing text contributes none."""
     if not text:
         return []
     found = []
@@ -181,8 +183,8 @@ def _bates_values(text: str | None, regex: re.Pattern) -> list[str]:
 def bates_for_extraction(record: dict, pattern: str | None = None, prefixes: list[str] | None = None) -> dict:
     regex_text, confirmed = bates_pattern(prefixes, pattern)
     regex = re.compile(regex_text)
-    pages = []
     supplements = record.get("_supplements") or {}
+    pages = []
     for page in record["pages"]:
         primary = record["_texts"].get(page["page"])
         supplement = supplements.get(page["page"])
@@ -191,8 +193,8 @@ def bates_for_extraction(record: dict, pattern: str | None = None, prefixes: lis
             entry.update(status="no_text", bates=None, candidates=[], bates_layer=None)
             pages.append(entry)
             continue
-        primary_found = _bates_values(primary, regex)
-        supplement_found = _bates_values(supplement, regex)
+        primary_found = bates_matches(primary, regex)
+        supplement_found = bates_matches(supplement, regex)
         candidates = list(primary_found)
         for value in supplement_found:
             if value not in candidates:
