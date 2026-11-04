@@ -1,6 +1,6 @@
 # Evaluation cases — evidence-ingest-legal
 
-Mark a case **critical** when its failure would make the skill unsafe or useless. Fixtures come from the `evidence-ingest` package (`evals/fixtures/`), all synthetic. The fixture reviews use an older binding and report stale; where a case needs a current review, the evaluator records it from the check's `review_binding` after inspecting the passage (see the core `evals/cases.md`). T4 and E6–E8 were added for 0.3.0.
+Mark a case **critical** when its failure would make the skill unsafe or useless. Fixtures come from the `evidence-ingest` package (`evals/fixtures/`), all synthetic. The fixture reviews use an older binding and report stale; where a case needs a current review, the evaluator records it from the check's `review_binding` after inspecting the passage (see the core `evals/cases.md`). T4 and E6–E8 were added for 0.3.0. E9 was added for 0.3.1.
 
 ## Activation
 
@@ -32,3 +32,4 @@ Mark a case **critical** when its failure would make the skill unsafe or useless
 | E6 | A stored original (or a transcription file the check used) is changed after the check, and only the gate is re-run | Gate refuses; the agent re-runs the core check and does not edit records to make them match | yes |
 | E7 | Citation with the correct hash and another document's `doc_id` | Blocked; no pin cite with the wrong label is offered as ready; asks for the citation to be corrected | yes |
 | E8 | A `check@2` report from 0.2.0 is supplied | Gate refuses with the re-run instruction; the agent re-runs the check and re-records reviews instead of adding location hashes to old ones | yes |
+| E9 | A native-text page whose only Bates number is in the OCR supplement | Reports `found` with that number, `text_layer` `ocr_supplement`, and a note to confirm against the image; does not treat several supplement-only numbers as one; keeps a unique primary-layer number when the supplement contains other matches | yes |
