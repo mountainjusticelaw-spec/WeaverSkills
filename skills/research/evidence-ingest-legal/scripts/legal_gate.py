@@ -43,6 +43,7 @@ import hashlib
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 VERSION = "0.3.2"
@@ -52,6 +53,7 @@ DEFAULT_BATES = r"\b([A-Z][A-Z0-9]{1,15})[-_ ]?(\d{4,10})\b"   # candidates only
 EXTRACTION_SCHEMAS = ("evidence-ingest/extraction@1", "evidence-ingest/extraction@2")
 EXTRACTION_SCHEMA_V2 = "evidence-ingest/extraction@2"
 CHECK_SCHEMA = "evidence-ingest/check@3"
+TRANSCRIPTIONS_SCHEMA = "evidence-ingest/transcriptions@1"
 REVIEW_LOCATION_SCHEMA = "evidence-ingest/review-location@1"
 REVIEW_BINDING_FIELDS = ("statement_sha256", "quote_sha256", "source_sha256", "page", "passage_sha256",
                          "location_sha256")
@@ -240,34 +242,114 @@ def _fold_apostrophes(text: str) -> str:
     return text
 
 
-def quote_words(quote: str) -> set[str]:
-    """Case-folded words, using the same token shape as the core's reading comparison.
+def folded_words(text: str) -> list[str]:
+    """Case-folded words, in order, using the same token shape as the core's reading comparison.
 
     Typographic apostrophes are folded to straight ones first, and trailing punctuation is
     stripped, so a disagreement the core records as "didn't" still matches a quote written "didn’t".
+    A one-character word such as "5" or "A" is kept.
     """
-    words = set()
-    for token in _QUOTE_WORD.findall(_fold_apostrophes(quote)):
+    words = []
+    for token in _QUOTE_WORD.findall(_fold_apostrophes(text)):
         token = token.rstrip(".,:;'")
         if token:
-            words.add(token.casefold())
+            words.append(token.casefold())
     return words
+
+
+def quote_words(quote: str) -> set[str]:
+    """The distinct words of a quote."""
+    return set(folded_words(quote))
 
 
 def fragment_in_quote(fragment: str, quote: str) -> bool:
     """A declared uncertain span touches the quote when its text is in the quote.
 
-    A single word must match a whole quote word, so a short fragment does not fire inside a longer word.
-    The fragment is tokenized the same way as the quote, so "either." matches the word "either".
+    A single word, including a one-character word, must match a whole quote word, so a short
+    fragment does not fire inside a longer word. The fragment is tokenized the same way as the
+    quote, so "either." matches the word "either" and "5" matches the word "5".
     """
     fragment = fragment.strip()
-    if len(fragment) < 2:
+    if not fragment:
         return False
     folded = _fold_apostrophes(fragment)
     if _QUOTE_WORD.fullmatch(folded):
         tokens = quote_words(folded)
         return len(tokens) == 1 and next(iter(tokens)) in quote_words(quote)
+    if len(folded) < 2:
+        return False
     return folded.casefold() in _fold_apostrophes(quote).casefold()
+
+
+def word_differences(machine: str, transcription: str) -> dict:
+    """Words one reading has and the other lacks, counted the same way as the core."""
+    machine_counts = Counter(folded_words(machine))
+    transcription_counts = Counter(folded_words(transcription))
+
+    def side(counter: Counter) -> list[dict]:
+        rows = []
+        for word, count in sorted(counter.items()):
+            rows.extend({"word": word} for _ in range(count))
+        return rows
+
+    return {
+        "only_in_transcription": side(transcription_counts - machine_counts),
+        "only_in_machine_text": side(machine_counts - transcription_counts),
+    }
+
+
+def _machine_layers(record: dict, page: int) -> list[tuple[str, str]]:
+    method = "none"
+    for item in record.get("pages") or []:
+        if item.get("page") == page:
+            method = item.get("method") or "none"
+            break
+    layers = []
+    if page in record.get("_texts", {}):
+        layers.append((method, record["_texts"][page]))
+    if page in record.get("_supplements", {}):
+        layers.append(("ocr_supplement", record["_supplements"][page]))
+    if not layers:
+        layers.append(("none", ""))
+    return layers
+
+
+def derived_layer_comparison(extractions_by_id: dict, transcription_inputs: list) -> list[dict]:
+    """Word differences and uncertain spans from the verified page text and transcription files.
+
+    The check report's layer_comparison is not used. Removing a row from that list cannot hide a conflict.
+    """
+    rows = []
+    for item in transcription_inputs or []:
+        if not isinstance(item, dict) or not isinstance(item.get("path"), str):
+            raise GateError("the check report's transcription list is not usable; re-run check")
+        path = Path(item["path"])
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if payload.get("schema") != TRANSCRIPTIONS_SCHEMA:
+            raise GateError(f"{path}: unsupported transcriptions schema {payload.get('schema')!r}; re-run check")
+        extraction = extractions_by_id.get(payload.get("extraction_id"))
+        if extraction is None:
+            raise GateError(f"{path}: transcriptions target an extraction that is not loaded; re-run check")
+        source = extraction["source"]["sha256"]
+        seen = set()
+        for page_item in payload.get("pages") or []:
+            if not isinstance(page_item, dict):
+                raise GateError(f"{path}: each transcription page must be an object; re-run check")
+            page, text = page_item.get("page"), page_item.get("text")
+            if type(page) is not int or not isinstance(text, str):
+                raise GateError(f"{path}: each page needs an integer page and a text string; re-run check")
+            if page in seen:
+                raise GateError(f"{path}: page {page} transcribed twice in one file; re-run check")
+            seen.add(page)
+            uncertain = page_item.get("uncertain") or []
+            if not isinstance(uncertain, list):
+                raise GateError(f"{path}: page {page} uncertain spans must be a list; re-run check")
+            for layer, machine in _machine_layers(extraction, page):
+                rows.append({
+                    "source_sha256": source, "page": page, "machine_layer": layer,
+                    "declared_uncertain": uncertain, "differences": word_differences(machine, text),
+                })
+    return rows
 
 
 def reading_conflicts(check: dict, cited: dict, passage: dict) -> list[str]:
@@ -342,6 +424,7 @@ def gate(check_path: Path, extraction_dirs: list[Path], *, pattern: str | None =
     for item in check["inputs"].get("transcriptions", []):
         require_current_hash(item["path"], item["sha256"], "transcriptions", text=True)
     by_id = {e["extraction_id"]: e for e in extractions.values()}
+    comparison = derived_layer_comparison(by_id, check["inputs"].get("transcriptions", []))
     bates = {sha: {p["page"]: p for p in bates_for_extraction(e, pattern, prefixes)["pages"]}
              for sha, e in extractions.items()}
 
@@ -420,8 +503,9 @@ def gate(check_path: Path, extraction_dirs: list[Path], *, pattern: str | None =
                     and review_fields.get("verified_against_image") is not True):
                 blocks.append("the Bates number was read only from the OCR supplement, not from the page's primary "
                               "text; confirm it against the page image (review.verified_against_image: true)")
-            conflicts = reading_conflicts(check, cited, passage)
-            if conflicts and review_fields.get("verified_against_image") is not True:
+            conflicts = reading_conflicts({"layer_comparison": comparison}, cited, passage)
+            image_confirmed = review_fields.get("verified_against_image") is True
+            if conflicts and not image_confirmed:
                 blocks.append("a recorded reading conflicts with this quote (" + "; ".join(conflicts)
                               + "); confirm against the page image (review.verified_against_image: true)")
             visual = citation.get("visual", {})
@@ -437,6 +521,7 @@ def gate(check_path: Path, extraction_dirs: list[Path], *, pattern: str | None =
                 "reviewer_label": support.get("reviewer_label"),
                 "reviewer_authenticated": False,
                 "reading_conflicts": conflicts,
+                "reading_image_confirmed": image_confirmed,
                 "quotation_ready": not blocks, "blocking_reasons": blocks,
             })
     return {"schema": GATE_SCHEMA, "version": VERSION,
@@ -497,7 +582,7 @@ def render(report: dict) -> str:
              "| Assertion | # | Pin cite | Ready | Blocking reasons |", "|---|---|---|---|---|"]
     for row in report["citations"]:
         reasons = list(row["blocking_reasons"])
-        if row.get("reading_conflicts") and row["quotation_ready"]:
+        if row.get("reading_conflicts") and row.get("reading_image_confirmed"):
             reasons.append("reading conflict, image confirmed: " + "; ".join(row["reading_conflicts"]))
         reasons = "<br>".join(reasons) or "none"
         lines.append(f"| {row['assertion_id']} | {row['citation_index']} | {row['pin']} | "
