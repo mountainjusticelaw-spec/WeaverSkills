@@ -25,16 +25,17 @@
       "category": "consulting",
       "path": "skills/consulting/idea-assessment",
       "version": "0.3.1",
-      "status": "structurally-checked",
+      "status": "evaluated",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-11-01",
+      "updated": "2026-11-04",
       "evidence": [
         "sources/inputs/2026-10-31-research/README.md",
         "skills/consulting/idea-assessment/CHANGES.md",
-        "knowledge/pilots/2026-10-31-three-skills/README.md"
+        "knowledge/pilots/2026-10-31-three-skills/README.md",
+        "skills/consulting/idea-assessment/evals/results.json"
       ]
     },
     {
@@ -252,7 +253,7 @@
       "category": "engineering",
       "path": "skills/engineering/verification-before-completion",
       "version": "0.1.0",
-      "status": "structurally-checked",
+      "status": "evaluated",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -275,19 +276,20 @@
         "network": "none"
       },
       "evidence": [
-        "skills/engineering/verification-before-completion/INSPECTION.md"
+        "skills/engineering/verification-before-completion/INSPECTION.md",
+        "skills/engineering/verification-before-completion/evals/results.json"
       ],
       "limitations": [
         "Does not say what to do when a check cannot be run (production-only, missing credentials); report the actual status instead"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-04"
     },
     {
       "name": "systematic-debugging",
       "category": "engineering",
       "path": "skills/engineering/systematic-debugging",
       "version": "0.1.0",
-      "status": "structurally-checked",
+      "status": "evaluated",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -312,21 +314,22 @@
       },
       "evidence": [
         "skills/engineering/systematic-debugging/INSPECTION.md",
-        "skills/engineering/systematic-debugging/CHANGES.md"
+        "skills/engineering/systematic-debugging/CHANGES.md",
+        "skills/engineering/systematic-debugging/evals/results.json"
       ],
       "limitations": [
         "find-polluter.sh works only with npm and is a linear search, not bisection",
         "TypeScript example is illustrative and not runnable as-is",
         "Pressure-test prompts reference an outdated upstream path"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-04"
     },
     {
       "name": "test-driven-development",
       "category": "engineering",
       "path": "skills/engineering/test-driven-development",
       "version": "0.3.0",
-      "status": "structurally-checked",
+      "status": "evaluated",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -348,13 +351,14 @@
       },
       "evidence": [
         "skills/engineering/test-driven-development/INSPECTION.md",
-        "skills/engineering/test-driven-development/CHANGES.md"
+        "skills/engineering/test-driven-development/CHANGES.md",
+        "skills/engineering/test-driven-development/evals/results.json"
       ],
       "limitations": [
         "Examples assume TypeScript and npm",
         "Broad description may trigger on config or documentation edits, which are listed exceptions"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-04"
     },
     {
       "name": "accessibility",
@@ -671,7 +675,7 @@
       "category": "engineering",
       "path": "skills/engineering/two-axis-code-review",
       "version": "0.1.0",
-      "status": "structurally-checked",
+      "status": "evaluated",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -697,14 +701,15 @@
       },
       "evidence": [
         "skills/engineering/two-axis-code-review/INSPECTION.md",
-        "skills/engineering/two-axis-code-review/CHANGES.md"
+        "skills/engineering/two-axis-code-review/CHANGES.md",
+        "skills/engineering/two-axis-code-review/evals/results.json"
       ],
       "limitations": [
         "Renamed from upstream code-review to avoid colliding with Claude Code's built-in /code-review",
         "Sub-agent separation is not independent verification; the sequential fallback is labelled single-context",
         "Reviews committed work only (fixed point to HEAD)"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-04"
     },
     {
       "name": "testing-strategy",
@@ -821,7 +826,7 @@
       "category": "security",
       "path": "skills/security/security-and-hardening",
       "version": "0.2.0",
-      "status": "structurally-checked",
+      "status": "evaluated",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -848,14 +853,15 @@
       },
       "evidence": [
         "skills/security/security-and-hardening/INSPECTION.md",
-        "skills/security/security-and-hardening/CHANGES.md"
+        "skills/security/security-and-hardening/CHANGES.md",
+        "skills/security/security-and-hardening/evals/results.json"
       ],
       "limitations": [
         "Credential rotation and history rewriting need the owner's explicit approval first",
         "Package-manager install-script table is a point-in-time snapshot",
         "Overlaps security-audit triggers for 'auditing an input handler'"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-04"
     },
     {
       "name": "api-and-interface-design",

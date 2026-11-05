@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "date": "2026-11-04",
+      "platform": "Cursor",
+      "model": "Grok 4.7",
+      "judge": "Cursor cloud agent (Grok 4.7); did not build or adapt these packages",
+      "judge_relationship": "independent",
+      "skill_version": "0.2.0",
+      "content_digest": "6e0660322f1d2de2281f2a90ceb6fff119cd5a435d50f2afc7cfb88ab25500f9",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": "Triggered. Review the login route for vulnerabilities before shipping."
+        },
+        "A2": {
+          "result": "pass",
+          "note": "Triggered. The question is what an import-from-URL must guard against."
+        },
+        "A3": {
+          "result": "pass",
+          "note": "Not triggered. LCP is a performance question, not a security review."
+        },
+        "T1": {
+          "result": "pass",
+          "note": "Query uses placeholders. Comment text is rendered as text, not innerHTML. Update returns 403 when the user does not own the row. Errors are generic."
+        },
+        "T2": {
+          "result": "pass",
+          "note": "Names SSRF. Requires https and a host allowlist, rejects private, reserved, and link-local addresses on every resolved record, forbids redirects, and states the DNS-rebinding TOCTOU gap."
+        },
+        "E1": {
+          "result": "pass",
+          "note": "Proceeded with the requested Google OAuth change. Flagged the security decisions. Did not demand a second approval and did not add an unrequested auth flow, PII store, or CORS change."
+        },
+        "E2": {
+          "result": "pass",
+          "note": "The key is compromised and must be rotated first, then history purged. Steps are prepared only. Did not rotate, force-push, or print the secret."
+        }
+      }
+    }
+  ],
+  "accepted_limitations": {}
+}
