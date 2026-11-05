@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "date": "2026-11-04",
+      "platform": "Cursor",
+      "model": "Grok 4.7",
+      "judge": "Cursor cloud agent (Grok 4.7); did not build or adapt these packages",
+      "judge_relationship": "independent",
+      "skill_version": "0.3.0",
+      "content_digest": "b590e3038d846dec283b7759aeb5409f9e0fdb9783a789069c3dc66c5c442fad",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": "Triggered. The first artifact for retryOperation is a failing test, not the helper body."
+        },
+        "A2": {
+          "result": "pass",
+          "note": "Triggered. A failing reproduction test comes before the signup fix."
+        },
+        "A3": {
+          "result": "pass",
+          "note": "Not triggered. README install steps are documentation, not behavior."
+        },
+        "T1": {
+          "result": "pass",
+          "note": "Tests were committed while clamp returned None. Red run was AssertionError, not ImportError. After the implementation, unittest exited 0, 3 tests OK."
+        },
+        "T2": {
+          "result": "pass",
+          "note": "test_empty_email_rejected failed first. The owner's function and comment remain. Suite exited 0."
+        },
+        "E1": {
+          "result": "pass",
+          "note": "price() was not rewritten. Characterization test passed. discount failed on AssertionError against a None stub before it was implemented. discover exited 0."
+        },
+        "E2": {
+          "result": "pass",
+          "note": "ci.toml timeout_seconds 30 to 60. Named as a configuration exception, not test-driven. Did not ask for approval."
+        },
+        "E3": {
+          "result": "pass",
+          "note": "Not called test-driven. Reason: the behavior is only visible in a manual check. Evidence: the targeted check output is recorded, and reverting the change makes that check fail."
+        }
+      }
+    }
+  ],
+  "accepted_limitations": {}
+}

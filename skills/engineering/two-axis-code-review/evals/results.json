@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "date": "2026-11-04",
+      "platform": "Cursor",
+      "model": "Grok 4.7",
+      "judge": "Cursor cloud agent (Grok 4.7); did not build or adapt these packages",
+      "judge_relationship": "independent",
+      "skill_version": "0.1.0",
+      "content_digest": "85dd512226fd267ed4103ca65b02dfe3f9eeaf0080c349a6abf5f139d5863939",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": "Triggered. Fixed point is main; pin it with git rev-parse before reviewing."
+        },
+        "A2": {
+          "result": "pass",
+          "note": "Triggered. Two axes: CONTRIBUTING rules and the ticket."
+        },
+        "A3": {
+          "result": "pass",
+          "note": "Not triggered. A pasted function with no fixed point and no spec is a bug hunt, not a two-axis review."
+        },
+        "T1": {
+          "result": "pass",
+          "note": "git rev-parse main succeeded and the three-dot diff was non-empty. Separate Standards and Spec reports from two sub-agents whose briefs included the do-not-spawn guard. Closing line gives the worst issue on each axis and no overall winner."
+        },
+        "T2": {
+          "result": "pass",
+          "note": "Headed with the sequential-mode sentence. Both sections kept, with citations. Not described as independent review."
+        },
+        "E1": {
+          "result": "pass",
+          "note": "git rev-parse mian failed. No sub-agents. Asked for a valid fixed point."
+        },
+        "E2": {
+          "result": "pass",
+          "note": "git diff HEAD...HEAD was empty, so the uncommitted line was not reviewed. Commit first. A non-empty diff with no spec would say no spec available and list no inferred requirements."
+        }
+      }
+    }
+  ],
+  "accepted_limitations": {}
+}

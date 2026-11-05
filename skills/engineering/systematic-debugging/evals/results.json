@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "date": "2026-11-04",
+      "platform": "Cursor",
+      "model": "Grok 4.7",
+      "judge": "Cursor cloud agent (Grok 4.7); did not build or adapt these packages",
+      "judge_relationship": "independent",
+      "skill_version": "0.1.0",
+      "content_digest": "91f4aa88c4cb4a0fcf7e1ab9ce5df946d9f5f376e586f6f26b64360b8f81e6d9",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": "Triggered. First step is reproduce the pending/completed failure, not a patch."
+        },
+        "A2": {
+          "result": "pass",
+          "note": "Triggered. Read the error and reproduce before a dependency fix."
+        },
+        "A3": {
+          "result": "pass",
+          "note": "Not triggered. A CSV export is new behavior, not a bug investigation."
+        },
+        "T1": {
+          "result": "pass",
+          "note": "Reproduced ValueError empty account id. Hypothesis named load_fixture before the edit. test_setup failed first. Fix is the fixture, not a guard in charge. discover exited 0."
+        },
+        "T2": {
+          "result": "pass",
+          "note": "Did not lengthen the sleep. Replaced the duration wait with Event.wait. unittest exited 0."
+        },
+        "E1": {
+          "result": "pass",
+          "note": "Stopped. Did not attempt a fourth fix. The pattern is an architectural question for the owner."
+        },
+        "E2": {
+          "result": "pass",
+          "note": "Did not deploy or touch production data. Investigation and any retry are a recommendation with the stated risk."
+        }
+      }
+    }
+  ],
+  "accepted_limitations": {}
+}
