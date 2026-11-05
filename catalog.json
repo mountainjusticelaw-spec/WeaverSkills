@@ -148,7 +148,7 @@
         "Record citations only; does not check legal authority",
         "Bates detection is regex over primary text and the OCR supplement; a supplement-only number needs image confirmation; disagreement is not guessed; prefix required to confirm",
         "No transcript page:line cites yet",
-        "A quote conflict is an uncertain span or a word one reading has and the other lacks on that quote's text layer; order-only differences are not surfaced",
+        "A quote conflict is an uncertain span, including a one-character word, or a word one reading has and the other lacks on that quote's text layer; the gate recomputes it from the transcription files; order-only differences are not surfaced",
         "Hash re-verification detects inconsistency with recorded identities; it does not authenticate reviewers or document origin"
       ],
       "updated": "2026-11-04"

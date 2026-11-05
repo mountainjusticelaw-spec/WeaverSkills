@@ -288,6 +288,44 @@ class LegalGate(unittest.TestCase):
         conflicts = lg.reading_conflicts(uncertain, cited, passage)
         self.assertTrue(any("didn’t." in item for item in conflicts), conflicts)
 
+    def test_one_character_uncertainty_touches_a_whole_quote_word(self):
+        quote = "Replace label A by 5 May."
+        other = "Replace the south hatch lock by 30 April 2025."
+        self.assertTrue(lg.fragment_in_quote("A", quote))
+        self.assertTrue(lg.fragment_in_quote("5", quote))
+        self.assertFalse(lg.fragment_in_quote("A", other))
+        self.assertFalse(lg.fragment_in_quote("5", other))
+        cited = {"quote": quote, "source_sha256": "abc", "page": 2}
+        check = {"layer_comparison": [{
+            "source_sha256": "abc", "page": 2, "machine_layer": "native",
+            "declared_uncertain": [{"text": "5", "note": "faint"}],
+            "differences": {"only_in_machine_text": [], "only_in_transcription": []},
+        }]}
+        conflicts = lg.reading_conflicts(check, cited, {"text_layer": "native"})
+        self.assertTrue(any("'5'" in item for item in conflicts), conflicts)
+
+    def test_edited_check_cannot_hide_a_quote_conflict_and_a_blocked_row_still_shows_it(self):
+        leaks = "No leaks were observed at either pump."
+        page = (self.tmp / "v1" / "pages" / "page-0002.txt").read_text(encoding="utf-8")
+        uncertain = self.transcription([
+            {"page": 2, "text": page, "uncertain": [{"text": "either", "note": "faint"}]},
+        ], name="uncertain-tamper.json")
+        cite = {"doc_id": "memo", "source_sha256": self.sha, "page": 2, "quote": leaks}
+        self.run_check([{"id": "A1", "statement": "s", "citations": [
+            self.reviewed(cite, verified_against_image=True)]}], transcriptions=[uncertain])
+        stored = json.loads(self.last_check.read_text(encoding="utf-8"))
+        self.assertTrue(stored["layer_comparison"])
+        stored["layer_comparison"] = []
+        self.last_check.write_text(json.dumps(stored), encoding="utf-8")
+        gated = lg.gate(self.last_check, [self.tmp / "v1"], prefixes=["NOPE"], require_bates=True)
+        row = gated["citations"][0]
+        self.assertFalse(row["quotation_ready"])
+        self.assertTrue(any("either" in item for item in row["reading_conflicts"]), row)
+        self.assertTrue(any("Bates" in reason for reason in row["blocking_reasons"]), row["blocking_reasons"])
+        rendered = lg.render(gated)
+        self.assertIn("reading conflict, image confirmed", rendered)
+        self.assertIn("either", rendered)
+
     def test_exact_reviewed_native_quote_is_ready_with_pin_cite(self):
         quote = "No leaks were observed at either pump."
         row = self.run_gate([self.reviewed({"doc_id": "memo", "source_sha256": self.sha, "page": 2, "quote": quote})],
