@@ -2,6 +2,12 @@
 
 **Status: structurally checked. No behavioral evaluation of the SKILL.md instructions has been run.** Below are builder-run script regressions, not an evaluation under the firm's standard.
 
+## 0.3.1 script regression tests — 2026-11-02
+
+Builder: Cursor Grok 4.7. Core 0.3.0 beside this package. `.venv` Python 3.12.3, pypdf 6.21.4, tesseract and pdftoppm present, `REQUIRE_OCR=1`: 37 tests, OK.
+
+Added: a Bates number present only in the OCR supplement is `found` with `text_layer` `ocr_supplement` and an image-confirmation note, including when the supplement file is loaded from the extraction folder and the gate pin cite uses it; several supplement-only numbers stay `ambiguous`; a unique primary-layer number is not displaced by other supplement matches. E9 was added to `evals/cases.md` and is unrun (B-050).
+
 ## 0.3.0 script regression tests — 2026-11-01
 
 Builder: Claude (Opus 5.5). Core 0.3.0 beside this package. Isolated venv (Python 3.13.18, pypdf 6.21.4, tesseract 5.3.4, pdftoppm 24.02.0) with `REQUIRE_OCR=1`: 33 tests, OK. System Python 3.13.18 (pypdf 6.17.0) with `REQUIRE_OCR=1`: 33 tests, OK. Without OCR tools on PATH: 33 tests, OK, 2 skipped.

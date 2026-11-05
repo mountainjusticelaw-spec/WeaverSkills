@@ -21,10 +21,10 @@ Reference when relevant: `foundation/CAPABILITIES.md` (capability map), `foundat
 - Claude-side connectors (Dropbox, Supabase) may not exist in your environment. Do not assume access; say what is missing.
 - Never place credentials or confidential client material in this repository.
 
-## Cursor Cloud notes
+## Cursor Cloud specific instructions
 
-There is no application server to start. Cloud Agents get Python 3.12, PyYAML from `scripts/requirements.txt` (user install), Tesseract, and Poppler (`pdftoppm`). evidence-ingest dependencies live in `~/.venvs/weaverskills-evidence-ingest`, outside `skills/`, so a skill package never ships an install.
+There is no dev server. The environment install script (run from the checkout root) installs PyYAML for the default `python3`, creates a gitignored repo-root `.venv` with PyYAML and `pypdf`, and installs `tesseract` (English) and `pdftoppm` when they are missing. Do not commit `.venv`.
 
-- Repository checks: `python3 scripts/validate.py` and `python3 -m unittest discover -s scripts -p "test_*.py"`.
-- Package tests, from `skills/research/evidence-ingest` and from `skills/research/evidence-ingest-legal`: `REQUIRE_OCR=1 ~/.venvs/weaverskills-evidence-ingest/bin/python -B -m unittest discover -s tests -v`. `REQUIRE_OCR=1` turns a missing OCR tool into a failure.
-- A product check is ingesting a fixture PDF: `~/.venvs/weaverskills-evidence-ingest/bin/python -B skills/research/evidence-ingest/scripts/evidence_ingest.py ingest <file.pdf> --out <new-folder> --doc-id <id>`.
+- Repository checks, using the default `python3`: `python3 scripts/validate.py` and `python3 -m unittest discover -s scripts -p "test_*.py"`.
+- Package tests, from `skills/research/evidence-ingest` or `skills/research/evidence-ingest-legal`: `REQUIRE_OCR=1 ../../../.venv/bin/python -B -m unittest discover -s tests -v`. `REQUIRE_OCR=1` turns an OCR skip into a failure.
+- A product run stays outside the repository: `.venv/bin/python skills/research/evidence-ingest/scripts/evidence_ingest.py ingest <pdf> --out <new-folder> --doc-id <id>`, then `passage` or `check`, then `skills/research/evidence-ingest-legal/scripts/legal_gate.py bates` or `gate` on those records. `check` and `gate` exit 4 when the report has open issues; that is a completed run, not a startup failure.
