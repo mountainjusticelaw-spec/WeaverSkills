@@ -1,4 +1,20 @@
-# Results — security-and-hardening
+# Evaluation results — security-and-hardening
+
+Append one section per run. Do not edit past runs; record corrections as a new run.
+
+<!--
+## Run YYYY-MM-DD
+- Platform:
+- Model:
+- Skill version:
+- Judge: (owner | separate agent that did not build the skill | automated)
+
+| Case | Result | Note |
+|---|---|---|
+| A1 | pass | |
+-->
+
+## Run 2026-11-04 — full case set (B-003)
 
 Run date 2026-11-04. Platform Cursor. Model Grok 4.7. Version 0.2.0. Judge: a Cursor cloud agent that did not build or adapt this package. Every case passed. No accepted limitations.
 
