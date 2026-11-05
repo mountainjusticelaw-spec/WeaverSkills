@@ -92,7 +92,7 @@ The gate mirrors the core's identity algorithm instead of importing the core, so
 
 ## 0.3.2 quote conflicts at the gate (2026-11-04)
 
-`evidence-ingest-legal` 0.3.2 reads the check report's `layer_comparison` for the quote's own text layer. A declared uncertain span inside the quote, or a word the quote contains that one reading has and the other lacks, is listed on `reading_conflicts` and blocks until `verified_against_image` is true. The conflict stays visible after that confirmation. A disagreement on another layer, or on words outside the quote, does not attach to the citation. Order-only flags are not treated as a conflict, because column and table reflow produces them without changing the words. The core package stays 0.3.1.
+`evidence-ingest-legal` 0.3.2 recomputes word differences and uncertain spans from the verified page text and transcription files. It does not trust `layer_comparison` in the check report. A declared uncertain span inside the quote, including a one-character word, or a word the quote contains that one reading has and the other lacks, is listed on `reading_conflicts` and blocks until `verified_against_image` is true. The conflict stays on the row after confirmation, including in `gate.md` when another reason still blocks the citation. A disagreement on another layer, or on words outside the quote, does not attach to the citation. Order-only flags are not treated as a conflict, because column and table reflow produces them without changing the words. The core package stays 0.3.1.
 
 ## 0.3.1 legal Bates supplement (2026-11-04)
 
