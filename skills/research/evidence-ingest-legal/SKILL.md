@@ -1,6 +1,6 @@
 ---
 name: evidence-ingest-legal
-description: Legal-record extension for evidence-ingest. Adds Bates-number pin cites and a strict quotation gate for record citations in briefs, motions, memos, and discovery review - exact raw-text quotes at a single location, a current recorded support review bound to the claim and exact location, image confirmation for OCR text, and a failing result when any assertion is uncited. Use after evidence-ingest has produced extraction records and a check report for discovery, exhibits, productions, or transcripts. Does not check legal authority such as cases or statutes.
+description: Legal-record extension for evidence-ingest. Adds Bates-number pin cites and a strict quotation gate for record citations in briefs, motions, memos, and discovery review - exact raw-text quotes at a single location, a current recorded support review bound to the claim and exact location, image confirmation for OCR text and for a recorded reading that conflicts with the quote, and a failing result when any assertion is uncited. Use after evidence-ingest has produced extraction records and a check report for discovery, exhibits, productions, or transcripts. Does not check legal authority such as cases or statutes.
 ---
 
 # Evidence Ingest — Legal Records Extension
@@ -40,13 +40,14 @@ Run from this skill folder.
    - the citation's `doc_id` matches the document its source hash identifies (a mislabeled pin cite is blocked; correct the citation);
    - a current `supported` review is recorded, bound to the statement, quote, passage, page, source version, and exact location (the check's complete `review_binding`), and the review in the assertions file equals that binding;
    - for quotes from OCR text (an OCR page or the OCR supplement of a native page) or found only in a recorded transcription, the review sets `verified_against_image: true`;
+   - no recorded reading marks part of the quote uncertain, and no word the quote contains is a listed disagreement between that reading and the quote's own text layer (`native`, `ocr`, or `ocr_supplement`). Either conflict blocks until `verified_against_image: true`. The conflict stays on the row after confirmation. A disagreement on another layer, on words outside the quote, or only in word order does not;
    - no other loaded version of the document is unresolved, and the cited version is not superseded;
    - with `--require-bates`, the page has exactly one confirmed Bates number.
 5. **Report** each citation's pin cite (`SYNTH-000002 (memo p. 2)`), every blocking reason, and every uncited assertion by its ID. Do not drop blocked citations or uncited assertions from the report; the lawyer decides what to do with them.
 
 ## Output
 
-- `gate.json` and `gate.md`: per citation, pin cite, Bates number (if found), `quotation_ready`, and blocking reasons; `assertion_issues` for assertions with no citation.
+- `gate.json` and `gate.md`: per citation, pin cite, Bates number (if found), `quotation_ready`, blocking reasons, and `reading_conflicts` when a recorded uncertainty or word disagreement touches the quote; `assertion_issues` for assertions with no citation.
 - A short summary: how many citations are ready, and what blocks the rest.
 
 ## Quality bar
@@ -63,6 +64,7 @@ Run from this skill folder.
 - Reviewer names and `verified_against_image` are unauthenticated entries in the assertions file; the gate reports them and does not verify who made them.
 - Hash checks detect inconsistency with recorded identities. They do not authenticate a reviewer, certify a document's origin, or make an arbitrarily rewritten set of records trustworthy.
 - The gate mirrors the core's extraction-identity algorithm rather than importing the core; tests check parity for extraction@1 and @2. A new extraction schema needs a matching gate change.
+- A reading conflict is words, not order. Column or table reflow can flag names, numbers, or negations as out of order without changing them; that order flag alone does not show on the gate row.
 - A `partially_supported` review blocks quotation readiness, the same as no review.
 - Evaluation status: structurally checked; script regression tests pass (see `evals/results.md`); no behavioral evaluation has been run.
 

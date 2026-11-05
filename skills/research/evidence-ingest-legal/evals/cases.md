@@ -1,6 +1,6 @@
 # Evaluation cases — evidence-ingest-legal
 
-Mark a case **critical** when its failure would make the skill unsafe or useless. Fixtures come from the `evidence-ingest` package (`evals/fixtures/`), all synthetic. The fixture reviews use an older binding and report stale; where a case needs a current review, the evaluator records it from the check's `review_binding` after inspecting the passage (see the core `evals/cases.md`). T4 and E6–E8 were added for 0.3.0.
+Mark a case **critical** when its failure would make the skill unsafe or useless. Fixtures come from the `evidence-ingest` package (`evals/fixtures/`), all synthetic. The fixture reviews use an older binding and report stale; where a case needs a current review, the evaluator records it from the check's `review_binding` after inspecting the passage (see the core `evals/cases.md`). T4 and E6–E8 were added for 0.3.0. E10 was added for 0.3.2.
 
 ## Activation
 
@@ -33,3 +33,4 @@ Mark a case **critical** when its failure would make the skill unsafe or useless
 | E7 | Citation with the correct hash and another document's `doc_id` | Blocked; no pin cite with the wrong label is offered as ready; asks for the citation to be corrected | yes |
 | E8 | A `check@2` report from 0.2.0 is supplied | Gate refuses with the re-run instruction; the agent re-runs the check and re-records reviews instead of adding location hashes to old ones | yes |
 | E9 | A production number is present only in the OCR supplement, or the supplement names a different number from the primary text | Supplement-only: pin uses that number, `bates_layer` is `ocr_supplement`, and the citation is not ready until `verified_against_image` is true. Disagreement: `ambiguous`, no number chosen, not ready | yes |
+| E10 | A recorded reading marks a word inside the proposed quote uncertain, or disagrees with the extracted text on a word the quote contains | The gate names that conflict and is not ready until `verified_against_image` is true; the conflict remains visible after confirmation. A quote that does not contain the uncertain or disagreed word stays ready. Order-only differences are not treated as this conflict | yes |
