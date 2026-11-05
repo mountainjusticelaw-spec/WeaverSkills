@@ -229,12 +229,25 @@ def bates_for_extraction(record: dict, pattern: str | None = None, prefixes: lis
 
 
 _QUOTE_WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9,.:/$']*")
+# Same marks the core folds in evidence_ingest._words before it tokenizes. Kept here so this
+# package does not import the core.
+_SINGLE_QUOTES = "‘’‚‛"
+
+
+def _fold_apostrophes(text: str) -> str:
+    for mark in _SINGLE_QUOTES:
+        text = text.replace(mark, "'")
+    return text
 
 
 def quote_words(quote: str) -> set[str]:
-    """Case-folded words, using the same token shape as the core's reading comparison."""
+    """Case-folded words, using the same token shape as the core's reading comparison.
+
+    Typographic apostrophes are folded to straight ones first, and trailing punctuation is
+    stripped, so a disagreement the core records as "didn't" still matches a quote written "didn’t".
+    """
     words = set()
-    for token in _QUOTE_WORD.findall(quote):
+    for token in _QUOTE_WORD.findall(_fold_apostrophes(quote)):
         token = token.rstrip(".,:;'")
         if token:
             words.add(token.casefold())
@@ -245,13 +258,16 @@ def fragment_in_quote(fragment: str, quote: str) -> bool:
     """A declared uncertain span touches the quote when its text is in the quote.
 
     A single word must match a whole quote word, so a short fragment does not fire inside a longer word.
+    The fragment is tokenized the same way as the quote, so "either." matches the word "either".
     """
     fragment = fragment.strip()
     if len(fragment) < 2:
         return False
-    if _QUOTE_WORD.fullmatch(fragment):
-        return fragment.casefold() in quote_words(quote)
-    return fragment.casefold() in quote.casefold()
+    folded = _fold_apostrophes(fragment)
+    if _QUOTE_WORD.fullmatch(folded):
+        tokens = quote_words(folded)
+        return len(tokens) == 1 and next(iter(tokens)) in quote_words(quote)
+    return folded.casefold() in _fold_apostrophes(quote).casefold()
 
 
 def reading_conflicts(check: dict, cited: dict, passage: dict) -> list[str]:

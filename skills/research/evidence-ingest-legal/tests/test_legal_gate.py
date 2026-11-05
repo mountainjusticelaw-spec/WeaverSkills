@@ -256,6 +256,38 @@ class LegalGate(unittest.TestCase):
                                transcriptions=[disagreed])["citations"][0]
         self.assertTrue(spared["quotation_ready"], spared["blocking_reasons"])
 
+    def test_curly_apostrophe_and_trailing_punctuation_still_touch_the_quote(self):
+        quote = "He didn’t sign."
+        core_words = {folded for folded, _original in ei._words(quote)}
+        self.assertIn("didn't", core_words)
+        self.assertEqual(lg.quote_words(quote), core_words)
+        leaks = "No leaks were observed at either pump."
+        self.assertTrue(lg.fragment_in_quote("either.", leaks))
+        self.assertTrue(lg.fragment_in_quote("either,", leaks))
+        self.assertTrue(lg.fragment_in_quote("didn’t.", quote))
+        self.assertFalse(lg.fragment_in_quote("sign.", leaks))
+
+        cited = {"quote": quote, "source_sha256": "abc", "page": 2}
+        passage = {"text_layer": "native"}
+        disagreed = {"layer_comparison": [{
+            "source_sha256": "abc", "page": 2, "machine_layer": "native",
+            "declared_uncertain": [],
+            "differences": {
+                "only_in_machine_text": [{"word": "didn't", "kind": "negation"}],
+                "only_in_transcription": [{"word": "did", "kind": "word"}],
+            },
+        }]}
+        conflicts = lg.reading_conflicts(disagreed, cited, passage)
+        self.assertTrue(any("didn't" in item for item in conflicts), conflicts)
+
+        uncertain = {"layer_comparison": [{
+            "source_sha256": "abc", "page": 2, "machine_layer": "native",
+            "declared_uncertain": [{"text": "didn’t.", "note": "faint"}],
+            "differences": {"only_in_machine_text": [], "only_in_transcription": []},
+        }]}
+        conflicts = lg.reading_conflicts(uncertain, cited, passage)
+        self.assertTrue(any("didn’t." in item for item in conflicts), conflicts)
+
     def test_exact_reviewed_native_quote_is_ready_with_pin_cite(self):
         quote = "No leaks were observed at either pump."
         row = self.run_gate([self.reviewed({"doc_id": "memo", "source_sha256": self.sha, "page": 2, "quote": quote})],
