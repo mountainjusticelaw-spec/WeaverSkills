@@ -6,7 +6,6 @@ Firm-level tasks, highest priority first. Statuses and claiming: foundation/OPER
 
 | ID | Task | Status | Owner | Branch | Evidence / notes |
 |---|---|---|---|---|---|
-| B-003 | Evaluate skills: run `evals/cases.md` on a named platform and model, judged by the owner or an agent that did not build or adapt them; record in `evals/results.json` (and optionally `evals/results.md`); update catalog status. Start with the six named in STATUS.md | open | | | Codex judging Claude-built or Claude-adapted skills satisfies independence. Pilot findings to use: knowledge/pilots/2026-10-31-three-skills |
 | B-047 | Discriminating tasks for the process skills: longer multi-step work, time pressure or misleading instructions, or a weaker model, since every one of the 27 harder-pilot coding task-runs succeeded, including baseline; also find out why neither process skill activates on its own (0 of 9 automatic-mode runs in the second pilot, 0 of 3 in the first) | open | | | knowledge/pilots/2026-11-01-e6-and-harder-pilot |
 | B-004 | Fix the Claude cloud environment setup script, which fails with "Start this session with the WeaverSkills repository selected". Replacement written and tested (with and without the repository, fresh home folder): `scripts/cloud-environment-setup.sh`; owner pastes it into the environment's Setup script | open | owner | | The existing script could not be read from the session |
 | B-005 | Protect `main`: require PR and passing `validate` check; block force-push | open | owner | | Tier 2 (access settings) |
@@ -74,6 +73,7 @@ The report's claim that no suitable existing skill exists for these is unverifie
 
 | ID | Task | Evidence |
 |---|---|---|
+| B-003 | Evaluate the six skills named in STATUS.md. Cursor, Grok 4.7, 2026-11-04. The judge did not build or adapt the packages. Every critical case passed. Catalog status is `evaluated` | each package's `evals/results.json` on branch `cursor/evaluate-six-skills-7abb` |
 | B-056 | evidence-ingest-legal 0.3.1: a Bates number present only in the OCR supplement is reported with `bates_layer` `ocr_supplement` and blocks until `verified_against_image`; disagreement between the primary text and the supplement is ambiguous and neither number is chosen. The primary-wins wording merged at `0dde525` is not the rule. PR #13 merged this rule into `main` at `f4d47d5ff7b5c9e8fa2ef6b42a4d76ae8fd3dc6b` | skills/research/evidence-ingest-legal/evals/results.md; sources/research/2026-11-02-evidence-ingest-0.3.1/README.md |
 | B-053 | evidence-ingest 0.3.0: memo repairs R1–R5 | PR #10 merged at `9904b6bd4eb8fc77199a49349d68a988ed86baba`; sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md |
 | B-048 | idea-assessment 0.3.1: quick-take guidance now asks for the recommendation's confidence level, matching step 6; T3 expects it; E6 unchanged. Guidance change only: E6 and T3 not re-run on 0.3.1 (no model calls) | skills/consulting/idea-assessment/CHANGES.md |
