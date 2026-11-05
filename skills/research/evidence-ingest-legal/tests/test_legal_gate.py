@@ -145,6 +145,71 @@ class LegalGate(unittest.TestCase):
         self.assertEqual(report["pages"][0]["status"], "ambiguous")
         self.assertIsNone(report["pages"][0]["bates"])
 
+    def test_bates_present_only_in_the_ocr_supplement_is_reported(self):
+        record = lg.load_extraction(self.tmp / "v1")
+        record["_texts"][1] = "The north pump was inspected. No production number in this text layer."
+        record["_supplements"] = {1: "SYNTH-000888\n"}
+        page = lg.bates_for_extraction(record, prefixes=["SYNTH"])["pages"][0]
+        self.assertEqual(page["status"], "found")
+        self.assertEqual(page["bates"], "SYNTH-000888")
+        self.assertEqual(page["bates_layer"], "ocr_supplement")
+        self.assertEqual(page["ocr_note"], "read by OCR; confirm against the page image")
+
+    def test_extra_supplement_match_does_not_choose_a_number(self):
+        record = lg.load_extraction(self.tmp / "v1")
+        record["_supplements"] = {1: "SYNTH-000001\nSYNTH-999999"}
+        page = lg.bates_for_extraction(record, prefixes=["SYNTH"])["pages"][0]
+        self.assertEqual(page["status"], "ambiguous")
+        self.assertIsNone(page["bates"])
+        self.assertEqual(page["candidates"], ["SYNTH-000001", "SYNTH-999999"])
+        self.assertIsNone(page["bates_layer"])
+
+    def test_several_supplement_only_bates_numbers_stay_ambiguous(self):
+        record = lg.load_extraction(self.tmp / "v1")
+        record["_texts"][1] = "No production number in this text layer."
+        record["_supplements"] = {1: "SYNTH-000004 and SYNTH-000005"}
+        page = lg.bates_for_extraction(record, prefixes=["SYNTH"])["pages"][0]
+        self.assertEqual(page["status"], "ambiguous")
+        self.assertIsNone(page["bates"])
+        self.assertEqual(page["candidates"], ["SYNTH-000004", "SYNTH-000005"])
+
+    def test_loaded_supplement_file_supplies_the_only_bates_number(self):
+        folder = self.tmp / "v1"
+        record = json.loads((folder / "extraction.json").read_text(encoding="utf-8"))
+        page = record["pages"][0]
+        primary_path = folder / page["text_file"]
+        stripped = primary_path.read_text(encoding="utf-8").replace("SYNTH-000001", "REDACTED")
+        self.assertNotIn("SYNTH-", stripped)
+        primary_path.write_text(stripped, encoding="utf-8")
+        supplement_rel = "pages/page-0001.ocr-supplement.txt"
+        supplement = "SYNTH-000888\n"
+        (folder / supplement_rel).write_text(supplement, encoding="utf-8")
+        page["text_sha256"] = lg.sha256_text(stripped)
+        page["chars"] = len(stripped)
+        page["image_coverage"] = "ocr_supplement"
+        page["supplement"] = {"text_file": supplement_rel, "text_sha256": lg.sha256_text(supplement),
+                              "chars": len(supplement), "segments": []}
+        covered = record["coverage"].get("ocr_supplemented") or []
+        if 1 not in covered:
+            record["coverage"]["ocr_supplemented"] = sorted(covered + [1])
+        record["extraction_id"] = lg.sha256_text(lg.canonical_json(lg.extraction_identity(record)))
+        (folder / "extraction.json").write_text(json.dumps(record), encoding="utf-8")
+        loaded = lg.bates_for_extraction(lg.load_extraction(folder), prefixes=["SYNTH"])
+        self.assertEqual(loaded["pages"][0]["bates"], "SYNTH-000888")
+        self.assertEqual(loaded["pages"][0]["bates_layer"], "ocr_supplement")
+        self.assertEqual(loaded["pages"][1]["bates"], "SYNTH-000002")
+        self.assertEqual(loaded["pages"][1]["bates_layer"], "primary")
+        quote = "The north pump was inspected at 09:40 and found running within normal pressure."
+        cite = {"doc_id": "memo", "source_sha256": self.sha, "page": 1, "quote": quote}
+        rows = self.run_gate([self.reviewed(cite), self.reviewed(cite, verified_against_image=True)],
+                             require_bates=True)["citations"]
+        self.assertEqual(rows[0]["pin"], "SYNTH-000888 (memo p. 1)")
+        self.assertEqual(rows[0]["bates_note"], "read by OCR; confirm against the page image")
+        self.assertFalse(rows[0]["quotation_ready"])
+        self.assertTrue(any("OCR supplement" in reason for reason in rows[0]["blocking_reasons"]),
+                        rows[0]["blocking_reasons"])
+        self.assertTrue(rows[1]["quotation_ready"], rows[1]["blocking_reasons"])
+
     def test_exact_reviewed_native_quote_is_ready_with_pin_cite(self):
         quote = "No leaks were observed at either pump."
         row = self.run_gate([self.reviewed({"doc_id": "memo", "source_sha256": self.sha, "page": 2, "quote": quote})],

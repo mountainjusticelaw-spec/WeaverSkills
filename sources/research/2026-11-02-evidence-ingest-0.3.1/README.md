@@ -73,6 +73,10 @@ Script hashes at the time of those runs (the research note and the result write-
 
 The two new mutants were killed: dropping `images_unassessed` from the completeness check made ingest exit 0 (`AssertionError: 0 != 3`); forcing the batch manifest's `complete` flag to true did the same on the mixed TXT + BIN + corrupt DOCX case.
 
+## Merge with main (2026-11-04)
+
+`origin/main` was `65d62116eef994ea5daee71ee7110e28efd53ff3`. That history includes `0dde525`, where `evidence-ingest-legal` 0.3.1 kept a unique primary-layer Bates number when the supplement contained other matches and left a native quotation ready when the only number was in the OCR supplement. This merge keeps the rule in "What 0.3.1 changes" item 2. The main checks were rewritten to that rule: an extra supplement match makes the page `ambiguous`, and a supplement file that holds the only number blocks until `verified_against_image`. Re-run: 39 legal tests, OK, 8.447s, `REQUIRE_OCR=1`, same venv.
+
 ## Still open
 
 - B-050: no independent run of `evals/cases.md`. Core E13 and legal E9 were added and not run by an agent.
