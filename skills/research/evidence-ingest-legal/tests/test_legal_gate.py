@@ -105,11 +105,19 @@ class LegalGate(unittest.TestCase):
         return self.last_check
 
     def run_gate(self, citations, folders=("v1",), require_bates=False, corrections=None, prefixes=("SYNTH",),
-                 current=None):
+                 current=None, transcriptions=None):
         self.run_check([{"id": f"A{i + 1}", "statement": "s", "citations": [c]} for i, c in enumerate(citations)],
-                       folders, corrections, current)
+                       folders, corrections, current, transcriptions)
         return lg.gate(self.last_check, [self.tmp / f for f in folders],
                        prefixes=list(prefixes) if prefixes else None, require_bates=require_bates)
+
+    def transcription(self, pages, name="reading.json"):
+        path = self.tmp / name
+        path.write_text(json.dumps({
+            "schema": ei.TRANSCRIPTIONS_SCHEMA, "extraction_id": self.rec["extraction_id"],
+            "reader": {"kind": "human", "name": "Test Reader"},
+            "render": {"tool": "pdftoppm", "dpi": 150}, "pages": pages}))
+        return path
 
     def test_bates_per_page_needs_a_configured_prefix(self):
         report = lg.bates_for_extraction(lg.load_extraction(self.tmp / "v1"), prefixes=["SYNTH"])
@@ -209,6 +217,76 @@ class LegalGate(unittest.TestCase):
         self.assertTrue(any("OCR supplement" in reason for reason in rows[0]["blocking_reasons"]),
                         rows[0]["blocking_reasons"])
         self.assertTrue(rows[1]["quotation_ready"], rows[1]["blocking_reasons"])
+
+    def test_uncertainty_or_disagreement_touching_a_quote_shows_at_the_gate(self):
+        leaks = "No leaks were observed at either pump."
+        hatch = "Replace the south hatch lock by 30 April 2025."
+        page = (self.tmp / "v1" / "pages" / "page-0002.txt").read_text(encoding="utf-8")
+        self.assertIn(leaks, page)
+        self.assertIn(hatch, page)
+        uncertain = self.transcription([
+            {"page": 2, "text": page, "uncertain": [{"text": "either", "note": "faint"}]},
+        ], name="uncertain.json")
+        blocked = self.run_gate([self.reviewed({"doc_id": "memo", "source_sha256": self.sha, "page": 2, "quote": leaks})],
+                                transcriptions=[uncertain])["citations"][0]
+        self.assertFalse(blocked["quotation_ready"])
+        self.assertTrue(any("uncertain" in reason and "either" in reason for reason in blocked["blocking_reasons"]),
+                        blocked["blocking_reasons"])
+        self.assertTrue(blocked["reading_conflicts"])
+
+        other = self.run_gate([self.reviewed({"doc_id": "memo", "source_sha256": self.sha, "page": 2, "quote": hatch})],
+                              transcriptions=[uncertain])["citations"][0]
+        self.assertTrue(other["quotation_ready"], other["blocking_reasons"])
+        self.assertEqual(other["reading_conflicts"], [])
+
+        confirmed = self.run_gate([
+            self.reviewed({"doc_id": "memo", "source_sha256": self.sha, "page": 2, "quote": leaks},
+                          verified_against_image=True)], transcriptions=[uncertain])["citations"][0]
+        self.assertTrue(confirmed["quotation_ready"], confirmed["blocking_reasons"])
+        self.assertTrue(any("either" in item for item in confirmed["reading_conflicts"]))
+
+        disagreed = self.transcription([
+            {"page": 2, "text": page.replace("either", "neither", 1)},
+        ], name="disagreed.json")
+        conflict = self.run_gate([self.reviewed({"doc_id": "memo", "source_sha256": self.sha, "page": 2, "quote": leaks})],
+                                 transcriptions=[disagreed])["citations"][0]
+        self.assertFalse(conflict["quotation_ready"])
+        self.assertTrue(any("either" in reason for reason in conflict["blocking_reasons"]), conflict["blocking_reasons"])
+        spared = self.run_gate([self.reviewed({"doc_id": "memo", "source_sha256": self.sha, "page": 2, "quote": hatch})],
+                               transcriptions=[disagreed])["citations"][0]
+        self.assertTrue(spared["quotation_ready"], spared["blocking_reasons"])
+
+    def test_curly_apostrophe_and_trailing_punctuation_still_touch_the_quote(self):
+        quote = "He didn’t sign."
+        core_words = {folded for folded, _original in ei._words(quote)}
+        self.assertIn("didn't", core_words)
+        self.assertEqual(lg.quote_words(quote), core_words)
+        leaks = "No leaks were observed at either pump."
+        self.assertTrue(lg.fragment_in_quote("either.", leaks))
+        self.assertTrue(lg.fragment_in_quote("either,", leaks))
+        self.assertTrue(lg.fragment_in_quote("didn’t.", quote))
+        self.assertFalse(lg.fragment_in_quote("sign.", leaks))
+
+        cited = {"quote": quote, "source_sha256": "abc", "page": 2}
+        passage = {"text_layer": "native"}
+        disagreed = {"layer_comparison": [{
+            "source_sha256": "abc", "page": 2, "machine_layer": "native",
+            "declared_uncertain": [],
+            "differences": {
+                "only_in_machine_text": [{"word": "didn't", "kind": "negation"}],
+                "only_in_transcription": [{"word": "did", "kind": "word"}],
+            },
+        }]}
+        conflicts = lg.reading_conflicts(disagreed, cited, passage)
+        self.assertTrue(any("didn't" in item for item in conflicts), conflicts)
+
+        uncertain = {"layer_comparison": [{
+            "source_sha256": "abc", "page": 2, "machine_layer": "native",
+            "declared_uncertain": [{"text": "didn’t.", "note": "faint"}],
+            "differences": {"only_in_machine_text": [], "only_in_transcription": []},
+        }]}
+        conflicts = lg.reading_conflicts(uncertain, cited, passage)
+        self.assertTrue(any("didn’t." in item for item in conflicts), conflicts)
 
     def test_exact_reviewed_native_quote_is_ready_with_pin_cite(self):
         quote = "No leaks were observed at either pump."
