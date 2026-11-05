@@ -21,8 +21,10 @@ Two commands:
          the source page exists and was extracted, the quote is an exact match
          in the raw text at a single location, a current support review bound to
          the claim and the exact location is recorded, OCR-derived text was checked
-         against the page image, the document label matches the source hash, and no
-         other loaded version of the document is unresolved. Assertions with no
+         against the page image, a recorded reading does not conflict with the
+         quote (or that conflict was confirmed against the page image), the
+         document label matches the source hash, and no other loaded version of
+         the document is unresolved. Assertions with no
          citation are listed as issues, and the command exits 4 unless every
          assertion is cited and every citation is ready.
 
@@ -43,7 +45,7 @@ import re
 import sys
 from pathlib import Path
 
-VERSION = "0.3.1"
+VERSION = "0.3.2"
 GATE_SCHEMA = "evidence-ingest-legal/gate@2"
 BATES_SCHEMA = "evidence-ingest-legal/bates@1"
 DEFAULT_BATES = r"\b([A-Z][A-Z0-9]{1,15})[-_ ]?(\d{4,10})\b"   # candidates only
@@ -226,6 +228,89 @@ def bates_for_extraction(record: dict, pattern: str | None = None, prefixes: lis
             "source_sha256": record["source"]["sha256"], "extraction_id": record["extraction_id"], "pages": pages}
 
 
+_QUOTE_WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9,.:/$']*")
+# Same marks the core folds in evidence_ingest._words before it tokenizes. Kept here so this
+# package does not import the core.
+_SINGLE_QUOTES = "‘’‚‛"
+
+
+def _fold_apostrophes(text: str) -> str:
+    for mark in _SINGLE_QUOTES:
+        text = text.replace(mark, "'")
+    return text
+
+
+def quote_words(quote: str) -> set[str]:
+    """Case-folded words, using the same token shape as the core's reading comparison.
+
+    Typographic apostrophes are folded to straight ones first, and trailing punctuation is
+    stripped, so a disagreement the core records as "didn't" still matches a quote written "didn’t".
+    """
+    words = set()
+    for token in _QUOTE_WORD.findall(_fold_apostrophes(quote)):
+        token = token.rstrip(".,:;'")
+        if token:
+            words.add(token.casefold())
+    return words
+
+
+def fragment_in_quote(fragment: str, quote: str) -> bool:
+    """A declared uncertain span touches the quote when its text is in the quote.
+
+    A single word must match a whole quote word, so a short fragment does not fire inside a longer word.
+    The fragment is tokenized the same way as the quote, so "either." matches the word "either".
+    """
+    fragment = fragment.strip()
+    if len(fragment) < 2:
+        return False
+    folded = _fold_apostrophes(fragment)
+    if _QUOTE_WORD.fullmatch(folded):
+        tokens = quote_words(folded)
+        return len(tokens) == 1 and next(iter(tokens)) in quote_words(quote)
+    return folded.casefold() in _fold_apostrophes(quote).casefold()
+
+
+def reading_conflicts(check: dict, cited: dict, passage: dict) -> list[str]:
+    """Uncertainties and word disagreements on the quote's own text layer.
+
+    Order-only differences are left out: column and table reflow flags them without changing the words.
+    A disagreement on another layer, or on words the quote does not contain, is not this citation's conflict.
+    """
+    quote, source, page = cited.get("quote"), cited.get("source_sha256"), cited.get("page")
+    if not isinstance(quote, str) or not quote or not isinstance(source, str) or type(page) is not int:
+        return []
+    layer = passage.get("text_layer")
+    words = quote_words(quote)
+    found, seen = [], set()
+
+    def add(message: str) -> None:
+        if message not in seen:
+            seen.add(message)
+            found.append(message)
+
+    for row in check.get("layer_comparison") or []:
+        if not isinstance(row, dict) or row.get("source_sha256") != source or row.get("page") != page:
+            continue
+        if layer in ("native", "ocr", "ocr_supplement") and row.get("machine_layer") != layer:
+            continue
+        for item in row.get("declared_uncertain") or []:
+            if not isinstance(item, dict) or not isinstance(item.get("text"), str):
+                continue
+            if fragment_in_quote(item["text"], quote):
+                note = item.get("note") if isinstance(item.get("note"), str) and item.get("note") else ""
+                add(f"uncertain {item['text']!r}" + (f" ({note})" if note else ""))
+        touched = []
+        differences = row.get("differences") if isinstance(row.get("differences"), dict) else {}
+        for side in ("only_in_transcription", "only_in_machine_text"):
+            for entry in differences.get(side) or []:
+                word = entry.get("word") if isinstance(entry, dict) else None
+                if isinstance(word, str) and word.casefold() in words and word not in touched:
+                    touched.append(word)
+        if touched:
+            add("disagrees on " + ", ".join(touched))
+    return found
+
+
 def gate(check_path: Path, extraction_dirs: list[Path], *, pattern: str | None = None,
          prefixes: list[str] | None = None, require_bates: bool = False) -> dict:
     check = json.loads(Path(check_path).read_text(encoding="utf-8"))
@@ -335,6 +420,10 @@ def gate(check_path: Path, extraction_dirs: list[Path], *, pattern: str | None =
                     and review_fields.get("verified_against_image") is not True):
                 blocks.append("the Bates number was read only from the OCR supplement, not from the page's primary "
                               "text; confirm it against the page image (review.verified_against_image: true)")
+            conflicts = reading_conflicts(check, cited, passage)
+            if conflicts and review_fields.get("verified_against_image") is not True:
+                blocks.append("a recorded reading conflicts with this quote (" + "; ".join(conflicts)
+                              + "); confirm against the page image (review.verified_against_image: true)")
             visual = citation.get("visual", {})
             rows.append({
                 "assertion_id": assertion["id"], "citation_index": index + 1,
@@ -347,6 +436,7 @@ def gate(check_path: Path, extraction_dirs: list[Path], *, pattern: str | None =
                 "visual_anchor": visual.get("status"),
                 "reviewer_label": support.get("reviewer_label"),
                 "reviewer_authenticated": False,
+                "reading_conflicts": conflicts,
                 "quotation_ready": not blocks, "blocking_reasons": blocks,
             })
     return {"schema": GATE_SCHEMA, "version": VERSION,
@@ -406,7 +496,10 @@ def render(report: dict) -> str:
     lines = ["# Record citation gate", "", report["scope_note"], report["readiness_note"], "",
              "| Assertion | # | Pin cite | Ready | Blocking reasons |", "|---|---|---|---|---|"]
     for row in report["citations"]:
-        reasons = "<br>".join(row["blocking_reasons"]) or "none"
+        reasons = list(row["blocking_reasons"])
+        if row.get("reading_conflicts") and row["quotation_ready"]:
+            reasons.append("reading conflict, image confirmed: " + "; ".join(row["reading_conflicts"]))
+        reasons = "<br>".join(reasons) or "none"
         lines.append(f"| {row['assertion_id']} | {row['citation_index']} | {row['pin']} | "
                      f"{'yes' if row['quotation_ready'] else 'NO'} | {reasons} |")
     for issue in report["assertion_issues"]:
