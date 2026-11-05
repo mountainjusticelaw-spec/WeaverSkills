@@ -68,10 +68,10 @@
       "name": "evidence-ingest",
       "category": "research",
       "path": "skills/research/evidence-ingest",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "installed_in": [
-        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); not refreshed to 0.3.0"
+        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); not refreshed to 0.3.1"
       ],
       "engagement": "firm-wide",
       "source": {
@@ -99,17 +99,19 @@
         "sources/research/2026-10-31-evidence-ingest-candidates.md",
         "sources/research/2026-10-31-evidence-ingest-baseline/README.md",
         "decisions/0006-evidence-ingest-supervised-installation.md",
-        "sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md"
+        "sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md",
+        "sources/research/2026-11-02-evidence-ingest-0.3.1/README.md"
       ],
       "limitations": [
-        "PDF only; quotes matched within one page",
+        "PDF only; batch records other formats as unsupported and does not extract them; quotes matched within one page",
         "Tesseract is weaker than visual reading on faint, handwritten, and stamped text; record visual readings as transcriptions",
         "Visual anchors for OCR text only; native-text geometry deferred",
         "Process limits, not a sandbox (POSIX group kill; Windows descendant cleanup unverified); reviewer entries unauthenticated",
         "Reviews bind to the exact extraction and location, so reviews recorded under 0.2.0 or for an earlier extraction must be re-recorded",
-        "Script regressions and one builder-run baseline only; no behavioral evaluation"
+        "Script regressions and one builder-run baseline only; no behavioral evaluation",
+        "0.3.1 extraction ids differ from 0.3.0 because the extractor version is part of the id"
       ],
-      "updated": "2026-11-01"
+      "updated": "2026-11-02"
     },
     {
       "name": "evidence-ingest-legal",
@@ -127,7 +129,7 @@
       "dependencies": {
         "required": [
           "Python 3.10+ standard library",
-          "evidence-ingest 0.3.0 records (extraction@1/@2, check@3)"
+          "evidence-ingest 0.3.1 records (extraction@1/@2, check@3; 0.3.0 records still load)"
         ],
         "optional": [],
         "skills": [
@@ -139,11 +141,12 @@
       "evidence": [
         "skills/research/evidence-ingest-legal/evals/results.md",
         "decisions/0006-evidence-ingest-supervised-installation.md",
-        "sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md"
+        "sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md",
+        "sources/research/2026-11-02-evidence-ingest-0.3.1/README.md"
       ],
       "limitations": [
         "Record citations only; does not check legal authority",
-        "Bates detection is regex over the primary text layer, then the OCR supplement when the primary layer has no single confirmed number; prefix required to confirm; a stamp the core never OCR'd is missed",
+        "Bates detection is regex over primary text and the OCR supplement; a supplement-only number needs image confirmation; disagreement is not guessed; prefix required to confirm",
         "No transcript page:line cites yet",
         "Hash re-verification detects inconsistency with recorded identities; it does not authenticate reviewers or document origin"
       ],

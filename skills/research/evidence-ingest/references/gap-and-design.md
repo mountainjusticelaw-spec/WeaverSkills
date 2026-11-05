@@ -67,6 +67,15 @@ Measured against the host's PDF reading on a blind synthetic matter (`sources/re
 
 Bounds and corrections (pre-merge review, 2026-10-31): those figures come from one visual reading of one six-page synthetic matter, scored by the builder; the complete host workflows (Claude's pdf-reading skill when its rasterize step is followed, and the ChatGPT PDF workflow, which prefers rendered-page review) include visual reading, so evidence-ingest did not out-read them; its contribution relative to those workflows is the record and the checks. Citation classification measures location and ambiguity handling only, not whether a claim is true or a review authentic. The original name-and-number set comparison was replaced by word counts plus critical-word order after deterministic cases showed it missed negations, repeats, omissions, and swaps. Details: section 7 of the baseline record.
 
+## 0.3.1 accounting repairs (2026-11-02)
+
+Checked against `main` `9904b6bd4eb8fc77199a49349d68a988ed86baba` before the change. Two defects were reproduced, not inferred from old notes:
+
+- A native-text page whose worker returned `images: null` still had `coverage.complete: true` and `image_coverage: unknown`. 0.3.1 lists those pages in `images_unassessed` and does not call coverage complete.
+- `evidence-ingest-legal` searched only the primary text for Bates numbers. A supplement whose only production number was `SYNTH-000555` was reported `none`. 0.3.1 reports that number with `bates_layer: ocr_supplement` and blocks quotation readiness until the review confirms the page image. If the primary text and the supplement name different numbers, the page is `ambiguous` and neither is chosen.
+
+`batch` is the public entrypoint for a set of paths. A mix of a valid PDF, `.txt`, `.bin`, and a corrupt `.docx` exits 3, lists every file, and stores the regular files' bytes. It does not extract non-PDFs. Record: `sources/research/2026-11-02-evidence-ingest-0.3.1/README.md`.
+
 ## 0.3.0 repairs (engineering memo of 2026-11-01)
 
 An independent technical review of 0.2.0 at `1eace28` (synthetic documents only) found four defects in what a later gate may conclude and one cleanup gap. Repairs keep the architecture; no rewrite. Old/new demonstrations and test runs: `sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md`.
@@ -81,9 +90,9 @@ An independent technical review of 0.2.0 at `1eace28` (synthetic documents only)
 
 The gate mirrors the core's identity algorithm instead of importing the core, so the two packages stay independently installable; parity tests cover extraction@1 and @2. Follow-ups not done here: how a transcription uncertainty or OCR disagreement that touches a proposed quote should surface at the gate; `partially_supported` semantics beyond "not ready"; broader malformed-input hardening; Windows descendant cleanup.
 
-## 0.3.1 legal Bates supplement (2026-11-02)
+## 0.3.1 legal Bates supplement (2026-11-04)
 
-`evidence-ingest-legal` 0.3.1 searches the OCR supplement when the primary text layer does not contain a single confirmed Bates number. A number that exists only there (an image stamp the core OCR'd) is reported as `found` with `text_layer` `ocr_supplement` and a note to confirm it against the page image. Several numbers only in that layer stay `ambiguous`. A unique primary-layer number is kept even when the supplement contains other matches, so a misread stamp does not un-find a number already in the native text. A stamp the core never OCR'd is still missed. The core package stays 0.3.0.
+The rule kept when merging `main` `65d6211` is the one in the accounting section above. A number found only in the OCR supplement is `found` with `bates_layer: ocr_supplement` and blocks quotation readiness until `verified_against_image` is true. If the primary text and the supplement do not name the same number, the page is `ambiguous` and neither is chosen. Several numbers only in the supplement stay `ambiguous`. A stamp the core never OCR'd is still missed. The primary-wins behavior previously on `main` (`0dde525`), which kept a unique primary-layer number and left a native quotation ready, is not the rule. The core package is 0.3.1.
 
 ## Not done
 

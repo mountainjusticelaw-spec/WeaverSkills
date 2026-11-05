@@ -10,14 +10,12 @@ Two commands:
 
   bates  Find production numbers with a configured prefix (for example SYNTH) on
          each extracted page and report one locator per page, or none, or
-         ambiguous. The primary text layer is searched first. A number that
-         exists only in the OCR supplement (an image stamp on a native-text
-         page) is reported from that layer and marked for image confirmation.
-         A unique primary-layer number is kept even when the supplement
-         contains other matches. Without a prefix or explicit pattern, matches
-         are reported only as unconfirmed candidates, because a generic
-         letters-plus-digits pattern also matches form numbers, ZIP codes,
-         and standards.
+         ambiguous. The primary text and, when present, the OCR supplement are
+         both searched. A number found only in the supplement is labelled as OCR.
+         If the two layers name different numbers, the page is ambiguous and none
+         is chosen. Without a prefix or explicit pattern, matches are reported
+         only as unconfirmed candidates, because a generic letters-plus-digits
+         pattern also matches form numbers, ZIP codes, and standards.
   gate   Apply a stricter quotation gate for filings and other legal work
          product to a core check report: a citation is quotation-ready only when
          the source page exists and was extracted, the quote is an exact match
@@ -192,41 +190,36 @@ def bates_for_extraction(record: dict, pattern: str | None = None, prefixes: lis
         supplement = supplements.get(page["page"])
         entry = {"page": page["page"], "page_status": page["status"], "page_method": page["method"]}
         if primary is None and supplement is None:
-            entry.update(status="no_text", bates=None, candidates=[])
+            entry.update(status="no_text", bates=None, candidates=[], bates_layer=None)
             pages.append(entry)
             continue
         primary_found = bates_matches(primary, regex)
         supplement_found = bates_matches(supplement, regex)
-        primary_layer = "ocr" if page["method"] == "ocr" else "native"
-        if not confirmed:
-            found = list(primary_found)
-            for value in supplement_found:
-                if value not in found:
-                    found.append(value)
-            layer = "ocr_supplement" if supplement_found and not primary_found else primary_layer
-        elif len(primary_found) == 1:
-            # A unique primary-layer number stays the locator. Other matches in
-            # the supplement must not turn it ambiguous.
-            found, layer = primary_found, primary_layer
-        elif len(primary_found) > 1:
-            found, layer = primary_found, primary_layer
-        elif supplement_found:
-            found, layer = supplement_found, "ocr_supplement"
-        else:
-            found, layer = [], primary_layer
-        if not found:
-            entry.update(status="none", bates=None, candidates=[])
+        candidates = list(primary_found)
+        for value in supplement_found:
+            if value not in candidates:
+                candidates.append(value)
+        primary_set, supplement_set = set(primary_found), set(supplement_found)
+        if not candidates:
+            entry.update(status="none", bates=None, candidates=[], bates_layer=None)
         elif not confirmed:
-            entry.update(status="unconfirmed_candidates", bates=None, candidates=found,
+            entry.update(status="unconfirmed_candidates", bates=None, candidates=candidates, bates_layer=None,
                          note="no Bates prefix configured; pass --prefix to confirm a production number")
-        elif len(found) == 1:
-            entry.update(status="found", bates=found[0], candidates=found, text_layer=layer)
+        elif primary_set and supplement_set and primary_set != supplement_set:
+            entry.update(status="ambiguous", bates=None, candidates=candidates, bates_layer=None,
+                         note="primary text and the OCR supplement do not name the same production number; none chosen")
+        elif len(primary_set | supplement_set) != 1:
+            entry.update(status="ambiguous", bates=None, candidates=candidates, bates_layer=None)
         else:
-            entry.update(status="ambiguous", bates=None, candidates=found)
-        if found and layer == "ocr":
-            entry["ocr_note"] = "read by OCR; confirm against the page image"
-        elif found and layer == "ocr_supplement":
-            entry["ocr_note"] = "read from the OCR supplement; confirm against the page image"
+            if primary_set and supplement_set:
+                layer = "both"
+            elif primary_set:
+                layer = "primary"
+            else:
+                layer = "ocr_supplement"
+            entry.update(status="found", bates=candidates[0], candidates=candidates, bates_layer=layer)
+            if layer == "ocr_supplement" or page["method"] == "ocr":
+                entry["ocr_note"] = "read by OCR; confirm against the page image"
         pages.append(entry)
     return {"schema": BATES_SCHEMA, "version": VERSION, "pattern": regex_text, "confirmed_pattern": confirmed,
             "prefixes": prefixes or [], "doc_id": record["source"]["doc_id"],
@@ -338,6 +331,10 @@ def gate(check_path: Path, extraction_dirs: list[Path], *, pattern: str | None =
             elif require_bates:
                 blocks.append(f"no single confirmed Bates number on the cited page "
                               f"({page_bates['status'] if page_bates else 'unknown page'})")
+            if (page_bates and page_bates.get("bates_layer") == "ocr_supplement"
+                    and review_fields.get("verified_against_image") is not True):
+                blocks.append("the Bates number was read only from the OCR supplement, not from the page's primary "
+                              "text; confirm it against the page image (review.verified_against_image: true)")
             visual = citation.get("visual", {})
             rows.append({
                 "assertion_id": assertion["id"], "citation_index": index + 1,

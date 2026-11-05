@@ -21,7 +21,7 @@ The core is domain-neutral. Legal record conventions (Bates numbers, a stricter 
 ## When not to use
 
 - Reading a PDF once to answer a casual question: read it directly.
-- Audio, video, email archives, or office formats: not supported in this version (PDF only).
+- Audio, video, email archives, or office formats: not extracted. `batch` records each one as unsupported and keeps its bytes; it does not read them.
 - Deciding whether a statement is true. This skill locates and records; a person judges support.
 - Checking legal authority (cases, statutes): use a citator. For record citations in legal work, add `evidence-ingest-legal`.
 
@@ -39,7 +39,8 @@ Commands below are run from this skill folder; replace paths as needed. Install 
 2. **Ingest each document version into its own new folder.**
    `python3 -B scripts/evidence_ingest.py ingest <file.pdf> --out <records>/<doc_id>-<short-hash-or-date> --doc-id <doc_id>`
    Options: `--ocr auto|off|force`, `--mixed-ocr auto|off` (OCR pages that have both native text and images into a separate supplement layer), `--ocr-lang eng`, `--pages 1-5`, and limits (`--page-timeout-s`, `--ocr-timeout-s`, `--max-seconds`, `--max-pages`, `--max-input-bytes`, `--max-page-chars`, `--max-render-pixels`, `--memory-mb`). The PDF is parsed in a worker process; a page that hangs, crashes, or exceeds a limit is recorded as `failed` and the remaining pages continue. Exit 0 = coverage complete; 3 = partial coverage; 2 = error.
-3. **Read the coverage block before using any text.** Report pages that are `failed`, `not_extracted`, `empty`, listed in `images_not_covered`, or carrying warnings. Never describe a document as fully read when `coverage.complete` is false. `extractor.limit_enforcement` says which limits this host actually enforced.
+   For a set of files, use `batch` instead of ignoring errors from a loop: `python3 -B scripts/evidence_ingest.py batch <files...> --out <new folder>`. Every path is listed in `manifest.json`. A PDF is extracted. A non-PDF regular file is `unsupported` and its bytes are stored. A missing `%PDF-` signature on a `.pdf` name, an unreadable PDF, a symlink, or a non-regular file is `failed` (symlinks are not followed). Exit 0 only when every input is a PDF whose extraction coverage is complete; otherwise 3. An existing output folder is refused, so a retry does not overwrite the earlier manifest.
+3. **Read the coverage block before using any text.** Report pages that are `failed`, `not_extracted`, `empty`, listed in `images_not_covered` or `images_unassessed`, or carrying warnings. Never describe a document as fully read when `coverage.complete` is false. An extracted page whose image count could not be read is not complete. `extractor.limit_enforcement` says which limits this host actually enforced.
 4. **Look at the pages that need eyes, and record what you read.** Text extraction and Tesseract miss or misread faint text, handwriting, stamps, noisy scans, and multi-column order; reading the rendered page is more accurate (`sources/research/2026-10-31-evidence-ingest-baseline/` in the WeaverSkills repository). Render each page that is OCR, listed in `images_not_covered` or `ocr_supplemented`, empty, or a table or multi-column layout (`pdftoppm -jpeg -r 150 -f N -l N <stored copy> <prefix>`) and read the image. Save what you read as a transcriptions file (`references/record-formats.md`): the reader's name and kind, the render settings, the page text as read, and anything uncertain. Never edit page files to match the reading.
 5. **Write assertions that cite, never paraphrase, the source.** Each citation carries the source SHA-256 from the extraction record, the page, and a verbatim quote taken from the page text file. Record who or what extracted the assertion and any upstream confidence; the checker records confidence and never uses it.
 6. **Check.** `python3 -B scripts/evidence_ingest.py check --extraction <folder> [--extraction <folder> ...] --assertions <assertions.json> [--corrections <file>] [--transcription <file>] --out <new folder>`
@@ -72,7 +73,7 @@ Commands below are run from this skill folder; replace paths as needed. Install 
 
 ## Known limitations
 
-- PDF only. Quotes are matched within a single page; a quote that crosses a page break reports `not_found`.
+- PDF only. `batch` keeps other files and says they are unsupported; it does not extract them. Quotes are matched within a single page; a quote that crosses a page break reports `not_found`.
 - Native text order follows pypdf; multi-column layouts and tables can extract in an order that breaks exact quotes. Native text has no word locations yet (visual result `unavailable`).
 - Tesseract reads side-by-side columns as one line; anchors split such lines at large gaps and warn, but the OCR text itself keeps the merged order.
 - OCR text can be wrong while matching a wrong quote; OCR text needs checking against the page image before reliance.
@@ -82,6 +83,7 @@ Commands below are run from this skill folder; replace paths as needed. Install 
 - Tool versions are part of the extraction ID, so the same file ingested on a host with different pypdf or tesseract versions gets a different ID.
 - A transcription by a model is a reading, not the document's text: it can be wrong, and it reflows layout. Reader names and kinds are declarations, not authenticated. The comparison does not catch lowercase words trading places, errors both readings share, or same-word meaning changes, and its order flags also fire on layout reflow.
 - A record locates and labels passages; it never authorizes a downstream decision (a filename, a record's controlling status, a filing). Those need a person.
+- Extractor 0.3.1 writes the same `extraction@2` schema as 0.3.0, plus `coverage.images_unassessed`. The extractor version is part of `extraction_id`, so a new ingest is a new id even when the page text matches a 0.3.0 record. Old records still load. Reviews bound to an older extraction stay stale until re-recorded.
 - Evaluation status: structurally checked; script regression tests pass (see `evals/results.md`); behavioral evaluation of the instructions has not been run.
 
 ## Platform notes

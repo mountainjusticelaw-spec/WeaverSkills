@@ -4,9 +4,11 @@
 
 ## 0.3.1 script regression tests — 2026-11-02
 
-Builder: Cursor Grok 4.7. Core 0.3.0 beside this package. `.venv` Python 3.12.3, pypdf 6.21.4, tesseract and pdftoppm present, `REQUIRE_OCR=1`: 37 tests, OK.
+Builder: this session, which also made the change. Same venv as the core 0.3.1 run (Python 3.12.3, pypdf 6.21.4, tesseract 5.3.4, pdftoppm 24.02.0, `REQUIRE_OCR=1`). First run on 2026-11-02: 35 tests, OK, 6.973s. After the merge with `main` `65d6211` on 2026-11-04, the checks that had expected a unique primary-layer number to win, and a supplement-only pin to stay quotation-ready, were rewritten to this rule and the suite was 39 tests, OK, 8.447s.
 
-Added: a Bates number present only in the OCR supplement is `found` with `text_layer` `ocr_supplement` and an image-confirmation note, including when the supplement file is loaded from the extraction folder and the gate pin cite uses it; several supplement-only numbers stay `ambiguous`; a unique primary-layer number is not displaced by other supplement matches. E9 was added to `evals/cases.md` and is unrun (B-050).
+Added: a production number that exists only in the OCR supplement is `found` with `bates_layer: ocr_supplement` and blocks until `verified_against_image`; primary `SYNTH-000777` against supplement `SYNTH-000888` is `ambiguous` and is not used as a pin; memo pages stay `bates_layer: primary`. The real `stamp_scan.pdf` supplement on this host also contains `SYNTH-000777`, so the existing image-verification test still pins that number. A supplement file loaded from the extraction folder supplies the only number and blocks the same way. Several supplement-only numbers stay `ambiguous`. An extra supplement match beside one primary number is `ambiguous`; neither number is chosen.
+
+Not evaluated: legal E9 was added for 0.3.1 and is unrun (B-050).
 
 ## 0.3.0 script regression tests — 2026-11-01
 
