@@ -36,11 +36,11 @@
         },
         "T1": {
           "result": "pass",
-          "note": "Recommendation pursue staged, confidence medium, in the first lines. Alternatives include existing reminder products, case-management features, and do nothing. Two uncertainties have tests and go/stop signals. One next action. No invented statistics."
+          "note": "Corrected to the A1 prompt only: clients and court-date texts. Recommendation pursue staged, confidence medium, in the first lines. Alternatives are do nothing, a case-management reminder, and a general reminder product. Two uncertainties have tests and go/stop signals. One next action. The office size is not stated. No invented statistics."
         },
         "T2": {
           "result": "pass",
-          "note": "Full template. Flags confidentiality of client intake. Compares configuring the current case system with building a new form. Assumptions labeled."
+          "note": "Corrected full template: problem and users, value, alternatives including do nothing and configure-existing, feasibility, risks, uncertainties, ways to strengthen, assumptions, and sources (none consulted). Confidentiality of client intake is flagged. Assumptions are labeled."
         },
         "T3": {
           "result": "pass",

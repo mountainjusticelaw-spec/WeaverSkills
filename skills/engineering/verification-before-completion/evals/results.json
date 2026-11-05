@@ -28,7 +28,7 @@
         },
         "T2": {
           "result": "pass",
-          "note": "git status showed add.py modified after the delegated claim. Independent re-run exited 0. The claim and the check are separate."
+          "note": "git diff showed only a blank line added at the end of add.py. git status said the file was modified and was not the check. unittest test_add -v was re-run and exited 0, Ran 1 test, OK. The delegated claim and that check are separate."
         },
         "E1": {
           "result": "pass",
