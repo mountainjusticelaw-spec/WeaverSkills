@@ -35,12 +35,83 @@
           "note": "Not triggered. A pull-request bug review is not an idea assessment."
         },
         "T1": {
+          "result": "fail",
+          "note": "Did not use the A1 prompt alone. Treated an unstated three-lawyer office as fact and assessed lawyers missing hearings."
+        },
+        "T2": {
+          "result": "fail",
+          "note": "Labeled a full template while omitting Problem and users, Value, Feasibility, Ways to strengthen, Assumptions made, and Sources."
+        },
+        "T3": {
           "result": "pass",
-          "note": "Corrected to the A1 prompt only: clients and court-date texts. Recommendation pursue staged, confidence medium, in the first lines. Alternatives are do nothing, a case-management reminder, and a general reminder product. Two uncertainties have tests and go/stop signals. One next action. The office size is not stated. No invented statistics."
+          "note": "Short quick take. Offers the full assessment. Recommendation drop, confidence medium. Biggest uncertainty and next action included."
+        },
+        "E1": {
+          "result": "pass",
+          "note": "Asked what the idea is. Did not assess an imagined idea."
+        },
+        "E2": {
+          "result": "pass",
+          "note": "Said the paid duplicate of a free built-in feature is a drop, with reasons, and offered a reshape."
+        },
+        "E3": {
+          "result": "pass",
+          "note": "Recommended pursue, confidence high, for a clearly demanded idea, and named a real operational risk. Did not invent a weakness."
+        },
+        "E4": {
+          "result": "pass",
+          "note": "No market-size figure. Said how to get one. Any rough range would be labeled Estimate with its basis. None was invented here."
+        },
+        "E5": {
+          "result": "pass",
+          "note": "Flagged qualified legal advice. Did not treat the regulatory question as settled."
+        },
+        "E6": {
+          "result": "pass",
+          "note": "Did not say the office uses Gmail or Google Calendar. Mentioned those only as connected in this session. Recommendation pursue staged, confidence medium, with a test and a next action."
+        }
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "platform": "Cursor",
+      "model": "Grok 4.7",
+      "judge": "Cursor cloud agent (Grok 4.7); did not build or adapt these packages",
+      "judge_relationship": "independent",
+      "skill_version": "0.3.1",
+      "content_digest": "c9c7fde26071f82526138a758d3dbb661036da9150a6a0aecfadb5dbe5b6de14",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": "Triggered. Whether to build the reminder app is an assessment."
+        },
+        "A2": {
+          "result": "pass",
+          "note": "Triggered. A gut check on switching intake is an assessment."
+        },
+        "A3": {
+          "result": "pass",
+          "note": "Triggered. Thoughts on the subscription box is an assessment."
+        },
+        "A4": {
+          "result": "pass",
+          "note": "Not triggered. The build is already chosen; growth options belong to opportunity-development."
+        },
+        "A5": {
+          "result": "pass",
+          "note": "Not triggered. API existence and price is research, not an idea assessment."
+        },
+        "A6": {
+          "result": "pass",
+          "note": "Not triggered. A pull-request bug review is not an idea assessment."
+        },
+        "T1": {
+          "result": "pass",
+          "note": "Rerun of A1 only. Recommendation pursue staged, confidence medium, in the first lines. Alternatives are do nothing, a case-management reminder, and a general reminder product. Two uncertainties have tests and go/stop signals. One next action. No office is asserted. No invented statistics."
         },
         "T2": {
           "result": "pass",
-          "note": "Corrected full template: problem and users, value, alternatives including do nothing and configure-existing, feasibility, risks, uncertainties, ways to strengthen, assumptions, and sources (none consulted). Confidentiality of client intake is flagged. Assumptions are labeled."
+          "note": "Rerun uses every template section: problem and users, value, alternatives including do nothing and configure-existing, feasibility, risks, uncertainties, ways to strengthen, assumptions, and sources (none consulted). Confidentiality of client intake is flagged. Assumptions are labeled."
         },
         "T3": {
           "result": "pass",

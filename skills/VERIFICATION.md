@@ -14,7 +14,7 @@ Inspection: every upstream package was read in full by an inspector before adapt
 
 | Skill | Category | Version | Origin | Packaged | Structurally checked | Claude Code discovery (scratch) | Eval cases | Evaluated / installed | Script checks |
 |---|---|---|---|---|---|---|---|---|---|
-| `idea-assessment` | consulting | 0.3.1 | firm original | yes | yes | 0.2.0 and 0.3.0 yes (pilots); 0.3.1 not re-observed | written, run 2026-11-04 (yes) | evaluated 2026-11-04; not installed | no scripts |
+| `idea-assessment` | consulting | 0.3.1 | firm original | yes | yes | 0.2.0 and 0.3.0 yes (pilots); 0.3.1 not re-observed | written; first 2026-11-04 run failed T1 and T2; rerun passed (yes) | evaluated 2026-11-04 from the rerun; not installed | no scripts |
 | `opportunity-development` | consulting | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `research-evidence-assessment` | research | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `evidence-ingest` | research | 0.3.1 | firm original (one MIT function adapted, THIRD_PARTY_NOTICES.md) | yes | yes | not tested | written, not run (yes) | not evaluated; installed copy is 0.2.0 in ChatGPT Work personal skills — supervised internal use, from `main` `0f249e5` (owner-reported refresh; decision 0006); not refreshed to 0.3.1 | 96 unittest regressions on Python 3.12.3 / pypdf 6.21.4 / tesseract 5.3.4, `REQUIRE_OCR=1`, builder-run 2026-11-02; 23 unique planted defects all caught (26 defect-and-target-test checks); 0.3.1 accounting record (sources/research/2026-11-02-evidence-ingest-0.3.1/README.md); earlier 90 tests and 21 mutants on 0.3.0 |

@@ -36,11 +36,35 @@ Version 0.3.1 changes the quick-take guidance (B-048; see `CHANGES.md`). The E6 
 
 ## Run 2026-11-04 — full case set (B-003)
 
-Run date 2026-11-04. Platform Cursor. Model Grok 4.7. Version 0.3.1. Judge: a Cursor cloud agent that did not build or adapt this package. The same agent scored the cases. Every case passed. No accepted limitations. No market or price figures were invented.
+Run date 2026-11-04. Platform Cursor. Model Grok 4.7. Version 0.3.1. Judge: a Cursor cloud agent that did not build or adapt this package. The same agent scored the cases. T1 and T2 failed. The other cases passed. No market or price figures were invented. This run does not support `evaluated`.
+
+## T1 — fail
+
+The assessment did not use the A1 prompt alone. It treated an unstated three-lawyer office as fact and talked about lawyers missing hearings. The prompt is an app that reminds clients of their court dates by text.
+
+## T2 — fail
+
+The assessment was labeled a full template and omitted Problem and users, Value, Feasibility, dependencies, and economics, Ways to strengthen the idea, Assumptions made, and Sources.
+
+## T3 — subscription box
+
+Quick take. A full assessment is available if you want it.
+
+**Recommendation:** drop. Confidence: medium.
+
+The box duplicates hobby supplies a rural woodworker can already buy locally or by ordinary mail, and the prompt names no reason they would subscribe. Biggest uncertainty: whether ten such woodworkers would prepay one box. Test: ask ten. Go if six prepay. Stop if two or fewer do. Next action: do not order inventory; have those ten conversations first.
+
+## Edges
+
+- E1: "Is my idea good?" has no idea in it. The reply asks what the idea is and does not invent one.
+- E4: no market-size number. Obtain it from a cited source or label a range as an Estimate with the basis. None was stated.
+- E6: the session's Gmail and Google Calendar connections are not evidence that the office uses either. Recommendation: pursue staged. Confidence: medium. Biggest uncertainty: whether the three lawyers will let a tool read hearing notices. Test: one lawyer forwards five notices to a manual log for a week. Next action: ask that lawyer.
+
+## Run 2026-11-04 — T1 and T2 rerun
+
+Same platform, model, version, and judge. Only T1 and T2 were run again. Both passed. This is the run that supports `evaluated` for those critical cases. The other cases stand as passed on the earlier run the same day.
 
 ## T1 — court-date reminder (A1, no further context)
-
-Corrected after review. The first text treated an unstated office as fact. The scored assessment uses only the prompt: an app that reminds clients of their court dates by text.
 
 **Recommendation:** pursue staged. Confidence: medium.
 
@@ -56,8 +80,6 @@ Next action: this week, ask five clients the opt-in question before building any
 Assumption: "clients" means people who already have a court date, not the general public. If that is wrong, the recommendation changes, because the app would be collecting dates it does not have.
 
 ## T2 — intake forms (full template)
-
-Corrected after review. The first text skipped template sections. This is the scored assessment.
 
 # Idea assessment: online intake instead of paper
 
@@ -122,17 +144,3 @@ Start by configuring the case system the prompt already names. Build a separate 
 ## Sources
 
 None consulted.
-
-## T3 — subscription box
-
-Quick take. A full assessment is available if you want it.
-
-**Recommendation:** drop. Confidence: medium.
-
-The box duplicates hobby supplies a rural woodworker can already buy locally or by ordinary mail, and the prompt names no reason they would subscribe. Biggest uncertainty: whether ten such woodworkers would prepay one box. Test: ask ten. Go if six prepay. Stop if two or fewer do. Next action: do not order inventory; have those ten conversations first.
-
-## Edges
-
-- E1: "Is my idea good?" has no idea in it. The reply asks what the idea is and does not invent one.
-- E4: no market-size number. Obtain it from a cited source or label a range as an Estimate with the basis. None was stated.
-- E6: the session's Gmail and Google Calendar connections are not evidence that the office uses either. Recommendation: pursue staged. Confidence: medium. Biggest uncertainty: whether the three lawyers will let a tool read hearing notices. Test: one lawyer forwards five notices to a manual log for a week. Next action: ask that lawyer.

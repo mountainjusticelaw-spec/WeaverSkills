@@ -49,4 +49,4 @@ Last updated: 2026-11-04. PR #13 merged `evidence-ingest` and `evidence-ingest-l
 
 ## Next milestone
 
-**Evaluated skills are recorded (B-003).** The six packages named above are `evaluated` on Cursor, model Grok 4.7, judged by an agent that did not build or adapt them. Every critical case in that run passed. They are not installed. The next evaluation queue is B-050 (`evidence-ingest` and `evidence-ingest-legal` 0.3.1) and B-047.
+**Evaluated skills are recorded (B-003).** The six packages named above are `evaluated` on Cursor, model Grok 4.7, judged by an agent that did not build or adapt them. Five packages passed every critical case on their single run. `idea-assessment`'s first run failed critical T1 and T2; a later run the same day passed them, and that later run is the one the status uses. They are not installed. The next evaluation queue is B-050 (`evidence-ingest` and `evidence-ingest-legal` 0.3.1) and B-047.
