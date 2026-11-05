@@ -88,7 +88,11 @@ An independent technical review of 0.2.0 at `1eace28` (synthetic documents only)
 | R4. The gate iterated citations only; an uncited assertion produced no row, and an empty report exited 0 | `assertion_issues` in `gate.json`, visible rows in `gate.md`; exit 4 unless every assertion is cited, a citation exists, and every row is ready |
 | R5. `_kill_tree` returned when the group leader had exited, so a descendant holding the captured pipes kept the run waiting for the 10-second cleanup | POSIX kills the process group even after the leader exits. The 0.2.0 test's `/proc/<pid>/status` lookup was invalid in a PID namespace with a host-mounted `/proc` (it read an unrelated process); it was removed and the elapsed-time bound kept. That earlier failure was a test portability error, not an observed surviving child |
 
-The gate mirrors the core's identity algorithm instead of importing the core, so the two packages stay independently installable; parity tests cover extraction@1 and @2. Follow-ups not done here: how a transcription uncertainty or OCR disagreement that touches a proposed quote should surface at the gate; `partially_supported` semantics beyond "not ready"; broader malformed-input hardening; Windows descendant cleanup.
+The gate mirrors the core's identity algorithm instead of importing the core, so the two packages stay independently installable; parity tests cover extraction@1 and @2. Follow-ups not done here: `partially_supported` semantics beyond "not ready"; broader malformed-input hardening; Windows descendant cleanup.
+
+## 0.3.2 quote conflicts at the gate (2026-11-04)
+
+`evidence-ingest-legal` 0.3.2 reads the check report's `layer_comparison` for the quote's own text layer. A declared uncertain span inside the quote, or a word the quote contains that one reading has and the other lacks, is listed on `reading_conflicts` and blocks until `verified_against_image` is true. The conflict stays visible after that confirmation. A disagreement on another layer, or on words outside the quote, does not attach to the citation. Order-only flags are not treated as a conflict, because column and table reflow produces them without changing the words. The core package stays 0.3.1.
 
 ## 0.3.1 legal Bates supplement (2026-11-04)
 

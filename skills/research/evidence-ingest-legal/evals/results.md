@@ -2,6 +2,12 @@
 
 **Status: structurally checked. No behavioral evaluation of the SKILL.md instructions has been run.** Below are builder-run script regressions, not an evaluation under the firm's standard.
 
+## 0.3.2 script regression tests — 2026-11-04
+
+Builder: Cursor Grok 4.7, the session that made this change. Core 0.3.1 beside this package. Venv Python 3.12.3, pypdf 6.21.4, tesseract 5.3.4, pdftoppm 24.02.0, `REQUIRE_OCR=1`: 41 tests, OK.
+
+Added: a transcription uncertainty whose text is inside the quote, and a word the quote contains that one reading has and the other lacks, both block until `verified_against_image` and stay on `reading_conflicts` after that confirmation. A second quote on the same page that does not contain those words stays ready. Order-only differences are not surfaced. Quote words use the core's token shape, including folding a typographic apostrophe before splitting, so a disagreement recorded as `didn't` matches a quote written `didn’t`. A one-word uncertain span is matched after that same tokenization, so `either.` attaches to the word `either`. E10 was added to `evals/cases.md` and is unrun (B-050).
+
 ## 0.3.1 script regression tests — 2026-11-02
 
 Builder: this session, which also made the change. Same venv as the core 0.3.1 run (Python 3.12.3, pypdf 6.21.4, tesseract 5.3.4, pdftoppm 24.02.0, `REQUIRE_OCR=1`). First run on 2026-11-02: 35 tests, OK, 6.973s. After the merge with `main` `65d6211` on 2026-11-04, the checks that had expected a unique primary-layer number to win, and a supplement-only pin to stay quotation-ready, were rewritten to this rule and the suite was 39 tests, OK, 8.447s.

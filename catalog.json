@@ -118,10 +118,10 @@
       "name": "evidence-ingest-legal",
       "category": "research",
       "path": "skills/research/evidence-ingest-legal",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "installed_in": [
-        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); not refreshed to 0.3.1"
+        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); not refreshed to 0.3.2"
       ],
       "engagement": "firm-wide",
       "source": {
@@ -149,9 +149,10 @@
         "Record citations only; does not check legal authority",
         "Bates detection is regex over primary text and the OCR supplement; a supplement-only number needs image confirmation; disagreement is not guessed; prefix required to confirm",
         "No transcript page:line cites yet",
+        "A quote conflict is an uncertain span or a word one reading has and the other lacks on that quote's text layer; order-only differences are not surfaced",
         "Hash re-verification detects inconsistency with recorded identities; it does not authenticate reviewers or document origin"
       ],
-      "updated": "2026-11-02"
+      "updated": "2026-11-04"
     },
     {
       "name": "engagement-handoff",
