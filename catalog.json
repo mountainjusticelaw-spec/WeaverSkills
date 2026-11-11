@@ -72,7 +72,7 @@
       "version": "0.3.1",
       "status": "structurally-checked",
       "installed_in": [
-        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); not refreshed to 0.3.1"
+        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); refresh to 0.3.1 at main 6e173f87e4783bf799c7fb58a91f69cb1f07f93a approved in decisions/0007 and not yet copied"
       ],
       "engagement": "firm-wide",
       "source": {
@@ -100,6 +100,7 @@
         "sources/research/2026-10-31-evidence-ingest-candidates.md",
         "sources/research/2026-10-31-evidence-ingest-baseline/README.md",
         "decisions/0006-evidence-ingest-supervised-installation.md",
+        "decisions/0007-evidence-ingest-0.3.1-refresh-approved.md",
         "sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md",
         "sources/research/2026-11-02-evidence-ingest-0.3.1/README.md"
       ],
@@ -121,7 +122,7 @@
       "version": "0.3.2",
       "status": "structurally-checked",
       "installed_in": [
-        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); not refreshed to 0.3.2"
+        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); decision 0007 approves refreshing both packages to 0.3.1 at main 6e173f87e4783bf799c7fb58a91f69cb1f07f93a but the copy was not made; that approval does not cover legal 0.3.2 now on main"
       ],
       "engagement": "firm-wide",
       "source": {
@@ -142,6 +143,7 @@
       "evidence": [
         "skills/research/evidence-ingest-legal/evals/results.md",
         "decisions/0006-evidence-ingest-supervised-installation.md",
+        "decisions/0007-evidence-ingest-0.3.1-refresh-approved.md",
         "sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md",
         "sources/research/2026-11-02-evidence-ingest-0.3.1/README.md"
       ],
