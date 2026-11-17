@@ -111,3 +111,16 @@ Dispositions: **imported**, **deferred** (suitable in principle; a named step re
 | Frameworks and libraries | LangChain, LlamaIndex, Prisma, Alembic, Flyway, OpenTelemetry SDKs, web-vitals, Lighthouse, axe-core (T and package references) | Package `INSPECTION.md` dependency sections | Not catalogued; chosen per engagement |
 | Reference material | Agent Skills specification; OWASP Top 10 and Cheat Sheets; WCAG; 12-Factor App; SRE disaster recovery; Stripe webhook guidance; PostgreSQL docs (T) | [upstream/agentskills-specification.md](upstream/agentskills-specification.md); cited inside packages | Used as sources, not packages |
 | Proposed custom skills | Distributed system architecture, clean backend architecture, relational modeling, webhook resilience, auth verification, Terraform safety, zero-downtime migration, disaster recovery, production RAG, documentation sync (T) | `BACKLOG.md` B-020 to B-029 | Proposals only; the report's claim that no suitable existing skills exist is unverified |
+
+## Legal candidates reviewed 2026-11-17
+
+Record: [research/2026-11-17-legal-skill-sources](research/2026-11-17-legal-skill-sources/README.md).
+
+| Candidate | Source @ revision | License | Disposition |
+|---|---|---|---|
+| ThomasMoreAI/legal-skills-open (whole library) | `2896ce4` | Apache-2.0 (repo); per-skill frontmatter | Rejected as a source (lossy mirror); index only |
+| codearranger/claude-legal `ga-court-docs` (26 skills) | `ff9c340` | MIT | **Imported** to `skills/legal/` (B-059) |
+| CaseMark `body-camera-incident-summary`, `deposition-summary-page-line`, `deposition-impeachment-builder`, `cross-exam-summary`, `bail-hearing-summary` | `f644627` | Apache-2.0 | Shortlisted; awaiting owner (B-062) |
+| CaseMark `criminal-case-summary` (+ crosswalk from `criminal-summary`) | `f644627` | Apache-2.0 | Shortlisted as a base for a Georgia adaptation; awaiting owner (B-062) |
+| CaseMark `suppress-evidence`, `motion-in-limine`, `sentencing-memorandum`, `plea-agreement`, `habeas-corpus-petition` | `f644627` | Apache-2.0 | Pattern sources only; would compete with the office's Georgia criminal-defense skills |
+| CaseMark `casedev/transcription` | `f644627` | Apache-2.0 | Not imported: front end to a paid third-party service (spending, credentials, client material leaving the office are Tier 2) |

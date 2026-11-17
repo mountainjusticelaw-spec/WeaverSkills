@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/codearranger/claude-legal",
+  "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+  "package_path": "plugins/ga-court-docs/skills/ga-family-law",
+  "retrieved": "2026-11-17",
+  "license_file": "LICENSE",
+  "license_upstream_path": "LICENSE",
+  "files": {
+    "LICENSE": {
+      "upstream_path": "LICENSE",
+      "sha256": "caf7743a50fb8bccc539cede1aa1ee7c35cab26f269e22ce97ceb7472ba21cb7",
+      "bytes": 1961
+    },
+    "SKILL.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-family-law/SKILL.md",
+      "sha256": "c17291f8790dbe06b005ba5cda13ec37b12a3ab08f0bcfc3eec9ef905e45b020",
+      "bytes": 24461
+    }
+  },
+  "excluded": [],
+  "local": {
+    "recorded": "2026-11-17",
+    "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
+    "files": {
+      "SKILL.md": {
+        "status": "modified",
+        "sha256": "c30a6b108f77843f93811d3785a267b0b77bd2199f5e1f61c1d4d1805affbb9c"
+      }
+    }
+  }
+}

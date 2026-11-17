@@ -1,0 +1,81 @@
+# Legal skill sources reviewed 2026-11-17
+
+Owner request (2026-11-17): assess `ThomasMoreAI/legal-skills-open`, then import the Georgia civil skills it mirrors and run their tests. Mid-task the owner also sent CaseMark's `skills/legal` folder and two CaseMark skills for assessment. Researcher: Claude (claude-opus-5-5), cloud session. Evidence labels follow OPERATING.md section 9.
+
+## 1. ThomasMoreAI/legal-skills-open — reject as a source, use as an index
+
+Inspected at `2896ce4c0ca1632b43efb29647c2811eadc89247` (2026-10-13).
+
+- **Verified (counted in a clone):** 20,293 SKILL.md files, of which 14,903 (73%) have one author (Klotzkette, mostly German) and 1,676 are US skills (21 criminal). It has no Georgia criminal skills; the 23 Georgia skills are codearranger's civil set.
+- **Verified:** it is a lossy mirror. It drops plugin-level scripts and evals. Example: `ga-deadlines-codearranger` names `scripts/case-calendar.py`, which the mirror lacks and upstream has. A heuristic scan found 4,525 of 13,791 local file references in mirrored SKILL.md bodies pointing at missing files.
+- **Verified:** only 3,569 of 20,293 skill folders carry their own LICENSE file; frontmatter licenses are all permissive. Upstream licenses checked directly: CaseMark/skills Apache-2.0, codearranger/claude-legal MIT.
+- **Verified (read):** `.claude/agents/skills-extractor.md` is a scraper for the lawve.ai marketplace; some bundled scripts call api.openai.com. Nothing was executed.
+- **Judgment:** never install from this mirror; retrieve from the original author's repository.
+
+## 2. codearranger/claude-legal `plugins/ga-court-docs` — imported
+
+Pinned at `ff9c340dc41afaee282de804db6ef0a481776b4d` (2026-10-09). All 26 skills retrieved to `skills/legal/` with `scripts/upstream.py`, read in full, adapted, and structurally checked. Per-package records: each `INSPECTION.md` and `CHANGES.md`.
+
+**Verified, by running code** (`scripts/test_ga_court_docs.py`, 26 tests, expected dates computed by hand):
+
+- `case-calendar.py` counted year-based periods as fixed day counts. Six years from 2019-03-15 returned Fri 2025-03-14, one day before the anniversary; one year from 2027-03-01 returned 2028-02-29. Repaired on this branch; the tests now pass.
+- Holiday table, roll-forward, sub-7-day exclusion, mail days, and CLI errors behave as the skill describes.
+- `format-check.py` enforces paper, margins, spacing, font, color, and footer pagination as described. It does **not** check line numbering, although `ga-quality-check` says it does.
+- Upstream has a pytest suite for ten other states' calendars and none for Georgia.
+
+**Verified against the package's own bundled law text:**
+
+- USCR 6.4 governs motions to compel discovery, but four skills cite it as the authority for setting hearings by Rule Nisi. A correction note was added.
+- `ga-first-30-days` omitted the § 9-11-55(b) readiness condition. Repaired.
+
+**Verified against official court and clerk websites (2026-11-17):**
+
+- Fulton Superior assigns civil e-filing to Tyler's eFileGA (standing order filed Sept. 2, 2025); the AOC chart also lists PeachCourt as available.
+- Cobb Superior has used PeachCourt since Oct. 1, 2018, and added Tyler as a second option on July 13, 2026.
+- Gwinnett State and Superior civil e-filing is mandatory through Odyssey eFileGA.
+- The skills contradicted each other on these points; a correction note was added to five of them.
+
+Sources: [Fulton Superior e-file order](https://www.fultonsuperiorcourtga.gov/sites/default/files/judges/25EX001498%20-%20Standing%20Order%20Regarding%20Electronic%20Filing%20For%20Civil%20Cases.pdf), [AOC e-file chart](https://georgiacourts.gov/efile-court-records/), [Cobb Superior clerk](https://superiorcourtclerk.cobbcounty.gov/), [Gwinnett courts eFileGA](https://gwinnettcourts.com/).
+
+**Verified (Descrybe legal research index):** eight Georgia cases cited across the skills resolve to the cited Ga./Ga. App. and S.E.2d volumes and pages:
+
+- *Lau's Corp. v. Haskins*
+- *Stokes v. Stokes*
+- *Hill v. American Express*
+- *Nyankojo v. North Star Capital*
+- *Wirth v. CACH*
+- *Rutledge v. Gemini Capital*
+- *Bowen v. Savoy*
+- *Harwell v. Harwell*
+
+Holdings and later treatment were not checked.
+
+**Verified (read):** upstream lists 102 `references/` files across 24 skills that it never shipped. A note was added to each affected skill.
+
+**Source-reported, not verified:**
+
+- The statute snapshot is labeled "Current as of March 28, 2024".
+- Court rules came from courtrules.net, a mirror that upstream warns can interleave LLM-generated summaries; none were found in the captured rules.
+- Day counts for dispossessory and garnishment windows, county addresses, judge counts, and standing-order terms were not checked.
+
+**Open questions for the owner:**
+
+- Whether the office wants line-numbered pleading paper by default (B-060).
+- Whether to report the repaired defects upstream (B-063); that is an outward communication and needs approval.
+
+**Status:** structurally checked; not evaluated (B-061); not installed.
+
+## 3. CaseMark/skills — candidates only
+
+Inspected at `f6446270e398d005cf996c6953d02667d534b48a` (2026-11-05). Apache-2.0 for the whole repository.
+
+- **`skills/legal` (verified, counted):** 885 skills, median 5.8 KB. 535 mark unverified citations `[VERIFY]` and 5 mention case.dev. None is Georgia-specific. Duplication is heavy: 160 summary skills, 23 deposition variants, and two criminal-case summaries.
+- **Judgment:** do not import the folder. The shortlist for owner choice (B-062):
+  - `body-camera-incident-summary`
+  - `deposition-summary-page-line`
+  - `deposition-impeachment-builder`
+  - `cross-exam-summary`
+  - `bail-hearing-summary`
+  - `criminal-case-summary` as a base, adapted with a Georgia section and with the charge-to-evidence crosswalk from `criminal-summary`
+- The federal drafting skills (`suppress-evidence`, `motion-in-limine`, `sentencing-memorandum`) are pattern sources only, because they would compete with the office's Georgia criminal-defense skills.
+- **`skills/casedev/transcription` (read in full):** a command reference for CaseMark's paid case.dev cloud service. Using it needs a CLI install, an API key, and uploading recordings to a third party. That means spending, credentials, and client material leaving the office, each of which needs the owner's approval. Not imported; logged as a candidate.
