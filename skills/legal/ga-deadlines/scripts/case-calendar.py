@@ -383,6 +383,10 @@ def is_court_day(d: datetime.date) -> bool:
         return False
     if d in ga_holidays(d.year):
         return False
+    # A Saturday New Year's Day is observed on Friday, December 31 of
+    # the prior year; ga_holidays files that date under the next year.
+    if d.month == 12 and d.day == 31 and d in ga_holidays(d.year + 1):
+        return False
     return True
 
 

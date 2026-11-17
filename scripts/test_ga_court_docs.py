@@ -67,6 +67,14 @@ class GeorgiaCalendarTests(unittest.TestCase):
         }
         self.assertEqual(self.cal.ga_holidays(2026), expected)
 
+    def test_saturday_new_year_observed_prior_friday(self):
+        # January 1, 2028 is a Saturday, so it is observed Friday, December 31,
+        # 2027 (filed under 2028 by ga_holidays). Reported by Bugbot on PR #21.
+        self.assertIn(D(2027, 12, 31), self.cal.ga_holidays(2028))
+        self.assertFalse(self.cal.is_court_day(D(2027, 12, 31)))
+        self.assertEqual(self.cal.add_calendar_days(D(2027, 12, 21), 10), D(2028, 1, 3))
+        self.assertEqual(self.rule(D(2026, 12, 31), "sol-defamation"), D(2028, 1, 3))
+
     def test_floating_state_holidays_are_not_computed(self):
         # Documented limitation: proclamation-driven days (deferred Washington's
         # Birthday, the April "State Holiday") are absent, so December 24 counts
