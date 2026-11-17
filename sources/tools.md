@@ -23,3 +23,9 @@ Verification method (2026-10-31): shallow, read-only clones; HEAD SHA, last comm
 3. Credentials only through the host's secret store; never in files, prompts, or the repository.
 4. Get Tier 2 approval for the access change or any billable account, then record the decision.
 5. Prefer an existing host capability that already does the job.
+
+## Added 2026-11-17
+
+| Tool | Reported by input | Repository checked | HEAD SHA / last commit | License: reported → verified | Status notes (verified) | Firm disposition |
+|---|---|---|---|---|---|---|
+| global-law MCP server (Lexifina) | owner link, 2026-11-17 | lexifina/global-law (`tools/mcp_server.py`; MCP.md read, code not read) | `01bd5761faa90ea0d2b3fbc81f732de8d1983e79` / 2026-11-17 | CC0-1.0 → CC0-1.0 | Read-only stdio server over git; hosted copy at global-law.lexifina.com/mcp (no key, rate-limited, logs tool and duration but not arguments, source-reported) | **Candidate (B-065).** Owner decides hosted versus self-hosted; nothing connected |

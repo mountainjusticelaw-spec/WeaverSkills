@@ -79,3 +79,35 @@ Inspected at `f6446270e398d005cf996c6953d02667d534b48a` (2026-11-05). Apache-2.0
   - `criminal-case-summary` as a base, adapted with a Georgia section and with the charge-to-evidence crosswalk from `criminal-summary`
 - The federal drafting skills (`suppress-evidence`, `motion-in-limine`, `sentencing-memorandum`) are pattern sources only, because they would compete with the office's Georgia criminal-defense skills.
 - **`skills/casedev/transcription` (read in full):** a command reference for CaseMark's paid case.dev cloud service. Using it needs a CLI install, an API key, and uploading recordings to a third party. That means spending, credentials, and client material leaving the office, each of which needs the owner's approval. Not imported; logged as a candidate.
+
+## 4. lexifina/global-law — United States, Georgia, and Georgia appellate (reference corpus, not skills)
+
+The owner sent the `united-states`, `georgia`, and `georgia-appellate` folders. These folders are an index (CC0). Each points to separate corpus repositories, read here as shallow, blob-less clones; no tool was run.
+
+| Repository | Revision | What it holds (verified unless noted) |
+|---|---|---|
+| lexifina/global-law | `01bd576` (2026-11-17) | Index for 208 US repositories, plus `tools/mcp_server.py` (stdlib, read-only; README read, code not) and a hosted MCP endpoint (source-reported: no key, logs tool and duration but not arguments) |
+| lexifina/united-states-georgia-law | `eb16a39` (2026-11-13) | The whole O.C.G.A. (statute text, annotations excluded) and the 1983 Constitution as published in the **2025 supplement**, one file per section; 28,711 files, about 54 MB. Source: Georgia Commons CC0 corpus, retrieved 2026-10-30; Lexifina states the wording was not changed. Current text only, no history |
+| lexifina/united-states-georgia-caselaw | `1e5d582` (2026-11-09) | 70,353 Supreme Court of Georgia (and older Georgia court) decisions from the Caselaw Access Project, OCR text, headnotes excluded; **ends in 2019** (760 decisions that year, none after) |
+| lexifina/united-states-georgia-appellate-caselaw | `4ed76ab` (2026-11-10) | 101,981 Court of Appeals of Georgia decisions, same source; **ends in 2019** |
+
+The index also lists Eleventh Circuit (56,171 decisions) and district-court (28,817) case law, both CAP-based and pre-2019, and the current US Code and CFR. Lexifina's own coverage table (verified, `united-states/README.md`, 2026-11-13) shows these gaps:
+
+- no published decisions after 2018;
+- no federal or Georgia court rules;
+- no US Constitution text.
+
+**Spot checks:**
+
+- **Verified:** O.C.G.A. § 9-11-55 is word-for-word identical (367 words) to the FindLaw snapshot in `ga-law-references`.
+- **Verified:** § 44-7-51(b) confirms the 7-day dispossessory answer with weekend and holiday roll-forward.
+- **Verified:** § 15-10-2(a)(5) confirms the $15,000 Magistrate cap.
+- **Verified:** § 9-11-12 contains the subsection (j) stay of discovery.
+- **Verified:** the cases cited by the ga-court-docs skills are present: *Lau's Corp.*, *Stokes*, *Hill*, *Nyankojo*, *Wirth*, and *Rutledge*. *Bowen v. Savoy* (2020) is absent because coverage ends in 2019.
+- **Open question:** whether the 2025-supplement § 19-6-15 reflects the revision that ga-family-law says took effect 2026-01-01. The text carries no date marker; check it against legis.ga.gov.
+
+**Judgment:**
+
+- The Georgia statute corpus is the best open, current O.C.G.A. text found so far. It is newer (2025 supplement) and complete, where `ga-law-references` carries a partial FindLaw snapshot labelled March 2024. It is a strong candidate to replace that snapshot and to give the office's Georgia criminal skills Title 16 and Title 17 text (B-064).
+- The case-law corpora are useful for pre-2019 research and citation checks. They cannot show current law and must not be the only check of good law.
+- The hosted MCP server is the easy route, but every query leaves the office. A self-hosted copy of the stdio server keeps queries local. Either connection is an owner decision (B-065).
