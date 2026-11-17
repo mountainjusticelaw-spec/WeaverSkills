@@ -111,3 +111,11 @@ The index also lists Eleventh Circuit (56,171 decisions) and district-court (28,
 - The Georgia statute corpus is the best open, current O.C.G.A. text found so far. It is newer (2025 supplement) and complete, where `ga-law-references` carries a partial FindLaw snapshot labelled March 2024. It is a strong candidate to replace that snapshot and to give the office's Georgia criminal skills Title 16 and Title 17 text (B-064).
 - The case-law corpora are useful for pre-2019 research and citation checks. They cannot show current law and must not be the only check of good law.
 - The hosted MCP server is the easy route, but every query leaves the office. A self-hosted copy of the stdio server keeps queries local. Either connection is an owner decision (B-065).
+
+**`resolve_citations` (owner link to FEATURES.md):** it reads every citation in a text, up to 50,000 characters and 100 provisions.
+
+- **Verified (read `tools/mcp_server.py` at `01bd576`; not run):**
+  - **US Code:** resolves each section with its in-force state on a date.
+  - **US reporter citations:** looked up in the case law served, so Ga., Ga. App., and S.E.2d citations resolve only for decisions through 2019.
+  - **O.C.G.A.:** citations are detected (an `O.C.G.A. §` pattern exists) but answered as **not held**. The code comment says "global-law holds no state's statutes", which predates the Georgia statute repository.
+- **Judgment:** for a Georgia brief it can check federal statute cites and pre-2019 Georgia case cites, but not Georgia statute cites or anything decided since 2019. It does not replace a current citator check.
