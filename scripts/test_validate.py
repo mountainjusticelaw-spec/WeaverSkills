@@ -291,6 +291,20 @@ class ValidatorTests(unittest.TestCase):
         self.write_catalog([entry()])
         self.assertEqual([e for e in self.errors() if "governance" in e], [])
 
+    def test_governance_rule_ignores_ordinary_prose(self):
+        # "foundation/proof defect" is legal prose, not a path into foundation/.
+        self.write_upstream_manifest()
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\nThat gap is also a foundation/proof defect.\n",
+                                             encoding="utf-8")
+        (self.skill / "CHANGES.md").write_text("SKILL.md: added a note.\n", encoding="utf-8")
+        upstream.main(["upstream.py", "record-local", "--dest", str(self.skill), "--date", "2026-11-17"])
+        self.write_catalog([entry(status="retrieved", source=dict(self.UPSTREAM, modified=True))])
+        self.assertEqual([e for e in self.errors() if "governance" in e], [])
+        # A real path into the foundation folder is still caught.
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\nSee foundation/ for the rules.\n", encoding="utf-8")
+        upstream.main(["upstream.py", "record-local", "--dest", str(self.skill), "--date", "2026-11-17"])
+        self.assert_error("relies on repository governance 'foundation/'")
+
     def test_reserved_word_in_name_fails(self):
         md = SKILL_MD.replace("demo-skill", "claude-helper")
         target = self.root / "skills" / "general" / "claude-helper"
