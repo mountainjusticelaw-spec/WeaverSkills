@@ -21,7 +21,18 @@ that need no AI judge and come out the same every run:
 | `citation_support_rate` | Does each cited source actually support the sentence it is attached to? |
 | `right_authority_retrieved` | Was the governing Georgia authority among the sources? |
 
-An optional AI judge (`--judge`) adds subjective scores. **Do not use `--judge` on answers
+The scorer here is adapted from upstream to stop several metrics from overstating quality (see
+`scoring/UPSTREAM.md`, Changes). Three behaviors to know when reading a report:
+
+- A missing answer scores 0 on every metric.
+- `citation_support_rate` is averaged only over answers that cite something; the report shows how
+  many. An answer with no citations is n/a there, not a perfect score.
+- `must_not_rejected` lists answers that quote a stale or wrong-jurisdiction rule in order to reject
+  it. They are not counted as violations, but an attorney should read them, because the rejection
+  check is a keyword test.
+
+An optional AI judge (`--judge`) adds subjective scores. They are not validated against human
+graders in this copy. **Do not use `--judge` on answers
 that contain client information:** it sends the question, answer and sources to whatever
 model endpoint you configure.
 

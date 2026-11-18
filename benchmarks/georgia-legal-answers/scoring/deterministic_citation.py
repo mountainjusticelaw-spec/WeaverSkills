@@ -16,12 +16,19 @@ Per marker [N]:
   - supported:    source N overlaps the claim window at or above SUPPORT_FLOOR.
   - misattributed: source N is weak but another source clearly supports the claim
                    (best_score >= SUPPORT_FLOOR and source N << best).
-  - weak_window:  no source strongly matches (a generic sentence); not counted
-                  against the answer because there is nothing to attribute to.
+  - weak_window:  no source strongly matches the cited claim. WeaverSkills change:
+                  counted as unsupported, because a citation attached to a claim no
+                  source supports is not grounded.
 
 Reported per answer:
-  - support_rate: supported / (supported + out_of_range + misattributed)
-    the deterministic stand-in for citation_correctness.
+  - support_rate: supported / every marker scored; None when the answer has no
+    markers (nothing to score, reported as n/a rather than as a perfect 1.0).
+
+WeaverSkills changes (2026-11-18, PR #23 review; see UPSTREAM.md): every marker
+occurrence is scored (no de-duplication by source number); grouped markers
+"[1,2]" and "[1-3]" are parsed the same way score.py parses them, and other
+bracketed text such as "[9-11-41]" is ignored; the claim window is the sentence
+the marker belongs to, not a fixed 400/200-character span.
   - best_attribution_rate: fraction of in-range markers that cite the single
     best-overlapping source (a stricter "did it cite the right one").
 """
@@ -31,7 +38,27 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-_CITE = re.compile(r"\[(\d+)\]")
+_CITE = re.compile(r"\[(\d+(?:[-,]\d+)*)\]")
+_SENT_END = re.compile(r"[.!?](?=\s)|\n")
+_ABBREV = frozenset(
+    "o.c.g.a ga app ct v u.s s.e s.e.2d s.e.3d no sec ann stat id cf e.g i.e inc corp co jr sr "
+    "ff p pp art r civ crim proc evid supp f f.2d f.3d f.4th".split()
+)
+
+
+def expand_marker(group: str) -> list[int]:
+    """Numbers named by one bracket group: "1", "1,2", "1-3". Anything else (a
+    bracketed code section such as "9-11-41") is not a citation marker."""
+    nums: list[int] = []
+    for part in group.split(","):
+        pieces = part.split("-")
+        if len(pieces) == 1 and pieces[0].isdigit():
+            nums.append(int(pieces[0]))
+        elif len(pieces) == 2 and all(p.isdigit() for p in pieces):
+            nums.extend(range(int(pieces[0]), int(pieces[1]) + 1))
+        else:
+            return []
+    return nums
 _WORD = re.compile(r"[^\s\[\]\(\)\{\}<>,.;:!?\"'/\\|@#$%^&*+=~`-]+", re.UNICODE)
 
 # A citation is supported if its source overlaps the claim window at or above
@@ -60,14 +87,31 @@ def _bigrams(tokens: list[str]) -> set[tuple[str, str]]:
     return {(tokens[i], tokens[i + 1]) for i in range(len(tokens) - 1)}
 
 
+def _sentence_ends(text: str) -> list[int]:
+    """Offsets just past each sentence end, skipping legal abbreviations."""
+    ends = []
+    for m in _SENT_END.finditer(text):
+        if m.group() == ".":
+            word = re.findall(r"[A-Za-z0-9.]+$", text[: m.start()])
+            if word and (word[0].lower().strip(".") in _ABBREV or len(word[0]) == 1):
+                continue
+        ends.append(m.end())
+    return ends
+
+
 def _window(text: str, start: int, end: int) -> str:
-    lo = max(0, start - 400)
-    nl_before = text.rfind("\n", lo, start)
-    s = nl_before + 1 if nl_before > lo else lo
-    hi = min(len(text), end + 200)
-    nl_after = text.find("\n", end, hi)
-    e = nl_after if nl_after != -1 else hi
-    return text[s:e]
+    """The sentence a marker supports. A marker inside a sentence or just before
+    its full stop belongs to that sentence; a marker right after a full stop
+    belongs to the sentence it follows. Citation markers are blanked out."""
+    ends = _sentence_ends(text)
+    before = text[:start].rstrip()
+    if before and before[-1] in ".!?" and len(before) in ends:
+        claim_end = len(before)
+        claim_start = max([e for e in ends if e < claim_end] or [0])
+    else:
+        claim_start = max([e for e in ends if e <= start] or [0])
+        claim_end = min([e for e in ends if e > end] or [len(text)])
+    return _CITE.sub(" ", text[claim_start:claim_end])
 
 
 @dataclass
@@ -81,9 +125,9 @@ class CitationReport:
     best_attributions: int
 
     @property
-    def support_rate(self) -> float:
-        judged = self.supported + self.out_of_range + self.misattributed
-        return round(self.supported / judged, 4) if judged else 1.0
+    def support_rate(self) -> float | None:
+        judged = self.supported + self.out_of_range + self.misattributed + self.weak_window
+        return round(self.supported / judged, 4) if judged else None
 
     @property
     def best_attribution_rate(self) -> float:
@@ -121,32 +165,31 @@ def score_citations(answer: str, sources: list[dict]) -> CitationReport:
         return bg + di * 3.0 + ti * 5.0
 
     total = in_range = oor = supported = misattr = weak = best_attr = 0
-    seen: set[int] = set()
     for m in _CITE.finditer(answer or ""):
-        n = int(m.group(1))
-        if n in seen:
+        nums = expand_marker(m.group(1))
+        if not nums:
             continue
-        seen.add(n)
-        total += 1
-        if n < 1 or n > n_src:
-            oor += 1
-            continue
-        in_range += 1
         window = _window(answer, m.start(), m.end())
         w_toks = _tokenize(window)
         w_bg, w_uni, w_dist = _bigrams(w_toks), set(w_toks), set(w_toks) & distinctive
         scores = [overlap(w_bg, w_uni, w_dist, i) for i in range(n_src)]
-        score_n = scores[n - 1]
         best = max(scores) if scores else 0.0
-        if best > 0 and abs(score_n - best) < 1e-9:
-            best_attr += 1
-        if score_n >= SUPPORT_FLOOR:
-            supported += 1
-        elif best >= SUPPORT_FLOOR:
-            misattr += 1
-        else:
-            weak += 1
+        for n in nums:
+            total += 1
+            if n < 1 or n > n_src:
+                oor += 1
+                continue
+            in_range += 1
+            score_n = scores[n - 1]
+            if best > 0 and abs(score_n - best) < 1e-9:
+                best_attr += 1
+            if score_n >= SUPPORT_FLOOR:
+                supported += 1
+            elif best >= SUPPORT_FLOOR:
+                misattr += 1
+            else:
+                weak += 1
     return CitationReport(total, in_range, oor, supported, misattr, weak, best_attr)
 
 
-__all__ = ["CitationReport", "score_citations", "SUPPORT_FLOOR"]
+__all__ = ["CitationReport", "score_citations", "expand_marker", "SUPPORT_FLOOR"]

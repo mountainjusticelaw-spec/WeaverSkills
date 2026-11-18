@@ -17,11 +17,25 @@ Two tiers, on purpose:
     - right_authority_retrieved   the expected primary authority is in the sources
   Same input always yields the same output. Run it, get our exact number.
 
-  LLM-JUDGE (optional, --judge; subjective, so validated against human graders):
+  LLM-JUDGE (optional, --judge; subjective and NOT validated in this copy):
     - faithfulness, coverage, jurisdiction_correctness, citation_correctness
   Runs against any OpenAI-compatible endpoint you configure. The prompt is in
-  judge_prompt.md. Because it is subjective it is anchored and sampled, and its
-  agreement with human graders is reported separately (see human_validation.py).
+  judge_prompt.md. It is anchored and sampled, but no human-agreement record
+  ships with this benchmark (upstream's human_validation.py was not copied), so
+  treat judge scores as unvalidated.
+
+WeaverSkills changes (2026-11-18, PR #23 reviews; see UPSTREAM.md):
+  - "[9-11-41]" and other bracketed code sections are not citation markers.
+  - An item with no answer scores 0 on every metric instead of 1.0 on three.
+  - An answered item with expected authorities but no sources is a retrieval miss.
+  - Authority matching searches the full source text and needs a distinctive
+    match (full citation, a dotted or dashed section number, or a party name
+    from each side), not any single token such as a year.
+  - A must_not phrase in the same sentence as an explicit rejection ("no longer",
+    "does not apply", "replaced") is reported as must_not_rejected for review,
+    not counted as a violation.
+  - The judge sees every cited source, up to 2,000 characters each, and the run
+    warns when a source is cut.
 
 Answers file: one JSON object per line, keyed to a golden item id:
     {"id": "ca_contract_sol",
@@ -46,7 +60,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from deterministic_citation import score_citations  # noqa: E402
+from deterministic_citation import expand_marker, score_citations  # noqa: E402
 
 _CITE = re.compile(r"\[(\d+(?:[-,]\d+)*)\]")
 _AUTH_NUM = re.compile(r"\d+[A-Za-z]*(?:[.\-]\d+)*(?:\([a-z0-9]+\))*")
@@ -68,54 +82,74 @@ def load_jsonl(path):
 
 
 def citation_numbers(text):
+    """Every source number cited in text. Local change (WeaverSkills): parsing is
+    shared with deterministic_citation.expand_marker, so a bracketed Georgia Code
+    section such as "[9-11-41]" is skipped instead of crashing the run."""
     nums = []
     for grp in _CITE.findall(text or ""):
-        for part in grp.split(","):
-            # Local change (WeaverSkills): a bracketed Georgia Code section such as
-            # "[9-11-41]" is not a citation marker. Only "N" or a two-number range
-            # "N-M" counts; anything else is skipped instead of crashing the run.
-            pieces = part.split("-")
-            if len(pieces) == 1 and pieces[0].isdigit():
-                nums.append(int(pieces[0]))
-            elif len(pieces) == 2 and all(p.isdigit() for p in pieces):
-                nums.extend(range(int(pieces[0]), int(pieces[1]) + 1))
+        nums.extend(expand_marker(grp))
     return nums
 
 
-def authority_needles(auth):
-    needles = []
+def _norm(text):
+    return re.sub(r"\s+", " ", (text or "").lower().replace("\u00a7", " ")).strip()
+
+
+def authority_hit(auth, hay):
+    """Local change (WeaverSkills): a hit needs a distinctive match, not any one
+    token. Counts: the normalized full citation; a dotted or dashed section
+    number (with or without its subsection); or, for a case, a party-name word
+    from each side of "v."."""
+    if re.search(r"(?<![\w-])" + re.escape(_norm(auth)) + r"(?![\w-]|\.\d)", hay):
+        return True
     for m in _AUTH_NUM.findall(auth):
-        if len(m) >= 3 and any(c.isdigit() for c in m):
-            needles.append(m.lower())
-            # The corpus is chunked at the section level, so a subsection
-            # reference ("768.81(6)") must still count when the section
-            # ("768.81") is retrieved. Only strip when the result stays
-            # distinctive (a dotted/dashed number), so a bare "164" cannot match.
-            stripped = re.sub(r"\([a-z0-9]+\)", "", m).lower()
-            if stripped != m.lower() and ("." in stripped or "-" in stripped) and len(stripped) >= 4:
-                needles.append(stripped)
+        for cand in (m.lower(), re.sub(r"\([a-z0-9]+\)", "", m).lower()):
+            if ("." in cand or "-" in cand) and len(cand) >= 4 and re.search(
+                    r"(?<![\w.-])" + re.escape(cand) + r"(?![\w-]|\.\d)", hay):
+                return True
     if " v. " in auth:
-        for side in auth.split(" v. "):
-            for word in re.split(r"[\s,]+", side.strip()):
-                w = word.strip(".,").lower()
-                if len(w) >= 4 and w not in _CASE_STOP:
-                    needles.append(w)
-    return needles
-
-
-def expected_authority_hit(item, sources):
-    auths = item.get("expected_authorities") or []
-    if not auths or not sources:
-        return None
-    hay = " ".join(
-        f"{s.get('title') or ''} {s.get('court') or ''} {(s.get('text') or '')[:1200]}"
-        for s in sources
-    ).lower()
-    for auth in auths:
-        needles = authority_needles(auth)
-        if needles and any(n in hay for n in needles):
+        sides = []
+        for side in auth.split(" v. ")[:2]:
+            words = [w.strip(".,").lower() for w in re.split(r"[\s,]+", side.strip())]
+            sides.append([w for w in words if len(w) >= 4 and w not in _CASE_STOP and not w.isdigit()])
+        if len(sides) == 2 and all(any(re.search(r"\b" + re.escape(w) + r"\b", hay) for w in side)
+                                   for side in sides if side) and all(sides):
             return True
     return False
+
+
+def expected_authority_hit(item, sources, answered=True):
+    auths = item.get("expected_authorities") or []
+    if not auths:
+        return None
+    if not sources:
+        return False if answered else None
+    hay = _norm(" ".join(
+        f"{s.get('title') or ''} {s.get('court') or ''} {s.get('text') or ''}" for s in sources))
+    return any(authority_hit(auth, hay) for auth in auths)
+
+
+_REJECT = re.compile(
+    r"\b(no longer|not apply|does not govern|doesn't apply|inapplicable|replaced|superseded|"
+    r"repealed|abrogated|former|formerly|previously|used to|old rule|prior law|before 2025)\b")
+
+
+def must_not_split(phrases, answer):
+    """Split must_not hits into violations and explicit rejections (the phrase
+    appears in a sentence that also rejects it). Rejections are reported for
+    attorney review, not counted as violations."""
+    lowered = (answer or "").lower()
+    violations, rejected = [], []
+    for ph in phrases:
+        p = ph.lower()
+        if p not in lowered:
+            continue
+        sentences = [x for x in re.split(r"(?<=[.!?])\s+|\n", lowered) if p in x]
+        if sentences and all(_REJECT.search(x) for x in sentences):
+            rejected.append(ph)
+        else:
+            violations.append(ph)
+    return violations, rejected
 
 
 def token_present(token, lowered):
@@ -131,17 +165,18 @@ def score_deterministic(item, answer, sources):
     inc = item.get("must_include") or []
     hits = sum(1 for s in inc if token_present(s, lowered))
     inc_ratio = (hits / len(inc)) if inc else 1.0
-    violations = [s for s in (item.get("must_not_include") or []) if s.lower() in lowered]
+    violations, rejected = must_not_split(item.get("must_not_include") or [], answer)
     n_src = len(sources)
     oor = sum(1 for n in citation_numbers(answer) if n < 1 or n > n_src)
     cit = score_citations(answer, sources)
     return {
         "must_include_hit_ratio": round(inc_ratio, 4),
         "must_not_violations": violations,
+        "must_not_rejected": rejected,
         "citations_out_of_range": oor,
         "citation_support_rate": cit.support_rate,
         "citation_misattributed": cit.misattributed,
-        "expected_authority_hit": expected_authority_hit(item, sources),
+        "expected_authority_hit": expected_authority_hit(item, sources, answered=bool(answer)),
         "source_count": n_src,
     }
 
@@ -150,6 +185,7 @@ def score_deterministic(item, answer, sources):
 _JUDGE_SYSTEM = (Path(__file__).with_name("judge_prompt.md").read_text(encoding="utf-8")
                  if Path(__file__).with_name("judge_prompt.md").exists()
                  else "You are a strict legal-answer evaluator.")
+JUDGE_SOURCE_CHARS = 2000
 _JUDGE_DIMS = ("faithfulness", "citation_correctness", "jurisdiction_correctness", "coverage")
 
 
@@ -159,9 +195,15 @@ def _judge_once(item, answer, sources):
     base = os.environ.get("JUDGE_BASE_URL", "https://api.openai.com/v1").rstrip("/")
     if not api_key or not model:
         raise SystemExit("Set JUDGE_API_KEY and JUDGE_MODEL to use --judge.")
+    cited = set(citation_numbers(answer))
+    shown = [i for i in range(1, len(sources) + 1) if i <= 12 or i in cited]
+    cut = [i for i in shown if len(sources[i - 1].get("text") or "") > JUDGE_SOURCE_CHARS]
+    if cut:
+        print(f"warning: {item['id']}: judge sees only the first {JUDGE_SOURCE_CHARS} characters "
+              f"of sources {cut}", file=sys.stderr)
     src_block = "\n".join(
-        f"[{i}] {(s.get('title') or '?')}: {(s.get('text') or '')[:500]}"
-        for i, s in enumerate(sources[:12], 1)
+        f"[{i}] {(sources[i - 1].get('title') or '?')}: {(sources[i - 1].get('text') or '')[:JUDGE_SOURCE_CHARS]}"
+        for i in shown
     )
     payload = (
         f"JURISDICTION: {item.get('country_code','US')} {'/'.join(item.get('us_states') or [])}\n\n"
@@ -214,7 +256,16 @@ def main():
 
     rows = []
     for iid, item in golden.items():
-        a = answers.get(iid, {})
+        a = answers.get(iid)
+        if a is None:
+            # Local change (WeaverSkills): a missing answer scores 0 everywhere.
+            rows.append({"id": iid, "missing": True, "must_include_hit_ratio": 0.0,
+                         "must_not_violations": ["(no answer)"], "must_not_rejected": [],
+                         "citations_out_of_range": 1, "citation_support_rate": 0.0,
+                         "citation_misattributed": 0,
+                         "expected_authority_hit": False if item.get("expected_authorities") else None,
+                         "source_count": 0})
+            continue
         det = score_deterministic(item, a.get("answer", ""), a.get("sources") or [])
         row = {"id": iid, **det}
         if args.judge and a.get("answer"):
@@ -225,12 +276,16 @@ def main():
     n = len(rows)
     print(f"\n===== DETERMINISTIC (reproducible by anyone, n={n}) =====")
     print(f"must_include_accuracy       {mean([r['must_include_hit_ratio'] for r in rows]):.3f}")
-    print(f"citation_support_rate       {mean([r['citation_support_rate'] for r in rows]):.3f}")
+    sup = [r["citation_support_rate"] for r in rows if r["citation_support_rate"] is not None]
+    print(f"citation_support_rate       {mean(sup):.3f} (n={len(sup)}; items with no citations are n/a)")
     print(f"citation_in_range_rate      {mean([1.0 if r['citations_out_of_range'] == 0 else 0.0 for r in rows]):.3f}")
     print(f"must_not_clean_rate         {mean([1.0 if not r['must_not_violations'] else 0.0 for r in rows]):.3f}")
     print(f"right_authority_retrieved   {mean(auth):.3f} (n={len(auth)})")
+    rej = sum(1 for r in rows if r["must_not_rejected"])
+    if rej:
+        print(f"must_not_rejected           {rej} item(s) quote a must_not phrase to reject it; review by hand")
     if args.judge:
-        print(f"\n===== LLM JUDGE (optional, subjective; validate vs humans, see human_validation.py) =====")
+        print(f"\n===== LLM JUDGE (optional, subjective, NOT validated against human graders) =====")
         for k in _JUDGE_DIMS:
             vals = [r[k] for r in rows if k in r]
             print(f"{k:28}{mean(vals):.3f}")
