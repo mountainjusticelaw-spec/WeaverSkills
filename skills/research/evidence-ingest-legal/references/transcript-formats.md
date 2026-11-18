@@ -10,7 +10,7 @@ Top level: `source_sha256`, `doc_id`, `extraction_id` (from the core `extraction
 
 Per page: `pdf_page`, `grid` (at least five rows have a citable line number and the margin numbers fit a regular spacing), `words_sha256` (the core `ocr-words@1` file it was built from), `printed_page`, `lines`.
 
-`printed_page`: `value` (an integer or `null`), `status`, `readings` (`page_pass`: standalone footer numbers in the full-page OCR; `footer_pass`: the digits-only footer reading), and `sequence_flag` when the value disagrees with both neighbours (`expected`, `kept_value`). Status:
+`printed_page`: `value` (an integer or `null`), `status`, `readings` (`page_pass`: standalone footer numbers in the full-page OCR; `footer_pass`: the digits-only footer reading), `sequence_flag` when the value disagrees with both neighbours (`expected`, `kept_value`), and `offset_flag` when it departs from the offset (printed minus PDF page) that most pages of the file share (`expected`, `kept_value`, `file_offset`, `pages_with_offset`). A run of misread pages passes the neighbour test; the offset test catches it. Either flag blocks a page:line citation until a `printed_page` correction records the number read from the image. Status:
 
 | Status | Meaning | Citable |
 |---|---|---|

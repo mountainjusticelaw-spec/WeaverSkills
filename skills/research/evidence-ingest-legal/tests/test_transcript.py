@@ -148,6 +148,18 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(pages[1]["printed_page"]["value"], 7103)
         self.assertEqual(pages[1]["printed_page"]["sequence_flag"], {"expected": 703, "kept_value": 7103})
 
+    def test_offset_flag_catches_a_run_of_misread_pages(self):
+        # Pages 4-6 all read 71xx: each neighbour is wrong the same way, so the
+        # neighbour test passes them; the file offset does not.
+        vals = {1: 700, 2: 701, 3: 702, 4: 7103, 5: 7104, 6: 7105, 7: 706, 8: 707, 9: 708}
+        pages = [full_page(n, TEXT38, str(v)) for n, v in vals.items()]
+        tx.flag_sequence(pages)
+        self.assertNotIn("sequence_flag", pages[4]["printed_page"])
+        flagged = [p["pdf_page"] for p in pages if "offset_flag" in p["printed_page"]]
+        self.assertEqual(flagged, [4, 5, 6])
+        self.assertEqual(pages[4]["printed_page"]["offset_flag"]["expected"], 704)
+        self.assertEqual(pages[4]["printed_page"]["value"], 7104)
+
     def test_speaker_labels(self):
         self.assertEqual(tx.speaker_of("Q. Did you"), "Q.")
         self.assertEqual(tx.speaker_of("A. Yes."), "A.")
@@ -232,6 +244,24 @@ class VerifyTests(unittest.TestCase):
         self.assertEqual(r["citation_status"], "verified_page_line")
         self.assertEqual(r["citation"], "38:17")
         self.assertTrue(r["speaker_verified"])
+
+    def test_flagged_printed_page_blocks_page_line_until_corrected(self):
+        self.p38["printed_page"]["offset_flag"] = {"expected": 38, "kept_value": 38, "file_offset": 0,
+                                                   "pages_with_offset": 9}
+        self.lines_path.write_text(json.dumps(lines_file([self.p38, self.p39])))
+        p = self.passage()
+        b = self.bound(p)
+        p["reviews"] = [review(b, observed_text="A. I do not remember the blue folder.")]
+        r = self.run_verify([p])["passages"][0]
+        self.assertEqual(r["citation_status"], "verified_text_pdf_page")
+        self.assertTrue(any("conflicts with the page sequence" in x for x in r.get("notes", []) + r.get("blocking", []) + r.get("reasons", [])), r)
+        fix = [{"id": "TC1", "source_sha256": SRC, "pdf_page": 38, "field": "printed_page", "ocr_reading": "38",
+                "confirmed_reading": "38", "kind": "ocr_error", "reviewer": "R", "date": "2026-11-18",
+                "image_sha256": "a" * 64}]
+        b2 = self.bound(p, fix)
+        p["reviews"] = [review(b2, observed_text="A. I do not remember the blue folder.")]
+        r2 = self.run_verify([p], fix)["passages"][0]
+        self.assertEqual(r2["citation_status"], "verified_page_line", r2)
 
     def test_footer_only_review_never_verifies_text(self):
         p = self.passage()

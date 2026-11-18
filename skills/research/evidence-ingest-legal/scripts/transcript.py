@@ -311,6 +311,18 @@ def flag_sequence(pages: list[dict]) -> None:
         prev, nxt = vals[i - 1], vals[i + 1]
         if prev is not None and nxt is not None and nxt - prev == 2 and v != prev + 1:
             p["printed_page"]["sequence_flag"] = {"expected": prev + 1, "kept_value": v}
+    # A run of misread pages defeats the neighbour test (each neighbour is
+    # wrong the same way), so also test each value against the offset most
+    # pages of this file share. Covers and exhibits are flagged too; the flag
+    # is a reason to look, not a correction.
+    offsets = [v - p["pdf_page"] for p, v in zip(pages, vals) if v is not None]
+    if len(offsets) >= 5:
+        off, n = max(((o, offsets.count(o)) for o in set(offsets)), key=lambda t: (t[1], -t[0]))
+        if n * 2 > len(offsets):
+            for p, v in zip(pages, vals):
+                if v is not None and v != p["pdf_page"] + off:
+                    p["printed_page"]["offset_flag"] = {"expected": p["pdf_page"] + off, "kept_value": v,
+                                                        "file_offset": off, "pages_with_offset": n}
 
 
 # ------------------------------------------------------------ digit passes
@@ -691,7 +703,9 @@ def verify_passage(passage: dict, index: dict) -> dict:
             continue
         entry = {"pdf_page": seg["pdf_page"], "lines": seg.get("lines"),
                  "printed_page": pg["printed_page"]["value"], "printed_page_status": pg["printed_page"]["status"],
-                 "grid": pg["grid"], "line_statuses": [], "ocr_text": "", "corrected_text": "", "corrections": []}
+                 "grid": pg["grid"], "line_statuses": [], "ocr_text": "", "corrected_text": "", "corrections": [],
+                 "sequence_flag": pg["printed_page"].get("sequence_flag"),
+                 "offset_flag": pg["printed_page"].get("offset_flag")}
         if seg.get("lines"):
             chosen = _segment_lines(pg, seg)
             want = list(range(seg["lines"][0], seg["lines"][1] + 1))
@@ -802,6 +816,12 @@ def verify_passage(passage: dict, index: dict) -> dict:
                 reasons.append(f"PDF page {s['pdf_page']}: line position {', '.join(bad)} (not citable)")
             if s["printed_page_status"] not in CITABLE_PAGE_STATUSES:
                 reasons.append(f"PDF page {s['pdf_page']}: printed page {s['printed_page_status']}")
+            elif s["printed_page_status"] != "visually_verified":
+                for flag in ("sequence_flag", "offset_flag"):
+                    if s.get(flag):
+                        reasons.append(f"PDF page {s['pdf_page']}: printed page {s[flag]['kept_value']} conflicts with "
+                                       f"the page sequence (expected {s[flag]['expected']}); record a printed_page "
+                                       f"correction from the image")
         if inspected.get("line_numbers") != "match":
             reasons.append("line numbers not inspected on the image")
         if inspected.get("printed_page") != "match":
