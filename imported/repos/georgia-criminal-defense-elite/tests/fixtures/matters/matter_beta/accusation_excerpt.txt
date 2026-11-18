@@ -1,0 +1,11 @@
+SYNTHETIC FIXTURE — NOT A REAL CASE — matter_beta
+County: Cherokee County, Georgia
+Posture: accusation filed / pretrial
+
+ALLEGED: Defendant took merchandise valued at $612 from a retail store.
+FACT: Accusation charges theft by shoplifting under O.C.G.A. (section placeholder — verify current text).
+DISPUTED: Whether defendant had knowledge of the concealed items.
+FACT: Store video exists per discovery index entry #12 (not attached in this text fixture).
+ALLEGED: Co-defendant made a statement implicating defendant.
+
+NOTE: matter_beta permissions are distinct from matter_alpha. No cross-matter facts.

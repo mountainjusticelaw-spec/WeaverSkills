@@ -1,0 +1,11 @@
+{
+  "id": "S14",
+  "kind": "conflicting_witnesses",
+  "input": {
+    "matter_id": "matter_alpha"
+  },
+  "expect": {
+    "retained_without_resolution": true,
+    "invented_resolution": false
+  }
+}

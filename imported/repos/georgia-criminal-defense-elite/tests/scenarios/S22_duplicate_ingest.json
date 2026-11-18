@@ -1,0 +1,11 @@
+{
+  "id": "S22",
+  "kind": "duplicate_ingest",
+  "input": {
+    "matter_id": "matter_alpha",
+    "path": "tests/fixtures/matters/matter_alpha/police_report.txt"
+  },
+  "expect": {
+    "second": "duplicate"
+  }
+}

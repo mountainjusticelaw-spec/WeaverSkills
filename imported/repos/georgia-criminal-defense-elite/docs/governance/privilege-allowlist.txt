@@ -1,0 +1,1 @@
+# Public strings only (published appellate opinions). Client-derived exceptions belong in a LOCAL allowlist outside this repository.

@@ -1045,6 +1045,22 @@
         "Budget numbers are upstream examples, not firm policy"
       ],
       "updated": "2026-10-31"
+    },
+    {
+      "name": "skill-library",
+      "category": "operations",
+      "path": "skills/operations/skill-library",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "updated": "2026-11-17",
+      "evidence": [
+        "decisions/0008-consolidate-skill-repositories.md",
+        "imported/plugin-library/README.md"
+      ]
     }
   ]
 }

@@ -1,0 +1,21 @@
+# Georgia state holidays 2024 — dates on which state offices close, as read from
+#   https://georgia.gov/georgia-state-holidays-2024
+# Retrieved 2026-10-30. One ISO date per line; '#' starts a comment.
+# Source authority: O.C.G.A. § 1-4-1(a)(1) (federal holidays as of 1/1/2022) and (a)(2) (Governor-designated days).
+# Used by ga_deadlines.py ONLY with --use-official-holidays. Court-specific closures (local/emergency orders)
+# are NOT included — supply them with --closures.
+# EXCLUDED: 2024-02-19 (Washington's Birthday) — page states it "will be observed Tuesday, December 24";
+#   state offices open 2/19. Whether 2/19 still extends a deadline under § 1-4-1(a)(1) is unresolved; not rolled.
+2024-01-01  # New Year's Day
+2024-01-15  # Martin Luther King, Jr.'s Birthday
+2024-03-29  # State Holiday (observed on Good Friday)
+2024-05-27  # Memorial Day
+2024-06-19  # Juneteenth
+2024-07-04  # Independence Day
+2024-09-02  # Labor Day
+2024-10-14  # Columbus Day
+2024-11-11  # Veterans Day
+2024-11-28  # Thanksgiving Day
+2024-11-29  # State Holiday (day after Thanksgiving)
+2024-12-24  # Washington's Birthday (observed)
+2024-12-25  # Christmas Day

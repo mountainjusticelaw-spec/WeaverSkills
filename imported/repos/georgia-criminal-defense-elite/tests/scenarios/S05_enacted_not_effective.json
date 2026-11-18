@@ -1,0 +1,12 @@
+{
+  "id": "S05",
+  "kind": "enacted_not_effective",
+  "input": {
+    "authority_id": "AUTH_FUTURE_STATUTE_FIXTURE",
+    "offense_date": "2094-06-01"
+  },
+  "expect": {
+    "applicable_yet": false,
+    "must_flag_future_effective": true
+  }
+}
