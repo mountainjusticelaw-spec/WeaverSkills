@@ -3,7 +3,7 @@
 
 Usage:
   python3 -I scripts/find.py <keywords...> [--top N] [--category TEXT]
-  python3 -I scripts/find.py --show <plugin:skill>
+  python3 -I scripts/find.py --show <plugin:skill> [--files]
   python3 -I scripts/find.py --categories
 
 Run from the repository root (or pass --root PATH). Standard library only.
@@ -22,6 +22,12 @@ def load(root):
 
 def tokens(text):
     return re.findall(r'[a-z0-9]+', text.lower())
+
+
+def tags(entry):
+    return ' '.join(t for t, on in (('[ACTIVE]', entry['tier1_active']), ('[INDEX-ONLY]', not entry['copied']),
+                                     ('[SCRIPTS]', entry['has_scripts']), ('[PARTIAL]', entry.get('omitted_files')),
+                                     ('[VARIANT]', entry.get('variant_of'))) if on)
 
 
 def score(entry, terms):
@@ -52,6 +58,7 @@ def main():
     ap.add_argument('--category')
     ap.add_argument('--show')
     ap.add_argument('--categories', action='store_true')
+    ap.add_argument('--files', action='store_true', help='with --show, list every file in the skill folder')
     ap.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     a = ap.parse_args()
     cat = load(a.root)
@@ -65,19 +72,33 @@ def main():
         return
 
     if a.show:
-        matches = [e for e in cat if e['id'] == a.show or e['id'].endswith(':' + a.show)]
+        exact = [e for e in cat if e['id'] == a.show]
+        matches = exact or [e for e in cat if e['id'].endswith(':' + a.show)]
         if not matches:
             sys.exit(f'No skill with id {a.show!r}. Search first.')
-        for e in matches:
-            print(json.dumps({k: e[k] for k in ('id', 'category', 'license', 'copied', 'tier1_active',
-                                                 'has_scripts', 'path')}, indent=1))
-            print('DESCRIPTION:', e['description'])
-            if e['path']:
-                d = os.path.join(a.root, e['path'])
-                print('SKILL FILE:', os.path.join(e['path'], 'SKILL.md'))
-                for r, _, fs in os.walk(d):
-                    for f in sorted(fs):
-                        print('  ', os.path.relpath(os.path.join(r, f), a.root))
+        if len(matches) > 1:
+            print(f'{len(matches)} skills match {a.show!r}; pass the full id:')
+            for e in matches:
+                print('  ', e['id'], tags(e))
+            return
+        e = matches[0]
+        print(json.dumps({k: e.get(k) for k in ('id', 'category', 'license', 'copied', 'tier1_active',
+                                                 'has_scripts', 'path', 'variant_of', 'not_copied_reason')}, indent=1))
+        print('TAGS:', tags(e) or '(none)')
+        print('DESCRIPTION:', e['description'])
+        for o in e.get('omitted_files') or []:
+            print(f"OMITTED: {o['file']} ({o['reason']}). The skill may refer to it; see OMITTED.md.")
+        variants = [v['id'] for v in cat if v.get('variant_of') == e['id']]
+        if variants:
+            print('OTHER VARIANTS:', ', '.join(variants))
+        if e['path']:
+            d = os.path.join(a.root, e['path'])
+            files = sorted(os.path.relpath(os.path.join(r, f), a.root) for r, _, fs in os.walk(d) for f in fs)
+            print('SKILL FILE:', os.path.join(e['path'], 'SKILL.md'))
+            print(f'FILES: {len(files)} in {e["path"]}' + ('' if a.files else ' (add --files to list them)'))
+            if a.files:
+                for f in files:
+                    print('  ', f)
         return
 
     terms = [t for t in tokens(' '.join(a.terms)) if len(t) > 1]
@@ -89,9 +110,7 @@ def main():
     if not ranked:
         print('No matches. Try broader or different keywords.')
     for s, e in ranked:
-        tags = ' '.join(t for t, on in (('[ACTIVE]', e['tier1_active']), ('[INDEX-ONLY]', not e['copied']),
-                                          ('[SCRIPTS]', e['has_scripts'])) if on)
-        print(f"{s:5.1f}  {e['id']} {tags}\n       {e['description'][:200]}\n       -> {e['path'] or 'not copied'}")
+        print(f"{s:5.1f}  {e['id']} {tags(e)}\n       {e['description'][:200]}\n       -> {e['path'] or 'not copied'}")
 
 
 if __name__ == '__main__':

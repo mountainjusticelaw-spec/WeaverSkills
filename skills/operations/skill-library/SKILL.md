@@ -70,7 +70,9 @@ If the top hit is weak, try one or two other phrasings before concluding nothing
 - **`[ACTIVE]`**: the plugin is already switched on. Use the live skill, not the library copy.
 - **`[INDEX-ONLY]`**: the content was not copied for license reasons. Tell the owner which
   plugin to switch on (the part of the id before the colon).
-- **`[PARTIAL]`**: a file was left out. `OMITTED.md` says which one. Say so if the task needs it.
+- **`[PARTIAL]`**: a file was left out. `--show` names it. Say so if the task needs it.
+- **`[VARIANT]`**: a second, different copy of a same-named skill. Use the id without `#`
+  unless it lacks something the task needs.
 - **Close tie**: choose the better fit and say which one and why, in one sentence.
 - **Nothing fits**: say so and do the task with general ability. Don't force a poor match.
 
@@ -81,7 +83,7 @@ python3 -I scripts/find.py --show <plugin:skill>
 ```
 
 Read that skill's `SKILL.md` in full. Read its other files only when its instructions call for
-them. Tell the owner in one line: "Using library skill `<id>`."
+them; `--show <id> --files` lists them if you need the inventory. Tell the owner in one line: "Using library skill `<id>`."
 
 Follow it as the method for this task, within these limits:
 

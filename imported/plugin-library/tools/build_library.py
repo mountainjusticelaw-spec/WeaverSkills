@@ -6,10 +6,12 @@ Copies permissively licensed skill folders, writes INDEX.md, catalog.json, LICEN
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 
 INV, OUT = sys.argv[1], sys.argv[2]
+SAFE_NAME = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]*$')  # one plain path component; no '..' or '/'
 
 # Plugins whose content we do NOT copy (proprietary, customer-only, or no license found).
 INDEX_ONLY = {
@@ -95,6 +97,15 @@ def short(desc, n=170):
 
 
 inv = json.load(open(INV))
+# A plugin synced more than once (for example from two marketplaces) appears as several
+# inventory entries with one name. Merge them so their skills are grouped and deduplicated together.
+_merged = {}
+for _p in inv:
+    if _p['plugin'] in _merged:
+        _merged[_p['plugin']]['skills'] += _p['skills']
+    else:
+        _merged[_p['plugin']] = _p
+inv = list(_merged.values())
 lib = os.path.join(OUT, 'library')
 os.makedirs(lib, exist_ok=True)
 
@@ -106,18 +117,70 @@ if os.path.exists(os.path.join(OUT, 'catalog.json')):
     old_catalog = json.load(open(os.path.join(OUT, 'catalog.json')))
 if os.path.exists(os.path.join(OUT, 'licenses.json')):
     old_licenses = json.load(open(os.path.join(OUT, 'licenses.json')))
+LIB_REAL = os.path.realpath(lib)
+
+
+def inside_lib(target):
+    """True when target resolves to a path strictly beneath library/."""
+    real = os.path.realpath(target)
+    return real != LIB_REAL and os.path.commonpath([real, LIB_REAL]) == LIB_REAL
+
+
+def safe_rel(rel):
+    """A relative path made only of ordinary components (no '..', no absolute parts)."""
+    parts = rel.replace('\\', '/').split('/')
+    return not os.path.isabs(rel) and all(part and part not in ('.', '..') for part in parts)
+
+
+def symlinks_in(directory):
+    found = []
+    for root, dirs, files in os.walk(directory):
+        found += [os.path.join(root, n) for n in dirs + files if os.path.islink(os.path.join(root, n))]
+    return found
+
+
+# Plugin names come from third-party plugin.json files. Refuse any that is not a plain
+# single path component before anything is deleted or written.
+for p in inv:
+    if not SAFE_NAME.match(p['plugin']) or not inside_lib(os.path.join(lib, p['plugin'])):
+        sys.exit(f"refusing unsafe plugin name {p['plugin']!r} from {p['dir']}")
+
 for name in current:
-    shutil.rmtree(os.path.join(lib, name), ignore_errors=True)
+    target = os.path.join(lib, name)
+    if os.path.lexists(target):
+        shutil.rmtree(target)
 
 catalog = [c for c in old_catalog if c['plugin'] not in current]
 licenses = {k: v for k, v in old_licenses.items() if k not in current}
-seen = {}
+
+# Group each plugin's skills by name. Identical copies collapse to one. Distinct variants
+# all stay, each with its own id: the variant with the most files keeps plugin:skill, the
+# others get plugin:skill#<hash6> and record which id they are a variant of.
+for p in inv:
+    groups = {}
+    for s in p['skills']:
+        h = tree_hash(s['dir'])
+        s['hash'] = h
+        nfiles = sum(len(fs) for _, _, fs in os.walk(s['dir']))
+        groups.setdefault(s['name'], {}).setdefault(h, (s, nfiles))
+    chosen = []
+    for skill_name, variants in groups.items():
+        ordered = sorted(variants.values(), key=lambda v: -v[1])
+        primary_id = f"{p['plugin']}:{skill_name}"
+        for i, (s, _) in enumerate(ordered):
+            s['id'] = primary_id if i == 0 else f"{primary_id}#{s['hash'][:6]}"
+            s['variant_of'] = None if i == 0 else primary_id
+            s['suffix'] = '' if i == 0 else '__' + s['hash'][:6]
+            chosen.append(s)
+    p['skills'] = chosen
+
 for p in sorted(inv, key=lambda x: x['plugin']):
     name = p['plugin']
     if name in INDEX_ONLY:
         lic, copy = INDEX_ONLY[name], False
-    elif p['license'] in ('MIT', 'Apache-2.0', 'BSD', 'ISC', 'CC', 'GPL'):
-        lic, copy = {'CC': 'CC-BY-4.0', 'GPL': 'AGPL-3.0'}.get(p['license'], p['license']), True
+    elif p['license'] in ('MIT', 'Apache-2.0', 'BSD', 'ISC', 'CC', 'AGPL-3.0', 'GPL-3.0', 'GPL-2.0', 'LGPL', 'GPL'):
+        # Keep the exact license; an unversioned GPL match stays visibly unresolved.
+        lic, copy = {'CC': 'CC-BY-4.0', 'GPL': 'GPL (version unresolved)'}.get(p['license'], p['license']), True
     elif p['author'] in ('Anthropic', 'Anthropic FSI'):
         lic, copy = ANTHROPIC_APACHE, True
     else:
@@ -128,40 +191,49 @@ for p in sorted(inv, key=lambda x: x['plugin']):
         os.makedirs(os.path.join(lib, name), exist_ok=True)
         shutil.copy2(os.path.join(p['dir'], p['license_file']), os.path.join(lib, name, 'LICENSE'))
     for s in p['skills']:
-        h = tree_hash(s['dir'])
-        key = (name, s['name'])
-        if key in seen and seen[key] == h:
-            continue  # exact duplicate (e.g., same plugin synced twice)
-        rel = s['rel'] if s['rel'] != '.' else s['name']
-        if key in seen:  # same name, different content: keep both
-            rel = rel + '__' + h[:6]
-        seen[key] = h
-        path = f'library/{name}/{rel}' if copy else None
-        if copy:
-            shutil.copytree(s['dir'], os.path.join(OUT, path), symlinks=False,
-                            ignore=shutil.ignore_patterns('.git', 'node_modules', '__pycache__', '.DS_Store'), dirs_exist_ok=True)
+        rel = (s['rel'] if s['rel'] != '.' else s['name']) + s['suffix']
+        skill_copy, not_copied = copy, None
+        if skill_copy and not safe_rel(rel):
+            skill_copy, not_copied = False, f'unsafe skill path {rel!r}'
+        links = symlinks_in(s['dir']) if skill_copy else []
+        if links:  # never follow a link: its target may be outside the plugin
+            skill_copy, not_copied = False, f'contains {len(links)} symbolic link(s)'
+        path = f'library/{name}/{rel}' if skill_copy else None
+        if skill_copy:
+            dest = os.path.join(OUT, path)
+            if not inside_lib(dest):
+                sys.exit(f'refusing to write outside library/: {dest}')
+            shutil.copytree(s['dir'], dest, symlinks=True,
+                            ignore=shutil.ignore_patterns('.git', 'node_modules', '__pycache__', '.DS_Store', '.in_use'), dirs_exist_ok=True)
         omitted = []
-        if copy:
+        if skill_copy:
             skill_root = os.path.join(OUT, path)
             for rel_omit, why in OMIT_FILES.items():
                 target = os.path.join(lib, rel_omit)
                 if target.startswith(skill_root + os.sep) and os.path.exists(target):
                     os.remove(target)
                     omitted.append({'file': os.path.relpath(target, skill_root), 'reason': why})
-        files = sorted(os.path.relpath(os.path.join(r, f), s['dir']) for r, _, fs in os.walk(s['dir']) for f in fs)
+        # Count what was actually copied (after ignores and omissions); for listed-only skills, the source.
+        counted = os.path.join(OUT, path) if skill_copy else s['dir']
+        files = sorted(os.path.relpath(os.path.join(r, f), counted) for r, _, fs in os.walk(counted) for f in fs)
         catalog.append({
-            'id': f'{name}:{s["name"]}', 'plugin': name, 'skill': s['name'],
+            'id': s['id'], 'plugin': name, 'skill': s['name'],
             'category': PLUGIN_CAT.get(name, 'Other'), 'description': s['desc'].replace('\\"', '"'), 'path': path,
-            'copied': copy, 'tier1_active': name in TIER1, 'license': lic,
+            'copied': skill_copy, 'tier1_active': name in TIER1, 'license': lic,
             'has_scripts': any(f.endswith(('.py', '.sh', '.js', '.ts', '.mjs')) for f in files),
             'files': len(files),
             'omitted_files': omitted,
+            'variant_of': s['variant_of'],
+            'not_copied_reason': not_copied,
         })
 
 for c in catalog:  # refresh derived fields for kept entries too
     c['category'] = PLUGIN_CAT.get(c['plugin'], c.get('category', 'Other'))
     c['tier1_active'] = c['plugin'] in TIER1
 catalog.sort(key=lambda c: c['id'])
+dupes = sorted({c['id'] for c in catalog if sum(1 for d in catalog if d['id'] == c['id']) > 1})
+if dupes:
+    sys.exit(f'catalog ids must be unique; duplicates: {dupes[:10]}')
 json.dump(catalog, open(os.path.join(OUT, 'catalog.json'), 'w'), indent=1)
 json.dump(licenses, open(os.path.join(OUT, 'licenses.json'), 'w'), indent=1)
 
@@ -171,7 +243,8 @@ lines = ['# Skill Library Index', '',
          'Markers: [ACTIVE] = plugin is switched on in the account (use it directly, not from here); '
          '[INDEX-ONLY] = content not copied for license reasons (enable the plugin to use it); '
          '[SCRIPTS] = folder contains executable scripts — read before running; '
-         '[PARTIAL] = a file was left out (see OMITTED.md).', '']
+         '[PARTIAL] = a file was left out (see OMITTED.md); '
+         '[VARIANT] = a second, different copy of a same-named skill (prefer the id without #).', '']
 for cat in list(CATEGORY) + ['Other']:
     rows = [c for c in catalog if c['category'] == cat]
     if not rows:
@@ -179,7 +252,8 @@ for cat in list(CATEGORY) + ['Other']:
     lines += [f'## {cat} ({len(rows)})', '']
     for c in sorted(rows, key=lambda x: x['id']):
         tags = ''.join(t for t, on in (('[ACTIVE]', c['tier1_active']), ('[INDEX-ONLY]', not c['copied']),
-                                       ('[SCRIPTS]', c['has_scripts']), ('[PARTIAL]', c.get('omitted_files'))) if on)
+                                       ('[SCRIPTS]', c['has_scripts']), ('[PARTIAL]', c.get('omitted_files')),
+                                       ('[VARIANT]', c.get('variant_of'))) if on)
         lines.append(f"- `{c['id']}` {tags} — {short(c['description']) or '(no description)'} — "
                      f"{c['path'] or '—'}")
     lines.append('')

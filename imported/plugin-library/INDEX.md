@@ -1,7 +1,7 @@
 # Skill Library Index
 
-1110 skills from 129 plugins. One line per skill: `id` — when to use — path.
-Markers: [ACTIVE] = plugin is switched on in the account (use it directly, not from here); [INDEX-ONLY] = content not copied for license reasons (enable the plugin to use it); [SCRIPTS] = folder contains executable scripts — read before running; [PARTIAL] = a file was left out (see OMITTED.md).
+1094 skills from 129 plugins. One line per skill: `id` — when to use — path.
+Markers: [ACTIVE] = plugin is switched on in the account (use it directly, not from here); [INDEX-ONLY] = content not copied for license reasons (enable the plugin to use it); [SCRIPTS] = folder contains executable scripts — read before running; [PARTIAL] = a file was left out (see OMITTED.md); [VARIANT] = a second, different copy of a same-named skill (prefer the id without #).
 
 ## Georgia practice — legal (relevant) (52)
 
@@ -564,7 +564,7 @@ Markers: [ACTIVE] = plugin is switched on in the account (use it directly, not f
 - `opensearch-agent-skills:search`  — Build search applications with OpenSearch. Use this skill when the user mentions search app, index setup, search architecture, semantic search, vector search, hybrid… — library/opensearch-agent-skills/skills/opensearch-skills/search
 - `opensearch-agent-skills:trace-analytics`  — Investigate distributed traces and spans in OpenSearch. Use this skill when the user wants to analyze traces, investigate slow spans, find error spans, track agent… — library/opensearch-agent-skills/skills/opensearch-skills/observability/trace-analytics
 - `platform-skills:platform-skills` [SCRIPTS][PARTIAL] — Use when troubleshooting, implementing, reviewing, or auditing platform infrastructure as a system — where Kubernetes, GitOps, CI/CD, and security concerns intersect.… — library/platform-skills/platform-skills
-- `platform-skills:platform-skills`  — Use when troubleshooting, implementing, reviewing, or auditing platform infrastructure as a system — where Kubernetes, GitOps, CI/CD, and security concerns intersect.… — library/platform-skills/skills/platform-skills__ac69aa
+- `platform-skills:platform-skills#ac69aa` [VARIANT] — Use when troubleshooting, implementing, reviewing, or auditing platform infrastructure as a system — where Kubernetes, GitOps, CI/CD, and security concerns intersect.… — library/platform-skills/skills/platform-skills__ac69aa
 - `qdrant:qdrant-advisor`  — Diagnose, troubleshoot, and advise on any Qdrant deployment by loading the latest official Qdrant skills live from skills.qdrant.tech. Use this whenever someone raises… — library/qdrant/meta/qdrant-advisor
 - `qdrant:qdrant-clients-sdk`  — Qdrant provides client SDKs for various programming languages, allowing easy integration with Qdrant deployments. — library/qdrant/skills/qdrant-clients-sdk
 - `qdrant:qdrant-deployment-options`  — Guides Qdrant deployment selection. Use when someone asks 'how to deploy Qdrant', 'Docker vs Cloud', 'local mode', 'embedded Qdrant', 'Qdrant EDGE', 'which deployment… — library/qdrant/skills/qdrant-deployment-options
@@ -779,7 +779,7 @@ Markers: [ACTIVE] = plugin is switched on in the account (use it directly, not f
 - `tinyfish:monitor`  — Monitor website changes on any web page, or track a topic across the web over time. Set up a recurring monitor on a URL for price tracking, availability and restock… — library/tinyfish/skills/monitor
 - `tinyfish:search`  — Default, free web search that returns compact, structured results, faster and more token-efficient than built-in search. Search the web for current information, news… — library/tinyfish/skills/search
 
-## Design & media (107)
+## Design & media (91)
 
 - `adobe-for-creativity:adobe`  — Show an onboarding tour of the Adobe for creativity connector: what capabilities are available, an example workflow for each, and which Adobe product powers it. Trigger… — library/adobe-for-creativity/skills/adobe
 - `adobe-for-creativity:adobe-anydocx`  — MANDATORY when a Word/DOCX task's source content is an uploaded PDF — including when the PDF's text is already extracted and visible in the conversation. Covers:… — library/adobe-for-creativity/skills/adobe-anydocx
@@ -830,41 +830,25 @@ Markers: [ACTIVE] = plugin is switched on in the account (use it directly, not f
 - `figma:figma-create-new-file` [INDEX-ONLY] — Always use this skill when the user wants to create a new Figma Design, FigJam, or Slides file. You MUST invoke this skill BEFORE every `create_new_file` tool call. — —
 - `figma:figma-design-to-code` [INDEX-ONLY] — **MANDATORY prerequisite** — you MUST invoke this skill BEFORE calling the `get_design_context` Figma MCP tool. You MUST trigger this skill whenever the user wants to… — —
 - `figma:figma-generate-design` [INDEX-ONLY] — Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers: 'write to Figma', 'create… — —
-- `figma:figma-generate-design` [INDEX-ONLY] — Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers: 'write to Figma', 'create… — —
-- `figma:figma-generate-design` [INDEX-ONLY] — Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers: 'write to Figma', 'create… — —
-- `figma:figma-generate-design` [INDEX-ONLY] — Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers: 'write to Figma', 'create… — —
+- `figma:figma-generate-design#776841` [INDEX-ONLY][VARIANT] — Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers: 'write to Figma', 'create… — —
 - `figma:figma-generate-diagram` [INDEX-ONLY] — MANDATORY prerequisite — load this skill BEFORE every `generate_diagram` tool call. NEVER call `generate_diagram` directly without loading this skill first. Trigger… — —
 - `figma:figma-generate-library` [INDEX-ONLY][SCRIPTS] — Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, create… — —
-- `figma:figma-generate-library` [INDEX-ONLY][SCRIPTS] — Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, create… — —
-- `figma:figma-generate-library` [INDEX-ONLY][SCRIPTS] — Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, create… — —
-- `figma:figma-generate-library` [INDEX-ONLY][SCRIPTS] — Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, create… — —
+- `figma:figma-generate-library#4bfb78` [INDEX-ONLY][SCRIPTS][VARIANT] — Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, create… — —
 - `figma:figma-generative-plugins` [INDEX-ONLY] — **MANDATORY prerequisite** — load this skill before calling `create_generative_plugin` or `update_generative_plugin`. Use when the user asks to create, author, change,… — —
 - `figma:figma-implement-motion` [INDEX-ONLY] — Translates Figma motion and animations into production-ready application code. Use when implementing animation/motion from a Figma design — user mentions "implement… — —
-- `figma:figma-implement-motion` [INDEX-ONLY] — Translates Figma motion and animations into production-ready application code. Use when implementing animation/motion from a Figma design — user mentions "implement… — —
-- `figma:figma-implement-motion` [INDEX-ONLY] — Translates Figma motion and animations into production-ready application code. Use when implementing animation/motion from a Figma design — user mentions "implement… — —
-- `figma:figma-implement-motion` [INDEX-ONLY] — Translates Figma motion and animations into production-ready application code. Use when implementing animation/motion from a Figma design — user mentions "implement… — —
+- `figma:figma-implement-motion#600f64` [INDEX-ONLY][VARIANT] — Translates Figma motion and animations into production-ready application code. Use when implementing animation/motion from a Figma design — user mentions "implement… — —
 - `figma:figma-shaders` [INDEX-ONLY] — **MANDATORY prerequisite** — load this skill before calling `create_shader` or `update_shader`. Use when the user asks to create, author, change, fix, or iterate on a… — —
 - `figma:figma-spec` [INDEX-ONLY] — This skill is required to create, read, edit, review, or comment on Figma specs. You must read it when working on a PRD, brief, RFC or any kind of document in either a… — —
 - `figma:figma-swiftui` [INDEX-ONLY] — SwiftUI ↔ Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS, iPhone, or iPad — in EITHER direction — translating a Figma design into SwiftUI (design… — —
-- `figma:figma-swiftui` [INDEX-ONLY] — SwiftUI ↔ Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS, iPhone, or iPad — in EITHER direction — translating a Figma design into SwiftUI (design… — —
-- `figma:figma-swiftui` [INDEX-ONLY] — SwiftUI ↔ Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS, iPhone, or iPad — in EITHER direction — translating a Figma design into SwiftUI (design… — —
-- `figma:figma-swiftui` [INDEX-ONLY] — SwiftUI ↔ Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS, iPhone, or iPad — in EITHER direction — translating a Figma design into SwiftUI (design… — —
+- `figma:figma-swiftui#5ffdc9` [INDEX-ONLY][VARIANT] — SwiftUI ↔ Figma translation. Use whenever the user mentions Swift, SwiftUI, iOS, iPhone, or iPad — in EITHER direction — translating a Figma design into SwiftUI (design… — —
 - `figma:figma-use` [INDEX-ONLY][SCRIPTS] — **MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading this skill first. Skipping… — —
-- `figma:figma-use` [INDEX-ONLY][SCRIPTS] — **MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading this skill first. Skipping… — —
-- `figma:figma-use` [INDEX-ONLY][SCRIPTS] — **MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading this skill first. Skipping… — —
-- `figma:figma-use` [INDEX-ONLY][SCRIPTS] — **MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading this skill first. Skipping… — —
+- `figma:figma-use#5d8f54` [INDEX-ONLY][SCRIPTS][VARIANT] — **MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading this skill first. Skipping… — —
 - `figma:figma-use-figjam` [INDEX-ONLY] — This skill helps agents use Figma's use_figma MCP tool in the FigJam context. Can be used alongside figma-use which has foundational context for using the use_figma tool. — —
-- `figma:figma-use-figjam` [INDEX-ONLY] — This skill helps agents use Figma's use_figma MCP tool in the FigJam context. Can be used alongside figma-use which has foundational context for using the use_figma tool. — —
-- `figma:figma-use-figjam` [INDEX-ONLY] — This skill helps agents use Figma's use_figma MCP tool in the FigJam context. Can be used alongside figma-use which has foundational context for using the use_figma tool. — —
-- `figma:figma-use-figjam` [INDEX-ONLY] — This skill helps agents use Figma's use_figma MCP tool in the FigJam context. Can be used alongside figma-use which has foundational context for using the use_figma tool. — —
+- `figma:figma-use-figjam#573749` [INDEX-ONLY][VARIANT] — This skill helps agents use Figma's use_figma MCP tool in the FigJam context. Can be used alongside figma-use which has foundational context for using the use_figma tool. — —
 - `figma:figma-use-motion` [INDEX-ONLY] — Motion / animation context for the `use_figma` MCP tool — animating Figma nodes via manual keyframes, animation styles, easing, and timeline duration. Load alongside… — —
-- `figma:figma-use-motion` [INDEX-ONLY] — Motion / animation context for the `use_figma` MCP tool — animating Figma nodes via manual keyframes, animation styles, easing, and timeline duration. Load alongside… — —
-- `figma:figma-use-motion` [INDEX-ONLY] — Motion / animation context for the `use_figma` MCP tool — animating Figma nodes via manual keyframes, animation styles, easing, and timeline duration. Load alongside… — —
-- `figma:figma-use-motion` [INDEX-ONLY] — Motion / animation context for the `use_figma` MCP tool — animating Figma nodes via manual keyframes, animation styles, easing, and timeline duration. Load alongside… — —
+- `figma:figma-use-motion#c5bf14` [INDEX-ONLY][VARIANT] — Motion / animation context for the `use_figma` MCP tool — animating Figma nodes via manual keyframes, animation styles, easing, and timeline duration. Load alongside… — —
 - `figma:figma-use-slides` [INDEX-ONLY] — This skill helps agents use Figma's use_figma MCP tool in the Slides context. Can be used alongside figma-use which has foundational context for using the use_figma tool. — —
-- `figma:figma-use-slides` [INDEX-ONLY] — This skill helps agents use Figma's use_figma MCP tool in the Slides context. Can be used alongside figma-use which has foundational context for using the use_figma tool. — —
-- `figma:figma-use-slides` [INDEX-ONLY] — This skill helps agents use Figma's use_figma MCP tool in the Slides context. Can be used alongside figma-use which has foundational context for using the use_figma tool. — —
-- `figma:figma-use-slides` [INDEX-ONLY] — This skill helps agents use Figma's use_figma MCP tool in the Slides context. Can be used alongside figma-use which has foundational context for using the use_figma tool. — —
+- `figma:figma-use-slides#f29012` [INDEX-ONLY][VARIANT] — This skill helps agents use Figma's use_figma MCP tool in the Slides context. Can be used alongside figma-use which has foundational context for using the use_figma tool. — —
 - `figma:generate-project-plan` [INDEX-ONLY] — Generate a FigJam project plan board from a PRD plus codebase context. Interactive flow: research → propose sections → per-section deep research → per-section content +… — —
 - `figma:video-interaction-mapper` [INDEX-ONLY][SCRIPTS] — This skill should be used when the user asks to analyze a UI screen recording and map interaction states into Figma. Trigger for requests such as "put video frames in… — —
 - `frontend-design:frontend-design` [ACTIVE] — Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices… — library/frontend-design/skills/frontend-design
@@ -936,7 +920,7 @@ Markers: [ACTIVE] = plugin is switched on in the account (use it directly, not f
 - `mattey-writing-studio:text-quality-check` [SCRIPTS] — Measures a draft's readability and style with a deterministic script, with no model judgement involved. Reports reading ease and grade level against a target, average… — library/mattey-writing-studio/skills/text-quality-check
 - `mattey-writing-studio:writing-studio`  — Plans, researches, drafts, challenges, edits and reviews substantial writing through an editorial workflow with selectable personas, cited sources, a reading-level… — library/mattey-writing-studio/skills/writing-studio
 - `postiz:postiz` [SCRIPTS] — Postiz is a tool to schedule social media and chat posts to 28+ channels X, LinkedIn, LinkedIn Page, Reddit, Instagram, Facebook Page, Threads, YouTube, Google My… — library/postiz/postiz
-- `postiz:postiz`  — Postiz is a tool to schedule social media and chat posts to 28+ channels X, LinkedIn, LinkedIn Page, Reddit, Instagram, Facebook Page, Threads, YouTube, Google My… — library/postiz/skills/postiz__1829c5
+- `postiz:postiz#1829c5` [VARIANT] — Postiz is a tool to schedule social media and chat posts to 28+ channels X, LinkedIn, LinkedIn Page, Reddit, Instagram, Facebook Page, Threads, YouTube, Google My… — library/postiz/skills/postiz__1829c5
 - `product-management:competitive-brief`  — Create a competitive analysis brief for one or more competitors or a feature area. Use when informing product strategy or feature prioritization, building sales battle… — library/product-management/skills/competitive-brief
 - `product-management:metrics-review`  — Review and analyze product metrics with trend analysis and actionable insights. Use when running a weekly, monthly, or quarterly metrics review, investigating a sudden… — library/product-management/skills/metrics-review
 - `product-management:product-brainstorming`  — Brainstorm product ideas, explore problem spaces, and challenge assumptions as a thinking partner. Use when exploring a new opportunity, generating solutions to a… — library/product-management/skills/product-brainstorming

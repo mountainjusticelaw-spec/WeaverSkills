@@ -13,9 +13,15 @@ for pj in glob.glob(f'{ROOT}/*/*/.claude-plugin/plugin.json'):
         lic_text = open(os.path.join(pdir, lic_files[0]), errors='ignore').read(600)
     def classify(t, field):
         s = (field or '') + ' ' + t
-        for k, pat in [('MIT', r'\bMIT\b|Permission is hereby granted, free of charge'), ('Apache-2.0', r'Apache License|Apache-2'),
+        # Copyleft variants first and by exact version, so GPL, LGPL and AGPL are never conflated.
+        for k, pat in [('AGPL-3.0', r'GNU AFFERO GENERAL PUBLIC LICENSE|\bAGPL-3'),
+                       ('LGPL', r'GNU LESSER GENERAL PUBLIC LICENSE|\bLGPL'),
+                       ('GPL-3.0', r'GNU GENERAL PUBLIC LICENSE\s+Version 3|\bGPL-3'),
+                       ('GPL-2.0', r'GNU GENERAL PUBLIC LICENSE\s+Version 2|\bGPL-2'),
+                       ('GPL', r'GNU GENERAL|\bGPL\b'),
+                       ('MIT', r'\bMIT\b|Permission is hereby granted, free of charge'), ('Apache-2.0', r'Apache License|Apache-2'),
                        ('BSD', r'\bBSD\b|Redistribution and use in source'), ('ISC', r'\bISC\b'), ('CC', r'Creative Commons|CC-BY'),
-                       ('MPL', r'Mozilla Public'), ('GPL', r'GNU GENERAL|GPL'), ('Proprietary', r'(?i)proprietary|all rights reserved')]:
+                       ('MPL', r'Mozilla Public'), ('Proprietary', r'(?i)proprietary|all rights reserved')]:
             if re.search(pat, s): return k
         return 'UNKNOWN'
     skills = []

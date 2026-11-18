@@ -41,6 +41,7 @@ python3 -I scripts/find.py --categories             # counts by category
   shipped without a license. Switch the plugin on to use it.
 - `[SCRIPTS]`: the folder contains executable files. Read them before running.
 - `[PARTIAL]`: a file was left out. See `OMITTED.md`.
+- `[VARIANT]`: a second, different copy of a same-named skill. Prefer the id without `#`.
 
 ## Repository checks
 
@@ -65,8 +66,19 @@ repository root, on a working branch:
 ```bash
 python3 -I imported/plugin-library/tools/inventory.py   # writes /home/claude/build/inventory.json
 python3 -I imported/plugin-library/tools/build_library.py /home/claude/build/inventory.json imported/plugin-library
+# Force-add: some copied skills carry their own .gitignore, which would otherwise drop files.
+git add -f imported/plugin-library/library && git add imported/plugin-library
+# The committed copy must match the working tree exactly (prints 0 when it does).
+comm -3 <(git ls-files imported/plugin-library/library | sort) \
+        <(find imported/plugin-library/library -type f | sort) | wc -l
 python3 scripts/validate.py
 ```
+
+The build refuses a plugin name that is not a single plain path component, never writes
+outside `library/`, and does not copy a skill that contains symbolic links (it is listed with
+`not_copied_reason`). A skill name that appears more than once with different content keeps
+every variant: the one with the most files gets `plugin:skill`, the others
+`plugin:skill#<hash>` with `variant_of` set.
 
 The build merges. Plugins present in the new inventory are rebuilt. Plugins that are no longer
 synced (because they were switched off) keep their existing copies. Edit `TIER1` in
