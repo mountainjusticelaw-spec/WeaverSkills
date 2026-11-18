@@ -315,7 +315,8 @@ def flag_sequence(pages: list[dict]) -> None:
     # wrong the same way), so also test each value against the offset most
     # pages of this file share. Covers and exhibits are flagged too; the flag
     # is a reason to look, not a correction.
-    offsets = [v - p["pdf_page"] for p, v in zip(pages, vals) if v is not None]
+    # Only pages with a line grid vote: covers and exhibits carry other numbers.
+    offsets = [v - p["pdf_page"] for p, v in zip(pages, vals) if v is not None and p.get("grid", True)]
     if len(offsets) >= 5:
         off, n = max(((o, offsets.count(o)) for o in set(offsets)), key=lambda t: (t[1], -t[0]))
         if n * 2 > len(offsets):
@@ -830,10 +831,13 @@ def verify_passage(passage: dict, index: dict) -> dict:
                                        f"the page sequence (expected {s[flag]['expected']}); record a printed_page "
                                        f"correction from the image")
         for a, b in zip(segs, segs[1:]):
-            if b["pdf_page"] != a["pdf_page"] + 1 or not (isinstance(a["printed_page"], int)
-                                                         and b["printed_page"] == a["printed_page"] + 1):
+            if b["pdf_page"] <= a["pdf_page"] or not (isinstance(a["printed_page"], int)
+                                                     and b["printed_page"] == a["printed_page"] + 1):
                 reasons.append(f"PDF pages {a['pdf_page']} and {b['pdf_page']}: printed pages "
                                f"{a['printed_page']} and {b['printed_page']} are not consecutive")
+            elif b["pdf_page"] > a["pdf_page"] + 1:
+                notes.append(f"PDF pages {a['pdf_page'] + 1}-{b['pdf_page'] - 1} lie between the cited "
+                             f"transcript pages (inserted pages); confirm on the images that nothing is omitted")
         if inspected.get("line_numbers") != "match":
             reasons.append("line numbers not inspected on the image")
         if inspected.get("printed_page") != "match":

@@ -10,7 +10,7 @@ Top level: `source_sha256`, `doc_id`, `extraction_id` (from the core `extraction
 
 Per page: `pdf_page`, `grid` (at least five rows have a citable line number and the margin numbers fit a regular spacing), `words_sha256` (the core `ocr-words@1` file it was built from), `printed_page`, `lines`.
 
-`printed_page`: `value` (an integer or `null`), `status`, `readings` (`page_pass`: standalone footer numbers in the full-page OCR; `footer_pass`: the digits-only footer reading), `sequence_flag` when the value disagrees with both neighbours (`expected`, `kept_value`), and `offset_flag` when it departs from the offset (printed minus PDF page) that most pages of the file share (`expected`, `kept_value`, `file_offset`, `pages_with_offset`). A run of misread pages passes the neighbour test; the offset test catches it. Either flag blocks a page:line citation until a `printed_page` correction records the number read from the image. Status:
+`printed_page`: `value` (an integer or `null`), `status`, `readings` (`page_pass`: standalone footer numbers in the full-page OCR; `footer_pass`: the digits-only footer reading), `sequence_flag` when the value disagrees with both neighbours (`expected`, `kept_value`), and `offset_flag` when it departs from the offset (printed minus PDF page) that most pages of the file with a line grid share (covers and exhibits do not vote) (`expected`, `kept_value`, `file_offset`, `pages_with_offset`). A run of misread pages passes the neighbour test; the offset test catches it. Either flag blocks a page:line citation until a `printed_page` correction records the number read from the image. Status:
 
 | Status | Meaning | Citable |
 |---|---|---|
@@ -55,7 +55,7 @@ Per line: `row` (order on the page), `line` (printed line number or `null`), `li
 ```
 
 - `segments` lists each PDF page the passage covers in order, with an inclusive printed line range; omit `lines` for a page without a line grid (cited by PDF page).
-- A review is current when it is the last review not retracted and `bound_to` equals the passage's `passage_binding_sha256`. The binding covers the source, quotation, speaker, and for each segment the PDF page, line range, printed page and its status, line statuses, OCR text, corrected text, applied correction IDs, and any printed-in-original entries. Any change to these makes the review stale. A passage whose lines are not all in the line map, or whose segments' printed pages are not consecutive, is never given a page:line citation.
+- A review is current when it is the last review not retracted and `bound_to` equals the passage's `passage_binding_sha256`. The binding covers the source, quotation, speaker, and for each segment the PDF page, line range, printed page and its status, line statuses, OCR text, corrected text, applied correction IDs, and any printed-in-original entries. Any change to these makes the review stale. A passage whose lines are not all in the line map, or whose segments' printed pages are not consecutive, is never given a page:line citation. PDF pages between two consecutive printed pages (an inserted exhibit) are allowed and noted.
 - `scope`: `rows` (the cited rows with their margin numbers), `full_page`, `region` (another named area), or `footer_only` (the footer alone; never verifies text).
 - `inspected`: each of `text`, `speaker`, `printed_page`, `line_numbers` is `match`, `mismatch`, or `not_inspected`. Missing means `not_inspected`.
 - A review with `retracts: "<review id>"` withdraws that review.

@@ -160,6 +160,19 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual(pages[4]["printed_page"]["offset_flag"]["expected"], 704)
         self.assertEqual(pages[4]["printed_page"]["value"], 7104)
 
+    def test_offset_vote_ignores_pages_without_a_grid(self):
+        # Seven exhibit pages read "Page N of 11" footers and outnumber the
+        # five correctly numbered transcript pages.
+        pages = [full_page(n, TEXT38, str(n)) for n in (1, 2, 3)]
+        for n in range(4, 11):
+            ex = full_page(n, TEXT38, str(n - 3))
+            ex["grid"] = False
+            pages.append(ex)
+        pages += [full_page(n, TEXT38, str(n)) for n in (11, 12)]
+        tx.flag_sequence(pages)
+        flagged = [p["pdf_page"] for p in pages if "offset_flag" in p["printed_page"]]
+        self.assertEqual(flagged, [4, 5, 6, 7, 8, 9, 10])
+
     def test_speaker_labels(self):
         self.assertEqual(tx.speaker_of("Q. Did you"), "Q.")
         self.assertEqual(tx.speaker_of("A. Yes."), "A.")
@@ -454,6 +467,19 @@ class VerifyTests(unittest.TestCase):
         r = self.run_verify([p])["passages"][0]
         self.assertEqual(r["citation_status"], "verified_text_pdf_page")
         self.assertTrue(any("not consecutive" in n for n in r["notes"]))
+
+    def test_inserted_pdf_page_between_transcript_pages_still_cites(self):
+        ex = tx.layout_page(39, [{"id": "w1", "text": "EXHIBIT", "box_px": [900, 300, 1100, 340]}], W, H)
+        p40 = full_page(40, TEXT39, "39")
+        self.lines_path.write_text(json.dumps(lines_file([self.p38, ex, p40])))
+        p = self.passage(quotation="on page thirty-eight. A. Yes. We carried the boxes back to the station.",
+                         speaker=None, segments=[{"pdf_page": 38, "lines": [25, 25]}, {"pdf_page": 40, "lines": [1, 2]}])
+        b = self.bound(p)
+        p["reviews"] = [review(b, pages=(38, 40), observed_text=p["quotation"])]
+        r = self.run_verify([p])["passages"][0]
+        self.assertEqual(r["citation_status"], "verified_page_line", r)
+        self.assertEqual(r["citation"], "38:25-39:2")
+        self.assertTrue(any("inserted pages" in n for n in r["notes"]))
 
     def test_render_uses_crop_box_like_the_core_ocr(self):
         calls = []
