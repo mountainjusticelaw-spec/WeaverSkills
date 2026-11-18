@@ -587,7 +587,16 @@ def build_index(lines_files: list[dict], corrections: dict) -> dict:
 
 # ------------------------------------------------------------------ search
 
+def _hit_line(source: str, page: int, pg: dict, ln: dict) -> dict:
+    return {"pdf_page": page, "printed_page": pg["printed_page"]["value"],
+            "printed_page_status": pg["printed_page"]["status"], "line": ln["line"],
+            "line_status": ln["line_status"], "row": ln["row"], "ocr_text": ln["ocr_text"],
+            "corrected_text": ln["corrected_text"]}
+
+
 def search(index: dict, query: str, variants: list[dict]) -> list[dict]:
+    """Find a query on one line, or across two consecutive lines (including a
+    page break). A hit is never a citation."""
     terms = {normalize(query)}
     alias_note = []
     for v in variants:
@@ -597,21 +606,41 @@ def search(index: dict, query: str, variants: list[dict]) -> list[dict]:
                 for g in forms:
                     terms.add(normalize(query).replace(normalize(g), normalize(f)))
             alias_note.append(v["canonical"])
-    hits = []
+    terms.discard("")
+    seq: dict[str, list[tuple[int, dict, dict]]] = {}
     for (source, page), pg in sorted(index.items()):
         for ln in pg["lines"]:
-            views = {"ocr": normalize(ln["ocr_text"]), "corrected": normalize(ln["corrected_text"])}
-            matched = sorted({name for name, t in views.items() for q in terms if q and q in t})
+            seq.setdefault(source, []).append((page, pg, ln))
+
+    def views(lns: list[dict]) -> dict:
+        return {"ocr": normalize(_join([l["ocr_text"] for l in lns])),
+                "corrected": normalize(_join([l["corrected_text"] for l in lns]))}
+
+    hits = []
+    for source, rows in seq.items():
+        for i, (page, pg, ln) in enumerate(rows):
+            one = views([ln])
+            matched = sorted({n for n, t in one.items() for q in terms if q in t})
+            span = [(page, pg, ln)]
+            if not matched and i + 1 < len(rows):
+                nxt = rows[i + 1]
+                two = views([ln, nxt[2]])
+                nxt_one = views([nxt[2]])
+                matched = sorted({n for n, t in two.items() for q in terms
+                                  if q in t and q not in nxt_one[n]})
+                span.append(nxt)
+                view_text = two
+            else:
+                view_text = one
             if not matched:
                 continue
-            hits.append({
-                "source_sha256": source, "pdf_page": page, "printed_page": pg["printed_page"]["value"],
-                "printed_page_status": pg["printed_page"]["status"], "line": ln["line"],
-                "line_status": ln["line_status"], "row": ln["row"], "ocr_text": ln["ocr_text"],
-                "corrected_text": ln["corrected_text"], "matched_views": matched,
-                "matched_by_variant": [n for n in alias_note if normalize(query) not in views["ocr"]],
-                "citation": "not verified: search hit only; inspect the page image and record a review",
-            })
+            lines = [_hit_line(source, p, g, l) for p, g, l in span]
+            hit = {"source_sha256": source, **lines[0], "matched_views": matched,
+                   "matched_by_variant": [n for n in alias_note if normalize(query) not in view_text["ocr"]],
+                   "citation": "not verified: search hit only; inspect the page image and record a review"}
+            if len(lines) > 1:
+                hit["spans_lines"] = lines
+            hits.append(hit)
     return hits
 
 

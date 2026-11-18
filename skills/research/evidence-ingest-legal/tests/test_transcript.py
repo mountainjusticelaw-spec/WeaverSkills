@@ -412,6 +412,18 @@ class SearchAndCountTests(unittest.TestCase):
         self.assertIn("not verified", hits[0]["citation"])
         self.assertEqual(tx.search(index, "Okonkwo", []), [])
 
+    def test_search_across_line_and_page_break(self):
+        pages = [full_page(38, TEXT38, "38"), full_page(39, TEXT39, "39")]
+        index = tx.build_index([lines_file(pages)], {"active": {}, "problems": []})
+        hits = tx.search(index, "on page thirty-eight. A. Yes. We carried", [])
+        self.assertEqual(len(hits), 1)
+        self.assertEqual([l["pdf_page"] for l in hits[0]["spans_lines"]], [38, 39])
+        self.assertTrue(hits[0]["citation"].startswith("not verified"))
+        # A phrase on one line is reported once, from that line alone.
+        one = tx.search(index, "carried the", [])
+        self.assertEqual(len(one), 1)
+        self.assertNotIn("spans_lines", one[0])
+
     def test_counts_are_reproducible(self):
         pages = [full_page(38, TEXT38, "38"),
                  tx.layout_page(39, make_page(TEXT39, numbers=set(range(10, 26))), W, H)]
