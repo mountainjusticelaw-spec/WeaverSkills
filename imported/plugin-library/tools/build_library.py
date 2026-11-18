@@ -3,6 +3,7 @@
 Usage: python3 -I build_library.py <inventory.json> <out_dir>
 Copies permissively licensed skill folders, writes INDEX.md, catalog.json, LICENSES.md.
 """
+import difflib
 import hashlib
 import json
 import os
@@ -153,9 +154,9 @@ for name in current:
 catalog = [c for c in old_catalog if c['plugin'] not in current]
 licenses = {k: v for k, v in old_licenses.items() if k not in current}
 
-# Group each plugin's skills by name. Identical copies collapse to one. Distinct variants
-# all stay, each with its own id: the variant with the most files keeps plugin:skill, the
-# others get plugin:skill#<hash6> and record which id they are a variant of.
+# One entry per plugin:skill. When a plugin carries the same skill name more than once
+# (synced twice, or a second stripped-down copy), keep the copy with the most files and
+# drop the rest; the kept entry records how many copies were dropped.
 for p in inv:
     groups = {}
     for s in p['skills']:
@@ -166,13 +167,30 @@ for p in inv:
     chosen = []
     for skill_name, variants in groups.items():
         ordered = sorted(variants.values(), key=lambda v: -v[1])
-        primary_id = f"{p['plugin']}:{skill_name}"
-        for i, (s, _) in enumerate(ordered):
-            s['id'] = primary_id if i == 0 else f"{primary_id}#{s['hash'][:6]}"
-            s['variant_of'] = None if i == 0 else primary_id
-            s['suffix'] = '' if i == 0 else '__' + s['hash'][:6]
-            chosen.append(s)
+        s = ordered[0][0]
+        s['id'] = f"{p['plugin']}:{skill_name}"
+        s['suffix'] = ''
+        s['copies_dropped'] = len(ordered) - 1
+        chosen.append(s)
     p['skills'] = chosen
+
+
+def firm_skills():
+    """Skills already in the WeaverSkills catalog (repository root two levels above OUT)."""
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(OUT)))
+    path = os.path.join(repo, 'catalog.json')
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    for e in json.load(open(path)).get('skills', []):
+        md = os.path.join(repo, e['path'], 'SKILL.md')
+        if os.path.exists(md):
+            out.setdefault(e['name'], []).append((e['path'], open(md, errors='ignore').read()))
+    return out
+
+
+FIRM = firm_skills()
+FIRM_DUPLICATE_RATIO = 0.8  # same name and at least this similar: the firm's governed copy wins
 
 for p in sorted(inv, key=lambda x: x['plugin']):
     name = p['plugin']
@@ -192,7 +210,14 @@ for p in sorted(inv, key=lambda x: x['plugin']):
         shutil.copy2(os.path.join(p['dir'], p['license_file']), os.path.join(lib, name, 'LICENSE'))
     for s in p['skills']:
         rel = (s['rel'] if s['rel'] != '.' else s['name']) + s['suffix']
-        skill_copy, not_copied = copy, None
+        skill_copy, not_copied, duplicate_of = copy, None, None
+        src_md = os.path.join(s['dir'], 'SKILL.md')
+        src_text = open(src_md, errors='ignore').read() if os.path.exists(src_md) else ''
+        for firm_path, firm_text in FIRM.get(s['name'], []):
+            if difflib.SequenceMatcher(None, firm_text, src_text).ratio() >= FIRM_DUPLICATE_RATIO:
+                duplicate_of = firm_path
+                skill_copy, not_copied = False, f'duplicate of firm skill {firm_path}'
+                break
         if skill_copy and not safe_rel(rel):
             skill_copy, not_copied = False, f'unsafe skill path {rel!r}'
         links = symlinks_in(s['dir']) if skill_copy else []
@@ -223,7 +248,8 @@ for p in sorted(inv, key=lambda x: x['plugin']):
             'has_scripts': any(f.endswith(('.py', '.sh', '.js', '.ts', '.mjs')) for f in files),
             'files': len(files),
             'omitted_files': omitted,
-            'variant_of': s['variant_of'],
+            'copies_dropped': s['copies_dropped'],
+            'duplicate_of': duplicate_of,
             'not_copied_reason': not_copied,
         })
 
@@ -241,21 +267,21 @@ json.dump(licenses, open(os.path.join(OUT, 'licenses.json'), 'w'), indent=1)
 lines = ['# Skill Library Index', '',
          f'{len(catalog)} skills from {len(licenses)} plugins. One line per skill: `id` — when to use — path.',
          'Markers: [ACTIVE] = plugin is switched on in the account (use it directly, not from here); '
-         '[INDEX-ONLY] = content not copied for license reasons (enable the plugin to use it); '
+         '[FIRM] = duplicate of a skill already in the WeaverSkills catalog (use that skill; path shown); '
+         '[INDEX-ONLY] = content not copied for license or safety reasons (enable the plugin to use it); '
          '[SCRIPTS] = folder contains executable scripts — read before running; '
-         '[PARTIAL] = a file was left out (see OMITTED.md); '
-         '[VARIANT] = a second, different copy of a same-named skill (prefer the id without #).', '']
+         '[PARTIAL] = a file was left out (see OMITTED.md).', '']
 for cat in list(CATEGORY) + ['Other']:
     rows = [c for c in catalog if c['category'] == cat]
     if not rows:
         continue
     lines += [f'## {cat} ({len(rows)})', '']
     for c in sorted(rows, key=lambda x: x['id']):
-        tags = ''.join(t for t, on in (('[ACTIVE]', c['tier1_active']), ('[INDEX-ONLY]', not c['copied']),
-                                       ('[SCRIPTS]', c['has_scripts']), ('[PARTIAL]', c.get('omitted_files')),
-                                       ('[VARIANT]', c.get('variant_of'))) if on)
+        tags = ''.join(t for t, on in (('[ACTIVE]', c['tier1_active']), ('[FIRM]', c.get('duplicate_of')),
+                                       ('[INDEX-ONLY]', not c['copied'] and not c.get('duplicate_of')),
+                                       ('[SCRIPTS]', c['has_scripts']), ('[PARTIAL]', c.get('omitted_files'))) if on)
         lines.append(f"- `{c['id']}` {tags} — {short(c['description']) or '(no description)'} — "
-                     f"{c['path'] or '—'}")
+                     f"{c['path'] or c.get('duplicate_of') or '—'}")
     lines.append('')
 open(os.path.join(OUT, 'INDEX.md'), 'w').write('\n'.join(lines))
 

@@ -71,8 +71,8 @@ If the top hit is weak, try one or two other phrasings before concluding nothing
 - **`[INDEX-ONLY]`**: the content was not copied for license reasons. Tell the owner which
   plugin to switch on (the part of the id before the colon).
 - **`[PARTIAL]`**: a file was left out. `--show` names it. Say so if the task needs it.
-- **`[VARIANT]`**: a second, different copy of a same-named skill. Use the id without `#`
-  unless it lacks something the task needs.
+- **`[FIRM]`**: the same skill is in the WeaverSkills catalog. Read and follow the firm skill at
+  the path shown (`skills/<category>/<name>/SKILL.md` in the repository), not a library copy.
 - **Close tie**: choose the better fit and say which one and why, in one sentence.
 - **Nothing fits**: say so and do the task with general ability. Don't force a poor match.
 

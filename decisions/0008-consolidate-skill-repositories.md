@@ -21,7 +21,7 @@ Earlier in the same conversation the owner approved a three-tier plan: a small a
 
 1. WeaverSkills is the single repository for the owner's skills.
 2. Content arrives under a new top-level `imported/` folder, verbatim, with each source's commit recorded in `imported/README.md`:
-   - `imported/plugin-library/`: the cold library (1,094 skills from 129 plugins after exact duplicates are merged; 1,013 copied, 81 listed only, for license reasons).
+   - `imported/plugin-library/`: the cold library (1,084 skills from 129 plugins, duplicates removed; 1,002 copied, 9 replaced by pointers to the same skill in the firm catalog, 73 listed only for license reasons).
    - `imported/repos/<repository>/`: snapshots of the three other repositories.
 3. Nothing under `imported/` is a catalogued firm skill. Bringing a package into `skills/` and `catalog.json` follows `foundation/EVALUATION.md` as usual.
 4. One new firm skill, `skills/operations/skill-library`, routes to the cold library.

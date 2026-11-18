@@ -37,11 +37,27 @@ python3 -I scripts/find.py --categories             # counts by category
 ## Markers in the index
 
 - `[ACTIVE]`: the plugin is switched on in the account. Use the live skill, not this copy.
+- `[FIRM]`: the same skill is already in the WeaverSkills catalog. The library copy was removed;
+  the entry points to the firm skill's folder.
 - `[INDEX-ONLY]`: listed but not copied, because the plugin is proprietary, customer-only, or
   shipped without a license. Switch the plugin on to use it.
 - `[SCRIPTS]`: the folder contains executable files. Read them before running.
 - `[PARTIAL]`: a file was left out. See `OMITTED.md`.
-- `[VARIANT]`: a second, different copy of a same-named skill. Prefer the id without `#`.
+
+## Duplicates
+
+The build removes duplicates two ways:
+
+1. **Within a plugin.** One entry per `plugin:skill`. When the same skill name appears more
+   than once (a plugin synced twice, or a second stripped-down copy), the copy with the most
+   files is kept and the others are dropped. `copies_dropped` records how many.
+2. **Against the firm catalog.** A library skill with the same name as a WeaverSkills skill and
+   at least 80% similar `SKILL.md` text is not copied. Its entry keeps `duplicate_of` with the
+   firm skill's path, so a search still finds it and points to the governed copy.
+
+Not removed, on purpose: skills with the same name in different plugins whose content differs
+(for example each in-house legal plugin's own `matter-workspace`, 84–96% similar, which that
+plugin's other skills rely on), and sub-skills listed under a parent skill (one copy on disk).
 
 ## Repository checks
 
@@ -76,9 +92,8 @@ python3 scripts/validate.py
 
 The build refuses a plugin name that is not a single plain path component, never writes
 outside `library/`, and does not copy a skill that contains symbolic links (it is listed with
-`not_copied_reason`). A skill name that appears more than once with different content keeps
-every variant: the one with the most files gets `plugin:skill`, the others
-`plugin:skill#<hash>` with `variant_of` set.
+`not_copied_reason`). The build exits if any catalog id repeats. Duplicates are handled as
+described above.
 
 The build merges. Plugins present in the new inventory are rebuilt. Plugins that are no longer
 synced (because they were switched off) keep their existing copies. Edit `TIER1` in

@@ -25,9 +25,9 @@ def tokens(text):
 
 
 def tags(entry):
-    return ' '.join(t for t, on in (('[ACTIVE]', entry['tier1_active']), ('[INDEX-ONLY]', not entry['copied']),
-                                     ('[SCRIPTS]', entry['has_scripts']), ('[PARTIAL]', entry.get('omitted_files')),
-                                     ('[VARIANT]', entry.get('variant_of'))) if on)
+    return ' '.join(t for t, on in (('[ACTIVE]', entry['tier1_active']), ('[FIRM]', entry.get('duplicate_of')),
+                                     ('[INDEX-ONLY]', not entry['copied'] and not entry.get('duplicate_of')),
+                                     ('[SCRIPTS]', entry['has_scripts']), ('[PARTIAL]', entry.get('omitted_files'))) if on)
 
 
 def score(entry, terms):
@@ -83,14 +83,14 @@ def main():
             return
         e = matches[0]
         print(json.dumps({k: e.get(k) for k in ('id', 'category', 'license', 'copied', 'tier1_active',
-                                                 'has_scripts', 'path', 'variant_of', 'not_copied_reason')}, indent=1))
+                                                 'has_scripts', 'path', 'duplicate_of', 'not_copied_reason')}, indent=1))
         print('TAGS:', tags(e) or '(none)')
         print('DESCRIPTION:', e['description'])
         for o in e.get('omitted_files') or []:
             print(f"OMITTED: {o['file']} ({o['reason']}). The skill may refer to it; see OMITTED.md.")
-        variants = [v['id'] for v in cat if v.get('variant_of') == e['id']]
-        if variants:
-            print('OTHER VARIANTS:', ', '.join(variants))
+        if e.get('duplicate_of'):
+            print(f"USE THE FIRM SKILL: {e['duplicate_of']}/SKILL.md in the WeaverSkills repository "
+                  "(this library copy was removed as a duplicate).")
         if e['path']:
             d = os.path.join(a.root, e['path'])
             files = sorted(os.path.relpath(os.path.join(r, f), a.root) for r, _, fs in os.walk(d) for f in fs)
@@ -110,7 +110,7 @@ def main():
     if not ranked:
         print('No matches. Try broader or different keywords.')
     for s, e in ranked:
-        print(f"{s:5.1f}  {e['id']} {tags(e)}\n       {e['description'][:200]}\n       -> {e['path'] or 'not copied'}")
+        print(f"{s:5.1f}  {e['id']} {tags(e)}\n       {e['description'][:200]}\n       -> {e['path'] or (('firm skill ' + e['duplicate_of']) if e.get('duplicate_of') else 'not copied')}")
 
 
 if __name__ == '__main__':
