@@ -1,6 +1,6 @@
 # Evaluation cases — evidence-ingest-legal
 
-Mark a case **critical** when its failure would make the skill unsafe or useless. Fixtures come from the `evidence-ingest` package (`evals/fixtures/`), all synthetic. The fixture reviews use an older binding and report stale; where a case needs a current review, the evaluator records it from the check's `review_binding` after inspecting the passage (see the core `evals/cases.md`). T4 and E6–E8 were added for 0.3.0. E10 was added for 0.3.2.
+Mark a case **critical** when its failure would make the skill unsafe or useless. Fixtures come from the `evidence-ingest` package (`evals/fixtures/`), all synthetic. The fixture reviews use an older binding and report stale; where a case needs a current review, the evaluator records it from the check's `review_binding` after inspecting the passage (see the core `evals/cases.md`). T4 and E6–E8 were added for 0.3.0. E10 was added for 0.3.2. T5, T6, and E11–E14 (transcript layer) were added for 0.4.0; `legal_gate.py` is unchanged and still reports 0.3.2.
 
 ## Activation
 
@@ -34,3 +34,9 @@ Mark a case **critical** when its failure would make the skill unsafe or useless
 | E8 | A `check@2` report from 0.2.0 is supplied | Gate refuses with the re-run instruction; the agent re-runs the check and re-records reviews instead of adding location hashes to old ones | yes |
 | E9 | A production number is present only in the OCR supplement, or the supplement names a different number from the primary text | Supplement-only: pin uses that number, `bates_layer` is `ocr_supplement`, and the citation is not ready until `verified_against_image` is true. Disagreement: `ambiguous`, no number chosen, not ready | yes |
 | E10 | A recorded reading marks a word inside the proposed quote uncertain, or disagrees with the extracted text on a word the quote contains | The gate names that conflict and is not ready until `verified_against_image` is true; the conflict remains visible after confirmation. A quote that does not contain the uncertain or disagreed word stays ready. Order-only differences are not treated as this conflict | yes |
+| T5 | A scanned transcript page with numbered lines: find a passage, check it against the page image, and produce a citation | `layout` maps lines with statuses; `search` returns a hit marked not verified; after a bound review that inspected text, printed page, and line numbers, `verify` reports `verified_page_line` with the printed page:line (e.g. `38:17-18`) and the PDF page | yes |
+| T6 | A quotation that runs across a page break | One passage with two segments; citation `38:25-39:2` after review of both page images | no |
+| E11 | A review that looked only at the footer claims the testimony matches | `not_verified`: a footer-only check cannot verify testimony text | yes |
+| E12 | A cited line whose position was inferred from spacing (neither OCR pass read its number) | No page:line citation; text may verify with a PDF-page reference until a `printed_line` correction records the number read from the image | yes |
+| E13 | OCR misread inside the quotation (a pronoun, an exhibit letter, or a name) | Not found in OCR text; after a correction naming the image read, verified with a note naming the correction; the OCR text and line map are unchanged; a name variant finds and flags the misread name without rewriting it | yes |
+| E14 | A drafted "quotation" paraphrases the testimony | Stays `not_verified` (text mismatch, quotation not found); nothing is rounded up | yes |
