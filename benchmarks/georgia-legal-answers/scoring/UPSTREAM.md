@@ -32,7 +32,7 @@ endpoint set in `JUDGE_BASE_URL`.
    `deterministic_citation.expand_marker` and both files use it.
    Regression test: `test_bracketed_code_section_is_not_a_citation`.
 
-2. Codex code review of PR #23 (2026-11-18). Ten findings, each checked against the code
+2. Codex code review of PR #23 (2026-11-18). Eleven findings, each checked against the code
    before changing it, and each covered by a regression test in `scripts/test_ga_benchmark.py`
    that fails on the upstream files and passes on these:
 
