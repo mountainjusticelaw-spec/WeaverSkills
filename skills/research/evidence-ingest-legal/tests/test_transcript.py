@@ -371,6 +371,11 @@ class VerifyTests(unittest.TestCase):
         bad = [dict(corr[0], confirmed_reading="completely")]
         with self.assertRaises(tx.TranscriptError):
             self.run_verify([p], bad)
+        # Retracting the printed-in-original entry makes the review stale.
+        gone = corr + [{"id": "TC2", "retracts": "TC1", "reviewer": "Synthetic Reviewer", "date": "2026-11-19"}]
+        r2 = self.run_verify([p], gone)["passages"][0]
+        self.assertNotEqual(r2["passage_binding_sha256"], b)
+        self.assertNotIn(r2["citation_status"], ("verified_page_line", "verified_text_pdf_page"))
 
     def test_retracted_review_leaves_passage_unreviewed(self):
         p = self.passage()
@@ -425,6 +430,40 @@ class VerifyTests(unittest.TestCase):
         p = self.passage(segments=[{"pdf_page": 38, "lines": [26, 27]}])
         r = self.run_verify([p])["passages"][0]
         self.assertTrue(any("not all mapped" in x for x in r["problems"]))
+
+    def test_reviewed_passage_with_unmapped_lines_is_not_verified(self):
+        # Line 26 does not exist on the page; a review must not produce 38:24-26.
+        p = self.passage(quotation="Then --", speaker=None, segments=[{"pdf_page": 38, "lines": [24, 26]}])
+        b = self.bound(p)
+        p["reviews"] = [review(b, observed_text="Q. Then --")]
+        r = self.run_verify([p])["passages"][0]
+        self.assertEqual(r["citation_status"], "not_verified")
+        self.assertNotIn("citation", r)
+        missing = self.passage(segments=[{"pdf_page": 38, "lines": [17, 17]}, {"pdf_page": 40, "lines": [1, 1]}])
+        b2 = self.bound(missing)
+        missing["reviews"] = [review(b2, pages=(38, 40), observed_text="A. I do not remember the blue folder.")]
+        self.assertEqual(self.run_verify([missing])["passages"][0]["citation_status"], "not_verified")
+
+    def test_segments_with_the_same_printed_page_do_not_flatten(self):
+        p39 = full_page(39, TEXT39, "38")  # footer misread: two PDF pages both print 38
+        self.lines_path.write_text(json.dumps(lines_file([self.p38, p39])))
+        p = self.passage(quotation="on page thirty-eight. A. Yes. We carried the boxes back to the station.",
+                         speaker=None, segments=[{"pdf_page": 38, "lines": [25, 25]}, {"pdf_page": 39, "lines": [1, 2]}])
+        b = self.bound(p)
+        p["reviews"] = [review(b, pages=(38, 39), observed_text=p["quotation"])]
+        r = self.run_verify([p])["passages"][0]
+        self.assertEqual(r["citation_status"], "verified_text_pdf_page")
+        self.assertTrue(any("not consecutive" in n for n in r["notes"]))
+
+    def test_render_uses_crop_box_like_the_core_ocr(self):
+        calls = []
+        real = tx.subprocess.run
+        tx.subprocess.run = lambda args, **kw: calls.append(args)
+        try:
+            tx._render(Path("x.pdf"), 1, 300, 0, 0, 10, 10, Path("stem"), "png")
+        finally:
+            tx.subprocess.run = real
+        self.assertIn("-cropbox", calls[0])
 
 
 class SearchAndCountTests(unittest.TestCase):

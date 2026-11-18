@@ -399,7 +399,7 @@ def _box_bottom(width: int, height: int, pixels: bytes) -> int | None:
 
 def _render(pdf: Path, page: int, dpi: int, x: int, y: int, w: int, h: int, stem: Path, fmt: str) -> Path:
     args = ["pdftoppm", "-r", str(dpi), "-f", str(page), "-l", str(page), "-x", str(x), "-y", str(y),
-            "-W", str(w), "-H", str(h), "-gray", "-singlefile"]
+            "-W", str(w), "-H", str(h), "-gray", "-singlefile", "-cropbox"]
     if fmt == "png":
         args.append("-png")
     subprocess.run(args + [str(pdf), str(stem)], check=True, capture_output=True, timeout=120)
@@ -670,8 +670,11 @@ def passage_binding(passage: dict, segs: list[dict]) -> str:
         "source_sha256": passage["source_sha256"],
         "quotation": passage["quotation"],
         "speaker": passage.get("speaker"),
-        "segments": [{k: s[k] for k in ("pdf_page", "lines", "printed_page", "printed_page_status",
-                                          "line_statuses", "ocr_text", "corrected_text", "corrections")}
+        "segments": [dict({k: s[k] for k in ("pdf_page", "lines", "printed_page", "printed_page_status",
+                                               "line_statuses", "ocr_text", "corrected_text", "corrections")},
+                          # Printed-in-original entries change no text; hash them only when present
+                          # so adding or retracting one makes a review stale.
+                          **({"sic": sorted(x["id"] for x in s["sic"])} if s.get("sic") else {}))
                      for s in segs],
     }))
 
@@ -744,6 +747,10 @@ def verify_passage(passage: dict, index: dict) -> dict:
     if review is None:
         res["citation_status"] = "unreviewed"
         res["blocking"] = ["no current review: inspect the page image and record a review bound to this passage"]
+        return res
+    if res["problems"]:
+        res["citation_status"] = "not_verified"
+        res["blocking"] = ["the passage does not match the line maps: " + "; ".join(res["problems"])]
         return res
     blocking = []
     for key in ("reviewer", "date", "scope", "inspected", "bound_to"):
@@ -822,15 +829,20 @@ def verify_passage(passage: dict, index: dict) -> dict:
                         reasons.append(f"PDF page {s['pdf_page']}: printed page {s[flag]['kept_value']} conflicts with "
                                        f"the page sequence (expected {s[flag]['expected']}); record a printed_page "
                                        f"correction from the image")
+        for a, b in zip(segs, segs[1:]):
+            if b["pdf_page"] != a["pdf_page"] + 1 or not (isinstance(a["printed_page"], int)
+                                                         and b["printed_page"] == a["printed_page"] + 1):
+                reasons.append(f"PDF pages {a['pdf_page']} and {b['pdf_page']}: printed pages "
+                               f"{a['printed_page']} and {b['printed_page']} are not consecutive")
         if inspected.get("line_numbers") != "match":
             reasons.append("line numbers not inspected on the image")
         if inspected.get("printed_page") != "match":
             reasons.append("printed page not inspected on the image")
     if grid_segs and not reasons and len(grid_segs) == len(segs):
         first, last = segs[0], segs[-1]
-        if first["printed_page"] == last["printed_page"] and first["lines"][0] == last["lines"][1]:
+        if len(segs) == 1 and first["lines"][0] == last["lines"][1]:
             cite = f"{first['printed_page']}:{first['lines'][0]}"
-        elif first["printed_page"] == last["printed_page"]:
+        elif len(segs) == 1:
             cite = f"{first['printed_page']}:{first['lines'][0]}-{last['lines'][1]}"
         else:
             cite = f"{first['printed_page']}:{first['lines'][0]}-{last['printed_page']}:{last['lines'][1]}"

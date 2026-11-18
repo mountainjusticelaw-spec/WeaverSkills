@@ -55,7 +55,7 @@ Per line: `row` (order on the page), `line` (printed line number or `null`), `li
 ```
 
 - `segments` lists each PDF page the passage covers in order, with an inclusive printed line range; omit `lines` for a page without a line grid (cited by PDF page).
-- A review is current when it is the last review not retracted and `bound_to` equals the passage's `passage_binding_sha256`. The binding covers the source, quotation, speaker, and for each segment the PDF page, line range, printed page and its status, line statuses, OCR text, corrected text, and applied correction IDs. Any change to these makes the review stale.
+- A review is current when it is the last review not retracted and `bound_to` equals the passage's `passage_binding_sha256`. The binding covers the source, quotation, speaker, and for each segment the PDF page, line range, printed page and its status, line statuses, OCR text, corrected text, applied correction IDs, and any printed-in-original entries. Any change to these makes the review stale. A passage whose lines are not all in the line map, or whose segments' printed pages are not consecutive, is never given a page:line citation.
 - `scope`: `rows` (the cited rows with their margin numbers), `full_page`, `region` (another named area), or `footer_only` (the footer alone; never verifies text).
 - `inspected`: each of `text`, `speaker`, `printed_page`, `line_numbers` is `match`, `mismatch`, or `not_inspected`. Missing means `not_inspected`.
 - A review with `retracts: "<review id>"` withdraws that review.
