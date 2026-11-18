@@ -14,8 +14,8 @@ Changes); `judge_prompt.md` and `LICENSE` are unchanged:
 
 | File | SHA-256 (current) | SHA-256 (upstream) |
 |---|---|---|
-| `score.py` | `ce6c50e70ff1d2bf7948b47d82df03e5ed3b4def2ef43139c76e23f224db25dc` | `643aceeba2ca96e066171d4f50d7847ea74d9907773d7fbc03664916d9f44cf9` |
-| `deterministic_citation.py` | `860efdcaea6a4cd256c2c88012ea107281250989ec97506923507961d60d2e78` | `f9ef751e125a2e18e0322d608cedb384ecaf91caccc0e41b3ad51ceb42d858a4` |
+| `score.py` | `e4f06d355514e918e3e1d2b9d2a1056ea06d2dbe1dd37a3293396882ea20e084` | `643aceeba2ca96e066171d4f50d7847ea74d9907773d7fbc03664916d9f44cf9` |
+| `deterministic_citation.py` | `e34a3d7fda30817b4695f0dc9fd5999003863da48633ff2d8cf642e4c0baf81d` | `f9ef751e125a2e18e0322d608cedb384ecaf91caccc0e41b3ad51ceb42d858a4` |
 | `judge_prompt.md` | `1c9a41d1960d4997334d4a062e405b3c7ea90e6521b983ea089c51c9599135eb` | same |
 
 What was read before copying: `score.py` and `deterministic_citation.py` in full. Both use only
@@ -54,6 +54,11 @@ endpoint set in `JUDGE_BASE_URL`.
    Sentence windows contain fewer words, so a borderline citation can now fall below the
    floor. That errs toward marking a citation unsupported. Recalibrate once real answers
    have been scored and an attorney has reviewed the results.
+
+3. Cursor Bugbot on PR #23 at `8bbaec1` (2026-11-18): grouped markers written with spaces,
+   "[1, 2]" or "[1 - 3]", or with an en dash, "[2–3]", were still ignored. Both patterns now
+   allow spaces, and `expand_marker` strips them; "[9 - 11 - 41]" is still not a marker.
+   Regression test: `test_spaced_grouped_markers_are_scored`.
 
 To update from upstream, copy the new files, re-apply or drop each change above, record the new
 revision and hashes here, and rerun `scripts/test_ga_benchmark.py`.

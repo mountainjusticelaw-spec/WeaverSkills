@@ -119,6 +119,13 @@ class GeorgiaBenchmarkTests(unittest.TestCase):
         self.assertEqual((rep.total_markers, rep.out_of_range), (2, 1))
         self.assertLess(rep.support_rate, 1.0)
 
+    def test_spaced_grouped_markers_are_scored(self):
+        # Cursor Bugbot, PR #23 at 8bbaec1: "[1, 2]" and "[1 - 3]" were invisible.
+        scorer, dc = load_scorer(), load_citation_module()
+        self.assertEqual(scorer.citation_numbers("Claim [1, 2] and [1 - 3] and [2\u20133]."), [1, 2, 1, 2, 3, 2, 3])
+        self.assertEqual(scorer.citation_numbers("[9 - 11 - 41]"), [])
+        self.assertEqual(dc.score_citations("Dismissal before the sixtieth day [1, 2].", self.SRC).total_markers, 2)
+
     def test_support_does_not_borrow_a_neighbouring_sentence(self):
         dc = load_citation_module()
         text = ("Dismissal is allowed before the sixtieth day following the answer. "

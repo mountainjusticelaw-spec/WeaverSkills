@@ -38,7 +38,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-_CITE = re.compile(r"\[(\d+(?:[-,]\d+)*)\]")
+_CITE = re.compile(r"\[\s*(\d+(?:\s*[-,–]\s*\d+)*)\s*\]")
 _SENT_END = re.compile(r"[.!?](?=\s)|\n")
 _ABBREV = frozenset(
     "o.c.g.a ga app ct v u.s s.e s.e.2d s.e.3d no sec ann stat id cf e.g i.e inc corp co jr sr "
@@ -50,8 +50,8 @@ def expand_marker(group: str) -> list[int]:
     """Numbers named by one bracket group: "1", "1,2", "1-3". Anything else (a
     bracketed code section such as "9-11-41") is not a citation marker."""
     nums: list[int] = []
-    for part in group.split(","):
-        pieces = part.split("-")
+    for part in group.replace("\u2013", "-").split(","):
+        pieces = [p.strip() for p in part.split("-")]
         if len(pieces) == 1 and pieces[0].isdigit():
             nums.append(int(pieces[0]))
         elif len(pieces) == 2 and all(p.isdigit() for p in pieces):

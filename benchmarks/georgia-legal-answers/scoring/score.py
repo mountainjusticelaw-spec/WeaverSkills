@@ -62,7 +62,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from deterministic_citation import expand_marker, score_citations  # noqa: E402
 
-_CITE = re.compile(r"\[(\d+(?:[-,]\d+)*)\]")
+_CITE = re.compile(r"\[\s*(\d+(?:\s*[-,–]\s*\d+)*)\s*\]")
 _AUTH_NUM = re.compile(r"\d+[A-Za-z]*(?:[.\-]\d+)*(?:\([a-z0-9]+\))*")
 _CASE_STOP = {
     "united", "states", "inc", "inc.", "co", "co.", "corp", "corp.", "company",
