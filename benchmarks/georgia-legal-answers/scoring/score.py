@@ -71,11 +71,14 @@ def citation_numbers(text):
     nums = []
     for grp in _CITE.findall(text or ""):
         for part in grp.split(","):
-            if "-" in part:
-                lo, hi = part.split("-", 1)
-                nums.extend(range(int(lo), int(hi) + 1))
-            else:
-                nums.append(int(part))
+            # Local change (WeaverSkills): a bracketed Georgia Code section such as
+            # "[9-11-41]" is not a citation marker. Only "N" or a two-number range
+            # "N-M" counts; anything else is skipped instead of crashing the run.
+            pieces = part.split("-")
+            if len(pieces) == 1 and pieces[0].isdigit():
+                nums.append(int(pieces[0]))
+            elif len(pieces) == 2 and all(p.isdigit() for p in pieces):
+                nums.extend(range(int(pieces[0]), int(pieces[1]) + 1))
     return nums
 
 

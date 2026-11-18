@@ -74,6 +74,16 @@ class GeorgiaBenchmarkTests(unittest.TestCase):
                 digest = hashlib.sha256((SCORING / name).read_bytes()).hexdigest()
                 self.assertIn(digest, record, f"{name} changed without updating UPSTREAM.md")
 
+    def test_bracketed_code_section_is_not_a_citation(self):
+        scorer = load_scorer()
+        self.assertEqual(scorer.citation_numbers("Under [9-11-41] the window closes [1]."), [1])
+        self.assertEqual(scorer.citation_numbers("See [9-11-41(a)] and [2]."), [2])
+        self.assertEqual(scorer.citation_numbers("[1-3] and [2,4]"), [1, 2, 3, 2, 4])
+        item = {r["id"]: r for r in load(GOLDEN)}["ga_voluntary_dismissal_window"]
+        result = scorer.score_deterministic(item, "O.C.G.A. [9-11-41] sets a 60 day window after the answer [1].",
+                                            [{"title": "O.C.G.A. § 9-11-41", "text": "sixtieth day following the answer"}])
+        self.assertEqual(result["citations_out_of_range"], 0)
+
     def test_scorer_passes_grounded_sample_and_flags_stale_one(self):
         scorer = load_scorer()
         golden = {r["id"]: r for r in load(GOLDEN)}
