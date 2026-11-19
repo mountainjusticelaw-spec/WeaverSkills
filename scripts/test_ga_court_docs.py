@@ -133,6 +133,14 @@ class GeorgiaCalendarTests(unittest.TestCase):
         # Seven years from Tue Jun 15, 2021 is Thu Jun 15, 2028 (a court day).
         self.assertEqual(self.rule(D(2021, 6, 15), "judgment-dormancy"), D(2028, 6, 15))
 
+    def test_discovery_period_counts_six_calendar_months(self):
+        # Six months from Mon Mar 1, 2027 is Wed Sep 1, 2027; 180 days was Sat Aug 28.
+        self.assertEqual(self.rule(D(2027, 3, 1), "discovery-period"), D(2027, 9, 1))
+        # From Mon Aug 31, 2026 the sixth month has 28 days: Sun Feb 28, 2027 -> Mon Mar 1.
+        self.assertEqual(self.rule(D(2026, 8, 31), "discovery-period"), D(2027, 3, 1))
+        # Across a leap year: Tue Aug 31, 2027 -> Tue Feb 29, 2028.
+        self.assertEqual(self.rule(D(2027, 8, 31), "discovery-period"), D(2028, 2, 29))
+
     def test_leap_day_start_counts_to_march_first_and_warns(self):
         # Feb 29, 2024 + 1 year -> Mar 1, 2025 (a Saturday) -> Mon Mar 3, 2025.
         self.assertEqual(self.rule(D(2024, 2, 29), "sol-fdcpa"), D(2025, 3, 3))

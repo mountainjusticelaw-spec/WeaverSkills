@@ -78,7 +78,8 @@ WEEK_HOLIDAYS = [
 
 
 # Named rules: (days, mode, description, authority)
-# Year-based rules are listed in YEAR_RULES and computed in calendar years
+# Year-based rules are listed in YEAR_RULES and computed in calendar years;
+# month-based rules are listed in MONTH_RULES and computed in calendar months
 # (WeaverSkills adaptation; see CHANGES.md). Their day counts below are kept
 # only as upstream recorded them and are not used for computation. Always
 # check tolling or revival (O.C.G.A. §§ 9-3-110, 9-3-112) before relying on
@@ -311,6 +312,11 @@ YEAR_RULES = {
     "sol-fcra-discovery": 2, "sol-tila": 1,
 }
 
+# Rules whose period is stated in months (WeaverSkills adaptation): counted to
+# the same day of the later month; when that month is shorter, to its last
+# day; then rolled forward off a weekend or holiday.
+MONTH_RULES = {"discovery-period": 6}
+
 LEAP_DAY_NOTE = ("  NOTE: the period starts on February 29; it was counted to March 1. "
                  "Verify the correct anniversary before relying on it.")
 
@@ -326,11 +332,25 @@ def add_years(start: datetime.date, years: int) -> datetime.date:
     return end
 
 
+def add_months(start: datetime.date, months: int) -> datetime.date:
+    """Same day `months` later (last day of a shorter month), rolled forward off a non-court day."""
+    y, m = divmod(start.month - 1 + months, 12)
+    year, month = start.year + y, m + 1
+    nxt = datetime.date(year + (month == 12), month % 12 + 1, 1)
+    end = min(start.day, (nxt - datetime.timedelta(days=1)).day)
+    end = datetime.date(year, month, end)
+    while not is_court_day(end):
+        end += datetime.timedelta(days=1)
+    return end
+
+
 def compute_rule(start: datetime.date, key: str, mail: bool = False):
     """Deadline for a named rule. Returns (deadline, applied_mail_bool)."""
     days, mode, _desc, _auth = RULES[key]
     if key in YEAR_RULES:
         return add_years(start, YEAR_RULES[key]), False
+    if key in MONTH_RULES:
+        return add_months(start, MONTH_RULES[key]), False
     return compute_with_service(start, days, mode, mail)
 
 
@@ -471,6 +491,8 @@ def list_rules():
         print(f"    {desc}")
         if key in YEAR_RULES:
             print(f"    +{YEAR_RULES[key]} calendar year(s)")
+        elif key in MONTH_RULES:
+            print(f"    +{MONTH_RULES[key]} calendar month(s)")
         else:
             print(f"    {direction} {mode} days")
         print(f"    {auth}")
@@ -542,6 +564,9 @@ def main():
         if args.rule in YEAR_RULES:
             years = YEAR_RULES[args.rule]
             span = f"  {years} calendar year{'s' if years != 1 else ''} after"
+        elif args.rule in MONTH_RULES:
+            months = MONTH_RULES[args.rule]
+            span = f"  {months} calendar month{'s' if months != 1 else ''} after"
         print(format_result(start, days, mode, deadline, desc, auth, span))
         if applied:
             print(mail_note)

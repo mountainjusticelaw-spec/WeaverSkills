@@ -177,7 +177,8 @@ Key qualitative points the day counts encode:
 Year-based periods (limitations, dormancy, revival, set-aside) are counted in calendar
 years to the anniversary date, then rolled forward off a weekend or § 1-4-1 holiday; a
 February 29 start is counted to March 1 and flagged for verification. Always check
-tolling and revival.
+tolling and revival. The default discovery period (USCR 5) is counted in calendar months the same way: to the same
+day six months later, or the last day of a shorter month.
 
 | Claim type | SOL | Authority | Rule key |
 |---|---|---|---|
