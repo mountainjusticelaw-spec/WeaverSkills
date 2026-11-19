@@ -1,0 +1,81 @@
+---
+name: ga-domestic-relations
+description: Attorney-supervised Georgia domestic relations workbench - divorce, alimony, equitable division, custody and parenting plans, child support (including the guideline changes effective January 1, 2026), legitimation, modification, contempt and family violence protective orders. Five sub-skills - deadlines (residency, answer, financial affidavit, uncontested decree timing, family violence hearing, support-modification bar, discretionary and direct appeals), intake and conflicts with a safety screen, case workbench, client updates, and authority checks. Use for any Georgia family-law matter. Every date is PROPOSED until an attorney confirms it.
+---
+
+# GA Domestic Relations
+
+## Purpose
+
+Help a Georgia lawyer handle family-law matters: compute every deadline with the arithmetic shown, screen for safety and conflicts at intake, build the financial and parenting case, keep the client informed without putting them at risk, and cite only checked authority. The attorney decides strategy, signs everything and approves anything that leaves the firm.
+
+## When to use
+
+- Divorce (contested or uncontested), separate maintenance, alimony, equitable division, annulment.
+- Custody, parenting plans, child support (initial, modification, enforcement), legitimation and paternity.
+- Contempt, modification, domestication of foreign orders.
+- Family violence petitions and protective orders (petitioner or respondent).
+- A domestic petition, rule nisi, temporary order, financial affidavit, child support worksheet, parenting plan, settlement agreement or final decree arrives and someone asks what is due.
+
+## When not to use
+
+- Adoption, juvenile dependency or delinquency, and guardianship of a minor's estate: flag for the attorney; not covered.
+- Probate of a deceased spouse's estate or year's support: use `ga-estates-trusts`.
+- Title disputes about marital real property after the decree (for example quiet title): use `ga-real-property`.
+- Criminal family-violence charges: use the firm's Georgia criminal skills.
+
+## Inputs required
+
+- Court and county; case number; judge; whether the circuit has a domestic standing order or mandatory parenting seminar or mediation.
+- Each spouse's residence history (six-month residency); date of separation; children's names (initials in shared notes), ages and residences.
+- Service date and method; answer date; temporary hearing and mediation dates.
+- Income, asset and debt information for the financial affidavit and child support worksheet.
+- Any safety concern, protective order or criminal case.
+- The firm's holiday list for day-count rolls.
+
+If an input is missing or two sources conflict, list it under MISSING / CONFLICTING and do not compute anything that depends on it.
+
+## Sub-skills
+
+| # | Sub-skill | Reference |
+|---|---|---|
+| 1 | Deadlines | [references/deadlines.md](references/deadlines.md) |
+| 2 | Intake and conflicts (with safety screen) | [references/intake-conflicts.md](references/intake-conflicts.md) |
+| 3 | Case workbench | [references/workbench.md](references/workbench.md) |
+| 4 | Client updates | [references/client-updates.md](references/client-updates.md) |
+| 5 | Authority checks | [references/authority-checks.md](references/authority-checks.md) |
+
+## Method
+
+1. **Safety first.** At intake and whenever a new fact suggests risk, run the safety screen in sub-skill 2 before anything else, and route communications accordingly.
+2. **Bind to the matter** and gather inputs with their sources.
+3. **Deadlines.** Compute under rule 0 of references/deadlines.md; show raw and rolled dates; carry each rule's verification label. A standing order, rule nisi or scheduling order that sets a date controls; report both.
+4. **Appeal procedure is a judgment call.** Divorce, alimony and most domestic orders need a discretionary application; a child custody case (not a divorce with custody issues) may be directly appealable. State the procedure each date assumes and flag it for the attorney.
+5. **Check authority** before anything is filed or sent (sub-skill 5).
+6. **Send, file and calendar only on instruction** of the attorney for that item.
+
+## Output
+
+Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPED, SAFETY FLAGS and ATTORNEY QUESTIONS. Other sub-skills use the format their reference names.
+
+## Quality bar
+
+- A safety concern is surfaced before any other output.
+- Every deadline names its rule, label, trigger date and source; nothing is marked final.
+- Child support work states which guideline version applies (before or after January 1, 2026) and shows the worksheet inputs.
+- Appeal dates name the procedure assumed (discretionary application or direct appeal).
+- No contingent fee is proposed for securing a divorce or for the amount of alimony, support or property division.
+- Nothing leaves the firm without the attorney's approval of that item.
+
+## Known limitations
+
+- Rule text was checked against public sources on 2026-11-19; some rules are labeled not re-verified. Re-verify after each legislative session.
+- Circuit standing orders (automatic restraints, parenting seminars, mediation) vary by circuit and are not computed; the skill asks for them.
+- The child support worksheet must be run in the Georgia Child Support Calculator; the skill prepares inputs and checks results, it does not replace the calculator.
+- Juvenile court, adoption and international custody (Hague) matters are out of scope.
+- Not evaluated: structurally checked only.
+
+## Platform notes
+
+- **Claude with the Clio connector:** read dates from the matter and documents; write calendar entries only after approval.
+- **Clio Work (Vincent):** paste the parent and each reference as sub-skills; check its arithmetic before relying on it.
