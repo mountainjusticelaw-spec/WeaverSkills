@@ -635,16 +635,27 @@ def search(index: dict, query: str, variants: list[dict]) -> list[dict]:
             one = views([ln])
             matched = sorted({n for n, t in one.items() for q in terms if q in t})
             span = [(page, pg, ln)]
+            view_text = one
+            # Continue onto the next row, and also onto the next numbered row
+            # of a page with a line grid, skipping headers, covers and
+            # inserted exhibits between two transcript pages.
+            nexts = []
             if not matched and i + 1 < len(rows):
-                nxt = rows[i + 1]
+                nexts.append(rows[i + 1])
+                for cand in rows[i + 1:]:
+                    if cand[2]["line"] is not None and cand[1]["grid"]:
+                        if cand is not rows[i + 1]:
+                            nexts.append(cand)
+                        break
+            for nxt in nexts:
                 two = views([ln, nxt[2]])
                 nxt_one = views([nxt[2]])
                 matched = sorted({n for n, t in two.items() for q in terms
                                   if q in t and q not in nxt_one[n]})
-                span.append(nxt)
-                view_text = two
-            else:
-                view_text = one
+                if matched:
+                    span.append(nxt)
+                    view_text = two
+                    break
             if not matched:
                 continue
             lines = [_hit_line(source, p, g, l) for p, g, l in span]
@@ -728,6 +739,7 @@ def verify_passage(passage: dict, index: dict) -> dict:
             entry["ocr_text"] = _join([ln["ocr_text"] for ln in pg["lines"]])
             entry["corrected_text"] = _join([ln["corrected_text"] for ln in pg["lines"]])
             entry["corrections"] = sorted({c for ln in pg["lines"] for c in ln["applied"]})
+            entry["sic"] = [s for ln in pg["lines"] for s in ln["sic"]]
         segs.append(entry)
     res["segments"] = segs
     binding = passage_binding(passage, segs)

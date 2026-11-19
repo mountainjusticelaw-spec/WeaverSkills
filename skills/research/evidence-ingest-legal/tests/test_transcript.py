@@ -390,6 +390,17 @@ class VerifyTests(unittest.TestCase):
         self.assertNotEqual(r2["passage_binding_sha256"], b)
         self.assertNotIn(r2["citation_status"], ("verified_page_line", "verified_text_pdf_page"))
 
+    def test_printed_in_original_on_an_exhibit_page_binds_the_review(self):
+        ex = tx.layout_page(39, [{"id": "w1", "text": "EXHIBTI", "box_px": [900, 300, 1100, 340]}], W, H)
+        self.lines_path.write_text(json.dumps(lines_file([self.p38, ex])))
+        row = ex["lines"][0]["row"]
+        p = self.passage(quotation="EXHIBTI", speaker=None, segments=[{"pdf_page": 39}])
+        before = self.bound(p)
+        corr = [{"id": "TC1", "source_sha256": SRC, "pdf_page": 39, "row": row, "field": "text",
+                 "ocr_reading": "EXHIBTI", "confirmed_reading": "EXHIBTI", "kind": "printed_in_original",
+                 "reviewer": "Synthetic Reviewer", "date": "2026-11-19", "image_sha256": "b" * 64}]
+        self.assertNotEqual(self.bound(p, corr), before)
+
     def test_retracted_review_leaves_passage_unreviewed(self):
         p = self.passage()
         b = self.bound(p)
@@ -518,6 +529,14 @@ class SearchAndCountTests(unittest.TestCase):
         one = tx.search(index, "carried the", [])
         self.assertEqual(len(one), 1)
         self.assertNotIn("spans_lines", one[0])
+
+    def test_search_skips_an_inserted_exhibit_page_and_headers(self):
+        ex = tx.layout_page(39, [{"id": "w1", "text": "EXHIBIT", "box_px": [900, 300, 1100, 340]}], W, H)
+        pages = [full_page(38, TEXT38, "38"), ex, full_page(40, TEXT39, "39")]
+        index = tx.build_index([lines_file(pages)], {"active": {}, "problems": []})
+        hits = tx.search(index, "on page thirty-eight. A. Yes. We carried", [])
+        self.assertEqual(len(hits), 1, hits)
+        self.assertEqual([l["pdf_page"] for l in hits[0]["spans_lines"]], [38, 40])
 
     def test_counts_are_reproducible(self):
         pages = [full_page(38, TEXT38, "38"),
