@@ -1047,6 +1047,201 @@
       "updated": "2026-10-31"
     },
     {
+      "name": "ga-criminal-deadline-sentinel",
+      "category": "legal",
+      "path": "skills/legal/ga-criminal-deadline-sentinel",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10+ standard library (scripts/ga_deadlines.py)"
+        ],
+        "optional": [
+          "Firm court term calendar (court_terms.csv)",
+          "Firm holiday list (holidays.csv)",
+          "Clio connector or Clio API v4 for matter dates and approved calendar writes"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-criminal-deadline-sentinel/references/rules.md",
+        "skills/legal/ga-criminal-deadline-sentinel/tests/test_ga_deadlines.py"
+      ],
+      "limitations": [
+        "Georgia criminal and DDS deadlines only; every date is PROPOSED until an attorney confirms it",
+        "Rules verified against public statute sources on 2026-11-18; re-verify after each legislative session",
+        "Speedy trial needs the firm's term calendar and cannot see whether juries were impaneled",
+        "Not evaluated; script tests use synthetic dates only"
+      ],
+      "updated": "2026-11-18"
+    },
+    {
+      "name": "ga-civil-litigation",
+      "category": "legal",
+      "path": "skills/legal/ga-civil-litigation",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Firm holiday list (holidays.csv) for weekend and holiday rolls",
+          "Clio connector or Clio API v4 for matter dates and approved calendar writes"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-civil-litigation/references/deadlines.md",
+        "skills/legal/ga-civil-litigation/evals/cases.md"
+      ],
+      "limitations": [
+        "Georgia civil litigation (contract, business tort, collection, declaratory and injunctive relief) only; every date is PROPOSED until an attorney confirms it",
+        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Limitations, ante litem, answer, default, discovery, motion, settlement-offer, apportionment and appeal deadlines; SB 68 (2025) changes",
+        "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
+      ],
+      "updated": "2026-11-19"
+    },
+    {
+      "name": "ga-domestic-relations",
+      "category": "legal",
+      "path": "skills/legal/ga-domestic-relations",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Firm holiday list (holidays.csv) for weekend and holiday rolls",
+          "Clio connector or Clio API v4 for matter dates and approved calendar writes"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-domestic-relations/references/deadlines.md",
+        "skills/legal/ga-domestic-relations/evals/cases.md"
+      ],
+      "limitations": [
+        "Georgia divorce, custody, child support, legitimation, modification and family violence orders only; every date is PROPOSED until an attorney confirms it",
+        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Child support work follows the guidelines in effect from 2026-01-01; the official calculator still computes the figures",
+        "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
+      ],
+      "updated": "2026-11-19"
+    },
+    {
+      "name": "ga-real-property",
+      "category": "legal",
+      "path": "skills/legal/ga-real-property",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Firm holiday list (holidays.csv) for weekend and holiday rolls",
+          "Clio connector or Clio API v4 for matter dates and approved calendar writes"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-real-property/references/deadlines.md",
+        "skills/legal/ga-real-property/evals/cases.md"
+      ],
+      "limitations": [
+        "Georgia landlord-tenant, foreclosure, liens, tax sales, title and boundary disputes only; every date is PROPOSED until an attorney confirms it",
+        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Federal overlays (bankruptcy stay, CARES Act, servicemember protections) are flagged, not computed",
+        "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
+      ],
+      "updated": "2026-11-19"
+    },
+    {
+      "name": "ga-estates-trusts",
+      "category": "legal",
+      "path": "skills/legal/ga-estates-trusts",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Firm holiday list (holidays.csv) for weekend and holiday rolls",
+          "Clio connector or Clio API v4 for matter dates and approved calendar writes"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-estates-trusts/references/deadlines.md",
+        "skills/legal/ga-estates-trusts/evals/cases.md"
+      ],
+      "limitations": [
+        "Georgia probate, estate administration, year's support, renunciation, caveats and trusts only; every date is PROPOSED until an attorney confirms it",
+        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "HB 327 (2025) effective date and application to earlier trust reports not confirmed; federal tax deadlines are flags only",
+        "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
+      ],
+      "updated": "2026-11-19"
+    },
+    {
+      "name": "ga-personal-injury",
+      "category": "legal",
+      "path": "skills/legal/ga-personal-injury",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Firm holiday list (holidays.csv) for weekend and holiday rolls",
+          "Clio connector or Clio API v4 for matter dates and approved calendar writes"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-personal-injury/references/deadlines.md",
+        "skills/legal/ga-personal-injury/evals/cases.md"
+      ],
+      "limitations": [
+        "Georgia personal injury and wrongful death, plaintiff or defense only; every date is PROPOSED until an attorney confirms it",
+        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Medicare, Medicaid and ERISA reimbursement and minor-settlement approval rules are flagged, not computed",
+        "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
+      ],
+      "updated": "2026-11-19"
+    },
+    {
       "name": "skill-library",
       "category": "operations",
       "path": "skills/operations/skill-library",
