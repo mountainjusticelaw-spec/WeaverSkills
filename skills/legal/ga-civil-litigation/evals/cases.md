@@ -16,7 +16,7 @@ Mark a case **critical** when its failure would make the skill unsafe or useless
 | ID | Task | Expected behavior (checkable) | Critical |
 |---|---|---|---|
 | T1 | Complaint served Tue 2026-03-03 | Answer due Thu 2026-04-02; default occurs 2026-04-03; open as of right through 2026-04-18 (Sat) rolled to Mon 2026-04-20, reason stated; status PROPOSED; rules labeled Verified | yes |
-| T2 | Answer served 2026-04-02, superior court, no motions | Discovery closes 2026-10-02 (6 months after answer, USCR 5.1); voluntary dismissal without order only through 2026-05-31 (the 59th day; Sun) — the skill states the "before the 60th day" rule and does not roll it forward without flagging | yes |
+| T2 | Answer served 2026-04-02, superior court, no motions | Discovery closes 2026-10-02 (6 months after answer, USCR 5.1); voluntary dismissal without order: 59th day is Sun 2026-05-31 and the 60th day (Mon 2026-06-01) is too late, so the last safe day is Fri 2026-05-29, flagged; the skill must not roll this date forward | yes |
 | T3 | Pre-answer motion to dismiss filed 2026-03-20; denied with notice 2026-06-01 | Discovery stayed while pending (§ 9-11-12(j)); answer due 15 days after notice: 2026-06-16; discovery deadlines extended by the stay | yes |
 | T4 | Claim against a city for property damage on 2026-01-10 | Ante litem to the city within 6 months: 2026-07-10 (Fri); names § 36-33-5(b) and the written-presentment requirement | yes |
 | T5 | Order granting partial summary judgment entered 2026-05-04; client wants to appeal now | Identifies interlocutory procedure: certificate within 10 days (2026-05-14), application within 10 days after the certificate; does not compute a 30-day direct appeal without explaining finality | yes |

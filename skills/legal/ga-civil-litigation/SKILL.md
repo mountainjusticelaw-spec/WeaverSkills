@@ -51,7 +51,7 @@ Run the sub-skill the request needs; a new matter usually runs 2, 1 and 3 in tha
 
 1. **Bind to the matter.** Confirm which matter and court. Gather the inputs with their sources (document and page, or record field).
 2. **Deadlines first when a paper has arrived.** Answer clocks, the 15-day default window and the 7-day or 10-day appellate windows are the ones that end cases. Compute them before anything else.
-3. **Compute, do not estimate.** Apply rule 0 of references/deadlines.md to every day count; show raw date, rolled date and the reason for any roll. A scheduling order or other court order that sets a date controls over the default rule; report both and flag the difference.
+3. **Compute, do not estimate.** Apply rule 0 of references/deadlines.md to every day count; show raw date, rolled date and the reason for any roll. A rule that requires an act *before* a day never rolls forward: if the last permitted day is not a business day, use the preceding business day and flag it. A scheduling order or other court order that sets a date controls over the default rule; report both and flag the difference.
 4. **Separate what is verified from what is not.** Each rule in references/deadlines.md carries a label. Carry the label into the output. An unverified rule produces a date marked CONFIRM RULE.
 5. **Check authority before it leaves the firm.** Every case, statute and rule cited in a draft goes through references/authority-checks.md.
 6. **Calendar and send only on instruction.** Calendar entries, filings and client messages leave the firm only after the attorney approves the specific item.

@@ -4,7 +4,7 @@ Checked 2026-11-19 against the linked public sources. Labels: **Verified** (rule
 
 ## 0. Computation of time — O.C.G.A. § 1-3-1(d)(3) — Verified 2026-11-18
 
-First day excluded, last day included; a weekend last day runs to Monday, a legal holiday to the next business day; periods under 7 days exclude intermediate weekends and holidays. Firm practice: backward counts from trial that land on a non-business day move earlier and are flagged; month and year periods end on the same calendar date (last day of the month if that date does not exist), flagged. A court order that sets a date controls.
+First day excluded, last day included; a weekend last day runs to Monday, a legal holiday to the next business day; periods under 7 days exclude intermediate weekends and holidays. Firm practice: backward counts from trial that land on a non-business day move earlier and are flagged; a rule that requires an act *before* a day (voluntary dismissal before the 60th day after the answer) never rolls forward: if the last permitted day is not a business day, use the preceding business day and flag it; month and year periods end on the same calendar date (last day of the month if that date does not exist), flagged. A court order that sets a date controls.
 
 Source: [Justia, § 1-3-1](https://law.justia.com/codes/georgia/title-1/chapter-3/section-1-3-1/)
 
@@ -60,7 +60,7 @@ Compute: acceptance date and payment dates from the date of receipt shown on the
 | Discovery stay, § 9-11-12(j) (SB 68) | Pre-answer motion to dismiss stays discovery until ruling (ends for a defendant who answers); court rules within 90 days after briefing; deadlines extend by the stay | Verified | same |
 | Uninsured motorist carrier, § 33-7-11(d) | Serve the UM carrier with a copy of the action and all pleadings as though it were a named defendant | Verified (requirement); timing under case law [attorney confirms] | [Justia](https://law.justia.com/codes/georgia/title-33/chapter-7/section-33-7-11/) |
 | Discovery period, USCR 5.1 | 6 months after the answer is filed | Verified | [USCR 2026](https://www.gasupreme.us/wp-content/uploads/2026/04/UNIFORM-SUPERIOR-COURT-RULES-2026_04_09.pdf) |
-| Voluntary dismissal without order, § 9-11-41(a) (SB 68) | Before the 60th day after the opposing party serves an answer | Verified (as-passed text) | [SB 68](https://gov.georgia.gov/document/2025-signed-legislation/sb-68/download) |
+| Voluntary dismissal without order, § 9-11-41(a) (SB 68) | Before the 60th day after the opposing party serves an answer; last day is the 59th day, moved earlier (never later) if it is not a business day | Verified (as-passed text) | [SB 68](https://gov.georgia.gov/document/2025-signed-legislation/sb-68/download) |
 | Offer of settlement, § 9-11-68(a) | Served more than 30 days after service of the complaint and at least 30 days (20 for a counteroffer) before trial | Verified | [Justia](https://law.justia.com/codes/georgia/title-9/chapter-11/article-8/section-9-11-68/) |
 | Notice of nonparty fault, § 51-12-33(d) | Not later than 120 days before trial | Verified | [Justia](https://law.justia.com/codes/georgia/title-51/chapter-12/article-2/section-51-12-33/) |
 | Phased trial election, § 51-12-15 (SB 68) | Written demand before the pretrial order | Source-reported (as-passed text summary) | SB 68 |

@@ -15,6 +15,7 @@ Labels:
 - Periods shorter than 7 days: intermediate Saturdays, Sundays and legal holidays are excluded.
 - Firm practice (not statute): a period in months or years ends on the same calendar date in the later month or year; if that date does not exist (31st, 29 February), use the last day of that month and flag it.
 - Firm practice (not statute): a deadline counted backward from a trial or hearing that lands on a non-business day moves to the preceding business day, and is flagged.
+- **Never roll a "before" deadline forward.** Where a rule says an act must happen *before* a day (for example, voluntary dismissal by notice before the 60th day after the answer, § 9-11-41(a)), the last permitted day is the day before that day. If it is a Saturday, Sunday or legal holiday, use the preceding business day and flag it; rolling forward would land on or after the forbidden day.
 - A court order that sets a date controls; report the default date beside it.
 
 Source: [Justia, § 1-3-1](https://law.justia.com/codes/georgia/title-1/chapter-3/section-1-3-1/)
@@ -57,7 +58,7 @@ Applies to causes of action pending on the effective date, except the negligent-
 | Rule | Effect | Label |
 |---|---|---|
 | Stay of discovery, § 9-11-12(j) | A motion to dismiss filed before answering stays discovery until the ruling; an answer filed before the ruling ends the stay for that defendant; the court decides within 90 days after briefing ends; discovery deadlines extend by the length of the stay; limited discovery allowed for (b)(2), (3), (5), (7) defenses, parties and jurisdiction | Verified (codified text) |
-| Voluntary dismissal, § 9-11-41(a) | Without order only by notice filed before the 60th day after the opposing party serves an answer | Verified (as-passed text) |
+| Voluntary dismissal, § 9-11-41(a) | Without order only by notice filed before the 60th day after the opposing party serves an answer. Last day is the 59th day; if that is not a business day, the preceding business day (never rolled forward; rule 0) | Verified (as-passed text) |
 | Noneconomic damages argument, § 9-10-184 | Worth or value argued only after the close of evidence, rationally related to the evidence; no different number in closing than in opening | Source-reported (as-passed text summary) |
 | Separate trial phases, § 51-12-15 | A party may elect, by written demand before the pretrial order, fault first, then compensatory damages, then punitive damages or fees; limited exceptions | Source-reported (as-passed text summary) |
 | Fees not recovered twice, § 9-15-16 | Same fees not recovered under more than one statute; a contingency agreement is not proof of reasonableness | Source-reported |
