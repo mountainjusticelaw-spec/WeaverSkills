@@ -45,11 +45,11 @@ Use the lenses in [references/opportunity-lenses.md](references/opportunity-lens
 
 First, check each option against the constraints that decide whether it is usable at all. Do this before scoring, so that a blocked option cannot become the recommendation:
 
-- **Confidential or privileged information.** An option that reuses a client's or third party's confidential material (documents, data, matter details, even in "anonymized" form) needs that party's consent or a lawful basis. Replace it with a variant that does not depend on that material, or mark it blocked.
+- **Confidential or privileged information.** An option that reuses a client's or third party's confidential material (documents, data, matter details, even in "anonymized" form) needs that party's consent or a lawful basis. Mark it blocked and always add at least one variant that does not depend on that material (for example, built from the owner's own non-client material, public or synthetic data, or a template the client could use on their own data). Screen the variant like any other option.
 - **Licenses and ownership.** Reusing third-party code, skills, content, or data depends on its license and any contract terms. Say which licenses need checking.
 - **Professional and regulatory rules.** In regulated professions, rules can limit who may own, share fees in, advertise, or deliver the service. For a law practice, check the jurisdiction's rules of professional conduct, for example on confidentiality and on fee sharing with or ownership by non-lawyers. Flag the question for the responsible professional; do not decide it here.
 
-An option blocked by one of these stays in the table, marked as blocked with the reason, and is not selected. An option with an unresolved licensing or professional-rule question can be selected only with that question named as its first decision point.
+An option blocked by one of these stays in the table, marked as blocked with the reason, and is not selected; its variant can be. An option with an unresolved licensing or professional-rule question can be selected only with that question named as its first decision point.
 
 Then score each remaining option roughly (high, medium, low) on:
 
