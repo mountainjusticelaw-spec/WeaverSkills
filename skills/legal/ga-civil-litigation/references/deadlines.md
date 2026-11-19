@@ -1,0 +1,94 @@
+# Sub-skill 1 — Civil deadlines
+
+Checked 2026-11-19 against the sources linked on each rule (public reproductions of the O.C.G.A. and the Supreme Court's published Uniform Rules, not the official annotated code).
+
+Labels:
+
+- **Verified** — the rule text was read on the linked source on 2026-11-19 (or on 2026-11-18 for the criminal sentinel's shared appellate rules).
+- **Source-reported** — taken from a bill summary, opinion or agency publication quoting the rule; confirm the codified text before relying on it.
+- **Not re-verified** — stated from the firm's working knowledge; output dates under this label are marked CONFIRM RULE.
+
+## 0. Computation of time — O.C.G.A. § 1-3-1(d)(3) — Verified 2026-11-18
+
+- First day not counted; last day counted.
+- Last day on a Saturday or Sunday: the period runs through the following Monday. Last day a public and legal holiday: the next business day.
+- Periods shorter than 7 days: intermediate Saturdays, Sundays and legal holidays are excluded.
+- Firm practice (not statute): a period in months or years ends on the same calendar date in the later month or year; if that date does not exist (31st, 29 February), use the last day of that month and flag it.
+- Firm practice (not statute): a deadline counted backward from a trial or hearing that lands on a non-business day moves to the preceding business day, and is flagged.
+- A court order that sets a date controls; report the default date beside it.
+
+Source: [Justia, § 1-3-1](https://law.justia.com/codes/georgia/title-1/chapter-3/section-1-3-1/)
+
+## 1. Limitations and pre-suit notice
+
+| Rule | Period | Label | Source |
+|---|---|---|---|
+| Injury to the person, § 9-3-33 | 2 years from accrual | Verified | [Justia](https://law.justia.com/codes/georgia/title-9/chapter-3/article-2/section-9-3-33/) |
+| Injury to reputation, § 9-3-33 | 1 year | Verified | same |
+| Loss of consortium, § 9-3-33 | 4 years | Verified | same |
+| Simple written contract, § 9-3-24 | 6 years after it becomes due and payable | Verified (six-year period; exceptions in the section, e.g. sales contracts under Title 11, not re-verified) | [Justia](https://law.justia.com/codes/georgia/title-9/chapter-3/article-2/section-9-3-24/) |
+| Open account, oral or implied contract, § 9-3-25 | 4 years | Verified (period); check the section's exceptions | [Justia](https://law.justia.com/codes/georgia/title-9/chapter-3/article-2/section-9-3-25/) |
+| Damage to realty § 9-3-30; to personalty § 9-3-31 | 4 years | Not re-verified | — |
+| Professional malpractice (medical) § 9-3-71; foreign object § 9-3-72 | 2 years from injury, 5-year repose; foreign object 1 year from discovery | Verified | [Justia § 9-3-71](https://law.justia.com/codes/georgia/title-9/chapter-3/article-4/section-9-3-71/) |
+| Ante litem — city, § 36-33-5(b) | Present the claim in writing within 6 months of the event | Verified | [Justia (2020)](https://law.justia.com/codes/georgia/2020/title-36/chapter-33/section-36-33-5/); [City of Chamblee v. Maxwell](https://www.courtlistener.com/opinion/1385420/city-of-chamblee-v-maxwell/) |
+| Ante litem — county, § 36-11-1 | Present within 12 months after the claim accrues, or it is barred | Verified | [Justia](https://law.justia.com/codes/georgia/title-36/chapter-11/section-36-11-1) |
+| Ante litem — State (Tort Claims Act), § 50-21-26 | Written notice within 12 months of the loss, delivered as the section requires; suit timing also governed there | Verified (12-month period); delivery requirements: read the section | [Justia](https://law.justia.com/codes/georgia/title-50/chapter-21/article-2/section-50-21-26/) |
+| Tolling while a criminal prosecution is pending, § 9-3-99 | Tort claims of a crime victim tolled until prosecution final, not over 6 years | Source-reported (bill text) | [2015 bill](https://www.legis.ga.gov/api/legislation/document/20152016/151265) |
+| Renewal after dismissal, § 9-2-61 | Within the original period or 6 months after dismissal, whichever is later; costs of the first action paid | Verified | [Justia (2020)](https://law.justia.com/codes/georgia/2020/title-9/chapter-2/article-4/section-9-2-61/) |
+
+Flags: accrual date and discovery-rule arguments [attorney decides]; minority and incapacity tolling (§ 9-3-90 et seq.) not computed; a renewal is available once and only for a valid (not void) first action [attorney confirms].
+
+## 2. Pleadings and default
+
+| Rule | Period | Label | Source |
+|---|---|---|---|
+| Answer, § 9-11-12(a)(1) | 30 days after service of summons and complaint, unless a statute says otherwise | Verified | [Justia](https://law.justia.com/codes/georgia/title-9/chapter-11/article-3/section-9-11-12/) |
+| Answer after a § 9-11-12 motion, § 9-11-12(a)(2) | 15 days after notice the motion was denied or postponed to trial; 15 days after a more definite statement is served (unless the court sets a different time) | Verified | same |
+| Answer after acknowledgment and waiver of service, § 9-10-73 | 30 days after the acknowledgment (per case annotations) | Source-reported | same (annotations) |
+| Open default as of right, § 9-11-55(a) | Within 15 days of the day of default, by filing defenses and paying costs | Verified | [Justia](https://law.justia.com/codes/georgia/title-9/chapter-11/article-7/section-9-11-55/) |
+| Anti-SLAPP motion, § 9-11-11.1 | Hearing not more than 30 days after service of the motion (unless emergencies require later); discovery stayed on filing | Source-reported (statute quoted in a Supreme Court opinion) | [s19g1265](https://www.gasupreme.us/wp-content/uploads/2020/10/s19g1265_sub.pdf) |
+
+Flags: default is the day after the answer was due; compute both the answer date and the last day to open as of right, and list the 15-day date first when a default may already have occurred.
+
+## 3. SB 68 (2025) — Act 9, effective April 21, 2025
+
+Applies to causes of action pending on the effective date, except the negligent-security sections (causes arising on or after that date). Source: [Legislative Counsel summary](https://www.legis.ga.gov/api/document/docs/default-source/legislative-counsel-document-library/25sumdoc.pdf); [as-passed text](https://gov.georgia.gov/document/2025-signed-legislation/sb-68/download).
+
+| Rule | Effect | Label |
+|---|---|---|
+| Stay of discovery, § 9-11-12(j) | A motion to dismiss filed before answering stays discovery until the ruling; an answer filed before the ruling ends the stay for that defendant; the court decides within 90 days after briefing ends; discovery deadlines extend by the length of the stay; limited discovery allowed for (b)(2), (3), (5), (7) defenses, parties and jurisdiction | Verified (codified text) |
+| Voluntary dismissal, § 9-11-41(a) | Without order only by notice filed before the 60th day after the opposing party serves an answer | Verified (as-passed text) |
+| Noneconomic damages argument, § 9-10-184 | Worth or value argued only after the close of evidence, rationally related to the evidence; no different number in closing than in opening | Source-reported (as-passed text summary) |
+| Separate trial phases, § 51-12-15 | A party may elect, by written demand before the pretrial order, fault first, then compensatory damages, then punitive damages or fees; limited exceptions | Source-reported (as-passed text summary) |
+| Fees not recovered twice, § 9-15-16 | Same fees not recovered under more than one statute; a contingency agreement is not proof of reasonableness | Source-reported |
+
+## 4. Discovery and motions
+
+| Rule | Period | Label | Source |
+|---|---|---|---|
+| Discovery period, USCR 5.1 | Completed within 6 months after the answer is filed (court may extend); extended by any § 9-11-12(j) stay | Verified | [USCR, 2026-04-09](https://www.gasupreme.us/wp-content/uploads/2026/04/UNIFORM-SUPERIOR-COURT-RULES-2026_04_09.pdf) |
+| Motion response, USCR 6.2 (superior) | 30 days after service of the motion, unless the judge orders otherwise | Verified | same |
+| Motion response, State Court Rule 6.2 | 30 days after service or the hearing date, whichever is sooner | Verified | [Uniform State Court Rules](https://www.gasupreme.us/wp-content/uploads/2024/01/UNIFORM-STATE-COURT-RULES-2024_01_18.pdf) |
+| Summary judgment, § 9-11-56(c) | Motion served at least 30 days before the hearing | Verified | [Justia (2022)](https://law.justia.com/codes/georgia/2022/title-9/chapter-11/article-7/section-9-11-56/) |
+| Responses to interrogatories, document requests and requests for admission, §§ 9-11-33, -34, -36 | 30 days after service; admissions served with the complaint, 45 days after service of the complaint | Not re-verified | — |
+
+## 5. Settlement and trial
+
+| Rule | Period | Label | Source |
+|---|---|---|---|
+| Offer of settlement, § 9-11-68(a) | Served more than 30 days after service of the complaint and not less than 30 days (20 for a counteroffer) before trial | Verified | [Justia](https://law.justia.com/codes/georgia/title-9/chapter-11/article-8/section-9-11-68/) |
+| Time the offer stays open, § 9-11-68 | At least 30 days | Not re-verified | — |
+| Notice of nonparty fault, § 51-12-33(d) | Defending party gives notice not later than 120 days before trial | Verified | [Justia](https://law.justia.com/codes/georgia/title-51/chapter-12/article-2/section-51-12-33/) |
+
+## 6. Post-judgment and appeal
+
+| Rule | Period | Label | Source |
+|---|---|---|---|
+| Motion for new trial, § 5-5-40(a) | 30 days after entry of judgment | Verified 2026-11-18 | criminal sentinel rules |
+| Notice of appeal, § 5-6-38(a) | 30 days after entry of the appealable order (a timely motion for new trial extends to 30 days after its disposition) | Verified 2026-11-18 | criminal sentinel rules |
+| Discretionary application, § 5-6-35(d) | 30 days after entry of the order (cases listed in § 5-6-35(a)) | Verified 2026-11-18 | [Justia](https://law.justia.com/codes/georgia/title-5/chapter-6/article-2/section-5-6-35/) |
+| Interlocutory review, § 5-6-34(b) | Certificate of immediate review entered within 10 days of the order; application filed within 10 days after the certificate | Verified | [Justia](https://law.justia.com/codes/georgia/title-5/chapter-6/article-2/section-5-6-34/) |
+| Want of prosecution, § 9-2-60 | Case with no written order for 5 years stands dismissed | Not re-verified | — |
+| Judgment dormancy, § 9-12-60 | 7 years without the required entries or actions | Not re-verified | — |
+
+Flags: whether an order is final, interlocutory or within § 5-6-35(a) [attorney decides]; a premature or wrong-procedure appeal can be dismissed, so state which procedure the date assumes.

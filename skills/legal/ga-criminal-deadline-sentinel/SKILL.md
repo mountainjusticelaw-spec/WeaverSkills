@@ -19,7 +19,7 @@ It covers the deadlines that general court-rule calendaring may not: term-based 
 
 ## When not to use
 
-- Georgia civil matters: use a civil deadline skill and the court's own rules.
+- Georgia civil matters: use `ga-civil-litigation`, `ga-domestic-relations`, `ga-real-property`, `ga-estates-trusts` or `ga-personal-injury`.
 - Federal criminal cases, or cases outside Georgia.
 - Strategy questions (whether to file a demand, request a hearing or appeal). Report the deadline; the decision is the attorney's.
 
