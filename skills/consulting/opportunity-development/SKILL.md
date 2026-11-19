@@ -43,7 +43,15 @@ Use the lenses in [references/opportunity-lenses.md](references/opportunity-lens
 
 ### 3. Screen
 
-Score each option roughly (high, medium, low) on:
+First, check each option against the constraints that decide whether it is usable at all. Do this before scoring, so that a blocked option cannot become the recommendation:
+
+- **Confidential or privileged information.** An option that reuses a client's or third party's confidential material (documents, data, matter details, even in "anonymized" form) needs that party's consent or a lawful basis. Replace it with a variant that does not depend on that material, or mark it blocked.
+- **Licenses and ownership.** Reusing third-party code, skills, content, or data depends on its license and any contract terms. Say which licenses need checking.
+- **Professional and regulatory rules.** In regulated professions, rules can limit who may own, share fees in, advertise, or deliver the service. For a law practice, check the jurisdiction's rules of professional conduct, for example on confidentiality and on fee sharing with or ownership by non-lawyers. Flag the question for the responsible professional; do not decide it here.
+
+An option blocked by one of these stays in the table, marked as blocked with the reason, and is not selected. An option with an unresolved licensing or professional-rule question can be selected only with that question named as its first decision point.
+
+Then score each remaining option roughly (high, medium, low) on:
 
 - **Value**: size of the benefit to users or the owner.
 - **Effort**: time, money, and skills to reach a first useful version.
@@ -51,13 +59,7 @@ Score each option roughly (high, medium, low) on:
 - **Fit**: how well it uses the owner's existing assets and direction.
 - **Evidence**: how much of the above is supported versus assumed.
 
-Show the screen as a table. Pick the top one to three and say why. Note any option worth keeping in reserve.
-
-Some constraints decide whether an option is usable at all, so check them before ranking and flag the option in the table:
-
-- **Confidential or privileged information.** An option that reuses a client's or third party's confidential material (documents, data, matter details, even in "anonymized" form) needs that party's consent or a lawful basis. Offer a variant that does not depend on it.
-- **Licenses and ownership.** Reusing third-party code, skills, content, or data depends on its license and any contract terms. Say which licenses need checking.
-- **Professional and regulatory rules.** In regulated professions, rules can limit who may own, share fees in, advertise, or deliver the service. For a law practice, check the jurisdiction's rules of professional conduct, for example on confidentiality and on fee sharing with or ownership by non-lawyers. Flag the question for the responsible professional; do not decide it here.
+Show the screen as a table, with a column for constraint flags. Pick the top one to three and say why. Note any option worth keeping in reserve.
 
 ### 4. Shape the top options into staged paths
 
