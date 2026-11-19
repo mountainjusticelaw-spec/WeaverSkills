@@ -1,0 +1,18 @@
+# Version history — opportunity-development
+
+Firm original. This file records changes between versions and why. It is a firm record and is not part of the evaluation fingerprint.
+
+## 0.3.0 (2026-11-19)
+
+- **SKILL.md, step 1:** the owner's assets are what the person said or a checked source shows; session-connected accounts, integrations, files, and tools are capabilities, not the owner's assets, and options built on them are labeled Assumption.
+- **SKILL.md, step 2:** when the person asks for a specific number of options, give that number and still screen them (previously the fixed "eight to fifteen" conflicted with eval case E3).
+- **SKILL.md, step 3:** added three usability constraints checked before ranking: confidential or privileged information, licenses and ownership, and professional or regulatory rules (for a law practice, the jurisdiction's rules of professional conduct). The skill flags these and offers a variant; it does not decide them.
+- **SKILL.md, step 5:** removed the dependency on the WeaverSkills foundation ("per the foundation") and listed the choices, including taking no action.
+- **SKILL.md, Output item 5:** defined the six evidence labels inline instead of pointing to "the firm's evidence labels", which do not exist outside the repository.
+- **SKILL.md, Quality bar and Known limitations:** matching checks.
+- **Why:** the 2026-11-19 daily review (`reviews/daily/2026-11-19.md` in the WeaverSkills repository) found that critical eval case E2 (confidential client data) and case T3 (confidentiality and licensing) expected behavior the instructions did not ask for; that E3 conflicted with the fixed option count; that the labels were undefined outside the repository; and that the session-capabilities failure seen in idea-assessment 0.2.0 (BACKLOG B-042) could recur here in step 1, which lists the owner's assets.
+- **Verification of this change:** structural checks only (`scripts/validate.py`, unit tests). No model calls were made; no eval case has been run on 0.3.0. Behavioral effect not established.
+
+## 0.2.0 (2026-10-31)
+
+Reconciled with the research inputs' custom skill of the same name (see `sources/inputs/2026-10-31-research/README.md`). No earlier record of individual changes.

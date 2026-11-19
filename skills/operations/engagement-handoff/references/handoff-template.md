@@ -1,6 +1,6 @@
 # Handoff — <short title>
 
-Portable copy of the WeaverSkills handoff template (handoffs/_TEMPLATE.md), included so this skill works outside the repository. Inside the repository, use the repository copy.
+Portable copy of the WeaverSkills handoff template (handoffs/_TEMPLATE.md), included so this skill works outside the repository. Inside the repository, use the repository copy. The sections and fields match the repository copy; only this note and the authorization guidance differ.
 
 File as `handoffs/YYYY-MM-DD-<short-topic>.md`. Mark **Status: closed** when the receiving agent has resumed and reconciled.
 
@@ -35,4 +35,4 @@ File as `handoffs/YYYY-MM-DD-<short-topic>.md`. Mark **Status: closed** when the
 ## Dependencies and responsibility
 
 ## Applicable authorization
-(What Tier 2 approvals, if any, have been given for this work, per `foundation/AUTHORIZATION.md`.)
+(Which consequential actions, if any, the owner has approved for this work: merging, releasing, installing, spending, external communication, access changes. In WeaverSkills these are the Tier 2 actions in `foundation/AUTHORIZATION.md`.)

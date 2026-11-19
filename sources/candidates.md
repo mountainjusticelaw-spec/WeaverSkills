@@ -111,3 +111,13 @@ Dispositions: **imported**, **deferred** (suitable in principle; a named step re
 | Frameworks and libraries | LangChain, LlamaIndex, Prisma, Alembic, Flyway, OpenTelemetry SDKs, web-vitals, Lighthouse, axe-core (T and package references) | Package `INSPECTION.md` dependency sections | Not catalogued; chosen per engagement |
 | Reference material | Agent Skills specification; OWASP Top 10 and Cheat Sheets; WCAG; 12-Factor App; SRE disaster recovery; Stripe webhook guidance; PostgreSQL docs (T) | [upstream/agentskills-specification.md](upstream/agentskills-specification.md); cited inside packages | Used as sources, not packages |
 | Proposed custom skills | Distributed system architecture, clean backend architecture, relational modeling, webhook resilience, auth verification, Terraform safety, zero-downtime migration, disaster recovery, production RAG, documentation sync (T) | `BACKLOG.md` B-020 to B-029 | Proposals only; the report's claim that no suitable existing skills exist is unverified |
+
+## Candidates reviewed 2026-11-19 (daily review)
+
+Record: [reviews/daily/2026-11-19.md](../reviews/daily/2026-11-19.md).
+
+| Candidate | Source @ revision | License | What was read | Disposition |
+|---|---|---|---|---|
+| `session-handoff` (aitmpl `skills/enterprise-communication/session-handoff`) | davila7/claude-code-templates `cli-tool/components/skills/enterprise-communication/session-handoff` @ `619db084fd2e94742710f74680db4168ca2bd470` | MIT (LICENSE read) | SKILL.md in full; README opening; `check_staleness.py` first 150 lines; call scan of all four scripts (git via subprocess only) | **Reference only.** Time-based staleness on the local clone, no SHA or fetch; `.claude/handoffs/` location not shared with Codex. Firm `engagement-handoff` retained; resume-check script idea in B-081 |
+| `skill-injection-defense` (Lawve) | lawve.ai/@adrian-lerer, version 2026-05-24 | AGPL-3.0 | Description and manifest only (connector returned no SKILL.md) | **Located, not inspected.** Fits skill intake; license decision needed (B-082) |
+| `offensive-document-review` (Lawve) | lawve.ai/@elijah-stone, version 2026-11-07 | CC-BY-4.0 | Description and manifest only | **Located, not inspected.** Possible fit for reviewing State discovery productions (B-082) |

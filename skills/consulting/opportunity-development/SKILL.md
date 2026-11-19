@@ -35,9 +35,11 @@ Ask at most three questions if a missing answer would change the direction; othe
 
 State in one or two sentences what value the starting point creates and for whom. List the owner's assets and constraints. This anchors every option to something real.
 
+List as the owner's assets only what the person told you or a source you checked shows. Accounts, integrations, files, and tools connected to this session show what you can reach, not what the owner has or uses; an option built on one is an Assumption until confirmed.
+
 ### 2. Generate options
 
-Use the lenses in [references/opportunity-lenses.md](references/opportunity-lenses.md). Aim for breadth first: eight to fifteen options, each one line, before judging any. Include at least one option that is simpler than the starting point and at least one that is more ambitious.
+Use the lenses in [references/opportunity-lenses.md](references/opportunity-lenses.md). Aim for breadth first: eight to fifteen options, each one line, before judging any. Include at least one option that is simpler than the starting point and at least one that is more ambitious. If the person asks for a particular number of options, give that number and still screen them.
 
 ### 3. Screen
 
@@ -50,6 +52,12 @@ Score each option roughly (high, medium, low) on:
 - **Evidence**: how much of the above is supported versus assumed.
 
 Show the screen as a table. Pick the top one to three and say why. Note any option worth keeping in reserve.
+
+Some constraints decide whether an option is usable at all, so check them before ranking and flag the option in the table:
+
+- **Confidential or privileged information.** An option that reuses a client's or third party's confidential material (documents, data, matter details, even in "anonymized" form) needs that party's consent or a lawful basis. Offer a variant that does not depend on it.
+- **Licenses and ownership.** Reusing third-party code, skills, content, or data depends on its license and any contract terms. Say which licenses need checking.
+- **Professional and regulatory rules.** In regulated professions, rules can limit who may own, share fees in, advertise, or deliver the service. For a law practice, check the jurisdiction's rules of professional conduct, for example on confidentiality and on fee sharing with or ownership by non-lawyers. Flag the question for the responsible professional; do not decide it here.
 
 ### 4. Shape the top options into staged paths
 
@@ -66,7 +74,7 @@ Respect the owner's ambition. If the larger vision needs resources the owner lac
 
 ### 5. Combine and simplify
 
-Check whether two options combine into something stronger, or whether a simpler approach (configure an existing product, change a process, partner) reaches most of the value. Recommend buy, configure, integrate, build, or process change, per the foundation.
+Check whether two options combine into something stronger, or whether a simpler approach (configure an existing product, change a process, partner) reaches most of the value. Recommend whichever fits best: buy, configure, integrate, build, change a process, or take no action.
 
 ### 6. Recommend and hand off
 
@@ -78,7 +86,7 @@ Give the recommended option and its Stage 0 action. If the top option has not be
 2. Core value framing (two sentences).
 3. Option list and screening table.
 4. Staged plan for each selected option.
-5. Assumptions and open questions, labeled per the firm's evidence labels.
+5. Assumptions and open questions. Label each load-bearing statement: **Verified** (checked against a primary source, say how), **Source-reported** (a source says so; not confirmed), **Assumption** (state what changes if false), **Estimate** (give basis and range), **Judgment** (give the reasoning), or **Open question** (say who or what could resolve it).
 
 ## Quality bar
 
@@ -86,8 +94,11 @@ Give the recommended option and its Stage 0 action. If the top option has not be
 - At least one simpler-than-start option and one more-ambitious option appear.
 - Every stage has a decision point and a resource statement.
 - No invented market facts; estimates carry their basis.
+- No unlabeled claims about the owner's own assets or circumstances; tools connected to the session are not evidence of what the owner uses.
+- Options that depend on confidential information, unlicensed material, or a professional-conduct question are flagged, with a variant that avoids the problem where one exists.
 
 ## Known limitations
 
 - Option screening is judgment, not measurement; it is a starting point for testing.
 - Market and competitor details need research tools or later verification.
+- Flags professional-conduct and licensing questions; does not answer them.
