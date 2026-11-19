@@ -113,6 +113,11 @@ class SpeedyTrial(unittest.TestCase):
         self.assertEqual(result["rows"], [])
         self.assertTrue(any("term calendar" in item for item in result["stopped"]))
 
+    def test_premature_demand_keeps_filing_window_row(self):
+        result = gd.compute({"charging_document_filed_date": "2026-03-10",
+                             "speedy_demand_filed_date": "2026-03-01"}, set(), terms_fixture())
+        self.assertTrue(any(row["rule"] == "O.C.G.A. 17-7-170(a)" for row in result["rows"]))
+
     def test_term_without_end_stops(self):
         result = gd.compute({"charging_document_filed_date": "2026-07-10"}, set(), terms_fixture())
         self.assertTrue(result["stopped"])
@@ -138,6 +143,22 @@ class OtherBlocks(unittest.TestCase):
         controls = [row for row in rows if row.deadline.endswith("(controls)")][0]
         self.assertEqual(controls.rolled_date[:10], "2026-03-09")
 
+    def test_compliance_date_without_trial_date_still_computed(self):
+        rows = gd.discovery_rows({"felony": True, "discovery_opt_in_date": "2026-01-10",
+                                  "state_compliance_date": "2026-03-02"}, set())
+        self.assertEqual([rolled(row) for row in rows], ["2026-03-12"])
+        self.assertTrue(any("No trial date" in note for note in rows[0].notes))
+
+    def test_one_bad_date_does_not_drop_sibling_rows(self):
+        result = gd.compute({"arraignment_date": "2026-03-03", "grounds_learned_date": "not a date",
+                             "trial_date": "2026-03-16", "felony": True, "discovery_opt_in_date": "2026-01-10",
+                             "state_compliance_date": "garbage"}, set(), [])
+        names = [row["deadline"] for row in result["rows"]]
+        self.assertIn("Pretrial motions, demurrers, special pleas", names)
+        self.assertIn("State's discovery due", names)
+        self.assertIn("Defense reciprocal discovery (outer limit)", names)
+        self.assertEqual(len(result["stopped"]), 2)
+
     def test_ninety_day_clock_only_when_unindicted_and_in_custody(self):
         self.assertEqual(gd.custody_rows({"in_custody": True, "indicted": True, "confinement_date": "2026-01-01"}), [])
         rows = gd.custody_rows({"in_custody": True, "confinement_date": "2026-01-01"})
@@ -156,6 +177,35 @@ class PostConviction(unittest.TestCase):
                                         "mnt_ruling_date": "2026-06-01"}, set())
         noa = [row for row in rows if row.deadline.startswith("Notice of appeal")][0]
         self.assertEqual(rolled(noa), "2026-07-01")
+
+    def test_timely_mnt_pending_ruling_keeps_appeal_row_open(self):
+        rows = gd.post_conviction_rows({"judgment_entered_date": "2026-03-03", "mnt_filed_date": "2026-03-20"}, set())
+        noa = [row for row in rows if row.deadline.startswith("Notice of appeal")]
+        self.assertEqual(len(noa), 1)
+        self.assertEqual(noa[0].rolled_date, "not yet triggered")
+
+    def test_untimely_mnt_pending_ruling_runs_from_judgment(self):
+        rows = gd.post_conviction_rows({"judgment_entered_date": "2026-03-03", "mnt_filed_date": "2026-04-20"}, set())
+        noa = [row for row in rows if row.deadline.startswith("Notice of appeal")][0]
+        self.assertEqual(rolled(noa), "2026-04-02")
+
+    def test_ruling_without_filing_date_stops_but_keeps_other_rows(self):
+        result = gd.compute({"judgment_entered_date": "2026-03-03", "mnt_ruling_date": "2026-06-01",
+                             "conviction_final_date": "2026-03-03", "conviction_class": "traffic_misdemeanor"},
+                            set(), [])
+        names = [row["deadline"] for row in result["rows"]]
+        self.assertIn("Motion for new trial", names)
+        self.assertFalse(any(name.startswith("Notice of appeal") for name in names))
+        self.assertTrue(any("40-13-33" in row["rule"] for row in result["rows"]))
+        self.assertTrue(any("MNT filing date" in item for item in result["stopped"]))
+
+    def test_bad_habeas_class_does_not_drop_appeal_rows(self):
+        result = gd.compute({"judgment_entered_date": "2026-03-03", "conviction_final_date": "2026-03-03",
+                             "conviction_class": "unknown"}, set(), [])
+        names = [row["deadline"] for row in result["rows"]]
+        self.assertIn("Motion for new trial", names)
+        self.assertIn("Notice of appeal", names)
+        self.assertTrue(any("conviction_class" in item for item in result["stopped"]))
 
     def test_sentence_modification_takes_later_period(self):
         rows = gd.post_conviction_rows({"sentence_date": "2026-01-05", "remittitur_received_date": "2026-12-01"}, set())

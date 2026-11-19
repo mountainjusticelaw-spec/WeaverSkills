@@ -239,7 +239,21 @@ def _next_regular(after: Term, terms: list[Term]) -> Term:
     raise DeadlineError(f"No regular term after '{after.name}' in the term calendar")
 
 
-def speedy_rows(facts: dict, terms: list[Term]) -> list[Row]:
+def _run(parts, stopped: list[str] | None) -> list[Row]:
+    """Run independent rule parts. With a stopped list, a part's DeadlineError is recorded
+    and the other parts still produce their rows; without one, the first error raises."""
+    rows: list[Row] = []
+    for part in parts:
+        try:
+            rows.extend(part())
+        except DeadlineError as exc:
+            if stopped is None:
+                raise
+            stopped.append(str(exc))
+    return rows
+
+
+def speedy_rows(facts: dict, terms: list[Term], stopped: list[str] | None = None) -> list[Row]:
     filed = facts.get("charging_document_filed_date")
     if not filed:
         return []
@@ -248,71 +262,105 @@ def speedy_rows(facts: dict, terms: list[Term]) -> list[Row]:
     if not terms:
         raise DeadlineError("Speedy trial needs the court's term calendar (terms.csv) for this court and county")
     filed_d = parse_date(filed, "charging_document_filed_date")
-    rows: list[Row] = []
-    filing_term = _term_containing(filed_d, terms)
-    nxt = _next_regular(filing_term, terms)
-    rows.append(Row("Last day to file speedy trial demand without special permission", "O.C.G.A. 17-7-170(a)",
+
+    def window() -> list[Row]:
+        filing_term = _term_containing(filed_d, terms)
+        nxt = _next_regular(filing_term, terms)
+        return [Row("Last day to file speedy trial demand without special permission", "O.C.G.A. 17-7-170(a)",
                     f"charging document filed {filed_d.isoformat()} in {filing_term.name}",
                     f"end of next regular term ({nxt.name})", nxt.end.isoformat(), nxt.end.isoformat(),
                     "none (term boundary from term calendar)",
-                    notes=[f"Terms from: {filing_term.source_url or 'source missing'}; {nxt.source_url or 'source missing'}"]))
-    demand = facts.get("speedy_demand_filed_date")
-    if demand:
+                    notes=[f"Terms from: {filing_term.source_url or 'source missing'}; "
+                           f"{nxt.source_url or 'source missing'}"])]
+
+    def demand_clock() -> list[Row]:
+        demand = facts.get("speedy_demand_filed_date")
+        if not demand:
+            return []
         demand_d = parse_date(demand, "speedy_demand_filed_date")
         if demand_d < filed_d:
             raise DeadlineError("Demand predates the charging document: a nullity (Shire v. State); attorney review")
         demand_term = _term_containing(demand_d, terms)
         second = _next_regular(demand_term, terms)
-        rows.append(Row("Speedy trial clock expires (end of second term)", "O.C.G.A. 17-7-170(b)",
-                        f"demand filed {demand_d.isoformat()} in {demand_term.name}",
-                        f"demand term + next regular term ({second.name})", second.end.isoformat(),
-                        second.end.isoformat(), "none (term boundary from term calendar)",
-                        notes=["VERIFY from clerk records: juries impaneled and qualified in BOTH terms.",
-                               "Binds only the court where filed; capital cases excluded."]))
-    return rows
+        return [Row("Speedy trial clock expires (end of second term)", "O.C.G.A. 17-7-170(b)",
+                    f"demand filed {demand_d.isoformat()} in {demand_term.name}",
+                    f"demand term + next regular term ({second.name})", second.end.isoformat(),
+                    second.end.isoformat(), "none (term boundary from term calendar)",
+                    notes=["VERIFY from clerk records: juries impaneled and qualified in BOTH terms.",
+                           "Binds only the court where filed; capital cases excluded."])]
+
+    return _run([window, demand_clock], stopped)
 
 
-def motions_rows(facts: dict, holidays: set[date]) -> list[Row]:
-    rows: list[Row] = []
-    arraigned = facts.get("arraignment_date") or facts.get("arraignment_waived_date")
-    if arraigned:
+def motions_rows(facts: dict, holidays: set[date], stopped: list[str] | None = None) -> list[Row]:
+    def motions() -> list[Row]:
+        arraigned = facts.get("arraignment_date") or facts.get("arraignment_waived_date")
+        if not arraigned:
+            return []
         label = "arraignment" if facts.get("arraignment_date") else "arraignment waived"
-        rows.append(make_row("Pretrial motions, demurrers, special pleas", "O.C.G.A. 17-7-110; USCR 31.1",
-                             label, parse_date(arraigned, label), 10, holidays,
-                             notes=["Check circuit standing order; the stricter date controls.",
-                                    "Any written extension order changes this date."]))
-    learned = facts.get("grounds_learned_date")
-    if learned:
-        rows.append(make_row("Recusal motion (with affidavit)", "Uniform Superior Court Rules (recusal)",
-                             "grounds learned", parse_date(learned, "grounds_learned_date"), 5, holidays))
-        if facts.get("hearing_or_trial_date"):
-            rows.append(make_row("Recusal motion outer limit", "Uniform Superior Court Rules (recusal)",
-                                 "hearing/trial", parse_date(facts["hearing_or_trial_date"], "hearing_or_trial_date"),
-                                 10, holidays, backward=True, notes=["The earlier of the two recusal dates controls."]))
-    return rows
+        return [make_row("Pretrial motions, demurrers, special pleas", "O.C.G.A. 17-7-110; USCR 31.1",
+                         label, parse_date(arraigned, label), 10, holidays,
+                         notes=["Check circuit standing order; the stricter date controls.",
+                                "Any written extension order changes this date."])]
+
+    def recusal_learned() -> list[Row]:
+        learned = facts.get("grounds_learned_date")
+        if not learned:
+            return []
+        return [make_row("Recusal motion (with affidavit)", "Uniform Superior Court Rules (recusal)",
+                         "grounds learned", parse_date(learned, "grounds_learned_date"), 5, holidays)]
+
+    def recusal_outer() -> list[Row]:
+        if not (facts.get("grounds_learned_date") and facts.get("hearing_or_trial_date")):
+            return []
+        return [make_row("Recusal motion outer limit", "Uniform Superior Court Rules (recusal)", "hearing/trial",
+                         parse_date(facts["hearing_or_trial_date"], "hearing_or_trial_date"), 10, holidays,
+                         backward=True, notes=["The earlier of the two recusal dates controls."])]
+
+    return _run([motions, recusal_learned, recusal_outer], stopped)
 
 
-def discovery_rows(facts: dict, holidays: set[date]) -> list[Row]:
-    if not facts.get("trial_date"):
+def discovery_rows(facts: dict, holidays: set[date], stopped: list[str] | None = None) -> list[Row]:
+    has_trial, has_compliance = bool(facts.get("trial_date")), bool(facts.get("state_compliance_date"))
+    if not (has_trial or has_compliance):
         return []
     if not facts.get("felony"):
         raise DeadlineError("Discovery deadlines are computed for felony cases only; attorney confirms misdemeanor rules")
     if not facts.get("discovery_opt_in_date"):
         raise DeadlineError("No discovery opt-in date (O.C.G.A. 17-16-2): confirm the defense opted in")
-    trial = parse_date(facts["trial_date"], "trial_date")
-    rows = [make_row("State's discovery due", "O.C.G.A. 17-16-4(a)", "trial", trial, 10, holidays, backward=True)]
-    outer = make_row("Defense reciprocal discovery (outer limit)", "O.C.G.A. 17-16-4(b)", "trial", trial, 5,
-                     holidays, backward=True)
-    if facts.get("state_compliance_date"):
-        compliance = make_row("Defense reciprocal discovery (10 days after State compliance)", "O.C.G.A. 17-16-4(b)",
-                              "State compliance", parse_date(facts["state_compliance_date"], "state_compliance_date"),
-                              10, holidays)
-        rows += [compliance, outer]
+    built: dict[str, Row] = {}
+
+    def state_due() -> list[Row]:
+        if not has_trial:
+            return []
+        trial = parse_date(facts["trial_date"], "trial_date")
+        return [make_row("State's discovery due", "O.C.G.A. 17-16-4(a)", "trial", trial, 10, holidays, backward=True)]
+
+    def compliance() -> list[Row]:
+        if not has_compliance:
+            return []
+        row = make_row("Defense reciprocal discovery (10 days after State compliance)", "O.C.G.A. 17-16-4(b)",
+                       "State compliance", parse_date(facts["state_compliance_date"], "state_compliance_date"),
+                       10, holidays)
+        if not has_trial:
+            row.notes.append("No trial date: the 5-days-before-trial limit is not computed; recheck when trial is set.")
+        built["compliance"] = row
+        return [row]
+
+    def outer() -> list[Row]:
+        if not has_trial:
+            return []
+        row = make_row("Defense reciprocal discovery (outer limit)", "O.C.G.A. 17-16-4(b)", "trial",
+                       parse_date(facts["trial_date"], "trial_date"), 5, holidays, backward=True)
+        if not has_compliance:
+            row.notes.append("State compliance date unknown; the 10-days-after-compliance date is not computed.")
+        built["outer"] = row
+        return [row]
+
+    rows = _run([state_due, compliance, outer], stopped)
+    if "compliance" in built and "outer" in built:
         rows.append(Row("Defense reciprocal discovery (controls)", "O.C.G.A. 17-16-4(b)", "earlier of the two above",
-                        "min", "", min(compliance.rolled_date, outer.rolled_date), "see rows above"))
-    else:
-        outer.notes.append("State compliance date unknown; the 10-days-after-compliance date is not computed.")
-        rows.append(outer)
+                        "min", "", min(built["compliance"].rolled_date, built["outer"].rolled_date), "see rows above"))
     return rows
 
 
@@ -326,34 +374,57 @@ def custody_rows(facts: dict) -> list[Row]:
                 notes=["Death-penalty case: one extension of up to 90 days is possible."])]
 
 
-def post_conviction_rows(facts: dict, holidays: set[date]) -> list[Row]:
-    rows: list[Row] = []
-    judgment = facts.get("judgment_entered_date")
-    if judgment:
+def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | None = None) -> list[Row]:
+    def mnt_and_appeal() -> list[Row]:
+        judgment = facts.get("judgment_entered_date")
+        if not judgment:
+            return []
         j = parse_date(judgment, "judgment_entered_date")
-        rows.append(make_row("Motion for new trial", "O.C.G.A. 5-5-40(a)", "judgment entered", j, 30, holidays))
-        mnt_ruling = facts.get("mnt_ruling_date")
-        if mnt_ruling and facts.get("mnt_filed_date"):
-            mnt_deadline, _ = roll_forward(count_days(j, 30, holidays), holidays)
-            if parse_date(facts["mnt_filed_date"], "mnt_filed_date") > mnt_deadline:
-                rows.append(make_row("Notice of appeal (MNT untimely: runs from judgment)", "O.C.G.A. 5-6-38(a)",
-                                     "judgment entered", j, 30, holidays,
-                                     notes=["An untimely MNT does not extend the appeal deadline. ATTORNEY CONFIRM."]))
-            else:
-                rows.append(make_row("Notice of appeal", "O.C.G.A. 5-6-38(a)", "order disposing of MNT",
-                                     parse_date(mnt_ruling, "mnt_ruling_date"), 30, holidays))
-        elif not facts.get("mnt_filed_date"):
+        rows = [make_row("Motion for new trial", "O.C.G.A. 5-5-40(a)", "judgment entered", j, 30, holidays)]
+        filed, ruling = facts.get("mnt_filed_date"), facts.get("mnt_ruling_date")
+        if not filed and not ruling:
             rows.append(make_row("Notice of appeal", "O.C.G.A. 5-6-38(a)", "judgment entered", j, 30, holidays,
                                  notes=["Extension under 5-6-39: attorney confirms before relying on one."]))
-    if facts.get("revocation_order_date"):
-        rows.append(make_row("Discretionary application (probation revocation)", "O.C.G.A. 5-6-35(a)(5), (d)",
-                             "revocation order entered", parse_date(facts["revocation_order_date"], "revocation_order_date"),
-                             30, holidays, notes=["Jurisdictional. Filed in the appellate court."]))
-    if facts.get("discretionary_grant_date"):
-        rows.append(make_row("Notice of appeal after grant of application", "Court of Appeals guidance on 5-6-35",
-                             "application granted", parse_date(facts["discretionary_grant_date"], "discretionary_grant_date"),
-                             10, holidays))
-    if facts.get("sentence_date"):
+            return rows
+        if ruling and not filed:
+            stop = DeadlineError("MNT ruling date given without the MNT filing date: cannot tell whether the MNT "
+                                 "was timely, so the notice-of-appeal date is not computed")
+            if stopped is None:
+                raise stop
+            stopped.append(str(stop))
+            return rows
+        mnt_deadline, _ = roll_forward(count_days(j, 30, holidays), holidays)
+        if parse_date(filed, "mnt_filed_date") > mnt_deadline:
+            rows.append(make_row("Notice of appeal (MNT untimely: runs from judgment)", "O.C.G.A. 5-6-38(a)",
+                                 "judgment entered", j, 30, holidays,
+                                 notes=["An untimely MNT does not extend the appeal deadline. ATTORNEY CONFIRM."]))
+        elif ruling:
+            rows.append(make_row("Notice of appeal", "O.C.G.A. 5-6-38(a)", "order disposing of MNT",
+                                 parse_date(ruling, "mnt_ruling_date"), 30, holidays))
+        else:
+            rows.append(Row("Notice of appeal (awaiting order on timely MNT)", "O.C.G.A. 5-6-38(a)",
+                            f"MNT filed {filed}; no ruling yet", "+30 days after the order disposing of the MNT",
+                            "not yet triggered", "not yet triggered", "n/a",
+                            notes=["Recompute when the order on the MNT is entered."]))
+        return rows
+
+    def discretionary() -> list[Row]:
+        if not facts.get("revocation_order_date"):
+            return []
+        return [make_row("Discretionary application (probation revocation)", "O.C.G.A. 5-6-35(a)(5), (d)",
+                         "revocation order entered", parse_date(facts["revocation_order_date"], "revocation_order_date"),
+                         30, holidays, notes=["Jurisdictional. Filed in the appellate court."])]
+
+    def after_grant() -> list[Row]:
+        if not facts.get("discretionary_grant_date"):
+            return []
+        return [make_row("Notice of appeal after grant of application", "Court of Appeals guidance on 5-6-35",
+                         "application granted", parse_date(facts["discretionary_grant_date"], "discretionary_grant_date"),
+                         10, holidays)]
+
+    def sentence_mod() -> list[Row]:
+        if not facts.get("sentence_date"):
+            return []
         sentenced = parse_date(facts["sentence_date"], "sentence_date")
         year_day, notes = add_years(sentenced, 1)
         candidates = [(year_day, f"sentence {sentenced.isoformat()} + 1 year")]
@@ -362,30 +433,36 @@ def post_conviction_rows(facts: dict, holidays: set[date]) -> list[Row]:
             candidates.append((rem + timedelta(days=120), f"remittitur received {rem.isoformat()} + 120 days"))
         raw, basis = max(candidates)
         rolled, reason = roll_forward(raw, holidays)
-        rows.append(Row("Motion to modify sentence (later of the periods)", "O.C.G.A. 17-10-1(f)(1)", basis,
-                        "later of 1 year / 120 days after remittitur", f"{raw.isoformat()} ({raw:%a})",
-                        f"{rolled.isoformat()} ({rolled:%a})", reason,
-                        notes=notes + ["Prosecutor must get notice and a chance to be heard."]))
-    if facts.get("missed_deadline_date"):
-        rows.append(make_row("Out-of-time MNT or notice of appeal (conditions apply)", "O.C.G.A. 5-6-39.1(a)",
-                             "missed deadline", parse_date(facts["missed_deadline_date"], "missed_deadline_date"),
-                             100, holidays, notes=["Every condition of 5-6-39.1(a) is an ATTORNEY CHECK item."]))
-    if facts.get("conviction_final_date"):
+        return [Row("Motion to modify sentence (later of the periods)", "O.C.G.A. 17-10-1(f)(1)", basis,
+                    "later of 1 year / 120 days after remittitur", f"{raw.isoformat()} ({raw:%a})",
+                    f"{rolled.isoformat()} ({rolled:%a})", reason,
+                    notes=notes + ["Prosecutor must get notice and a chance to be heard."])]
+
+    def out_of_time() -> list[Row]:
+        if not facts.get("missed_deadline_date"):
+            return []
+        return [make_row("Out-of-time MNT or notice of appeal (conditions apply)", "O.C.G.A. 5-6-39.1(a)",
+                         "missed deadline", parse_date(facts["missed_deadline_date"], "missed_deadline_date"),
+                         100, holidays, notes=["Every condition of 5-6-39.1(a) is an ATTORNEY CHECK item."])]
+
+    def habeas() -> list[Row]:
+        if not facts.get("conviction_final_date"):
+            return []
         final = parse_date(facts["conviction_final_date"], "conviction_final_date")
         klass = facts.get("conviction_class")
         if klass == "traffic_misdemeanor":
-            rows.append(make_row("Collateral challenge to misdemeanor traffic conviction", "O.C.G.A. 40-13-33(a)",
-                                 "conviction final", final, 180, holidays))
-        elif klass in ("misdemeanor", "felony"):
+            return [make_row("Collateral challenge to misdemeanor traffic conviction", "O.C.G.A. 40-13-33(a)",
+                             "conviction final", final, 180, holidays)]
+        if klass in ("misdemeanor", "felony"):
             raw, notes = add_years(final, 1 if klass == "misdemeanor" else 4)
             rolled, reason = roll_forward(raw, holidays)
-            rows.append(Row(f"Habeas corpus ({klass})", "O.C.G.A. 9-14-42(c)", f"conviction final {final.isoformat()}",
-                            "+1 year" if klass == "misdemeanor" else "+4 years", f"{raw.isoformat()} ({raw:%a})",
-                            f"{rolled.isoformat()} ({rolled:%a})", reason,
-                            notes=notes + ["Later start dates possible (impediment, new retroactive right, new facts)."]))
-        else:
-            raise DeadlineError("conviction_class must be traffic_misdemeanor, misdemeanor or felony")
-    return rows
+            return [Row(f"Habeas corpus ({klass})", "O.C.G.A. 9-14-42(c)", f"conviction final {final.isoformat()}",
+                        "+1 year" if klass == "misdemeanor" else "+4 years", f"{raw.isoformat()} ({raw:%a})",
+                        f"{rolled.isoformat()} ({rolled:%a})", reason,
+                        notes=notes + ["Later start dates possible (impediment, new retroactive right, new facts)."])]
+        raise DeadlineError("conviction_class must be traffic_misdemeanor, misdemeanor or felony")
+
+    return _run([mnt_and_appeal, discretionary, after_grant, sentence_mod, out_of_time, habeas], stopped)
 
 
 # --------------------------------------------------------------------------
@@ -394,9 +471,9 @@ def post_conviction_rows(facts: dict, holidays: set[date]) -> list[Row]:
 def compute(facts: dict, holidays: set[date], terms: list[Term]) -> dict:
     rows: list[Row] = []
     stopped: list[str] = []
-    for block in (lambda: als_rows(facts, holidays), lambda: speedy_rows(facts, terms),
-                  lambda: motions_rows(facts, holidays), lambda: discovery_rows(facts, holidays),
-                  lambda: custody_rows(facts), lambda: post_conviction_rows(facts, holidays)):
+    for block in (lambda: als_rows(facts, holidays), lambda: speedy_rows(facts, terms, stopped),
+                  lambda: motions_rows(facts, holidays, stopped), lambda: discovery_rows(facts, holidays, stopped),
+                  lambda: custody_rows(facts), lambda: post_conviction_rows(facts, holidays, stopped)):
         try:
             rows.extend(block())
         except DeadlineError as exc:
