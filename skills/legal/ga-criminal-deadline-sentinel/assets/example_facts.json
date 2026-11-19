@@ -1,0 +1,10 @@
+{
+  "_note": "Synthetic example. Not a real matter.",
+  "court": "State Court",
+  "county": "Example",
+  "dds_notice_method": "personal",
+  "dds_service_date": "2026-03-03",
+  "charging_document_filed_date": "2026-03-10",
+  "arraignment_date": "2026-04-14",
+  "in_custody": false
+}

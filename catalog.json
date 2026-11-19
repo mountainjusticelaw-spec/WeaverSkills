@@ -1045,6 +1045,41 @@
         "Budget numbers are upstream examples, not firm policy"
       ],
       "updated": "2026-10-31"
+    },
+    {
+      "name": "ga-criminal-deadline-sentinel",
+      "category": "legal",
+      "path": "skills/legal/ga-criminal-deadline-sentinel",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10+ standard library (scripts/ga_deadlines.py)"
+        ],
+        "optional": [
+          "Firm court term calendar (court_terms.csv)",
+          "Firm holiday list (holidays.csv)",
+          "Clio connector or Clio API v4 for matter dates and approved calendar writes"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-criminal-deadline-sentinel/references/rules.md",
+        "skills/legal/ga-criminal-deadline-sentinel/tests/test_ga_deadlines.py"
+      ],
+      "limitations": [
+        "Georgia criminal and DDS deadlines only; every date is PROPOSED until an attorney confirms it",
+        "Rules verified against public statute sources on 2026-11-18; re-verify after each legislative session",
+        "Speedy trial needs the firm's term calendar and cannot see whether juries were impaneled",
+        "Not evaluated; script tests use synthetic dates only"
+      ],
+      "updated": "2026-11-18"
     }
   ]
 }
