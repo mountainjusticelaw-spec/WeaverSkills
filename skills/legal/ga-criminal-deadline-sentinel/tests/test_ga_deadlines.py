@@ -199,6 +199,12 @@ class PostConviction(unittest.TestCase):
         self.assertTrue(any("40-13-33" in row["rule"] for row in result["rows"]))
         self.assertTrue(any("MNT filing date" in item for item in result["stopped"]))
 
+    def test_bad_mnt_filing_date_keeps_mnt_row(self):
+        result = gd.compute({"judgment_entered_date": "2026-03-03", "mnt_filed_date": "garbage"}, set(), [])
+        names = [row["deadline"] for row in result["rows"]]
+        self.assertEqual(names, ["Motion for new trial"])
+        self.assertTrue(any("mnt_filed_date" in item for item in result["stopped"]))
+
     def test_bad_habeas_class_does_not_drop_appeal_rows(self):
         result = gd.compute({"judgment_entered_date": "2026-03-03", "conviction_final_date": "2026-03-03",
                              "conviction_class": "unknown"}, set(), [])

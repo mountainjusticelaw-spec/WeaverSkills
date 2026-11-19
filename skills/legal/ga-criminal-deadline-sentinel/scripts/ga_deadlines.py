@@ -375,38 +375,36 @@ def custody_rows(facts: dict) -> list[Row]:
 
 
 def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | None = None) -> list[Row]:
-    def mnt_and_appeal() -> list[Row]:
-        judgment = facts.get("judgment_entered_date")
-        if not judgment:
+    def mnt() -> list[Row]:
+        if not facts.get("judgment_entered_date"):
             return []
-        j = parse_date(judgment, "judgment_entered_date")
-        rows = [make_row("Motion for new trial", "O.C.G.A. 5-5-40(a)", "judgment entered", j, 30, holidays)]
+        j = parse_date(facts["judgment_entered_date"], "judgment_entered_date")
+        return [make_row("Motion for new trial", "O.C.G.A. 5-5-40(a)", "judgment entered", j, 30, holidays)]
+
+    def appeal() -> list[Row]:
+        if not facts.get("judgment_entered_date"):
+            return []
+        j = parse_date(facts["judgment_entered_date"], "judgment_entered_date")
         filed, ruling = facts.get("mnt_filed_date"), facts.get("mnt_ruling_date")
         if not filed and not ruling:
-            rows.append(make_row("Notice of appeal", "O.C.G.A. 5-6-38(a)", "judgment entered", j, 30, holidays,
-                                 notes=["Extension under 5-6-39: attorney confirms before relying on one."]))
-            return rows
-        if ruling and not filed:
-            stop = DeadlineError("MNT ruling date given without the MNT filing date: cannot tell whether the MNT "
-                                 "was timely, so the notice-of-appeal date is not computed")
-            if stopped is None:
-                raise stop
-            stopped.append(str(stop))
-            return rows
+            return [make_row("Notice of appeal", "O.C.G.A. 5-6-38(a)", "judgment entered", j, 30, holidays,
+                             notes=["Extension under 5-6-39: attorney confirms before relying on one."])]
+        if not filed:
+            raise DeadlineError("MNT ruling date given without the MNT filing date: cannot tell whether the MNT "
+                                "was timely, so the notice-of-appeal date is not computed")
+        filed_d = parse_date(filed, "mnt_filed_date")
         mnt_deadline, _ = roll_forward(count_days(j, 30, holidays), holidays)
-        if parse_date(filed, "mnt_filed_date") > mnt_deadline:
-            rows.append(make_row("Notice of appeal (MNT untimely: runs from judgment)", "O.C.G.A. 5-6-38(a)",
-                                 "judgment entered", j, 30, holidays,
-                                 notes=["An untimely MNT does not extend the appeal deadline. ATTORNEY CONFIRM."]))
-        elif ruling:
-            rows.append(make_row("Notice of appeal", "O.C.G.A. 5-6-38(a)", "order disposing of MNT",
-                                 parse_date(ruling, "mnt_ruling_date"), 30, holidays))
-        else:
-            rows.append(Row("Notice of appeal (awaiting order on timely MNT)", "O.C.G.A. 5-6-38(a)",
-                            f"MNT filed {filed}; no ruling yet", "+30 days after the order disposing of the MNT",
-                            "not yet triggered", "not yet triggered", "n/a",
-                            notes=["Recompute when the order on the MNT is entered."]))
-        return rows
+        if filed_d > mnt_deadline:
+            return [make_row("Notice of appeal (MNT untimely: runs from judgment)", "O.C.G.A. 5-6-38(a)",
+                             "judgment entered", j, 30, holidays,
+                             notes=["An untimely MNT does not extend the appeal deadline. ATTORNEY CONFIRM."])]
+        if ruling:
+            return [make_row("Notice of appeal", "O.C.G.A. 5-6-38(a)", "order disposing of MNT",
+                             parse_date(ruling, "mnt_ruling_date"), 30, holidays)]
+        return [Row("Notice of appeal (awaiting order on timely MNT)", "O.C.G.A. 5-6-38(a)",
+                    f"MNT filed {filed_d.isoformat()}; no ruling yet", "+30 days after the order disposing of the MNT",
+                    "not yet triggered", "not yet triggered", "n/a",
+                    notes=["Recompute when the order on the MNT is entered."])]
 
     def discretionary() -> list[Row]:
         if not facts.get("revocation_order_date"):
@@ -462,7 +460,7 @@ def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | 
                         notes=notes + ["Later start dates possible (impediment, new retroactive right, new facts)."])]
         raise DeadlineError("conviction_class must be traffic_misdemeanor, misdemeanor or felony")
 
-    return _run([mnt_and_appeal, discretionary, after_grant, sentence_mod, out_of_time, habeas], stopped)
+    return _run([mnt, appeal, discretionary, after_grant, sentence_mod, out_of_time, habeas], stopped)
 
 
 # --------------------------------------------------------------------------
