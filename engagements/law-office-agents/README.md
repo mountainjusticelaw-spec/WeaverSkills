@@ -10,7 +10,7 @@
 
 ## Objective
 
-Five agents for the Law Office of George W. Weaver, each usable in Claude, ChatGPT and Grok from one master prompt kept here. It worked when each agent runs on real firm data, its output has been checked against the source, and the owner uses it.
+Five agents for the Law Office of George W. Weaver, each usable in Claude, ChatGPT and Grok from one master prompt kept here. It worked when each agent runs on real firm data on every platform approved for that data, its output has been checked against the source, and the owner uses it. A platform that is not approved to receive client evidence runs the Discovery Intake agent on synthetic material only.
 
 ## Scope
 
@@ -42,9 +42,9 @@ For this engagement only.
 
 | Date | Decision | By | Record |
 |---|---|---|---|
-| 2026-11-19 | Five agents, in Claude, ChatGPT and Grok, built in the order 4, 5, 3, 1, 2 | owner | This file |
-| 2026-11-19 | Discovery Intake design approved (two layers: a mechanical record of each item and a short AI-written card) | owner | Design document kept in the owner's Claude Project, `specs/2026-11-19-discovery-intake-design.md` |
-| 2026-11-19 | Evidence text goes to an AI platform only upon the owner's approval. Approved: Claude and ChatGPT. No other platform is approved | owner | This file |
+| 2026-11-19 | Five agents, in Claude, ChatGPT and Grok, built in the order 4, 5, 3, 1, 2 | owner | [decision 0008](../../decisions/0008-law-office-agents-scope-and-evidence-platforms.md) |
+| 2026-11-19 | Discovery Intake design approved (two layers: a mechanical record of each item and a short AI-written card) | owner | [decision 0008](../../decisions/0008-law-office-agents-scope-and-evidence-platforms.md); design document kept in the owner's Claude Project, `specs/2026-11-19-discovery-intake-design.md` |
+| 2026-11-19 | Evidence text goes to an AI platform only upon the owner's approval. Approved: Claude and ChatGPT. No other platform is approved; Grok is in scope for the agents but not approved for evidence | owner | [decision 0008](../../decisions/0008-law-office-agents-scope-and-evidence-platforms.md) |
 
 ## Constraints and requirements
 
@@ -57,7 +57,7 @@ For this engagement only.
 
 This engagement follows ../../foundation/AUTHORIZATION.md. Additional restrictions:
 
-- Evidence text may be given only to the platforms listed as approved above.
+- Evidence text may be given only to the platforms listed as approved above. On any other platform, Discovery Intake is run and tested on synthetic material only.
 - No agent changes client records, calendars or deadlines.
 
 ## Confidential material
@@ -70,11 +70,11 @@ Statuses per ../../foundation/OPERATING.md section 4.
 
 | ID | Task | Status | Owner | Branch | Evidence |
 |---|---|---|---|---|---|
-| E-001 | Place the shared rules and five draft prompts in the repository | active | claude | engagement/law-office-agents | This branch |
+| E-001 | Place the shared rules and five draft prompts in the repository | done | claude | engagement/law-office-agents | PR #27 |
 | E-002 | Discovery Intake: owner confirms the card and index format and the rule for zip archives; then write the build plan | blocked | owner | | Waiting on three format answers |
 | E-003 | Change the evidence rule wording in `skills/research/evidence-ingest/SKILL.md` to "upon my approval", by pull request | open | | | Owner decision of 2026-11-19 |
 | E-004 | Design each remaining agent (5, 3, 1, 2) and get the owner's approval before building | open | | | |
-| E-005 | Test each prompt as a running agent on each platform and record the results | open | | | |
+| E-005 | Test each prompt as a running agent on each platform and record the results. Discovery Intake uses real evidence only on platforms approved for it (decision 0008) and synthetic material elsewhere | open | | | |
 
 ## Open questions
 
