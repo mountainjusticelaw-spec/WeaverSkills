@@ -1,0 +1,22 @@
+# Version history — skill-creation-improvement
+
+Firm original. This file records changes between versions and why. It is a firm record and is not part of the evaluation fingerprint.
+
+## 0.2.0 (2026-11-20)
+
+- **SKILL.md, Create step 5 (Evaluate):** runs are recorded in a machine-checkable form with a content fingerprint and the judge's relationship to the skill; in WeaverSkills that is `evals/results.json`, which the validator checks, with `evals/results.md` as narrative only. Version 0.1.0 still told the agent to record runs in `evals/results.md`, which the firm's evaluation standard (EVALUATION.md 1.1.0) says is not evidence on its own, so following the skill could not produce an `evaluated` status.
+- **SKILL.md, Improve step 5 (Version):** any change to the package or its cases makes earlier runs stale (the fingerprint rule), not only "material" changes; change log named.
+- **SKILL.md, Create step 3:** case ID format (`A`, `T`, `E` plus a number; `yes` in the last column for critical cases), which the validator expects.
+- **SKILL.md, Inputs:** keep client material out of the package (critical case E4 expected this; the instructions did not mention confidentiality).
+- **SKILL.md, Create step 2:** credentials rule (critical case E3 expected this; nothing in the instructions covered it), and state requirements in the body because some installers reject `compatibility`.
+- **SKILL.md, Create step 4:** tests for bundled scripts and a hidden-text check on the package itself. While this review was writing a test file, escape sequences became literal invisible characters in the file without being visible in the editor; the new check caught them.
+- **SKILL.md, Quality bar:** status matches evidence for the current version and content; no client material or credential in the package.
+- **references/evaluation-guide.md:** ID format; fingerprint; the `results.json` fields and validator step; stale runs are history, not evidence.
+- **references/authoring-guide.md:** the single-line frontmatter rule is labeled as the WeaverSkills validator's rule (the specification allows a multi-line `metadata` map; B-016); installer strictness noted; the Agent Skills specification re-checked at `83021e2` (frontmatter unchanged); Anthropic skill-creator's newer per-case folder layout noted, with the public repository at `e4bb5d9` still on `evals/evals.json` (open question under B-007).
+- **evals/cases.md:** new critical cases E5 (status after a change) and E6 (machine-checkable run record).
+- **Why:** the 2026-11-20 daily review (`reviews/daily/2026-11-20.md` in the WeaverSkills repository). Partial progress on BACKLOG B-040: the evaluation guide now states what matters outside the repository.
+- **Verification of this change:** structural checks only (`scripts/validate.py`, repository unit tests). No model calls were made; no eval case has been run on 0.2.0. Behavioral effect not established.
+
+## 0.1.0 (2026-10-31)
+
+First version.
