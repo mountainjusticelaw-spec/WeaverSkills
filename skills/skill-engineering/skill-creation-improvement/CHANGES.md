@@ -8,7 +8,7 @@ Firm original. This file records changes between versions and why. It is a firm 
 - **SKILL.md, Improve step 5 (Version):** any change to the package or its cases makes earlier runs stale (the fingerprint rule), not only "material" changes; change log named.
 - **SKILL.md, Create step 3:** case ID format (`A`, `T`, `E` plus a number; `yes` in the last column for critical cases), which the validator expects.
 - **SKILL.md, Inputs:** keep client material out of the package (critical case E4 expected this; the instructions did not mention confidentiality).
-- **SKILL.md, Create step 2:** credentials rule (critical case E3 expected this; nothing in the instructions covered it), and state requirements in the body because some installers reject `compatibility`.
+- **SKILL.md, Create step 2:** credentials rule (critical case E3 expected this; nothing in the instructions covered it): the requirement goes in the body always and in `compatibility` unless the target installer rejects that field. (The first draft called `compatibility` both optional and required in one sentence; corrected after Cursor Bugbot's review of PR #31, and E3 now states the same rule.)
 - **SKILL.md, Create step 4:** tests for bundled scripts and a hidden-text check on the package itself. While this review was writing a test file, escape sequences became literal invisible characters in the file without being visible in the editor; the new check caught them.
 - **SKILL.md, Quality bar:** status matches evidence for the current version and content; no client material or credential in the package.
 - **references/evaluation-guide.md:** ID format; fingerprint; the `results.json` fields and validator step; stale runs are history, not evidence.

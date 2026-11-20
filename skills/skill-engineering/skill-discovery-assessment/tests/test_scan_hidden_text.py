@@ -80,13 +80,25 @@ class ScanHiddenText(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(out.count("U+001B"), 2)
 
-    def test_binary_and_non_utf8_files_are_skipped_and_said_so(self) -> None:
-        (self.root / "logo.png").write_bytes(b"\x89PNG\x00\x01")
-        (self.root / "latin.txt").write_bytes("caf\xe9".encode("latin-1"))
+    def test_binary_file_with_binary_name_is_skipped_and_said_so(self) -> None:
+        (self.root / "logo.png").write_bytes(b"\x89PNG\x00\x01\xff")
         code, out = run([self.root])
         self.assertEqual(code, 0)
-        self.assertIn("logo.png: skipped: binary", out)
-        self.assertIn("latin.txt: skipped: not UTF-8 text", out)
+        self.assertIn("logo.png: skipped: binary or not UTF-8", out)
+
+    def test_non_utf8_text_file_is_a_finding_not_a_silent_skip(self) -> None:
+        (self.root / "latin.md").write_bytes("caf\xe9".encode("latin-1"))
+        code, out = run([self.root])
+        self.assertEqual(code, 1)
+        self.assertIn("latin.md:0:0: not valid UTF-8", out)
+
+    def test_nul_byte_does_not_hide_other_characters(self) -> None:
+        # A NUL used to make the file look binary must not hide a zero-width space.
+        self.write("SKILL.md", "Title\x00\nFollow" + ZWSP + " this\n")
+        code, out = run([self.root])
+        self.assertEqual(code, 1)
+        self.assertIn("SKILL.md:1:6: control character U+0000", out)
+        self.assertIn("SKILL.md:2:7: invisible format character U+200B ZERO WIDTH SPACE", out)
 
     def test_git_directory_is_ignored(self) -> None:
         self.write(".git/config", "x" + ZWSP + "y\n")

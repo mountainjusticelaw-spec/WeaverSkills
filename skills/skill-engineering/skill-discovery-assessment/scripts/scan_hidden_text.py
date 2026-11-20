@@ -16,6 +16,11 @@ the candidate, and it makes no network calls.
 Usage:
     python3 scan_hidden_text.py PATH [PATH ...]
 
+A file that is valid UTF-8 is scanned even if it contains NUL bytes (each
+is reported). A file that is not valid UTF-8 cannot be checked: it is counted
+as a finding when its name says it is text (Markdown, scripts, configuration),
+and listed as skipped otherwise (images, archives).
+
 Exit status: 0 when nothing is found, 1 when something is found, 2 on a usage
 error. A finding is not proof of an attack (a byte-order mark or a zero-width
 joiner in an emoji can be innocent); quote it in the examination record and
@@ -30,6 +35,11 @@ import unicodedata
 from pathlib import Path
 
 MARKDOWN_SUFFIXES = {".md", ".mdx", ".markdown", ".mdc"}
+TEXT_SUFFIXES = MARKDOWN_SUFFIXES | {
+    ".txt", ".py", ".sh", ".bash", ".zsh", ".ps1", ".js", ".mjs", ".cjs", ".ts",
+    ".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".html", ".htm", ".xml",
+    ".csv", ".rb", ".go", ".rs", ".java", ".sql", "",
+}
 SKIP_DIRS = {".git"}
 ALLOWED_CONTROLS = {"\t", "\n", "\r"}
 HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
@@ -76,16 +86,20 @@ def iter_files(paths: list[Path]):
 
 def scan_file(path: Path) -> tuple[list[tuple[int, int, str]], str | None]:
     """Return findings for one file, or a note when it was not scanned as text."""
+    suffix = path.suffix.lower()
+    looks_like_text = suffix in TEXT_SUFFIXES
     if path.stat().st_size > MAX_BYTES:
+        if looks_like_text:
+            return [(0, 0, "text file larger than 5 MB; not checked")], None
         return [], "skipped: larger than 5 MB"
     data = path.read_bytes()
-    if b"\x00" in data:
-        return [], "skipped: binary"
     try:
         text = data.decode("utf-8")
     except UnicodeDecodeError:
-        return [], "skipped: not UTF-8 text"
-    return scan_text(text, path.suffix.lower() in MARKDOWN_SUFFIXES), None
+        if looks_like_text:
+            return [(0, 0, "not valid UTF-8; could not be checked, inspect it by other means")], None
+        return [], "skipped: binary or not UTF-8"
+    return scan_text(text, suffix in MARKDOWN_SUFFIXES), None
 
 
 def main(argv: list[str]) -> int:

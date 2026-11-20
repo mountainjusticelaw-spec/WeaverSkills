@@ -41,7 +41,7 @@ Follow [references/authoring-guide.md](references/authoring-guide.md):
 - **Body**: purpose, when and when not to use, inputs, method, output, quality bar, known limitations. Explain why steps matter instead of stacking MUSTs; capable models follow reasons better than commands.
 - **Progressive disclosure**: keep `SKILL.md` under about 500 lines; move detail into `references/` and link it one level deep with a note on when to read it. Add `scripts/` only for deterministic, repeated operations.
 - **Portability**: no platform-specific tool names in the method; add a short "Platform notes" section if needed.
-- **Credentials**: if the skill needs an API key or other secret, say what it needs and where it must come from (the platform's secret store or the person's environment) in the body and, optionally, in `compatibility`. Never put a credential, or a placeholder file meant to hold one, in the package. State requirements in the body as well as in `compatibility`, because some installers reject or drop that field.
+- **Credentials**: if the skill needs an API key or other secret, say what it needs and where it must come from (the platform's secret store or the person's environment) in two places: the body, which every platform loads, and the `compatibility` field, which tells a host before loading. If the target installer rejects `compatibility` (one ChatGPT installer has), drop the field for that package and say so in the body; the body statement is never optional. Never put a credential, or a placeholder file meant to hold one, in the package.
 
 ### 3. Write evaluation cases before trusting the skill
 
