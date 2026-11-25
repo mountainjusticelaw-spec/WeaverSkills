@@ -29,8 +29,8 @@ The report's "updated" dates come from GitHub's repository `updated_at` field. T
 
 - **Its picks 2 and 3 should drop.** CaseCite (license split, a hosted application to run, its citation check is a negative-wording scan) and DocuChat (dormant, macOS-only) were assessed separately the same day: neither is recommended for adoption now; both supply ideas worth reusing.
 - **codearranger/claude-legal** is listed as "watch, licence not asserted". Its `ga-court-docs` plugin was already imported under MIT (B-076, PR #21) and repaired; the report did not know that.
-- **lexifina/georgia-law** is the country of Georgia, as the report says. The US state is `lexifina/global-law` under `united-states/georgia` (B-064, B-065).
-- **ThomasMoreAI/legal-skills-open** and **shcherbak-ai/contextgem** were assessed earlier (rejected as a source; B-066 prototype).
+- **lexifina/georgia-law** is the country of Georgia, as the report says. The US state is `lexifina/global-law` under `united-states/georgia` (B-098, B-099).
+- **ThomasMoreAI/legal-skills-open** and **shcherbak-ai/contextgem** were assessed earlier (rejected as a source; B-100 prototype).
 - **Licensing advice in the report is broadly right but loose:** AGPL obligations reach network use of a *modified* version, so unmodified self-hosting is fine; the report's "only if the firm modifies and distributes" understates the network clause.
 - **Vaulytica's "zero privacy risk"** rests on its README's statement that it runs in the browser with no upload. Not verified here; check the network traffic of the hosted page, or run it locally, before using it on client documents.
 - **"Pilot with a read-only Clio API key"** (oktopeak/clio-mcp): read-only access is set by the scopes of the Clio developer app the office registers, not by a key type. Creating or changing that app is a Tier 2 access change.

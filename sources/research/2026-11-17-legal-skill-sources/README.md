@@ -108,9 +108,9 @@ The index also lists Eleventh Circuit (56,171 decisions) and district-court (28,
 
 **Judgment:**
 
-- The Georgia statute corpus is the best open, current O.C.G.A. text found so far. It is newer (2025 supplement) and complete, where `ga-law-references` carries a partial FindLaw snapshot labelled March 2024. It is a strong candidate to replace that snapshot and to give the office's Georgia criminal skills Title 16 and Title 17 text (B-064).
+- The Georgia statute corpus is the best open, current O.C.G.A. text found so far. It is newer (2025 supplement) and complete, where `ga-law-references` carries a partial FindLaw snapshot labelled March 2024. It is a strong candidate to replace that snapshot and to give the office's Georgia criminal skills Title 16 and Title 17 text (B-098).
 - The case-law corpora are useful for pre-2019 research and citation checks. They cannot show current law and must not be the only check of good law.
-- The hosted MCP server is the easy route, but every query leaves the office. A self-hosted copy of the stdio server keeps queries local. Either connection is an owner decision (B-065).
+- The hosted MCP server is the easy route, but every query leaves the office. A self-hosted copy of the stdio server keeps queries local. Either connection is an owner decision (B-099).
 
 **`resolve_citations` (owner link to FEATURES.md):** it reads every citation in a text, up to 50,000 characters and 100 provisions.
 
