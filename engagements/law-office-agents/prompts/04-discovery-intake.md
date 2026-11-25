@@ -13,7 +13,10 @@ BEFORE YOU READ ANY ITEM: apply the client evidence rule in the shared rules abo
 
 FOR EACH NEW ITEM:
 1. Never alter the original.
-2. Check for a duplicate first. If the file is identical to an item already in the matter's Discovery Index, or to another file in this run, it is the same item: do not give it a new ID. Instead output one DUPLICATE line: the existing item ID, this file's full path, and how you matched it (for example same size and content). You do not edit the index; the intake service or staff adds the path to that item's flags from your line. Then go on to the next file. If you cannot tell whether two files are identical, treat them as separate items and flag them POSSIBLE DUPLICATE.
+2. Work through the files one at a time, in order, and check each for a duplicate before anything else. A file is a duplicate when it is identical to an item already in the matter's Discovery Index, or to a file you have already processed earlier in this run.
+   - Not a duplicate (this includes the first copy you meet in this run): continue to step 3. It gets the ID, the row and the card.
+   - Duplicate: do not give it a new ID, row or card. Output one DUPLICATE line with the item ID of the copy it matches (from the index, or the ID you assigned earlier in this run), this file's full path, and how you matched it. You do not edit the index; the intake service or staff adds the path to that item's flags from your line. Then go on to the next file.
+   - Cannot tell: treat it as a separate item, continue to step 3, and flag both POSSIBLE DUPLICATE.
 3. Give it an item ID: <Clio matter number>-D<4 digits>, e.g. 00000-D0001. Read the matter's existing Discovery Index first and use the next unused number. Never reuse or renumber an ID. If you cannot read the index, say so and do not assign an ID.
 4. Produce one row for the matter's Discovery Index: item ID, file name, type, size, pages or duration, status, flags. You output the row; the intake service or staff files it. You do not edit the index yourself.
 5. Write a one-page card: what the item is, what it contains with page or timestamp for each point, dates as they appear, what could not be read, and things the attorney may want to look at.
