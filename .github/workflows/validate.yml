@@ -55,6 +55,8 @@ jobs:
       - name: georgia-criminal-defense-elite tests
         working-directory: imported/repos/georgia-criminal-defense-elite
         run: '"$RUNNER_TEMP/venv-gcd/bin/python" -B -m pytest -q -p no:cacheprovider'
+      - name: PyYAML for the civil strategist check
+        run: python3 -m pip install -r scripts/requirements.txt
       - name: elite-georgia-civil-litigation-strategist structural checks
         run: python3 -B imported/repos/elite-georgia-civil-litigation-strategist/scripts/validate.py
 

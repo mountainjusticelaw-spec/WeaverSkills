@@ -41,7 +41,7 @@ Everything below is Tier 2 or changes the substance of your own skills, so I did
 | Token-shape scan of every text file in the tree | 0 hits across 6,855 files | Verified. This does not prove no secrets or client material are present |
 | Every `SKILL.md` body under 500 lines | Yes (largest: `accessibility`, 466) | Verified |
 | Workflow permissions | `contents: read`, tag-pinned actions, now with concurrency and timeouts | Verified. Actions are tag-pinned, not SHA-pinned (not resolvable from this session) |
-| New CI jobs (`imported`, flat-export step) on GitHub | Not yet run | Unknown until this PR's checks run |
+| New CI jobs (`imported`, flat-export step) on GitHub | First run of `imported` failed: the civil strategist check needs PyYAML, which the job had not installed (it passed locally because PyYAML was installed system-wide). Reproduced with a bare interpreter, fixed by installing `scripts/requirements.txt` in that job. The rerun result is on the PR | Verified (failure and cause); the rerun is Unknown until it completes |
 
 ## Findings
 
@@ -167,5 +167,5 @@ Not added to `BACKLOG.md` (conflict risk). IDs are placeholders.
 - Descrybe's statute text is a third-party copy, not the official published code.
 - Branch protection, repository settings, secret scanning, Actions secrets, Dropbox and Supabase state could not be read from this session.
 - The token-shape scan finds credential-shaped strings only; it cannot find client material, and it is not a substitute for the owner's judgment about what the repository holds.
-- The new CI jobs have not yet run on GitHub.
+- The new CI jobs ran once on GitHub before I finished; the `imported` job failed on a missing PyYAML install and was fixed in a follow-up commit. I had run that check only on a machine with PyYAML installed, which is why local runs missed it.
 - This is a builder-side review of work I partly changed; a separate agent or the owner should check the exporter and CI changes.
