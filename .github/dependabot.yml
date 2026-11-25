@@ -1,0 +1,26 @@
+# Keeps the pinned workflow actions and the pinned Python dependencies current.
+# Dependabot only opens pull requests; the owner merges them (AUTHORIZATION.md, Tier 2).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: /scripts
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: pip
+    directory: /skills/research/evidence-ingest/scripts
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: pip
+    directory: /skills/integrations/mcp-builder/scripts
+    schedule:
+      interval: monthly

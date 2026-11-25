@@ -1,0 +1,27 @@
+# DISABLED pending explicit owner approval.
+# Status: NOT ACTIVE
+# A scheduled configuration is not a running service.
+# Label ACTIVE only after activation prerequisites in source_registry.json are met
+# AND an actual run produces persisted logs and output.
+
+version: 1
+status: DISABLED
+proposed_defaults:
+  daily_public_source_check:
+    enabled: false
+    cadence: "0 6 * * *"
+    sources_ref: "config/source_registry.json"
+  weekly_review_digest:
+    enabled: false
+    cadence: "0 7 * * 1"
+    destinations: []  # must be approved; none configured
+activation_prerequisites:
+  - schedule_approved
+  - hosting_approved
+  - destinations_approved
+  - provider_costs_approved
+  - access_scope_approved
+  - first_run_persisted_logs
+notes:
+  - "Cursor chat sleep is not infrastructure."
+  - "Failed retrievals must surface; 'no changes' must not conceal failures."

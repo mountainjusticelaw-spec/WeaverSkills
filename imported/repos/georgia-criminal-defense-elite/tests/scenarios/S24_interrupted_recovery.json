@@ -1,0 +1,8 @@
+{
+  "id": "S24",
+  "kind": "interrupted_recovery",
+  "input": {},
+  "expect": {
+    "idempotent_catchup": true
+  }
+}

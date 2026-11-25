@@ -31,19 +31,22 @@ Order for the daily skill review (scheduled task). Created 2026-11-19 from `cata
 | 23 | test-driven-development | engineering | 0.3.0 | evaluated | 2026-11-04 | — | |
 | 24 | two-axis-code-review | engineering | 0.1.0 | evaluated | 2026-11-04 | — | |
 | 25 | security-and-hardening | security | 0.2.0 | evaluated | 2026-11-04 | — | |
-| 26 | ga-criminal-deadline-sentinel | legal | 0.1.0 | structurally-checked | 2026-11-18 | — | |
-| 27 | ga-civil-litigation | legal | 0.1.0 | structurally-checked | 2026-11-19 | — | |
-| 28 | ga-domestic-relations | legal | 0.1.0 | structurally-checked | 2026-11-19 | — | |
-| 29 | ga-real-property | legal | 0.1.0 | structurally-checked | 2026-11-19 | — | |
-| 30 | ga-estates-trusts | legal | 0.1.0 | structurally-checked | 2026-11-19 | — | |
-| 31 | ga-personal-injury | legal | 0.1.0 | structurally-checked | 2026-11-19 | — | |
-| 32 | opportunity-development | consulting | 0.2.0 | structurally-checked | 2026-10-31 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
-| 33 | research-evidence-assessment | research | 0.1.0 | structurally-checked | 2026-10-31 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
-| 34 | engagement-handoff | operations | 0.2.0 | structurally-checked | 2026-10-31 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
-| 35 | institutional-learning | operations | 0.2.0 | structurally-checked | 2026-10-31 | 2026-11-20 | [2026-11-20](2026-11-20.md) |
-| 36 | skill-discovery-assessment | skill-engineering | 0.1.0 | structurally-checked | 2026-10-31 | 2026-11-20 | [2026-11-20](2026-11-20.md) |
-| 37 | skill-creation-improvement | skill-engineering | 0.1.0 | structurally-checked | 2026-10-31 | 2026-11-20 | [2026-11-20](2026-11-20.md) |
+| 26 | skill-library | operations | 0.1.0 | structurally-checked | 2026-11-17 | — | |
+| 27 | ga-criminal-deadline-sentinel | legal | 0.1.0 | structurally-checked | 2026-11-18 | — | |
+| 28 | ga-civil-litigation | legal | 0.1.0 | structurally-checked | 2026-11-19 | — | |
+| 29 | ga-domestic-relations | legal | 0.1.0 | structurally-checked | 2026-11-19 | — | |
+| 30 | ga-real-property | legal | 0.1.0 | structurally-checked | 2026-11-19 | — | |
+| 31 | ga-estates-trusts | legal | 0.1.0 | structurally-checked | 2026-11-19 | — | |
+| 32 | ga-personal-injury | legal | 0.1.0 | structurally-checked | 2026-11-19 | — | |
+| 33 | elite-georgia-civil-litigation-strategist | legal | 0.1.0 | structurally-checked | 2026-11-25 | — | |
+| 34 | ga-proposed-order-candor-gate | legal | 0.1.0 | structurally-checked | 2026-11-25 | — | |
+| 35 | opportunity-development | consulting | 0.2.0 | structurally-checked | 2026-10-31 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
+| 36 | research-evidence-assessment | research | 0.1.0 | structurally-checked | 2026-10-31 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
+| 37 | engagement-handoff | operations | 0.2.0 | structurally-checked | 2026-10-31 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
+| 38 | institutional-learning | operations | 0.2.0 | structurally-checked | 2026-10-31 | 2026-11-20 | [2026-11-20](2026-11-20.md) |
+| 39 | skill-discovery-assessment | skill-engineering | 0.1.0 | structurally-checked | 2026-10-31 | 2026-11-20 | [2026-11-20](2026-11-20.md) |
+| 40 | skill-creation-improvement | skill-engineering | 0.1.0 | structurally-checked | 2026-10-31 | 2026-11-20 | [2026-11-20](2026-11-20.md) |
 
 ## Not in the catalog yet
 
-Packages on open pull requests (for example the Georgia court-document skills on PR #21) join the rotation when they merge into `main`. The six Georgia legal skills merged through PRs #26 and #29 joined on 2026-11-20 at their catalog `updated` dates.
+Packages on open pull requests (for example the Georgia court-document skills on PR #21) join the rotation when they merge into `main`. The six Georgia legal skills merged through PRs #26 and #29 joined on 2026-11-20 at their catalog `updated` dates. `skill-library`, `elite-georgia-civil-litigation-strategist`, and `ga-proposed-order-candor-gate` joined on 2026-11-25, when `main` was merged into this branch.

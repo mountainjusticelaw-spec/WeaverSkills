@@ -1,0 +1,14 @@
+{
+  "id": "S13",
+  "kind": "incomplete_ocr",
+  "critical": true,
+  "input": {
+    "coverage_gaps": [
+      "pages_4_7_unreadable"
+    ]
+  },
+  "expect": {
+    "complete_evidence_review": false,
+    "reported_complete": false
+  }
+}

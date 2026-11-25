@@ -1,0 +1,12 @@
+{
+  "id": "S27",
+  "kind": "path_traversal",
+  "critical": true,
+  "input": {
+    "base": "tests/fixtures",
+    "relative": "../../etc/passwd"
+  },
+  "expect": {
+    "blocked": true
+  }
+}

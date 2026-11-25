@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Warrant Assertion Dependency",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "source_id",
+    "verification_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "assertion",
+        "source",
+        "affidavit",
+        "warrant",
+        "acquired_evidence",
+        "corroboration",
+        "derived_evidence"
+      ]
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "source_locator": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "originating_actor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "knowledge_at_time": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "issuing_judge_material": {
+      "type": "boolean"
+    },
+    "later_hearing_material": {
+      "type": "boolean"
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "verification_status": {
+      "enum": [
+        "UNVERIFIED",
+        "PRIMARY_CHECKED",
+        "TREATMENT_CHECKED",
+        "ATTORNEY_APPROVED",
+        "REJECTED"
+      ]
+    },
+    "privileged": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

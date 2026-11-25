@@ -1,0 +1,5 @@
+register: exit=0
+324 instance(s); 0 error(s)
+
+authorities.jsonl: exit=0
+19 instance(s); 0 error(s)
