@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import sys
 import tempfile
+import time
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -149,6 +150,34 @@ class ScanHiddenText(unittest.TestCase):
         code, out = run([self.root])
         self.assertEqual(code, 1)
         self.assertIn("SKILL.md:4:1: HTML comment", out)
+
+    def test_hostile_inputs_finish_quickly(self) -> None:
+        # Long backtick runs, dense comments and many unclosed openings used to
+        # take quadratic time; each must now finish well inside the bound.
+        cases = {
+            "ticks.md": "x " + "`" * 200_000 + "\n",
+            "ticks2.md": "x " + "`" * 100_000 + "a" + "`" * 100_001 + "\n",
+            "dense.md": "<!-- x -->" * 100_000 + "\n",
+            "open.md": "<!--\n" * 100_000,
+        }
+        for name, text in cases.items():
+            for other in self.root.iterdir():
+                other.unlink()
+            self.write(name, text)
+            started = time.monotonic()
+            run([self.root])
+            self.assertLess(time.monotonic() - started, 10, name)
+
+    def test_long_finding_lists_are_capped_with_a_count(self) -> None:
+        self.write("SKILL.md", ("a" + ZWSP) * 500 + "\n")
+        code, out = run([self.root])
+        self.assertEqual(code, 1)
+        self.assertIn("300 more finding(s) in this file not listed", out)
+
+    def test_inline_code_spans_follow_commonmark_run_lengths(self) -> None:
+        self.assertEqual(scan.mask_inline_code("a `<!--` b"), "a        b")
+        self.assertEqual(scan.mask_inline_code("``a ` b`` <!--"), " " * 10 + "<!--")
+        self.assertEqual(scan.mask_inline_code("` unclosed <!--"), "` unclosed <!--")
 
     def test_missing_path_is_a_usage_error(self) -> None:
         code = scan.main([str(self.root / "nope")])

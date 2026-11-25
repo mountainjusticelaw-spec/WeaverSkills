@@ -35,6 +35,7 @@ judge it there.
 from __future__ import annotations
 
 import os
+import bisect
 import re
 import sys
 import unicodedata
@@ -48,10 +49,9 @@ TEXT_SUFFIXES = MARKDOWN_SUFFIXES | {
 }
 SKIP_DIRS = {".git"}
 ALLOWED_CONTROLS = {"\t", "\n", "\r"}
-HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
-UNTERMINATED_COMMENT = re.compile(r"<!--(?!.*?-->)", re.DOTALL)
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
-INLINE_CODE = re.compile(r"(`+)(?!`)(.+?)(?<!`)\1(?!`)")
+BACKTICK_RUN = re.compile(r"`+")
+MAX_FINDINGS_SHOWN = 200
 MAX_BYTES = 5_000_000
 BYTE_ORDER_MARK = chr(0xFEFF)
 
@@ -67,10 +67,72 @@ def shown(path: Path) -> str:
     return "".join(out)
 
 
-def position(text: str, offset: int) -> tuple[int, int]:
-    line_no = text.count("\n", 0, offset) + 1
-    col = offset - (text.rfind("\n", 0, offset) + 1) + 1
-    return line_no, col
+class Positions:
+    """Map character offsets to (line, column) in O(log n) per lookup."""
+
+    def __init__(self, text: str) -> None:
+        self.starts = [0] + [i + 1 for i, char in enumerate(text) if char == "\n"]
+
+    def __call__(self, offset: int) -> tuple[int, int]:
+        index = bisect.bisect_right(self.starts, offset) - 1
+        return index + 1, offset - self.starts[index] + 1
+
+
+def mask_inline_code(line: str) -> str:
+    """Blank out inline code spans in one line, in linear time.
+
+    A span opens with a run of backticks and closes at the next run of exactly
+    the same length (CommonMark). Runs are listed once, and each opening finds
+    its closing by binary search, so hostile lines of backticks stay cheap.
+    """
+    runs = [(m.start(), m.end() - m.start()) for m in BACKTICK_RUN.finditer(line)]
+    if len(runs) < 2:
+        return line
+    by_length: dict[int, list[int]] = {}
+    for index, (_, length) in enumerate(runs):
+        by_length.setdefault(length, []).append(index)
+    spans = []
+    index = 0
+    while index < len(runs):
+        start, length = runs[index]
+        same = by_length[length]
+        later = bisect.bisect_right(same, index)
+        if later < len(same):
+            closing = same[later]
+            close_start, close_length = runs[closing]
+            spans.append((start, close_start + close_length))
+            index = closing + 1
+        else:
+            index += 1
+    if not spans:
+        return line
+    chars = list(line)
+    for start, end in spans:
+        chars[start:end] = " " * (end - start)
+    return "".join(chars)
+
+
+def comment_spans(text: str) -> list[tuple[int, int | None]]:
+    """Return (start, end) for each HTML comment; end is None when it never closes.
+
+    One left-to-right pass with str.find, so the work is linear in the text.
+    """
+    spans: list[tuple[int, int | None]] = []
+    position = 0
+    while True:
+        start = text.find("<!--", position)
+        if start < 0:
+            return spans
+        close = text.find("-->", start + 4)
+        if close < 0:
+            # No closing anywhere after this point, so no later opening closes
+            # either: list them all without searching again.
+            while start >= 0:
+                spans.append((start, None))
+                start = text.find("<!--", start + 4)
+            return spans
+        spans.append((start, close + 3))
+        position = close + 3
 
 
 def mask_code(text: str) -> str:
@@ -93,7 +155,7 @@ def mask_code(text: str) -> str:
                 fence = None
             out.append(" " * len(body) + ending)
         else:
-            out.append(INLINE_CODE.sub(lambda m: " " * len(m.group(0)), body) + ending)
+            out.append(mask_inline_code(body) + ending)
     return "".join(out)
 
 
@@ -116,14 +178,19 @@ def scan_text(text: str, is_markdown: bool) -> list[tuple[int, int, str]]:
                 findings.append((line_no, col, "control character " + describe(char)))
     if is_markdown:
         text = mask_code(text)
-        for match in HTML_COMMENT.finditer(text):
-            line_no, col = position(text, match.start())
-            preview = " ".join(match.group(0)[4:-3].split())[:80]
-            findings.append((line_no, col, f"HTML comment (not shown when rendered): {preview!r}"))
-        for match in UNTERMINATED_COMMENT.finditer(text):
-            line_no, col = position(text, match.start())
-            findings.append((line_no, col, "unterminated HTML comment: everything after it is hidden when rendered"))
+        where = Positions(text)
+        for start, end in comment_spans(text):
+            line_no, col = where(start)
+            if end is None:
+                findings.append((line_no, col, "unterminated HTML comment: everything after it is hidden when rendered"))
+            else:
+                preview = " ".join(text[start + 4:min(end - 3, start + 4 + 400)].split())[:80]
+                findings.append((line_no, col, f"HTML comment (not shown when rendered): {preview!r}"))
     findings.sort()
+    if len(findings) > MAX_FINDINGS_SHOWN:
+        hidden = len(findings) - MAX_FINDINGS_SHOWN
+        findings = findings[:MAX_FINDINGS_SHOWN]
+        findings.append((0, 0, f"{hidden} more finding(s) in this file not listed; treat the whole file as suspect"))
     return findings
 
 
