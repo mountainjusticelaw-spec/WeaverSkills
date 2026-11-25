@@ -38,15 +38,16 @@ The session that built the first slice could not read the State's own files: the
 - **Nothing is VERIFIED until the State's file is read.** B-091. That needs either `legis.ga.gov` allowed in the environment network policy (an access change, so it needs the owner's approval under AUTHORIZATION.md) or a tool that returns the file bytes. The decision card on this question is unanswered; the work does not depend on the answer.
 - **LEAD rows expire 2026-12-31** (`revalidate_by`) and then fail the citation check as stale until read (B-092).
 - **Two checker defects were found and fixed during the build**, each with tests: a citation written as "Section 17-4-40", "OCGA 17-4-41" or the far end of a range passed unseen (now reported as UNREAD and failed), and `render` hid the row notes that carry section-specific cautions (now printed).
+- **Five more checker gaps were found by an outside code review of PR #34 and fixed with tests:** a subsection range or list after a citation (`§ 17-5-30(a)-(c)`, `(a), (b)`, or a hyphen-joined second section) was judged only at its first element and passed (now UNREAD); `render`, `quote-check` and `export` used quoted text from a row whose seal did not match or was missing (now refused, exit 2); a future `retrieved_on`, `read_on` or `in_force_as_of` was accepted (now an error; `in_force_as_of` is the date the later-act check covers, so it is bounded by the day of the check, not by the read date); a malformed `--today` exited 1, as a finding, instead of 2; and a non-UTF-8 ledger or draft file crashed instead of reporting an input error. Each is reproduced on a scratch copy before the fix.
 - **No behavioural evaluation yet.** The catalog status stays `structurally-checked` until B-093 records an independent run.
 - **Thin practice-area workflow skills are deferred** (B-094) until the evaluation passes.
 - **Statute text stays in this private repository** for the firm's own use; it should not be copied into a public location.
 
 ## Evidence
 
-- `skills/legal/ga-statute-authority-ledger/` (checker, 124 unit tests, 21 rows, `references/ledger-format.md`, `evals/cases.md`).
+- `skills/legal/ga-statute-authority-ledger/` (checker, 142 unit tests, 21 rows, `references/ledger-format.md`, `evals/cases.md`).
 - `python3 -B scripts/ledger_check.py validate` reports 21 rows: 0 VERIFIED, 11 CONFIRMED-CHECK, 10 LEAD.
 - `verify-capture` matched all 95 excerpts verbatim against the page text each connector scrape returned. That shows the quotations match what the connector returned, not that the mirror matches the State's text.
 - The imported `authority_db.py validate` accepted the 105 exported records.
-- Mutation checks on scratch copies of the checker: 12 of 12 earlier mutations and 6 of 6 for the UNREAD logic were caught by the tests.
+- Mutation checks on scratch copies of the checker: 12 of 12 earlier mutations and 6 of 6 for the UNREAD logic were caught by the tests. For the five review fixes, the new test file was run against the checker as it stood before them: 15 distinct tests fail (36 failures and 6 errors counting subtests), so the tests do detect the old behavior; the prose-negative guard tests pass on both, as intended.
 - Retrieval notes recorded in `ledger/sources.json` (the 403, the connector route, and the sentence-pin counts).

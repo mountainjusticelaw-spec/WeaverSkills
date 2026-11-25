@@ -325,6 +325,23 @@ class TestValidateRow(Base):
         self.assertHas(errs, "in_force_as_of may be set only")
         self.assertHas(check(verified_row(in_force_as_of=None))[0], "needs in_force_as_of")
 
+    def test_dates_cannot_be_in_the_future(self):
+        tomorrow = (TODAY + dt.timedelta(days=1)).isoformat()
+        for future in ("2099-01-01", tomorrow):
+            with self.subTest(in_force_as_of=future):
+                self.assertHas(check(verified_row(in_force_as_of=future))[0],
+                               f"in_force_as_of {future} is later than the date of this check")
+        self.assertHas(check(sealed(cc_row(retrieved_on=tomorrow)))[0], f"retrieved_on {tomorrow} is later")
+        self.assertHas(check(lead_row(retrieved_on=tomorrow))[0], f"retrieved_on {tomorrow} is later")
+        row = verified_row()
+        row["official_read"]["read_on"] = tomorrow
+        self.assertHas(check(row)[0], f"official_read.read_on {tomorrow} is later")
+
+    def test_in_force_date_may_be_today_or_earlier_than_the_read(self):
+        # in_force_as_of is the date the later-act check covers, so it need not equal the read date.
+        self.assertEqual(check(verified_row(in_force_as_of=TODAY_S))[0], [])
+        self.assertEqual(check(verified_row(in_force_as_of="2026-11-20"))[0], [])
+
     def test_verified_is_always_sealed(self):
         row = verified_row()
         del row["excerpts"][0]["quote_sha256"]
@@ -431,6 +448,14 @@ class TestValidateLedger(LedgerCase):
         errs, _ = lc.validate_ledger(root, TODAY)
         self.assertHas(errs, "bad.json: cannot read")
         self.assertHas(errs, "list.json: must be a JSON object")
+
+    def test_non_utf8_files_are_load_errors_not_crashes(self):
+        root = self.ledger([sealed(cc_row())])
+        (root / "sections" / "bad.json").write_bytes(b"\xff\xfe{")
+        self.assertHas(lc.validate_ledger(root, TODAY)[0], "bad.json: cannot read")
+        self.assertEqual(run(*self.argv(root, "validate"))[0], 1)
+        (root / "sources.json").write_bytes(b"\xff\xfe{")
+        self.assertHas(lc.validate_ledger(root, TODAY)[0], "sources.json: cannot read")
 
     def test_empty_ledger_and_missing_sections_directory(self):
         self.assertHas(lc.validate_ledger(self.ledger([]), TODAY)[0], "ledger has no rows")
@@ -682,6 +707,45 @@ class TestCitations(LedgerCase):
         self.assertEqual([(r["text"], r["level"]) for r in results],
                          [("§ 99-9-1(a)", "OK"), ("99-9-2", "FAIL")])
 
+    def test_subsection_ranges_and_lists_are_unread(self):
+        # Only the first part of these would be judged, so the rest must not pass unseen.
+        for text in ("O.C.G.A. § 99-9-1(a)-(z)", "§ 99-9-1(a)–(c)", "§ 99-9-1(a) — (c)",
+                     "§ 99-9-1(a) through (c)", "§ 99-9-1(a) thru (c)", "§ 99-9-1(a) to (c)",
+                     "§ 99-9-1(a) and (b)", "§ 99-9-1(a), (b)", "§ 99-9-1(a); (b)", "§ 99-9-1(a) & (b)",
+                     "§ 99-9-1(a) or (b)", "§ 99-9-1(b)(2)-(4)", "§§ 99-9-1(a) and 99-9-2(b)-(d)"):
+            with self.subTest(text=text):
+                results = lc.check_citations(text, citation_rows(), TODAY)
+                unread = [r for r in results if r.get("unread")]
+                self.assertEqual(len(unread), 1, results)
+                self.assertEqual(unread[0]["level"], "FAIL")
+                self.assertIn("UNREAD", unread[0]["message"])
+
+    def test_the_unread_range_shows_what_was_written(self):
+        results = lc.check_citations("see O.C.G.A. § 99-9-1(a)-(z) here", citation_rows(), TODAY)
+        unread = [r for r in results if r.get("unread")]
+        self.assertEqual((unread[0]["text"], unread[0]["section"], unread[0]["line"]),
+                         ("O.C.G.A. § 99-9-1(a)-(z)", "99-9-1", 1))
+
+    def test_hyphen_joined_second_section_is_unread(self):
+        for text in ("O.C.G.A. § 99-9-1-99-9-2", "O.C.G.A. § 99-9-1(a)-99-9-2"):
+            with self.subTest(text=text):
+                unread = [r for r in lc.check_citations(text, citation_rows(), TODAY) if r.get("unread")]
+                self.assertEqual(len(unread), 1)
+                self.assertIn("99-9-2", unread[0]["text"])
+
+    def test_prose_after_a_citation_is_not_a_continuation(self):
+        for text in ("§ 99-9-1(a) and the court agreed", "§ 99-9-1(a), which the officer read",
+                     "§ 99-9-1(a) (2024)", "§ 99-9-1(a) to the jury", "§ 99-9-1(a)(1) - the next point",
+                     "§§ 99-9-1(a) and 99-9-2"):
+            with self.subTest(text=text):
+                self.assertFalse(any(r.get("unread") for r in lc.check_citations(text, citation_rows(), TODAY)))
+
+    def test_range_unread_is_reported_once_per_wording(self):
+        text = "§ 99-9-1(a)-(z) first.\n§ 99-9-1(a)-(z) again."
+        unread = [r for r in lc.check_citations(text, citation_rows(), TODAY) if r.get("unread")]
+        self.assertEqual(len(unread), 1)
+        self.assertEqual(unread[0]["line"], 1)
+
     def test_read_citations_are_not_also_reported_unread(self):
         for text in ("O.C.G.A. § 99-9-1(a)", "§§ 99-9-1(a), 99-9-2 and 99-9-8", "see § 12-3-4.5(a)."):
             with self.subTest(text=text):
@@ -718,6 +782,8 @@ class TestCitations(LedgerCase):
             ("No citations here.", [], 0),
             ("Section 99-9-1(a) applies.", [], 1),
             ("§§ 99-9-1(a) through 99-9-2 apply.", [], 1),
+            ("O.C.G.A. § 99-9-1(a)-(z) applies.", [], 1),
+            ("O.C.G.A. § 99-9-1(a) and (b) apply.", [], 1),
         )
         for text, extra, want in cases:
             with self.subTest(text=text, extra=extra):
@@ -740,10 +806,28 @@ class TestCitations(LedgerCase):
         self.assertIn("FAIL line 1: 99-9-1: UNREAD", out)
         self.assertIn("1 citation(s), 1 unread, 1 FAIL, 0 WARN", out)
 
+    def test_cli_summary_counts_a_range_as_unread(self):
+        root = self.ledger(list(citation_rows().values()))
+        code, out = run(*self.argv(root, "cite-check", "-"), stdin="O.C.G.A. § 99-9-1(a)-(z)")
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL line 1: O.C.G.A. § 99-9-1(a)-(z): UNREAD", out)
+        self.assertIn("1 citation(s), 1 unread, 1 FAIL, 0 WARN", out)
+
     def test_cli_unreadable_input_and_ledger(self):
         root = self.ledger(list(citation_rows().values()))
         self.assertEqual(run(*self.argv(root, "cite-check", str(self.tmp / "missing.txt")))[0], 2)
         self.assertEqual(run(*self.argv(self.tmp / "nowhere", "cite-check", "-"), stdin="x")[0], 2)
+
+    def test_cli_binary_input_is_an_input_error_not_a_crash(self):
+        # A Word or PDF file handed over by mistake is not UTF-8 text.
+        root = self.ledger(list(citation_rows().values()))
+        blob = self.tmp / "draft.docx"
+        blob.write_bytes(b"PK\x03\x04\xff\xfe\x00not text")
+        for argv in (("cite-check", str(blob)), ("quote-check", "99-9-1", "--file", str(blob))):
+            with self.subTest(argv=argv):
+                code, out = run(*self.argv(root, *argv))
+                self.assertEqual(code, 2, out)
+                self.assertIn("cannot read input", out)
 
 
 # --------------------------------------------------------------------------- quote-check
@@ -964,6 +1048,76 @@ class TestExport(LedgerCase):
 
 # --------------------------------------------------------------------------- command line
 
+# --------------------------------------------------------------------------- seal gate
+
+class TestSealGate(LedgerCase):
+    """Commands that hand out quoted statute text refuse a ledger whose seals do not match."""
+
+    QUOTE = "The officer shall wait ten days before filing the notice."
+
+    def row(self, tamper: bool = False, seal: bool = True) -> dict:
+        row = cc_row(excerpts=[ex("(a)", self.QUOTE)])
+        if seal:
+            row = sealed(row)
+        if tamper:
+            row["excerpts"][0]["quote"] = self.QUOTE.replace("ten", "twenty")
+        return row
+
+    def quoted_commands(self):
+        return (("quote-check", "99-9-1", "--text", "The officer shall wait twenty days before"),
+                ("render", "99-9-1"), ("render",), ("export",))
+
+    def test_changed_quote_is_refused(self):
+        root = self.ledger([self.row(tamper=True)])
+        for argv in self.quoted_commands():
+            with self.subTest(argv=argv):
+                code, out = run(*self.argv(root, *argv))
+                self.assertEqual(code, 2, out)
+                self.assertIn("99-9-1 (a): quote_sha256 does not match the quote", out)
+                self.assertIn("refusing to use quoted text", out)
+                self.assertNotIn("twenty", out)  # the altered wording is never handed out
+
+    def test_unsealed_quote_is_refused(self):
+        root = self.ledger([self.row(seal=False)])
+        for argv in self.quoted_commands():
+            with self.subTest(argv=argv):
+                code, out = run(*self.argv(root, *argv))
+                self.assertEqual(code, 2, out)
+                self.assertIn("quote is not sealed", out)
+
+    def test_refused_export_writes_nothing(self):
+        root = self.ledger([self.row(tamper=True)])
+        out_file = self.tmp / "records.jsonl"
+        self.assertEqual(run(*self.argv(root, "export", "--out", str(out_file)))[0], 2)
+        self.assertFalse(out_file.exists())
+
+    def test_intact_ledger_is_unaffected(self):
+        root = self.ledger([self.row()])
+        self.assertEqual(run(*self.argv(root, "quote-check", "99-9-1", "--text", "The officer shall wait ten days"))[0], 0)
+        self.assertEqual(run(*self.argv(root, "render", "99-9-1"))[0], 0)
+        self.assertEqual(run(*self.argv(root, "export"))[0], 0)
+
+    def test_commands_that_do_not_quote_text_still_run(self):
+        root = self.ledger([self.row(tamper=True)])
+        self.assertEqual(run(*self.argv(root, "banner"))[0], 0)
+        draft = self.tmp / "draft.txt"
+        draft.write_text("O.C.G.A. § 99-9-1(a)", encoding="utf-8")
+        self.assertEqual(run(*self.argv(root, "cite-check", str(draft)))[0], 0)
+        # validate reports the change; seal refuses it without --reseal.
+        self.assertEqual(run(*self.argv(root, "validate"))[0], 1)
+        self.assertEqual(run(*self.argv(root, "seal"))[0], 1)
+
+    def test_reseal_lifts_the_refusal(self):
+        root = self.ledger([self.row(tamper=True)])
+        self.assertEqual(run(*self.argv(root, "seal", "--reseal", "99-9-1"))[0], 0)
+        self.assertEqual(run(*self.argv(root, "render", "99-9-1"))[0], 0)
+
+    def test_malformed_excerpts_are_skipped_by_the_seal_check(self):
+        self.assertEqual(lc.seal_errors({"x": {"excerpts": ["junk", None, {"pin": "(a)"}]}}), [])
+        self.assertEqual(lc.seal_errors({"x": {"excerpts": "junk"}}), [])
+        self.assertEqual(lc.seal_errors({"x": {}}), [])
+
+
 class TestCli(LedgerCase):
     def test_validate(self):
         root = self.ledger([sealed(cc_row()), lead_row()])
@@ -1032,11 +1186,23 @@ class TestCli(LedgerCase):
                 self.assertEqual(run(*self.argv(nowhere, command))[0], 2)
         self.assertEqual(run(*self.argv(nowhere, "validate"))[0], 1)
 
-    def test_bad_today_is_refused(self):
+    def test_bad_today_is_a_usage_error_not_a_finding(self):
+        # Exit 1 means "findings"; a bad argument must exit 2 like every other usage error.
         root = self.ledger([sealed(cc_row())])
-        with self.assertRaises(SystemExit) as raised:
-            lc.main(["--ledger", str(root), "--today", "2026-13-45", "banner"])
-        self.assertIn("--today must be YYYY-MM-DD", str(raised.exception))
+        for bad in ("2026-13-45", "2026-99-99", "tomorrow", "2026-11-5", ""):
+            with self.subTest(today=bad):
+                stderr = io.StringIO()
+                with contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit) as raised:
+                    lc.main(["--ledger", str(root), "--today", bad, "banner"])
+                self.assertEqual(raised.exception.code, 2)
+                self.assertIn("--today", stderr.getvalue())
+                self.assertIn("YYYY-MM-DD", stderr.getvalue())
+
+    def test_export_to_an_unwritable_path_is_an_input_error(self):
+        root = self.ledger([sealed(cc_row())])
+        code, out = run(*self.argv(root, "export", "--out", str(self.tmp)))  # a directory
+        self.assertEqual(code, 2)
+        self.assertIn("cannot write", out)
 
     def test_usage_errors_exit_2(self):
         for argv in ([], ["nonsense"]):

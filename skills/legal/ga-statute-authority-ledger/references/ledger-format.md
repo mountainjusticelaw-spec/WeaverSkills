@@ -54,7 +54,7 @@ An excerpt is one quoted passage with the proposition it supports:
 
 - **Pins are unique within a row.** Use the subsection path, for example `(b)(2)` or `(f)(1)`. When one subsection holds several passages, add the sentence count: `(f)(1) sentence 1`, `(f)(1) sentence 2`. Sentence counts are the maintainer's own count of the retrieved text and are checked once against the capture; they are not part of the statute.
 - **No ellipsis.** A quotation with `...` or `…` is rejected. Record each passage as its own excerpt.
-- **`quote_sha256`** is the SHA-256 of the normalized quote (Unicode NFC, curly quotation marks made straight, the mirror's doubled apostrophe `''` made a double quotation mark, whitespace collapsed, ends trimmed). `seal` writes it. `validate` fails if the quote no longer matches its hash, so a quotation cannot change without a visible, deliberate reseal.
+- **`quote_sha256`** is the SHA-256 of the normalized quote (Unicode NFC, curly quotation marks made straight, the mirror's doubled apostrophe `''` made a double quotation mark, whitespace collapsed, ends trimmed). `seal` writes it. `validate` fails if the quote no longer matches its hash, so a quotation cannot change without a visible, deliberate reseal. `render`, `quote-check` and `export` use quoted text, so they refuse to run (exit 2) while any excerpt is unsealed or no longer matches its hash, and say which row. `banner`, `cite-check`, `validate` and `seal` do not use quoted text and still run.
 
 ## Adding or upgrading a row
 
@@ -72,7 +72,7 @@ All of these are needed; none can be inferred.
 1. Read the State's volume itself (the file named in `official_page_url`), not a connector's extract of it. Record `official_read.method`, `official_read.read_on` and the file's SHA-256.
 2. Confirm the edition printed on the page and update `source_edition`.
 3. Check every act since that edition against the Act's own effective-date and applicability sections, add each to `later_acts` with `reflected_in_text`, and only then set `later_acts_check` to `complete`.
-4. Set `in_force_as_of` to the date that check covers.
+4. Set `in_force_as_of` to the date that check covers. It cannot be later than the day of the check: `validate` rejects an `in_force_as_of`, `retrieved_on` or `official_read.read_on` that is later than today.
 5. Change `status`, `trust_tier` and `source_tier`; register the URL prefix for any new source in `sources.json` first.
 
 ### Handling a LEAD
@@ -81,7 +81,7 @@ A LEAD is a reason to read a section, not authority. Replace it with a retrieved
 
 ## Commands
 
-All commands take the global options `--ledger DIR` and `--today YYYY-MM-DD` before the subcommand. Exit status: 0 clean, 1 findings, 2 input error.
+All commands take the global options `--ledger DIR` and `--today YYYY-MM-DD` before the subcommand. Exit status: 0 clean, 1 findings, 2 input or usage error (an unreadable or non-UTF-8 file, an unwritable `--out`, a `--today` that is not a real date, or a refusal because quoted text is unsealed or changed).
 
 | Command | Use |
 |---|---|
@@ -98,13 +98,13 @@ All commands take the global options `--ledger DIR` and `--today YYYY-MM-DD` bef
 
 It reads `O.C.G.A. § N-N-N(a)(b)`, `OCGA § ...`, a bare `§ N-N-N`, and lists such as `§§ A, B and C`. It does not read the word "Section", a number with no section symbol (`OCGA 17-4-41`), or the far end of a range ("through"), so write each citation with its own section symbol.
 
-Any number shaped like a Code section (`N-N-N`) that none of those forms read is reported as a FAIL marked UNREAD, so a draft cannot pass a section the checker never judged. Dates such as `2026-11-25`, phone numbers, docket numbers such as `21-CR-123` and page ranges are not section-shaped. A date written `03-03-26` is, and is reported; reword it.
+Any number shaped like a Code section (`N-N-N`) that none of those forms read is reported as a FAIL marked UNREAD, so a draft cannot pass a section the checker never judged. A subsection range or list that runs on after a citation is UNREAD too: `§ 17-5-30(a)-(c)`, `§ 17-5-30(a) through (c)`, `§ 17-5-30(a), (b)` and a hyphen-joined `§ 17-4-20-17-4-25` each report the whole span as UNREAD, because only the first subsection or section would otherwise be judged and the rest would pass unseen. Cite each subsection and each section on its own, in full. Dates such as `2026-11-25`, phone numbers, docket numbers such as `21-CR-123` and page ranges are not section-shaped. A date written `03-03-26` is, and is reported; reword it.
 
 | Result | When |
 |---|---|
 | OK | The pin matches a ledger excerpt exactly, or the section is held in full and cited without a pin. |
 | WARN | No pin on an excerpts-only row; only a broader excerpt is held; or only sub-parts of the cited provision are held. Resolve each by citing the excerpt's own pin. |
-| FAIL | The section is not in the ledger, is a LEAD, is past `revalidate_by`, no excerpt matches the pin, or the number is UNREAD (written in a form the checker does not read). |
+| FAIL | The section is not in the ledger, is a LEAD, is past `revalidate_by`, no excerpt matches the pin, or the number or range is UNREAD (written in a form the checker does not read). |
 
 ### Export
 

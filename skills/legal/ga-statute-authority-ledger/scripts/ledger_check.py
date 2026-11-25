@@ -68,7 +68,8 @@ ELLIPSIS_RE = re.compile(r"\.\s?\.\s?\.|…")
 PIN_GROUP_RE = re.compile(r"\(([A-Za-z0-9]+)\)")
 LEADING_PIN_RE = re.compile(r"^\s*((?:\([A-Za-z0-9]+\))*)")
 
-# O.C.G.A. citation forms recognized by cite-check. Ranges ("through") are not expanded.
+# O.C.G.A. citation forms recognized by cite-check. Ranges are not expanded: a range or list that
+# runs on after a read citation is reported as UNREAD (see CONTINUATION_RE and SECTION_SHAPED_RE).
 CITE_RE = re.compile(
     r"(?P<prefix>(?:O\.?\s?C\.?\s?G\.?\s?A\.?\s*)?)(?P<sym>§§?)\s*"
     r"(?P<sec>\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?)(?P<pins>(?:\([A-Za-z0-9]{1,4}\))*)"
@@ -80,6 +81,12 @@ FOLLOW_RE = re.compile(
 # Any number shaped like a Code section. Used to catch citations written in a form CITE_RE does not
 # read ("Section 17-4-40", "OCGA 17-4-41", the second end of a range), which would otherwise pass unseen.
 SECTION_SHAPED_RE = re.compile(r"(?<![\w.\-])\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?(?![\w\-])")
+# What can trail a read citation and go unchecked: a range or list that runs on into other subsections
+# ("(a)-(z)", "(a) through (c)", "(a) and (b)"), or a second section joined by a hyphen ("17-4-20-17-4-25").
+CONTINUATION_RE = re.compile(
+    r"(?:\s*(?:[-–—]|,|;|&|\band\b|\bor\b|\bthrough\b|\bthru\b|\bto\b)\s*\([A-Za-z0-9]{1,4}\)"
+    r"|-\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?(?![\w\-]))"
+)
 MIN_QUOTE_CHARS = 20
 
 
@@ -161,7 +168,7 @@ def load_rows(ledger_dir: Path) -> tuple[dict[str, dict], list[str]]:
     for path in sorted(sections_dir.glob("*.json")):
         try:
             row = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
             errors.append(f"{path.name}: cannot read ({exc})")
             continue
         if not isinstance(row, dict):
@@ -252,6 +259,8 @@ def validate_row(row: dict, stem: str, registry: dict, today: dt.date,
     revalidate = parse_date(row["revalidate_by"])
     if retrieved is None:
         err("retrieved_on must be YYYY-MM-DD")
+    elif retrieved > today:
+        err(f"retrieved_on {row['retrieved_on']} is later than the date of this check ({today.isoformat()})")
     if revalidate is None:
         err("revalidate_by must be YYYY-MM-DD")
     if retrieved and revalidate:
@@ -294,6 +303,9 @@ def validate_row(row: dict, stem: str, registry: dict, today: dt.date,
     in_force = row["in_force_as_of"]
     if in_force is not None and parse_date(in_force) is None:
         err("in_force_as_of must be YYYY-MM-DD or null")
+    elif in_force is not None and parse_date(in_force) > today:
+        err(f"in_force_as_of {in_force} is later than the date of this check ({today.isoformat()}); "
+            "it is the date the later-act check covers, so it cannot be in the future")
     if in_force is not None and (status != "VERIFIED" or check != "complete"):
         err("in_force_as_of may be set only on a VERIFIED row whose later_acts_check is 'complete'")
 
@@ -313,7 +325,7 @@ def validate_row(row: dict, stem: str, registry: dict, today: dt.date,
             err("a LEAD row must have no excerpts and no quotation")
         return errs, warns
 
-    _validate_retrieved(row, status, check, registry, err)
+    _validate_retrieved(row, status, check, registry, today, err)
     if scope == "none":
         err(f"a {status} row needs text_scope 'excerpts' or 'full'")
     if not excerpts:
@@ -336,7 +348,7 @@ def _validate_lead(row: dict, registry: dict, err) -> None:
             err(f"lead_source url is not under any registered source: {source['url']}")
 
 
-def _validate_retrieved(row: dict, status: str, check: str, registry: dict, err) -> None:
+def _validate_retrieved(row: dict, status: str, check: str, registry: dict, today: dt.date, err) -> None:
     for field in RETRIEVED_REQUIRED:
         if not nonempty_str(row.get(field)):
             err(f"a {status} row needs a non-empty '{field}'")
@@ -368,8 +380,12 @@ def _validate_retrieved(row: dict, status: str, check: str, registry: dict, err)
         else:
             if not nonempty_str(official.get("method")):
                 err("official_read.method must say how the official file was read")
-            if parse_date(official.get("read_on")) is None:
+            read_on = parse_date(official.get("read_on"))
+            if read_on is None:
                 err("official_read.read_on must be YYYY-MM-DD")
+            elif read_on > today:
+                err(f"official_read.read_on {official['read_on']} is later than the date of this check "
+                    f"({today.isoformat()})")
             if not isinstance(official.get("pdf_sha256"), str) or not HEX64_RE.match(official["pdf_sha256"]):
                 err("official_read.pdf_sha256 must be 64 lowercase hex characters")
 
@@ -410,7 +426,7 @@ def validate_ledger(ledger_dir: Path, today: dt.date,
     warns: list[str] = []
     try:
         registry = load_registry(ledger_dir)
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         return [f"sources.json: cannot read ({exc})"], warns
     errs.extend(validate_registry(registry))
     rows, load_errors = load_rows(ledger_dir)
@@ -425,6 +441,27 @@ def validate_ledger(ledger_dir: Path, today: dt.date,
 
 
 # --------------------------------------------------------------------------- seal
+
+def seal_errors(rows: dict[str, dict]) -> list[str]:
+    """Quotations that are not protected by a matching quote_sha256.
+
+    A command that hands out quoted statute text must not do so when a quotation was edited
+    after sealing, or was never sealed: the seal is the only record that the wording is the
+    wording that was retrieved and checked.
+    """
+    errs: list[str] = []
+    for stem in sorted(rows, key=section_sort_key):
+        for excerpt in rows[stem].get("excerpts") or []:
+            if not isinstance(excerpt, dict) or not nonempty_str(excerpt.get("quote")):
+                continue
+            where = f"{stem} {excerpt.get('pin')}"
+            digest = excerpt.get("quote_sha256")
+            if digest is None:
+                errs.append(f"{where}: quote is not sealed (no quote_sha256); run: ledger_check.py seal")
+            elif digest != quote_hash(excerpt["quote"]):
+                errs.append(f"{where}: quote_sha256 does not match the quote; the quote changed after sealing")
+    return errs
+
 
 def seal_ledger(ledger_dir: Path, reseal: set[str] | None = None) -> tuple[list[str], list[str]]:
     """Add quote_sha256 to excerpts that lack one. Returns (changes, errors).
@@ -558,9 +595,30 @@ def find_citations(text: str) -> list[dict]:
 
 
 def find_unread(text: str, spans: list[tuple[int, int]]) -> list[dict]:
-    """Section-shaped numbers that no citation form consumed: the checker cannot judge these."""
+    """Parts of a draft that look like Code citations but that no citation form read.
+
+    Two kinds: a range or list that runs on after a read citation, so only its first part was
+    judged, and a section-shaped number that no form consumed. The checker cannot judge either.
+    """
     unread: list[dict] = []
     seen: set[str] = set()
+    starts = {start for start, _ in spans}
+    for start, end in spans:
+        if end in starts:  # inside a §§ list: the next span carries on from here
+            continue
+        trailing = CONTINUATION_RE.match(text, end)
+        if not trailing:
+            continue
+        shown = (text[start:end] + trailing.group(0)).strip()
+        if shown in seen:
+            continue
+        seen.add(shown)
+        section = SECTION_SHAPED_RE.search(text[start:end])
+        unread.append({"section": section.group(0) if section else shown, "pins": [], "text": shown,
+                       "line": text.count("\n", 0, start) + 1, "level": "FAIL", "unread": True,
+                       "message": "UNREAD: a range or list runs on after this citation and the rest is not "
+                                  "checked; cite each subsection and each section on its own, in full "
+                                  "(O.C.G.A. § N-N-N(a) and O.C.G.A. § N-N-N(b))"})
     for match in SECTION_SHAPED_RE.finditer(text):
         if any(start <= match.start() < end for start, end in spans) or match.group(0) in seen:
             continue
@@ -721,12 +779,20 @@ def export_records(rows: dict[str, dict]) -> list[dict]:
 
 # --------------------------------------------------------------------------- command line
 
+def _date_arg(value: str) -> str:
+    """argparse type for --today: a bad date is a usage error (exit 2), not a finding (exit 1)."""
+    if parse_date(value) is None:
+        raise argparse.ArgumentTypeError(f"must be YYYY-MM-DD, got '{value}'")
+    return value
+
+
 def _today(value: str | None) -> dt.date:
     if value is None:
         return dt.date.today()
     parsed = parse_date(value)
-    if parsed is None:
-        raise SystemExit(f"--today must be YYYY-MM-DD, got '{value}'")
+    if parsed is None:  # unreachable from the command line, where _date_arg has already refused it
+        print(f"--today must be YYYY-MM-DD, got '{value}'", file=sys.stderr)
+        raise SystemExit(2)
     return parsed
 
 
@@ -734,6 +800,23 @@ def _read_input(path: str) -> str:
     if path == "-":
         return sys.stdin.read()
     return Path(path).read_text(encoding="utf-8")
+
+
+def _load_quoted_rows(args) -> tuple[dict[str, dict] | None, int]:
+    """Rows for a command that hands out quoted statute text, or (None, 2) when it must refuse.
+
+    Refuses a ledger that does not load, and one whose quotations do not match their seals.
+    """
+    rows, errors = load_rows(args.ledger)
+    if not errors:
+        errors = seal_errors(rows)
+        if errors:
+            errors.append("refusing to use quoted text from a ledger whose seals do not match; "
+                          "run validate, review the change, then seal --reseal SECTION")
+    if errors:
+        print("\n".join(errors))
+        return None, 2
+    return rows, 0
 
 
 def _select(rows: dict[str, dict], sections: list[str]) -> tuple[list[dict], list[str]]:
@@ -785,10 +868,9 @@ def cmd_banner(args) -> int:
 
 
 def cmd_render(args) -> int:
-    rows, errors = load_rows(args.ledger)
-    if errors:
-        print("\n".join(errors))
-        return 2
+    rows, code = _load_quoted_rows(args)
+    if rows is None:
+        return code
     chosen, missing = _select(rows, args.sections) if args.sections else (list(rows.values()), [])
     if missing:
         print(f"not in the ledger: {', '.join(missing)}")
@@ -809,7 +891,7 @@ def cmd_cite_check(args) -> int:
         return 2
     try:
         text = _read_input(args.file)
-    except OSError as exc:
+    except (OSError, UnicodeDecodeError) as exc:
         print(f"cannot read input: {exc}")
         return 2
     results = check_citations(text, rows, _today(args.today))
@@ -831,17 +913,16 @@ def cmd_cite_check(args) -> int:
 
 
 def cmd_quote_check(args) -> int:
-    rows, errors = load_rows(args.ledger)
-    if errors:
-        print("\n".join(errors))
-        return 2
+    rows, code = _load_quoted_rows(args)
+    if rows is None:
+        return code
     row = rows.get(args.section)
     if row is None:
         print(f"FAIL {args.section}: not in the ledger")
         return 1
     try:
         text = Path(args.file).read_text(encoding="utf-8") if args.file else args.text
-    except OSError as exc:
+    except (OSError, UnicodeDecodeError) as exc:
         print(f"cannot read input: {exc}")
         return 2
     if not text:
@@ -878,10 +959,9 @@ def cmd_verify_capture(args) -> int:
 
 
 def cmd_export(args) -> int:
-    rows, errors = load_rows(args.ledger)
-    if errors:
-        print("\n".join(errors))
-        return 2
+    rows, code = _load_quoted_rows(args)
+    if rows is None:
+        return code
     try:
         records = export_records(rows)
     except ValueError as exc:
@@ -894,7 +974,11 @@ def cmd_export(args) -> int:
     lines = [header] + [json.dumps(record, ensure_ascii=False, sort_keys=True) for record in records]
     output = "\n".join(lines) + "\n"
     if args.out:
-        Path(args.out).write_text(output, encoding="utf-8")
+        try:
+            Path(args.out).write_text(output, encoding="utf-8")
+        except OSError as exc:
+            print(f"cannot write {args.out}: {exc}")
+            return 2
         print(f"ledger_check export: {len(records)} record(s) written to {args.out}")
     else:
         sys.stdout.write(output)
@@ -904,7 +988,8 @@ def cmd_export(args) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ledger_check.py", description=__doc__.split("\n\n")[0])
     parser.add_argument("--ledger", type=Path, default=DEFAULT_LEDGER, help="ledger directory (default: the package ledger)")
-    parser.add_argument("--today", help="override today's date (YYYY-MM-DD), for tests and reproducible runs")
+    parser.add_argument("--today", type=_date_arg,
+                        help="override today's date (YYYY-MM-DD), for tests and reproducible runs")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p = sub.add_parser("validate", help="check every row and the source registry")
