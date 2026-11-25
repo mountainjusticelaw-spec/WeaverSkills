@@ -387,6 +387,63 @@ class Rule33_2Mutations(unittest.TestCase):
         auth = next(a for a in audit["authorities"] if a["key"] == self.KEY)
         self.assertEqual(auth["checks"]["controls"]["status"], "FAIL")
 
+    def reviewer_fail(self, note="later reversed on this point in the same case", **facts):
+        def fn(ledger):
+            c = entry(ledger, self.KEY)["controls"]
+            c["status"] = "FAIL"
+            c["note"] = note
+            c["rule33_2_facts"].update(facts)
+        return fn
+
+    def test_reviewer_fail_is_not_overwritten_by_a_computed_binding(self):
+        # the facts classify the decision BINDING, but the reviewer found it does not control here
+        audit = clean(self.reviewer_fail())
+        auth = next(a for a in audit["authorities"] if a["key"] == self.KEY)
+        self.assertEqual(auth["checks"]["controls"]["status"], "FAIL")
+        self.assertIn("later reversed on this point", auth["checks"]["controls"]["note"])
+        self.assertIn("Computed Rule 33.2 result: PASS", auth["checks"]["controls"]["note"])
+        self.assertIn("DOES_NOT_CONTROL", codes(audit, "BLOCKER"))
+        self.assertEqual(audit["verdict"], "HOLD")
+
+    def test_reviewer_fail_without_a_reason_still_blocks(self):
+        audit = clean(self.reviewer_fail(note=""))
+        auth = next(a for a in audit["authorities"] if a["key"] == self.KEY)
+        self.assertEqual(auth["checks"]["controls"]["status"], "FAIL")
+        self.assertIn("no reason given", auth["checks"]["controls"]["note"])
+        self.assertIn("DOES_NOT_CONTROL", codes(audit, "BLOCKER"))
+
+    def test_reviewer_fail_survives_missing_rule_33_2_facts(self):
+        def fn(ledger):
+            c = entry(ledger, self.KEY)["controls"]
+            c["status"] = "FAIL"
+            c.pop("rule33_2_facts")
+        audit = clean(fn)
+        self.assertIn("DOES_NOT_CONTROL", codes(audit, "BLOCKER"))
+        self.assertNotIn("CONTROLS_NOT_RUN", codes(audit))
+
+    def test_reviewer_fail_keeps_the_specific_computed_blocker_and_adds_the_reason(self):
+        audit = clean(self.reviewer_fail(decision_date="2018-05-02", votes=["full", "full", "dissent"]))
+        auth = next(a for a in audit["authorities"] if a["key"] == self.KEY)
+        self.assertEqual(auth["checks"]["controls"]["status"], "FAIL")
+        self.assertIn("PHYSICAL_PRECEDENT_NOT_MARKED", codes(audit, "BLOCKER"))
+        self.assertIn("Reviewer also recorded FAIL", auth["checks"]["controls"]["note"])
+
+    def test_computed_class_still_lowers_a_reviewer_pass(self):
+        # the existing rule is unchanged: reviewer PASS, computed physical precedent cited unmarked
+        audit = clean(self.facts(decision_date="2018-05-02", votes=["full", "dissent", "judgment-only"]))
+        self.assertIn("PHYSICAL_PRECEDENT_NOT_MARKED", codes(audit, "BLOCKER"))
+
+    def test_en_banc_majority_before_the_cutoff_is_binding_through_the_gate(self):
+        audit = clean(self.facts(decision_date="2018-05-02", en_banc=True, votes=["full"] * 5 + ["dissent"] * 2))
+        auth = next(a for a in audit["authorities"] if a["key"] == self.KEY)
+        self.assertEqual(auth["checks"]["controls"]["status"], "PASS")
+        self.assertNotIn("PHYSICAL_PRECEDENT_NOT_MARKED", codes(audit))
+
+    def test_many_votes_without_en_banc_before_the_cutoff_is_open_not_a_blocker(self):
+        audit = clean(self.facts(decision_date="2018-05-02", votes=["full"] * 5 + ["dissent"] * 2))
+        self.assertIn("CONTROLS_INPUTS_MISSING", codes(audit, "OPEN"))
+        self.assertNotIn("PHYSICAL_PRECEDENT_NOT_MARKED", codes(audit))
+
     def test_other_courts_controls_is_judged_not_computed(self):
         audit = defective()
         tess = next(a for a in audit["authorities"] if a["key"] == "902 Ga. 340")

@@ -10,9 +10,12 @@ on 2026-11-25 (via connector, not direct; see references/ai-mandates-and-sanctio
     binding where a majority of the participating judges fully concur in both rationale and
     judgment.
   * For decisions before August 1, 2020, a published division opinion is binding only where
-    all three judges fully concurred. Any other published opinion, and any portion with a
-    judgment-only concurrence, a special concurrence that does not agree, or a dissent, is
-    physical precedent only: persuasive, and marked as such when cited.
+    all three judges fully concurred. Any other published division opinion, and any portion
+    with a judgment-only concurrence, a special concurrence that does not agree, or a
+    dissent, is physical precedent only: persuasive, and marked as such when cited.
+  * For decisions before August 1, 2020 where the Court sat en banc, an opinion (or portion of
+    one) in which a majority of the participating judges fully concur is binding. The facts
+    must say the Court sat en banc (en_banc true); the gate does not infer it from the vote count.
   * An unreported decision is neither physical nor binding precedent. A Rule 36 affirmance
     without opinion has no precedential value.
 
@@ -29,6 +32,9 @@ FACTS.json fields:
     court            "ga-app" for the Court of Appeals of Georgia; anything else is NOT_ENCODED
     decision_date    YYYY-MM-DD
     reported         true if designated for publication (in the official reports), false if not
+    en_banc          true if the Court sat en banc. Required before August 1, 2020 whenever the
+                     vote list does not have exactly three entries; after that date it does not
+                     change the test
     disposition      "opinion" (default) or "rule36"
     votes            one entry per participating judge: "full", "judgment-only",
                      "special-without-agreement", "special" (agreement not yet read), "dissent"
@@ -52,19 +58,23 @@ RULE_NOTE = ("Encodes Ct. App. R. 33.2 as read from the rules effective March 26
              "cutoff; later amendments and the opinion's own text were not checked.")
 
 
-def classify_votes(votes: list[str], before_cutoff: bool, special_full: bool) -> str:
-    """BINDING or PHYSICAL_PRECEDENT_ONLY for one set of votes."""
+def classify_votes(votes: list[str], before_cutoff: bool, special_full: bool, en_banc: bool = False) -> str:
+    """BINDING or PHYSICAL_PRECEDENT_ONLY for one set of votes.
+
+    Before the cutoff a division needs all three judges; an en banc court needs a majority of
+    the participating judges. After the cutoff both need a majority.
+    """
     full = sum(1 for v in votes if v == "full" or (special_full and v == "special"))
-    if before_cutoff:
+    if before_cutoff and not en_banc:
         return "BINDING" if votes and full == len(votes) == 3 else "PHYSICAL_PRECEDENT_ONLY"
     return "BINDING" if votes and full * 2 > len(votes) else "PHYSICAL_PRECEDENT_ONLY"
 
 
-def classify_set(votes: list[str], before_cutoff: bool) -> tuple[str, list[str]]:
+def classify_set(votes: list[str], before_cutoff: bool, en_banc: bool = False) -> tuple[str, list[str]]:
     notes: list[str] = []
-    strict = classify_votes(votes, before_cutoff, special_full=False)
+    strict = classify_votes(votes, before_cutoff, special_full=False, en_banc=en_banc)
     if "special" in votes:
-        generous = classify_votes(votes, before_cutoff, special_full=True)
+        generous = classify_votes(votes, before_cutoff, special_full=True, en_banc=en_banc)
         if strict != generous:
             notes.append("Outcome depends on whether the special concurrence fully agrees with the rationale; read it.")
             return "DEPENDS_ON_SPECIAL_CONCURRENCE", notes
@@ -113,24 +123,36 @@ def classify(facts: dict) -> dict:
     portions = facts.get("portions")
     if not votes and not portions:
         missing.append("votes (one entry per participating judge) or portions")
-    for label, group in ([("votes", votes)] if votes else []) + list((portions or {}).items()):
+    groups = ([("votes", votes)] if votes else []) + list((portions or {}).items())
+    for label, group in groups:
         bad = [v for v in group if v not in VOTES]
         if bad:
             missing.append(f"{label}: unknown vote value(s) {bad}")
+    en_banc = facts.get("en_banc")
+    if en_banc is not None and not isinstance(en_banc, bool):
+        missing.append("en_banc (must be true or false)")
+        en_banc = False
+    if decided is not None and decided < CUTOFF and en_banc is not True:
+        odd = [f"{label} has {len(group)}" for label, group in groups if len(group) != 3]
+        if odd:
+            missing.append("en_banc (before August 1, 2020 a division has three judges and the Court en banc has more; "
+                           + "; ".join(odd) + " vote entries. Say whether the Court sat en banc, or correct the votes)")
     if missing or decided is None:
         return {"tool": TOOL, "classification": "CANNOT_CLASSIFY", "missing": missing, "use": use_instruction("CANNOT_CLASSIFY"), "notes": [RULE_NOTE], "inputs": facts}
     before = decided < CUTOFF
     notes.append(RULE_NOTE)
     notes.append("Decided before August 1, 2020: the pre-cutoff test applies." if before else "Decided on or after August 1, 2020: the majority test applies.")
+    if before and en_banc:
+        notes.append("Court sat en banc before August 1, 2020: an opinion, or portion of one, in which a majority of the participating judges fully concur is binding.")
     detail: dict = {}
     if votes:
-        whole, extra = classify_set(votes, before)
+        whole, extra = classify_set(votes, before, en_banc)
         notes.extend(extra)
         detail["whole_opinion"] = whole
     if portions:
         detail["portions"] = {}
         for label, group in portions.items():
-            outcome, extra = classify_set(group, before)
+            outcome, extra = classify_set(group, before, en_banc)
             detail["portions"][label] = outcome
             notes.extend(f"{label}: {n}" for n in extra)
         if not before:
@@ -157,6 +179,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--decision-date")
     parser.add_argument("--reported", choices=["yes", "no"])
     parser.add_argument("--disposition", choices=["opinion", "rule36"])
+    parser.add_argument("--en-banc", action="store_true", help="the Court sat en banc")
     parser.add_argument("--votes", help="comma-separated, one per participating judge")
     parser.add_argument("--out")
     args = parser.parse_args(argv)
@@ -173,6 +196,8 @@ def main(argv: list[str] | None = None) -> int:
         facts["reported"] = args.reported == "yes"
     if args.disposition:
         facts["disposition"] = args.disposition
+    if args.en_banc:
+        facts["en_banc"] = True
     if args.votes:
         facts["votes"] = [v.strip() for v in args.votes.split(",") if v.strip()]
     payload = json.dumps(classify(facts), indent=2)

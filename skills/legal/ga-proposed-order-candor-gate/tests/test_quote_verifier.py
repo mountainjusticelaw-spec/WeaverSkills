@@ -158,6 +158,23 @@ class BatchCheck(unittest.TestCase):
         self.assertIn(q1["status"], ("EXACT", "NORMALIZED_MATCH"))
         self.assertTrue(any("passages only" in n for n in q1.get("notes", [])))
 
+    def test_statute_rule_and_constitution_scopes_are_checkable_and_count_as_verified(self):
+        # the ledger and the verification protocol count these scopes; a quotation from statute,
+        # rule or constitution text must be able to verify against a primary source
+        for scope in ("statute_text", "rule_text", "constitution_text"):
+            q1 = self._batch_with_source(scope=scope)["Q1"]
+            self.assertIn(q1["status"], ("EXACT", "NORMALIZED_MATCH"), scope)
+            self.assertTrue(q1["counts_as_verified"], scope)
+            self.assertFalse(any("passages only" in n for n in q1.get("notes", [])), scope)
+
+    def test_statute_text_from_a_mirror_still_does_not_count_as_verified(self):
+        q1 = self._batch_with_source(scope="statute_text", tier="MIRROR")["Q1"]
+        self.assertIn(q1["status"], ("EXACT", "NORMALIZED_MATCH"))
+        self.assertFalse(q1["counts_as_verified"])
+
+    def test_unknown_scope_is_not_checkable(self):
+        self.assertEqual(self._batch_with_source(scope="blog_post")["Q1"]["status"], "SOURCE_NOT_PRIMARY_TEXT")
+
     def test_authority_without_supplied_text_is_no_source_text(self):
         with tempfile.TemporaryDirectory() as tmp:
             batch = verifier.check_batch(self.extraction, {}, Path(tmp))

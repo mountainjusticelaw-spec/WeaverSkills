@@ -28,7 +28,9 @@ SOURCES.json maps an authority key to the text that was retrieved for it:
                      "scope": "full_opinion", "retrieved_via": "descrybe.get_case_passages",
                      "retrieved_on": "2026-11-25"}}
 Paths are relative to SOURCES.json. tier is one of PRIMARY_OFFICIAL, PRIMARY_VIA_CONNECTOR,
-MIRROR, SECONDARY, NONE. scope is one of full_opinion, passages, summary, headnote.
+MIRROR, SECONDARY, NONE. scope is one of full_opinion, statute_text, rule_text, constitution_text,
+passages, summary, headnote. The first four are full primary text; passages is checkable with a
+review note; summary and headnote can never verify a quotation.
 
 Standard library only (Python 3.10+). Exit status 0 on success, 2 on unreadable input.
 """
@@ -47,7 +49,9 @@ from pathlib import Path
 TOOL = {"name": "verify_quote_exactness", "version": "0.1.0"}
 
 PRIMARY_TIERS = {"PRIMARY_OFFICIAL", "PRIMARY_VIA_CONNECTOR"}
-CHECKABLE_SCOPES = {"full_opinion", "passages"}
+# The same scope vocabulary the ledger uses (gate_verdict.FULL_SCOPES) plus "passages"; a statute,
+# rule or constitutional quotation is checked against statute_text, rule_text or constitution_text.
+CHECKABLE_SCOPES = {"full_opinion", "statute_text", "rule_text", "constitution_text", "passages"}
 STATUS_RANK = {"EXACT": 0, "NORMALIZED_MATCH": 1, "ALTERED": 2, "NOT_FOUND": 3}
 
 CRITICAL_WORDS = {
@@ -359,7 +363,7 @@ def check_batch(extraction: dict, sources: dict, base: Path) -> dict:
             tier = meta.get("tier", "NONE")
             if scope not in CHECKABLE_SCOPES:
                 entry.update({"status": "SOURCE_NOT_PRIMARY_TEXT",
-                              "note": f"source scope '{scope}' is not opinion or statute text; a summary or headnote cannot verify a quotation"})
+                              "note": f"source scope '{scope}' is not full primary text (opinion, statute, rule or constitution); a summary or headnote cannot verify a quotation"})
             else:
                 verdict = verify_quote(q["text"], raw)
                 entry.update(verdict)

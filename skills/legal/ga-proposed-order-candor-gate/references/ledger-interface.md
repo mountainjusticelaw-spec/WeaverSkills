@@ -49,7 +49,8 @@ Allowed values: `artifact` is `proposed_order`, `inbound_proposed_order`, `brief
 The ledger states conclusions. The gate re-derives or caps what it can:
 
 - A PASS from a tier that is not primary, or from a scope that is a summary or headnote, is downgraded to UNVERIFIED.
-- A Court of Appeals decision's Rule 33.2 class is computed from `rule33_2_facts`; a declared class is not read. Without the facts, `controls` is UNVERIFIED.
+- A Court of Appeals decision's Rule 33.2 class is computed from `rule33_2_facts`; a declared class is not read. Without the facts, `controls` is UNVERIFIED. For a decision before August 1, 2020 whose `votes` (or any portion's votes) do not have exactly three entries, add `"en_banc": true` or `false`; without it the gate cannot classify the decision and reports `CONTROLS_INPUTS_MISSING`.
+- A `controls` status of `FAIL` is kept even when the computed class is binding. The computed class can lower a PASS; it never raises a FAIL.
 - A PASS on `still_good` needs `checked_on`.
 - A statute, rule or constitutional provision needs `version` PASS with a `ledger_row` and a primary-tier source. Statute rows that do not say `incorporates_2026_acts: true` draw a currency review note.
 - Quotation results come from the quote checker, not from the ledger. The ledger adds only who is speaking.

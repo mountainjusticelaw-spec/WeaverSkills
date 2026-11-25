@@ -70,6 +70,66 @@ class Cutoff(unittest.TestCase):
         self.assertIn("on or after August 1, 2020", after)
 
 
+class EnBancBeforeCutoff(unittest.TestCase):
+    """Before 2020-08-01 a division needs all three judges; the Court sitting en banc needs a majority of
+    the participating judges (Ct. App. R. 33.2(a)(3) as then in effect; the facts must say it sat en banc)."""
+
+    def test_en_banc_majority_is_binding(self):
+        votes = ["full"] * 7 + ["dissent"] * 3
+        self.assertEqual(cls(decision_date="2018-05-02", en_banc=True, votes=votes), "BINDING")
+
+    def test_en_banc_without_a_majority_is_physical_precedent_only(self):
+        votes = ["full"] * 4 + ["judgment-only"] * 3 + ["dissent"] * 3
+        self.assertEqual(cls(decision_date="2018-05-02", en_banc=True, votes=votes), "PHYSICAL_PRECEDENT_ONLY")
+
+    def test_en_banc_even_split_is_not_a_majority(self):
+        votes = ["full"] * 5 + ["dissent"] * 5
+        self.assertEqual(cls(decision_date="2018-05-02", en_banc=True, votes=votes), "PHYSICAL_PRECEDENT_ONLY")
+
+    def test_en_banc_note_says_the_en_banc_test_applied(self):
+        out = classify(decision_date="2018-05-02", en_banc=True, votes=["full"] * 5 + ["dissent"] * 2)
+        self.assertTrue(any("en banc before August 1, 2020" in n for n in out["notes"]))
+
+    def test_many_votes_without_the_en_banc_fact_cannot_be_classified(self):
+        # the old code called this physical precedent; the gate does not guess which court sat
+        out = classify(decision_date="2018-05-02", votes=["full"] * 7)
+        self.assertEqual(out["classification"], "CANNOT_CLASSIFY")
+        self.assertTrue(any("en_banc" in m for m in out["missing"]))
+
+    def test_en_banc_false_with_many_votes_cannot_be_classified(self):
+        self.assertEqual(cls(decision_date="2018-05-02", en_banc=False, votes=["full"] * 7), "CANNOT_CLASSIFY")
+
+    def test_a_division_of_three_needs_no_en_banc_fact(self):
+        self.assertEqual(cls(decision_date="2018-05-02", votes=["full"] * 3), "BINDING")
+        self.assertEqual(cls(decision_date="2018-05-02", en_banc=False, votes=["full", "full", "dissent"]), "PHYSICAL_PRECEDENT_ONLY")
+
+    def test_en_banc_does_not_loosen_the_division_test(self):
+        # en_banc true is a statement about the court; a three-vote division set is then judged by majority
+        self.assertEqual(cls(decision_date="2018-05-02", en_banc=True, votes=["full", "full", "dissent"]), "BINDING")
+
+    def test_en_banc_flag_changes_nothing_after_the_cutoff(self):
+        votes = ["full", "full", "dissent"]
+        self.assertEqual(cls(decision_date="2021-03-04", votes=votes), cls(decision_date="2021-03-04", en_banc=True, votes=votes))
+
+    def test_after_the_cutoff_many_votes_need_no_en_banc_fact(self):
+        self.assertEqual(cls(decision_date="2023-01-10", votes=["full"] * 4 + ["dissent"] * 3), "BINDING")
+
+    def test_en_banc_must_be_a_boolean(self):
+        out = classify(decision_date="2018-05-02", en_banc="yes", votes=["full"] * 3)
+        self.assertEqual(out["classification"], "CANNOT_CLASSIFY")
+        self.assertTrue(any("en_banc" in m for m in out["missing"]))
+
+    def test_portions_before_the_cutoff_use_the_en_banc_test(self):
+        out = classify(decision_date="2018-05-02", en_banc=True,
+                       portions={"Division 1": ["full"] * 6 + ["dissent"] * 2, "Division 2": ["full"] * 3 + ["judgment-only"] * 5})
+        self.assertEqual(out["detail"]["portions"]["Division 1"], "BINDING")
+        self.assertEqual(out["detail"]["portions"]["Division 2"], "PHYSICAL_PRECEDENT_ONLY")
+
+    def test_unread_special_concurrence_en_banc_can_decide_the_outcome(self):
+        votes = ["full"] * 3 + ["special"] + ["dissent"] * 3
+        self.assertEqual(cls(decision_date="2018-05-02", en_banc=True, votes=votes), "DEPENDS_ON_SPECIAL_CONCURRENCE")
+
+
 class SpecialConcurrence(unittest.TestCase):
     def test_unread_special_concurrence_that_cannot_change_the_outcome(self):
         # after the cutoff: two full + one special is binding whether or not the special agrees
@@ -172,6 +232,15 @@ class CommandLine(unittest.TestCase):
         proc = self.run_cli("--court", "ga-app", "--decision-date", "2018-05-02", "--reported", "yes", "--votes", "full,full,dissent")
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertEqual(json.loads(proc.stdout)["classification"], "PHYSICAL_PRECEDENT_ONLY")
+
+    def test_en_banc_flag(self):
+        base = ("--court", "ga-app", "--decision-date", "2018-05-02", "--reported", "yes", "--votes", "full,full,full,full,dissent")
+        without = self.run_cli(*base)
+        self.assertEqual(without.returncode, 0, without.stderr)
+        self.assertEqual(json.loads(without.stdout)["classification"], "CANNOT_CLASSIFY")
+        with_flag = self.run_cli("--en-banc", *base)
+        self.assertEqual(with_flag.returncode, 0, with_flag.stderr)
+        self.assertEqual(json.loads(with_flag.stdout)["classification"], "BINDING")
 
     def test_input_file(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -227,6 +227,21 @@ def check_controls(entry, auth, extraction):
             return res(status, note)
         return res("PASS", (note.rstrip(".") + ". " if note else "") + "Judged by the reviewer; the gate does not encode this court's precedential rules.",
                    "CONTROLS_JUDGED_NOT_COMPUTED", "REVIEW")
+    computed = controls_from_rule33_2(auth, extraction, block)
+    if status == "FAIL":
+        # The computed class can lower a reviewer's PASS but never raise a reviewer's FAIL: a reviewer who
+        # found the decision does not control here (posture, issue, later reversal) has said something
+        # Rule 33.2 cannot see.
+        reason = (block.get("note") or "").strip() or "no reason given"
+        if computed["status"] != "FAIL":
+            return res("FAIL", f"Reviewer recorded that this decision does not control here: {reason}. "
+                               f"Computed Rule 33.2 result: {computed['status']}" + (f" ({computed['note']})" if computed["note"] else ""))
+        computed["note"] = f"{computed['note']} Reviewer also recorded FAIL: {reason}.".strip()
+    return computed
+
+
+def controls_from_rule33_2(auth, extraction, block):
+    """The Rule 33.2 half of "Controls here" for a Court of Appeals decision, computed from rule33_2_facts."""
     facts = block.get("rule33_2_facts")
     if not isinstance(facts, dict):
         return res("UNVERIFIED", "Court of Appeals decision: supply rule33_2_facts (decision date, reported, votes) read off the opinion so the gate can classify it under Rule 33.2",
@@ -336,7 +351,7 @@ def evaluate_quotes(extraction: dict, quotes_doc: dict | None, ledger: dict, fin
         elif status == "NO_SOURCE_TEXT":
             findings.add("QUOTE_NO_SOURCE_TEXT", "OPEN", target, "No retrieved text was supplied for the authority this quotation is attributed to.")
         elif status == "SOURCE_NOT_PRIMARY_TEXT":
-            findings.add("QUOTE_SOURCE_NOT_TEXT", "OPEN", target, result.get("note", "Source is not opinion or statute text."))
+            findings.add("QUOTE_SOURCE_NOT_TEXT", "OPEN", target, result.get("note", "Source is not full primary text."))
         elif status == "ALTERED":
             crit = result.get("critical_word_changes")
             findings.add("QUOTE_ALTERED", "BLOCKER", target,
