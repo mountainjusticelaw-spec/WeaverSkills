@@ -28,7 +28,7 @@ Inspection: every upstream package was read in full by an inspector before adapt
 | `engagement-handoff` | operations | 0.3.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `institutional-learning` | operations | 0.3.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts; lesson template drift test `scripts/test_lesson_template.py` |
 | `skill-library` | operations | 0.1.0 | firm original (decision 0008) | yes | yes | not tested | none yet (B-062) | no | no scripts of its own; uses `imported/plugin-library/scripts/find.py` (search run by the builder on 2026-11-17) |
-| `skill-discovery-assessment` | skill-engineering | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | 23 unittest checks of `scripts/scan_hidden_text.py` on synthetic files pass, builder-run 2026-11-25, Python 3.13 |
+| `skill-discovery-assessment` | skill-engineering | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | 25 unittest checks of `scripts/scan_hidden_text.py` on synthetic files pass, builder-run 2026-11-25, Python 3.13 |
 | `skill-creation-improvement` | skill-engineering | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `security-audit` | security | 0.2.0 | cloudflare/security-audit-skill @ `c1c8a8c` (adapted) | yes | yes | yes | written, not run (yes) | no | 2 validators + 2 test files: `node --check` ok; supplied tests **65/65 pass** (Node 22.23.4, scratch copy) |
 | `verification-before-completion` | engineering | 0.1.0 | obra/superpowers @ `2ce8aa1` | yes | yes | yes | written, run 2026-11-04 (yes) | evaluated 2026-11-04; not installed | no scripts |

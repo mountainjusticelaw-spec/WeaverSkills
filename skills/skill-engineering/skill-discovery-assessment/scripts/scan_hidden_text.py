@@ -258,7 +258,8 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     paths = [Path(arg) for arg in argv]
-    missing = [str(p) for p in paths if not p.exists()]
+    # A dangling symbolic link does not "exist" but is still something to report.
+    missing = [shown(p) for p in paths if not (p.exists() or p.is_symlink())]
     if missing:
         print("not found: " + ", ".join(missing), file=sys.stderr)
         return 2

@@ -7,7 +7,7 @@ import sys
 import tempfile
 import time
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -212,6 +212,25 @@ class ScanHiddenText(unittest.TestCase):
         self.assertEqual(scan.mask_inline_code("a `<!--` b"), "a        b")
         self.assertEqual(scan.mask_inline_code("``a ` b`` <!--"), " " * 10 + "<!--")
         self.assertEqual(scan.mask_inline_code("` unclosed <!--"), "` unclosed <!--")
+
+    def test_dangling_symlink_argument_is_a_finding_not_missing(self) -> None:
+        link = self.root / "SKILL.md"
+        link.symlink_to(self.root / "nowhere.md")
+        real = self.root / "pkg"
+        real.mkdir()
+        (real / "a.md").write_text("x" + ZWSP + "\n", encoding="utf-8")
+        code, out = run([link, real])
+        self.assertEqual(code, 1)
+        self.assertIn("SKILL.md:0:0: symbolic link to", out)
+        self.assertIn("a.md:1:2: invisible format character", out)
+
+    def test_missing_path_names_are_escaped(self) -> None:
+        err = io.StringIO()
+        with redirect_stderr(err), redirect_stdout(io.StringIO()):
+            code = scan.main([str(self.root / ("bad" + chr(0x1B) + "[2Jname"))])
+        self.assertEqual(code, 2)
+        self.assertNotIn(chr(0x1B), err.getvalue())
+        self.assertIn("bad\\x1b[2Jname", err.getvalue())
 
     def test_missing_path_is_a_usage_error(self) -> None:
         code = scan.main([str(self.root / "nope")])
