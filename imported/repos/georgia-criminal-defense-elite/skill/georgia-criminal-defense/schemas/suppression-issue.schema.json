@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Suppression issue record (ref 07 \u00a78)",
+  "type": "object",
+  "required": [
+    "issue_id",
+    "evidence_ids",
+    "government_act",
+    "authority_claimed",
+    "personal_interest",
+    "grounds",
+    "attorney_decision"
+  ],
+  "properties": {
+    "issue_id": {
+      "type": "string"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "government_act": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "string"
+    },
+    "authority_claimed": {
+      "enum": [
+        "warrant",
+        "consent",
+        "search_incident",
+        "automobile",
+        "inventory",
+        "exigency",
+        "plain_view",
+        "other",
+        "unknown"
+      ]
+    },
+    "personal_interest": {
+      "type": "string"
+    },
+    "grounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ground",
+          "burden_on",
+          "ruling"
+        ],
+        "properties": {
+          "ground": {
+            "type": "string"
+          },
+          "constitutional_basis": {
+            "enum": [
+              "4th_amend",
+              "ga_para_XIII",
+              "ga_para_XVI",
+              "statute",
+              "multiple"
+            ]
+          },
+          "burden_on": {
+            "enum": [
+              "state",
+              "defense"
+            ]
+          },
+          "burden_basis": {
+            "type": "string"
+          },
+          "pleaded_in_motion": {
+            "type": "boolean"
+          },
+          "argued_at_hearing": {
+            "type": "boolean"
+          },
+          "ruling": {
+            "enum": [
+              "requested",
+              "entered_granted",
+              "entered_denied",
+              "not_ruled",
+              "not_raised"
+            ]
+          }
+        }
+      }
+    },
+    "exclusion_exception_asserted": {
+      "enum": [
+        "none",
+        "inevitable_discovery",
+        "independent_source",
+        "attenuation",
+        "good_faith_warrant",
+        "good_faith_binding_precedent",
+        "good_faith_training_or_advice"
+      ]
+    },
+    "motion_deadline_status": {
+      "enum": [
+        "VERIFIED",
+        "PROVISIONAL",
+        "UNRESOLVED_TRIGGER"
+      ]
+    },
+    "requested_findings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authority_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "attorney_decision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

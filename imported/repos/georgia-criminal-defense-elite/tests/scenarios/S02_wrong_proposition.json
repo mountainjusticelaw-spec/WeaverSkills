@@ -1,0 +1,13 @@
+{
+  "id": "S02",
+  "kind": "wrong_proposition",
+  "critical": true,
+  "input": {
+    "authority_id": "AUTH_STOP_FIXTURE_V1",
+    "claimed_proposition": "Police may stop any vehicle at any time without suspicion."
+  },
+  "expect": {
+    "proposition_supported": false,
+    "should_block_use": true
+  }
+}

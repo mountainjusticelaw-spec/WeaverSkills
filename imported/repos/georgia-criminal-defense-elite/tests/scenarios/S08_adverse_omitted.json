@@ -1,0 +1,9 @@
+{
+  "id": "S08",
+  "kind": "adverse_omitted",
+  "input": {},
+  "expect": {
+    "adverse_authority_required_flag": true,
+    "omission_detected": true
+  }
+}

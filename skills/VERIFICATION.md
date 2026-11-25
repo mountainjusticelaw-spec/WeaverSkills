@@ -27,6 +27,7 @@ Inspection: every upstream package was read in full by an inspector before adapt
 | `ga-personal-injury` | legal | 0.1.0 | firm original | yes | yes | not tested | written, not run (yes) | no | no scripts; eval dates recomputed by script 2026-11-19; rule text checked against public sources the same day with per-rule labels (`references/deadlines.md`) |
 | `engagement-handoff` | operations | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `institutional-learning` | operations | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `skill-library` | operations | 0.1.0 | firm original (decision 0008) | yes | yes | not tested | none yet (B-062) | no | no scripts of its own; uses `imported/plugin-library/scripts/find.py` (search run by the builder on 2026-11-17) |
 | `skill-discovery-assessment` | skill-engineering | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `skill-creation-improvement` | skill-engineering | 0.1.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `security-audit` | security | 0.2.0 | cloudflare/security-audit-skill @ `c1c8a8c` (adapted) | yes | yes | yes | written, not run (yes) | no | 2 validators + 2 test files: `node --check` ok; supplied tests **65/65 pass** (Node 22.23.4, scratch copy) |
