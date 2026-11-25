@@ -15,13 +15,21 @@ Rules it enforces:
     (compared without regard to case, so it covers `.claude/skills`,
     `~/.claude/plugins/x/skills`, `.cursor/skills` and the like) or Codex's
     `/etc/codex/skills`. Such an install needs
-    `--approval-ref decisions/NNNN-topic.md` and `--project NAME`: the record must
-    exist, have Status "accepted", carry an `- **Install approval:** project=NAME;
-    skills=a, b` line that names the project exactly and lists every skill being
-    installed, and be identical on `origin/main` (so the owner's merge, not the
-    installing session, put it there). Only that line counts: a skill or project
-    mentioned elsewhere in a record is context, not an approval. These are
-    mechanical checks; they do not replace reading the record.
+    `--approval-ref decisions/NNNN-topic.md` and `--project NAME`. The record must
+    exist and, in its header (the lines before its first `##` heading, leaving out
+    code fences and HTML comments), have Status "accepted", say it was decided by the
+    owner, and carry `- **Install approval:** project=NAME; root=FOLDER; skills=a, b`:
+    the project, the name of the folder that holds the `.claude` (or `.agents`, ...)
+    folder, and every skill being installed. A host folder directly under the home
+    directory, and `/etc/codex/skills`, are loaded by every project on the machine, so
+    they need `scope=user` in place of `root=FOLDER`. Only those header lines count: a
+    skill or project mentioned elsewhere in a record, or in an example, is context, not
+    an approval. The record must also be identical on `main` of this repository's GitHub
+    remote, which the tool fetches first (a local `origin/main` ref can be moved by
+    anything that runs git here). These are mechanical checks. They show that a
+    record was merged, not who merged it, and they do not replace reading the record;
+    while `main` takes pushes from anyone with access, the owner's merge is not enforced
+    (skills/LOADING.md).
   * A host install takes skills one at a time (`--skill`); `--category` and `--all`
     are for staging folders only. It also needs a git checkout with no uncommitted
     changes to the selected packages, `catalog.json` or the record, so the recorded
@@ -48,12 +56,14 @@ import argparse
 import difflib
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path, PurePosixPath
+from typing import NamedTuple
 
 TOOL = "scripts/export_skills.py"
 MARKER = ".weaverskills-export.json"
@@ -81,10 +91,26 @@ CODE_SUFFIXES = {".py", ".sh", ".js", ".mjs", ".ts"}
 EVALS_PATH = re.compile(r"(?<![\w.-])evals(?:/|[\"'])")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 APPROVAL_REF = re.compile(r"decisions/\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md")
-# The one line of a decision record that the exporter reads as an install approval. The project name
-# ends at the first `;` and the skills are a comma-separated list of exact catalog names.
-INSTALL_APPROVAL = re.compile(r"^- \*\*Install approval:\*\*[ \t]*project=([^;\n]+);[ \t]*skills=(.+)$", re.M)
+# The header line of a decision record that the exporter reads as an install approval. The project name
+# ends at the first `;`. The destination is either `root=FOLDER` (the name of the folder that holds the
+# host folder, a project install) or `scope=user` (a folder every project on the machine loads). The skills
+# are a comma-separated list of exact catalog names.
+INSTALL_APPROVAL = re.compile(
+    r"^- \*\*Install approval:\*\*[ \t]*project=([^;\n]+);[ \t]*(?:root=([^;\n/\\]+)|scope=(user));[ \t]*skills=(.+)$"
+)
+FENCE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
+HEADING = re.compile(r"^ {0,3}#{2,6}(?:[ \t]|$)")
+# An HTML comment; an unterminated `<!--` runs to the end of the text, so a record that hides lines this way
+# loses them rather than keeping them.
+COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.S)
+# The approval record is trusted only as it stands on main of this repository's own GitHub remote. The tool
+# fetches it into this ref (the full name, because a local branch called `origin/main` would shadow the short one).
 APPROVAL_BASE = "origin/main"
+APPROVAL_REMOTE_REF = "refs/remotes/origin/main"
+CANONICAL_REMOTE = re.compile(
+    r"(?:https://github\.com/|ssh://git@github\.com/|git@github\.com:)mountainjusticelaw-spec/WeaverSkills(?:\.git)?/?"
+)
+FETCH_TIMEOUT_SECONDS = 60
 
 
 class ExportError(Exception):
@@ -189,16 +215,49 @@ def check_package(repo_root: Path, entry: dict) -> Path:
     return package
 
 
-def is_host_dir(out: Path) -> bool:
+class HostLocation(NamedTuple):
+    """Where in the file system a host skills folder sits, which decides what an approval must say.
+
+    `scope` is "user" for a folder every project on the machine loads (directly under the home directory or
+    the filesystem root, and Codex's admin folder) and "project" for one project's folder. For a project,
+    `root` is the name of the folder that holds the `.claude` (or `.agents`, ...) folder.
+    """
+
+    scope: str
+    root: str | None
+
+
+def home_dir() -> Path | None:
+    try:
+        return Path.home().resolve()
+    except (RuntimeError, OSError):
+        return None
+
+
+def host_location(out: Path) -> HostLocation | None:
+    """Classify an output path: None for a staging folder, otherwise a user-wide or project host folder.
+
+    The outermost host component decides (`~/.claude/projects/x/.claude/skills` is user-wide). A project
+    folder that is the home directory itself counts as user-wide, the cautious reading.
+    """
     resolved = out.resolve()
-    if any(part.casefold() in HOST_PARTS for part in resolved.parts):
-        return True
     text = str(resolved).casefold()
     for admin in ADMIN_HOST_DIRS:
         base = str(admin.resolve()).casefold()
         if text == base or text.startswith(base + "/"):
-            return True
-    return False
+            return HostLocation("user", None)
+    parts = resolved.parts
+    for index, part in enumerate(parts):
+        if part.casefold() in HOST_PARTS:
+            holder = Path(*parts[:index]) if index else Path(resolved.anchor)
+            if holder == home_dir() or holder.parent == holder:
+                return HostLocation("user", None)
+            return HostLocation("project", holder.name)
+    return None
+
+
+def is_host_dir(out: Path) -> bool:
+    return host_location(out) is not None
 
 
 def git(repo_root: Path, *args: str) -> str:
@@ -225,25 +284,107 @@ def require_approval_ref_shape(ref: str) -> None:
         raise ExportError(f"--approval-ref must look like decisions/NNNN-topic.md, not {ref!r}")
 
 
-def approved_installs(text: str) -> list[tuple[str, set[str]]]:
-    """Return the (project, skills) pairs on a record's `Install approval` lines.
+class Approval(NamedTuple):
+    """One `Install approval` line: the project, where it may be installed, and which skills."""
+
+    project: str
+    scope: str  # "project" (root names the folder that holds the host folder) or "user"
+    root: str | None
+    skills: frozenset[str]
+
+
+def header_lines(text: str) -> list[str]:
+    """The lines of a decision record that count as its header.
+
+    That is everything before the first `##` heading, leaving out fenced code and HTML comments. Status,
+    who decided and the install approval are read from here only, so an example in a code block, a line
+    hidden in a comment, or a sentence further down the record cannot stand in for them.
+    """
+    lines: list[str] = []
+    fence: tuple[str, int] | None = None
+    for line in COMMENT.sub("", text).splitlines():
+        opener = FENCE.match(line)
+        if fence is not None:
+            if opener and opener.group(1)[0] == fence[0] and len(opener.group(1)) >= fence[1] and not line.strip().strip(fence[0]):
+                fence = None
+            continue
+        if opener:
+            fence = (opener.group(1)[0], len(opener.group(1)))
+            continue
+        if HEADING.match(line):
+            break
+        lines.append(line)
+    return lines
+
+
+def header_field(header: list[str], label: str) -> list[str]:
+    """The values of every `- **Label:** value` line in a record's header."""
+    pattern = re.compile(rf"^- \*\*{re.escape(label)}:\*\*[ \t]*(.*?)[ \t]*$")
+    return [match.group(1) for match in map(pattern.match, header) if match]
+
+
+def approved_installs(text: str) -> list[Approval]:
+    """Return the `Install approval` lines in a record's header.
 
     Nothing else in the record counts. A skill or project that is merely mentioned (a storage decision,
-    a history of an earlier install, a template placeholder) is not an approval to install it.
+    a history of an earlier install, a template placeholder, an example in a code block) is not an approval
+    to install it.
     """
     found = []
-    for match in INSTALL_APPROVAL.finditer(text):
-        skills = {part.strip() for part in match.group(2).split(",") if part.strip()}
-        found.append((match.group(1).strip(), skills))
+    for line in header_lines(text):
+        match = INSTALL_APPROVAL.match(line)
+        if match:
+            project, root, scope, skills = match.groups()
+            names = frozenset(part.strip() for part in skills.split(",") if part.strip())
+            found.append(Approval(project.strip(), "user" if scope else "project", root.strip() if root else None, names))
     return found
 
 
-def check_approval(repo_root: Path, ref: str, names: list[str], project: str) -> str:
-    """Check the decision record behind a host install; return its git blob id.
+def fetch_main(repo_root: Path) -> tuple[str, str]:
+    """Fetch main of this repository's GitHub remote; return (remote URL, commit fetched).
 
-    Mechanical only: the record must exist, be accepted, carry an `Install approval` line whose project
-    equals `project` (ignoring case, not as a fragment) and whose skills include every name, and be
-    identical on `origin/main`. Whether it really records the owner's approval is for a person to read.
+    Only `origin` is used, and only when it is this repository's own GitHub URL, so a fork or a look-alike
+    remote cannot supply the approval. The fetch updates `refs/remotes/origin/main`, the remote-tracking
+    ref git itself maintains. A ref that already existed there is not trusted: anything that runs git in
+    the checkout can move it.
+    """
+    try:
+        url = git(repo_root, "remote", "get-url", "origin").strip()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise ExportError(
+            "this checkout has no 'origin' remote, so the approval record cannot be checked against main of "
+            "the repository on GitHub. Clone the repository from GitHub and run the install there."
+        ) from exc
+    if not CANONICAL_REMOTE.fullmatch(url):
+        raise ExportError(
+            f"origin is {url!r}, not this repository's GitHub remote "
+            "(github.com/mountainjusticelaw-spec/WeaverSkills), so its main cannot vouch for the approval record."
+        )
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    try:
+        subprocess.run(
+            ["git", "-C", str(repo_root), "fetch", "--quiet", "--no-tags", "origin", f"+refs/heads/main:{APPROVAL_REMOTE_REF}"],
+            capture_output=True, text=True, check=True, timeout=FETCH_TIMEOUT_SECONDS, env=env,
+        )
+        commit = git(repo_root, "rev-parse", "--verify", f"{APPROVAL_REMOTE_REF}^{{commit}}").strip()
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+        detail = (getattr(exc, "stderr", "") or "").strip().splitlines()
+        raise ExportError(
+            f"could not fetch main from {url}" + (f" ({detail[-1]})" if detail else "")
+            + ". The approval record is trusted only as it stands on main there, so the install needs network access to it."
+        ) from exc
+    return url, commit
+
+
+def check_approval(repo_root: Path, ref: str, names: list[str], project: str, location: HostLocation) -> dict[str, str]:
+    """Check the decision record behind a host install; return its blob id, the remote and the main commit.
+
+    Mechanical only. In its header the record must have Status "accepted", say the owner decided it, and
+    carry an `Install approval` line whose project equals `project` (ignoring case, not as a fragment),
+    whose destination covers `location` (`root=` the folder that holds the host folder, or `scope=user`),
+    and whose skills include every name. The record must also be identical on main of this repository's
+    GitHub remote, fetched just now. That shows the record was merged, not who merged it, and whether it
+    really records the owner's approval is for a person to read.
     """
     require_approval_ref_shape(ref)
     path = repo_root / ref
@@ -253,39 +394,61 @@ def check_approval(repo_root: Path, ref: str, names: list[str], project: str) ->
             "(decisions/_TEMPLATE.md) and get it merged to main."
         )
     text = path.read_text(encoding="utf-8", errors="replace")
-    status = re.search(r"^- \*\*Status:\*\*\s*(.+)$", text, re.M)
-    if not status or not status.group(1).strip().lower().startswith("accepted"):
-        raise ExportError(f"{ref} is not an accepted decision (its Status line must start with 'accepted')")
+    header = header_lines(text)
+    status = header_field(header, "Status")
+    if len(status) != 1 or not status[0].casefold().startswith("accepted"):
+        raise ExportError(f"{ref} is not an accepted decision (its header needs exactly one Status line that starts with 'accepted')")
+    decided = header_field(header, "Decided by")
+    if len(decided) != 1 or not re.match(r"owner\b", decided[0], re.I):
+        raise ExportError(f"{ref} does not say the owner decided it (its header needs exactly one 'Decided by' line that starts with 'owner')")
+    if location.scope == "user":
+        shape, destination = "scope=user", "a skills folder that every project on this machine loads"
+    else:
+        shape, destination = f"root={location.root}", f"the project folder '{location.root}'"
+    line = f"'- **Install approval:** project={project}; {shape}; skills={', '.join(names)}'"
     approvals = approved_installs(text)
     if not approvals:
         raise ExportError(
-            f"{ref} has no install approval line. Add '- **Install approval:** project=NAME; skills=a, b' "
-            "(see decisions/_TEMPLATE.md); a skill or project mentioned elsewhere in a record is not an approval"
+            f"{ref} has no install approval line in its header. Add {line} (see decisions/_TEMPLATE.md); a skill "
+            "or project mentioned elsewhere in a record, or in an example, is not an approval"
         )
     wanted = project.strip().casefold()
-    approved: set[str] = set()
-    for recorded_project, skills in approvals:
-        if recorded_project.casefold() == wanted:
-            approved |= skills
-    if not approved:
+    named = [a for a in approvals if a.project.casefold() == wanted]
+    if not named:
         raise ExportError(f"{ref} does not name the project {project!r} on an install approval line")
+    covering = [
+        a for a in named
+        if a.scope == location.scope and (a.scope == "user" or (a.root or "").casefold() == (location.root or "").casefold())
+    ]
+    if not covering:
+        raise ExportError(
+            f"{ref} approves {project!r} for a different destination than {destination}. "
+            f"Its install approval line needs {shape}; to approve this destination, add {line}"
+        )
+    approved: set[str] = set()
+    for approval in covering:
+        approved |= approval.skills
     for name in names:
         if name not in approved:
             raise ExportError(
-                f"{ref} does not name skill '{name}' on its install approval line for {project!r}, "
+                f"{ref} does not name skill '{name}' on its install approval line for {project!r} and {destination}, "
                 "so it cannot be the approval for installing it"
             )
+    remote, main_commit = fetch_main(repo_root)
     try:
         here = git(repo_root, "rev-parse", f"HEAD:{ref}").strip()
-        there = git(repo_root, "rev-parse", f"{APPROVAL_BASE}:{ref}").strip()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise ExportError(f"{ref} is not committed in the source checkout; commit it first") from exc
+    try:
+        there = git(repo_root, "rev-parse", f"{APPROVAL_REMOTE_REF}:{ref}").strip()
     except (OSError, subprocess.CalledProcessError) as exc:
         raise ExportError(
-            f"{ref} is not on {APPROVAL_BASE}. Merge the record to main and fetch it first; an approval that "
-            "exists only on a working branch is not the owner's recorded decision."
+            f"{ref} is not on main of {remote}. Merge the record to main first; an approval that exists only "
+            "on a working branch is not the owner's recorded decision."
         ) from exc
     if here != there:
-        raise ExportError(f"{ref} differs from its copy on {APPROVAL_BASE}; install from a checkout that matches the merged record")
-    return here
+        raise ExportError(f"{ref} differs from its copy on main of {remote}; install from a checkout that matches the merged record")
+    return {"blob": here, "remote": remote, "main_commit": main_commit}
 
 
 def tree_digest(folder: Path) -> str | None:
@@ -366,25 +529,38 @@ def swap_in(package: Path, out: Path, target: Path, name: str, include_evals: bo
     """Copy `package` next to `out`, write the marker, then swap it into `target`.
 
     The working copy lives beside `out`, not inside it, so a host never sees half a skill. An existing
-    target is moved aside first and put back if the swap fails.
+    target is moved aside first. Whatever interrupts the swap (an error, or Ctrl-C), the earlier copy is
+    put back; if it cannot be, the working folder that holds it is kept and its path is reported, because
+    deleting that folder would delete the only copy.
     """
     holder = Path(tempfile.mkdtemp(prefix=".weaverskills-export-", dir=out.parent))
+    aside = holder / "previous"
+    keep_holder = False
     try:
         staging = holder / name
         shutil.copytree(package, staging, symlinks=False, ignore=ignore_for(include_evals, package))
         marker["content_sha256"] = tree_digest(staging)
         (staging / MARKER).write_text(json.dumps(marker, indent=2) + "\n", encoding="utf-8")
-        aside = holder / "previous"
         if target.exists():
             target.rename(aside)
-        try:
-            staging.rename(target)
-        except OSError:
-            if aside.exists() and not target.exists():
+        staging.rename(target)
+    except BaseException as exc:
+        if aside.exists() and not target.exists():
+            try:
                 aside.rename(target)
-            raise
+            except OSError:
+                keep_holder = True
+                message = (
+                    f"the swap of {name} failed and the earlier copy could not be put back. It is kept at {aside}; "
+                    f"move it back to {target} yourself"
+                )
+                if isinstance(exc, Exception):
+                    raise ExportError(message) from exc
+                print(f"error: {message}", file=sys.stderr)
+        raise
     finally:
-        shutil.rmtree(holder, ignore_errors=True)
+        if not keep_holder:
+            shutil.rmtree(holder, ignore_errors=True)
 
 
 def export(
@@ -399,7 +575,8 @@ def export(
     project: str | None = None,
     bulk: bool = False,
 ) -> list[str]:
-    host = is_host_dir(out)
+    location = host_location(out)
+    host = location is not None
     if host:
         if bulk:
             raise ExportError(
@@ -426,7 +603,7 @@ def export(
     revision, dirty = source_state(
         repo_root, [entry["path"] for entry in entries] + ([approval_ref] if approval_ref else [])
     )
-    approval_blob = None
+    approval: dict[str, str] | None = None
     if host:
         if revision is None or dirty is None:
             raise ExportError(
@@ -439,7 +616,7 @@ def export(
                 "recorded source revision would not describe what is installed. Commit them first (staging "
                 "exports are allowed and record the dirty state)."
             )
-        approval_blob = check_approval(repo_root, approval_ref, [e["name"] for e in entries], project)
+        approval = check_approval(repo_root, approval_ref, [e["name"] for e in entries], project, location)
 
     selected = {entry["name"] for entry in entries}
     for entry in entries:
@@ -489,14 +666,21 @@ def export(
             "source_tree_dirty": dirty,
             "evals_included": include_evals,
             "approval_ref": approval_ref,
-            "approval_record_blob": approval_blob,
+            "approval_record_blob": approval["blob"] if approval else None,
+            "approval_remote": approval["remote"] if approval else None,
+            "approval_main_commit": approval["main_commit"] if approval else None,
             "project": project,
+            "install_scope": location.scope if location else None,
+            "install_root": location.root if location else None,
+            "output_dir": str(out.resolve()) if host else None,
         }
         try:
             out.mkdir(parents=True, exist_ok=True)
             swap_in(packages[name], out, target, name, include_evals, marker)
-        except OSError as exc:
+        except (OSError, ExportError) as exc:
             earlier = f" Already exported before the failure: {', '.join(done)}." if done else ""
+            if isinstance(exc, ExportError):
+                raise ExportError(f"{exc}.{earlier}") from exc
             raise ExportError(f"could not export {name} to {target}: {exc}. Any previous copy was left in place.{earlier}") from exc
         done.append("exported " + line)
     return done
@@ -523,7 +707,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--dry-run", action="store_true", help="show what would be exported; write nothing")
     parser.add_argument("--approval-ref", metavar="decisions/NNNN-topic.md",
                         help="host skills folders only (a Tier 2 install): the accepted decision record whose "
-                             "'Install approval' line lists each skill and the project, identical on origin/main")
+                             "'Install approval' line names the project, the destination folder (root=FOLDER or scope=user) and each skill, "
+                             "identical on main of this repository's GitHub remote (fetched first)")
     parser.add_argument("--project", metavar="NAME", help="host skills folders only: the consuming project the record names")
     return parser
 

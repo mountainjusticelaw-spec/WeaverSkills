@@ -12,6 +12,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import export_skills as ex  # noqa: E402
 
 REAL_ROOT = Path(__file__).resolve().parent.parent
+REAL_CANONICAL_REMOTE = ex.CANONICAL_REMOTE  # the GitProvenance tests replace it with a local bare repository
 
 
 def write(path: Path, text: str = "x\n") -> None:
@@ -297,6 +299,67 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(ex.tree_digest(self.out / "alpha"), old_digest)
         self.assertTrue((self.out / "alpha" / ex.MARKER).is_file())
         self.assertEqual([p.name for p in self.out.iterdir()], ["alpha"])
+        self.assertFalse(list(self.out.parent.glob(".weaverskills-export-*")))
+
+    def prepare_replace(self) -> str:
+        """Export alpha, change its source, and return the digest of the copy a refresh would replace."""
+        self.run_export(["alpha"])
+        old_digest = ex.tree_digest(self.out / "alpha")
+        write(self.repo / "skills" / "legal" / "alpha" / "references" / "notes.md", "new text\n")
+        return old_digest
+
+    @staticmethod
+    def renames_failing(on_staging, on_previous=None):
+        """A Path.rename stand-in that fails the move of the new copy into place, and optionally the restore."""
+        real_rename = Path.rename
+
+        def rename(path, destination):
+            if path.parent.name.startswith(".weaverskills-export-"):
+                if path.name == "alpha" and on_staging is not None:
+                    raise on_staging
+                if path.name == "previous" and on_previous is not None:
+                    raise on_previous
+            return real_rename(path, destination)
+
+        return rename
+
+    def test_interrupt_during_the_swap_puts_the_previous_copy_back(self):
+        old_digest = self.prepare_replace()
+        with mock.patch.object(Path, "rename", self.renames_failing(KeyboardInterrupt())):
+            with self.assertRaises(KeyboardInterrupt):
+                self.run_export(["alpha"], replace=True)
+        self.assertEqual(ex.tree_digest(self.out / "alpha"), old_digest, "Ctrl-C must not delete the only copy")
+        self.assertFalse(list(self.out.parent.glob(".weaverskills-export-*")))
+
+    def test_swap_that_cannot_restore_keeps_the_previous_copy_and_says_where(self):
+        old_digest = self.prepare_replace()
+        with mock.patch.object(Path, "rename", self.renames_failing(OSError("disk full"), OSError("disk full"))):
+            with self.assertRaises(ex.ExportError) as caught:
+                self.run_export(["alpha"], replace=True)
+        kept = list(self.out.parent.glob(".weaverskills-export-*"))
+        self.assertEqual(len(kept), 1, "the folder that holds the only copy must survive")
+        previous = kept[0] / "previous"
+        self.assertEqual(ex.tree_digest(previous), old_digest)
+        self.assertIn(str(previous), str(caught.exception))
+        self.assertFalse((self.out / "alpha").exists())
+
+    def test_interrupt_that_cannot_restore_keeps_the_copy_reports_it_and_keeps_interrupting(self):
+        old_digest = self.prepare_replace()
+        stderr = io.StringIO()
+        with mock.patch.object(Path, "rename", self.renames_failing(KeyboardInterrupt(), OSError("disk full"))):
+            with contextlib.redirect_stderr(stderr):
+                with self.assertRaises(KeyboardInterrupt):
+                    ex.export(self.repo, self.out, [self.by_name["alpha"]], replace=True)
+        kept = list(self.out.parent.glob(".weaverskills-export-*"))
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(ex.tree_digest(kept[0] / "previous"), old_digest)
+        self.assertIn(str(kept[0] / "previous"), stderr.getvalue())
+
+    def test_interrupted_first_export_leaves_nothing_behind(self):
+        with mock.patch.object(Path, "rename", self.renames_failing(KeyboardInterrupt())):
+            with self.assertRaises(KeyboardInterrupt):
+                self.run_export(["alpha"])
+        self.assertFalse((self.out / "alpha").exists())
         self.assertFalse(list(self.out.parent.glob(".weaverskills-export-*")))
 
     def test_failed_copy_leaves_previous_copy_and_no_debris(self):
@@ -614,20 +677,32 @@ class GitProvenanceTests(unittest.TestCase):
     """The marker records the source revision and whether the tree matched it."""
 
     PROJECT = "Test Office"
+    ROOT = "project"  # the folder that holds the host folder in self.host
     APPROVAL = "decisions/0001-install-alpha-and-beta.md"
+
+    @staticmethod
+    def record(number="0001", title="install", status="accepted", decided="owner, message of 2026-11-25",
+               approval="project={project}; root={root}; skills={skills}", body="", project="Test Office",
+               root="project", skills="alpha, beta") -> str:
+        """A decision record. `approval` None leaves the install line out; `decided` None leaves that line out."""
+        lines = [f"# {number} — {title}", "", f"- **Status:** {status}", "- **Date:** 2026-11-25"]
+        if decided is not None:
+            lines.append(f"- **Decided by:** {decided}")
+        if approval is not None:
+            lines.append("- **Install approval:** " + approval.format(project=project, root=root, skills=skills))
+        return "\n".join(lines) + "\n\n## Context\n\n" + (body or f"The owner approved installing {skills} in {project}.") + "\n"
 
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
         base = Path(self._tmp.name).resolve()
+        self.base = base
         self.repo = base / "repo"
+        self.origin = base / "origin.git"
         self.out = base / "staging"
-        self.host = base / "project" / ".claude" / "skills"
+        self.host = base / self.ROOT / ".claude" / "skills"
         self.entries = make_repo(self.repo)
         self.by_name = {e["name"]: e for e in self.entries}
-        record = ("# {n} — {t}\n\n- **Status:** {s}\n- **Date:** 2026-11-25\n"
-                  "- **Install approval:** project={project}; skills={skills}\n\n"
-                  "The owner approved installing {skills} in {project}.\n")
         for number, title, status, skills, project in (
             ("0001", "install alpha and beta", "accepted", "alpha, beta", self.PROJECT),
             ("0002", "proposed install", "proposed", "alpha", self.PROJECT),
@@ -636,20 +711,32 @@ class GitProvenanceTests(unittest.TestCase):
             ("0005", "install alphabet", "accepted", "alphabet-soup", self.PROJECT),
         ):
             write(self.repo / "decisions" / f"{number}-{title.replace(' ', '-')}.md",
-                  record.format(n=number, t=title, s=status, skills=skills, project=project))
-        # Accepted records that mention alpha and the project without approving an install of it.
+                  self.record(number, title, status, skills=skills, project=project))
+        # Accepted, owner-decided records that mention alpha and the project without approving an install of it.
         write(self.repo / "decisions" / "0008-storage-only.md",
-              f"# 0008\n\n- **Status:** accepted\n\nStoring alpha for {self.PROJECT} is allowed. "
-              "This does not authorize installing it.\n")
+              self.record("0008", "storage only", approval=None,
+                          body=f"Storing alpha for {self.PROJECT} is allowed. This does not authorize installing it."))
         write(self.repo / "decisions" / "0009-mentions-alpha-in-prose.md",
-              f"# 0009\n\n- **Status:** accepted\n- **Install approval:** project={self.PROJECT}; skills=beta\n\n"
-              f"Earlier, alpha was installed in {self.PROJECT}.\n")
+              self.record("0009", "mentions alpha", skills="beta", body=f"Earlier, alpha was installed in {self.PROJECT}."))
+        # alpha for every project on the machine, and alpha for one other project folder.
+        write(self.repo / "decisions" / "0010-install-alpha-user-wide.md",
+              self.record("0010", "install alpha user wide", skills="alpha", approval="project={project}; scope=user; skills={skills}"))
+        write(self.repo / "decisions" / "0011-install-alpha-in-another-folder.md",
+              self.record("0011", "install alpha in another folder", skills="alpha", root="elsewhere"))
         run_git(self.repo, "init", "-q")
         run_git(self.repo, "add", "-A")
         run_git(self.repo, "commit", "-q", "-m", "initial")
         self.head = run_git(self.repo, "rev-parse", "HEAD")
-        # What the merged `main` looks like to this checkout.
-        run_git(self.repo, "update-ref", "refs/remotes/origin/main", self.head)
+        # A real remote: the exporter fetches `main` from it, so `main` here is what a merge produced.
+        run_git(base, "init", "--bare", "-q", str(self.origin))
+        run_git(self.repo, "remote", "add", "origin", str(self.origin))
+        self.push_main()
+        patcher = mock.patch.object(ex, "CANONICAL_REMOTE", re.compile(re.escape(str(self.origin))))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def push_main(self) -> None:
+        run_git(self.repo, "push", "-q", "origin", "HEAD:refs/heads/main")
 
     def export(self, out: Path, names=("alpha",), **kwargs):
         with contextlib.redirect_stderr(io.StringIO()):
@@ -715,6 +802,10 @@ class GitProvenanceTests(unittest.TestCase):
         self.assertEqual(marker["approval_ref"], self.APPROVAL)
         self.assertEqual(marker["project"], self.PROJECT)
         self.assertEqual(marker["approval_record_blob"], run_git(self.repo, "rev-parse", f"HEAD:{self.APPROVAL}"))
+        self.assertEqual(marker["approval_remote"], str(self.origin))
+        self.assertEqual(marker["approval_main_commit"], run_git(self.origin, "rev-parse", "refs/heads/main"))
+        self.assertEqual((marker["install_scope"], marker["install_root"]), ("project", self.ROOT))
+        self.assertEqual(marker["output_dir"], str(self.host))
         self.assertTrue((self.host / "alpha" / "SKILL.md").is_file())
         self.assertEqual([p.name for p in self.host.iterdir()], ["alpha"], "the host folder holds only the skill")
 
@@ -800,28 +891,102 @@ class GitProvenanceTests(unittest.TestCase):
         self.assertTrue((self.host / "alpha" / "SKILL.md").is_file())
 
     def test_install_approval_line_is_parsed_exactly(self):
-        text = ("- **Install approval:** project=Office A; skills=x, y\n"
-                "- **Install approval:** project=Office B;skills = z\n"          # `skills =` is not the key
-                "- **Install approval:**project=Office C; skills=q\n"
-                "Install approval: project=Office D; skills=r\n"              # not a list item
-                "- **Install approval:** (project=<name>; skills=<a>, <b>)\n")  # placeholder text
-        self.assertEqual(ex.approved_installs(text), [("Office A", {"x", "y"}), ("Office C", {"q"})])
+        text = ("- **Install approval:** project=Office A; root=a; skills=x, y\n"
+                "- **Install approval:** project=Office B; scope=user; skills=z\n"
+                "- **Install approval:** project=Office C;root=c;skills = q\n"        # `skills =` is not the key
+                "- **Install approval:**project=Office D; root=d; skills=r\n"             # no space after the label is fine
+                "- **Install approval:** project=Office E; skills=s\n"                # no destination: the old format
+                "- **Install approval:** project=Office F; root=a/b; skills=t\n"      # a root is one folder name
+                "- **Install approval:** project=Office G; scope=machine; skills=u\n"
+                "Install approval: project=Office H; root=h; skills=v\n"              # not a list item
+                "- **Install approval:** (project=<name>; root=<folder>; skills=<a>, <b>)\n")  # placeholder text
+        self.assertEqual(ex.approved_installs(text), [
+            ex.Approval("Office A", "project", "a", frozenset({"x", "y"})),
+            ex.Approval("Office B", "user", None, frozenset({"z"})),
+            ex.Approval("Office D", "project", "d", frozenset({"r"})),
+        ])
 
     def test_decision_template_placeholder_is_not_an_approval(self):
         template = (REAL_ROOT / "decisions" / "_TEMPLATE.md").read_text(encoding="utf-8")
         self.assertEqual(ex.approved_installs(template), [])
 
-    def test_record_that_is_not_on_main_is_refused(self):
-        write(self.repo / "decisions" / "0006-unmerged.md",
-              f"# 0006\n\n- **Status:** accepted\n- **Install approval:** project={self.PROJECT}; skills=alpha\n")
+    def unmerged_record(self, **kwargs) -> str:
+        """Commit an accepted, owner-decided record for alpha on this checkout only; return its path."""
+        ref = "decisions/0006-unmerged.md"
+        write(self.repo / ref, self.record("0006", "unmerged", skills="alpha", **kwargs))
         self.commit_all("record on a working branch only")
-        with self.assertRaisesRegex(ex.ExportError, "is not on origin/main"):
-            self.install(approval_ref="decisions/0006-unmerged.md")
+        return ref
+
+    def test_record_that_is_not_on_main_is_refused(self):
+        ref = self.unmerged_record()
+        with self.assertRaisesRegex(ex.ExportError, "is not on main of"):
+            self.install(approval_ref=ref)
         self.assertFalse(self.host.exists())
 
-    def test_install_without_any_main_ref_is_refused(self):
-        run_git(self.repo, "update-ref", "-d", "refs/remotes/origin/main")
-        with self.assertRaisesRegex(ex.ExportError, "is not on origin/main"):
+    def test_a_forged_remote_tracking_ref_is_not_trusted(self):
+        ref = self.unmerged_record()
+        run_git(self.repo, "update-ref", "refs/remotes/origin/main", "HEAD")  # anything that runs git here can do this
+        with self.assertRaisesRegex(ex.ExportError, "is not on main of"):
+            self.install(approval_ref=ref)
+        self.assertFalse(self.host.exists())
+
+    def test_a_local_branch_named_origin_main_does_not_stand_in_for_main(self):
+        ref = self.unmerged_record()
+        run_git(self.repo, "branch", "origin/main", "HEAD")  # `origin/main` then names this branch, not the remote ref
+        with self.assertRaisesRegex(ex.ExportError, "is not on main of"):
+            self.install(approval_ref=ref)
+        self.assertFalse(self.host.exists())
+
+    def test_a_stale_tracking_ref_is_refreshed_by_the_fetch(self):
+        ref = self.unmerged_record()
+        old = self.head
+        self.push_main()  # merged on the remote ...
+        run_git(self.repo, "update-ref", "refs/remotes/origin/main", old)  # ... but this checkout last fetched before that
+        self.install(approval_ref=ref)
+        self.assertTrue((self.host / "alpha" / "SKILL.md").is_file())
+        marker = json.loads((self.host / "alpha" / ex.MARKER).read_text(encoding="utf-8"))
+        self.assertEqual(marker["approval_main_commit"], run_git(self.repo, "rev-parse", "HEAD"))
+
+    def test_a_remote_that_is_not_this_repository_is_refused(self):
+        for url in ("https://example.com/mountainjusticelaw-spec/WeaverSkills.git",
+                    "https://github.com/someone-else/WeaverSkills.git", str(self.base / "look-alike.git")):
+            with self.subTest(url=url):
+                run_git(self.repo, "remote", "set-url", "origin", url)
+                with self.assertRaisesRegex(ex.ExportError, "not this repository's GitHub remote"):
+                    self.install()
+        self.assertFalse(self.host.exists())
+
+    def test_canonical_remote_pattern(self):
+        for url in ("https://github.com/mountainjusticelaw-spec/WeaverSkills.git",
+                    "https://github.com/mountainjusticelaw-spec/WeaverSkills",
+                    "git@github.com:mountainjusticelaw-spec/WeaverSkills.git",
+                    "ssh://git@github.com/mountainjusticelaw-spec/WeaverSkills.git"):
+            self.assertTrue(REAL_CANONICAL_REMOTE.fullmatch(url), url)
+        for url in ("https://github.com/mountainjusticelaw-spec/WeaverSkills-fork.git",
+                    "https://github.com.evil.example/mountainjusticelaw-spec/WeaverSkills.git",
+                    "https://github.com/evil/mountainjusticelaw-spec/WeaverSkills",
+                    "http://github.com/mountainjusticelaw-spec/WeaverSkills",
+                    "https://github.com/mountainjusticelaw-spec/WeaverSkills.git/extra",
+                    "/srv/mirror/WeaverSkills.git", ""):
+            self.assertFalse(REAL_CANONICAL_REMOTE.fullmatch(url), url)
+
+    def test_unreachable_remote_is_refused_even_when_a_local_ref_would_pass(self):
+        gone = self.base / "gone.git"  # the earlier fetch left refs/remotes/origin/main pointing at the merged record
+        run_git(self.repo, "remote", "set-url", "origin", str(gone))
+        with mock.patch.object(ex, "CANONICAL_REMOTE", re.compile(re.escape(str(gone)))):
+            with self.assertRaisesRegex(ex.ExportError, "could not fetch main"):
+                self.install()
+        self.assertFalse(self.host.exists())
+
+    def test_main_that_no_longer_exists_on_the_remote_is_refused(self):
+        run_git(self.origin, "update-ref", "-d", "refs/heads/main")
+        with self.assertRaisesRegex(ex.ExportError, "could not fetch main"):
+            self.install()
+        self.assertFalse(self.host.exists())
+
+    def test_install_without_an_origin_remote_is_refused(self):
+        run_git(self.repo, "remote", "remove", "origin")
+        with self.assertRaisesRegex(ex.ExportError, "no 'origin' remote"):
             self.install()
         self.assertFalse(self.host.exists())
 
@@ -829,7 +994,7 @@ class GitProvenanceTests(unittest.TestCase):
         record = self.repo / self.APPROVAL
         record.write_text(record.read_text(encoding="utf-8") + "\nEdited after the merge.\n", encoding="utf-8")
         self.commit_all("edit the record on this branch only")
-        with self.assertRaisesRegex(ex.ExportError, "differs from its copy on origin/main"):
+        with self.assertRaisesRegex(ex.ExportError, "differs from its copy on main of"):
             self.install()
         self.assertFalse(self.host.exists())
 
@@ -847,7 +1012,7 @@ class GitProvenanceTests(unittest.TestCase):
         except (OSError, NotImplementedError):
             self.skipTest("symbolic links not available")
         self.commit_all("add link")
-        run_git(self.repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+        self.push_main()
         with self.assertRaisesRegex(ex.ExportError, "does not exist"):
             self.install(approval_ref="decisions/0007-link.md")
 
@@ -874,6 +1039,153 @@ class GitProvenanceTests(unittest.TestCase):
         with self.assertRaisesRegex(ex.ExportError, "has changed since it was exported"):
             self.install(replace=True)
         self.assertTrue((self.host / "alpha" / "mine.txt").is_file())
+
+
+    # -- who decided it, and where it may be installed ------------------------------------------------------
+    def test_record_must_say_the_owner_decided_it(self):
+        for decided in ("agent, for an implemented convention", "Claude session session_01", "the owner", "ownership committee", None):
+            with self.subTest(decided=decided):
+                write(self.repo / "decisions" / "0006-decided.md",
+                      self.record("0006", f"decided by {decided}", skills="alpha", decided=decided))
+                self.commit_all("probe")
+                with self.assertRaisesRegex(ex.ExportError, "does not say the owner decided it"):
+                    self.install(approval_ref="decisions/0006-decided.md")
+        self.assertFalse(self.host.exists())
+
+    def test_owner_decision_is_accepted_whatever_its_case_and_wording(self):
+        write(self.repo / "decisions" / "0006-decided.md",
+              self.record("0006", "owner decided", skills="alpha", decided="Owner (message of 2026-11-25, quoted below)"))
+        self.commit_all("record")
+        self.push_main()
+        self.install(approval_ref="decisions/0006-decided.md")
+        self.assertTrue((self.host / "alpha" / "SKILL.md").is_file())
+
+    def test_install_folder_must_be_the_root_the_record_names(self):
+        for other in (".claude", ".cursor", ".agents", ".codex"):
+            host = self.base / "other" / other / "skills"
+            with self.subTest(host=str(host)):
+                with self.assertRaisesRegex(ex.ExportError, "different destination"):
+                    self.export(host, approval_ref=self.APPROVAL, project=self.PROJECT)
+                self.assertFalse(host.exists())
+        self.assertFalse((self.base / "other").exists())
+
+    def test_every_host_folder_in_the_named_project_is_covered(self):
+        for host in (".claude/skills", ".cursor/skills", ".agents/skills", ".codex/skills"):
+            target = self.base / self.ROOT / host
+            with self.subTest(host=host):
+                self.export(target, approval_ref=self.APPROVAL, project=self.PROJECT)
+                self.assertTrue((target / "alpha" / "SKILL.md").is_file())
+
+    def test_a_record_for_another_folder_does_not_cover_this_one(self):
+        ref = "decisions/0011-install-alpha-in-another-folder.md"
+        with self.assertRaisesRegex(ex.ExportError, "different destination"):
+            self.install(approval_ref=ref)
+        self.assertFalse(self.host.exists())
+        elsewhere = self.base / "elsewhere" / ".claude" / "skills"
+        self.export(elsewhere, approval_ref=ref, project=self.PROJECT)
+        self.assertTrue((elsewhere / "alpha" / "SKILL.md").is_file())
+
+    def test_user_wide_folder_needs_scope_user(self):
+        home = self.base / "home"
+        with mock.patch.object(Path, "home", return_value=home):
+            for host in (home / ".claude" / "skills", home / ".agents" / "skills", home / ".codex" / "skills",
+                         home / ".cursor" / "skills", home / ".claude" / "plugins" / "p" / "skills"):
+                with self.subTest(host=str(host)):
+                    with self.assertRaisesRegex(ex.ExportError, "different destination"):  # the record says root=project
+                        self.export(host, approval_ref=self.APPROVAL, project=self.PROJECT)
+                    self.assertFalse(host.exists())
+
+    def test_scope_user_record_covers_the_user_wide_folder_and_not_a_project_folder(self):
+        ref = "decisions/0010-install-alpha-user-wide.md"
+        home = self.base / "home"
+        with mock.patch.object(Path, "home", return_value=home):
+            self.export(home / ".claude" / "skills", approval_ref=ref, project=self.PROJECT)
+            marker = json.loads((home / ".claude" / "skills" / "alpha" / ex.MARKER).read_text(encoding="utf-8"))
+            self.assertEqual((marker["install_scope"], marker["install_root"]), ("user", None))
+            self.assertEqual(marker["output_dir"], str(home / ".claude" / "skills"))
+            with self.assertRaisesRegex(ex.ExportError, "different destination"):
+                self.install(approval_ref=ref)
+            self.assertFalse(self.host.exists())
+
+    def test_host_location_classification(self):
+        home = self.base / "home"
+        with mock.patch.object(Path, "home", return_value=home):
+            cases = {
+                home / ".claude" / "skills": ("user", None),
+                home / ".claude" / "plugins" / "p" / "skills": ("user", None),
+                home / ".claude" / "projects" / "x" / ".claude" / "skills": ("user", None),  # the outermost one decides
+                home / "work" / "office" / ".claude" / "skills": ("project", "office"),
+                home / "work" / "office" / ".Cursor" / "Skills": ("project", "office"),
+                self.base / "project" / ".agents" / "skills": ("project", "project"),
+                Path("/.claude/skills"): ("user", None),
+                Path("/etc/codex/skills"): ("user", None),
+                Path("/etc/codex/skills/alpha"): ("user", None),
+            }
+            for path, expected in cases.items():
+                self.assertEqual(tuple(ex.host_location(path) or ()), expected, str(path))
+            for staging in (home / "staging", home / "work" / "office" / "skills", Path("/tmp/x")):
+                self.assertIsNone(ex.host_location(staging), str(staging))
+        with mock.patch.object(Path, "home", return_value=self.base / self.ROOT):
+            self.assertEqual(tuple(ex.host_location(self.host)), ("user", None), "a project that is the home folder is user-wide")
+
+    def test_staging_marker_has_no_install_fields(self):
+        self.export(self.out)
+        marker = self.marker()
+        for key in ("approval_remote", "approval_main_commit", "install_scope", "install_root", "output_dir", "project"):
+            self.assertIsNone(marker[key], key)
+
+    # -- the header is all that counts ----------------------------------------------------------------------
+    LINE = "- **Install approval:** project=Test Office; root=project; skills=alpha"
+
+    def test_only_the_header_counts_for_the_install_line(self):
+        hidden = {
+            "code fence": f"```\n{self.LINE}\n```",
+            "tilde fence": f"~~~\n{self.LINE}\n~~~",
+            "html comment": f"<!--\n{self.LINE}\n-->",
+            "one-line comment": f"<!-- {self.LINE} -->",
+            "unterminated comment": f"<!--\n{self.LINE}",
+            "below a heading": f"## Decision\n\n{self.LINE}",
+            "indented block": f"    {self.LINE}",
+            "quoted": f"> {self.LINE}",
+        }
+        for label, block in hidden.items():
+            with self.subTest(label=label):
+                text = f"# 0006\n\n- **Status:** accepted\n- **Decided by:** owner\n\n{block}\n\n## Context\n\nx\n"
+                self.assertEqual(ex.approved_installs(text), [])
+
+    def test_a_real_line_after_an_example_still_counts(self):
+        text = f"# 0006\n\nExample:\n\n```\n{self.LINE}\n```\n\n- **Status:** accepted\n{self.LINE}\n\n## Context\n"
+        self.assertEqual(len(ex.approved_installs(text)), 1)
+        # A shorter run of backticks inside a longer fence does not close it.
+        nested = ("# 0006\n\n````\n```\n- **Install approval:** project=A; root=b; skills=c\n````\n"
+                  "- **Install approval:** project=D; root=e; skills=f\n")
+        self.assertEqual([a.project for a in ex.approved_installs(nested)], ["D"])
+
+    def check_probe(self, text: str, expected: str) -> None:
+        write(self.repo / "decisions" / "0006-probe.md", text)
+        self.commit_all("probe")
+        with self.assertRaisesRegex(ex.ExportError, expected):
+            self.install(approval_ref="decisions/0006-probe.md")
+        self.assertFalse(self.host.exists())
+
+    def test_status_and_owner_and_approval_must_all_be_in_the_header(self):
+        head = "# 0006 — probe\n\n"
+        self.check_probe(f"{head}```\n- **Status:** accepted\n```\n- **Status:** proposed\n- **Decided by:** owner\n{self.LINE}\n",
+                         "not an accepted decision")
+        self.check_probe(f"{head}- **Status:** proposed\n- **Status:** accepted\n- **Decided by:** owner\n{self.LINE}\n",
+                         "not an accepted decision")
+        self.check_probe(f"{head}- **Status:** accepted\n<!-- - **Decided by:** owner -->\n{self.LINE}\n",
+                         "does not say the owner decided it")
+        self.check_probe(f"{head}- **Status:** accepted\n- **Decided by:** owner\n- **Decided by:** owner\n{self.LINE}\n",
+                         "does not say the owner decided it")
+        self.check_probe(f"{head}- **Status:** accepted\n- **Decided by:** owner\n\n## Decision\n\n{self.LINE}\n",
+                         "no install approval line in its header")
+        self.check_probe(f"{head}- **Status:** accepted\n- **Decided by:** owner\n\n```\n{self.LINE}\n```\n",
+                         "no install approval line in its header")
+
+    def test_old_format_line_without_a_destination_is_refused(self):
+        self.check_probe("# 0006\n\n- **Status:** accepted\n- **Decided by:** owner\n"
+                         "- **Install approval:** project=Test Office; skills=alpha\n", "no install approval line in its header")
 
 
 class RealCatalogTests(unittest.TestCase):

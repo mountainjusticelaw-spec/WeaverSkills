@@ -66,10 +66,13 @@ python3 scripts/export_skills.py --out "$(mktemp -d)/skills" --skill systematic-
 
 Staging is a local copy. Installing into a consuming project is Tier 2 and needs the owner's approval;
 the tool refuses host skills folders (any path with a `.claude`, `.agents`, `.codex` or `.cursor` component,
-and `/etc/codex/skills`) unless it is given `--approval-ref decisions/NNNN-topic.md` and `--project NAME`. The
-record must be accepted, carry an `Install approval` line that names the project and lists each skill, and
-match `origin/main`. Even then it takes only individual `--skill` selections from a clean git checkout.
-Details, host behavior, and the confirmation steps are in [skills/LOADING.md](skills/LOADING.md).
+and `/etc/codex/skills`) unless it is given `--approval-ref decisions/NNNN-topic.md` and `--project NAME`. In
+its header the record must have Status `accepted`, say the owner decided it, and carry
+`- **Install approval:** project=NAME; root=FOLDER; skills=a, b` (`scope=user` instead of `root=` for a folder
+every project on the machine loads), and it must be identical on `main`, which the tool fetches from this
+repository's GitHub remote first. Even then it takes only individual `--skill` selections from a clean git
+checkout. These checks show a record was merged, not who merged it. Details, host behavior, and the
+confirmation steps are in [skills/LOADING.md](skills/LOADING.md).
 
 ## Start a new skill
 

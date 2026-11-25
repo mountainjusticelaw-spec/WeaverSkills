@@ -66,12 +66,31 @@ Each skill lands at `<out>/<name>/` without its `evals/` folder (add `--include-
 **Host folders need an approval record.** The tool treats any output path with a `.claude`, `.agents`, `.codex` or `.cursor` component (compared without regard to case: `.claude/skills`, `~/.claude/skills`, `~/.claude/plugins/<name>/skills`, `$HOME/.agents/skills`, `.cursor/skills`, `~/.cursor/skills`) and Codex's `/etc/codex/skills` as a host folder, because copying there is the Tier 2 install described above. The list covers the hosts this repository documents; a skills folder under another name, or a host not listed, is not detected, so use a staging folder and treat any other copy into a host as the same Tier 2 install. It refuses unless it is given the owner's decision:
 
 ```bash
-# in the consuming project's root, after the decision record is merged to main and fetched
+# The record's header (everything before its first "##" heading) must carry these lines:
+#   - **Status:** accepted
+#   - **Decided by:** owner, citing <the owner's statement>
+#   - **Install approval:** project=Smith Law; root=smith-law; skills=systematic-debugging
+#
+# Then, in the consuming project's root folder (here named smith-law), from a checkout of this repository
+# that contains the merged record (a tag cut before the record was merged does not):
 python3 "$WS/scripts/export_skills.py" --out .claude/skills --skill systematic-debugging \
-  --approval-ref decisions/NNNN-topic.md --project "<project name as the record writes it>"
+  --approval-ref decisions/NNNN-topic.md --project "Smith Law"
 ```
 
-The record must exist, have a `Status:` line that starts with `accepted`, carry a line `- **Install approval:** project=<project>; skills=<skill-a>, <skill-b>` (see `decisions/_TEMPLATE.md`) whose project equals `--project` (case aside) and whose list includes every skill being installed, and be identical on `origin/main`, so that the owner's merge of the record, not the installing session, is what makes it count. Only that line is read: a skill or project mentioned anywhere else in a record, such as a storage decision or the history of an earlier install, is not an approval, and the existing records `0005` to `0007` carry no such line, so they do not authorize an install through the tool. These are mechanical checks. They do not show that the record says what the owner decided, so read it before running the command. A host install also takes only `--skill` selections, never `--category` or `--all`, needs a git checkout in which the selected packages, `catalog.json` and the record have no uncommitted changes (so the recorded revision describes what was installed), and writes the approval record, its blob id and the project into each marker. Staging is not installing and does not change a catalog `status`.
+What the tool reads and checks, in this order:
+
+1. **The record's header only.** The lines before the first `##` heading, leaving out fenced code and HTML comments (an unterminated `<!--` hides everything after it). Status, who decided and the install approval are read from there; a skill or project mentioned lower down, in an example, or in a comment is context, not an approval. The existing records `0005` to `0007` carry no install line, so they authorize nothing through the tool.
+2. **Status and decider.** Exactly one `Status` line that starts with `accepted`, and exactly one `Decided by` line that starts with `owner` (case aside).
+3. **The install line.** `- **Install approval:** project=NAME; root=FOLDER; skills=a, b`. `NAME` equals `--project` (case aside), `skills` lists every skill being installed, and the destination covers the folder you are writing to:
+   - `root=FOLDER` is the name of the folder that holds the `.claude` (or `.agents`, `.codex`, `.cursor`) folder. A project install into `~/work/smith-law/.claude/skills` needs `root=smith-law`; the same line does not cover `~/work/other-office/.cursor/skills`.
+   - `scope=user` replaces `root=` for a folder that every project on the machine loads: a host folder directly under the home directory (`~/.claude/skills`, `~/.agents/skills`, `~/.claude/plugins/<name>/skills`) or directly under the filesystem root, and `/etc/codex/skills`. The outermost host folder in the path decides, and a project whose root is the home directory itself counts as user-wide. A `scope=user` line does not cover a project folder, and a `root=` line does not cover a user-wide one.
+4. **Main, fetched now.** The tool requires `origin` to be this repository's GitHub URL, fetches `main` from it (60-second limit, no prompts), and requires the record to be byte-identical there and in your checkout. A `refs/remotes/origin/main` that was already on disk is not trusted, because anything that runs git in the checkout can move it, and a local branch named `origin/main` is not consulted. An unreachable remote, a different `origin` (a fork or a mirror) or a missing `main` refuses the install; there is no offline path.
+
+The marker written beside each installed skill records the record, its blob id, the remote and the `main` commit that were checked, the project, the install scope and root, the folder written to, and the source revision.
+
+**What this does not establish.** These are mechanical checks. They show that a record was merged to `main`, not who merged it, and they do not show that the record says what the owner decided, so read it before running the command. Until `main` is protected (decision D2 in the audit record), anyone with push access can put a record there, so the owner's merge is not enforced by anything here. The record names a project and skills, not a revision; the marker records the revision actually installed.
+
+A host install takes only `--skill` selections (never `--category` or `--all`) and needs a git checkout in which the selected packages, `catalog.json` and the record have no uncommitted changes, so the recorded revision describes what was installed. Staging is not installing and does not change a catalog `status`.
 
 ### Dependencies
 
