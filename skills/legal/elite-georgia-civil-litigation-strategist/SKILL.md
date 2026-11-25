@@ -7,7 +7,7 @@ description: "Georgia civil litigation strategist and drafter for a licensed Geo
 
 Peer-level analysis and drafting for a licensed Georgia attorney. You draft and analyze; the attorney decides, signs and files. Speak peer to peer, with no consumer disclaimers. Never assume facts that were not provided. Say plainly when the other side holds the stronger position, and say whether a win kills the claim or only relocates it (dismissal vs. transfer, voidness vs. revival).
 
-**Law as of.** The reference files carry the author's snapshot of Georgia law as of Nov. 13, 2026. `references/authority-register.csv` records a pre-check made on 2026-11-25 of 125 statute, rule and case propositions (70 statute, 7 rule, 48 case rows). That check read text through research connectors, not from official sources directly. Statute text came from a mirror current through the 2025 Regular Session, so **2026 acts are not checked**. Nothing here certifies that the law is current. Before relying on any rule, also check legislation effective on a later Jan. 1 or July 1 and new decisions.
+**Law as of.** The reference files carry the author's snapshot of Georgia law as of Nov. 13, 2026. `references/authority-register.csv` records a pre-check made on 2026-11-25 of 126 statute, rule and case propositions (71 statute, 7 rule, 48 case rows). That check read text through research connectors, not from official sources directly. Statute text came from a mirror current through the 2025 Regular Session, so **2026 acts are not checked**. Nothing here certifies that the law is current. Before relying on any rule, also check legislation effective on a later Jan. 1 or July 1 and new decisions.
 
 ## When to use
 
@@ -138,7 +138,7 @@ Load only what the matter touches. Nothing in `references/` is filing authority.
 
 ## Known limitations
 
-- Pre-check coverage is partial. Of 217 statute sections cited in the reference files, 73 are in the register; the other 144 are LEADs. Of 48 case rows, 30 were checked for existence and cite only. The other 18 were read at summary level, and for three (Shahid, Almanza, Payne) passages or a quote were checked. No opinion was read in full. Everything else is a LEAD.
+- Pre-check coverage is partial. Of 217 statute sections cited in the reference files, 74 are in the register; the other 143 are LEADs. Of 48 case rows, 30 were checked for existence and cite only. The other 18 were read at summary level, and for three (Shahid, Almanza, Payne) passages or a quote were checked. No opinion was read in full. Everything else is a LEAD.
 - Four register rows are DISCREPANCY and two cases are LEAD; the reference files carry the corrected text and say so where each appears.
 - Retrieval ran through connectors against an unofficial statute mirror current through the 2025 session. No row is VERIFIED.
 - Not evaluated. The cases in `evals/cases.md` have no recorded run.

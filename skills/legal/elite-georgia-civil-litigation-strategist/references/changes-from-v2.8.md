@@ -8,7 +8,7 @@ Source: `SKILL.md` v2.8 in the author's repository `elite-georgia-civil-litigati
 |---|---|
 | One 96 KB `SKILL.md` loaded every time | A 13 KB `SKILL.md` (trigger, inputs, citation rule, modes, gates, hard stop, failure table, checklist, reference map) and ten reference files loaded on demand |
 | Citation rules and the analytical framework mixed with practice notes | Rules in `operating-rules.md`; topic notes in nine other files |
-| No record of what was checked | `authority-register.csv` (125 rows) and `register-guide.md` |
+| No record of what was checked | `authority-register.csv` (126 rows) and `register-guide.md` |
 | "Law as of" stated in passing | Stated at the top of `SKILL.md` and in every reference file, with the limits of the check |
 | Citations tagged `[V-P]`, `[V-S]`, `[K]` | Tags kept in the reference files with a banner that every entry is a LEAD until pulled in the session. Every authority gets one status in an audit table outside the document |
 
@@ -20,7 +20,7 @@ Source: `SKILL.md` v2.8 in the author's repository `elite-georgia-civil-litigati
 | A5, AI-use certifications | Listed the Blue Ridge order and any judge's order | Adds the Appalachian superior and juvenile Exhibit A |
 | B1, negligent security | *Georgia CVS Pharmacy v. Carmichael*, 316 Ga. 718 (2023) | DISCREPANCY. That cite resolved to *Welch v. Pappas Restaurants* in the connector; the named case appeared only at the Court of Appeals, No. A21A0677 (Nov. 8, 2021). This may be an index gap. Find the correct report before citing |
 | B2, service and relation back | *Roney v. Wright*, 362 Ga. App. 714 (2022) | Cited by docket and date (No. A21A1508, Feb. 22, 2022); reporter cite unconfirmed (LEAD) |
-| B2 and B8, appellate jurisdiction | Court of Appeals hears divorce and alimony | DISCREPANCY. Ga. Const. art. VI, § VI, ¶ III(6) names the Supreme Court for "all divorce and alimony cases." Do not state the court flatly; pull the text and both courts' rules |
+| B2 and B8, appellate jurisdiction | Court of Appeals hears divorce and alimony | Confirmed, not changed. § 15-3-3.1(a)(5) sends divorce and alimony cases to the Court of Appeals, and Ga. Const. art. VI, § VI, ¶ III(6) names the Supreme Court only "unless otherwise provided by law." Added: the Supreme Court still takes a case that draws a law's constitutionality in question (¶ II(1)). An earlier draft of this package wrongly called the two texts a conflict |
 | B3, anti-SLAPP | Motion must be filed within 30 days of service, later in the court's discretion | DISCREPANCY. The text read shows no filing deadline; the 30 days is a hearing deadline. File within 30 days of service as the protective practice and pull the section's history |
 | B3, renewal | *Durland v. Colotl*, 359 Ga. App. 170 (2021) | Cited by docket and date (No. A20A1756, Mar. 16, 2021); reporter cite unconfirmed (LEAD) |
 | B3, limitations | § 9-3-30 for "property damage/trespass" | § 9-3-30 covers realty only. Personal-property damage (§ 9-3-31) was not read (LEAD) |

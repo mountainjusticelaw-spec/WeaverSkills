@@ -17,7 +17,7 @@ Route by **subject matter first** (§ 5-6-35 categories control even if the orde
 | Summary judgment grant (any issue/party) | Direct (§ 9-11-56(h)), or wait for final judgment; subject-matter routing still controls | 30 days |
 | Other partial dispositions | Final only with § 9-11-54(b) express determination and direction; otherwise certificate or wait | — |
 | Judgment ≤ $10,000 | Application (§ 5-6-35(a)(6)) | 30 days (§ 5-6-35(d)) |
-| Domestic (divorce, alimony, support, related contempt) | Application (§ 5-6-35(a)(2)); **which court:** see the divorce/alimony discrepancy in `courts-and-service.md` (Ga. Const. art. VI, § VI, ¶ III(6) names the Supreme Court for divorce and alimony) | 30 days |
+| Domestic (divorce, alimony, support, related contempt) | Application (§ 5-6-35(a)(2)); **which court:** Court of Appeals (§ 15-3-3.1(a)(5)), unless the appeal draws a law's constitutionality in question (Supreme Court, Ga. Const. art. VI, § VI, ¶ II(1)); see `courts-and-service.md` B2 for the text read and its limits | 30 days |
 | Custody orders, incl. contempt of custody/visitation | Direct (§ 5-6-34(a)(11)) [K — pull] | 30 days |
 | § 9-15-14 award | Application ((a)(10)) unless entered before/with a judgment being directly appealed | 30 days from the fee order |
 | Denial of § 9-11-60(d) motion | Application ((a)(8)) | 30 days |

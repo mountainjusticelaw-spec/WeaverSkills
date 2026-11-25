@@ -1142,7 +1142,7 @@
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
         "Condensed from the owner's standalone v2.8 skill by progressive disclosure (short SKILL.md plus ten reference files); the reference text is the owner's snapshot of Georgia law as of 2026-11-13 and was corrected where the pre-check contradicted it, not trimmed",
-        "Pre-check of 125 propositions on 2026-11-25 through research connectors, not official sources; no row is VERIFIED; statute text comes from a mirror current through the 2025 session, so 2026 acts are unchecked; 144 of 217 cited statute sections and most case holdings were not checked",
+        "Pre-check of 126 propositions on 2026-11-25 through research connectors, not official sources; no row is VERIFIED; statute text comes from a mirror current through the 2025 session, so 2026 acts are unchecked; 143 of 217 cited statute sections and most case holdings were not checked",
         "Four register rows are DISCREPANCY (§ 16-14-8, § 9-11-11.1, Forrest v. Peacock, Georgia CVS v. Carmichael) and two case reporter cites are LEADs; the reference files carry the corrected text",
         "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
         "Not evaluated; evals/cases.md has 32 cases and no recorded run"

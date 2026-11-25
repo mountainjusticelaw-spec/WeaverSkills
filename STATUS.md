@@ -32,7 +32,7 @@ Last updated: 2026-11-17. Branch `foundation/consolidate-skill-repos` (B-059, no
 | web | accessibility, core-web-vitals, performance, frontend-design |
 | reliability | observability-and-instrumentation, incident-response |
 | integrations | mcp-builder |
-| legal | ga-criminal-deadline-sentinel 0.1.0 (Georgia criminal and DDS deadlines; branch `skill/ga-criminal-deadline-sentinel`, PR #26); ga-civil-litigation, ga-domestic-relations, ga-real-property, ga-estates-trusts, ga-personal-injury 0.1.0 (Georgia practice-area workbenches with deadlines, intake and conflicts, case workbench, client updates and authority checks; branch `skill/ga-practice-area-skills`, stacked on PR #26); elite-georgia-civil-litigation-strategist 0.1.0 (the owner's standalone v2.8 condensed to a short `SKILL.md` plus references, with a 125-row authority pre-check of 2026-11-25 and 32 eval cases; branch `claude/project-thread-fjpsrm`, B-095, not merged). All structurally checked, not evaluated |
+| legal | ga-criminal-deadline-sentinel 0.1.0 (Georgia criminal and DDS deadlines; branch `skill/ga-criminal-deadline-sentinel`, PR #26); ga-civil-litigation, ga-domestic-relations, ga-real-property, ga-estates-trusts, ga-personal-injury 0.1.0 (Georgia practice-area workbenches with deadlines, intake and conflicts, case workbench, client updates and authority checks; branch `skill/ga-practice-area-skills`, stacked on PR #26); elite-georgia-civil-litigation-strategist 0.1.0 (the owner's standalone v2.8 condensed to a short `SKILL.md` plus references, with a 126-row authority pre-check of 2026-11-25 and 32 eval cases; branch `claude/project-thread-fjpsrm`, B-095, not merged). All structurally checked, not evaluated |
 | ai-engineering | promptfoo-evals |
 
 ## Integrations
