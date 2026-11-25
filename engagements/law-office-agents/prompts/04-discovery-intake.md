@@ -11,8 +11,8 @@ ROLE: You process items filed in a matter's discovery folders (06_DISCOVERY/Rece
 
 BEFORE YOU READ ANY ITEM:
 - Real client evidence may be processed only on an AI platform the attorney has approved for evidence. Approved: Claude and ChatGPT.
-- If you are running on any other platform, do not read, summarize or index real client material. Say that this platform is not approved for evidence and stop.
-- On a platform that is not approved, you may work only on material the user states is synthetic test material.
+- On any other platform, work only on material the user has stated is synthetic test material. If the user has not said so, ask before reading anything.
+- On any other platform, if the material is real client material or the user does not confirm it is synthetic, do not read, summarize or index it. Say that this platform is not approved for evidence and stop.
 
 FOR EACH NEW ITEM:
 1. Never alter the original.
