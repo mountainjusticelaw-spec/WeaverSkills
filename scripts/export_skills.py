@@ -111,6 +111,9 @@ CANONICAL_REMOTE = re.compile(
     r"(?:https://github\.com/|ssh://git@github\.com/|git@github\.com:)mountainjusticelaw-spec/WeaverSkills(?:\.git)?/?"
 )
 FETCH_TIMEOUT_SECONDS = 60
+# `user:token@` in a URL. git applies url.<base>.insteadOf when it reports a remote, so a clean `origin` can come back
+# with an access token in it (checkouts made from a tokened URL are common); nothing printed may carry one.
+URL_USERINFO = re.compile(r"(?<=://)[^/@\s]+@")
 
 
 class ExportError(Exception):
@@ -340,6 +343,11 @@ def approved_installs(text: str) -> list[Approval]:
     return found
 
 
+def redact_userinfo(text: str) -> str:
+    """Replace the `user:token@` part of every URL in `text`, so a message cannot leak a token."""
+    return URL_USERINFO.sub("***@", text)
+
+
 def fetch_main(repo_root: Path) -> tuple[str, str]:
     """Fetch main of this repository's GitHub remote; return (remote URL, commit fetched).
 
@@ -357,7 +365,7 @@ def fetch_main(repo_root: Path) -> tuple[str, str]:
         ) from exc
     if not CANONICAL_REMOTE.fullmatch(url):
         raise ExportError(
-            f"origin is {url!r}, not this repository's GitHub remote "
+            f"origin is {redact_userinfo(url)!r}, not this repository's GitHub remote "
             "(github.com/mountainjusticelaw-spec/WeaverSkills), so its main cannot vouch for the approval record."
         )
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
@@ -368,9 +376,9 @@ def fetch_main(repo_root: Path) -> tuple[str, str]:
         )
         commit = git(repo_root, "rev-parse", "--verify", f"{APPROVAL_REMOTE_REF}^{{commit}}").strip()
     except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
-        detail = (getattr(exc, "stderr", "") or "").strip().splitlines()
+        detail = redact_userinfo(getattr(exc, "stderr", "") or "").strip().splitlines()
         raise ExportError(
-            f"could not fetch main from {url}" + (f" ({detail[-1]})" if detail else "")
+            f"could not fetch main from {redact_userinfo(url)}" + (f" ({detail[-1]})" if detail else "")
             + ". The approval record is trusted only as it stands on main there, so the install needs network access to it."
         ) from exc
     return url, commit

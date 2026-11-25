@@ -1002,6 +1002,55 @@ class GitProvenanceTests(unittest.TestCase):
                     self.install()
         self.assertFalse(self.host.exists())
 
+    SECRET = "ghs_SECRETTOKEN0123456789"
+
+    def test_a_credentialed_origin_url_is_never_printed(self):
+        """A remote URL can carry `user:token@`; refusing it must not echo the token."""
+        for url in (f"https://x-access-token:{self.SECRET}@github.com/someone-else/WeaverSkills.git",
+                    f"https://{self.SECRET}@github.com/mountainjusticelaw-spec/WeaverSkills.git"):
+            with self.subTest(url=url):
+                run_git(self.repo, "remote", "set-url", "origin", url)
+                with mock.patch.object(ex, "CANONICAL_REMOTE", REAL_CANONICAL_REMOTE):
+                    with self.assertRaises(ex.ExportError) as caught:
+                        self.install()
+                self.assertNotIn(self.SECRET, str(caught.exception))
+                self.assertIn("not this repository's GitHub remote", str(caught.exception))
+        self.assertFalse(self.host.exists())
+
+    def test_a_token_added_by_insteadof_is_never_printed(self):
+        """`git remote get-url` applies url.<base>.insteadOf, so a clean origin can come back with a token in it."""
+        run_git(self.repo, "remote", "set-url", "origin", "https://github.com/mountainjusticelaw-spec/WeaverSkills.git")
+        run_git(self.repo, "config", f"url.https://x-access-token:{self.SECRET}@github.com/.insteadOf", "https://github.com/")
+        self.assertIn(self.SECRET, run_git(self.repo, "remote", "get-url", "origin"),
+                      "this git no longer expands insteadOf on get-url; the test no longer reproduces the leak")
+        with mock.patch.object(ex, "CANONICAL_REMOTE", REAL_CANONICAL_REMOTE):
+            with self.assertRaises(ex.ExportError) as caught:
+                self.install()
+        self.assertNotIn(self.SECRET, str(caught.exception))
+        self.assertFalse(self.host.exists())
+
+    def test_git_output_in_a_failed_fetch_is_redacted(self):
+        real_run = subprocess.run
+
+        def run(command, *args, **kwargs):
+            if "fetch" in command:
+                raise subprocess.CalledProcessError(
+                    128, command, stderr=f"fatal: unable to access 'https://x-access-token:{self.SECRET}@github.com/x/': 403")
+            return real_run(command, *args, **kwargs)
+
+        with mock.patch.object(ex.subprocess, "run", run):
+            with self.assertRaisesRegex(ex.ExportError, "could not fetch main") as caught:
+                self.install()
+        self.assertNotIn(self.SECRET, str(caught.exception))
+        self.assertFalse(self.host.exists())
+
+    def test_redact_userinfo(self):
+        self.assertEqual(ex.redact_userinfo("https://user:tok@github.com/a/b.git"), "https://***@github.com/a/b.git")
+        self.assertEqual(ex.redact_userinfo("fatal: 'https://tok@github.com/a' and 'ssh://git@github.com/b'"),
+                         "fatal: 'https://***@github.com/a' and 'ssh://***@github.com/b'")
+        for clean in ("https://github.com/a/b.git", "git@github.com:a/b.git", "/srv/mirror/b.git", ""):
+            self.assertEqual(ex.redact_userinfo(clean), clean)
+
     def test_canonical_remote_pattern(self):
         for url in ("https://github.com/mountainjusticelaw-spec/WeaverSkills.git",
                     "https://github.com/mountainjusticelaw-spec/WeaverSkills",
