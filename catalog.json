@@ -1114,6 +1114,42 @@
       "updated": "2026-11-19"
     },
     {
+      "name": "elite-georgia-civil-litigation-strategist",
+      "category": "legal",
+      "path": "skills/legal/elite-georgia-civil-litigation-strategist",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Research connectors for pulling statutes, rules and opinions in the session (for example Descrybe, Midpage, Tavily); without one, every authority stays a LEAD",
+          "Official sources for final checks: legis.ga.gov, gasupreme.us, gaappeals.gov, georgiacourts.gov"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required; pulls authority only through research connectors the session already has"
+      },
+      "evidence": [
+        "skills/legal/elite-georgia-civil-litigation-strategist/references/authority-register.csv",
+        "skills/legal/elite-georgia-civil-litigation-strategist/references/register-guide.md",
+        "skills/legal/elite-georgia-civil-litigation-strategist/references/changes-from-v2.8.md",
+        "skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md"
+      ],
+      "limitations": [
+        "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
+        "Condensed from the owner's standalone v2.8 skill by progressive disclosure (short SKILL.md plus ten reference files); the reference text is the owner's snapshot of Georgia law as of 2026-11-13 and was corrected where the pre-check contradicted it, not trimmed",
+        "Pre-check of 125 propositions on 2026-11-25 through research connectors, not official sources; no row is VERIFIED; statute text comes from a mirror current through the 2025 session, so 2026 acts are unchecked; 144 of 217 cited statute sections and most case holdings were not checked",
+        "Four register rows are DISCREPANCY (§ 16-14-8, § 9-11-11.1, Forrest v. Peacock, Georgia CVS v. Carmichael) and two case reporter cites are LEADs; the reference files carry the corrected text",
+        "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
+        "Not evaluated; evals/cases.md has 32 cases and no recorded run"
+      ],
+      "updated": "2026-11-25"
+    },
+    {
       "name": "ga-domestic-relations",
       "category": "legal",
       "path": "skills/legal/ga-domestic-relations",
