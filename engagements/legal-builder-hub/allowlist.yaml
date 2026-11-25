@@ -1,0 +1,37 @@
+# legal-builder-hub allowlist: the installer's gate.
+#
+# Owner: George (sole-attorney Georgia firm). Decision record: decisions/0009-legal-builder-hub-restrictive-allowlist.md
+# Live path the plugin reads: ~/.claude/plugins/config/claude-for-legal/legal-builder-hub/allowlist.yaml
+# This repository copy is the durable record. Restore steps: engagements/legal-builder-hub/README.md
+#
+# Restrictive means the installer refuses any source, publisher, connector or
+# license that is not listed here. All three source lists are empty on purpose:
+# nothing is trusted yet. Adding an entry needs the owner's request in that
+# message (decision 0009). Never switch to permissive without the owner asking.
+#
+# Deployment context: firm-internal (personal use plus the firm's own use, not
+# distributed or sold). Decision 0009 records the owner's statement that
+# WeaverLawOS is the firm and is not for resale. If skills are ever embedded in
+# a product shipped to others, revisit `licenses:` first: strong copyleft needs
+# legal review before shipping.
+
+mode: restrictive
+
+registries: []
+
+publishers: []
+
+connectors: []
+
+licenses:
+  # Personal set
+  - MIT
+  - Apache-2.0
+  - BSD-2-Clause
+  - BSD-3-Clause
+  - ISC
+  - CC0-1.0
+  # Added for firm-internal use (file-level copyleft; fine when not distributing)
+  - LGPL-2.1-only
+  - LGPL-3.0-only
+  - MPL-2.0
