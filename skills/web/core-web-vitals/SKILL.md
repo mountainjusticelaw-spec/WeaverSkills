@@ -215,15 +215,18 @@ startTransition(() => setExpensiveState(newValue));
 ### Vue/Nuxt
 ```vue
 <script setup>
-import { defineAsyncComponent } from 'vue'
-// INP: lazy-load heavy components (a bare import() function is not a component)
+import { defineAsyncComponent, ref } from 'vue'
+// INP: lazy-load heavy components (a bare import() function is not a component).
+// The chunk is fetched the first time <Heavy> renders.
 const Heavy = defineAsyncComponent(() => import('./Heavy.vue'))
+const showHeavy = ref(false)
 </script>
 
 <template>
   <!-- LCP: Use nuxt/image with preload -->
   <NuxtImg src="/hero.jpg" preload loading="eager" />
 
+  <button type="button" @click="showHeavy = true">Show details</button>
   <Heavy v-if="showHeavy" />
 
   <!-- CLS: Use aspect-ratio CSS -->
