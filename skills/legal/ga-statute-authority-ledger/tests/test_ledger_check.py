@@ -669,6 +669,41 @@ class TestCitations(LedgerCase):
             with self.subTest(text=text):
                 self.assertEqual(self.levels(text), [("§ 99-9-1(a)", "OK")])
 
+    def test_pins_after_whitespace_or_a_line_break_are_read(self):
+        # Without this, the pin was dropped: a wrong pin on a full row passed as OK and a wrong pin
+        # on an excerpts-only row was only a WARN.
+        for text in ("§ 99-9-1 (a)", "§ 99-9-1\n(a)", "O.C.G.A. § 99-9-1  (a)", "§ 99-9-1\t(a)"):
+            with self.subTest(text=text):
+                self.assertEqual(self.levels(text), [("§ 99-9-1(a)", "OK")])
+        self.assertEqual(self.levels("§ 99-9-1 (b)(2)"), [("§ 99-9-1(b)(2)", "OK")])
+        self.assertEqual(self.levels("§ 99-9-1 (b) (2)"), [("§ 99-9-1(b)(2)", "OK")])
+
+    def test_a_wrong_pin_after_whitespace_fails_on_a_full_and_an_excerpts_row(self):
+        for text in ("§ 99-9-2 (z)", "§ 99-9-1 (z)", "§ 99-9-1\n(z)"):
+            with self.subTest(text=text):
+                item = self.one(text)
+                self.assertEqual(item["level"], "FAIL", item)
+                self.assertIn("no ledger excerpt for this pin", item["message"])
+
+    def test_spaced_and_flush_pins_are_the_same_citation(self):
+        self.assertEqual(len(lc.find_citations("§ 99-9-1(a) and again § 99-9-1 (a)")), 1)
+
+    def test_whitespace_pins_in_a_section_list(self):
+        self.assertEqual(self.levels("§§ 99-9-1 (a) and 99-9-2 (z)"),
+                         [("§ 99-9-1(a)", "OK"), ("§ 99-9-2(z)", "FAIL")])
+
+    def test_a_year_in_parentheses_after_a_citation_is_not_a_pin(self):
+        self.assertEqual(self.levels("§ 99-9-2 (2024)"), [("§ 99-9-2", "OK")])
+
+    def test_prose_in_parentheses_is_not_a_pin(self):
+        self.assertEqual(self.levels("§ 99-9-2 (the arraignment statute)"), [("§ 99-9-2", "OK")])
+
+    def test_spaced_pin_ranges_are_still_unread(self):
+        for text in ("§ 99-9-1 (a)-(c)", "§ 99-9-1 (a) through (c)", "§ 99-9-1 (a), (b)", "§ 99-9-1\n(a)-(z)"):
+            with self.subTest(text=text):
+                self.assertTrue(any(item.get("unread") for item in
+                                    lc.check_citations(text, citation_rows(), TODAY)), text)
+
     def test_decimal_sections_and_deep_pins(self):
         found = lc.find_citations("§ 12-3-4.5(a)(1)(B)(ii)")
         self.assertEqual((found[0]["section"], found[0]["pins"]), ("12-3-4.5", ("a", "1", "B", "ii")))

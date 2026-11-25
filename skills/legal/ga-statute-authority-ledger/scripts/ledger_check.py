@@ -70,13 +70,18 @@ LEADING_PIN_RE = re.compile(r"^\s*((?:\([A-Za-z0-9]+\))*)")
 
 # O.C.G.A. citation forms recognized by cite-check. Ranges are not expanded: a range or list that
 # runs on after a read citation is reported as UNREAD (see CONTINUATION_RE and SECTION_SHAPED_RE).
+# A pin is a run of parenthesized groups. It may follow the section number directly, "(a)(1)", or after
+# whitespace or a line break, "17-5-30 (a)", "17-5-30\n(a)". After whitespace only a letter group of 1 to 4
+# letters or a number of 1 to 3 digits counts, so a year in parentheses, "(2024)", is not read as a pin.
+# Pins are read from the first group on; ranges and lists that run on are reported UNREAD, never expanded.
+PIN_RUN = r"(?:\([A-Za-z0-9]{1,4}\)|\s+\((?:[A-Za-z]{1,4}|\d{1,3})\))*"
 CITE_RE = re.compile(
     r"(?P<prefix>(?:O\.?\s?C\.?\s?G\.?\s?A\.?\s*)?)(?P<sym>§§?)\s*"
-    r"(?P<sec>\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?)(?P<pins>(?:\([A-Za-z0-9]{1,4}\))*)"
+    r"(?P<sec>\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?)(?P<pins>" + PIN_RUN + r")"
 )
 FOLLOW_RE = re.compile(
     r"\s*(?:,|;|&|and)\s*(?:and\s+)?(?:§\s*)?"
-    r"(?P<sec>\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?)(?P<pins>(?:\([A-Za-z0-9]{1,4}\))*)"
+    r"(?P<sec>\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?)(?P<pins>" + PIN_RUN + r")"
 )
 # Any number shaped like a Code section. Used to catch citations written in a form CITE_RE does not
 # read ("Section 17-4-40", "OCGA 17-4-41", the second end of a range), which would otherwise pass unseen.
@@ -566,17 +571,18 @@ def scan_citations(text: str) -> tuple[list[dict], list[tuple[int, int]]]:
     spans: list[tuple[int, int]] = []
     seen: set[tuple] = set()
 
-    def add(section: str, pins: str, shown: str, offset: int) -> None:
+    def add(section: str, pins: str, offset: int) -> None:
+        pins = re.sub(r"\s+", "", pins)  # "17-5-30 (a)" and "17-5-30(a)" are the same pin
         key = (section, pins)
         if key in seen:
             return
         seen.add(key)
-        found.append({"section": section, "pins": pin_groups(pins), "text": shown,
+        found.append({"section": section, "pins": pin_groups(pins), "text": f"§ {section}{pins}",
                       "line": text.count("\n", 0, offset) + 1})
 
     for match in CITE_RE.finditer(text):
         spans.append(match.span())
-        add(match["sec"], match["pins"], f"§ {match['sec']}{match['pins']}", match.start())
+        add(match["sec"], match["pins"], match.start())
         if match["sym"] == "§§":
             pos = match.end()
             while True:
@@ -584,7 +590,7 @@ def scan_citations(text: str) -> tuple[list[dict], list[tuple[int, int]]]:
                 if not follow:
                     break
                 spans.append(follow.span())
-                add(follow["sec"], follow["pins"], f"§ {follow['sec']}{follow['pins']}", follow.start())
+                add(follow["sec"], follow["pins"], follow.start())
                 pos = follow.end()
     return found, spans
 

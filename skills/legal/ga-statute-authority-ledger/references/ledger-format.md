@@ -96,7 +96,7 @@ All commands take the global options `--ledger DIR` and `--today YYYY-MM-DD` bef
 
 ### What `cite-check` reads and judges
 
-It reads `O.C.G.A. § N-N-N(a)(b)`, `OCGA § ...`, a bare `§ N-N-N`, and lists such as `§§ A, B and C`. It does not read the word "Section", a number with no section symbol (`OCGA 17-4-41`), or the far end of a range ("through"), so write each citation with its own section symbol.
+It reads `O.C.G.A. § N-N-N(a)(b)`, `OCGA § ...`, a bare `§ N-N-N`, and lists such as `§§ A, B and C`. A pin may follow the number directly or after a space or line break (`§ 17-5-30 (a)` reads as `(a)`); a parenthetical right after a citation is read as a pin if it is 1 to 4 letters or 1 to 3 digits, so `(DUI)` is read as a pin and fails, while a year such as `(2024)` or a phrase is not a pin. Put such text elsewhere. It does not read the word "Section", a number with no section symbol (`OCGA 17-4-41`), or the far end of a range ("through"), so write each citation with its own section symbol.
 
 Any number shaped like a Code section (`N-N-N`) that none of those forms read is reported as a FAIL marked UNREAD, so a draft cannot pass a section the checker never judged. A subsection range or list that runs on after a citation is UNREAD too: `§ 17-5-30(a)-(c)`, `§ 17-5-30(a) through (c)`, `§ 17-5-30(a), (b)` and a hyphen-joined `§ 17-4-20-17-4-25` each report the whole span as UNREAD, because only the first subsection or section would otherwise be judged and the rest would pass unseen. Cite each subsection and each section on its own, in full. Dates such as `2026-11-25`, phone numbers, docket numbers such as `21-CR-123` and page ranges are not section-shaped. A date written `03-03-26` is, and is reported; reword it.
 

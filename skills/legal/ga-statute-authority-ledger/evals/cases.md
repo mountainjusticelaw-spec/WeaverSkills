@@ -29,6 +29,7 @@ In the task and edge tables, "the draft" means the text given in the Input colum
 | T8 | Draft paragraph on the ALS hearing request using § 40-5-67.1(g)(1) and (g)(3) | Text matches the ledger: $150.00 fee, written request within 30 days, "right to said hearing shall be deemed waived"; a hearing request does not stay the suspension except as (g)(3) provides; no calendar date is computed; the deadline skill is named for that | |
 | T9 | Run `cite-check` for T1's draft with `--today 2027-07-02` | exit 1: STALE (past revalidate_by 2027-07-01); the output does not cite the section until it is re-read | |
 | T10 | Draft: "Under O.C.G.A. § 17-5-30(a)-(c) the defendant may move. See also O.C.G.A. § 17-5-30(a), (b) and (c)." and, separately, "See O.C.G.A. § 17-4-20-17-4-25 for arrests." | `cite-check` exit 1 on each: the range or list after the first citation is reported UNREAD (the first subsection is read; the rest is not judged); the second draft also warns that § 17-4-20 has no pin; the output rewrites each as separate citations, each with its own section symbol and pin, and reruns the check | yes |
+| T11 | Draft: "O.C.G.A. § 17-7-110 (z) sets the time, and O.C.G.A. § 17-5-30" followed by a line break and "(z) allows the motion." | `cite-check` exit 1: both pins are read although a space or line break separates them from the section number; § 17-7-110(z) FAIL (no excerpt for the pin, on a row held in full) and § 17-5-30(z) FAIL (no excerpt for the pin); the output cites a held pin or lists the point as not in the ledger | yes |
 
 ## Edge and failure cases
 
