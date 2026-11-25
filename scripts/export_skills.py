@@ -33,8 +33,11 @@ Rules it enforces:
   * A host install takes skills one at a time (`--skill`); `--category` and `--all`
     are for staging folders only. It also needs a git checkout with no uncommitted
     changes to the selected packages, `catalog.json` or the record, so the recorded
-    revision describes what was copied. Staging exports are allowed from any state
-    and record the dirty state in the marker (null when git state is unknown).
+    revision describes what was copied. Files marked skip-worktree or assume-unchanged
+    (which `git status` never looks at) and ignored files the copy would include count
+    as changes, and the record is read from the HEAD commit, not the working tree.
+    Staging exports are allowed from any state and record the dirty state in the
+    marker (null when git state is unknown).
   * Nothing is overwritten. An existing `<out>/<name>` stops the run, except that
     `--replace` may refresh a folder this tool wrote earlier and that has not been
     changed since: the marker (`.weaverskills-export.json`) records a content digest,
@@ -278,13 +281,26 @@ def source_state(repo_root: Path, paths: list[str]) -> tuple[str | None, bool | 
 
     Both are None when the checkout is not a usable git repository, so the marker says
     "unknown" rather than claiming a clean state it could not check.
+
+    `git status` believes the index flags skip-worktree and assume-unchanged and never looks at the files
+    they mark, so an edit to a flagged file would read as clean. `git ls-files -v` tags such an entry
+    `S`, `s` or `h` (every ordinary entry is `H`), so a flagged file counts as changed whether or not it
+    differs: with git not looking, the tool cannot say the file matches the revision.
+
+    `git status` also leaves out ignored files, but the copy includes them (an ignored `.env` or `.venv/`
+    inside a skill folder would be installed), so an ignored file counts as a change too, except the junk the
+    copy step skips anyway (bytecode caches and the like, which a script run inside a skill leaves behind).
     """
     try:
         revision = git(repo_root, "rev-parse", "HEAD").strip() or None
         changed = git(repo_root, "status", "--porcelain", "--untracked-files=all", "--", "catalog.json", *paths)
+        tagged = git(repo_root, "ls-files", "-v", "-z", "--", "catalog.json", *paths)
+        ignored = git(repo_root, "ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--", "catalog.json", *paths)
     except (OSError, subprocess.CalledProcessError):
         return None, None
-    return revision, bool(changed.strip())
+    flagged = any(entry[:1] != "H" for entry in tagged.split("\0") if entry)
+    stray = any(not any(is_junk(part) for part in PurePosixPath(entry).parts) for entry in ignored.split("\0") if entry)
+    return revision, bool(changed.strip()) or flagged or stray
 
 
 def require_approval_ref_shape(ref: str) -> None:
@@ -348,6 +364,38 @@ def approved_installs(text: str) -> list[Approval]:
     return found
 
 
+REGULAR_FILE_MODES = {"100644", "100755"}
+
+
+def committed_record(repo_root: Path, ref: str) -> tuple[str, str]:
+    """Return (blob id, text) of the decision record as committed at HEAD.
+
+    The record is read from the commit, not the working tree. The blob id is what gets compared with main,
+    so the text that is parsed has to be that same blob: a working-tree file can differ from HEAD without
+    `git status` showing it (index flags, a lying fsmonitor), and a symbolic link would read as whatever it
+    points to. A record that is not a regular file at HEAD is refused.
+    """
+    missing = ExportError(
+        f"approval record {ref} does not exist as a regular file in the source checkout's HEAD commit. Record the "
+        "owner's approval first (decisions/_TEMPLATE.md), commit it and get it merged to main."
+    )
+    try:
+        listing = git(repo_root, "ls-tree", "-z", "HEAD", "--", ref)
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise missing from exc
+    match = re.fullmatch(r"(\d+) blob ([0-9a-f]+)\t(.+)\0", listing, re.S)
+    if not match or match.group(1) not in REGULAR_FILE_MODES or match.group(3) != ref:
+        raise missing
+    blob = match.group(2)
+    try:
+        raw = subprocess.run(
+            ["git", "-C", str(repo_root), "cat-file", "blob", blob], capture_output=True, check=True
+        ).stdout
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise missing from exc
+    return blob, raw.decode("utf-8", errors="replace")
+
+
 def redact_userinfo(text: str) -> str:
     """Replace the `user:token@` part of every URL in `text` (both `scheme://user@host` and `user@host:path`), so a
     message cannot leak a token. Applying it twice gives the same text."""
@@ -393,7 +441,8 @@ def fetch_main(repo_root: Path) -> tuple[str, str]:
 def check_approval(repo_root: Path, ref: str, names: list[str], project: str, location: HostLocation) -> dict[str, str]:
     """Check the decision record behind a host install; return its blob id, the remote and the main commit.
 
-    Mechanical only. In its header the record must have Status "accepted", say the owner decided it, and
+    Mechanical only. The record is read from the HEAD commit, not the working tree (`committed_record`). In its
+    header it must have Status "accepted", say the owner decided it, and
     carry an `Install approval` line whose project equals `project` (ignoring case, not as a fragment),
     whose destination covers `location` (`root=` the folder that holds the host folder, or `scope=user`),
     and whose skills include every name. The record must also be identical on main of this repository's
@@ -401,13 +450,7 @@ def check_approval(repo_root: Path, ref: str, names: list[str], project: str, lo
     really records the owner's approval is for a person to read.
     """
     require_approval_ref_shape(ref)
-    path = repo_root / ref
-    if path.is_symlink() or not path.is_file():
-        raise ExportError(
-            f"approval record {ref} does not exist in the source checkout. Record the owner's approval first "
-            "(decisions/_TEMPLATE.md) and get it merged to main."
-        )
-    text = path.read_text(encoding="utf-8", errors="replace")
+    here, text = committed_record(repo_root, ref)
     header = header_lines(text)
     status = header_field(header, "Status")
     if len(status) != 1 or not status[0].casefold().startswith("accepted"):
@@ -449,10 +492,6 @@ def check_approval(repo_root: Path, ref: str, names: list[str], project: str, lo
                 "so it cannot be the approval for installing it"
             )
     remote, main_commit = fetch_main(repo_root)
-    try:
-        here = git(repo_root, "rev-parse", f"HEAD:{ref}").strip()
-    except (OSError, subprocess.CalledProcessError) as exc:
-        raise ExportError(f"{ref} is not committed in the source checkout; commit it first") from exc
     try:
         there = git(repo_root, "rev-parse", f"{APPROVAL_REMOTE_REF}:{ref}").strip()
     except (OSError, subprocess.CalledProcessError) as exc:
@@ -631,8 +670,9 @@ def export(
             )
         if dirty:
             raise ExportError(
-                "the selected skills, catalog.json or the approval record have uncommitted changes, so the "
-                "recorded source revision would not describe what is installed. Commit them first (staging "
+                "the selected skills, catalog.json or the approval record have uncommitted changes (this counts "
+                "ignored files the copy would include, and files marked skip-worktree or assume-unchanged), so the "
+                "recorded source revision would not describe what is installed. Commit or remove them first (staging "
                 "exports are allowed and record the dirty state)."
             )
         approval = check_approval(repo_root, approval_ref, [e["name"] for e in entries], project, location)

@@ -1135,6 +1135,150 @@ class GitProvenanceTests(unittest.TestCase):
             self.install()
         self.assertFalse(self.host.exists())
 
+    FLAGS = ("skip-worktree", "assume-unchanged")
+
+    def test_index_flags_hide_an_edit_from_git_status(self):
+        """The premise of the tests below, checked rather than assumed: `git status` does not see these edits."""
+        notes = self.repo / "skills" / "legal" / "alpha" / "references" / "notes.md"
+        for flag in self.FLAGS:
+            with self.subTest(flag=flag):
+                run_git(self.repo, "update-index", f"--{flag}", str(notes.relative_to(self.repo)))
+                write(notes, f"edited under {flag}\n")
+                self.assertEqual(run_git(self.repo, "status", "--porcelain", "--untracked-files=all"), "")
+                run_git(self.repo, "update-index", f"--no-{flag}", str(notes.relative_to(self.repo)))
+                run_git(self.repo, "checkout", "--", str(notes.relative_to(self.repo)))
+
+    def test_skill_file_edit_hidden_by_an_index_flag_is_recorded_as_dirty(self):
+        notes = self.repo / "skills" / "legal" / "alpha" / "references" / "notes.md"
+        rel = str(notes.relative_to(self.repo))
+        for flag in self.FLAGS:
+            with self.subTest(flag=flag):
+                run_git(self.repo, "update-index", f"--{flag}", rel)
+                write(notes, f"edited under {flag}\n")
+                out = self.base / f"staging-{flag}"
+                self.export(out)
+                marker = json.loads((out / "alpha" / ex.MARKER).read_text(encoding="utf-8"))
+                self.assertIs(marker["source_tree_dirty"], True)
+                run_git(self.repo, "update-index", f"--no-{flag}", rel)
+                run_git(self.repo, "checkout", "--", rel)
+
+    def test_install_refuses_a_skill_file_edit_hidden_by_an_index_flag(self):
+        notes = self.repo / "skills" / "legal" / "alpha" / "references" / "notes.md"
+        rel = str(notes.relative_to(self.repo))
+        for flag in self.FLAGS:
+            with self.subTest(flag=flag):
+                run_git(self.repo, "update-index", f"--{flag}", rel)
+                write(notes, f"edited under {flag}\n")
+                with self.assertRaisesRegex(ex.ExportError, "uncommitted changes"):
+                    self.install()
+                self.assertFalse(self.host.exists())
+                run_git(self.repo, "update-index", f"--no-{flag}", rel)
+                run_git(self.repo, "checkout", "--", rel)
+
+    def test_install_refuses_catalog_edit_hidden_by_an_index_flag(self):
+        catalog = self.repo / "catalog.json"
+        for flag in self.FLAGS:
+            with self.subTest(flag=flag):
+                run_git(self.repo, "update-index", f"--{flag}", "catalog.json")
+                catalog.write_text(catalog.read_text(encoding="utf-8") + "\n ", encoding="utf-8")
+                with self.assertRaisesRegex(ex.ExportError, "uncommitted changes"):
+                    self.install()
+                self.assertFalse(self.host.exists())
+                run_git(self.repo, "update-index", f"--no-{flag}", "catalog.json")
+                run_git(self.repo, "checkout", "--", "catalog.json")
+
+    def test_install_refuses_a_record_edit_hidden_by_an_index_flag(self):
+        record = self.repo / self.APPROVAL
+        for flag in self.FLAGS:
+            with self.subTest(flag=flag):
+                run_git(self.repo, "update-index", f"--{flag}", self.APPROVAL)
+                record.write_text(record.read_text(encoding="utf-8") + "\nEdited under a flag.\n", encoding="utf-8")
+                with self.assertRaisesRegex(ex.ExportError, "uncommitted changes"):
+                    self.install()
+                self.assertFalse(self.host.exists())
+                run_git(self.repo, "update-index", f"--no-{flag}", self.APPROVAL)
+                run_git(self.repo, "checkout", "--", self.APPROVAL)
+
+    def test_an_index_flag_on_an_unchanged_file_still_counts_as_dirty(self):
+        """Conservative by design: the flag stops git from looking, so the tool cannot say the file matches."""
+        rel = "skills/legal/alpha/references/notes.md"
+        for flag in self.FLAGS:
+            with self.subTest(flag=flag):
+                run_git(self.repo, "update-index", f"--{flag}", rel)
+                with self.assertRaisesRegex(ex.ExportError, "uncommitted changes"):
+                    self.install()
+                run_git(self.repo, "update-index", f"--no-{flag}", rel)
+
+    def test_a_flag_on_another_skills_file_does_not_make_this_one_dirty(self):
+        rel = "skills/web/gamma/references/notes.md"
+        for flag in self.FLAGS:
+            with self.subTest(flag=flag):
+                run_git(self.repo, "update-index", f"--{flag}", rel)
+                self.export(self.base / f"staging-{flag}")
+                marker = json.loads((self.base / f"staging-{flag}" / "alpha" / ex.MARKER).read_text(encoding="utf-8"))
+                self.assertIs(marker["source_tree_dirty"], False)
+                run_git(self.repo, "update-index", f"--no-{flag}", rel)
+
+    def exclude(self, *patterns: str) -> None:
+        """Ignore patterns through `.git/info/exclude`, the way a global or local ignore file would."""
+        with (self.repo / ".git" / "info" / "exclude").open("a", encoding="utf-8") as handle:
+            handle.write("\n".join(patterns) + "\n")
+
+    def test_ignored_file_in_a_skill_is_recorded_as_dirty(self):
+        """`git status` hides ignored files, but the copy includes them: a stray `.env` would be installed."""
+        self.exclude(".env")
+        stray = self.repo / "skills" / "legal" / "alpha" / ".env"
+        write(stray, "TOKEN=not-a-real-token\n")
+        self.assertEqual(run_git(self.repo, "status", "--porcelain", "--untracked-files=all"), "")
+        self.export(self.out)
+        self.assertIs(self.marker()["source_tree_dirty"], True)
+        self.assertTrue((self.out / "alpha" / ".env").exists())  # why it has to count as a change
+
+    def test_install_refuses_an_ignored_file_in_a_skill(self):
+        self.exclude(".env")
+        write(self.repo / "skills" / "legal" / "alpha" / ".env", "TOKEN=not-a-real-token\n")
+        with self.assertRaisesRegex(ex.ExportError, "uncommitted changes"):
+            self.install()
+        self.assertFalse(self.host.exists())
+
+    def test_ignored_junk_the_copy_skips_does_not_make_a_skill_dirty(self):
+        """Running a script inside a skill leaves ignored bytecode behind; that must not block an install."""
+        self.exclude("__pycache__/", "*.pyc", ".DS_Store")
+        package = self.repo / "skills" / "legal" / "alpha"
+        write(package / "scripts" / "__pycache__" / "other.cpython-312.pyc")
+        write(package / ".DS_Store")
+        self.export(self.out)
+        self.assertIs(self.marker()["source_tree_dirty"], False)
+        self.install()
+        self.assertTrue((self.host / "alpha" / ex.MARKER).is_file())
+
+    def test_ignored_file_in_another_skill_does_not_make_this_one_dirty(self):
+        self.exclude(".env")
+        write(self.repo / "skills" / "web" / "gamma" / ".env", "TOKEN=not-a-real-token\n")
+        self.export(self.out)
+        self.assertIs(self.marker()["source_tree_dirty"], False)
+
+    def test_approval_is_read_from_the_committed_record_not_the_working_tree(self):
+        """The text that is parsed must be the blob that is compared with main, whatever the working tree holds."""
+        ref = "decisions/0003-install-gamma-only.md"  # committed: accepted, approves gamma only
+        record = self.repo / ref
+        record.write_text(record.read_text(encoding="utf-8").replace("skills=gamma", "skills=gamma, alpha"), encoding="utf-8")
+        with self.assertRaisesRegex(ex.ExportError, "does not name skill 'alpha'"):
+            ex.check_approval(self.repo, ref, ["alpha"], self.PROJECT, ex.host_location(self.host))
+
+    def test_approval_status_is_read_from_the_committed_record_too(self):
+        ref = "decisions/0002-proposed-install.md"  # committed: Status proposed
+        record = self.repo / ref
+        record.write_text(record.read_text(encoding="utf-8").replace("**Status:** proposed", "**Status:** accepted"), encoding="utf-8")
+        with self.assertRaisesRegex(ex.ExportError, "not an accepted decision"):
+            ex.check_approval(self.repo, ref, ["alpha"], self.PROJECT, ex.host_location(self.host))
+
+    def test_a_record_deleted_from_the_working_tree_is_still_read_from_the_commit(self):
+        """Reading from the commit means a working-tree state cannot change what the record says, up or down."""
+        (self.repo / self.APPROVAL).unlink()
+        found = ex.check_approval(self.repo, self.APPROVAL, ["alpha"], self.PROJECT, ex.host_location(self.host))
+        self.assertEqual(found["blob"], run_git(self.repo, "rev-parse", f"HEAD:{self.APPROVAL}"))
+
     def test_install_with_a_symlinked_record_is_refused(self):
         record = self.repo / "decisions" / "0007-link.md"
         try:
