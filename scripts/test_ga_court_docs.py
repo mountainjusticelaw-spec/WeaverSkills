@@ -141,6 +141,13 @@ class GeorgiaCalendarTests(unittest.TestCase):
         # Across a leap year: Tue Aug 31, 2027 -> Tue Feb 29, 2028.
         self.assertEqual(self.rule(D(2027, 8, 31), "discovery-period"), D(2028, 2, 29))
 
+    def test_leap_day_start_into_a_leap_year_keeps_february_29_without_warning(self):
+        # Four years from Thu Feb 29, 2024 is Tue Feb 29, 2028 (a court day): no move, no note.
+        self.assertEqual(self.rule(D(2024, 2, 29), "sol-open-account"), D(2028, 2, 29))
+        result = subprocess.run([sys.executable, "-I", str(CALENDAR), "--from", "2024-02-29", "--rule", "sol-open-account"],
+                                capture_output=True, text=True, check=True)
+        self.assertNotIn("starts on February 29", result.stdout)
+
     def test_leap_day_start_counts_to_march_first_and_warns(self):
         # Feb 29, 2024 + 1 year -> Mar 1, 2025 (a Saturday) -> Mon Mar 3, 2025.
         self.assertEqual(self.rule(D(2024, 2, 29), "sol-fdcpa"), D(2025, 3, 3))

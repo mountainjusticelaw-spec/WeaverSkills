@@ -50,6 +50,7 @@ georgia.gov / the AOC, because a floated holiday can push a rollover.
 """
 
 import argparse
+import calendar
 import datetime
 import sys
 from typing import Optional
@@ -317,7 +318,7 @@ YEAR_RULES = {
 # day; then rolled forward off a weekend or holiday.
 MONTH_RULES = {"discovery-period": 6}
 
-LEAP_DAY_NOTE = ("  NOTE: the period starts on February 29; it was counted to March 1. "
+LEAP_DAY_NOTE = ("  NOTE: the period starts on February 29 and ends in a year without one; it was counted to March 1. "
                  "Verify the correct anniversary before relying on it.")
 
 
@@ -570,7 +571,8 @@ def main():
         print(format_result(start, days, mode, deadline, desc, auth, span))
         if applied:
             print(mail_note)
-        if args.rule in YEAR_RULES and start.month == 2 and start.day == 29:
+        if (args.rule in YEAR_RULES and start.month == 2 and start.day == 29
+                and not calendar.isleap(start.year + YEAR_RULES[args.rule])):
             print(LEAP_DAY_NOTE)
         return 0
 
