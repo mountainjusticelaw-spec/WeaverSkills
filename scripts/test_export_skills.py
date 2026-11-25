@@ -21,6 +21,11 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+try:
+    import pwd
+except ImportError:  # Windows has no password database
+    pwd = None
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import export_skills as ex  # noqa: E402
 
@@ -1295,6 +1300,60 @@ class GitProvenanceTests(unittest.TestCase):
         self.export(self.out)
         self.assertIs(self.marker()["source_tree_dirty"], False)
 
+    # -- git's own environment must not decide what git is asked about --------------------------------------
+    def clean_snapshot(self) -> Path:
+        """A second checkout of the same commit, which stays clean while the repository under test is edited."""
+        snapshot = self.base / "snapshot"
+        run_git(self.base, "clone", "-q", str(self.repo), str(snapshot))
+        return snapshot
+
+    def test_git_work_tree_in_the_environment_cannot_make_an_edited_skill_read_as_clean(self):
+        snapshot = self.clean_snapshot()
+        write(self.repo / "skills" / "legal" / "alpha" / "references" / "notes.md", "edited\n")
+        for number, (label, variables) in enumerate({
+            "GIT_WORK_TREE": {"GIT_WORK_TREE": str(snapshot)},
+            "GIT_DIR and GIT_WORK_TREE": {"GIT_DIR": str(snapshot / ".git"), "GIT_WORK_TREE": str(snapshot)},
+        }.items()):
+            with self.subTest(variables=label), mock.patch.dict(os.environ, variables):
+                self.out = self.base / f"staging-{number}"
+                self.export(self.out)
+                self.assertIs(self.marker()["source_tree_dirty"], True)
+                with self.assertRaisesRegex(ex.ExportError, "uncommitted changes"):
+                    self.install()
+                self.assertFalse(self.host.exists())
+
+    def test_git_dir_in_the_environment_cannot_move_the_install_checks_to_another_repository(self):
+        """Reads, the origin check and the fetch all act on --repo-root's own repository, whatever GIT_DIR names."""
+        snapshot = self.clean_snapshot()  # its origin is this repository's folder, which is not the canonical remote
+        run_git(self.repo, "update-ref", "-d", ex.APPROVAL_REMOTE_REF)
+        with mock.patch.dict(os.environ, {"GIT_DIR": str(snapshot / ".git")}):
+            self.install()
+        marker = json.loads((self.host / "alpha" / ex.MARKER).read_text(encoding="utf-8"))
+        self.assertEqual(marker["source_repo_revision"], self.head)
+        self.assertEqual(marker["approval_remote"], str(self.origin))
+        self.assertEqual(run_git(self.repo, "rev-parse", ex.APPROVAL_REMOTE_REF), marker["approval_main_commit"],
+                         "the fetch must land in the checkout being exported")
+
+    def test_git_calls_run_without_repository_index_or_config_variables(self):
+        poisoned = {name: "x" for name in (
+            "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GIT_OBJECT_DIRECTORY",
+            "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_NAMESPACE", "GIT_CONFIG_COUNT", "GIT_CONFIG_KEY_0",
+            "GIT_CONFIG_VALUE_0", "GIT_CONFIG_PARAMETERS", "GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM",
+            "GIT_EXEC_PATH", "GIT_TEMPLATE_DIR", "GIT_DISCOVERY_ACROSS_FILESYSTEM", "GIT_FUTURE_SETTING",
+        )}
+        transport = {"GIT_ASKPASS": "/bin/askpass", "GIT_SSH_COMMAND": "ssh -i k", "GIT_SSL_CAINFO": "/ca.pem"}
+        with mock.patch.dict(os.environ, {**poisoned, **transport, "GIT_CEILING_DIRECTORIES": "/nowhere", "KEEP_ME": "1"}):
+            local, fetch = ex.git_env(), ex.git_env(fetch=True)
+        for name in poisoned:
+            self.assertNotIn(name, local, name)
+            self.assertNotIn(name, fetch, name)
+        for name in transport:
+            self.assertNotIn(name, local, name)  # only the fetch needs them
+            self.assertEqual(fetch[name], transport[name], name)
+        for env in (local, fetch):
+            self.assertEqual(env["GIT_CEILING_DIRECTORIES"], "/nowhere", "it can only stop git finding a repository")
+            self.assertEqual(env["KEEP_ME"], "1", "variables that are not git's are left alone")
+
     def test_approval_is_read_from_the_committed_record_not_the_working_tree(self):
         """The text that is parsed must be the blob that is compared with main, whatever the working tree holds."""
         ref = "decisions/0003-install-gamma-only.md"  # committed: accepted, approves gamma only
@@ -1438,6 +1497,34 @@ class GitProvenanceTests(unittest.TestCase):
                 self.assertIsNone(ex.host_location(staging), str(staging))
         with mock.patch.object(Path, "home", return_value=self.base / self.ROOT):
             self.assertEqual(tuple(ex.host_location(self.host)), ("user", None), "a project that is the home folder is user-wide")
+
+    @unittest.skipIf(pwd is None, "no password database on this platform")
+    def test_a_redirected_home_variable_does_not_make_the_real_home_a_project_folder(self):
+        real_home, redirected = self.base / "elsewhere", self.base / "redirected"
+        entry = mock.Mock(pw_dir=str(real_home))
+        # Record 0011 approves alpha for the project folder named "elsewhere" only, not for a user-wide folder.
+        ref = "decisions/0011-install-alpha-in-another-folder.md"
+        with mock.patch("pwd.getpwuid", return_value=entry), mock.patch.dict(os.environ, {"HOME": str(redirected)}):
+            self.assertEqual(Path.home().resolve(), redirected, "HOME is redirected, which is the point of the test")
+            for host in (real_home / ".claude" / "skills", real_home / ".agents" / "skills", real_home / ".cursor" / "skills"):
+                with self.subTest(host=str(host)):
+                    self.assertEqual(tuple(ex.host_location(host)), ("user", None))
+                    with self.assertRaisesRegex(ex.ExportError, "different destination"):
+                        self.export(host, approval_ref=ref, project=self.PROJECT)
+                    self.assertFalse(host.exists())
+            # The redirected folder is a user-wide one as well, as it was before.
+            self.assertEqual(tuple(ex.host_location(redirected / ".claude" / "skills")), ("user", None))
+            # A real project folder is still a project folder.
+            self.assertEqual(tuple(ex.host_location(self.base / "work" / "office" / ".claude" / "skills")), ("project", "office"))
+
+    @unittest.skipIf(pwd is None, "no password database on this platform")
+    def test_an_unreadable_password_database_falls_back_to_the_home_variable(self):
+        home = self.base / "home"
+        with mock.patch("pwd.getpwuid", side_effect=KeyError("no entry")), mock.patch.object(Path, "home", return_value=home):
+            self.assertEqual(tuple(ex.host_location(home / ".claude" / "skills")), ("user", None))
+            self.assertEqual(tuple(ex.host_location(home / "work" / "office" / ".claude" / "skills")), ("project", "office"))
+        with mock.patch("pwd.getpwuid", return_value=mock.Mock(pw_dir="")), mock.patch.object(Path, "home", return_value=home):
+            self.assertEqual(tuple(ex.host_location(home / ".claude" / "skills")), ("user", None))
 
     def test_staging_marker_has_no_install_fields(self):
         self.export(self.out)

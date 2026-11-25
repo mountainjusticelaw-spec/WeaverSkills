@@ -68,6 +68,11 @@ import tempfile
 from pathlib import Path, PurePosixPath
 from typing import NamedTuple
 
+try:
+    import pwd
+except ImportError:  # Windows has no password database
+    pwd = None
+
 TOOL = "scripts/export_skills.py"
 MARKER = ".weaverskills-export.json"
 ALWAYS_SKIP = {"__pycache__", ".pytest_cache", ".git", ".DS_Store"}
@@ -114,6 +119,16 @@ CANONICAL_REMOTE = re.compile(
     r"(?:https://github\.com/|ssh://git@github\.com/|git@github\.com:)mountainjusticelaw-spec/WeaverSkills(?:\.git)?/?"
 )
 FETCH_TIMEOUT_SECONDS = 60
+# Git reads `GIT_*` variables that name the repository, work tree, index, object store or configuration a command
+# acts on. Left in the environment they let the caller make git describe a different tree than the one the copy
+# step reads (`GIT_WORK_TREE` pointed at a clean checkout makes an edited skill read as clean), so every git call
+# here runs without them. Two groups survive: `GIT_CEILING_DIRECTORIES`, which can only stop git finding a
+# repository and never choose another, and, for the fetch alone, the transport and credential settings a clone
+# needs. Anything else beginning `GIT_` is dropped, which includes ones git adds later.
+GIT_ENV_KEEP = frozenset({"GIT_CEILING_DIRECTORIES"})
+GIT_FETCH_ENV_KEEP = GIT_ENV_KEEP | {
+    "GIT_ASKPASS", "GIT_SSH", "GIT_SSH_COMMAND", "GIT_SSH_VARIANT", "GIT_SSL_CAINFO", "GIT_SSL_CAPATH",
+}
 # `user:token@` in a URL. git applies url.<base>.insteadOf when it reports a remote, so a clean `origin` can come back
 # with an access token in it (checkouts made from a tokened URL are common); nothing printed may carry one.
 # Two shapes: after `://`, and the scp-like `user@host:path`, which has no `://`. The bare `git@` of the scp-like
@@ -238,11 +253,28 @@ class HostLocation(NamedTuple):
     root: str | None
 
 
-def home_dir() -> Path | None:
+def home_dirs() -> set[Path]:
+    """The user's home directory by every route available, resolved.
+
+    `Path.home()` follows the process's `HOME` (`USERPROFILE` on Windows), which whoever starts the tool can
+    point somewhere else, so on its own it would let the real home folder pass as an ordinary project. The
+    account's entry in the password database does not follow the environment, so it counts too. Either one
+    matching makes a folder user-wide. Without a password database (Windows) only the variable is available,
+    which `skills/LOADING.md` and the audit record state as a limit.
+    """
+    homes: set[Path] = set()
     try:
-        return Path.home().resolve()
+        homes.add(Path.home().resolve())
     except (RuntimeError, OSError):
-        return None
+        pass
+    if pwd is not None:
+        try:
+            entry = pwd.getpwuid(os.getuid()).pw_dir
+            if entry:
+                homes.add(Path(entry).resolve())
+        except (KeyError, OSError, AttributeError):
+            pass
+    return homes
 
 
 def host_location(out: Path) -> HostLocation | None:
@@ -261,7 +293,7 @@ def host_location(out: Path) -> HostLocation | None:
     for index, part in enumerate(parts):
         if part.casefold() in HOST_PARTS:
             holder = Path(*parts[:index]) if index else Path(resolved.anchor)
-            if holder == home_dir() or holder.parent == holder:
+            if holder in home_dirs() or holder.parent == holder:
                 return HostLocation("user", None)
             return HostLocation("project", holder.name)
     return None
@@ -271,8 +303,21 @@ def is_host_dir(out: Path) -> bool:
     return host_location(out) is not None
 
 
+def git_env(*, fetch: bool = False) -> dict[str, str]:
+    """The environment for a git call: this process's, without the `GIT_*` variables (see `GIT_ENV_KEEP`).
+
+    `fetch` additionally keeps the transport and credential variables a network fetch needs. Variables that
+    do not begin `GIT_` (`HOME`, `PATH`, the proxy settings) are untouched; `HOME` still decides which global
+    git configuration applies, which is a limit this does not close.
+    """
+    keep = GIT_FETCH_ENV_KEEP if fetch else GIT_ENV_KEEP
+    return {key: value for key, value in os.environ.items() if not key.upper().startswith("GIT_") or key.upper() in keep}
+
+
 def git(repo_root: Path, *args: str) -> str:
-    done = subprocess.run(["git", "-C", str(repo_root), *args], capture_output=True, text=True, check=True)
+    done = subprocess.run(
+        ["git", "-C", str(repo_root), *args], capture_output=True, text=True, check=True, env=git_env()
+    )
     return done.stdout
 
 
@@ -391,7 +436,7 @@ def committed_record(repo_root: Path, ref: str) -> tuple[str, str]:
     blob = match.group(2)
     try:
         raw = subprocess.run(
-            ["git", "-C", str(repo_root), "cat-file", "blob", blob], capture_output=True, check=True
+            ["git", "-C", str(repo_root), "cat-file", "blob", blob], capture_output=True, check=True, env=git_env()
         ).stdout
     except (OSError, subprocess.CalledProcessError) as exc:
         raise missing from exc
@@ -424,7 +469,7 @@ def fetch_main(repo_root: Path) -> tuple[str, str]:
             f"origin is {redact_userinfo(url)!r}, not this repository's GitHub remote "
             "(github.com/mountainjusticelaw-spec/WeaverSkills), so its main cannot vouch for the approval record."
         )
-    env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    env = dict(git_env(fetch=True), GIT_TERMINAL_PROMPT="0")
     try:
         subprocess.run(
             ["git", "-C", str(repo_root), "fetch", "--quiet", "--no-tags", "origin", f"+refs/heads/main:{APPROVAL_REMOTE_REF}"],
