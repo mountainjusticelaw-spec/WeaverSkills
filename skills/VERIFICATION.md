@@ -18,7 +18,7 @@ Inspection: every upstream package was read in full by an inspector before adapt
 | `opportunity-development` | consulting | 0.3.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `research-evidence-assessment` | research | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `evidence-ingest` | research | 0.3.1 | firm original (one MIT function adapted, THIRD_PARTY_NOTICES.md) | yes | yes | not tested | written, not run (yes) | not evaluated; installed copy is 0.2.0 in ChatGPT Work personal skills — supervised internal use, from `main` `0f249e5` (owner-reported refresh; decision 0006); decision 0007 approves refreshing both packages to 0.3.1 at `6e173f8`, but the copy was not made | 96 unittest regressions on Python 3.12.3 / pypdf 6.21.4 / tesseract 5.3.4, `REQUIRE_OCR=1`, builder-run 2026-11-02; 23 unique planted defects all caught (26 defect-and-target-test checks); 0.3.1 accounting record (sources/research/2026-11-02-evidence-ingest-0.3.1/README.md); earlier 90 tests and 21 mutants on 0.3.0 |
-| `evidence-ingest-legal` | research | 0.3.2 | firm original; depends on evidence-ingest 0.3.x records (`check@3`) | yes | yes | not tested | written, not run (yes) | not evaluated; installed copy is 0.2.0 in ChatGPT Work personal skills — supervised internal use, from `main` `0f249e5` (owner-reported refresh; decision 0006); decision 0007 approved 0.3.1 at `6e173f8` only and does not cover later legal revisions now on `main` | 43 unittest regressions pass, builder-run 2026-11-04, Python 3.12.3, pypdf 6.21.4, `REQUIRE_OCR=1`; later quote-review fixes are in `main` at `e544e56` (PR #20) and not independently tested here; earlier 39 tests on the 0.3.1 Bates rule |
+| `evidence-ingest-legal` | research | 0.4.0 | firm original; depends on evidence-ingest 0.3.x records (`check@3`) | yes | yes | not tested | written, not run (yes) | not evaluated; installed copy is 0.2.0 in ChatGPT Work personal skills — supervised internal use, from `main` `0f249e5` (owner-reported refresh; decision 0006); decision 0007 approved 0.3.1 at `6e173f8` only and does not cover later legal revisions now on `main` | 85 unittest regressions pass (43 gate + 42 transcript layer), builder-run 2026-11-18, Python 3.12.3, pypdf 6.21.4, tesseract 5.3.4; earlier gate run 2026-11-04 with `REQUIRE_OCR=1`; transcript layer also run locally on a client transcript set kept outside the repository; later quote-review fixes are in `main` at `e544e56` (PR #20) and not independently tested here; earlier 39 tests on the 0.3.1 Bates rule |
 | `ga-criminal-deadline-sentinel` | legal | 0.1.0 | firm original | yes | yes | not tested | written, not run (yes) | no | 34 unittest checks of `scripts/ga_deadlines.py` on synthetic dates pass, builder-run 2026-11-18, Python 3.13; rule text verified against public statute sources the same day (`references/rules.md`) |
 | `ga-civil-litigation` | legal | 0.1.0 | firm original | yes | yes | not tested | written, not run (yes) | no | no scripts; eval dates recomputed by script 2026-11-19; rule text checked against public sources the same day with per-rule labels (`references/deadlines.md`) |
 | `ga-domestic-relations` | legal | 0.1.0 | firm original | yes | yes | not tested | written, not run (yes) | no | no scripts; eval dates recomputed by script 2026-11-19; rule text checked against public sources the same day with per-rule labels (`references/deadlines.md`) |
@@ -61,3 +61,17 @@ Column "Evaluated / installed" reads "no" for both in every row.
 - Codex discovery and invocation.
 - Explicit invocation in Claude Code.
 - Running any package script other than security-audit's supplied tests.
+
+## Georgia civil court documents (`skills/legal/`, added 2026-11-17)
+
+26 packages from codearranger/claude-legal @ `ff9c340` (`plugins/ga-court-docs`), all MIT and all adapted. Record: [sources/research/2026-11-17-legal-skill-sources](../sources/research/2026-11-17-legal-skill-sources/README.md).
+
+| Dimension | Result |
+|---|---|
+| Packaged | yes: UPSTREAM.json hashes, local changes recorded, LICENSE in every package |
+| Inspected | yes: every SKILL.md and both scripts read in full by the agent that adapted them (not independent); ga-law-references statute and rule snapshots spot-checked, not read line by line |
+| Structurally checked | yes: `scripts/validate.py` passes on branch `skill/ga-court-docs-import` |
+| Script checks | `case-calendar.py` (ga-deadlines) and `format-check.py` (six packages): 26 tests in `scripts/test_ga_court_docs.py` pass in the cloud sandbox (Python 3.13); year-based deadline defect found by test and repaired |
+| Host discovery | not tested |
+| Evaluated | no; upstream's 21 prompt evals (plugin-level, not imported) were not run, because no independent executor was available in this session (B-078) |
+| Installed | no |

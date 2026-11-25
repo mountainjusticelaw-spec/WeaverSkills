@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/codearranger/claude-legal",
+  "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+  "package_path": "plugins/ga-court-docs/skills/ga-law-references",
+  "retrieved": "2026-11-17",
+  "license_file": "LICENSE",
+  "license_upstream_path": "LICENSE",
+  "files": {
+    "LICENSE": {
+      "upstream_path": "LICENSE",
+      "sha256": "caf7743a50fb8bccc539cede1aa1ee7c35cab26f269e22ce97ceb7472ba21cb7",
+      "bytes": 1961
+    },
+    "SKILL.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/SKILL.md",
+      "sha256": "eb0d2e9ba2bc189ee901f53c01ce0bad0b1e62329ad0675abf4342f3e7cd18f5",
+      "bytes": 13447
+    },
+    "references/court-rules/README.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/court-rules/README.md",
+      "sha256": "e14afe1f08440697e67c95f39846f6875f7e2ccf84ab5e0f2a7aca85bd698ddb",
+      "bytes": 2135
+    },
+    "references/court-rules/_manifest.json": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/court-rules/_manifest.json",
+      "sha256": "a1467e14e8846a8fd6dd517cf87d0a4b2d4810864a78ec7abcbddffc662be094",
+      "bytes": 2615
+    },
+    "references/court-rules/court-of-appeals-rules.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/court-rules/court-of-appeals-rules.md",
+      "sha256": "745843a876303b87bd668279cc1ceb92f24cda0ed708ea86ef04e457e2ea5468",
+      "bytes": 15318
+    },
+    "references/court-rules/supreme-court-rules.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/court-rules/supreme-court-rules.md",
+      "sha256": "b539740ac23fa6e09fec26b35139778c9a8d2c4372ea06e83ccfe1374325bdb5",
+      "bytes": 4062
+    },
+    "references/court-rules/uniform-magistrate-court-rules.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/court-rules/uniform-magistrate-court-rules.md",
+      "sha256": "b52e143e81b3b06867475ffc088d01276c9f1312536ba92af78b9ec07f7e0a3b",
+      "bytes": 5060
+    },
+    "references/court-rules/uniform-state-court-rules.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/court-rules/uniform-state-court-rules.md",
+      "sha256": "bd8ba12e0d71f9a070fe56d46be461cdc7ead8330b36e1a5c01c788564a8ceeb",
+      "bytes": 2633
+    },
+    "references/court-rules/uniform-superior-court-rules.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/court-rules/uniform-superior-court-rules.md",
+      "sha256": "654fa3e18897100c779de67794b0b53e8ecc174b377b0ab1f54358def16e4dfc",
+      "bytes": 11721
+    },
+    "references/ga-statutes-debt/README.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/ga-statutes-debt/README.md",
+      "sha256": "055dcc1365fd8c5ee19c446599e0d65d979a52830e9bbb7f22f17fde5788fcde",
+      "bytes": 2802
+    },
+    "references/ga-statutes-debt/_manifest.json": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/ga-statutes-debt/_manifest.json",
+      "sha256": "b6523dc96946842ca5307cd9c2763a23d8cd55eb39c5287b7856111d9085ad63",
+      "bytes": 7782
+    },
+    "references/ga-statutes-debt/title-10-ch-1-fair-business-practices-act.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/ga-statutes-debt/title-10-ch-1-fair-business-practices-act.md",
+      "sha256": "258d2df9ecd599eae5b9d02aa502ec5fa821feb6e0c5d937180cd6cbb6bdb4bc",
+      "bytes": 47376
+    },
+    "references/ga-statutes-debt/title-11-ucc.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/ga-statutes-debt/title-11-ucc.md",
+      "sha256": "6f0d154580a7c0c348fad098282c8def1de73fdae2c3e73f80c23fe53751f65e",
+      "bytes": 17377
+    },
+    "references/ga-statutes-debt/title-15-courts.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/ga-statutes-debt/title-15-courts.md",
+      "sha256": "ddc338b44cc2c4fb706b94993052c9533cf97299606f87ac24ae276d5a37b449",
+      "bytes": 26355
+    },
+    "references/ga-statutes-debt/title-18-ch-4-garnishment.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/ga-statutes-debt/title-18-ch-4-garnishment.md",
+      "sha256": "5f954964c279340caa2e1249309ac2fff343993a7875387592ff7db8241aecc4",
+      "bytes": 12928
+    },
+    "references/ga-statutes-debt/title-19-domestic-relations.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/ga-statutes-debt/title-19-domestic-relations.md",
+      "sha256": "07d2a78a618ea2b620a4e8da3e9b7516a928d77c4fc7bbd2e1e451f174fcd8ad",
+      "bytes": 158837
+    },
+    "references/ga-statutes-debt/title-24-evidence.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/ga-statutes-debt/title-24-evidence.md",
+      "sha256": "2753b5b31720837708bac61e9760425c42b59606c8ed4c1bcb836ecc2ef1e69b",
+      "bytes": 18261
+    },
+    "references/ga-statutes-debt/title-44-ch-13-exemptions.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/ga-statutes-debt/title-44-ch-13-exemptions.md",
+      "sha256": "2c5786fc4a089d2c1ff703b1c3fbccde0a646b5dd3a9911ceb1a287b9c1a708a",
+      "bytes": 9536
+    },
+    "references/ga-statutes-debt/title-44-ch-7-landlord-tenant.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/ga-statutes-debt/title-44-ch-7-landlord-tenant.md",
+      "sha256": "d5bc4202aa241e3c7e9e35b9c008092509cd28c80536b6e301d10fd516981e6d",
+      "bytes": 10435
+    },
+    "references/ga-statutes-debt/title-7-ch-3-installment-loan-act.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/ga-statutes-debt/title-7-ch-3-installment-loan-act.md",
+      "sha256": "8f486dbe83e94da5015efd963940238f99e05445a8c7ac6e86a1f9de8ff7954c",
+      "bytes": 16136
+    },
+    "references/ga-statutes-debt/title-9-ch-11-civil-practice-act.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/ga-statutes-debt/title-9-ch-11-civil-practice-act.md",
+      "sha256": "10028a98cbac2cdb07ac8a2ed181d89e1706e8fbe4d05c7acc38c1c9427d60d5",
+      "bytes": 109881
+    },
+    "references/ga-statutes-debt/title-9-ch-3-limitations.md": {
+      "upstream_path": "plugins/ga-court-docs/skills/ga-law-references/references/ga-statutes-debt/title-9-ch-3-limitations.md",
+      "sha256": "89780d1640f39ea04cb2b4d4e358e094e7c08ba9a0be309bf64109f71ba18b12",
+      "bytes": 2532
+    }
+  },
+  "excluded": [
+    "plugins/ga-court-docs/skills/ga-law-references/references/federal-bankruptcy",
+    "plugins/ga-court-docs/skills/ga-law-references/references/federal-debt-laws",
+    "plugins/ga-court-docs/skills/ga-law-references/references/ucc-model"
+  ],
+  "local": {
+    "recorded": "2026-11-17",
+    "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
+    "files": {
+      "SKILL.md": {
+        "status": "modified",
+        "sha256": "ebf00effac2c31db81af24293e63f0a62c2547f008a1746aa900b6f63029e111"
+      }
+    }
+  }
+}
