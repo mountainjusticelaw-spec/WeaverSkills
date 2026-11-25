@@ -50,7 +50,7 @@ TEXT_SUFFIXES = MARKDOWN_SUFFIXES | {
 SKIP_DIRS = {".git"}
 ALLOWED_CONTROLS = {"\t", "\n", "\r"}
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
-BACKTICK_RUN = re.compile(r"`+")
+BACKTICK_RUN = re.compile(r"(?<!\\)`+")
 MAX_FINDINGS_SHOWN = 200
 MAX_BYTES = 5_000_000
 BYTE_ORDER_MARK = chr(0xFEFF)
@@ -135,28 +135,43 @@ def comment_spans(text: str) -> list[tuple[int, int | None]]:
         position = close + 3
 
 
-def mask_code(text: str) -> str:
-    """Blank out fenced code blocks and inline code spans, keeping offsets.
+def lines_of(text: str) -> list[str]:
+    """Split on newline only, keeping it, so every check counts lines the same way."""
+    return text.split("\n") if text else []
 
-    A comment marker inside code is shown literally when rendered, so it hides
-    nothing; the character checks still run on the raw text.
+
+def mask_code(text: str) -> str:
+    """Blank out what looks like fenced code or inline code, keeping offsets.
+
+    This only labels findings; it never hides one. A comment marker inside
+    code is shown literally when rendered, so a finding there is marked as
+    probably harmless rather than dropped: a renderer may disagree with this
+    approximation, and a missed comment is worse than a noisy one.
+    Follows CommonMark where it is cheap to: a backtick fence's info string
+    has no backticks, and a closing fence carries no info string.
     """
     out = []
     fence = None
-    for line in text.splitlines(keepends=True):
-        body = line.rstrip("\r\n")
-        ending = line[len(body):]
+    for body in lines_of(text):
         match = FENCE.match(body)
         if fence is None and match:
-            fence = match.group(1)[0] * len(match.group(1))
-            out.append(" " * len(body) + ending)
+            marker = match.group(1)
+            info = body[match.end():]
+            if marker[0] == "`" and "`" in info:
+                out.append(mask_inline_code(body))
+                continue
+            fence = marker
+            out.append(" " * len(body))
         elif fence is not None:
-            if body.strip().startswith(fence):
+            stripped = body.strip()
+            if (stripped.startswith(fence[0] * len(fence))
+                    and set(stripped) == {fence[0]}
+                    and len(body) - len(body.lstrip(" ")) <= 3):
                 fence = None
-            out.append(" " * len(body) + ending)
+            out.append(" " * len(body))
         else:
-            out.append(mask_inline_code(body) + ending)
-    return "".join(out)
+            out.append(mask_inline_code(body))
+    return "\n".join(out)
 
 
 def describe(char: str) -> str:
@@ -167,25 +182,31 @@ def describe(char: str) -> str:
 def scan_text(text: str, is_markdown: bool) -> list[tuple[int, int, str]]:
     """Return (line, column, description) for each hidden item in text."""
     findings: list[tuple[int, int, str]] = []
-    for line_no, line in enumerate(text.splitlines(keepends=True), start=1):
+    for line_no, line in enumerate(lines_of(text), start=1):
         for col, char in enumerate(line, start=1):
             if line_no == 1 and col == 1 and char == BYTE_ORDER_MARK:
                 continue
             category = unicodedata.category(char)
             if category == "Cf":
                 findings.append((line_no, col, "invisible format character " + describe(char)))
+            elif category in ("Zl", "Zp"):
+                findings.append((line_no, col, "Unicode line or paragraph separator " + describe(char)))
+            elif char == "\r" and col != len(line):
+                findings.append((line_no, col, "carriage return inside a line (can overwrite text in a terminal and splits lines differently)"))
             elif category == "Cc" and char not in ALLOWED_CONTROLS:
                 findings.append((line_no, col, "control character " + describe(char)))
     if is_markdown:
-        text = mask_code(text)
+        masked = mask_code(text)
         where = Positions(text)
         for start, end in comment_spans(text):
             line_no, col = where(start)
+            in_code = masked[start:start + 4] != "<!--"
+            note = " (appears to be inside code, where it would show literally; check how it renders)" if in_code else ""
             if end is None:
-                findings.append((line_no, col, "unterminated HTML comment: everything after it is hidden when rendered"))
+                findings.append((line_no, col, "unterminated HTML comment: everything after it is hidden when rendered" + note))
             else:
                 preview = " ".join(text[start + 4:min(end - 3, start + 4 + 400)].split())[:80]
-                findings.append((line_no, col, f"HTML comment (not shown when rendered): {preview!r}"))
+                findings.append((line_no, col, f"HTML comment (not shown when rendered): {preview!r}" + note))
     findings.sort()
     if len(findings) > MAX_FINDINGS_SHOWN:
         hidden = len(findings) - MAX_FINDINGS_SHOWN
