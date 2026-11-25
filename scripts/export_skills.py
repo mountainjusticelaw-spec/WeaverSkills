@@ -290,6 +290,8 @@ def source_state(repo_root: Path, paths: list[str]) -> tuple[str | None, bool | 
     `git status` also leaves out ignored files, but the copy includes them (an ignored `.env` or `.venv/`
     inside a skill folder would be installed), so an ignored file counts as a change too, except the junk the
     copy step skips anyway (bytecode caches and the like, which a script run inside a skill leaves behind).
+    The ignored-file listing deliberately omits `--directory`: without it git lists the files inside an
+    ignored folder (a `.venv/`, a `build/`) rather than only the folder, which the junk filter needs to see.
     """
     try:
         revision = git(repo_root, "rev-parse", "HEAD").strip() or None

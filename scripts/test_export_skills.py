@@ -1258,6 +1258,43 @@ class GitProvenanceTests(unittest.TestCase):
         self.export(self.out)
         self.assertIs(self.marker()["source_tree_dirty"], False)
 
+    def test_ignored_directory_in_a_skill_is_recorded_as_dirty(self):
+        """An ignored folder (a `.venv/`, a `build/`) is copied whole, so its files must count as a change.
+
+        Pins the behavior of `git ls-files --others --ignored` without `--directory`: git lists the files
+        inside an ignored directory, not just the directory, so the check needs no extra flag.
+        """
+        self.exclude(".venv/", "build/")
+        package = self.repo / "skills" / "legal" / "alpha"
+        write(package / ".venv" / "lib" / "site.py", "# not part of the skill\n")
+        write(package / "build" / "out.txt", "built\n")
+        self.assertEqual(run_git(self.repo, "status", "--porcelain", "--untracked-files=all"), "")
+        self.export(self.out)
+        self.assertIs(self.marker()["source_tree_dirty"], True)
+        self.assertTrue((self.out / "alpha" / ".venv" / "lib" / "site.py").is_file())  # why it has to count
+        self.assertTrue((self.out / "alpha" / "build" / "out.txt").is_file())
+
+    def test_install_refuses_an_ignored_directory_in_a_skill(self):
+        self.exclude(".venv/")
+        write(self.repo / "skills" / "legal" / "alpha" / ".venv" / "lib" / "site.py", "# not part of the skill\n")
+        with self.assertRaisesRegex(ex.ExportError, "uncommitted changes"):
+            self.install()
+        self.assertFalse(self.host.exists())
+
+    def test_ignored_directory_holding_only_junk_does_not_make_a_skill_dirty(self):
+        """A folder whose only content is bytecode the copy skips has nothing to ship, so it must not block."""
+        self.exclude("cache/", "*.pyc")
+        write(self.repo / "skills" / "legal" / "alpha" / "cache" / "__pycache__" / "x.cpython-312.pyc")
+        self.export(self.out)
+        self.assertIs(self.marker()["source_tree_dirty"], False)
+        self.assertFalse((self.out / "alpha" / "cache" / "__pycache__").exists())
+
+    def test_ignored_directory_in_another_skill_does_not_make_this_one_dirty(self):
+        self.exclude(".venv/")
+        write(self.repo / "skills" / "web" / "gamma" / ".venv" / "lib" / "site.py", "# not part of the skill\n")
+        self.export(self.out)
+        self.assertIs(self.marker()["source_tree_dirty"], False)
+
     def test_approval_is_read_from_the_committed_record_not_the_working_tree(self):
         """The text that is parsed must be the blob that is compared with main, whatever the working tree holds."""
         ref = "decisions/0003-install-gamma-only.md"  # committed: accepted, approves gamma only
