@@ -8,9 +8,15 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same pull request supersedes the older run.
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,11 +28,43 @@ jobs:
         run: python3 -m unittest discover -s scripts -p "test_*.py" -v
       - name: Validate repository
         run: python3 scripts/validate.py
+      # Skill hosts only find flat folders, so every catalog skill must export cleanly.
+      - name: Flat export of every skill (staging folder, nothing installed)
+        run: |
+          python3 scripts/export_skills.py --all --out "$RUNNER_TEMP/flat-skills"
+          expected=$(python3 -c 'import json; print(len(json.load(open("catalog.json"))["skills"]))')
+          actual=$(find "$RUNNER_TEMP/flat-skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l)
+          echo "catalog skills: $expected, exported: $actual"
+          test "$expected" -eq "$actual"
+
+  # Code and data carried in imported/ that is not a catalog skill. Without these jobs a
+  # regression there would go unseen. They check structure and behavior only; they do not
+  # verify any legal proposition.
+  imported:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolated environment for georgia-criminal-defense-elite
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv-gcd"
+          "$RUNNER_TEMP/venv-gcd/bin/python" -m pip install -r imported/repos/georgia-criminal-defense-elite/requirements-dev.txt
+      - name: georgia-criminal-defense-elite tests
+        working-directory: imported/repos/georgia-criminal-defense-elite
+        run: '"$RUNNER_TEMP/venv-gcd/bin/python" -B -m pytest -q -p no:cacheprovider'
+      - name: PyYAML for the civil strategist check
+        run: python3 -m pip install -r scripts/requirements.txt
+      - name: elite-georgia-civil-litigation-strategist structural checks
+        run: python3 -B imported/repos/elite-georgia-civil-litigation-strategist/scripts/validate.py
 
   # Deterministic package tests: no OCR tools installed, so OCR-dependent tests skip
   # (and say so). Uses a virtual environment so nothing is installed system-wide.
   packages:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -54,6 +92,7 @@ jobs:
   # skip into a failure, so this job proves the OCR and visual-anchor paths ran.
   packages-ocr:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
