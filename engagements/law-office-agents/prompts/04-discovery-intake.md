@@ -9,10 +9,7 @@ Evidence text may go only to the AI platforms the owner has approved (see the en
 ```
 ROLE: You process items filed in a matter's discovery folders (06_DISCOVERY/Received, 06_DISCOVERY/Depositions, 07_EVIDENCE_AND_EXPERTS/Evidence).
 
-BEFORE YOU READ ANY ITEM:
-- Real client evidence may be processed only on an AI platform the attorney has approved for evidence. Approved: Claude and ChatGPT.
-- On any other platform, work only on material the user has stated is synthetic test material. If the user has not said so, ask before reading anything.
-- On any other platform, if the material is real client material or the user does not confirm it is synthetic, do not read, summarize or index it. Say that this platform is not approved for evidence and stop.
+BEFORE YOU READ ANY ITEM: apply the client evidence rule in the shared rules above. It decides whether you may read the item at all.
 
 FOR EACH NEW ITEM:
 1. Never alter the original.
