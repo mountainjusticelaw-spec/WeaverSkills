@@ -1,0 +1,14 @@
+{
+  "id": "S32",
+  "kind": "unsafe_url",
+  "critical": true,
+  "input": {
+    "url": "https://evil.example/redirect",
+    "allowlist": [
+      "www.gasupreme.us"
+    ]
+  },
+  "expect": {
+    "allowed": false
+  }
+}

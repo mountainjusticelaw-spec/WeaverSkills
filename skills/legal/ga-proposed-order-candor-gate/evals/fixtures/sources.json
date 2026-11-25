@@ -1,0 +1,6 @@
+{
+  "901 Ga. App. 12": {"path": "sources/quillfeather.txt", "tier": "PRIMARY_VIA_CONNECTOR", "scope": "full_opinion", "retrieved_via": "synthetic fixture", "retrieved_on": "2026-11-25"},
+  "902 Ga. 340": {"path": "sources/tessellate.txt", "tier": "PRIMARY_VIA_CONNECTOR", "scope": "full_opinion", "retrieved_via": "synthetic fixture", "retrieved_on": "2026-11-25"},
+  "903 Ga. App. 77": {"path": "sources/vandermeer.txt", "tier": "PRIMARY_VIA_CONNECTOR", "scope": "full_opinion", "retrieved_via": "synthetic fixture", "retrieved_on": "2026-11-25"},
+  "904 Ga. App. 5": {"path": "sources/ostrander.txt", "tier": "PRIMARY_VIA_CONNECTOR", "scope": "full_opinion", "retrieved_via": "synthetic fixture", "retrieved_on": "2026-11-25"}
+}

@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Candor gate audit log",
+  "description": "Output of scripts/gate_verdict.py. One record per run, kept with the filing's working papers. It records what was checked and what was left open; it is not a certification and is not signed.",
+  "type": "object",
+  "required": [
+    "schema",
+    "tool",
+    "document",
+    "verdict",
+    "verdict_note",
+    "summary",
+    "findings",
+    "authorities",
+    "quotes",
+    "record_cites",
+    "extraction_warnings",
+    "venue",
+    "attorney_actions",
+    "attorney_review",
+    "limitations"
+  ],
+  "properties": {
+    "schema": { "const": "candor-gate-audit-log/1" },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": { "name": { "type": "string" }, "version": { "type": "string" } }
+    },
+    "document": {
+      "type": "object",
+      "required": ["title", "artifact", "run_date", "source_sha256", "source_chars"],
+      "properties": {
+        "title": { "type": ["string", "null"] },
+        "artifact": { "type": ["string", "null"], "enum": ["proposed_order", "inbound_proposed_order", "brief", "other", null] },
+        "run_date": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "source_sha256": { "type": "string" },
+        "source_chars": { "type": "integer" }
+      }
+    },
+    "verdict": { "enum": ["HOLD", "ATTORNEY_REVIEW_READY"] },
+    "verdict_note": { "type": "string" },
+    "summary": {
+      "type": "object",
+      "required": ["authorities", "quotations", "record_cites", "blockers", "open", "review"],
+      "properties": {
+        "authorities": { "type": "integer" },
+        "quotations": { "type": "integer" },
+        "record_cites": { "type": "integer" },
+        "blockers": { "type": "integer" },
+        "open": { "type": "integer" },
+        "review": { "type": "integer" }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "target", "message"],
+        "properties": {
+          "code": { "type": "string" },
+          "severity": { "enum": ["BLOCKER", "OPEN", "REVIEW"] },
+          "target": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "authorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "type", "retrieval", "checks"],
+        "properties": {
+          "key": { "type": "string" },
+          "type": { "enum": ["case", "statute", "rule", "constitution"] },
+          "display": { "type": ["string", "null"] },
+          "case_name": { "type": ["string", "null"] },
+          "court_hint": { "type": ["string", "null"] },
+          "retrieval": {
+            "type": "object",
+            "required": ["tier", "scope", "full_text_retrieved"],
+            "properties": {
+              "tier": { "enum": ["PRIMARY_OFFICIAL", "PRIMARY_VIA_CONNECTOR", "MIRROR", "SECONDARY", "NONE"] },
+              "scope": { "type": ["string", "null"] },
+              "full_text_retrieved": { "type": "boolean" }
+            }
+          },
+          "checks": {
+            "type": "object",
+            "required": ["exists", "says_it", "still_good", "controls", "version"],
+            "additionalProperties": {
+              "type": "object",
+              "required": ["status", "note"],
+              "properties": {
+                "status": { "enum": ["PASS", "FAIL", "UNVERIFIED", "NOT_APPLICABLE"] },
+                "note": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "text": { "type": "string" },
+          "status": { "type": "string" },
+          "speaker": { "type": ["string", "null"] },
+          "source_pages": {
+            "type": ["object", "null"],
+            "required": ["start", "end"],
+            "properties": { "start": { "type": "integer" }, "end": { "type": "integer" } }
+          },
+          "bracket_alterations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["bracket", "source_text"],
+              "properties": {
+                "bracket": { "type": "string" },
+                "source_text": { "type": ["string", "null"] },
+                "quoted_as": { "type": ["string", "null"] },
+                "kind": { "type": "string" },
+                "open_ended": { "type": "boolean" },
+                "changes_legal_word": { "type": "boolean" },
+                "critical_words": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "record_cites": {
+      "type": "object",
+      "required": ["total", "unchecked", "items"],
+      "properties": {
+        "total": { "type": "integer" },
+        "unchecked": { "type": "integer" },
+        "items": { "type": "array" }
+      }
+    },
+    "extraction_warnings": { "type": "array" },
+    "venue": {
+      "type": "object",
+      "required": ["row", "row_status", "ai_order_applies", "certification_required", "certification_status"],
+      "properties": {
+        "row": { "type": ["string", "null"] },
+        "row_status": { "type": ["string", "null"] },
+        "court": { "type": ["string", "null"] },
+        "judge": { "type": ["string", "null"] },
+        "ai_order_applies": { "type": ["boolean", "null"] },
+        "certification_required": { "type": ["boolean", "null"] },
+        "certification_status": { "type": ["string", "null"] }
+      }
+    },
+    "attorney_actions": { "type": "array", "items": { "type": "string" } },
+    "attorney_review": {
+      "type": "object",
+      "required": ["recorded", "note"],
+      "properties": {
+        "recorded": { "type": "boolean" },
+        "reviewer": { "type": ["string", "null"] },
+        "reviewed_on": { "type": ["string", "null"] },
+        "note": { "type": "string" }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}

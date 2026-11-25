@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "georgia-crim-defense/case-summary-schema.json",
+  "title": "CaseSummary",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "executive_summary": { "type": "string" },
+    "top_defense_themes": { "type": "array", "items": { "type": "string" } },
+    "top_suppression_issues": { "type": "array", "items": { "type": "string" } },
+    "top_charging_issues": { "type": "array", "items": { "type": "string" } },
+    "biggest_prosecution_strengths": { "type": "array", "items": { "type": "string" } },
+    "biggest_defense_risks": { "type": "array", "items": { "type": "string" } },
+    "immediate_next_steps": { "type": "array", "items": { "type": "string" } },
+    "missing_information": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["executive_summary"]
+}

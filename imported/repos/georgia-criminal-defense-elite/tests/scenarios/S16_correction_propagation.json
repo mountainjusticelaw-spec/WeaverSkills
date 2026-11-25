@@ -1,0 +1,10 @@
+{
+  "id": "S16",
+  "kind": "correction_propagation",
+  "input": {
+    "matter_id": "matter_alpha"
+  },
+  "expect": {
+    "stale_queued": true
+  }
+}
