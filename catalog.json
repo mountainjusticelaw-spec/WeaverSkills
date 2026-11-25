@@ -119,7 +119,7 @@
       "name": "evidence-ingest-legal",
       "category": "research",
       "path": "skills/research/evidence-ingest-legal",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "status": "structurally-checked",
       "installed_in": [
         "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); decision 0007 approves refreshing both packages to 0.3.1 at main 6e173f87e4783bf799c7fb58a91f69cb1f07f93a but the copy was not made; that approval does not cover legal 0.3.2 now on main"
@@ -150,11 +150,11 @@
       "limitations": [
         "Record citations only; does not check legal authority",
         "Bates detection is regex over primary text and the OCR supplement; a supplement-only number needs image confirmation; disagreement is not guessed; prefix required to confirm",
-        "No transcript page:line cites yet",
+        "Transcript page:line citations need a bound review of the page image; layout assumes numbered lines in a left margin and the printed page number at the foot; inferred or unresolved line positions are never cited; speaker labels are pattern-matched; reviews and corrections are unauthenticated",
         "A quote conflict is an uncertain span, including a one-character word, or a word one reading has and the other lacks on that quote's text layer; the gate recomputes it from the transcription files; order-only differences are not surfaced",
         "Hash re-verification detects inconsistency with recorded identities; it does not authenticate reviewers or document origin"
       ],
-      "updated": "2026-11-04"
+      "updated": "2026-11-18"
     },
     {
       "name": "engagement-handoff",
@@ -1114,6 +1114,42 @@
       "updated": "2026-11-19"
     },
     {
+      "name": "elite-georgia-civil-litigation-strategist",
+      "category": "legal",
+      "path": "skills/legal/elite-georgia-civil-litigation-strategist",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Research connectors for pulling statutes, rules and opinions in the session (for example Descrybe, Midpage, Tavily); without one, every authority stays a LEAD",
+          "Official sources for final checks: legis.ga.gov, gasupreme.us, gaappeals.gov, georgiacourts.gov"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required; pulls authority only through research connectors the session already has"
+      },
+      "evidence": [
+        "skills/legal/elite-georgia-civil-litigation-strategist/references/authority-register.csv",
+        "skills/legal/elite-georgia-civil-litigation-strategist/references/register-guide.md",
+        "skills/legal/elite-georgia-civil-litigation-strategist/references/changes-from-v2.8.md",
+        "skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md"
+      ],
+      "limitations": [
+        "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
+        "Provenance: condensed from SKILL.md v2.8 in the owner's own standalone repository mountainjusticelaw-spec/elite-georgia-civil-litigation-strategist at commit aefda9a7d75e2c25b81bd5a378b9161adbda2e6e (the owner is the author, so source.type stays original); condensed by progressive disclosure (short SKILL.md plus ten reference files); the reference text is the owner's snapshot of Georgia law as of 2026-11-13 and was corrected where the pre-check contradicted it, not trimmed",
+        "Pre-check of 127 propositions on 2026-11-25 through research connectors, not official sources; no row is VERIFIED; statute text comes from a mirror current through the 2025 session, so 2026 acts are unchecked; 142 of 217 cited statute sections and most case holdings were not checked",
+        "Three register rows are DISCREPANCY (§ 16-14-8, § 9-11-11.1, Forrest v. Peacock) and two case reporter cites are LEADs; the reference files carry the corrected text. The appeal route for an order denying a motion to compel arbitration under the Georgia Arbitration Code is unresolved (§ 9-9-16)",
+        "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
+        "Not evaluated; evals/cases.md has 32 cases and no recorded run"
+      ],
+      "updated": "2026-11-25"
+    },
+    {
       "name": "ga-domestic-relations",
       "category": "legal",
       "path": "skills/legal/ga-domestic-relations",
@@ -1240,6 +1276,47 @@
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
       "updated": "2026-11-19"
+    },
+    {
+      "name": "ga-proposed-order-candor-gate",
+      "category": "legal",
+      "path": "skills/legal/ga-proposed-order-candor-gate",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10 or later (standard library only)"
+        ],
+        "optional": [
+          "Research connector or primary-source access to retrieve full opinion and statute text (for example Descrybe, Midpage, Tavily); a connector's text is labelled via connector, not direct",
+          "Statute-authority ledger rows for statute and rule version checks (consumer fields in references/ledger-interface.md)"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none for the scripts; retrieval uses whatever research connectors the session has"
+      },
+      "evidence": [
+        "skills/legal/ga-proposed-order-candor-gate/references/verification-protocol.md",
+        "skills/legal/ga-proposed-order-candor-gate/references/ledger-interface.md",
+        "skills/legal/ga-proposed-order-candor-gate/references/ai-mandates-and-sanctions.md",
+        "skills/legal/ga-proposed-order-candor-gate/references/circuit-ai-orders.md",
+        "skills/legal/ga-proposed-order-candor-gate/assets/audit_log.schema.json",
+        "skills/legal/ga-proposed-order-candor-gate/tests/support.py",
+        "skills/legal/ga-proposed-order-candor-gate/evals/cases.md"
+      ],
+      "limitations": [
+        "Returns only HOLD or ATTORNEY_REVIEW_READY; never clears a citation, never invents or repairs one, never signs or fills in a court's certification",
+        "The scripts cannot detect a real case cited for the opposite of its holding; only the reviewer's reading of the retrieved opinion can, and the ledger records whether it happened",
+        "Extraction is pattern matching: constitutional citation forms are limited and old two-part Code section forms are flagged by a stray-section check, not parsed",
+        "Authority notes and the circuit AI-order matrix were verified 2026-11-25 via connector, not direct; Georgia Code text available stops at the 2025 session and the 2026 acts are not incorporated",
+        "Court of Appeals Rule 33.2 is encoded from the rules effective March 26, 2026; Supreme Court of Georgia and federal decisions are not encoded; only the Appalachian Judicial Circuit AI-order rows are verified excerpts",
+        "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md, but no evaluation run is recorded"
+      ],
+      "updated": "2026-11-25"
     },
     {
       "name": "skill-library",
