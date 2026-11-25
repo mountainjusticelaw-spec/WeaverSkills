@@ -197,6 +197,9 @@ def bracket_regex(segment: str) -> tuple[re.Pattern[str], list[dict]]:
             body = re.escape(literals[0])
             for n, idx in enumerate(indexes):
                 readings[idx].update(kind="standalone", reading=alterations[idx][1:-1], group=f"b{idx}")
+                if position == len(tokens) - 1 and n == len(indexes) - 1:
+                    # nothing in the quotation follows this bracket, so its right edge is not pinned by the source text
+                    readings[idx]["trailing"] = True
                 body += f"(?P<b{idx}>{STANDALONE_WORDS})"
                 if n < len(indexes) - 1:
                     body += re.escape(literals[n + 1])
@@ -221,15 +224,44 @@ def bracket_regex(segment: str) -> tuple[re.Pattern[str], list[dict]]:
     return re.compile(pattern), readings
 
 
+def open_ended_span(m: re.Match[str], group: str, reading: str) -> str:
+    """Source words a bracket at the very end of a quotation may stand for.
+
+    Nothing after such a bracket fixes where it stops, so the search reports the shortest reading (often one word) and
+    that can hide a word the bracket swallowed: "a late answer [waives]" matches "a late answer does", yet the source says
+    "does not waive". Look at the next few source words, stopping after a clause boundary, and take the span that shares the
+    most words with what the bracket says (the shortest such span); when it shares none, take the longest, because the
+    bracket then replaced the whole stretch and every word in it counts."""
+    tail = m.string[m.start(group):]
+    window: list[str] = []
+    for w in re.finditer(r"\S+", tail):
+        window.append(w.group())
+        if len(window) == 5 or w.group()[-1] in ".,;:?!":
+            break
+    reading_words = set(words(reading))
+    best_size, best_overlap = len(window), -1
+    for size in range(1, len(window) + 1):
+        overlap = len(reading_words & set(words(" ".join(window[:size]))))
+        if overlap > best_overlap:
+            best_size, best_overlap = size, overlap
+        elif overlap == best_overlap == 0:
+            best_size = size
+    return ws_collapse(" ".join(window[:best_size]))
+
+
 def describe_alterations(m: re.Match[str], readings: list[dict]) -> list[dict]:
     """What each bracket replaced in the source, and whether the swap changes a word that can flip a legal meaning."""
     out = []
     for r in readings:
-        source_text = ws_collapse(m.group(r["group"]))
+        trailing = bool(r.get("trailing"))
+        source_text = open_ended_span(m, r["group"], r["reading"]) if trailing else ws_collapse(m.group(r["group"]))
         changed = set(words(r["reading"])) ^ set(words(source_text))
         critical = sorted(w for w in changed if is_critical(w))
-        out.append({"bracket": r["bracket"], "kind": r["kind"], "quoted_as": r["reading"], "source_text": source_text,
-                    "changes_legal_word": bool(critical), "critical_words": critical})
+        row = {"bracket": r["bracket"], "kind": r["kind"], "quoted_as": r["reading"], "source_text": source_text,
+               "changes_legal_word": bool(critical), "critical_words": critical}
+        if trailing:
+            row["open_ended"] = True
+        out.append(row)
     return out
 
 

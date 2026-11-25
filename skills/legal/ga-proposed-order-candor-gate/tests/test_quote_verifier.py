@@ -172,6 +172,46 @@ class BracketAlterations(unittest.TestCase):
         self.assertEqual(r["status"], "ALTERED")
         self.assertIn("any", r["critical_word_changes"])
 
+    TRAILING = "The court held that a late answer does not waive a jurisdictional defense. The default stands."
+
+    def test_a_trailing_bracket_cannot_hide_a_negation_in_the_words_it_replaces(self):
+        r, alts = self.alterations("a late answer [waives]", self.TRAILING)
+        self.assertEqual(r["status"], "ALTERED")
+        self.assertIn("not", r["critical_word_changes"])
+        self.assertTrue(alts[0]["changes_legal_word"])
+        self.assertTrue(alts[0]["open_ended"])
+        self.assertIn("does not waive", alts[0]["source_text"])
+
+    def test_a_trailing_bracket_that_leaves_out_a_negation_is_altered(self):
+        for quote in ("a late answer does [waive]", "a late answer [does waive]"):
+            r, alts = self.alterations(quote, self.TRAILING)
+            self.assertEqual(r["status"], "ALTERED", quote)
+            self.assertEqual(alts[0]["critical_words"], ["not"], quote)
+
+    def test_a_trailing_bracket_for_a_name_reports_the_whole_name_and_no_legal_word(self):
+        for quote in ("The court held that [the answer]", "that [a late answer]"):
+            r, alts = self.alterations(quote, self.TRAILING)
+            self.assertEqual(r["status"], "NORMALIZED_MATCH", quote)
+            self.assertEqual(alts[0]["source_text"], "a late answer", quote)
+            self.assertFalse(alts[0]["changes_legal_word"], quote)
+
+    def test_a_trailing_bracket_equal_to_the_source_word_is_no_change(self):
+        r, alts = self.alterations("a late answer does not [waive]", self.TRAILING)
+        self.assertEqual(r["status"], "NORMALIZED_MATCH")
+        self.assertEqual(alts[0]["source_text"], "waive")
+
+    def test_a_trailing_bracket_does_not_look_past_the_end_of_the_clause(self):
+        src = "The rule is stated. A late answer does not waive the defense."
+        r, alts = self.alterations("The rule [applies]", src)
+        self.assertEqual(r["status"], "NORMALIZED_MATCH")
+        self.assertEqual(alts[0]["source_text"], "is stated.")
+        self.assertFalse(alts[0]["changes_legal_word"])
+
+    def test_a_bracket_with_text_after_it_is_not_open_ended(self):
+        r, alts = self.alterations("a late [answer] does not waive", self.TRAILING)
+        self.assertEqual(r["status"], "NORMALIZED_MATCH")
+        self.assertNotIn("open_ended", alts[0])
+
     def test_a_bracket_equal_to_the_source_word_is_no_change(self):
         src = "The court may dismiss the action."
         r, alts = self.alterations("The court [may] dismiss the action", src)

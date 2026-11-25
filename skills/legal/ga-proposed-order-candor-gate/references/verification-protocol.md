@@ -55,7 +55,7 @@ A reviewer's `FAIL` on "Controls here" is kept. Rule 33.2 says how much weight a
 Every quotation of six or more words must be attributed to an authority or a record cite. The gate checks:
 
 1. The quoted words appear in the retrieved text of the authority they are attributed to. Typographic differences (curly quotes, dashes, line wraps) are normalized; anything else is `ALTERED` or `NOT_FOUND`.
-2. Ellipses and brackets are honored, and each ellipsis segment is checked on its own. The omitted text between segments is not checked. A bracketed alteration is matched to the source words it replaced and listed in a review note; a bracket that swaps a word that can reverse meaning makes the quotation `ALTERED`. The gate reads brackets by pattern, so whether an alteration is fair to the court's meaning is the attorney's call.
+2. Ellipses and brackets are honored, and each ellipsis segment is checked on its own. The omitted text between segments is not checked. A bracketed alteration is matched to the source words it replaced and listed in a review note; a bracket that swaps a word that can reverse meaning makes the quotation `ALTERED`. A bracket at the very end of a quotation has no following text to fix where it stops, so the gate reads it as open-ended: it looks at the next source words up to the clause boundary (five at most) and reports the span the bracket most plausibly replaced, so a bracket cannot hide a "not" just after the words it matches. The gate reads brackets by pattern, so whether an alteration is fair to the court's meaning is the attorney's call.
 3. Changed words that can reverse meaning (for example `not`, `may`, `shall`, `only`, `any`) are reported.
 4. The source is a primary tier and an opinion or statute text, not a summary.
 

@@ -91,7 +91,9 @@ PAREN_GA_SUPREME = {"ga", "ga sup ct", "ga supreme court", "ga s ct", "georgia s
 NAME_STOPWORDS = {"v", "of", "and", "the", "in", "ex", "rel", "re", "for", "inc", "co", "corp", "llc", "ltd",
                   "a", "an", "to", "at", "by", "per", "under", "see", "also", "cf"}
 
-TRAILING_PAREN_RE = re.compile(r"[ \t]*\n?[ \t]*\(([^()\n]{1,120})\)")
+# One parenthetical after a citation; it may hold one level of inner parentheses, as in "(citing X, 5 Ga. 1 (1900))" or
+# "(physical precedent only under Rule 33.2(a)(1))".
+TRAILING_PAREN_RE = re.compile(r"[ \t]*\n?[ \t]*\(((?:[^()\n]|\([^()\n]*\)){1,200})\)")
 
 SIGNALS = {
     "See", "see", "Accord", "accord", "Cf.", "cf.", "Compare", "compare", "But", "but",
@@ -304,14 +306,19 @@ def court_from_parenthetical(court: str | None) -> str | None:
 
 def trailing_parentheticals(text: str, pos: int) -> list[str]:
     """Parentheticals that directly follow a citation, such as "(physical precedent only)". Stops at the first
-    thing that is not a parenthetical, so a mark that belongs to the next citation is never read as this one's."""
+    thing that is not a parenthetical, so a mark that belongs to the next citation is never read as this one's.
+
+    A parenthetical that cites another authority ("(citing Doe, 100 Ga. 5 (1900))") is that authority's text, not a mark on
+    this cite: it is stepped over, not collected, and a parenthetical after it is read as a parenthetical of this cite."""
     items: list[str] = []
     while True:
         m = TRAILING_PAREN_RE.match(text, pos)
-        if not m or ANCHOR.search(m.group(1)):
+        if not m:
             break
-        items.append(normalize_ws(m.group(1)))
         pos = m.end()
+        if ANCHOR.search(m.group(1)):
+            continue
+        items.append(normalize_ws(m.group(1)))
     return items
 
 

@@ -242,7 +242,8 @@ def has_physical_precedent_mark(cite: dict) -> bool:
     for paren in cite.get("trailing_parentheticals") or []:
         if not isinstance(paren, str) or any(ch in paren for ch in QUOTE_MARKS) or paren.lstrip()[:1] in ("'", "‘"):
             continue  # a quotation is somebody else's words, not the filer's mark
-        if PHYSICAL_RE.search(paren) and not NEGATED_PHYSICAL_RE.search(paren):
+        outer = re.sub(r"\([^()]*\)", " ", paren)  # words inside an inner parenthetical belong to what it describes
+        if PHYSICAL_RE.search(outer) and not NEGATED_PHYSICAL_RE.search(paren):
             return True
     return False
 

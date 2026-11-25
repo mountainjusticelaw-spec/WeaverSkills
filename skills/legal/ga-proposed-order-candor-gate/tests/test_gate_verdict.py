@@ -686,6 +686,21 @@ class PhysicalPrecedentMark(unittest.TestCase):
         audit = self.run_body(f"1. {QUILL_CITE} (a motion must be decided on the pleadings) (physical precedent only).")
         self.assertNotIn("PHYSICAL_PRECEDENT_NOT_MARKED", codes(audit))
 
+    def test_the_mark_after_a_parenthetical_that_cites_another_case_counts(self):
+        audit = self.run_body(f"1. {QUILL_CITE} (citing Vandermeer v. Plinth, 903 Ga. App. 77, 80 (2021)) (physical precedent only).")
+        self.assertNotIn("PHYSICAL_PRECEDENT_NOT_MARKED", codes(audit))
+        self.assertEqual(authority(audit, QUILL)["checks"]["controls"]["status"], "PASS")
+
+    def test_a_mark_inside_a_parenthetical_that_cites_another_case_is_not_this_cites(self):
+        self.assert_unmarked(self.run_body(f"1. {QUILL_CITE} (citing Vandermeer v. Plinth, 903 Ga. App. 77, 80 (2021) (physical precedent only))."))
+
+    def test_the_mark_with_a_rule_subsection_in_it_counts(self):
+        audit = self.run_body(f"1. {QUILL_CITE} (physical precedent only under Ct. App. R. 33.2(a)(1)).")
+        self.assertNotIn("PHYSICAL_PRECEDENT_NOT_MARKED", codes(audit))
+
+    def test_a_denial_that_names_the_mark_inside_inner_parentheses_does_not_count(self):
+        self.assert_unmarked(self.run_body(f"1. {QUILL_CITE} (a binding decision (not physical precedent))."))
+
     def test_words_inside_a_quotation_are_not_a_mark(self):
         self.assert_unmarked(self.run_body(f'1. {QUILL_CITE} ("this opinion is physical precedent only in the sense nobody told the court").'))
 

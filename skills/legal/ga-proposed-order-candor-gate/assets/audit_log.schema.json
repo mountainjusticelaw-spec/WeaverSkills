@@ -125,6 +125,7 @@
                 "source_text": { "type": ["string", "null"] },
                 "quoted_as": { "type": ["string", "null"] },
                 "kind": { "type": "string" },
+                "open_ended": { "type": "boolean" },
                 "changes_legal_word": { "type": "boolean" },
                 "critical_words": { "type": "array", "items": { "type": "string" } }
               }

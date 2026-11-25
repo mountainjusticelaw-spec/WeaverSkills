@@ -274,6 +274,24 @@ class TrailingParentheticals(unittest.TestCase):
         self.assertEqual(first["trailing_parentheticals"], [])
         self.assertEqual(second["trailing_parentheticals"], ["physical precedent only"])
 
+    def test_a_mark_after_a_parenthetical_that_cites_another_case_still_belongs_to_this_cite(self):
+        for cite in ("(citing Gamma v. Three, 100 Ga. 5, 7 (1990))", "(citing Gamma v. Three, 100 Ga. 5)"):
+            c = self.cases(f"Alpha v. One, 300 Ga. App. 10, 12 (2020) {cite} (physical precedent only).\n")[0]
+            self.assertEqual(c["trailing_parentheticals"], ["physical precedent only"], cite)
+
+    def test_a_mark_inside_a_parenthetical_that_cites_another_case_is_not_this_cites(self):
+        c = self.cases("Alpha v. One, 300 Ga. App. 10, 12 (2020) (citing Gamma v. Three, 100 Ga. 5 (1990) (physical precedent only)).\n")[0]
+        self.assertEqual(c["trailing_parentheticals"], [])
+
+    def test_a_parenthetical_with_inner_parentheses_is_collected_whole(self):
+        c = self.cases("Alpha v. One, 300 Ga. App. 10, 12 (2020) (physical precedent only under Ct. App. R. 33.2(a)(1)).\n")[0]
+        self.assertEqual(c["trailing_parentheticals"], ["physical precedent only under Ct. App. R. 33.2(a)(1)"])
+
+    def test_the_cited_case_in_a_citing_parenthetical_gets_its_own_mark(self):
+        first, second = self.cases("Alpha v. One, 300 Ga. App. 10 (2020) (citing Gamma v. Three, 100 Ga. 5 (1990) (physical precedent only)).\n")
+        self.assertEqual(first["trailing_parentheticals"], [])
+        self.assertEqual(second["trailing_parentheticals"], ["physical precedent only"])
+
     def test_a_cite_with_no_parenthetical_has_an_empty_list(self):
         self.assertEqual(self.cases("Alpha v. One, 300 Ga. App. 10, 12.\n")[0]["trailing_parentheticals"], [])
 
