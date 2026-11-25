@@ -1029,6 +1029,30 @@ class GitProvenanceTests(unittest.TestCase):
         self.assertNotIn(self.SECRET, str(caught.exception))
         self.assertFalse(self.host.exists())
 
+    def test_a_credentialed_scp_style_origin_is_never_printed(self):
+        """The scp-like form (`user@host:path`) carries no `://`, so it needs its own redaction."""
+        for url in (f"{self.SECRET}@github.com:mountainjusticelaw-spec/WeaverSkills.git",
+                    f"x-access-token:{self.SECRET}@github.com:someone-else/WeaverSkills.git"):
+            with self.subTest(url=url):
+                run_git(self.repo, "remote", "set-url", "origin", url)
+                with mock.patch.object(ex, "CANONICAL_REMOTE", REAL_CANONICAL_REMOTE):
+                    with self.assertRaises(ex.ExportError) as caught:
+                        self.install()
+                self.assertNotIn(self.SECRET, str(caught.exception))
+                self.assertIn("not this repository's GitHub remote", str(caught.exception))
+        self.assertFalse(self.host.exists())
+
+    def test_an_scp_style_token_added_by_insteadof_is_never_printed(self):
+        run_git(self.repo, "remote", "set-url", "origin", "https://github.com/mountainjusticelaw-spec/WeaverSkills.git")
+        run_git(self.repo, "config", f"url.{self.SECRET}@github.com:.insteadOf", "https://github.com/")
+        self.assertIn(self.SECRET, run_git(self.repo, "remote", "get-url", "origin"),
+                      "this git no longer expands insteadOf on get-url; the test no longer reproduces the leak")
+        with mock.patch.object(ex, "CANONICAL_REMOTE", REAL_CANONICAL_REMOTE):
+            with self.assertRaises(ex.ExportError) as caught:
+                self.install()
+        self.assertNotIn(self.SECRET, str(caught.exception))
+        self.assertFalse(self.host.exists())
+
     def test_git_output_in_a_failed_fetch_is_redacted(self):
         real_run = subprocess.run
 
@@ -1050,6 +1074,17 @@ class GitProvenanceTests(unittest.TestCase):
                          "fatal: 'https://***@github.com/a' and 'ssh://***@github.com/b'")
         for clean in ("https://github.com/a/b.git", "git@github.com:a/b.git", "/srv/mirror/b.git", ""):
             self.assertEqual(ex.redact_userinfo(clean), clean)
+
+    def test_redact_userinfo_covers_scp_style_urls(self):
+        self.assertEqual(ex.redact_userinfo("tok@github.com:a/b.git"), "***@github.com:a/b.git")
+        self.assertEqual(ex.redact_userinfo("x-access-token:tok@github.com:a/b.git"), "***@github.com:a/b.git")
+        self.assertEqual(ex.redact_userinfo("origin is 'tok@github.com:a/b.git', not 'git@github.com:c/d.git'"),
+                         "origin is '***@github.com:a/b.git', not 'git@github.com:c/d.git'")
+        self.assertEqual(ex.redact_userinfo("fatal: unable to access 'https://u:tok@github.com/a/': 403"),
+                         "fatal: unable to access 'https://***@github.com/a/': 403")
+        once = ex.redact_userinfo("see https://u:tok@github.com/a and tok@github.com:a/b.git")
+        self.assertNotIn("tok", once)
+        self.assertEqual(ex.redact_userinfo(once), once)  # redacting twice changes nothing
 
     def test_canonical_remote_pattern(self):
         for url in ("https://github.com/mountainjusticelaw-spec/WeaverSkills.git",

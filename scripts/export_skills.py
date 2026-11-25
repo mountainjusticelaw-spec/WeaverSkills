@@ -113,7 +113,12 @@ CANONICAL_REMOTE = re.compile(
 FETCH_TIMEOUT_SECONDS = 60
 # `user:token@` in a URL. git applies url.<base>.insteadOf when it reports a remote, so a clean `origin` can come back
 # with an access token in it (checkouts made from a tokened URL are common); nothing printed may carry one.
-URL_USERINFO = re.compile(r"(?<=://)[^/@\s]+@")
+# Two shapes: after `://`, and the scp-like `user@host:path`, which has no `://`. The bare `git@` of the scp-like
+# form carries no secret and stays readable, so a message can still say which remote it means.
+URL_USERINFO = re.compile(
+    r"(?<=://)[^/@\s]+@"
+    r"|(?<![^\s'\"(<=])(?!git@)[^\s/@'\"]+@(?=[\w.-]+:)"
+)
 
 
 class ExportError(Exception):
@@ -344,7 +349,8 @@ def approved_installs(text: str) -> list[Approval]:
 
 
 def redact_userinfo(text: str) -> str:
-    """Replace the `user:token@` part of every URL in `text`, so a message cannot leak a token."""
+    """Replace the `user:token@` part of every URL in `text` (both `scheme://user@host` and `user@host:path`), so a
+    message cannot leak a token. Applying it twice gives the same text."""
     return URL_USERINFO.sub("***@", text)
 
 
