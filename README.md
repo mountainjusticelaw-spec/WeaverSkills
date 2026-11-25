@@ -65,8 +65,9 @@ python3 scripts/export_skills.py --out ~/skill-staging --skill systematic-debugg
 ```
 
 Staging is a local copy. Installing into a consuming project is Tier 2 and needs the owner's approval;
-the tool refuses `.claude/skills` and `.agents/skills` unless `--approved-install` is passed. Details,
-host behavior, and the confirmation steps are in [skills/LOADING.md](skills/LOADING.md).
+the tool refuses host skills folders (`.claude/skills`, `.agents/skills`, `/etc/codex/skills`) unless
+`--approved-install` is passed, and then accepts only individual `--skill` selections from a clean
+checkout. Details, host behavior, and the confirmation steps are in [skills/LOADING.md](skills/LOADING.md).
 
 ## Start a new skill
 

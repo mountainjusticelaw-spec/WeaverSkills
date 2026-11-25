@@ -34,7 +34,7 @@ Everything below is Tier 2 or changes the substance of your own skills, so I did
 | Check | Result | Label |
 |---|---|---|
 | `python3 scripts/validate.py` on this branch | OK | Verified |
-| `python3 -m unittest discover -s scripts -p "test_*.py"` | 99 tests OK (70 existing, 29 new for the exporter) | Verified |
+| `python3 -m unittest discover -s scripts -p "test_*.py"` | 116 tests OK (70 existing, 46 new for the exporter) | Verified |
 | Flat export of the whole catalog to a scratch folder | 38 of 38 exported, matching `catalog.json` | Verified |
 | Imported Python app (`georgia-criminal-defense-elite`) tests, in an isolated venv | 63 passed | Verified |
 | Imported civil strategist structural check | OK: 19 ledger rows, 27 eval cases, 50 deadline cases, 12 source files | Verified |
@@ -49,7 +49,7 @@ Severity: High (blocks the goal), Medium (should be fixed or decided soon), Low 
 
 | ID | Sev | Finding | Label | Status |
 |---|---|---|---|---|
-| F1 | High | No way to install from the category layout; hosts find only flat folders ([LOADING.md](../../../skills/LOADING.md) records that the category layer is not discovered) | Verified | Fixed: `scripts/export_skills.py`, 29 tests, README and LOADING docs, CI export check |
+| F1 | High | No way to install from the category layout; hosts find only flat folders ([LOADING.md](../../../skills/LOADING.md) records that the category layer is not discovered) | Verified | Fixed: `scripts/export_skills.py`, 46 tests, README and LOADING docs, CI export check |
 | F2 | Medium | CI did not run the imported app's 63 tests or the civil strategist validator, so a regression there would go unseen | Verified | Fixed: new `imported` job |
 | F3 | High | 32 of 38 skills are structurally checked only. The six evaluated skills rest on single runs dated 2026-11-04 on Cursor with Grok 4.7, judge recorded as independent. Pilots show 0 of 9 automatic-mode activations for the process skills; explicit invocation changed the process. No Georgia legal skill is evaluated | Verified | Open: D4 |
 | F4 | Medium | No root LICENSE. The plugin library carries `postiz` (AGPL-3.0) and `microsoft-docs` (CC-BY-4.0) copies; decision 0008 records no obligation analysis | Verified | Open: D3 |
@@ -135,8 +135,8 @@ Totals: 6 Ready, 6 Wait, 3 Decide, 23 Usable (38 in all); none fails a structura
 
 | File | Change |
 |---|---|
-| `scripts/export_skills.py` (new) | Flat export with checks: name equals folder and catalog entry, no symlinks, never overwrites, refuses `.claude/skills` and `.agents/skills` without `--approved-install`, writes a marker with version, status and source revision, `--replace` touches only marked folders |
-| `scripts/test_export_skills.py` (new) | 29 tests, including a synthetic repo and the real catalog |
+| `scripts/export_skills.py` (new) | Flat export with checks: name equals folder and catalog entry, no symlinks, never overwrites, refuses host skills folders (`.claude/skills`, `.agents/skills`, `/etc/codex/skills`) without `--approved-install` and then accepts only individual `--skill` picks from a clean checkout, writes a marker with version, status, source revision and whether the source tree was dirty, notes when code outside `evals/` refers to it, `--replace` touches only marked folders |
+| `scripts/test_export_skills.py` (new) | 46 tests, including a synthetic repo, a temporary git repo for the provenance checks, and the real catalog |
 | `.github/workflows/validate.yml` | Flat-export check in the `validate` job; new `imported` job; concurrency group; timeouts on every job |
 | `.github/dependabot.yml` (new) | Monthly updates for Actions and the three `requirements` locations |
 | `.github/pull_request_template.md` (new) | What changed, why, checks run, Tier 2 actions, limitations |

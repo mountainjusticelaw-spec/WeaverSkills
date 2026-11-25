@@ -12,10 +12,13 @@ import contextlib
 import io
 import json
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import export_skills as ex  # noqa: E402
@@ -83,6 +86,15 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(marker["version"], "0.1.0")
         self.assertEqual(marker["status"], "structurally-checked")
         self.assertFalse(marker["evals_included"])
+        self.assertIn("source_tree_dirty", marker)
+
+    def test_marker_without_git_says_unknown(self):
+        # A checkout that is not a git repository must not claim a revision or a clean tree.
+        with mock.patch.dict(os.environ, {"GIT_CEILING_DIRECTORIES": str(self.out.parent)}):
+            self.run_export(["alpha"])
+        marker = json.loads((self.out / "alpha" / ex.MARKER).read_text(encoding="utf-8"))
+        self.assertIsNone(marker["source_repo_revision"])
+        self.assertIsNone(marker["source_tree_dirty"])
 
     def test_include_evals(self):
         self.run_export(["alpha"], include_evals=True)
@@ -165,10 +177,50 @@ class ExportTests(unittest.TestCase):
         ex.export(self.repo, out, [self.by_name["alpha"]], approved_install=True)
         self.assertTrue((out / "alpha" / "SKILL.md").is_file())
 
+    def test_documented_host_folders_are_recognized(self):
+        # Project folders, the user-wide ~/.claude/skills and $HOME/.agents/skills (all matched by
+        # their last two parts), and Codex's admin folder (a fixed path), per skills/LOADING.md.
+        for path in ("/home/u/.claude/skills", "/home/u/proj/.agents/skills", "/etc/codex/skills"):
+            with self.subTest(path=path):
+                self.assertTrue(ex.is_host_dir(Path(path)))
+        self.assertFalse(ex.is_host_dir(Path("/home/u/skill-staging")))
+
+    def test_codex_admin_folder_needs_approval(self):
+        # dry_run so that a regression of the guard cannot write into /etc.
+        with self.assertRaisesRegex(ex.ExportError, "Tier 2"):
+            ex.export(self.repo, Path("/etc/codex/skills"), [self.by_name["alpha"]], dry_run=True)
+
     def test_out_inside_repository_refused(self):
         with self.assertRaisesRegex(ex.ExportError, "outside the repository"):
             ex.export(self.repo, self.repo / "dist", [self.by_name["alpha"]])
         self.assertFalse((self.repo / "dist").exists())
+
+    # -- code that refers to evals/ -----------------------------------------
+    def test_note_when_code_outside_evals_refers_to_evals(self):
+        package = self.repo / "skills" / "legal" / "alpha"
+        write(package / "tests" / "test_it.py", 'FIX = PACKAGE / "evals" / "fixtures"\n')
+        buffer = io.StringIO()
+        with contextlib.redirect_stderr(buffer):
+            ex.export(self.repo, self.out, [self.by_name["alpha"]])
+        self.assertIn("alpha: 1 code file(s) outside evals/ refer to evals/", buffer.getvalue())
+        self.assertIn("tests/test_it.py", buffer.getvalue())
+        self.assertIn("--include-evals", buffer.getvalue())
+
+    def test_no_note_when_evals_are_included(self):
+        package = self.repo / "skills" / "legal" / "alpha"
+        write(package / "tests" / "test_it.py", 'FIX = PACKAGE / "evals" / "fixtures"\n')
+        buffer = io.StringIO()
+        with contextlib.redirect_stderr(buffer):
+            ex.export(self.repo, self.out, [self.by_name["alpha"]], include_evals=True)
+        self.assertNotIn("refer to evals/", buffer.getvalue())
+
+    def test_documentation_and_lookalikes_do_not_trigger_the_note(self):
+        package = self.repo / "skills" / "legal" / "alpha"
+        write(package / "references" / "notes.md", "See evals/results.md for the run.\n")
+        write(package / "scripts" / "run.py", "import promptfoo_evals\nURL = 'https://x/promptfoo-evals/run'\n")
+        self.assertEqual(ex.code_referring_to_evals(package), [])
+        write(package / "scripts" / "load.py", "path = 'evals/fixtures/a.pdf'\n")
+        self.assertEqual(ex.code_referring_to_evals(package), ["scripts/load.py"])
 
     # -- package checks -----------------------------------------------------
     def test_frontmatter_name_mismatch_refused(self):
@@ -228,6 +280,108 @@ class ExportTests(unittest.TestCase):
         code, _, err = self.cli("--out", str(self.out), "--skill", "missing")
         self.assertEqual(code, 1)
         self.assertIn("unknown skill", err)
+
+    def test_cli_bulk_selection_into_host_folder_refused_even_when_approved(self):
+        host = Path(self._tmp.name).resolve() / "project" / ".claude" / "skills"
+        for selection in (["--category", "legal"], ["--all"]):
+            for approval in ([], ["--approved-install"]):
+                with self.subTest(selection=selection, approval=approval):
+                    code, _, err = self.cli("--out", str(host), *selection, *approval)
+                    self.assertEqual(code, 1)
+                    self.assertIn("one at a time", err)
+                    self.assertFalse(host.exists())
+
+    def test_cli_individual_install_into_host_folder_when_approved(self):
+        host = Path(self._tmp.name).resolve() / "project" / ".agents" / "skills"
+        code, _, err = self.cli("--out", str(host), "--skill", "alpha", "--skill", "beta", "--approved-install")
+        self.assertEqual(code, 0, err)
+        self.assertTrue((host / "alpha" / "SKILL.md").is_file())
+        self.assertTrue((host / "beta" / "SKILL.md").is_file())
+
+    def test_cli_bulk_selection_is_fine_for_staging(self):
+        code, _, err = self.cli("--out", str(self.out), "--all")
+        self.assertEqual(code, 0, err)
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), ["alpha", "beta", "gamma"])
+
+
+def run_git(root: Path, *args: str) -> str:
+    env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+    done = subprocess.run(
+        ["git", "-C", str(root), "-c", "user.name=test", "-c", "user.email=test@example.com",
+         "-c", "commit.gpgsign=false", *args],
+        capture_output=True, text=True, check=True, env=env,
+    )
+    return done.stdout.strip()
+
+
+@unittest.skipUnless(shutil.which("git"), "git is not available")
+class GitProvenanceTests(unittest.TestCase):
+    """The marker records the source revision and whether the tree matched it."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        base = Path(self._tmp.name).resolve()
+        self.repo = base / "repo"
+        self.out = base / "staging"
+        self.host = base / "project" / ".claude" / "skills"
+        self.entries = make_repo(self.repo)
+        self.by_name = {e["name"]: e for e in self.entries}
+        run_git(self.repo, "init", "-q")
+        run_git(self.repo, "add", "-A")
+        run_git(self.repo, "commit", "-q", "-m", "initial")
+        self.head = run_git(self.repo, "rev-parse", "HEAD")
+
+    def export(self, out: Path, names=("alpha",), **kwargs):
+        with contextlib.redirect_stderr(io.StringIO()):
+            ex.export(self.repo, out, [self.by_name[n] for n in names], **kwargs)
+
+    def marker(self, name="alpha") -> dict:
+        return json.loads((self.out / name / ex.MARKER).read_text(encoding="utf-8"))
+
+    def test_clean_tree_records_revision_and_clean(self):
+        self.export(self.out)
+        self.assertEqual(self.marker()["source_repo_revision"], self.head)
+        self.assertIs(self.marker()["source_tree_dirty"], False)
+
+    def test_modified_file_is_recorded_as_dirty(self):
+        write(self.repo / "skills" / "legal" / "alpha" / "references" / "notes.md", "edited\n")
+        self.export(self.out)
+        self.assertEqual(self.marker()["source_repo_revision"], self.head)
+        self.assertIs(self.marker()["source_tree_dirty"], True)
+
+    def test_untracked_file_is_recorded_as_dirty(self):
+        write(self.repo / "skills" / "legal" / "alpha" / "references" / "new.md")
+        self.export(self.out)
+        self.assertIs(self.marker()["source_tree_dirty"], True)
+
+    def test_change_to_another_skill_does_not_make_this_one_dirty(self):
+        write(self.repo / "skills" / "web" / "gamma" / "references" / "notes.md", "edited\n")
+        self.export(self.out)
+        self.assertIs(self.marker()["source_tree_dirty"], False)
+
+    def test_catalog_change_is_recorded_as_dirty(self):
+        catalog = self.repo / "catalog.json"
+        catalog.write_text(catalog.read_text(encoding="utf-8") + "\n ", encoding="utf-8")
+        self.export(self.out)
+        self.assertIs(self.marker()["source_tree_dirty"], True)
+
+    def test_dirty_source_cannot_be_installed(self):
+        write(self.repo / "skills" / "legal" / "alpha" / "references" / "notes.md", "edited\n")
+        with self.assertRaisesRegex(ex.ExportError, "uncommitted changes"):
+            self.export(self.host, approved_install=True)
+        self.assertFalse(self.host.exists())
+
+    def test_clean_source_can_be_installed(self):
+        self.export(self.host, approved_install=True)
+        marker = json.loads((self.host / "alpha" / ex.MARKER).read_text(encoding="utf-8"))
+        self.assertEqual(marker["source_repo_revision"], self.head)
+        self.assertIs(marker["source_tree_dirty"], False)
+
+    def test_dry_run_install_also_refuses_a_dirty_source(self):
+        write(self.repo / "skills" / "legal" / "alpha" / "references" / "notes.md", "edited\n")
+        with self.assertRaisesRegex(ex.ExportError, "uncommitted changes"):
+            self.export(self.host, approved_install=True, dry_run=True)
 
 
 class RealCatalogTests(unittest.TestCase):

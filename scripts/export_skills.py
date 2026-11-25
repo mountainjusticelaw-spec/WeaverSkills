@@ -10,13 +10,21 @@ Rules it enforces:
   * Skills are chosen one by one (`--skill`), by category, or with an explicit
     `--all`. There is no default selection.
   * Copying is not installing. Writing into a host discovery folder
-    (`.claude/skills`, `.agents/skills`) is an install into a consuming project,
-    which AUTHORIZATION.md lists as Tier 2, so it needs `--approved-install`.
+    (`.claude/skills`, `.agents/skills`, or Codex's `/etc/codex/skills`) is an
+    install into a consuming project, which AUTHORIZATION.md lists as Tier 2, so
+    it needs `--approved-install`. Even then it takes skills one at a time with
+    `--skill`; `--category` and `--all` are for staging folders only.
+  * An approved install also needs a clean source: if the selected packages or
+    `catalog.json` have uncommitted changes, the recorded revision would not
+    describe what was copied, so the run stops. Staging exports are allowed and
+    record the dirty state in the marker.
   * Nothing is overwritten. An existing `<out>/<name>` stops the run, except
     that `--replace` may refresh a folder this tool wrote earlier (it carries a
     `.weaverskills-export.json` marker).
   * The frontmatter name must equal the catalog name and the folder name, and a
     package containing symbolic links is refused.
+  * `evals/` is not copied unless `--include-evals`. When code outside `evals/`
+    refers to it (a test that loads a fixture, for example), the tool says so.
 
 Standard library only. Run `python3 scripts/export_skills.py --help`.
 """
@@ -33,7 +41,13 @@ from pathlib import Path
 
 MARKER = ".weaverskills-export.json"
 ALWAYS_SKIP = {"__pycache__", ".pytest_cache", ".git", ".DS_Store"}
+# Folders a host scans for skills, as documented in skills/LOADING.md. The first set matches by its
+# last two path parts, so it covers a project folder and the user-wide `~/.claude/skills` and
+# `$HOME/.agents/skills`. The second is a fixed absolute path (Codex admin skills).
 HOST_DIRS = {(".claude", "skills"), (".agents", "skills")}
+ADMIN_HOST_DIRS = (Path("/etc/codex/skills"),)
+CODE_SUFFIXES = {".py", ".sh", ".js", ".mjs", ".ts"}
+EVALS_PATH = re.compile(r"(?<![\w.-])evals(?:/|[\"'])")
 
 
 class ExportError(Exception):
@@ -102,18 +116,43 @@ def check_package(repo_root: Path, entry: dict) -> Path:
 
 
 def is_host_dir(out: Path) -> bool:
-    parts = out.resolve().parts
-    return len(parts) >= 2 and (parts[-2], parts[-1]) in HOST_DIRS
+    resolved = out.resolve()
+    parts = resolved.parts
+    if len(parts) >= 2 and (parts[-2], parts[-1]) in HOST_DIRS:
+        return True
+    return resolved in {admin.resolve() for admin in ADMIN_HOST_DIRS}
 
 
-def source_revision(repo_root: Path) -> str | None:
+def source_state(repo_root: Path, paths: list[str]) -> tuple[str | None, bool | None]:
+    """Return (HEAD revision, whether `catalog.json` or `paths` differ from it).
+
+    Both are None when the checkout is not a usable git repository, so the marker says
+    "unknown" rather than claiming a clean state it could not check.
+    """
+
+    def git(*args: str) -> str:
+        done = subprocess.run(["git", "-C", str(repo_root), *args], capture_output=True, text=True, check=True)
+        return done.stdout
+
     try:
-        result = subprocess.run(
-            ["git", "-C", str(repo_root), "rev-parse", "HEAD"], capture_output=True, text=True, check=True
-        )
+        revision = git("rev-parse", "HEAD").strip() or None
+        changed = git("status", "--porcelain", "--untracked-files=all", "--", "catalog.json", *paths)
     except (OSError, subprocess.CalledProcessError):
-        return None
-    return result.stdout.strip() or None
+        return None, None
+    return revision, bool(changed.strip())
+
+
+def code_referring_to_evals(package: Path) -> list[str]:
+    """Code files outside `evals/` that name an `evals/` path (tests loading fixtures, for example)."""
+    found: list[str] = []
+    for path in sorted(package.rglob("*")):
+        rel = path.relative_to(package)
+        if rel.parts[0] == "evals" or ALWAYS_SKIP & set(rel.parts):
+            continue
+        if path.suffix in CODE_SUFFIXES and path.is_file():
+            if EVALS_PATH.search(path.read_text(encoding="utf-8", errors="ignore")):
+                found.append(rel.as_posix())
+    return found
 
 
 def ignore_for(include_evals: bool, package: Path):
@@ -146,11 +185,28 @@ def export(
     if out.resolve().is_relative_to(repo_root.resolve()):
         raise ExportError("--out must be outside the repository checkout")
 
+    revision, dirty = source_state(repo_root, [entry["path"] for entry in entries])
+    if dirty and is_host_dir(out):
+        raise ExportError(
+            "the selected skills or catalog.json have uncommitted changes, so the recorded source revision "
+            "would not describe what is installed. Commit them first (staging exports are allowed and "
+            "record the dirty state)."
+        )
+
     selected = {entry["name"] for entry in entries}
     for entry in entries:
         missing = [s for s in entry.get("dependencies", {}).get("skills", []) if s not in selected]
         if missing:
             print(f"note: {entry['name']} lists skill dependencies not selected: {', '.join(missing)}", file=sys.stderr)
+        if not include_evals:
+            refs = code_referring_to_evals(packages[entry["name"]])
+            if refs:
+                print(
+                    f"note: {entry['name']}: {len(refs)} code file(s) outside evals/ refer to evals/ "
+                    f"(for example {refs[0]}); evals/ is not copied, so pass --include-evals if they must work "
+                    "in the copy",
+                    file=sys.stderr,
+                )
 
     targets = {name: out / name for name in packages}
     for name, target in targets.items():
@@ -163,7 +219,6 @@ def export(
                 advice = "it was not written by this tool, so --replace will not touch it"
             raise ExportError(f"{target} already exists; nothing was changed ({advice}).")
 
-    revision = source_revision(repo_root)
     done: list[str] = []
     for entry in entries:
         name = entry["name"]
@@ -183,6 +238,7 @@ def export(
             "version": entry.get("version"),
             "status": entry.get("status"),
             "source_repo_revision": revision,
+            "source_tree_dirty": dirty,
             "evals_included": include_evals,
         }
         (staging / MARKER).write_text(json.dumps(marker, indent=2) + "\n", encoding="utf-8")
@@ -207,11 +263,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--skill", action="append", default=[], metavar="NAME", help="skill to export (repeatable)")
     parser.add_argument("--category", action="append", default=[], metavar="NAME", help="export every skill in a category")
     parser.add_argument("--all", action="store_true", dest="everything", help="export every skill (rarely what you want)")
-    parser.add_argument("--include-evals", action="store_true", help="also copy each skill's evals/ folder")
+    parser.add_argument("--include-evals", action="store_true",
+                        help="also copy each skill's evals/ folder (tests and docs may refer to its fixtures)")
     parser.add_argument("--replace", action="store_true", help="refresh folders this tool wrote earlier")
     parser.add_argument("--dry-run", action="store_true", help="show what would be exported; write nothing")
     parser.add_argument("--approved-install", action="store_true",
-                        help="the owner approved installing into this host skills folder (Tier 2)")
+                        help="the owner approved installing into this host skills folder (Tier 2); "
+                             "takes --skill selections only and a clean source checkout")
     return parser
 
 
@@ -224,6 +282,11 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.out is None:
             raise ExportError("--out is required (or use --list)")
+        if (args.category or args.everything) and is_host_dir(args.out):
+            raise ExportError(
+                f"{args.out} is a host skills folder: install skills there one at a time with --skill. "
+                "--category and --all are for staging folders (foundation: select skills individually)."
+            )
         entries = select(catalog, args.skill, args.category, args.everything)
         for line in export(
             args.repo_root,
