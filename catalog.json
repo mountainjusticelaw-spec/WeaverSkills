@@ -2281,6 +2281,22 @@
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
       "updated": "2026-11-19"
+    },
+    {
+      "name": "skill-library",
+      "category": "operations",
+      "path": "skills/operations/skill-library",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "updated": "2026-11-17",
+      "evidence": [
+        "decisions/0008-consolidate-skill-repositories.md",
+        "imported/plugin-library/README.md"
+      ]
     }
   ]
 }

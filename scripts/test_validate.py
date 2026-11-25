@@ -492,6 +492,29 @@ class ValidatorTests(unittest.TestCase):
         (self.root / "NOTES.md").write_text(doc, encoding="utf-8")
         self.assertEqual(self.errors(), [])
 
+    def test_cold_library_links_are_exempt_but_other_imports_are_checked(self):
+        lib = self.root / "imported" / "plugin-library" / "library" / "demo-plugin" / "skills" / "demo"
+        lib.mkdir(parents=True)
+        (lib / "SKILL.md").write_text("See [shared](../../references/shared.md).\n", encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+        repo = self.root / "imported" / "repos" / "demo-repo"
+        repo.mkdir(parents=True)
+        (repo / "README.md").write_text("See [missing](docs/missing.md).\n", encoding="utf-8")
+        self.assert_error("imported/repos/demo-repo/README.md: broken link 'docs/missing.md'")
+
+    def test_cold_library_is_still_scanned_for_credentials(self):
+        lib = self.root / "imported" / "plugin-library" / "library" / "demo-plugin"
+        lib.mkdir(parents=True)
+        block = "-----BEGIN " + "PRIVATE KEY-----"
+        (lib / "notes.md").write_text(block + "\n", encoding="utf-8")
+        self.assert_error("possible Private key block")
+
+    def test_cold_library_skill_files_are_not_catalog_orphans(self):
+        lib = self.root / "imported" / "plugin-library" / "library" / "demo-plugin" / "skills" / "demo"
+        lib.mkdir(parents=True)
+        (lib / "SKILL.md").write_text(SKILL_MD, encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+
     def test_claude_md_import_must_resolve(self):
         (self.root / "CLAUDE.md").write_text("@foundation/FOUNDATION.md\n", encoding="utf-8")
         self.assert_error("broken link 'foundation/FOUNDATION.md'")

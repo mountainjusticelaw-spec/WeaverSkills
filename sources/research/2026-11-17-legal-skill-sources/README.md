@@ -60,17 +60,17 @@ Holdings and later treatment were not checked.
 
 **Open questions for the owner:**
 
-- Whether the office wants line-numbered pleading paper by default (B-060).
-- Whether to report the repaired defects upstream (B-063); that is an outward communication and needs approval.
+- Whether the office wants line-numbered pleading paper by default (B-077).
+- Whether to report the repaired defects upstream (B-080); that is an outward communication and needs approval.
 
-**Status:** structurally checked; not evaluated (B-061); not installed.
+**Status:** structurally checked; not evaluated (B-078); not installed.
 
 ## 3. CaseMark/skills — candidates only
 
 Inspected at `f6446270e398d005cf996c6953d02667d534b48a` (2026-11-05). Apache-2.0 for the whole repository.
 
 - **`skills/legal` (verified, counted):** 885 skills, median 5.8 KB. 535 mark unverified citations `[VERIFY]` and 5 mention case.dev. None is Georgia-specific. Duplication is heavy: 160 summary skills, 23 deposition variants, and two criminal-case summaries.
-- **Judgment:** do not import the folder. The shortlist for owner choice (B-062):
+- **Judgment:** do not import the folder. The shortlist for owner choice (B-079):
   - `body-camera-incident-summary`
   - `deposition-summary-page-line`
   - `deposition-impeachment-builder`

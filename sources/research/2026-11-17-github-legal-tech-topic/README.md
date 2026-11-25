@@ -28,7 +28,7 @@ The report's "updated" dates come from GitHub's repository `updated_at` field. T
 ## Other points to correct or carry forward
 
 - **Its picks 2 and 3 should drop.** CaseCite (license split, a hosted application to run, its citation check is a negative-wording scan) and DocuChat (dormant, macOS-only) were assessed separately the same day: neither is recommended for adoption now; both supply ideas worth reusing.
-- **codearranger/claude-legal** is listed as "watch, licence not asserted". Its `ga-court-docs` plugin was already imported under MIT (B-059, PR #21) and repaired; the report did not know that.
+- **codearranger/claude-legal** is listed as "watch, licence not asserted". Its `ga-court-docs` plugin was already imported under MIT (B-076, PR #21) and repaired; the report did not know that.
 - **lexifina/georgia-law** is the country of Georgia, as the report says. The US state is `lexifina/global-law` under `united-states/georgia` (B-064, B-065).
 - **ThomasMoreAI/legal-skills-open** and **shcherbak-ai/contextgem** were assessed earlier (rejected as a source; B-066 prototype).
 - **Licensing advice in the report is broadly right but loose:** AGPL obligations reach network use of a *modified* version, so unmodified self-hosting is fine; the report's "only if the firm modifies and distributes" understates the network clause.

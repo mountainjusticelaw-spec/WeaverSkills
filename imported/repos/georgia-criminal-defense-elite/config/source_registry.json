@@ -1,0 +1,75 @@
+{
+  "allowlist_hosts": [
+    "www.gasupreme.us",
+    "gasupreme.us",
+    "www.gaappeals.us",
+    "gaappeals.us",
+    "www.legis.ga.gov",
+    "legis.ga.gov",
+    "www.georgiacourts.gov",
+    "georgiacourts.gov",
+    "www.supremecourt.gov",
+    "supremecourt.gov",
+    "www.govinfo.gov",
+    "govinfo.gov"
+  ],
+  "sources": [
+    {
+      "source_key": "ga_supreme_portal",
+      "base_url": "https://www.gasupreme.us/",
+      "parser_version": "1",
+      "permitted_use": "public_index_discovery",
+      "rate_limit_per_min": 6,
+      "health_status": "untested",
+      "schedule_proposal": "daily_public_check",
+      "freshness_hours": 168,
+      "live": false,
+      "notes": "Locate opinions via official portal; do not invent API endpoints."
+    },
+    {
+      "source_key": "ga_court_of_appeals_portal",
+      "base_url": "https://www.gaappeals.us/",
+      "parser_version": "1",
+      "permitted_use": "public_index_discovery",
+      "rate_limit_per_min": 6,
+      "health_status": "untested",
+      "schedule_proposal": "daily_public_check",
+      "freshness_hours": 168,
+      "live": false
+    },
+    {
+      "source_key": "ga_legislature",
+      "base_url": "https://www.legis.ga.gov/",
+      "parser_version": "1",
+      "permitted_use": "enacted_law_discovery",
+      "rate_limit_per_min": 6,
+      "health_status": "untested",
+      "schedule_proposal": "daily_public_check",
+      "freshness_hours": 72,
+      "live": false,
+      "notes": "Separate proposed, signed, and effective law. Enactment ≠ immediate applicability."
+    },
+    {
+      "source_key": "us_supreme_court",
+      "base_url": "https://www.supremecourt.gov/",
+      "parser_version": "1",
+      "permitted_use": "public_opinions",
+      "rate_limit_per_min": 6,
+      "health_status": "untested",
+      "schedule_proposal": "daily_public_check",
+      "freshness_hours": 168,
+      "live": false
+    }
+  ],
+  "activation": {
+    "scheduler_status": "DISABLED",
+    "label_active_only_after": [
+      "owner_approves_schedule",
+      "hosting_destination_approved",
+      "provider_cost_approved",
+      "access_scope_approved",
+      "actual_run_persists_logs_and_output"
+    ],
+    "note": "A sleeping Cursor conversation is not durable infrastructure. Scheduled config ≠ running service."
+  }
+}

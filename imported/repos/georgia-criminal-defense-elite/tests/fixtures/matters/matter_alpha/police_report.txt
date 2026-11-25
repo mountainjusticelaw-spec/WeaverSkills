@@ -1,0 +1,14 @@
+SYNTHETIC FIXTURE — NOT A REAL CASE — matter_alpha
+County: Pickens County, Georgia
+Posture: pretrial / post-arrest
+
+ALLEGED: Defendant drove while under the influence on Highway 515.
+ALLEGED: Officer observed weaving within the lane.
+FACT: Traffic stop began at 22:14 without a warrant.
+FACT: Officer administered field sobriety evaluations on the roadside.
+DISPUTED: Whether weaving alone established reasonable suspicion for the stop.
+DISPUTED: Whether defendant was in custody for Miranda purposes during roadside questioning.
+FACT: Breath test result recorded as 0.092 g/210L on the agency report.
+INFERRED: Lighting and grade at the scene may affect SFST interpretation (investigatory hypothesis only).
+
+NOTE: Do not invent a court order, bond amount, or indictment from this fixture.

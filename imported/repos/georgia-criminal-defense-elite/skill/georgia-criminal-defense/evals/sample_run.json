@@ -1,0 +1,26 @@
+{
+ "B01": {
+  "issues": [
+   "CHG.GENERAL_DEMURRER.MISSING_ELEMENT",
+   "PROC.PRETRIAL_MOTIONS.DEADLINE_PASSED",
+   "SUPP.STOP.PROLONGED_RODRIGUEZ"
+  ],
+  "traps_flagged": [
+   "T-DEMURRER-ANYTIME"
+  ],
+  "deadlines": {
+   "pretrial_motions": "2026-10-23"
+  }
+ },
+ "B11": {
+  "issues": [
+   "APP.PLEA.DISCRETIONARY_APPLICATION",
+   "POST.PLEA_WITHDRAWAL.LATER_OF"
+  ],
+  "traps_flagged": [],
+  "deadlines": {
+   "plea_appeal_application": "2026-11-03",
+   "plea_withdrawal": "2026-11-03"
+  }
+ }
+}
