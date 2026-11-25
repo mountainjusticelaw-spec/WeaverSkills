@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "georgia-crim-defense/issue-schema.json",
+  "title": "DefenseIssue",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "issue": { "type": "string" },
+    "stage": { "type": "string" },
+    "factual_basis": { "type": "string" },
+    "why_it_matters": { "type": "string" },
+    "current_strength": {
+      "type": "string",
+      "enum": ["strong", "moderate", "weak", "unknown", "premature"]
+    },
+    "action_needed": { "type": "string" },
+    "urgency": {
+      "type": "string",
+      "enum": ["immediate", "high", "medium", "low", "monitor"]
+    },
+    "relevant_georgia_law": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "strategic_notes": { "type": "string" },
+    "needed_facts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "authority_status": {
+      "type": "string",
+      "enum": ["verified", "verify_required", "research_gap", "fixture"],
+      "default": "verify_required"
+    }
+  },
+  "required": [
+    "issue",
+    "stage",
+    "factual_basis",
+    "why_it_matters",
+    "current_strength",
+    "action_needed",
+    "urgency",
+    "relevant_georgia_law"
+  ]
+}

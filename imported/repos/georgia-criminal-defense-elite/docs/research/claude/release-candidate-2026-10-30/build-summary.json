@@ -1,0 +1,15 @@
+{
+ "generated": "2026-10-30T01:11:18-04:00",
+ "steps_exit_codes": {
+  "1_compileall": 0,
+  "2_unittest": 0,
+  "3_scenarios": 0,
+  "4_register_reconcile": 0,
+  "5_privilege_scan": 0,
+  "6_schema_validation": 0
+ },
+ "packaged": true,
+ "zip": "skill.zip (delivered out-of-band; binaries are not committed)",
+ "files": 120,
+ "banner": "RELEASE CANDIDATE \u2014 NOT CERTIFIED. Attorney approval and citator (Shepard's/KeyCite) review have NOT occurred. Every legal proposition requires attorney verification before use."
+}

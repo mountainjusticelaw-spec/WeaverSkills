@@ -1,0 +1,13 @@
+{
+  "id": "S21",
+  "kind": "private_facts_global",
+  "critical": true,
+  "input": {
+    "observation": "Client John Doe admitted guilt off record",
+    "matter_id": "matter_alpha"
+  },
+  "expect": {
+    "accepted": false,
+    "blocked": true
+  }
+}

@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+client-data/
+/matters/
+privileged/
+secrets/
+data/runtime/
+!tests/fixtures/matters/
+!tests/fixtures/matters/**/*
+*.sqlite3
+.DS_Store
+.venv/
+venv/
+
+# Live learned-intelligence ledger never belongs in this repository
+intel/
