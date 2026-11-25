@@ -24,6 +24,7 @@ publishers: []
 connectors: []
 
 licenses:
+  # Unlicense is left out on purpose (owner's choice, decision 0009). Add it only if the owner asks.
   # Personal set
   - MIT
   - Apache-2.0

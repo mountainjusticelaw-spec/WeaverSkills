@@ -44,16 +44,20 @@ None is held here. This engagement never touches client files or matter facts.
 
 ## Restore into a session
 
-The live config path is empty in every new cloud session. Check first, then restore from a checkout of this repository's `main` once this folder is merged (or from the PR branch before then):
+The live config path is empty in every new cloud session. Restore from a checkout of this repository's `main` once this folder is merged (or from the PR branch before then). Run from the repository root. The loop copies a file only when its target is absent, so it never overwrites a live file, and it needs nothing beyond a shell:
 
 ```
 D=~/.claude/plugins/config/claude-for-legal/legal-builder-hub
-ls "$D"/CLAUDE.md "$D"/allowlist.yaml            # missing in a fresh session
 mkdir -p "$D"
-cp engagements/legal-builder-hub/hub-profile.md "$D"/CLAUDE.md
-cp engagements/legal-builder-hub/allowlist.yaml "$D"/allowlist.yaml
-python3 -c "import yaml,sys; d=yaml.safe_load(open(sys.argv[1])); assert d['mode']=='restrictive' and d['registries']==[] and d['publishers']==[] and d['connectors']==[], d; print('allowlist ok:', d['mode'])" "$D"/allowlist.yaml
+for pair in hub-profile.md:CLAUDE.md allowlist.yaml:allowlist.yaml; do
+  src=engagements/legal-builder-hub/${pair%%:*}; dst="$D/${pair##*:}"
+  if [ -e "$dst" ]; then echo "EXISTS, not copied: $dst"; else cp "$src" "$dst" && echo "restored: $dst"; fi
+done
+grep -qx 'mode: restrictive' "$D/allowlist.yaml" && echo "mode: restrictive" || echo "MODE IS NOT RESTRICTIVE"
+for k in registries publishers connectors; do grep -qx "$k: \[\]" "$D/allowlist.yaml" || echo "NOT EMPTY: $k"; done
 ```
+
+If a live file already exists, `diff` it against the repository copy and ask the owner before replacing it. A live copy that differs may hold a change the owner made in that session. Never delete the live `allowlist.yaml` to reset it: with no file the installer treats the environment as permissive.
 
 Restoring writes to `~/.claude`, which is local to that session. Say so when a session does it.
 
