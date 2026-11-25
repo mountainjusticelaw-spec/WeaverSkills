@@ -2123,6 +2123,42 @@
       "updated": "2026-11-18"
     },
     {
+      "name": "ga-statute-authority-ledger",
+      "category": "legal",
+      "path": "skills/legal/ga-statute-authority-ledger",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10+ standard library (scripts/ledger_check.py)"
+        ],
+        "optional": [
+          "The firm's criminal-defense authority tooling, which reads the checker's export (imported/repos/georgia-criminal-defense-elite)"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-statute-authority-ledger/references/ledger-format.md",
+        "skills/legal/ga-statute-authority-ledger/ledger/sources.json",
+        "skills/legal/ga-statute-authority-ledger/tests/test_ledger_check.py"
+      ],
+      "limitations": [
+        "First slice only: 21 sections for the DUI and implied-consent chain and the arrest-to-trial chain; 10 of them are LEAD rows that cannot be cited",
+        "Nothing is VERIFIED: all 11 retrieved rows are mirror text (Georgia Commons) read through a connector, and the mirror's edition and currency claims were not checked against the State's files",
+        "Pinned excerpts, not whole sections, except where a row says full; editions differ by title and the later-act check is partial everywhere",
+        "2026 Acts reported to touch 10 sections were not read; whether the DUI and implied-consent sections changed in 2026 is unknown",
+        "Statute text only: no case law and no court rules",
+        "Not evaluated; evaluation cases are written, but no independent run is recorded (decision 0010)"
+      ],
+      "updated": "2026-11-25"
+    },
+    {
       "name": "ga-civil-litigation",
       "category": "legal",
       "path": "skills/legal/ga-civil-litigation",

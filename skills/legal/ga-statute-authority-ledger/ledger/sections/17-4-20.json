@@ -1,0 +1,93 @@
+{
+  "section": "17-4-20",
+  "citation": "O.C.G.A. § 17-4-20",
+  "title_as_reported": "Authorization of arrests with and without warrants generally; use of deadly force; adoption or promulgation of conflicting regulations, policies, ordinances, and resolutions; authority of nuclear power facility security officer",
+  "status": "CONFIRMED-CHECK",
+  "trust_tier": "candidate",
+  "source_tier": "mirror",
+  "source_url": "https://georgiacommons.org/code/17-4-20",
+  "official_page_url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t17-(v15)-pdf.pdf?sfvrsn=6c4dfdf8_0#page=11",
+  "source_file": "t17-(v15)-pdf.pdf",
+  "source_edition": "Volume V15, 2020 edition, 2025 supplement, pages 11 to 14",
+  "mirror_merge_action": "replaced",
+  "mirror_file_sha256_prefix": "9ed85bfde942",
+  "current_through": "2025 Regular Session",
+  "history_last_act": "Ga. L. 2025, p. 580, § 3/SB 99, effective July 1, 2025",
+  "later_acts": [],
+  "later_acts_check": "partial",
+  "in_force_as_of": null,
+  "retrieved_on": "2026-11-25",
+  "via": "Firecrawl connector (not direct; sandbox network policy blocks Georgia hosts)",
+  "modules": ["arrest"],
+  "revalidate_by": "2027-07-01",
+  "text_scope": "excerpts",
+  "notes": "Mirror-reported provenance, see 40-6-391 notes. Excerpts cover subsection (a) only, including the (a)(4) definition added by the 2025 amendment. Subsections (b) through (f) (deadly force, agency policy, training, nuclear facility security officers) were read but are not excerpted because the first slice does not rely on them. Cross-referenced by 17-6-1(b)(2)(B). This section is not among the 2026 acts found in the partial reading of the Legislative Counsel 2026 summary (which touched 17-4-40 and 17-4-41), but that list is incomplete.",
+  "excerpts": [
+    {
+      "pin": "(a)(1)",
+      "proposition": "An arrest for a crime may be made by a law enforcement officer under a warrant or without a warrant in the listed circumstances.",
+      "quote": "An arrest for a crime may be made by a law enforcement officer:",
+      "quote_sha256": "b17cec3a031079b5beade7d965f31e88ac65317a32ec451cdd2f908d49f2ab82"
+    },
+    {
+      "pin": "(a)(1)(B)",
+      "proposition": "Lead-in to the exclusive list of warrantless-arrest circumstances in (a)(1)(B)(i) through (vi).",
+      "quote": "Without a warrant if:",
+      "quote_sha256": "4a63f5828420fabe595ece01e18b6857b76cb1aeead03cf13525e195aff7a95a"
+    },
+    {
+      "pin": "(a)(1)(B)(i)",
+      "proposition": "Warrantless arrest ground: offense committed in the officer's presence or within the officer's immediate knowledge.",
+      "quote": "The offense is committed in such officer’s presence or within such officer’s immediate knowledge;",
+      "quote_sha256": "d8a0278f3a8908b7aae602b0ce8a070e37357500eb43801cd98f78765dd0d441"
+    },
+    {
+      "pin": "(a)(1)(B)(ii)",
+      "proposition": "Warrantless arrest ground: the offender is endeavoring to escape.",
+      "quote": "The offender is endeavoring to escape;",
+      "quote_sha256": "ae5d16985feab77d7b36ae52b9f127774b1c970cb5deaf56ad02284ba373b6b5"
+    },
+    {
+      "pin": "(a)(1)(B)(iii)",
+      "proposition": "Warrantless arrest ground: probable cause to believe an act of family violence (19-13-1) has been committed.",
+      "quote": "The officer has probable cause to believe that an act of family violence, as defined in Code Section 19-13-1, has been committed;",
+      "quote_sha256": "0c845e528d38c579cd53a0ef630be936fcc155725c1a608f15ad79e6cb35255c"
+    },
+    {
+      "pin": "(a)(1)(B)(vi)",
+      "proposition": "Warrantless arrest residual ground: likely failure of justice for want of a judicial officer to issue a warrant.",
+      "quote": "For other cause there is likely to be failure of justice for want of a judicial officer to issue a warrant.",
+      "quote_sha256": "86faf54cb16bdf0f42e28f007451fbcd653944e9ecee91a2b86de164d8aeeb68"
+    },
+    {
+      "pin": "(a)(2)",
+      "proposition": "Out-of-jurisdiction warrantless arrest is permitted only in the listed circumstances, and subject to other law on jurisdictional duties and limitations.",
+      "quote": "Except where otherwise provided by law with respect to a law enforcement officer’s jurisdictional duties and limitations, a law enforcement officer may make an arrest for an offense outside of the jurisdiction of the law enforcement agency by which he or she is employed without a warrant:",
+      "quote_sha256": "f8a21af881b9796f945ab6905bf21d699366bae3edccb96e72ebb9d7c35869fb"
+    },
+    {
+      "pin": "(a)(2)(A)",
+      "proposition": "Out-of-jurisdiction ground: offense committed in the officer's presence or within the officer's immediate knowledge.",
+      "quote": "If the offense is committed in such officer’s presence or within such officer’s immediate knowledge;",
+      "quote_sha256": "cb19a1bc360150aeb3a11b9a965092f7517a1bf3a358be5ae7552f0ec0049379"
+    },
+    {
+      "pin": "(a)(2)(B)",
+      "proposition": "Out-of-jurisdiction ground: immediate pursuit of an offender for an offense committed within the officer's own agency's jurisdiction.",
+      "quote": "When in immediate pursuit of an offender for an offense committed within the jurisdiction of the law enforcement agency that employs such law enforcement officer; or",
+      "quote_sha256": "0f68199fb618c1d34daa2138006991f5022efafa4206217a0f0db9485d5c5eec"
+    },
+    {
+      "pin": "(a)(2)(C)",
+      "proposition": "Out-of-jurisdiction ground: aiding or assisting another officer in that other officer's agency's jurisdiction.",
+      "quote": "While aiding or assisting another law enforcement officer in the jurisdiction of the law enforcement agency employing such other law enforcement officer.",
+      "quote_sha256": "251938ed5d3befd1706fa565897e78ec89c6394f50b1a9efecd0787e34ab7717"
+    },
+    {
+      "pin": "(a)(4)",
+      "proposition": "In subsection (a), 'law enforcement officer' has the meaning in 16-1-3 (paragraph added by the 2025 amendment, effective July 1, 2025).",
+      "quote": "As used in this subsection, the term “law enforcement officer” shall have the same meaning as set forth in Code Section 16-1-3.",
+      "quote_sha256": "9b14cf06a8652920de281936df889fcd8929f077005d4ce4fec8a9872f57dcaf"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "section": "40-6-392",
+  "citation": "O.C.G.A. § 40-6-392",
+  "title_as_reported": "Chemical tests for alcohol or drugs",
+  "status": "CONFIRMED-CHECK",
+  "trust_tier": "candidate",
+  "source_tier": "mirror",
+  "source_url": "https://georgiacommons.org/code/40-6-392",
+  "official_page_url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t40-ch6-16-(v29)-2018-pdf.pdf?sfvrsn=97c394d6_0#page=370",
+  "source_file": "t40-ch6-16-(v29)-2018-pdf.pdf",
+  "source_edition": "Volume V29, 2018 edition, pages 370 to 375",
+  "mirror_merge_action": "annotated",
+  "mirror_file_sha256_prefix": "82c1b132c971",
+  "current_through": "2025 Regular Session",
+  "history_last_act": "Ga. L. 2011, p. 705, § 6-3/HB 214",
+  "later_acts": [],
+  "later_acts_check": "partial",
+  "in_force_as_of": null,
+  "retrieved_on": "2026-11-25",
+  "via": "Firecrawl connector (not direct; sandbox network policy blocks Georgia hosts)",
+  "modules": ["dui", "evidence"],
+  "revalidate_by": "2027-07-01",
+  "text_scope": "excerpts",
+  "notes": "Mirror-reported provenance, see 40-6-391 notes. Subsection (f) and 40-5-67.1(j) carry the same inspection-certificate language and cross-refer to each other.",
+  "excerpts": [
+    {
+      "pin": "(a)",
+      "proposition": "In a trial arising from a 40-6-391 violation, evidence of alcohol or drug amount from chemical analysis of blood, urine, breath, or other bodily substance is admissible; the listed provisions apply when a chemical test is made.",
+      "quote": "Upon the trial of any civil or criminal action or proceeding arising out of acts alleged to have been committed by any person in violation of Code Section 40-6-391, evidence of the amount of alcohol or drug in a person’s blood, urine, breath, or other bodily substance at the alleged time, as determined by a chemical analysis of the person’s blood, urine, breath, or other bodily substance shall be admissible.",
+      "quote_sha256": "8db6e42ff41f7f3418bb8ca04f9cae5f4edb04c1af7392bf37ff33a7a654af87"
+    },
+    {
+      "pin": "(a)(1)(A)",
+      "proposition": "Validity foundation: approved methods, machine operated with all components attached and in good working order, and an operator holding a valid Division of Forensic Sciences permit.",
+      "quote": "Chemical analysis of the person’s blood, urine, breath, or other bodily substance, to be considered valid under this Code section, shall have been performed according to methods approved by the Division of Forensic Sciences of the Georgia Bureau of Investigation on a machine which was operated with all its electronic and operating components prescribed by its manufacturer properly attached and in good working order and by an individual possessing a valid permit issued by the Division of Forensic Sciences for this purpose.",
+      "quote_sha256": "d989667096187f38c1f018bf12056ebc8fb24c3609ff59b44e4f60ed5973543c"
+    },
+    {
+      "pin": "(a)(1)(B)",
+      "proposition": "Two sequential breath samples must be requested when the State selects breath testing (arrests on or after 1995-01-01); readings differing by more than 0.020 grams bar admission in the case-in-chief; the lower result controls for accusation, indictment, and administrative license suspension.",
+      "quote": "In all cases where the arrest is made on or after January 1, 1995, and the state selects breath testing, two sequential breath samples shall be requested for the testing of alcohol concentration. For either or both of these sequential samples to be admissible in the state’s or plaintiff’s case-in-chief, the readings shall not differ from each other by an alcohol concentration of greater than 0.020 grams and the lower of the two results shall be determinative for accusation and indictment purposes and administrative license suspension purposes.",
+      "quote_sha256": "61e9c821dc827ecd5843b438d6ed39affa596b1816f9b220f7fea04bc483fd5a"
+    },
+    {
+      "pin": "(a)(3)",
+      "proposition": "The person tested may obtain an additional test from a qualified person of their own choosing; justifiable failure to obtain it does not preclude admission of the State's test.",
+      "quote": "The person tested may have a physician or a qualified technician, chemist, registered nurse, or other qualified person of his own choosing administer a chemical test or tests in addition to any administered at the direction of a law enforcement officer. The justifiable failure or inability to obtain an additional test shall not preclude the admission of evidence relating to the test or tests taken at the direction of a law enforcement officer;",
+      "quote_sha256": "e9e1d6f8cf812931598381e25d8c9ecb315f0abdae31bc836f4863cbd810616a"
+    },
+    {
+      "pin": "(a)(4)",
+      "proposition": "On request, full information on the test is made available to the person or their attorney; the arresting officer must advise the person of the right to a chemical test at arrest.",
+      "quote": "Upon the request of the person who shall submit to a chemical test or tests at the request of a law enforcement officer, full information concerning the test or tests shall be made available to him or his attorney. The arresting officer at the time of arrest shall advise the person arrested of his rights to a chemical test or tests according to this Code section.",
+      "quote_sha256": "b413d7e090d297dcb19568a86c1051bf1433115a9b9b21a8b9c600f7b205e766"
+    },
+    {
+      "pin": "(b)(1)",
+      "proposition": "Inference: at 0.05 grams or less the trier of fact may infer the person was not under the influence of alcohol under 40-6-391(a)(1) and (a)(4).",
+      "quote": "If there was at that time an alcohol concentration of 0.05 grams or less, the trier of fact in its discretion may infer therefrom that the person was not under the influence of alcohol, as prohibited by paragraphs (1) and (4) of subsection (a) of Code Section 40-6-391",
+      "quote_sha256": "6cc500067476947af05c5a201ff1d266250e9019c0dba623b39ef14790881555"
+    },
+    {
+      "pin": "(c)(1)",
+      "proposition": "Per se: an alcohol concentration of 0.08 or more in blood, breath, or urine at the time or within three hours after driving establishes a violation of 40-6-391(a)(5).",
+      "quote": "In any civil or criminal action or proceeding arising out of acts alleged to have been committed in violation of paragraph (5) of subsection (a) of Code Section 40-6-391, if there was at that time or within three hours after driving or being in actual physical control of a moving vehicle from alcohol consumed before such driving or being in actual physical control ended an alcohol concentration of 0.08 or more grams in the person’s blood, breath, or urine, the person shall be in violation of paragraph (5) of subsection (a) of Code Section 40-6-391.",
+      "quote_sha256": "45a3511c5954fae1ac377d89150cacedf8695dae64625d5116b514a30a39ced1"
+    },
+    {
+      "pin": "(d)",
+      "proposition": "In a criminal trial, the defendant's refusal to permit chemical analysis at arrest is admissible against them.",
+      "quote": "In any criminal trial, the refusal of the defendant to permit a chemical analysis to be made of his blood, breath, urine, or other bodily substance at the time of his arrest shall be admissible in evidence against him.",
+      "quote_sha256": "d846bf8a733d3d70eb3cc3759c067894184473af4f03a89c1c7b57674c0c7ee5"
+    }
+  ]
+}

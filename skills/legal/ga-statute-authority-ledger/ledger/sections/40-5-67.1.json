@@ -1,0 +1,81 @@
+{
+  "section": "40-5-67.1",
+  "citation": "O.C.G.A. § 40-5-67.1",
+  "title_as_reported": "Chemical tests; implied consent notices; rights of motorists; test results; refusal to submit; suspension or disqualification; administrative license suspension hearing and review; inspection and certification of breath-testing instruments",
+  "status": "CONFIRMED-CHECK",
+  "trust_tier": "candidate",
+  "source_tier": "mirror",
+  "source_url": "https://georgiacommons.org/code/40-5-67.1",
+  "official_page_url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t40-ch1-5-(v28a)-2024-pdf.pdf?sfvrsn=636595ac_0#page=656",
+  "source_file": "t40-ch1-5-(v28a)-2024-pdf.pdf",
+  "source_edition": "Volume V28A, 2024 edition, pages 656 to 665",
+  "mirror_merge_action": "annotated",
+  "mirror_file_sha256_prefix": "991cd8c9db96",
+  "current_through": "2025 Regular Session",
+  "history_last_act": "Ga. L. 2024, p. 1052, § 4(53)/SB 448, effective July 1, 2024",
+  "later_acts": [],
+  "later_acts_check": "partial",
+  "in_force_as_of": null,
+  "retrieved_on": "2026-11-25",
+  "via": "Firecrawl connector (not direct; sandbox network policy blocks Georgia hosts)",
+  "modules": ["dui", "als"],
+  "revalidate_by": "2027-07-01",
+  "text_scope": "excerpts",
+  "notes": "Mirror-reported provenance, see 40-6-391 notes. Subsection (j) refers to 'subparagraph (g)(2)(F)' but the retrieved text of (g)(2) lists subparagraphs (A) through (D) only; read the official page before relying on that cross-reference. The ALS hearing request deadline lives in (g)(1) (30 days; the firm's deadline skill computes it).",
+  "excerpts": [
+    {
+      "pin": "(b)(2)",
+      "proposition": "Implied consent notice the arresting officer reads to a suspect age 21 or over (alcohol-concentration threshold 0.08).",
+      "quote": "The State of Georgia has conditioned your privilege to drive upon the highways of this state upon your submission to state administered chemical tests of your blood, breath, urine, or other bodily substances for the purpose of determining if you are under the influence of alcohol or drugs. If you refuse this testing, your Georgia driver’s license or privilege to drive on the highways of this state will be suspended for a minimum period of one year. Your refusal to submit to blood or urine testing may be offered into evidence against you at trial. If you submit to testing and the results indicate an alcohol concentration of 0.08 grams or more, your Georgia driver’s license or privilege to drive on the highways of this state may be suspended for a minimum period of one year. After first submitting to the requested state tests, you are entitled to additional chemical tests of your blood, breath, urine, or other bodily substances at your own expense and from qualified personnel of your own choosing. Will you submit to the state administered chemical tests of your (designate which test)?",
+      "quote_sha256": "fd9de4a5bcb481f1d3c67c6c88b87357d643dc9b66f9324726e16d31e795ead8"
+    },
+    {
+      "pin": "(b) closing paragraph",
+      "proposition": "A person advised with the statutory notice is deemed properly advised; the notice must be read in its entirety but need not be read exactly if its substance is unchanged.",
+      "quote": "Such notice shall be read in its entirety but need not be read exactly so long as the substance of the notice remains unchanged.",
+      "quote_sha256": "e911547bce756bf5a32831c0c1b8734ad8235724ec67df8c28e4cc093cd31cbd"
+    },
+    {
+      "pin": "(d)",
+      "proposition": "On a reported refusal, the department suspends the license for one year (or disqualifies a CMV operator and suspends), subject to review.",
+      "quote": "the department shall suspend the person’s driver’s license, permit, or nonresident operating privilege for a period of one year or if the person was operating or in actual physical control of a commercial motor vehicle, the department shall disqualify the person from operating a commercial motor vehicle and shall suspend the person’s driver’s license, permit, or nonresident operating privilege, subject to review as provided for in this chapter.",
+      "quote_sha256": "cf740aad8d3b85b75725a8a3396e480b1faff18451f29bb66cc4c61e35ce6004"
+    },
+    {
+      "pin": "(f)(1) sentence 1",
+      "proposition": "The officer personally serves the notice of intention to suspend at the time of refusal or at the time a test indicates suspension is required.",
+      "quote": "The law enforcement officer, acting on behalf of the department, shall personally serve the notice of intention to suspend or disqualify the license of the arrested person or other person refusing such test on such person at the time of the person’s refusal to submit to a test or at the time at which such a test indicates that suspension or disqualification is required under this Code section.",
+      "quote_sha256": "86e7309b0372415cb99a422cbc569692381cc57332d106d9a0267ff19375bde4"
+    },
+    {
+      "pin": "(f)(1) sentence 2",
+      "proposition": "The officer takes the license and issues a 45 day temporary driving permit.",
+      "quote": "The law enforcement officer shall take possession of any driver’s license or permit held by any person whose license is subject to suspension pursuant to subsection (c) or (d) of this Code section, if any, and shall issue a 45 day temporary driving permit.",
+      "quote_sha256": "6c4128afd91704ca027394872be626ffc0cd1b5813e15fc7d007698905221ddb"
+    },
+    {
+      "pin": "(g)(1)",
+      "proposition": "Hearing request: $150.00 filing fee plus a written request within 30 days of personal notice or receipt of certified-mail notice, or the right to the hearing is deemed waived.",
+      "quote": "A person whose driver’s license is suspended or who is disqualified from driving a commercial motor vehicle pursuant to this Code section shall remit to the department a $150.00 filing fee together with a request, in writing, for a hearing within 30 days from the date of personal notice or receipt of notice sent by certified mail or statutory overnight delivery, return receipt requested, or the right to said hearing shall be deemed waived.",
+      "quote_sha256": "3e5942df69480f1602a3c56319f3647f4dba4305c711bb8c19ead56246c70557"
+    },
+    {
+      "pin": "(g)(2)",
+      "proposition": "The scope of the ALS hearing is limited to the enumerated issues.",
+      "quote": "The scope of the hearing shall be limited to the following issues:",
+      "quote_sha256": "1e9268b32ec1c25ea2cf28aa6c90f01a0c90ced7a7a52e30d8abd7a90d93e93f"
+    },
+    {
+      "pin": "(g)(2)(B)",
+      "proposition": "Hearing issue: whether at the time of the test request the officer informed the person of implied consent rights and the consequences of submitting or refusing.",
+      "quote": "Whether at the time of the request for the test or tests the officer informed the person of the person’s implied consent rights and the consequence of submitting or refusing to submit to such test",
+      "quote_sha256": "a6f23bd4ccfbe538259b3c47cae54b6dc97f8e29c363666129e688682b2210f2"
+    },
+    {
+      "pin": "(g)(3)",
+      "proposition": "A hearing request does not stay the suspension, except that if timely requested and not held before the temporary permit expires (without the person's reasonably avoidable fault), the suspension is stayed until the hearing and decision.",
+      "quote": "The request for a hearing shall not stay the suspension of the driver’s license; provided, however, that, if the hearing is timely requested and is not held before the expiration of the temporary driving permit and the delay is not due in whole or in part to the reasonably avoidable fault of the person, the suspension shall be stayed until such time as the hearing is held and the hearing officer’s decision is made.",
+      "quote_sha256": "aff6cdc9367e6e8b217e0cb9579e273d1388d2191154a4388ecaac69ca4f3565"
+    }
+  ]
+}

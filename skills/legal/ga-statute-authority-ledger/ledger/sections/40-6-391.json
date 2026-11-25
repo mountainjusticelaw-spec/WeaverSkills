@@ -1,0 +1,93 @@
+{
+  "section": "40-6-391",
+  "citation": "O.C.G.A. § 40-6-391",
+  "title_as_reported": "Driving under the influence of alcohol, drugs, or other intoxicating substances; penalties; publication of notice of conviction for persons convicted for second time; endangering a child",
+  "status": "CONFIRMED-CHECK",
+  "trust_tier": "candidate",
+  "source_tier": "mirror",
+  "source_url": "https://georgiacommons.org/code/40-6-391",
+  "official_page_url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t40-ch6-16-(v29)-2018-pdf.pdf?sfvrsn=97c394d6_0#page=274",
+  "source_file": "t40-ch6-16-(v29)-2018-pdf.pdf",
+  "source_edition": "Volume V29, 2018 edition, pages 274 to 283",
+  "mirror_merge_action": "annotated",
+  "mirror_file_sha256_prefix": "82c1b132c971",
+  "current_through": "2025 Regular Session",
+  "history_last_act": "Ga. L. 2014, p. 710, §§ 1-19, 4-1/SB 298",
+  "later_acts": [],
+  "later_acts_check": "partial",
+  "in_force_as_of": null,
+  "retrieved_on": "2026-11-25",
+  "via": "Firecrawl connector (not direct; sandbox network policy blocks Georgia hosts)",
+  "modules": ["dui"],
+  "revalidate_by": "2027-07-01",
+  "text_scope": "excerpts",
+  "notes": "All fields marked mirror-reported come from the Georgia Commons page footer, not from the State's PDF as read by us. The 'current through' line and the source file hash prefix are the mirror's claims. Volume is the 2018 edition; how the mirror merges later supplements is undocumented. No 2026 act touching this section was found in the excerpts of the 2026 Legislative Counsel summary that were read, but that list is incomplete.",
+  "excerpts": [
+    {
+      "pin": "(a)",
+      "proposition": "Offense is driving or being in actual physical control of a moving vehicle while in one of the listed conditions.",
+      "quote": "A person shall not drive or be in actual physical control of any moving vehicle while:",
+      "quote_sha256": "45c4dd967a2dff4be911cd6429ea0277ba32b9dd4426d930d394a0f87f872bf6"
+    },
+    {
+      "pin": "(a)(1)",
+      "proposition": "Alcohol 'less safe' theory: under the influence of alcohol to the extent it is less safe for the person to drive.",
+      "quote": "Under the influence of alcohol to the extent that it is less safe for the person to drive;",
+      "quote_sha256": "e252f30f42ec68648339d5dbd020279df5395af78d0d37698cf0e960216be35c"
+    },
+    {
+      "pin": "(a)(5)",
+      "proposition": "Per se alcohol concentration theory: 0.08 grams or more at any time within three hours after driving or actual physical control, from alcohol consumed before that ended.",
+      "quote": "The person’s alcohol concentration is 0.08 grams or more at any time within three hours after such driving or being in actual physical control from alcohol consumed before such driving or being in actual physical control ended",
+      "quote_sha256": "45a9e2092e30fe62529791e2b455614e4387df61a3596572c7a914ca64920e8e"
+    },
+    {
+      "pin": "(a)(6)",
+      "proposition": "Per se drug theory: any amount of marijuana or a controlled substance, as defined in Code Section 16-13-21, in blood or urine, subject to subsection (b).",
+      "quote": "Subject to the provisions of subsection (b) of this Code section, there is any amount of marijuana or a controlled substance, as defined in Code Section 16-13-21, present in the person’s blood or urine, or both, including the metabolites and derivatives of each or both without regard to whether or not any alcohol is present in the person’s breath or blood.",
+      "quote_sha256": "4b3e08fa02605cd7eba9cf1c4000a47bd4b61af14a16ad2c96ad923cd28de4a3"
+    },
+    {
+      "pin": "(c)(1)",
+      "proposition": "First-conviction tier is measured by a ten-year lookback from the dates of previous arrests (for which convictions or accepted nolo pleas were obtained) to the date of the current arrest.",
+      "quote": "First conviction with no conviction of and no plea of nolo contendere accepted to a charge of violating this Code section within the previous ten years, as measured from the dates of previous arrests for which convictions were obtained or pleas of nolo contendere were accepted to the date of the current arrest for which a conviction is obtained or a plea of nolo contendere is accepted:",
+      "quote_sha256": "0703ac3b226862cca55ca5dd09a6fdfa281bfccd2d059e6a88de79c07d8e89dd"
+    },
+    {
+      "pin": "(c)(1)(A)",
+      "proposition": "First conviction fine: $300.00 to $1,000.00, not subject to suspension, stay, or probation except as provided in subsection (g).",
+      "quote": "A fine of not less than $300.00 and not more than $1,000.00, which fine shall not, except as provided in subsection (g) of this Code section, be subject to suspension, stay, or probation;",
+      "quote_sha256": "c507e4e1025e626eb52946f54741f396c648fcfc55f2558d4e64c96b1f85407b"
+    },
+    {
+      "pin": "(c)(1)(B)",
+      "proposition": "First conviction imprisonment: ten days to 12 months, which the judge may suspend, stay, or probate; all but 24 hours if alcohol concentration was 0.08 or more.",
+      "quote": "A period of imprisonment of not fewer than ten days nor more than 12 months, which period of imprisonment may, at the sole discretion of the judge, be suspended, stayed, or probated, except that if the offender’s alcohol concentration at the time of the offense was 0.08 grams or more, the judge may suspend, stay, or probate all but 24 hours of any term of imprisonment imposed under this subparagraph;",
+      "quote_sha256": "89ebfb48055d3e0bce965da51089bccd9c227ba4c137ef975d7ca91774f64ba6"
+    },
+    {
+      "pin": "(c)(6)",
+      "proposition": "For sentencing, an accepted nolo contendere plea on a violation of this section counts as a conviction.",
+      "quote": "For the purpose of imposing a sentence under this subsection, a plea of nolo contendere based on a violation of this Code section shall constitute a conviction",
+      "quote_sha256": "fc024960d49008f01a2e71f22f013d69bfd2fddc2a0f1fa8537853c6e0aab83c"
+    },
+    {
+      "pin": "(f)",
+      "proposition": "General misdemeanor punishment (17-10-3) and first-offender probation (Title 42, Ch. 8, Art. 3) do not apply to a person convicted of violating this section.",
+      "quote": "The provisions of Code Section 17-10-3, relating to general punishment for misdemeanors including traffic offenses, and the provisions of Article 3 of Chapter 8 of Title 42, relating to probation of first offenders, shall not apply to any person convicted of violating any provision of this Code section.",
+      "quote_sha256": "a42e7ed4dcc148337fbe1521c0bdf1d963017e4f04dab59f231eb2fa24c9b1cd"
+    },
+    {
+      "pin": "(k)(1)",
+      "proposition": "Under-21 offense: alcohol concentration of 0.02 grams or more within three hours after driving or physical control.",
+      "quote": "A person under the age of 21 shall not drive or be in actual physical control of any moving vehicle while the person’s alcohol concentration is 0.02 grams or more at any time within three hours after such driving or being in physical control from alcohol consumed before such driving or being in actual physical control ended.",
+      "quote_sha256": "8299502d5a392566848b273e468774cf458d633f232be5c4a222be44869c6a9b"
+    },
+    {
+      "pin": "(k)(3)",
+      "proposition": "No nolo contendere plea may be accepted for a person under 21 charged with violating this section.",
+      "quote": "No plea of nolo contendere shall be accepted for any person under the age of 21 charged with a violation of this Code section.",
+      "quote_sha256": "dd2a89136535ab568378524014aaa8a4460a92bf53c571b0aa183f3ce069acc3"
+    }
+  ]
+}

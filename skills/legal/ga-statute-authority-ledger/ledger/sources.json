@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "updated": "2026-11-25",
+  "tiers": {
+    "official": {
+      "description": "The State's own published volumes of the O.C.G.A. (PDF by title, volume and edition) on the Georgia General Assembly site.",
+      "url_prefixes": [
+        "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/"
+      ],
+      "supports": ["VERIFIED"],
+      "notes": "Only reading the file itself supports VERIFIED: a row needs official_read (method, read date, SHA-256 of the file read). A connector's page extract that does not expose the file bytes is not enough. Volumes carry an edition year and a supplement, so the edition printed on the page is part of what the row proves."
+    },
+    "mirror": {
+      "description": "Georgia Commons, an unofficial web mirror of the Code that prints a footer naming its source file, edition, pages, a file hash prefix and a 'current through' session.",
+      "url_prefixes": [
+        "https://georgiacommons.org/code/"
+      ],
+      "supports": ["CONFIRMED-CHECK"],
+      "notes": "Everything in the footer is the mirror's own claim, not something checked against the State's file. Editions differ by title (2018 to 2025 supplements), so 'current through the 2025 Regular Session' does not show that a given section's text is the 2025 text. Text from here is CONFIRMED-CHECK at best until the official page is read."
+    },
+    "enrolled-act": {
+      "description": "An Act as enrolled or signed, used to resolve a later act that may have amended a Code section (effective date, what changed, applicability clause).",
+      "url_prefixes": [],
+      "supports": ["later_acts"],
+      "notes": "Not used yet. No URL prefix is registered because the URL pattern has not been verified; add and verify one before a row cites an act. Read the Act's own effective-date and applicability sections, not a summary of them."
+    },
+    "summary": {
+      "description": "The Legislative Counsel's summary of general statutes for a session: which Code sections an Act touched.",
+      "url_prefixes": [
+        "https://www.legis.ga.gov/api/document/docs/default-source/general-statutes/"
+      ],
+      "supports": ["LEAD"],
+      "notes": "A pointer to which sections an Act touched, not their text. The 2026 summary was read only in search excerpts, so a section missing from what was read is not evidence that it was untouched."
+    },
+    "lead": {
+      "description": "Any other pointer that suggests a section matters (a news item, a bill tracker, a secondary source, an earlier draft).",
+      "url_prefixes": [],
+      "supports": ["LEAD"],
+      "notes": "Never citable. Retrieve the section from an official source before citing it."
+    }
+  },
+  "retrieval_notes": [
+    {
+      "date": "2026-11-25",
+      "note": "The sandbox network policy returned 403 for legis.ga.gov and georgiacommons.org, so text came through connectors: Firecrawl page scrapes for mirror pages and Tavily extracts for excerpts of the 2026 summary. No official file bytes were read, so no row can be VERIFIED. Allowing the hosts is an access change for the owner to decide."
+    },
+    {
+      "date": "2026-11-25",
+      "note": "After retrieval, all 95 excerpts in the 11 retrieved rows were checked with verify-capture as verbatim passages of the page text each Firecrawl scrape returned. That shows each quotation matches what the connector returned. It does not show that the mirror matches the State's text. The validator separately caught two pairs of excerpts that shared one pin (40-5-55 (a) and 40-5-67.1 (f)(1)); they are now pinned by sentence, and the sentence numbers were checked against the same page text."
+    }
+  ]
+}

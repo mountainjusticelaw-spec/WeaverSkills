@@ -1,0 +1,93 @@
+{
+  "section": "17-7-170",
+  "citation": "O.C.G.A. § 17-7-170",
+  "title_as_reported": "Demand for speedy trial; service; discharge and acquittal for lack of prosecution; expiration; reversal on direct appeal; mistrial and retrial; special pleas of incompetency",
+  "status": "CONFIRMED-CHECK",
+  "trust_tier": "candidate",
+  "source_tier": "mirror",
+  "source_url": "https://georgiacommons.org/code/17-7-170",
+  "official_page_url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t17-(v15)-2020-pdf.pdf?sfvrsn=8c04ccfe_0#page=650",
+  "source_file": "t17-(v15)-2020-pdf.pdf",
+  "source_edition": "Volume V15, 2020 edition, pages 650 to 651",
+  "mirror_merge_action": "annotated",
+  "mirror_file_sha256_prefix": "0b0d45f9c609",
+  "current_through": "2025 Regular Session",
+  "history_last_act": "Ga. L. 2011, p. 372, § 3/HB 421",
+  "later_acts": [],
+  "later_acts_check": "partial",
+  "in_force_as_of": null,
+  "retrieved_on": "2026-11-25",
+  "via": "Firecrawl connector (not direct; sandbox network policy blocks Georgia hosts)",
+  "modules": ["pretrial", "speedy-trial"],
+  "revalidate_by": "2027-07-01",
+  "text_scope": "excerpts",
+  "notes": "Mirror-reported provenance, see 40-6-391 notes. Subsections (a) through (f) are the whole section; all are excerpted. The mirror prints the demand title with doubled single curly quotation marks instead of double quotation marks; the checker treats the two as equivalent when comparing quotes. This row is statute text only. Constitutional speedy-trial claims, and case law on what counts as a 'term of court' or a qualifying jury, are outside the ledger.",
+  "excerpts": [
+    {
+      "pin": "(a) sentence 1",
+      "proposition": "Who may demand a speedy trial and when: a defendant under indictment or accusation for an offense not affecting life, at the term of filing or the next regular term, or later by special permission.",
+      "quote": "Any defendant against whom a true bill of indictment or an accusation is filed with the clerk for an offense not affecting the defendant’s life may enter a demand for speedy trial at the court term at which the indictment or accusation is filed or at the next succeeding regular court term thereafter; or, by special permission of the court, the defendant may at any subsequent court term thereafter demand a speedy trial.",
+      "quote_sha256": "0b565fbdef74d78d9a376b33bd5d7268013aa13132951441bba97895960d94b9"
+    },
+    {
+      "pin": "(a) sentence 2",
+      "proposition": "The demand is filed with the clerk and served on the prosecutor and on the assigned judge (or the chief judge if unassigned).",
+      "quote": "In either case, the demand for speedy trial shall be filed with the clerk of court and served upon the prosecutor and upon the judge to whom the case is assigned or, if the case is not assigned, upon the chief judge of the court in which the case is pending.",
+      "quote_sha256": "fa3343569b96ed9ae38f1cdbf6d0c302ff17811e8a880715a543abf16fd349df"
+    },
+    {
+      "pin": "(a) sentence 3",
+      "proposition": "The demand must be a separate, distinct document, not part of any other pleading.",
+      "quote": "A demand for speedy trial filed pursuant to this Code section shall be filed as a separate, distinct, and individual document and shall not be a part of any other pleading or document.",
+      "quote_sha256": "e1e1d400e31882148a43b30e0dc887954bbff20965085f48223f650ba6d9b94f"
+    },
+    {
+      "pin": "(a) sentence 4",
+      "proposition": "The demand must be titled 'Demand for Speedy Trial', cite the Code section, and identify the indictment or accusation number.",
+      "quote": "Such demand shall clearly be titled ‘‘Demand for Speedy Trial’’; reference this Code section within the pleading; and identify the indictment number or accusation number for which such demand is being made.",
+      "quote_sha256": "ce318380272e7d21ea80b094649152de347f7d317471f4d6e7c3293d86b51375"
+    },
+    {
+      "pin": "(a) sentence 5",
+      "proposition": "The demand binds only the court in which it is filed, unless the case is transferred without the defendant's request.",
+      "quote": "The demand for speedy trial shall be binding only in the court in which the demand for speedy trial is filed, except where the case is transferred from one court to another without a request from the defendant.",
+      "quote_sha256": "92b380c2aefc7221cdb2e6bc98a50a146572bab4d9d2f8282e6efd81adc78da7"
+    },
+    {
+      "pin": "(b) sentence 1",
+      "proposition": "If not tried at the demand term or the next regular term (with qualified juries impaneled at both), the defendant is absolutely discharged and acquitted.",
+      "quote": "If the defendant is not tried when the demand for speedy trial is made or at the next succeeding regular court term thereafter, provided that at both court terms there were juries impaneled and qualified to try the defendant, the defendant shall be absolutely discharged and acquitted of the offense charged in the indictment or accusation.",
+      "quote_sha256": "0619b7ab8c3720c7c7dd242102cb63d9b8fe16893ef0fb48fb1aae817b9fe918"
+    },
+    {
+      "pin": "(b) sentence 2",
+      "proposition": "For misdemeanors, civil terms in counties with designated civil and criminal terms are excluded when computing the term.",
+      "quote": "For purposes of computing the term at which a misdemeanor must be tried under this Code section, there shall be excluded any civil term of court in a county in which civil and criminal terms of court are designated; and for purposes of this Code section it shall be as if such civil term was not held.",
+      "quote_sha256": "1622d6d9f6b4e3ace8248a22f624e724b00ba1ecc8886ef79f65477a9c6b84d7"
+    },
+    {
+      "pin": "(c)",
+      "proposition": "The demand expires at the conclusion of trial or on a guilty or nolo contendere plea.",
+      "quote": "Any demand for speedy trial filed pursuant to this Code section shall expire at the conclusion of the trial or upon the defendant entering a plea of guilty or nolo contendere.",
+      "quote_sha256": "ccb458c0ccba1e19c61511c12fa701147d1eee15312bc6d6092a22f63ead4db5"
+    },
+    {
+      "pin": "(d)",
+      "proposition": "After reversal on direct appeal, a new demand must be filed within the term the remittitur is received or the next regular term.",
+      "quote": "If a case in which a demand for speedy trial has been filed, as provided in this Code section, is reversed on direct appeal, a new demand for speedy trial shall be filed within the term of court in which the remittitur from the appellate court is received by the clerk of court or at the next succeeding regular court term thereafter.",
+      "quote_sha256": "7aefa44cbd83af7e2c7df2da7e11b000fe5e9ec0f1d13328c83cbab008756ec9"
+    },
+    {
+      "pin": "(e)",
+      "proposition": "After a mistrial, the case is tried at the next regular term.",
+      "quote": "If the case in which a demand for speedy trial has been filed as provided in this Code section results in a mistrial, the case shall be tried at the next succeeding regular term of court.",
+      "quote_sha256": "4407e45d4c6bf1434407753a3dea182bb41717ef003767529cfa3f1acbc26146"
+    },
+    {
+      "pin": "(f)",
+      "proposition": "Time a special plea of incompetency or a competency trial is pending is excluded from the speedy-trial computation.",
+      "quote": "If a defendant files a special plea of incompetency to stand trial pursuant to Code Section 17-7-130 or if the court, pursuant to Code Section 17-7-129, conducts a trial on the competency of the defendant, the period of time during which such matter is pending shall not be included in the computation of determining whether a demand for speedy trial has been satisfied.",
+      "quote_sha256": "749c9144675a1c15c9dcbee4829ea6358ff77f6128e1a72f16ec32086af8b915"
+    }
+  ]
+}

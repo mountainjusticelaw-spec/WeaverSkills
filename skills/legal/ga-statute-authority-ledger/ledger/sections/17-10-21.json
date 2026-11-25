@@ -1,0 +1,35 @@
+{
+  "section": "17-10-21",
+  "citation": "O.C.G.A. § 17-10-21",
+  "title_as_reported": null,
+  "status": "LEAD",
+  "trust_tier": "lead",
+  "source_tier": "lead",
+  "lead_reason": "Source-reported only: the 2026 Legislative Counsel summary lists SB 207 as touching this Code section. The section text was not retrieved, so no quote is recorded. Do not cite this section as current law until its text and effective status are read from the official source.",
+  "lead_source": {
+    "name": "Georgia Legislative Counsel, 2026 summary of general statutes (122 pages)",
+    "url": "https://www.legis.ga.gov/api/document/docs/default-source/general-statutes/sumdoc2026_finalb6de4f3e-b2e8-49d5-bc38-34c4f39c2207.pdf",
+    "read_via": "Tavily extract, excerpts only; the full 122 pages were not read"
+  },
+  "later_acts": [
+    {
+      "act": "SB 207",
+      "effective": null,
+      "effective_note": "act number and effective date not seen in the excerpts read",
+      "effect": "listed in the 2026 summary as amending or adding this Code section",
+      "source": "lead_source",
+      "source_tier": "summary-excerpt"
+    }
+  ],
+  "later_acts_check": "partial",
+  "in_force_as_of": null,
+  "retrieved_on": "2026-11-25",
+  "via": "Tavily connector (not direct; sandbox network policy blocks Georgia hosts)",
+  "modules": [
+    "sentencing"
+  ],
+  "revalidate_by": "2026-12-31",
+  "text_scope": "none",
+  "notes": "Module is a chapter-level label; the section's subject was not confirmed. The list of 2026 acts that was read is incomplete, so absence of a row here means nothing.",
+  "excerpts": []
+}

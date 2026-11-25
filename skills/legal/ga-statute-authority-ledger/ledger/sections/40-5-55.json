@@ -1,0 +1,45 @@
+{
+  "section": "40-5-55",
+  "citation": "O.C.G.A. § 40-5-55",
+  "title_as_reported": "Implied consent to chemical tests",
+  "status": "CONFIRMED-CHECK",
+  "trust_tier": "candidate",
+  "source_tier": "mirror",
+  "source_url": "https://georgiacommons.org/code/40-5-55",
+  "official_page_url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t40-ch1-5-(v28a)-2024-pdf.pdf?sfvrsn=636595ac_0#page=579",
+  "source_file": "t40-ch1-5-(v28a)-2024-pdf.pdf",
+  "source_edition": "Volume V28A, 2024 edition, pages 579 to 580",
+  "mirror_merge_action": "carried",
+  "mirror_file_sha256_prefix": "991cd8c9db96",
+  "current_through": "2025 Regular Session",
+  "history_last_act": "Ga. L. 2001, p. 208, § 1-1",
+  "later_acts": [],
+  "later_acts_check": "partial",
+  "in_force_as_of": null,
+  "retrieved_on": "2026-11-25",
+  "via": "Firecrawl connector (not direct; sandbox network policy blocks Georgia hosts)",
+  "modules": ["dui"],
+  "revalidate_by": "2027-07-01",
+  "text_scope": "excerpts",
+  "notes": "Mirror-reported provenance, see 40-6-391 notes. The mirror labels this section's merge action 'carried' (the others fetched say 'annotated'); the meaning of that label is not documented.",
+  "excerpts": [
+    {
+      "pin": "(a) sentence 2",
+      "proposition": "Anyone operating a motor vehicle in Georgia is deemed to consent, subject to 40-6-392, to chemical testing for alcohol or drugs if arrested for an offense arising from a 40-6-391 violation or involved in a traffic accident resulting in serious injuries or fatalities.",
+      "quote": "Therefore, any person who operates a motor vehicle upon the highways or elsewhere throughout this state shall be deemed to have given consent, subject to Code Section 40-6-392, to a chemical test or tests of his or her blood, breath, urine, or other bodily substances for the purpose of determining the presence of alcohol or any other drug, if arrested for any offense arising out of acts alleged to have been committed in violation of Code Section 40-6-391 or if such person is involved in any traffic accident resulting in serious injuries or fatalities.",
+      "quote_sha256": "2d7620f6d0981584c92e30b5861ac86f20c6d111e9c17ae421b65f94a2c1ac9e"
+    },
+    {
+      "pin": "(a) sentence 3",
+      "proposition": "Testing is administered at the request of an officer with reasonable grounds to believe the person drove or was in actual physical control in violation of 40-6-391.",
+      "quote": "The test or tests shall be administered at the request of a law enforcement officer having reasonable grounds to believe that the person has been driving or was in actual physical control of a moving motor vehicle upon the highways or elsewhere throughout this state in violation of Code Section 40-6-391.",
+      "quote_sha256": "20789653c0aefcec890c6635098e455c951c7689202aed6d78ac582c1e9bc654"
+    },
+    {
+      "pin": "(c)",
+      "proposition": "Definition of 'traffic accident resulting in serious injuries or fatalities'.",
+      "quote": "As used in this Code section, the term “traffic accident resulting in serious injuries or fatalities” means any motor vehicle accident in which a person was killed or in which one or more persons suffered a fractured bone, severe burns, disfigurement, dismemberment, partial or total loss of sight or hearing, or loss of consciousness.",
+      "quote_sha256": "0eca96edbfb1b0588ad90226b27184a89a620291736212bfc1a0d87f90c3c1d6"
+    }
+  ]
+}
