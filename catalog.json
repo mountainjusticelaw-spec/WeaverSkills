@@ -2319,6 +2319,47 @@
       "updated": "2026-11-19"
     },
     {
+      "name": "ga-proposed-order-candor-gate",
+      "category": "legal",
+      "path": "skills/legal/ga-proposed-order-candor-gate",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10 or later (standard library only)"
+        ],
+        "optional": [
+          "Research connector or primary-source access to retrieve full opinion and statute text (for example Descrybe, Midpage, Tavily); a connector's text is labelled via connector, not direct",
+          "Statute-authority ledger rows for statute and rule version checks (consumer fields in references/ledger-interface.md)"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none for the scripts; retrieval uses whatever research connectors the session has"
+      },
+      "evidence": [
+        "skills/legal/ga-proposed-order-candor-gate/references/verification-protocol.md",
+        "skills/legal/ga-proposed-order-candor-gate/references/ledger-interface.md",
+        "skills/legal/ga-proposed-order-candor-gate/references/ai-mandates-and-sanctions.md",
+        "skills/legal/ga-proposed-order-candor-gate/references/circuit-ai-orders.md",
+        "skills/legal/ga-proposed-order-candor-gate/assets/audit_log.schema.json",
+        "skills/legal/ga-proposed-order-candor-gate/tests/support.py",
+        "skills/legal/ga-proposed-order-candor-gate/evals/cases.md"
+      ],
+      "limitations": [
+        "Returns only HOLD or ATTORNEY_REVIEW_READY; never clears a citation, never invents or repairs one, never signs or fills in a court's certification",
+        "The scripts cannot detect a real case cited for the opposite of its holding; only the reviewer's reading of the retrieved opinion can, and the ledger records whether it happened",
+        "Extraction is pattern matching: constitutional citation forms are limited and old two-part Code section forms are flagged by a stray-section check, not parsed",
+        "Authority notes and the circuit AI-order matrix were verified 2026-11-25 via connector, not direct; Georgia Code text available stops at the 2025 session and the 2026 acts are not incorporated",
+        "Court of Appeals Rule 33.2 is encoded from the rules effective March 26, 2026; Supreme Court of Georgia and federal decisions are not encoded; only the Appalachian Judicial Circuit AI-order rows are verified excerpts",
+        "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md, but no evaluation run is recorded"
+      ],
+      "updated": "2026-11-25"
+    },
+    {
       "name": "skill-library",
       "category": "operations",
       "path": "skills/operations/skill-library",

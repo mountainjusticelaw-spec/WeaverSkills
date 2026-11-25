@@ -1,0 +1,139 @@
+{
+  "schema": "candor-gate-ledger/1",
+  "document": {
+    "title": "Synthetic clean order",
+    "artifact": "proposed_order",
+    "run_date": "2026-11-25",
+    "source_sha256": "df3aefb13f9569c14fc065c4fec19503165233b80b74729eb8991fc7c6453752"
+  },
+  "venue": {
+    "row": "example-circuit-superior",
+    "court": "[synthetic] Superior Court of Example County",
+    "judge": "[synthetic] Judge Example Placeholder",
+    "row_status": "verified_excerpt",
+    "ai_order_applies": true,
+    "certification_required": true,
+    "certification_status": "pending_attorney_signature",
+    "trigger_language": "[synthetic] any use of AI to prepare or review a filing"
+  },
+  "authorities": {
+    "901 Ga. App. 12": {
+      "retrieval": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "full_text_retrieved": true,
+        "scope": "full_opinion",
+        "source_ref": "synthetic: quillfeather.txt"
+      },
+      "exists": {
+        "status": "PASS",
+        "note": "synthetic record located by cite"
+      },
+      "says_it": {
+        "status": "PASS",
+        "note": "reviewer read the proposition in the synthetic opinion"
+      },
+      "still_good": {
+        "status": "PASS",
+        "checked_on": "2026-11-24"
+      },
+      "controls": {
+        "status": "PASS",
+        "note": "",
+        "rule33_2_facts": {
+          "decision_date": "2019-06-10",
+          "reported": true,
+          "votes": [
+            "full",
+            "full",
+            "full"
+          ]
+        }
+      },
+      "version": {
+        "status": "NOT_APPLICABLE"
+      }
+    },
+    "903 Ga. App. 77": {
+      "retrieval": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "full_text_retrieved": true,
+        "scope": "full_opinion",
+        "source_ref": "synthetic: vandermeer.txt"
+      },
+      "exists": {
+        "status": "PASS",
+        "note": "synthetic record located by cite"
+      },
+      "says_it": {
+        "status": "PASS",
+        "note": "reviewer read the proposition in the synthetic opinion"
+      },
+      "still_good": {
+        "status": "PASS",
+        "checked_on": "2026-11-24"
+      },
+      "controls": {
+        "status": "PASS",
+        "note": "",
+        "rule33_2_facts": {
+          "decision_date": "2021-05-02",
+          "reported": true,
+          "votes": [
+            "full",
+            "full",
+            "dissent"
+          ]
+        }
+      },
+      "version": {
+        "status": "NOT_APPLICABLE"
+      }
+    },
+    "OCGA 9-11-12": {
+      "retrieval": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "full_text_retrieved": true,
+        "scope": "statute_text",
+        "source_ref": "synthetic statute-ledger row"
+      },
+      "exists": {
+        "status": "PASS"
+      },
+      "says_it": {
+        "status": "PASS"
+      },
+      "still_good": {
+        "status": "PASS",
+        "checked_on": "2026-11-24"
+      },
+      "controls": {
+        "status": "NOT_APPLICABLE"
+      },
+      "version": {
+        "status": "PASS",
+        "ledger_row": "SYNTHETIC-ROW-9-11-12",
+        "incorporates_2026_acts": false
+      }
+    }
+  },
+  "quote_checks": {
+    "Q1": {
+      "speaker": "majority"
+    }
+  },
+  "record_checks": {
+    "RC1": {
+      "status": "PASS",
+      "note": "synthetic record"
+    }
+  },
+  "attorney": {
+    "reviewed": false
+  }
+}
