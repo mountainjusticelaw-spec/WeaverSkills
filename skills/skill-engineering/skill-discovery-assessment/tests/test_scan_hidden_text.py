@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import sys
 import tempfile
+import time
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -138,9 +139,43 @@ class ScanHiddenText(unittest.TestCase):
         self.assertNotIn(chr(0x1B), out)
         self.assertIn("evil\\x1b[2Jname.md", out)
 
-    def test_comment_markers_inside_code_are_not_comments(self) -> None:
-        # Rendered Markdown shows code literally, so these hide nothing.
-        self.write("SKILL.md", "Search for `<!--` by hand.\n\n```html\n<!-- example -->\n<!-- open\n```\nend\n")
+    def test_comment_markers_inside_code_are_reported_but_labelled(self) -> None:
+        # Never dropped: a renderer may disagree with the scanner about code.
+        self.write("a.md", "Search for `<!--` by hand.\n")
+        self.write("b.md", "```html\n<!-- example -->\n```\nend\n")
+        code, out = run([self.root])
+        self.assertEqual(code, 1)
+        comments = [l for l in out.splitlines() if "HTML comment" in l]
+        self.assertEqual(len(comments), 2, out)
+        for line in comments:
+            self.assertIn("appears to be inside code", line)
+
+    def test_lookalike_fences_do_not_hide_comments(self) -> None:
+        # Not a fence: a backtick fence's info string cannot contain backticks.
+        self.write("a.md", "```x```\n<!-- hidden a -->\n")
+        # An opening-style line does not close a fence; the comment is inside it.
+        self.write("b.md", "```\ncode\n```python\n<!-- b -->\n```\n<!-- hidden b -->\n")
+        # Escaped backticks do not make a code span.
+        self.write("c.md", "\\`<!-- hidden c -->\\`\n")
+        code, out = run([self.root])
+        self.assertEqual(code, 1)
+        for name, line in (("a.md", 2), ("b.md", 6), ("c.md", 1)):
+            hits = [l for l in out.splitlines() if l.startswith(str(self.root / name) + f":{line}:")]
+            self.assertTrue(hits, (name, out))
+            self.assertNotIn("inside code", hits[0])
+
+    def test_unicode_line_separators_and_lone_carriage_returns_are_reported(self) -> None:
+        self.write("SKILL.md", "text" + chr(0x2028) + "```\n<!-- c -->\nover\rwrite\n")
+        code, out = run([self.root])
+        self.assertEqual(code, 1)
+        self.assertIn("SKILL.md:1:5: Unicode line or paragraph separator U+2028", out)
+        self.assertIn("SKILL.md:3:5: carriage return inside a line", out)
+        hits = [l for l in out.splitlines() if ":2:1: HTML comment" in l]
+        self.assertTrue(hits, out)
+        self.assertNotIn("inside code", hits[0])
+
+    def test_crlf_line_endings_are_not_findings(self) -> None:
+        self.write("SKILL.md", "one\r\ntwo\r\n")
         code, out = run([self.root])
         self.assertEqual(code, 0, out)
 
@@ -149,6 +184,34 @@ class ScanHiddenText(unittest.TestCase):
         code, out = run([self.root])
         self.assertEqual(code, 1)
         self.assertIn("SKILL.md:4:1: HTML comment", out)
+
+    def test_hostile_inputs_finish_quickly(self) -> None:
+        # Long backtick runs, dense comments and many unclosed openings used to
+        # take quadratic time; each must now finish well inside the bound.
+        cases = {
+            "ticks.md": "x " + "`" * 200_000 + "\n",
+            "ticks2.md": "x " + "`" * 100_000 + "a" + "`" * 100_001 + "\n",
+            "dense.md": "<!-- x -->" * 100_000 + "\n",
+            "open.md": "<!--\n" * 100_000,
+        }
+        for name, text in cases.items():
+            for other in self.root.iterdir():
+                other.unlink()
+            self.write(name, text)
+            started = time.monotonic()
+            run([self.root])
+            self.assertLess(time.monotonic() - started, 10, name)
+
+    def test_long_finding_lists_are_capped_with_a_count(self) -> None:
+        self.write("SKILL.md", ("a" + ZWSP) * 500 + "\n")
+        code, out = run([self.root])
+        self.assertEqual(code, 1)
+        self.assertIn("300 more finding(s) in this file not listed", out)
+
+    def test_inline_code_spans_follow_commonmark_run_lengths(self) -> None:
+        self.assertEqual(scan.mask_inline_code("a `<!--` b"), "a        b")
+        self.assertEqual(scan.mask_inline_code("``a ` b`` <!--"), " " * 10 + "<!--")
+        self.assertEqual(scan.mask_inline_code("` unclosed <!--"), "` unclosed <!--")
 
     def test_missing_path_is_a_usage_error(self) -> None:
         code = scan.main([str(self.root / "nope")])
