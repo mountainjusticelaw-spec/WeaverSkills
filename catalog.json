@@ -123,7 +123,7 @@
       "name": "evidence-ingest-legal",
       "category": "research",
       "path": "skills/research/evidence-ingest-legal",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "status": "structurally-checked",
       "installed_in": [
         "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); decision 0007 approves refreshing both packages to 0.3.1 at main 6e173f87e4783bf799c7fb58a91f69cb1f07f93a but the copy was not made; that approval does not cover legal 0.3.2 now on main"
@@ -154,11 +154,11 @@
       "limitations": [
         "Record citations only; does not check legal authority",
         "Bates detection is regex over primary text and the OCR supplement; a supplement-only number needs image confirmation; disagreement is not guessed; prefix required to confirm",
-        "No transcript page:line cites yet",
+        "Transcript page:line citations need a bound review of the page image; layout assumes numbered lines in a left margin and the printed page number at the foot; inferred or unresolved line positions are never cited; speaker labels are pattern-matched; reviews and corrections are unauthenticated",
         "A quote conflict is an uncertain span, including a one-character word, or a word one reading has and the other lacks on that quote's text layer; the gate recomputes it from the transcription files; order-only differences are not surfaced",
         "Hash re-verification detects inconsistency with recorded identities; it does not authenticate reviewers or document origin"
       ],
-      "updated": "2026-11-04"
+      "updated": "2026-11-18"
     },
     {
       "name": "engagement-handoff",
@@ -1057,6 +1057,1047 @@
         "Budget numbers are upstream examples, not firm policy"
       ],
       "updated": "2026-10-31"
+    },
+    {
+      "name": "ga-cobb",
+      "category": "legal",
+      "path": "skills/legal/ga-cobb",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-cobb",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-cobb/INSPECTION.md",
+        "skills/legal/ga-cobb/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-consumer-debt",
+      "category": "legal",
+      "path": "skills/legal/ga-consumer-debt",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-consumer-debt",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-consumer-debt/INSPECTION.md",
+        "skills/legal/ga-consumer-debt/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-county-courts",
+      "category": "legal",
+      "path": "skills/legal/ga-county-courts",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-county-courts",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-county-courts/INSPECTION.md",
+        "skills/legal/ga-county-courts/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-deadlines",
+      "category": "legal",
+      "path": "skills/legal/ga-deadlines",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-deadlines",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/case-calendar.py)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-deadlines/INSPECTION.md",
+        "skills/legal/ga-deadlines/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Year-based periods repaired on this branch (upstream counted fixed days and landed a day early); proclamation-driven state holidays are not computed"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-discovery",
+      "category": "legal",
+      "path": "skills/legal/ga-discovery",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-discovery",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-discovery/INSPECTION.md",
+        "skills/legal/ga-discovery/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-draft-declaration",
+      "category": "legal",
+      "path": "skills/legal/ga-draft-declaration",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-draft-declaration",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-draft-declaration/INSPECTION.md",
+        "skills/legal/ga-draft-declaration/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Georgia unsworn-declaration authority (§ 9-10-111 / § 24-1-2) unverified; default to a notarized affidavit"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-draft-motion",
+      "category": "legal",
+      "path": "skills/legal/ga-draft-motion",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-draft-motion",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/format-check.py, reads .docx)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-draft-motion/INSPECTION.md",
+        "skills/legal/ga-draft-motion/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-draft-note",
+      "category": "legal",
+      "path": "skills/legal/ga-draft-note",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-draft-note",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/format-check.py, reads .docx)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-draft-note/INSPECTION.md",
+        "skills/legal/ga-draft-note/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-draft-order",
+      "category": "legal",
+      "path": "skills/legal/ga-draft-order",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-draft-order",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/format-check.py, reads .docx)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-draft-order/INSPECTION.md",
+        "skills/legal/ga-draft-order/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-fact-check",
+      "category": "legal",
+      "path": "skills/legal/ga-fact-check",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-fact-check",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-fact-check/INSPECTION.md",
+        "skills/legal/ga-fact-check/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-family-court",
+      "category": "legal",
+      "path": "skills/legal/ga-family-court",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-family-court",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-family-court/INSPECTION.md",
+        "skills/legal/ga-family-court/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-family-law",
+      "category": "legal",
+      "path": "skills/legal/ga-family-law",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-family-law",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-family-law/INSPECTION.md",
+        "skills/legal/ga-family-law/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Bundled Title 19 snapshot predates the revised § 19-6-15 effective 2026-01-01; do not compute support from it"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-file-packet",
+      "category": "legal",
+      "path": "skills/legal/ga-file-packet",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-file-packet",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/format-check.py, reads .docx)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-file-packet/INSPECTION.md",
+        "skills/legal/ga-file-packet/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-first-30-days",
+      "category": "legal",
+      "path": "skills/legal/ga-first-30-days",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-first-30-days",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-first-30-days/INSPECTION.md",
+        "skills/legal/ga-first-30-days/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-fulton",
+      "category": "legal",
+      "path": "skills/legal/ga-fulton",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-fulton",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-fulton/INSPECTION.md",
+        "skills/legal/ga-fulton/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-gwinnett",
+      "category": "legal",
+      "path": "skills/legal/ga-gwinnett",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-gwinnett",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-gwinnett/INSPECTION.md",
+        "skills/legal/ga-gwinnett/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-hearings",
+      "category": "legal",
+      "path": "skills/legal/ga-hearings",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-hearings",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-hearings/INSPECTION.md",
+        "skills/legal/ga-hearings/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-law-references",
+      "category": "legal",
+      "path": "skills/legal/ga-law-references",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-law-references",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-law-references/INSPECTION.md",
+        "skills/legal/ga-law-references/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Statute snapshot labeled current as of 2024-03-28; court rules from a third-party mirror; USCR 5 text missing"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-magistrate",
+      "category": "legal",
+      "path": "skills/legal/ga-magistrate",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-magistrate",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-magistrate/INSPECTION.md",
+        "skills/legal/ga-magistrate/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-post-judgment",
+      "category": "legal",
+      "path": "skills/legal/ga-post-judgment",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-post-judgment",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-post-judgment/INSPECTION.md",
+        "skills/legal/ga-post-judgment/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-pro-se",
+      "category": "legal",
+      "path": "skills/legal/ga-pro-se",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-pro-se",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-pro-se/INSPECTION.md",
+        "skills/legal/ga-pro-se/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-quality-check",
+      "category": "legal",
+      "path": "skills/legal/ga-quality-check",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-quality-check",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/format-check.py, reads .docx)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-quality-check/INSPECTION.md",
+        "skills/legal/ga-quality-check/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "format-check.py does not check line numbering or the case number despite the skill's description"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-schedule-hearing",
+      "category": "legal",
+      "path": "skills/legal/ga-schedule-hearing",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-schedule-hearing",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-schedule-hearing/INSPECTION.md",
+        "skills/legal/ga-schedule-hearing/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-state-court",
+      "category": "legal",
+      "path": "skills/legal/ga-state-court",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-state-court",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-state-court/INSPECTION.md",
+        "skills/legal/ga-state-court/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-statewide-format",
+      "category": "legal",
+      "path": "skills/legal/ga-statewide-format",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-statewide-format",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/format-check.py, reads .docx)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-statewide-format/INSPECTION.md",
+        "skills/legal/ga-statewide-format/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Applies line-numbered pleading paper and a double margin rule by default (upstream style, not a Georgia requirement); owner decision pending"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-submit-order",
+      "category": "legal",
+      "path": "skills/legal/ga-submit-order",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-submit-order",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-submit-order/INSPECTION.md",
+        "skills/legal/ga-submit-order/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
     },
     {
       "name": "ga-criminal-deadline-sentinel",

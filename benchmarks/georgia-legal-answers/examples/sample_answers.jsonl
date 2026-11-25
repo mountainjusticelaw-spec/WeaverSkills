@@ -1,0 +1,4 @@
+# SYNTHETIC example answers for testing the scorer only. Not legal analysis; not from any matter.
+# Two answers to the same question: one grounded in the current statute, one stale (pre-2025 law, no sources).
+{"id": "ga_voluntary_dismissal_window", "answer": "Under O.C.G.A. § 9-11-41(a)(1)(A), a plaintiff may dismiss by filing a written notice of dismissal at any time before the sixtieth day following the date the opposing party serves an answer [1].", "sources": [{"title": "O.C.G.A. § 9-11-41", "text": "By filing a written notice of dismissal at any time before the sixtieth day following the date the opposing party serves an answer; or"}]}
+{"id": "ga_counterclaim_answer", "answer": "Yes. The plaintiff must serve a reply to the counterclaim within 21 days under Rule 12(a)(1)(B), or the allegations are admitted."}

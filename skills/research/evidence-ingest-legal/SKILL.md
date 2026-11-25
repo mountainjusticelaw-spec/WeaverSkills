@@ -1,6 +1,6 @@
 ---
 name: evidence-ingest-legal
-description: Legal-record extension for evidence-ingest. Adds Bates-number pin cites and a strict quotation gate for record citations in briefs, motions, memos, and discovery review - exact raw-text quotes at a single location, a current recorded support review bound to the claim and exact location, image confirmation for OCR text and for a recorded reading that conflicts with the quote, and a failing result when any assertion is uncited. Use after evidence-ingest has produced extraction records and a check report for discovery, exhibits, productions, or transcripts. Does not check legal authority such as cases or statutes.
+description: Legal-record extension for evidence-ingest. Adds Bates-number pin cites, transcript page:line citations verified against the page image, and a strict quotation gate for record citations in briefs, motions, memos, and discovery review - exact raw-text quotes at a single location, a current recorded support review bound to the claim and exact location, image confirmation for OCR text and for a recorded reading that conflicts with the quote, and a failing result when any assertion is uncited. Use after evidence-ingest has produced extraction records and a check report for discovery, exhibits, productions, or transcripts. Does not check legal authority such as cases or statutes.
 ---
 
 # Evidence Ingest — Legal Records Extension
@@ -14,6 +14,7 @@ Apply the conventions legal work needs on top of the general `evidence-ingest` r
 - Preparing record citations for a filing, brief, motion, or internal memo from discovery, exhibits, productions, or transcripts.
 - Reviewing quotations someone else (a colleague or a model) pulled from the record.
 - Finding the Bates number for each cited page.
+- Finding a passage in a scanned court transcript and turning it into a page:line citation that a reviewer has checked against the page image.
 
 ## When not to use
 
@@ -43,10 +44,20 @@ Run from this skill folder.
    - no recorded reading marks part of the quote uncertain, and no word the quote contains is a listed disagreement between that reading and the quote's own text layer (`native`, `ocr`, or `ocr_supplement`). A one-character word such as `5` or `A` counts when it is a whole word of the quote. Either conflict blocks until `verified_against_image: true`. The conflict stays on the row after confirmation, and `gate.md` still names it when another reason blocks the citation. A disagreement on another layer, on words outside the quote, or only in word order does not;
    - no other loaded version of the document is unresolved, and the cited version is not superseded;
    - with `--require-bates`, the page has exactly one confirmed Bates number.
-5. **Report** each citation's pin cite (`SYNTH-000002 (memo p. 2)`), every blocking reason, and every uncited assertion by its ID. Do not drop blocked citations or uncited assertions from the report; the lawyer decides what to do with them.
+5. **Transcripts (page:line).** For scanned transcripts with numbered lines, after the core `ingest` with OCR:
+   - `python3 -B scripts/transcript.py layout --extraction <folder> --pdf <source.pdf> --digit-passes --proceeding "<name>" [--volume "<vol>"] --out <lines.json>` maps every OCR row to a printed line and the page to a printed page number. The digit passes are separate digits-only readings of the margin numbers and of the footer below the transcript box; both engine readings are kept. Each line gets a status: `ocr_both`, `margin_pass_only`, `page_pass_only`, `disagreement_spacing_resolved`, `inferred_spacing` (a position guessed from spacing; never cited), or `unresolved`. A footer number that shares its line with other text is not a page number; a printed page that disagrees with both neighbours, or with the page offset most of the file shares, is flagged, not changed, and cannot carry a page:line citation until a `printed_page` correction records what the image shows.
+   - `python3 -B scripts/transcript.py search --lines <lines.json>... --query "<text>" [--variants <name-variants.json>] [--corrections <corrections.json>]` returns hits with their line status, including phrases that run across a line or page break. A hit is never a citation.
+   - To cite, open the page image (render it; do not rely on the OCR text), write the passage (source SHA-256, PDF page and line range for each page it covers, the quotation, the speaker), and run `verify` once to get its `passage_binding_sha256`. Then record a review bound to that value: reviewer, date, scope (`rows`, `full_page`, `region`, or `footer_only`), the hash of each image read, what was inspected (`text`, `speaker`, `printed_page`, `line_numbers`: `match`, `mismatch`, or `not_inspected`), and `observed_text` as read from the image.
+   - `python3 -B scripts/transcript.py verify --lines <lines.json>... --passages <passages.json> [--corrections <corrections.json>] --out <new folder>` writes `verify.json` and `verify.md`. `verified_page_line` (for example `38:17-18`, or `38:25-39:2` across a page break) needs a current review with text, printed page, and line numbers inspected as a match, observed text containing the quotation, a citable printed page, and no line in range whose position is inferred or unresolved. A `footer_only` review never verifies text. A passage whose page has no line grid (exhibits, covers, indexes without numbers) or whose line positions are not citable gets `verified_text_pdf_page` and a PDF-page reference. Exit 0 only when every passage is verified.
+   - **Corrections** (`transcript-corrections@1`) are an append-only log beside the OCR, never edits to it: the OCR reading, the confirmed reading, the line, the field (`text`, `speaker`, `printed_line`, `printed_page`), reviewer, date, and the image hash read. `kind: printed_in_original` keeps a word the transcript itself prints wrongly, as printed, and flags it. A later entry with `retracts` withdraws an earlier one. A quotation that matches only after corrections names them. Adding, changing, or retracting a correction that touches a reviewed passage makes its review stale.
+   - **Name variants** (`name-variants@1`) record a confirmed spelling and the OCR misreadings of it, with where the spelling was confirmed. Search uses them to find and flag; they never change text.
+   - `python3 -B scripts/transcript.py counts --lines <lines.json>...` reproduces line-status and printed-page totals from the line maps.
+   Formats: `references/transcript-formats.md`.
+6. **Report** each citation's pin cite (`SYNTH-000002 (memo p. 2)`), every blocking reason, and every uncited assertion by its ID. Do not drop blocked citations or uncited assertions from the report; the lawyer decides what to do with them.
 
 ## Output
 
+- `lines.json` (`transcript-lines@1`), `verify.json` and `verify.md` (`transcript-verify@1`) for transcripts.
 - `gate.json` and `gate.md`: per citation, pin cite, Bates number (if found), `quotation_ready`, blocking reasons, and `reading_conflicts` when a recorded uncertainty or word disagreement touches the quote; `assertion_issues` for assertions with no citation.
 - A short summary: how many citations are ready, and what blocks the rest.
 
@@ -60,7 +71,9 @@ Run from this skill folder.
 ## Known limitations
 
 - Bates detection is a regular expression over the primary text and the OCR supplement. Numbers that exist only as images are missed when that supplement was not produced. A supplement-only number stays unverified until someone confirms the page image. Disagreement between the two layers is not resolved by picking one.
-- Transcript page:line pin cites are not produced in this version.
+- Transcript layout assumes numbered lines in a left margin and the printed page number as the lowest text on the page, below the transcript box (or a "Page N" footer). Other layouts need checking before use; the margin and footer fractions are parameters of `layout_page`.
+- Speaker labels are pattern-matched (`Q.`, `A.`, `THE COURT:`, `MR. NAME:`, titles such as `AGENT`, `D.A.`); who `Q.` and `A.` are must come from the examination heading and the reviewer.
+- Transcript reviews, corrections, and name variants are unauthenticated entries; the tool reports them and does not verify who made them.
 - Reviewer names and `verified_against_image` are unauthenticated entries in the assertions file; the gate reports them and does not verify who made them.
 - Hash checks detect inconsistency with recorded identities. They do not authenticate a reviewer, certify a document's origin, or make an arbitrarily rewritten set of records trustworthy.
 - The gate mirrors the core's extraction-identity algorithm rather than importing the core; tests check parity for extraction@1 and @2. A new extraction schema needs a matching gate change.
