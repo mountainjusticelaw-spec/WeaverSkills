@@ -60,7 +60,7 @@ CRITICAL_WORDS = {
     "before", "after", "within", "until", "even", "although", "however",
 }
 
-ELLIPSIS = re.compile(r"\.\s?\.\s?\.\s?\.?|…")
+ELLIPSIS = re.compile(r"\[\s*(?:\.\s?\.\s?\.\s?\.?|…)\s*\]|\.\s?\.\s?\.\s?\.?|…")
 EDITORIAL = re.compile(r"\[(?:sic|emphasis (?:added|supplied|omitted)|internal [a-z ]+ omitted|citations? omitted|footnotes? omitted)[^\]]*\]", re.IGNORECASE)
 STAR_PAGE = re.compile(r"\[\s*\*\s*(\d{1,4})\s*\]|(?<![\w*])\*(\d{1,4})(?![\w*])")
 
@@ -147,19 +147,90 @@ def split_segments(quote: str) -> list[str]:
     return [p for p in parts if p]
 
 
-def bracket_regex(segment: str) -> tuple[re.Pattern[str], list[str]]:
-    """Regex for a normalized segment where [bracketed] text is a declared alteration."""
-    alterations = re.findall(r"\[[^\]]*\]", segment)
-    marked = re.sub(r"\[[^\]]*\]", lambda m: f"\x00B{alterations.index(m.group())}\x00", segment, count=0)
-    pieces = []
-    for token in marked.split(" "):
-        if re.fullmatch(r"\x00B\d+\x00[.,;:)?!]*", token):
-            pieces.append(r"(?:\S+\s+){0,5}?\S*")
-        elif "\x00" in token:
-            pieces.append(re.sub(r"\x00B(\d+)\x00", lambda m: rf"\w{{0,{len(alterations[int(m.group(1))]) + 3}}}", re.escape(token)))
-        else:
+BRACKET = re.compile(r"\[[^\]]*\]")
+MARK = re.compile(r"\x00(\d+)\x00")
+# A quotation is whole words: it may not start or stop inside a word, after a word's apostrophe, or before one.
+START_ANCHOR = r"(?<![A-Za-z0-9])(?<![A-Za-z0-9]')"
+END_ANCHOR = r"(?![A-Za-z0-9])(?!'[A-Za-z])"
+# A bracket standing alone replaces one to five whole source words.
+STANDALONE_WORDS = r"\S+(?:\s+\S+){0,4}?"
+
+
+def is_critical(word: str) -> bool:
+    return word in CRITICAL_WORDS or bool(re.fullmatch(r"\d+(?:[.,]\d+)*", word)) or word.endswith("n't")
+
+
+def bracket_regex(segment: str) -> tuple[re.Pattern[str], list[dict]]:
+    """Regex for a normalized segment where [bracketed] text is a declared alteration, and one record per bracket.
+
+    A bracket attached to a word ("[t]he", "consider[ed]") stands for a few letters of that one word. A bracket standing
+    alone ("[the defendant]") stands for one to five whole source words. Each bracket gets its own capture so the report
+    can show the source words it replaced; two identical brackets are two alterations. The pattern is anchored to word
+    boundaries so a quotation cannot start or stop inside a word."""
+    alterations: list[str] = []
+
+    def mark(m: re.Match[str]) -> str:
+        alterations.append(m.group())
+        return f"\x00{len(alterations) - 1}\x00"
+
+    marked = BRACKET.sub(mark, segment)
+    readings: list[dict] = [{"bracket": alt} for alt in alterations]
+    pieces: list[str] = []
+    first_char = last_char = ""
+    tokens = [t for t in marked.split(" ") if t]
+    for position, token in enumerate(tokens):
+        parts = MARK.split(token)  # literal, index, literal, index, ..., literal
+        literals, indexes = parts[0::2], [int(i) for i in parts[1::2]]
+        if position == 0:
+            first_char = token[0] if token[0] != "\x00" else "A"
+        if position == len(tokens) - 1:
+            last_char = token[-1] if token[-1] != "\x00" else "A"
+        if not indexes:
             pieces.append(re.escape(token))
-    return re.compile(r"\s+".join(pieces)), alterations
+            continue
+        attached = [
+            (literals[n] and literals[n][-1].isalnum()) or (literals[n + 1] and literals[n + 1][0].isalnum())
+            for n in range(len(indexes))
+        ]
+        if not any(attached):
+            # standalone bracket: any punctuation after it is absorbed into the source words it stands for
+            body = re.escape(literals[0])
+            for n, idx in enumerate(indexes):
+                readings[idx].update(kind="standalone", reading=alterations[idx][1:-1], group=f"b{idx}")
+                body += f"(?P<b{idx}>{STANDALONE_WORDS})"
+                if n < len(indexes) - 1:
+                    body += re.escape(literals[n + 1])
+            pieces.append(body)
+            continue
+        group = f"w{indexes[0]}"
+        body = re.escape(literals[0])
+        reading = literals[0]
+        for n, idx in enumerate(indexes):
+            inner = alterations[idx][1:-1]
+            body += f"[A-Za-z0-9]{{0,{len(inner) + 1}}}" + re.escape(literals[n + 1])
+            reading += inner + literals[n + 1]
+        for idx in indexes:
+            readings[idx].update(kind="attached", reading=re.sub(r"[^\w']", "", reading), group=group)
+        pieces.append(f"(?P<{group}>{body})")
+    pattern = ""
+    if first_char.isalnum():
+        pattern += START_ANCHOR
+    pattern += r"\s+".join(pieces)
+    if last_char.isalnum():
+        pattern += END_ANCHOR
+    return re.compile(pattern), readings
+
+
+def describe_alterations(m: re.Match[str], readings: list[dict]) -> list[dict]:
+    """What each bracket replaced in the source, and whether the swap changes a word that can flip a legal meaning."""
+    out = []
+    for r in readings:
+        source_text = ws_collapse(m.group(r["group"]))
+        changed = set(words(r["reading"])) ^ set(words(source_text))
+        critical = sorted(w for w in changed if is_critical(w))
+        out.append({"bracket": r["bracket"], "kind": r["kind"], "quoted_as": r["reading"], "source_text": source_text,
+                    "changes_legal_word": bool(critical), "critical_words": critical})
+    return out
 
 
 def page_lookup(raw: str):
@@ -223,15 +294,29 @@ def critical_changes(diffs: list[dict]) -> list[str]:
     found = []
     for d in diffs:
         for w in d["quotation_words"] + d["source_words"]:
-            if w in CRITICAL_WORDS or re.fullmatch(r"\d+(?:[.,]\d+)*", w) or w.endswith("n't"):
-                if w not in found:
-                    found.append(w)
+            if is_critical(w) and w not in found:
+                found.append(w)
     return found
+
+
+def tighten_leading_bracket(pattern: re.Pattern[str], norm_source: str, m: re.Match[str], readings: list[dict]) -> re.Match[str]:
+    """A bracket at the very start of a quotation may stand for up to five source words, and a search reports the earliest
+    start, which is always the longest reading and often reaches back into the previous clause. Start the reading after the
+    last clause boundary inside it, so a word from an earlier sentence is not counted as a word the bracket replaced."""
+    first = next((r for r in readings if r.get("kind") == "standalone"), None)
+    if first is None or m.start(first["group"]) != m.start():
+        return m
+    words_in = list(re.finditer(r"\S+", m.group(first["group"])))
+    cut = max((i + 1 for i, w in enumerate(words_in[:-1]) if w.group()[-1] in ".,;:?!"), default=0)
+    if not cut:
+        return m
+    tightened = pattern.match(norm_source, m.start() + words_in[cut].start())
+    return tightened if tightened is not None and tightened.end() == m.end() else m
 
 
 def find_in_source(norm_seg: str, norm_source: str, search_from: int):
     """Search the normalized source for a segment, preferring text after the previous segment."""
-    pattern, alterations = bracket_regex(norm_seg)
+    readings: list[dict] = []
     candidates = [(norm_seg, None)]
     if norm_seg[-1:] in ".,;:?!" and len(norm_seg) > 1:
         candidates.append((norm_seg[:-1], "terminal punctuation differs from the source"))
@@ -241,35 +326,44 @@ def find_in_source(norm_seg: str, norm_source: str, search_from: int):
             flipped.append((text[:1].swapcase() + text[1:], (note + "; " if note else "") + "first letter differs in case from the source"))
     candidates.extend(flipped)
     for text, note in candidates:
-        pattern, alterations = bracket_regex(text)
+        pattern, readings = bracket_regex(text)
         m = pattern.search(norm_source, max(search_from, 0))
         out_of_order = False
         if m is None:
             m = pattern.search(norm_source)
             out_of_order = m is not None and search_from > 0
         if m is not None:
-            return m, alterations, note, out_of_order
-    return None, alterations, None, False
+            return tighten_leading_bracket(pattern, norm_source, m, readings), readings, note, out_of_order
+    return None, readings, None, False
 
 
 def verify_segment(segment: str, raw_source: str, norm_source: str, mapping: list[int], src_words: list[str],
                    src_spans: list[tuple[int, int]], search_from: int, page_at) -> dict:
     norm_seg = normalize(segment)
     result: dict = {"segment": segment, "status": None, "notes": []}
-    m, alterations, note, out_of_order = find_in_source(norm_seg, norm_source, search_from)
-    if alterations:
-        result["alterations_noted"] = alterations
+    m, readings, note, out_of_order = find_in_source(norm_seg, norm_source, search_from)
     if m is not None:
         raw_start, raw_end = mapping[m.start()], mapping[m.end() - 1] + 1
         raw_slice = raw_source[raw_start:raw_end]
+        alterations = describe_alterations(m, readings)
+        flagged = [a for a in alterations if a["changes_legal_word"]]
         verbatim = (not alterations) and note is None and ws_collapse(raw_slice) == segment
         result["status"] = "EXACT" if verbatim else "NORMALIZED_MATCH"
         if note:
             result["notes"].append(note)
         if alterations:
-            result["notes"].append("bracketed alteration(s) present; the matched source text is shown so each can be checked")
+            result["bracket_alterations"] = alterations
+            result["notes"].append("bracketed alteration(s) present; each is listed with the source words it replaced so it can be checked")
         if not verbatim:
             result["matched_source_text"] = m.group()
+        if flagged:
+            # a bracket may reword, but it may not swap in or out a word that can flip a legal meaning
+            result["status"] = "ALTERED"
+            result["critical_word_changes"] = sorted({w for a in flagged for w in a["critical_words"]})
+            result["nearest_source_text"] = m.group()
+            result["differences"] = [{"op": "bracketed_alteration", "quotation_words": words(a["quoted_as"]),
+                                      "source_words": words(a["source_text"])} for a in flagged]
+            result["notes"].append("a bracketed alteration changes a word that can flip a legal meaning; read the source words it replaced")
         result["out_of_order"] = out_of_order
         result["_norm_end"] = m.end()
         _attach_pages(result, page_at, raw_start, raw_end)
@@ -332,7 +426,17 @@ def verify_quote(quote: str, source_raw: str) -> dict:
     crit = [w for r in results for w in r.get("critical_word_changes", [])]
     if crit:
         out["critical_word_changes"] = sorted(set(crit))
+    brackets = [a for r in results for a in r.get("bracket_alterations", [])]
+    if brackets:
+        out["bracket_alterations"] = brackets
     return out
+
+
+def quotes_digest(extraction: dict) -> str:
+    """Fingerprint of the quotations an extraction holds: text, attribution, spans and all. Quotation results carry it so a
+    result cannot be reused for a different set of quotations that happens to share the same document hash."""
+    canonical = json.dumps(extraction.get("quotes", []), sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def check_batch(extraction: dict, sources: dict, base: Path) -> dict:
@@ -378,7 +482,8 @@ def check_batch(extraction: dict, sources: dict, base: Path) -> dict:
     counts: dict[str, int] = {}
     for r in results:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    return {"tool": TOOL, "extraction_sha256": extraction.get("source_sha256"), "quote_results": results,
+    return {"tool": TOOL, "extraction_sha256": extraction.get("source_sha256"),
+            "extraction_quotes_sha256": quotes_digest(extraction), "quote_results": results,
             "counts": counts, "problems": problems}
 
 

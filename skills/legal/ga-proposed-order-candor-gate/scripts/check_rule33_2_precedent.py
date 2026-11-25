@@ -47,6 +47,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -93,7 +94,24 @@ def use_instruction(result: str) -> str:
     }[result]
 
 
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+DISPOSITIONS = {"opinion", "rule36"}
+
+
+def cannot_classify(missing: list[str], facts) -> dict:
+    return {"tool": TOOL, "classification": "CANNOT_CLASSIFY", "missing": missing, "use": use_instruction("CANNOT_CLASSIFY"),
+            "notes": [RULE_NOTE], "inputs": facts}
+
+
+def vote_list_ok(value) -> bool:
+    return isinstance(value, list) and all(isinstance(v, str) for v in value)
+
+
 def classify(facts: dict) -> dict:
+    """Classify one decision. A fact of the wrong type is a missing fact: the result is CANNOT_CLASSIFY,
+    never a guess about what a value such as reported="no" or votes="full" was meant to say."""
+    if not isinstance(facts, dict):
+        return cannot_classify(["facts (must be a JSON object)"], facts)
     missing: list[str] = []
     notes: list[str] = []
     court = facts.get("court")
@@ -102,18 +120,25 @@ def classify(facts: dict) -> dict:
         if not court:
             missing.append("court")
         return {"tool": TOOL, "classification": result, "missing": missing, "use": use_instruction(result), "notes": [RULE_NOTE], "inputs": facts}
-    if facts.get("disposition", "opinion") == "rule36":
+    disposition = facts.get("disposition", "opinion")
+    if not (isinstance(disposition, str) and disposition in DISPOSITIONS):
+        missing.append("disposition (must be 'opinion' or 'rule36')")
+    elif disposition == "rule36":
         return {"tool": TOOL, "classification": "NO_PRECEDENTIAL_VALUE", "missing": [], "use": use_instruction("NO_PRECEDENTIAL_VALUE"), "notes": [RULE_NOTE], "inputs": facts}
     reported = facts.get("reported")
     if reported is None:
         missing.append("reported")
-    if reported is False:
+    elif not isinstance(reported, bool):
+        missing.append("reported (must be true or false)")
+    elif reported is False and not missing:
         return {"tool": TOOL, "classification": "NOT_PRECEDENT", "missing": [], "use": use_instruction("NOT_PRECEDENT"),
                 "notes": [RULE_NOTE, "An unreported decision can bind only in the same case (law of the case); that is not precedent for other cases."], "inputs": facts}
     raw_date = facts.get("decision_date")
     decided = None
-    if not raw_date:
+    if raw_date is None or raw_date == "":
         missing.append("decision_date")
+    elif not (isinstance(raw_date, str) and DATE_RE.match(raw_date)):
+        missing.append("decision_date (not YYYY-MM-DD)")
     else:
         try:
             decided = date.fromisoformat(raw_date)
@@ -121,9 +146,17 @@ def classify(facts: dict) -> dict:
             missing.append("decision_date (not YYYY-MM-DD)")
     votes = facts.get("votes")
     portions = facts.get("portions")
-    if not votes and not portions:
+    votes_given = votes is not None and votes != []
+    portions_given = portions is not None and portions != {}
+    if votes_given and not vote_list_ok(votes):
+        missing.append("votes (must be a list of vote strings, one per participating judge)")
+        votes_given = False
+    if portions_given and not (isinstance(portions, dict) and all(isinstance(k, str) and vote_list_ok(v) for k, v in portions.items())):
+        missing.append("portions (must be an object mapping a portion name to a list of vote strings)")
+        portions_given = False
+    if not votes_given and not portions_given and not any(m.startswith(("votes", "portions")) for m in missing):
         missing.append("votes (one entry per participating judge) or portions")
-    groups = ([("votes", votes)] if votes else []) + list((portions or {}).items())
+    groups = ([("votes", votes)] if votes_given else []) + (list(portions.items()) if portions_given else [])
     for label, group in groups:
         bad = [v for v in group if v not in VOTES]
         if bad:
@@ -138,18 +171,18 @@ def classify(facts: dict) -> dict:
             missing.append("en_banc (before August 1, 2020 a division has three judges and the Court en banc has more; "
                            + "; ".join(odd) + " vote entries. Say whether the Court sat en banc, or correct the votes)")
     if missing or decided is None:
-        return {"tool": TOOL, "classification": "CANNOT_CLASSIFY", "missing": missing, "use": use_instruction("CANNOT_CLASSIFY"), "notes": [RULE_NOTE], "inputs": facts}
+        return cannot_classify(missing, facts)
     before = decided < CUTOFF
     notes.append(RULE_NOTE)
     notes.append("Decided before August 1, 2020: the pre-cutoff test applies." if before else "Decided on or after August 1, 2020: the majority test applies.")
     if before and en_banc:
         notes.append("Court sat en banc before August 1, 2020: an opinion, or portion of one, in which a majority of the participating judges fully concur is binding.")
     detail: dict = {}
-    if votes:
+    if votes_given:
         whole, extra = classify_set(votes, before, en_banc)
         notes.extend(extra)
         detail["whole_opinion"] = whole
-    if portions:
+    if portions_given:
         detail["portions"] = {}
         for label, group in portions.items():
             outcome, extra = classify_set(group, before, en_banc)
@@ -157,17 +190,17 @@ def classify(facts: dict) -> dict:
             notes.extend(f"{label}: {n}" for n in extra)
         if not before:
             notes.append("Portion-by-portion treatment is written for pre-cutoff opinions; for later opinions it is applied by analogy and must be confirmed against the rule text.")
-    if portions and not votes:
+    if portions_given and not votes_given:
         classes = set(detail["portions"].values())
         result = classes.pop() if len(classes) == 1 else "PHYSICAL_PRECEDENT_ONLY"
         if len(detail["portions"]) > 1 and len(set(detail["portions"].values())) > 1:
             notes.append("Portions differ; the classification that applies is the one for the portion that supports the proposition cited.")
     else:
         result = detail["whole_opinion"]
-        if portions and any(v != "BINDING" for v in detail["portions"].values()) and result == "BINDING":
+        if portions_given and any(v != "BINDING" for v in detail["portions"].values()) and result == "BINDING":
             notes.append("The whole opinion is binding but at least one portion is not; use the portion that contains the proposition cited.")
     out = {"tool": TOOL, "classification": result, "detail": detail, "missing": [], "use": use_instruction(result), "notes": notes, "inputs": facts}
-    if "dissent" in (votes or []):
+    if votes_given and "dissent" in votes:
         out["notes"].append("A dissent exists; read it before relying on the majority's reasoning.")
     return out
 
@@ -187,6 +220,9 @@ def main(argv: list[str] | None = None) -> int:
         facts = json.loads(Path(args.input).read_text(encoding="utf-8")) if args.input else {}
     except (OSError, json.JSONDecodeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if not isinstance(facts, dict):
+        print("error: --input must hold a JSON object of facts", file=sys.stderr)
         return 2
     if args.court:
         facts["court"] = args.court

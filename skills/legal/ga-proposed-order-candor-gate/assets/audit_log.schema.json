@@ -109,7 +109,27 @@
           "id": { "type": "string" },
           "text": { "type": "string" },
           "status": { "type": "string" },
-          "speaker": { "type": ["string", "null"] }
+          "speaker": { "type": ["string", "null"] },
+          "source_pages": {
+            "type": ["object", "null"],
+            "required": ["start", "end"],
+            "properties": { "start": { "type": "integer" }, "end": { "type": "integer" } }
+          },
+          "bracket_alterations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["bracket", "source_text"],
+              "properties": {
+                "bracket": { "type": "string" },
+                "source_text": { "type": ["string", "null"] },
+                "quoted_as": { "type": ["string", "null"] },
+                "kind": { "type": "string" },
+                "changes_legal_word": { "type": "boolean" },
+                "critical_words": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
         }
       }
     },
@@ -129,6 +149,8 @@
       "properties": {
         "row": { "type": ["string", "null"] },
         "row_status": { "type": ["string", "null"] },
+        "court": { "type": ["string", "null"] },
+        "judge": { "type": ["string", "null"] },
         "ai_order_applies": { "type": ["boolean", "null"] },
         "certification_required": { "type": ["boolean", "null"] },
         "certification_status": { "type": ["string", "null"] }

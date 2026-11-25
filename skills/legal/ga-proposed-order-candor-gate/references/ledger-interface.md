@@ -21,7 +21,8 @@ python3 scripts/gate_verdict.py --extraction extraction.json --ledger ledger.jso
 {
   "schema": "candor-gate-ledger/1",
   "document": {"title": "...", "artifact": "proposed_order", "run_date": "YYYY-MM-DD", "source_sha256": "<from extraction.json>"},
-  "venue": {"row": "<row from circuit-ai-orders.md>", "row_status": "verified_excerpt", "ai_order_applies": true,
+  "venue": {"row": "<row from circuit-ai-orders.md>", "court": "<court the order was read for>", "judge": "<assigned judge>",
+            "row_status": "verified_excerpt", "ai_order_applies": true,
             "certification_required": true, "certification_status": "pending_attorney_signature",
             "trigger_language": "<quoted from the order>"},
   "authorities": {
@@ -31,7 +32,7 @@ python3 scripts/gate_verdict.py --extraction extraction.json --ledger ledger.jso
       "exists":     {"status": "PASS", "note": ""},
       "says_it":    {"status": "PASS", "note": ""},
       "still_good": {"status": "PASS", "checked_on": "YYYY-MM-DD", "note": ""},
-      "controls":   {"status": "PASS", "note": "", "rule33_2_facts": {"decision_date": "YYYY-MM-DD", "reported": true, "votes": ["full", "full", "dissent"]}, "cited_portion": "Division 2"},
+      "controls":   {"status": "PASS", "note": "", "court": "Court of Appeals of Georgia", "rule33_2_facts": {"decision_date": "YYYY-MM-DD", "reported": true, "votes": ["full", "full", "dissent"]}, "cited_portion": "Division 2"},
       "version":    {"status": "NOT_APPLICABLE"}
     }
   },
@@ -49,11 +50,17 @@ Allowed values: `artifact` is `proposed_order`, `inbound_proposed_order`, `brief
 The ledger states conclusions. The gate re-derives or caps what it can:
 
 - A PASS from a tier that is not primary, or from a scope that is a summary or headnote, is downgraded to UNVERIFIED.
+- A primary retrieval needs `retrieved_on` as a real calendar date written `YYYY-MM-DD`. Missing is `RETRIEVAL_DATE_MISSING`, a value that is not a date is `RETRIEVAL_DATE_INVALID`, and a date after the run date is `RETRIEVAL_DATE_AFTER_RUN` (all open). A date more than 30 days before the run date draws a `RETRIEVAL_STALE` review note (the 30 days is this skill's own convention).
+- The court that decided a case comes from the citation. When the citation does not name it, set `controls.court`; with neither the gate reports `COURT_UNIDENTIFIED` (open) and does not pass "Controls here". When the citation and `controls.court` disagree about whether it is the Court of Appeals of Georgia, the gate reports `COURT_CONFLICT` (open). Only a Court of Appeals decision is classified under Rule 33.2; any other named court is judged by the reviewer and carries a review note.
 - A Court of Appeals decision's Rule 33.2 class is computed from `rule33_2_facts`; a declared class is not read. Without the facts, `controls` is UNVERIFIED. For a decision before August 1, 2020 whose `votes` (or any portion's votes) do not have exactly three entries, add `"en_banc": true` or `false`; without it the gate cannot classify the decision and reports `CONTROLS_INPUTS_MISSING`.
 - A `controls` status of `FAIL` is kept even when the computed class is binding. The computed class can lower a PASS; it never raises a FAIL.
 - A PASS on `still_good` needs `checked_on`.
 - A statute, rule or constitutional provision needs `version` PASS with a `ledger_row` and a primary-tier source. Statute rows that do not say `incorporates_2026_acts: true` draw a currency review note.
-- Quotation results come from the quote checker, not from the ledger. The ledger adds only who is speaking.
+- A physical-precedent-only decision must carry the mark in each full cite's own trailing parenthetical, for example `(physical precedent only)`. Words in the next sentence, in another cite's parenthetical, inside a quotation, or negated ("not physical precedent") do not count, and an extraction that carries no parentheticals cannot show a mark. Short and `Id.` cites to such a decision draw a `PHYSICAL_PRECEDENT_SHORT_CITE` review note.
+- Every pinpoint cited for an authority (full, short and `Id.` cites) is listed in a `PINPOINTS_UNCHECKED` review note. The gate does not check pinpoints.
+- `venue.court` and `venue.judge` must be non-empty text whenever a venue row is named, and the audit echoes them (`VENUE_COURT_OR_JUDGE_MISSING`, open). An unknown venue is reported once as `VENUE_UNKNOWN`.
+- Quotation results come from the quote checker, not from the ledger. The ledger adds only who is speaking. The gate refuses results it cannot tie to this extraction: a different document hash or a different set of quotations is `QUOTE_RESULTS_STALE` (blocker), results with no quotation digest are `QUOTE_RESULTS_UNBOUND` (open), and a result status the gate does not recognize is `QUOTE_STATUS_UNRECOGNIZED` (open). A result with no `quote_id` leaves that quotation unchecked.
+- Bracketed alterations in a quotation that otherwise matches are listed in a `QUOTE_BRACKETED_ALTERATION` review note, naming each bracket and the source words it replaced. A bracket that changes a word that can reverse meaning is an `ALTERED` quotation.
 - Acknowledging a blocking extraction warning needs a non-empty `reason`; it is kept in the audit log as a review item.
 
 ## What the gate needs from a statute-authority ledger row

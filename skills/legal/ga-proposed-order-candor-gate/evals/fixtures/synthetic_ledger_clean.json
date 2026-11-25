@@ -8,6 +8,8 @@
   },
   "venue": {
     "row": "example-circuit-superior",
+    "court": "[synthetic] Superior Court of Example County",
+    "judge": "[synthetic] Judge Example Placeholder",
     "row_status": "verified_excerpt",
     "ai_order_applies": true,
     "certification_required": true,

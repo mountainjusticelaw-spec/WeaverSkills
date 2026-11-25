@@ -19,7 +19,7 @@
     "record_cites": 5,
     "blockers": 6,
     "open": 10,
-    "review": 4
+    "review": 8
   },
   "findings": [
     {
@@ -32,7 +32,7 @@
       "code": "PHYSICAL_PRECEDENT_NOT_MARKED",
       "severity": "BLOCKER",
       "target": "904 Ga. App. 5",
-      "message": "Controls here: Rule 33.2 class PHYSICAL_PRECEDENT_ONLY but the citation is not marked 'physical precedent only' (C4)"
+      "message": "Controls here: Rule 33.2 class PHYSICAL_PRECEDENT_ONLY but the citation is not marked 'physical precedent only' in its own parenthetical (C4)"
     },
     {
       "code": "AUTHORITY_NOT_FOUND",
@@ -119,10 +119,34 @@
       "message": "The circuit-orders row for 'example-circuit-superior' is not a verified row (status: lead). Read the court's current order before filing; a lead cannot clear a filing."
     },
     {
+      "code": "PINPOINTS_UNCHECKED",
+      "severity": "REVIEW",
+      "target": "901 Ga. App. 12",
+      "message": "Pinpoint(s) cited for this authority: 15, 16. The gate does not check that the proposition or quotation is on those pages; confirm each against the opinion."
+    },
+    {
       "code": "CONTROLS_JUDGED_NOT_COMPUTED",
       "severity": "REVIEW",
       "target": "902 Ga. 340",
       "message": "Controls here: Supreme Court of Georgia; binding on this court. Judged by the reviewer; the gate does not encode this court's precedential rules."
+    },
+    {
+      "code": "PINPOINTS_UNCHECKED",
+      "severity": "REVIEW",
+      "target": "902 Ga. 340",
+      "message": "Pinpoint(s) cited for this authority: 344, 345. The gate does not check that the proposition or quotation is on those pages; confirm each against the opinion."
+    },
+    {
+      "code": "PINPOINTS_UNCHECKED",
+      "severity": "REVIEW",
+      "target": "904 Ga. App. 5",
+      "message": "Pinpoint(s) cited for this authority: 9. The gate does not check that the proposition or quotation is on those pages; confirm each against the opinion."
+    },
+    {
+      "code": "PINPOINTS_UNCHECKED",
+      "severity": "REVIEW",
+      "target": "905 Ga. App. 210",
+      "message": "Pinpoint(s) cited for this authority: 213. The gate does not check that the proposition or quotation is on those pages; confirm each against the opinion."
     },
     {
       "code": "RULE_VERSION_CHECK",
@@ -302,7 +326,7 @@
         },
         "controls": {
           "status": "FAIL",
-          "note": "Rule 33.2 class PHYSICAL_PRECEDENT_ONLY but the citation is not marked 'physical precedent only' (C4)",
+          "note": "Rule 33.2 class PHYSICAL_PRECEDENT_ONLY but the citation is not marked 'physical precedent only' in its own parenthetical (C4)",
           "code": "PHYSICAL_PRECEDENT_NOT_MARKED",
           "severity": "BLOCKER"
         },
@@ -485,6 +509,10 @@
       "authority_key": "901 Ga. App. 12",
       "record_cite_id": null,
       "attribution": "inferred_preceding_near",
+      "source_pages": {
+        "start": 15,
+        "end": 15
+      },
       "speaker": "majority",
       "status": "EXACT",
       "note": "",
@@ -504,6 +532,7 @@
       "authority_key": "904 Ga. App. 5",
       "record_cite_id": null,
       "attribution": "inferred_preceding_near",
+      "source_pages": null,
       "speaker": "majority",
       "status": "ALTERED",
       "note": "",
@@ -526,6 +555,7 @@
       "authority_key": null,
       "record_cite_id": null,
       "attribution": "none",
+      "source_pages": null,
       "speaker": null,
       "status": "NO_ATTRIBUTION",
       "note": "no authority or record cite; attribute it or remove it",
@@ -539,6 +569,7 @@
       "authority_key": null,
       "record_cite_id": "RC5",
       "attribution": "record_following_near",
+      "source_pages": null,
       "speaker": null,
       "status": "RECORD_QUOTE",
       "note": "attributed to the record; check it against the record, not against an authority",
@@ -595,6 +626,8 @@
   "venue": {
     "row": "example-circuit-superior",
     "row_status": "lead",
+    "court": "[synthetic] Superior Court of Example County",
+    "judge": "[synthetic] Judge Example Placeholder",
     "ai_order_applies": null,
     "certification_required": null,
     "certification_status": null,
@@ -612,9 +645,11 @@
   "limitations": [
     "The gate checks structure and records, not meaning. It cannot detect a real case cited for the opposite of its holding; the 'Says it' column is the reviewer's reading, recorded in the ledger and checked only for source quality.",
     "Citation extraction is pattern matching. Anything it does not recognize is not checked; blocking extraction warnings must be acknowledged with a reason.",
+    "Pinpoint pages are not checked. The gate lists every pinpoint a document cites for each authority and flags them for review; it does not confirm that the proposition or quotation is on that page.",
+    "Bracketed alterations in a quotation are reported as the extractor reads them (what each bracket replaced in the source). Whether an alteration is fair to the court's meaning is the attorney's judgment.",
     "Statute text from a mirror is never treated as verified, and Georgia Code text retrieved for this skill stops at the 2025 session. The 2026 acts are not incorporated unless a ledger row says they are.",
     "Source text reached 'via connector, not direct' is labelled that way in the audit log. Quote only after reading the opinion itself.",
-    "The Rule 33.2 classification encodes the rule as read from the Court of Appeals rules effective March 26, 2026; confirm the rule version in force when you rely on it.",
+    "The Rule 33.2 classification encodes the rule as read from the Court of Appeals rules effective March 26, 2026; confirm the rule version in force when you rely on it. The clause on pre-2020 en banc decisions was read on 2026-11-25 from a court-rules mirror and a law-firm article, not from the court's own text.",
     "This tool has not been evaluated against real filings. Treat HOLD as binding and ATTORNEY_REVIEW_READY as a starting point for attorney review."
   ]
 }

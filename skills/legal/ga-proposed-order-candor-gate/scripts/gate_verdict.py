@@ -57,18 +57,34 @@ STALE_CHECK_DAYS = 30  # this skill's own convention for flagging an old citator
 SEVERITY_RANK = {"BLOCKER": 0, "OPEN": 1, "REVIEW": 2}
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 PHYSICAL_RE = re.compile(r"physical\s+precedent", re.I)
+# "(not physical precedent)", "(no physical precedent value)": the words are there but they say the opposite.
+NEGATED_PHYSICAL_RE = re.compile(r"\b(?:not|no|non|never)\b[\s-]+(?:\w+\s+){0,2}?physical\s+precedent", re.I)
+QUOTE_MARKS = '"“”„″'
+COURT_OF_APPEALS = "Court of Appeals of Georgia"
+# Spellings of the Court of Appeals of Georgia, after lower-casing and dropping periods and commas.
+COURT_OF_APPEALS_NAMES = {
+    "court of appeals of georgia", "georgia court of appeals", "court of appeals of ga", "ga court of appeals",
+    "ga ct app", "georgia ct app", "ga app", "georgia app", "ga court app",
+}
+KNOWN_QUOTE_STATUSES = {"EXACT", "NORMALIZED_MATCH", "ALTERED", "NOT_FOUND", "RECORD_QUOTE", "NO_ATTRIBUTION",
+                        "NO_SOURCE_TEXT", "SOURCE_NOT_PRIMARY_TEXT"}
 LIMITATIONS = [
     "The gate checks structure and records, not meaning. It cannot detect a real case cited for the opposite of its holding; the 'Says it' column is the reviewer's reading, recorded in the ledger and checked only for source quality.",
     "Citation extraction is pattern matching. Anything it does not recognize is not checked; blocking extraction warnings must be acknowledged with a reason.",
+    "Pinpoint pages are not checked. The gate lists every pinpoint a document cites for each authority and flags them for review; it does not confirm that the proposition or quotation is on that page.",
+    "Bracketed alterations in a quotation are reported as the extractor reads them (what each bracket replaced in the source). Whether an alteration is fair to the court's meaning is the attorney's judgment.",
     "Statute text from a mirror is never treated as verified, and Georgia Code text retrieved for this skill stops at the 2025 session. The 2026 acts are not incorporated unless a ledger row says they are.",
     "Source text reached 'via connector, not direct' is labelled that way in the audit log. Quote only after reading the opinion itself.",
-    "The Rule 33.2 classification encodes the rule as read from the Court of Appeals rules effective March 26, 2026; confirm the rule version in force when you rely on it.",
+    "The Rule 33.2 classification encodes the rule as read from the Court of Appeals rules effective March 26, 2026; confirm the rule version in force when you rely on it. The clause on pre-2020 en banc decisions was read on 2026-11-25 from a court-rules mirror and a law-firm article, not from the court's own text.",
     "This tool has not been evaluated against real filings. Treat HOLD as binding and ATTORNEY_REVIEW_READY as a starting point for attorney review.",
 ]
 
 
 def _load_sibling(name: str):
     path = Path(__file__).resolve().parent / f"{name}.py"
+    loaded = sys.modules.get(name)
+    if loaded is not None and getattr(loaded, "__file__", None) and Path(loaded.__file__).resolve() == path:
+        return loaded  # already imported from this very file; do not replace it under another importer's feet
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
@@ -77,6 +93,7 @@ def _load_sibling(name: str):
 
 
 rule33 = _load_sibling("check_rule33_2_precedent")
+quote_verifier = _load_sibling("verify_quote_exactness")
 
 
 class Findings:
@@ -123,7 +140,8 @@ def parse_date(value) -> date | None:
 
 
 def retrieval_of(entry: dict | None) -> tuple[str, str | None, bool]:
-    ret = (entry or {}).get("retrieval") or {}
+    ret = (entry or {}).get("retrieval")
+    ret = ret if isinstance(ret, dict) else {}
     tier = ret.get("tier") if ret.get("tier") in ALL_TIERS else "NONE"
     return tier, ret.get("scope"), ret.get("full_text_retrieved") is True
 
@@ -210,6 +228,41 @@ def case_cites_for(extraction: dict, key: str) -> list[dict]:
     return [c for c in extraction.get("cases", []) if c.get("key") == key and c.get("kind") == "full"]
 
 
+def later_cites_for(extraction: dict, key: str) -> list[dict]:
+    """Short cites and Id. cites that the extractor resolved to this authority."""
+    return [c for c in (extraction.get("short_cites") or []) + (extraction.get("id_cites") or []) if c.get("key") == key]
+
+
+def has_physical_precedent_mark(cite: dict) -> bool:
+    """True only when the cite's own trailing parenthetical says 'physical precedent' and does not deny it.
+
+    Words in the sentence after the cite, in another cite's parenthetical or inside a quotation do not count, and an
+    extraction that carries no parentheticals cannot show a mark at all.
+    """
+    for paren in cite.get("trailing_parentheticals") or []:
+        if not isinstance(paren, str) or any(ch in paren for ch in QUOTE_MARKS) or paren.lstrip()[:1] in ("'", "‘"):
+            continue  # a quotation is somebody else's words, not the filer's mark
+        if PHYSICAL_RE.search(paren) and not NEGATED_PHYSICAL_RE.search(paren):
+            return True
+    return False
+
+
+def pinpoints_for(extraction: dict, key: str) -> list[str]:
+    pins: list[str] = []
+    for cite in case_cites_for(extraction, key):
+        pins += [str(p.get("pin")) for p in cite.get("pinpoints") or [] if isinstance(p, dict) and p.get("pin")]
+    pins += [str(c["pinpoint"]) for c in later_cites_for(extraction, key) if c.get("pinpoint")]
+    return list(dict.fromkeys(pins))
+
+
+def court_key(name: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[.,]", "", name.lower())).strip()
+
+
+def is_court_of_appeals(name: str) -> bool:
+    return court_key(name) in COURT_OF_APPEALS_NAMES
+
+
 def check_controls(entry, auth, extraction):
     status, block = ledger_status(entry, "controls")
     if auth["type"] != "case":
@@ -218,11 +271,23 @@ def check_controls(entry, auth, extraction):
         if status in ALLOWED["controls"]:
             return res(status, block.get("note", ""))
         return res("UNVERIFIED", "invalid ledger status", "LEDGER_STATUS_INVALID")
-    court = auth.get("court_hint")
-    if court != "Court of Appeals of Georgia":
+    hint = auth.get("court_hint") if isinstance(auth.get("court_hint"), str) and auth.get("court_hint").strip() else None
+    named = block.get("court") if isinstance(block.get("court"), str) and block.get("court").strip() else None
+    reviewer_note = (block.get("note") or "").strip() if isinstance(block.get("note"), str) else ""
+    if hint is None and named is None:
+        if status == "FAIL":  # a reviewer's FAIL stands without knowing which court it was
+            return res("FAIL", reviewer_note)
+        return res("UNVERIFIED", "the court that decided this case is not identified: the citation does not name it and the ledger has no controls.court. "
+                                 "Name the court so the gate knows whether Rule 33.2 applies.", "COURT_UNIDENTIFIED", "OPEN")
+    if hint is not None and named is not None and (hint == COURT_OF_APPEALS) != is_court_of_appeals(named):
+        if status == "FAIL":
+            return res("FAIL", reviewer_note)
+        return res("UNVERIFIED", f"the citation reads as '{hint}' but the ledger names '{named}'. Resolve which court decided this case before relying on it.",
+                   "COURT_CONFLICT", "OPEN")
+    if not (hint == COURT_OF_APPEALS or (named is not None and is_court_of_appeals(named))):
         if status not in ALLOWED["controls"] or status == "NOT_APPLICABLE":
             return res("UNVERIFIED", "this court's decision is not classified by the gate; the ledger must say whether it controls here", "CONTROLS_UNVERIFIED")
-        note = block.get("note", "").strip()
+        note = reviewer_note
         if status != "PASS":
             return res(status, note)
         return res("PASS", (note.rstrip(".") + ". " if note else "") + "Judged by the reviewer; the gate does not encode this court's precedential rules.",
@@ -232,7 +297,7 @@ def check_controls(entry, auth, extraction):
         # The computed class can lower a reviewer's PASS but never raise a reviewer's FAIL: a reviewer who
         # found the decision does not control here (posture, issue, later reversal) has said something
         # Rule 33.2 cannot see.
-        reason = (block.get("note") or "").strip() or "no reason given"
+        reason = reviewer_note or "no reason given"
         if computed["status"] != "FAIL":
             return res("FAIL", f"Reviewer recorded that this decision does not control here: {reason}. "
                                f"Computed Rule 33.2 result: {computed['status']}" + (f" ({computed['note']})" if computed["note"] else ""))
@@ -261,11 +326,13 @@ def controls_from_rule33_2(auth, extraction, block):
         return res("PASS", f"Rule 33.2 class BINDING. {notes}".strip())
     if cls == "PHYSICAL_PRECEDENT_ONLY":
         cites = case_cites_for(extraction, auth["key"])
-        unmarked = [c["id"] for c in cites if not PHYSICAL_RE.search(c.get("raw", "") + " " + c.get("context_after", ""))]
+        unmarked = [c["id"] for c in cites if not has_physical_precedent_mark(c)]
         if unmarked or not cites:
-            return res("FAIL", f"Rule 33.2 class PHYSICAL_PRECEDENT_ONLY but the citation is not marked 'physical precedent only' ({', '.join(unmarked) or 'no full cite found'})",
+            return res("FAIL", f"Rule 33.2 class PHYSICAL_PRECEDENT_ONLY but the citation is not marked 'physical precedent only' in its own parenthetical ({', '.join(unmarked) or 'no full cite found'})",
                        "PHYSICAL_PRECEDENT_NOT_MARKED", "BLOCKER")
-        return res("PASS", f"Rule 33.2 class PHYSICAL_PRECEDENT_ONLY, marked as such in the citation; persuasive only. {notes}".strip())
+        out = res("PASS", f"Rule 33.2 class PHYSICAL_PRECEDENT_ONLY, marked as such in every full cite; persuasive only. {notes}".strip())
+        out["physical_precedent_only"] = True  # read, and removed, by evaluate_authority
+        return out
     if cls == "NOT_PRECEDENT":
         return res("UNVERIFIED", f"Unreported decision: neither binding nor physical precedent. The attorney decides whether it may be cited at all. {notes}".strip(),
                    "UNREPORTED_DECISION_CITED", "OPEN")
@@ -274,6 +341,24 @@ def controls_from_rule33_2(auth, extraction, block):
     if cls == "DEPENDS_ON_SPECIAL_CONCURRENCE":
         return res("UNVERIFIED", "Outcome depends on a special concurrence that has not been read; treat as physical precedent only until it is", "SPECIAL_CONCURRENCE_UNREAD", "OPEN")
     return res("UNVERIFIED", "cannot classify: " + "; ".join(result.get("missing", [])), "CONTROLS_INPUTS_MISSING", "OPEN")
+
+
+def check_retrieval_date(key: str, value, run_date, findings: Findings) -> None:
+    """A primary retrieval must say when it happened: the text, the treatment and the rule all move."""
+    if value is None or (isinstance(value, str) and not value.strip()):
+        findings.add("RETRIEVAL_DATE_MISSING", "OPEN", key,
+                     "The ledger does not say when this authority's text was retrieved (retrieval.retrieved_on, YYYY-MM-DD). An undated retrieval cannot be placed against the run date.")
+        return
+    retrieved = parse_date(value)
+    if retrieved is None:
+        findings.add("RETRIEVAL_DATE_INVALID", "OPEN", key,
+                     f"retrieval.retrieved_on must be a calendar date written YYYY-MM-DD; got {value!r}.")
+    elif run_date is not None and retrieved > run_date:
+        findings.add("RETRIEVAL_DATE_AFTER_RUN", "OPEN", key,
+                     f"retrieved_on {value} is after the run date {run_date.isoformat()}; one of the two dates is wrong.")
+    elif run_date is not None and (run_date - retrieved).days > STALE_CHECK_DAYS:
+        findings.add("RETRIEVAL_STALE", "REVIEW", key,
+                     f"The text was retrieved {value}, more than {STALE_CHECK_DAYS} days before the run date. Retrieve it again before filing; opinions, treatment and rules change.")
 
 
 def evaluate_authority(auth: dict, entry: dict | None, extraction: dict, run_date, findings: Findings) -> dict:
@@ -286,10 +371,12 @@ def evaluate_authority(auth: dict, entry: dict | None, extraction: dict, run_dat
         record["checks"] = {c: res("UNVERIFIED", "no ledger entry") for c in CHECKS}
         return record
     tier, scope, full_text = retrieval_of(entry)
-    ret = entry.get("retrieval") or {}
+    ret = entry.get("retrieval") if isinstance(entry.get("retrieval"), dict) else {}
     record["retrieval"] = {"tier": tier, "scope": scope, "full_text_retrieved": full_text, "tool": ret.get("tool"),
                            "retrieved_on": ret.get("retrieved_on"), "source_ref": ret.get("source_ref"),
                            "label": "via connector, not direct" if tier == "PRIMARY_VIA_CONNECTOR" else ret.get("label")}
+    if tier in PRIMARY_TIERS:
+        check_retrieval_date(key, ret.get("retrieved_on"), run_date, findings)
     if tier in ("MIRROR", "SECONDARY", "NONE"):
         findings.add("NO_PRIMARY_RETRIEVAL", "OPEN", key,
                      f"Retrieval tier is {tier}. Text from a mirror, a secondary source or no source does not verify an authority; retrieve it from a primary source.")
@@ -305,6 +392,16 @@ def evaluate_authority(auth: dict, entry: dict | None, extraction: dict, run_dat
         "version": check_version(entry, auth, tier),
     }
     record["checks"] = checks
+    if checks["controls"].pop("physical_precedent_only", False):
+        later = [c["id"] for c in later_cites_for(extraction, key) if c.get("id")]
+        if later:
+            findings.add("PHYSICAL_PRECEDENT_SHORT_CITE", "REVIEW", key,
+                         f"{', '.join(later)} refer back to a decision that is physical precedent only. The gate checks the mark on full cites only; "
+                         "confirm each later reference does not present the decision as binding.")
+    pins = pinpoints_for(extraction, key) if auth["type"] == "case" else []
+    if pins:
+        findings.add("PINPOINTS_UNCHECKED", "REVIEW", key,
+                     f"Pinpoint(s) cited for this authority: {', '.join(pins)}. The gate does not check that the proposition or quotation is on those pages; confirm each against the opinion.")
     for name, result in checks.items():
         code, severity = result.get("code"), result.get("severity")
         status = result["status"]
@@ -319,8 +416,25 @@ def evaluate_authority(auth: dict, entry: dict | None, extraction: dict, run_dat
     return record
 
 
+def bracket_message(alterations: list) -> str:
+    parts = []
+    for a in alterations:
+        if not isinstance(a, dict):
+            continue
+        parts.append(f"{a.get('bracket')} stands in for source text '{a.get('source_text')}'")
+    return ("Bracketed alteration: " + "; ".join(parts) + ". The gate reports what each bracket replaced; "
+            "the attorney decides whether the alteration is fair to the court's meaning.")
+
+
+def source_pages_of(result: dict) -> dict | None:
+    start, end = result.get("source_page_start"), result.get("source_page_end")
+    if isinstance(start, int) and not isinstance(start, bool):
+        return {"start": start, "end": end if isinstance(end, int) and not isinstance(end, bool) else start}
+    return None
+
+
 def evaluate_quotes(extraction: dict, quotes_doc: dict | None, ledger: dict, findings: Findings) -> list[dict]:
-    by_id = {r["quote_id"]: r for r in (quotes_doc or {}).get("quote_results", [])}
+    by_id = {r["quote_id"]: r for r in (quotes_doc or {}).get("quote_results", []) if isinstance(r, dict) and isinstance(r.get("quote_id"), str)}
     manual = ledger.get("quote_checks") or {}
     record_checks = ledger.get("record_checks") or {}
     out = []
@@ -328,7 +442,7 @@ def evaluate_quotes(extraction: dict, quotes_doc: dict | None, ledger: dict, fin
         qid = q["id"]
         target = f"{qid} ({q.get('authority_key') or q.get('record_cite_id') or 'unattributed'})"
         row = {"id": qid, "text": q["text"], "authority_key": q.get("authority_key"), "record_cite_id": q.get("record_cite_id"),
-               "attribution": q.get("attribution")}
+               "attribution": q.get("attribution"), "source_pages": None}
         result = by_id.get(qid)
         speaker = (manual.get(qid) or {}).get("speaker")
         row["speaker"] = speaker
@@ -337,9 +451,20 @@ def evaluate_quotes(extraction: dict, quotes_doc: dict | None, ledger: dict, fin
             findings.add("QUOTE_NOT_CHECKED", "OPEN", target, "Quotation was not run through the exactness check.")
             out.append(row)
             continue
-        status = result["status"]
+        status = result.get("status")
+        alterations = result.get("bracket_alterations")
         row.update(status=status, note=result.get("note", ""), counts_as_verified=bool(result.get("counts_as_verified")),
-                   source=result.get("source"), critical_word_changes=result.get("critical_word_changes"))
+                   source=result.get("source"), critical_word_changes=result.get("critical_word_changes"),
+                   source_pages=source_pages_of(result))
+        if isinstance(alterations, list) and alterations:
+            row["bracket_alterations"] = alterations
+        if status not in KNOWN_QUOTE_STATUSES:
+            row.update(status="UNRECOGNIZED_STATUS", counts_as_verified=False,
+                       note=f"the quotation result carries status {status!r}, which the gate does not recognize")
+            findings.add("QUOTE_STATUS_UNRECOGNIZED", "OPEN", target,
+                         f"The quotation check returned status {status!r}, which the gate does not recognize, so it cannot count the quotation as verified.")
+            out.append(row)
+            continue
         if status == "RECORD_QUOTE":
             rc = record_checks.get(q.get("record_cite_id"))
             if isinstance(rc, dict) and rc.get("status") == "PASS":
@@ -367,8 +492,10 @@ def evaluate_quotes(extraction: dict, quotes_doc: dict | None, ledger: dict, fin
                 findings.add("QUOTE_SPEAKER_NEEDS_DECISION", "OPEN", target, f"Words match; speaker is '{speaker}'. The attorney decides whether the document characterizes it accurately.")
             elif speaker not in SPEAKER_OK:
                 findings.add("QUOTE_SPEAKER_UNCONFIRMED", "OPEN", target, "Words match, but the ledger does not record who is speaking (majority, statute text, dissent, party argument). Record it after reading the passage in context.")
-            elif result.get("source", {}).get("scope") == "passages":
+            elif (result.get("source") or {}).get("scope") == "passages":
                 findings.add("QUOTE_PASSAGES_ONLY", "REVIEW", target, "Matched against retrieved passages only; read the surrounding opinion.")
+            if isinstance(alterations, list) and alterations:
+                findings.add("QUOTE_BRACKETED_ALTERATION", "REVIEW", target, bracket_message(alterations))
         out.append(row)
     return out
 
@@ -417,10 +544,13 @@ def evaluate_warnings(extraction: dict, ledger: dict, findings: Findings) -> lis
                          f"{w.get('detail', '')} Acknowledged: {ack['reason']}")
         else:
             findings.add(f"EXTRACTION_{w['code']}", "REVIEW", "extraction", w.get("detail", ""))
-    if not (extraction.get("authorities") or extraction.get("quotes") or extraction.get("record_cites")):
+    if not extraction.get("authorities"):
+        # Record cites and quotations are not legal authority: an order that only cites "(R. 4)" has still cited nothing
+        # the gate could verify, and that is the case a pattern-matching extractor is most likely to have got wrong.
         if warning_acknowledgement({"code": "NO_CITATIONS_FOUND", "detail": ""}, acks) is None:
             findings.add("NO_CITATIONS_FOUND", "OPEN", "extraction",
-                         "The extractor found no citations, quotations or record cites. Confirm by reading that the document really cites nothing, then acknowledge NO_CITATIONS_FOUND with a reason.")
+                         "The extractor found no legal authorities (cases, statutes, rules or constitutional provisions). Record cites and quotations do not count. "
+                         "Confirm by reading that the document really cites no authority, then acknowledge NO_CITATIONS_FOUND with a reason.")
     return out
 
 
@@ -431,11 +561,17 @@ def evaluate_venue(ledger: dict, findings: Findings, actions: list[str]) -> dict
     applies = venue.get("ai_order_applies")
     required = venue.get("certification_required")
     cert = venue.get("certification_status")
-    out = {"row": row, "row_status": row_status, "ai_order_applies": applies, "certification_required": required,
+    out = {"row": row, "row_status": row_status, "court": venue.get("court"), "judge": venue.get("judge"),
+           "ai_order_applies": applies, "certification_required": required,
            "certification_status": cert, "trigger_language": venue.get("trigger_language")}
     if not row or row == "unknown":
         findings.add("VENUE_UNKNOWN", "OPEN", "venue", "The court or judge is not identified, so whether an AI standing order applies is unknown. Identify the venue and read its current order.")
         return out
+    absent = [f"venue.{f}" for f in ("court", "judge") if not (isinstance(venue.get(f), str) and venue[f].strip())]
+    if absent:
+        findings.add("VENUE_COURT_OR_JUDGE_MISSING", "OPEN", "venue",
+                     f"The ledger names a circuit-orders row but not the court and judge it was read for ({' and '.join(absent)} missing or not text). "
+                     "Record both, so the report shows which court's and which judge's order the check relied on.")
     if row_status not in ROW_STATUSES or row_status in ("lead", "none"):
         findings.add("VENUE_ROW_NOT_VERIFIED", "OPEN", "venue",
                      f"The circuit-orders row for '{row}' is not a verified row (status: {row_status}). Read the court's current order before filing; a lead cannot clear a filing.")
@@ -469,8 +605,17 @@ def evaluate_document(ledger: dict, extraction: dict, quotes_doc: dict | None, f
         findings.add("LEDGER_NOT_BOUND_TO_DOCUMENT", "OPEN", "document", "The ledger does not record the sha256 of the document text it was prepared against.")
     elif bound != extraction.get("source_sha256"):
         findings.add("LEDGER_STALE", "BLOCKER", "document", "The ledger was prepared against different document text than the extraction. Re-extract and re-verify.")
-    if quotes_doc is not None and quotes_doc.get("extraction_sha256") != extraction.get("source_sha256"):
-        findings.add("QUOTE_RESULTS_STALE", "BLOCKER", "document", "The quotation results were produced from a different extraction.")
+    if quotes_doc is not None:
+        if quotes_doc.get("extraction_sha256") != extraction.get("source_sha256"):
+            findings.add("QUOTE_RESULTS_STALE", "BLOCKER", "document", "The quotation results were produced from a different extraction.")
+        else:
+            bound_quotes = quotes_doc.get("extraction_quotes_sha256")
+            if not bound_quotes:
+                findings.add("QUOTE_RESULTS_UNBOUND", "OPEN", "document",
+                             "The quotation results do not record a digest of the quotations they were checked for, so they cannot be tied to this extraction's quotations. Re-run verify_quote_exactness.py.")
+            elif bound_quotes != quote_verifier.quotes_digest(extraction):
+                findings.add("QUOTE_RESULTS_STALE", "BLOCKER", "document",
+                             "The quotation results were produced for a different set of quotations than this extraction holds (same document, different quotations). Re-run verify_quote_exactness.py.")
     return doc, run_date, artifact
 
 

@@ -32,7 +32,7 @@ The result is `HOLD` or `ATTORNEY_REVIEW_READY`. Never "cleared", never "verifie
 ## Inputs required
 
 1. **The text of the document**, as plain text. If you have a PDF or word-processor file, convert it to text first, say how, and check the text against the original; the audit log is bound to the hash of that text.
-2. **Venue**: court, county and assigned judge. An unknown venue holds the filing.
+2. **Venue**: court, county and assigned judge. An unknown venue holds the filing, and the ledger records the court and judge by name.
 3. **Artifact and direction**: `proposed_order`, `inbound_proposed_order`, `brief` or `other`.
 4. **A run date** (today's date, `YYYY-MM-DD`). The gate does not read the clock.
 5. **A way to retrieve primary text** for each authority: a research connector that returns full opinion or statute text, the court's or legislature's own site, or text the attorney supplies. If none is available the authorities stay unverified and the filing is held.
@@ -70,7 +70,7 @@ Match the court to a row in `references/circuit-ai-orders.md`. The row's status 
 
 ### 3. Retrieve every authority, primary text only
 
-For each authority key, retrieve the full text from the most primary source available and save it as a text file. Build `sources.json` mapping the key to the file, its tier and its scope (`full_opinion`, `statute_text`, `rule_text`, `constitution_text`, `passages`, `summary`, `headnote`). `evals/fixtures/sources.json` is a worked example. Record the tool, the retrieval date and a source reference. Do not upgrade a tier because the text looks right. A `passages` scope counts with a review note: read the surrounding opinion to confirm the passage is the holding and not argument, dicta or a dissent.
+For each authority key, retrieve the full text from the most primary source available and save it as a text file. Build `sources.json` mapping the key to the file, its tier and its scope (`full_opinion`, `statute_text`, `rule_text`, `constitution_text`, `passages`, `summary`, `headnote`). `evals/fixtures/sources.json` is a worked example. Record the tool, the retrieval date (`YYYY-MM-DD`; a primary retrieval with no valid date holds the filing, and one more than 30 days old draws a review note) and a source reference. Do not upgrade a tier because the text looks right. A `passages` scope counts with a review note: read the surrounding opinion to confirm the passage is the holding and not argument, dicta or a dissent.
 
 ### 4. Check quotations
 
@@ -89,10 +89,10 @@ This is the reviewer's work. For each authority, read the retrieved full text an
 | Exists | Confirm the citation points to the intended case or provision | PASS only from a primary tier |
 | Says it | Read the opinion; decide whether it supports the proposition the order states, in the posture the order uses it. A case cited for the opposite of its holding passes every mechanical check | PASS only from retrieved text at a primary tier; a summary or headnote cannot pass |
 | Still good | Run the citator and read the treatment; record `checked_on` | PASS needs a date no later than the run date; a check older than 30 days at the run date draws a review note (the skill's own convention, not a rule) |
-| Controls here | For a Court of Appeals decision, record the decision date, whether it is reported, and the vote of each participating judge (`full`, `judgment-only`, `special`, `special-without-agreement`, `dissent`). For a decision before August 1, 2020 that does not have exactly three votes, also record `en_banc` | The gate computes the Rule 33.2 class from those facts and ignores a declared class. It can lower your PASS; it never raises your FAIL |
+| Controls here | Name the court if the citation does not (`controls.court`). For a Court of Appeals decision, record the decision date, whether it is reported, and the vote of each participating judge (`full`, `judgment-only`, `special`, `special-without-agreement`, `dissent`). For a decision before August 1, 2020 that does not have exactly three votes, also record `en_banc` | The gate computes the Rule 33.2 class from those facts and ignores a declared class. An unidentified court holds. It can lower your PASS; it never raises your FAIL |
 | Right version | For a statute, rule or constitutional provision, tie it to a statute-ledger row and a primary-tier text | PASS needs a ledger row and a primary tier; a mirror cannot verify |
 
-Mark each check `UNVERIFIED` until you have actually done it. Also record, for every quotation, **who is speaking**: majority, statute text, rule text, constitution text, concurrence, dicta, dissent, party argument, headnote, syllabus or editorial. A quotation that matches the opinion can still be a party's argument or a dissent. Mark each record cite `PASS` or `FAIL` after checking it against the record; this skill does not retrieve the record.
+Check every pinpoint the document cites against the opinion yourself; the gate lists them and does not check them. Mark each check `UNVERIFIED` until you have actually done it. Also record, for every quotation, **who is speaking**: majority, statute text, rule text, constitution text, concurrence, dicta, dissent, party argument, headnote, syllabus or editorial. A quotation that matches the opinion can still be a party's argument or a dissent. Mark each record cite `PASS` or `FAIL` after checking it against the record; this skill does not retrieve the record.
 
 Do not read a decision as binding because it was published. Read the votes off the opinion. Rule 33.2 can be checked on its own:
 
@@ -121,7 +121,7 @@ In the conversation, lead with the verdict. Then, in this order:
 
 1. **Verdict**: `HOLD` or `ATTORNEY_REVIEW_READY`, with the document, venue, run date and the document's hash.
 2. **BLOCKERS and OPEN items**: one line each, with the authority or quotation it concerns and the finding code. A filing is held if any is present.
-3. **REVIEW notes**: caveats that do not hold the filing (passages-only retrieval, statute text currency, unchecked record cites, a stale citator check).
+3. **REVIEW notes**: caveats that do not hold the filing (passages-only retrieval, statute text currency, unchecked record cites, unchecked pinpoints, bracketed alterations, a stale citator check or retrieval, short cites to a physical-precedent decision).
 4. **Attorney actions**: read each authority's full text, decide on any pending certification, resolve every item above, re-run after any edit.
 5. **What was verified, what was inferred, what is unknown**, with the retrieval tier of each source and the words "via connector, not direct" where that applies.
 
@@ -131,8 +131,8 @@ Never write "cleared", "verified for filing", "safe to file" or "no issues". `AT
 
 | Severity | Meaning | Effect |
 |---|---|---|
-| BLOCKER | A defect or a broken binding: authority not found, holding mismatch, negative treatment, does not control, altered or unattributed quotation, unmarked physical precedent, Rule 36 affirmance cited, missing ledger entry, ledger or quotation results prepared against different document text | `HOLD` |
-| OPEN | Something not yet checked or left to the attorney: no primary retrieval, unverified check, unchecked quotation, unreported decision cited, a special concurrence not yet read, undetermined venue or AI-order applicability, unacknowledged blocking warning | `HOLD` |
+| BLOCKER | A defect or a broken binding: authority not found, holding mismatch, negative treatment, does not control, altered or unattributed quotation, unmarked physical precedent, Rule 36 affirmance cited, missing ledger entry, ledger or quotation results prepared against different document text or different quotations | `HOLD` |
+| OPEN | Something not yet checked or left to the attorney: no primary retrieval, a primary retrieval with no valid date, unverified check, unidentified or conflicting court, unchecked quotation or an unrecognized quotation result, unreported decision cited, a special concurrence not yet read, undetermined venue or AI-order applicability, court or judge not named, no legal authority found, unacknowledged blocking warning | `HOLD` |
 | REVIEW | A caveat for the attorney | No effect on the verdict |
 
 Acknowledging a blocking extraction warning needs a written reason; the acknowledgement is kept in the audit log as a review item. An acknowledgement with no reason is ignored.
@@ -142,7 +142,8 @@ Acknowledging a blocking extraction warning needs a written reason; the acknowle
 - Every authority in the document has a ledger entry with a recorded retrieval tier and scope.
 - No authority is described as verified unless its text came from a primary tier this run.
 - Every quotation of six or more words is attributed, checked against retrieved text, and has a recorded speaker.
-- A Court of Appeals decision is classified from facts read off the opinion; a physical-precedent-only decision is marked as such in the citation.
+- A Court of Appeals decision is classified from facts read off the opinion; a physical-precedent-only decision is marked as such in each full cite's own parenthetical.
+- Every primary retrieval is dated, and every pinpoint was checked by a person against the opinion.
 - The verdict is the script's verdict, reported without softening.
 - The venue's AI order is identified, or the filing is held for lack of one.
 - Statute text is labelled with its source, retrieval date and the 2025-session currency limit.
@@ -161,8 +162,10 @@ Acknowledging a blocking extraction warning needs a written reason; the acknowle
 - **Extraction is pattern matching.** Constitutional citation forms are limited, old two-part Code section forms are not recognized (a stray section symbol is flagged instead), and all-caps captions can trigger `UNCITED_CASE_NAME` or `CITE_WITHOUT_CASE_NAME`. Read the document for forms the extractor missed.
 - **Record cites are checked only for range.** The skill does not retrieve the record; the reviewer checks each record cite and quotation from the record.
 - **Sourcing is via connector, not direct.** The authority notes and the circuit-order matrix were built on 2026-11-25 from research connectors (a case-law index and a web extractor), not from the courts' own sites, and some documents were read in excerpts. Shahid and Payne were read through summaries and retrieved passages; read each opinion before quoting it. A second case-law source was unavailable that day, so nothing was cross-checked.
+- **Pinpoints are not checked.** The gate lists them; the reviewer checks them. Quotation results report source pages where the retrieved text has star-page markers, which helps and proves nothing.
+- **Bracketed alterations are read by pattern.** The gate shows what each bracket replaced; whether the alteration is fair is the attorney's call.
 - **Statute text stops at the 2025 session.** The 2026 acts are not incorporated. Nothing in the skill is "law as of today" for a statute.
-- **Rule 33.2 is encoded for Georgia Court of Appeals decisions only**, from the rules effective March 26, 2026. Supreme Court of Georgia and federal decisions are not encoded, and the gate holds on `controls` rather than guess. Confirm the rule text in force.
+- **Rule 33.2 is encoded for Georgia Court of Appeals decisions only**, from the rules effective March 26, 2026. Supreme Court of Georgia and federal decisions are not encoded, and the gate holds on `controls` rather than guess. The clause on pre-2020 en banc decisions was read from a rules mirror and a law-firm article, not the court's own text. Confirm the rule text in force.
 - **The circuit-order matrix is incomplete.** Only the Appalachian Judicial Circuit rows are verified excerpts; others are leads or unchecked. Absence from the matrix is not evidence that no order exists, and a judge may have an order a circuit does not.
 - **The 30-day stale-citator note is this skill's convention**, not a rule.
 - Plain text only: no OCR and no PDF parsing. Python 3.10 or later; no third-party packages.

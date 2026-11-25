@@ -141,6 +141,201 @@ class QuotationThreshold(unittest.TestCase):
         self.assertEqual(len(extractor.build(text, min_quote_words=3)["quotes"]), 1)
 
 
+class CourtHints(unittest.TestCase):
+    """The court the citation names decides whether Court of Appeals Rule 33.2 applies, so it must not be lost."""
+
+    def hint(self, cite: str):
+        return extractor.build(f"The motion is granted. {cite}\n")["cases"][0]["court_hint"]
+
+    def test_georgia_court_of_appeals_parenthetical_without_a_georgia_reporter(self):
+        for court in ("Ga. Ct. App.", "Ga. App.", "Ga. Court of Appeals"):
+            self.assertEqual(self.hint(f"Alpha v. One, 2026 WL 12345 ({court} 2026)"), "Court of Appeals of Georgia", court)
+
+    def test_georgia_supreme_court_parenthetical(self):
+        for court in ("Ga.", "Ga. Sup. Ct.", "Ga. Supreme Court"):
+            self.assertEqual(self.hint(f"Gamma v. Delta, 2025 WL 99 ({court} 2025)"), "Supreme Court of Georgia", court)
+
+    def test_parallel_regional_reporter_with_a_court_parenthetical(self):
+        self.assertEqual(self.hint("Alpha v. One, 800 S.E.2d 100 (Ga. Ct. App. 2018)"), "Court of Appeals of Georgia")
+
+    def test_other_courts_keep_the_text_the_citation_gave(self):
+        self.assertEqual(self.hint("Eps v. Zeta, 2025 WL 98 (N.D. Ga. 2025)"), "N.D. Ga.")
+        self.assertEqual(self.hint("Eps v. Zeta, 2025 WL 97 (Fla. Dist. Ct. App. 2020)"), "Fla. Dist. Ct. App.")
+        self.assertEqual(self.hint("Eps v. Zeta, 2025 WL 96 (Ga. State Ct. 2020)"), "Ga. State Ct.")
+
+    def test_no_court_anywhere_leaves_the_hint_empty(self):
+        self.assertIsNone(self.hint("Eta v. Theta, 2025 WL 5 (2025)"))
+
+    def test_reporter_hint_still_wins_when_the_citation_names_a_georgia_reporter(self):
+        self.assertEqual(self.hint("Alpha v. One, 300 Ga. App. 10 (2020)"), "Court of Appeals of Georgia")
+        self.assertEqual(self.hint("Alpha v. One, 300 Ga. 10 (2020)"), "Supreme Court of Georgia")
+
+
+class ShortCiteResolution(unittest.TestCase):
+    TWO_CASES = ("Alpha v. One, 300 Ga. 10, 12 (2020). Beta v. Two, 300 Ga. 20, 22 (2021).\n\n")
+
+    def shorts(self, tail: str):
+        e = extractor.build(self.TWO_CASES + tail)
+        return e, e["short_cites"]
+
+    def test_short_name_picks_the_case_when_volume_and_reporter_are_shared(self):
+        e, shorts = self.shorts("The rule is settled. See Beta, 300 Ga. at 22. Alpha, 300 Ga. at 11.\n")
+        self.assertEqual([s["key"] for s in shorts], ["300 Ga. 20", "300 Ga. 10"])
+        self.assertNotIn("SHORT_CITE_AMBIGUOUS", warn_codes(e))
+
+    def test_a_short_cite_with_no_name_is_ambiguous_when_two_cases_share_the_volume(self):
+        e, shorts = self.shorts("The rule is settled. 300 Ga. at 22.\n")
+        self.assertIsNone(shorts[0]["resolved_to"])
+        self.assertIsNone(shorts[0]["key"])
+        warning = next(w for w in e["warnings"] if w["code"] == "SHORT_CITE_AMBIGUOUS")
+        self.assertEqual(warning["severity"], "blocking")
+        self.assertIn("300 Ga. 10", warning["detail"])
+        self.assertIn("300 Ga. 20", warning["detail"])
+
+    def test_two_full_cites_to_the_same_case_are_one_candidate(self):
+        e = extractor.build("Alpha v. One, 300 Ga. 10, 12 (2020).\n\nAlpha v. One, 300 Ga. 10, 15 (2020).\n\nSee Alpha, 300 Ga. at 11.\n")
+        short = e["short_cites"][0]
+        self.assertEqual(short["candidates"], ["300 Ga. 10"])
+        self.assertEqual(short["key"], "300 Ga. 10")
+        self.assertEqual(short["resolved_to"], "C2", "the nearest earlier full cite of the case")
+        self.assertNotIn("SHORT_CITE_AMBIGUOUS", warn_codes(e))
+
+    def test_a_repeated_full_cite_does_not_hide_a_real_ambiguity(self):
+        e = extractor.build("Alpha v. One, 300 Ga. 10, 12 (2020).\n\nAlpha v. One, 300 Ga. 10, 15 (2020). Beta v. Two, 300 Ga. 20, 22 (2021).\n\n300 Ga. at 22.\n")
+        self.assertEqual(e["short_cites"][0]["candidates"], ["300 Ga. 10", "300 Ga. 20"])
+        self.assertIn("SHORT_CITE_AMBIGUOUS", warn_codes(e))
+
+    def test_a_name_that_matches_neither_case_is_ambiguous_not_a_guess(self):
+        e, shorts = self.shorts("The rule is settled. See Gamma, 300 Ga. at 22.\n")
+        self.assertIsNone(shorts[0]["resolved_to"])
+        self.assertIn("SHORT_CITE_AMBIGUOUS", warn_codes(e))
+
+    def test_a_single_candidate_still_resolves(self):
+        e = extractor.build("Alpha v. One, 300 Ga. 10, 12 (2020).\n\nThe rule is settled. See Alpha, 300 Ga. at 11.\n")
+        self.assertEqual(e["short_cites"][0]["key"], "300 Ga. 10")
+        self.assertNotIn("SHORT_CITE_AMBIGUOUS", warn_codes(e))
+
+    def test_a_quotation_after_an_ambiguous_short_cite_is_not_attributed_by_guess(self):
+        e, _ = self.shorts('The court held "the party may not rely on any oral promise made before signing" (300 Ga. at 22).\n')
+        self.assertIsNone(e["quotes"][0]["authority_key"])
+
+    def test_id_after_an_unresolved_short_cite_does_not_borrow_an_earlier_authority(self):
+        e, _ = self.shorts("The rule is settled. 300 Ga. at 22. Id. at 23.\n")
+        self.assertIsNone(e["id_cites"][0]["resolved_to"])
+        self.assertIn("ID_NO_ANTECEDENT", warn_codes(e))
+
+    def test_id_after_a_resolved_short_cite_follows_it(self):
+        e, _ = self.shorts("The rule is settled. See Beta, 300 Ga. at 22. Id. at 23.\n")
+        self.assertEqual(e["id_cites"][0]["key"], "300 Ga. 20")
+
+    def test_a_pinpoint_before_a_case_first_page_rules_that_case_out(self):
+        e, shorts = self.shorts("The rule is settled. 300 Ga. at 11.\n")
+        self.assertEqual(shorts[0]["key"], "300 Ga. 10")
+        self.assertNotIn("SHORT_CITE_AMBIGUOUS", warn_codes(e))
+
+    def test_a_name_that_fits_no_case_is_not_rescued_by_the_pinpoint(self):
+        e, shorts = self.shorts("The rule is settled. See Gamma, 300 Ga. at 11.\n")
+        self.assertIsNone(shorts[0]["resolved_to"])
+        self.assertIn("SHORT_CITE_AMBIGUOUS", warn_codes(e))
+
+    def test_the_ambiguity_warning_lists_the_candidates_on_the_short_cite(self):
+        _, shorts = self.shorts("The rule is settled. 300 Ga. at 22.\n")
+        self.assertEqual(shorts[0]["candidates"], ["300 Ga. 10", "300 Ga. 20"])
+
+    def test_a_signal_is_not_part_of_the_short_name(self):
+        _, shorts = self.shorts("The rule is settled. See also Beta, 300 Ga. at 22.\n")
+        self.assertEqual(shorts[0]["short_name"], "Beta")
+
+    def test_a_short_name_stops_at_the_end_of_the_previous_sentence(self):
+        _, shorts = self.shorts("The rule is settled. Alpha, 300 Ga. at 11.\n")
+        self.assertEqual(shorts[0]["short_name"], "Alpha")
+
+    def test_id_follows_the_nearest_authority_even_when_an_earlier_id_exists(self):
+        e = extractor.build(
+            "Alpha v. One, 300 Ga. 10, 12 (2020). Id. at 13. See O.C.G.A. § 9-11-12 (b). Id. at 14.\n"
+        )
+        self.assertEqual([i["key"] for i in e["id_cites"]], ["300 Ga. 10", "OCGA 9-11-12"])
+
+
+class TrailingParentheticals(unittest.TestCase):
+    def cases(self, text: str):
+        return extractor.build(text)["cases"]
+
+    def test_collects_the_parentheticals_that_follow_the_cite(self):
+        c = self.cases("Alpha v. One, 300 Ga. App. 10, 12 (2020) (physical precedent only) (Division 2).\n")[0]
+        self.assertEqual(c["trailing_parentheticals"], ["physical precedent only", "Division 2"])
+
+    def test_stops_at_the_first_text_that_is_not_a_parenthetical(self):
+        c = self.cases("Alpha v. One, 300 Ga. App. 10 (2020), and the court agreed (physical precedent only).\n")[0]
+        self.assertEqual(c["trailing_parentheticals"], [])
+
+    def test_a_mark_after_the_next_cite_does_not_belong_to_the_first(self):
+        first, second = self.cases("Alpha v. One, 300 Ga. App. 10 (2020). Beta v. Two, 301 Ga. App. 5 (2021) (physical precedent only).\n")
+        self.assertEqual(first["trailing_parentheticals"], [])
+        self.assertEqual(second["trailing_parentheticals"], ["physical precedent only"])
+
+    def test_a_cite_with_no_parenthetical_has_an_empty_list(self):
+        self.assertEqual(self.cases("Alpha v. One, 300 Ga. App. 10, 12.\n")[0]["trailing_parentheticals"], [])
+
+
+class QuoteScanner(unittest.TestCase):
+    CITE = " in Alpha v. One, 300 Ga. 10, 12 (2020).\n"
+
+    def build(self, body: str):
+        return extractor.build(body + self.CITE)
+
+    def test_a_simple_curly_quotation_is_extracted(self):
+        e = self.build("The court said “the party may not rely on any oral promise made before signing”")
+        self.assertEqual(len(e["quotes"]), 1)
+        self.assertEqual(e["quotes"][0]["authority_key"], "300 Ga. 10")
+
+    def test_a_nested_curly_quotation_is_one_quotation_with_its_inner_marks(self):
+        e = self.build("The court said “the party may not rely on “any oral promise” made before the writing was signed”")
+        self.assertEqual(len(e["quotes"]), 1)
+        text = e["quotes"][0]["text"]
+        self.assertTrue(text.startswith("the party may not rely on"), text)
+        self.assertIn("any oral promise", text)
+        self.assertTrue(text.endswith("was signed"), text)
+        self.assertNotIn("ODD_QUOTE_MARKS", warn_codes(e))
+
+    def test_single_curly_marks_inside_a_double_quotation_stay_inside_it(self):
+        e = self.build("The court said “the party may not rely on ‘any oral promise’ made before the writing was signed”")
+        self.assertEqual(len(e["quotes"]), 1)
+        self.assertIn("any oral promise", e["quotes"][0]["text"])
+
+    def test_an_unclosed_curly_quotation_is_flagged_not_dropped_silently(self):
+        e = self.build("The court said “the party may not rely on any oral promise made before the writing was signed")
+        self.assertIn("ODD_QUOTE_MARKS", warn_codes(e))
+        self.assertEqual(next(w for w in e["warnings"] if w["code"] == "ODD_QUOTE_MARKS")["severity"], "blocking")
+
+    def test_a_closing_mark_with_no_opening_mark_is_flagged(self):
+        e = self.build("The court said the party may not rely on any oral promise made before the writing was signed”")
+        self.assertIn("ODD_QUOTE_MARKS", warn_codes(e))
+
+    def test_an_unmatched_straight_mark_is_still_flagged(self):
+        e = self.build('The court said "the party may not rely on any oral promise made before the writing was signed')
+        self.assertIn("ODD_QUOTE_MARKS", warn_codes(e))
+
+    def test_two_separate_quotations_in_one_paragraph_are_both_found(self):
+        e = self.build("The court said “the party may not rely on any oral promise” and also “a written contract controls over earlier talk”")
+        self.assertEqual(len(e["quotes"]), 2)
+
+    def test_a_straight_pair_still_works(self):
+        e = self.build('The court said "the party may not rely on any oral promise made before signing"')
+        self.assertEqual(len(e["quotes"]), 1)
+        self.assertNotIn("ODD_QUOTE_MARKS", warn_codes(e))
+
+    def test_a_curly_open_with_a_straight_close_is_still_one_quotation(self):
+        e = self.build('The court said “the party may not rely on any oral promise made before signing"')
+        self.assertEqual(len(e["quotes"]), 1)
+        self.assertNotIn("ODD_QUOTE_MARKS", warn_codes(e))
+
+    def test_apostrophes_are_not_quotation_marks(self):
+        e = self.build("The pleader’s claim and the court’s order control, and the defendant’s reply is late")
+        self.assertEqual(e["quotes"], [])
+        self.assertNotIn("ODD_QUOTE_MARKS", warn_codes(e))
+
+
 class CommandLine(unittest.TestCase):
     def test_cli_writes_json_and_matches_library(self):
         with tempfile.TemporaryDirectory() as tmp:

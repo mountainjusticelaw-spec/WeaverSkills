@@ -41,7 +41,7 @@ The columns are the same five checks used elsewhere in this repository's Georgia
 | Exists | PASS only from a primary tier | Whether the cite points to the intended case |
 | Says it | PASS only from retrieved text at a primary tier; summaries and headnotes cannot pass | Reading the opinion and deciding whether it supports the proposition. **The scripts cannot detect a real case cited for the opposite holding.** |
 | Still good | PASS needs a `checked_on` date no later than the run date; checks older than 30 days at the run date draw a review note (the 30 days is this skill's own convention, not a rule) | Running the citator and reading the treatment |
-| Controls here | A Court of Appeals decision is classified by the gate under Court of Appeals Rule 33.2 from facts read off the opinion; a physical-precedent-only decision must be marked as such in the citation or the gate holds. An unreported decision and a Rule 36 affirmance are held | Whether this court's decision controls on the posture and issue |
+| Controls here | The deciding court must be identified (from the citation or `controls.court`); an unidentified or contradictory court holds. A Court of Appeals decision is classified by the gate under Court of Appeals Rule 33.2 from facts read off the opinion; a physical-precedent-only decision must be marked as such in each full cite's own parenthetical or the gate holds. An unreported decision and a Rule 36 affirmance are held | Whether this court's decision controls on the posture and issue |
 | Right version | A statute, rule or constitutional provision needs a statute-ledger row and a primary-tier source | Whether the version is the one in force on the operative date |
 
 ## Rule 33.2 in one paragraph
@@ -55,13 +55,23 @@ A reviewer's `FAIL` on "Controls here" is kept. Rule 33.2 says how much weight a
 Every quotation of six or more words must be attributed to an authority or a record cite. The gate checks:
 
 1. The quoted words appear in the retrieved text of the authority they are attributed to. Typographic differences (curly quotes, dashes, line wraps) are normalized; anything else is `ALTERED` or `NOT_FOUND`.
-2. Ellipses and brackets are honored, and each ellipsis segment is checked on its own. The omitted text between segments is not checked.
+2. Ellipses and brackets are honored, and each ellipsis segment is checked on its own. The omitted text between segments is not checked. A bracketed alteration is matched to the source words it replaced and listed in a review note; a bracket that swaps a word that can reverse meaning makes the quotation `ALTERED`. The gate reads brackets by pattern, so whether an alteration is fair to the court's meaning is the attorney's call.
 3. Changed words that can reverse meaning (for example `not`, `may`, `shall`, `only`, `any`) are reported.
 4. The source is a primary tier and an opinion or statute text, not a summary.
 
 Then the reader records who is speaking. A quotation that matches the opinion can still be a party's argument, a headnote, a dissent or dicta. The gate holds a dissent, party argument, headnote, syllabus or editorial quotation, asks the attorney to decide on a concurrence or dicta, and holds any quotation whose speaker is not recorded.
 
 A quotation attributed to the record is checked against the record, not against an authority. Record text is not retrieved by this skill; the reviewer checks it and marks the record cite in the ledger.
+
+Each checked quotation also reports the source pages (from star-page markers in the retrieved text) that hold it, so the reviewer can compare them with the pinpoint the document cites.
+
+## Pinpoints
+
+The gate does not check pinpoints. It lists every pinpoint the document cites for each authority (full, short and `Id.` cites) in a review note, and the reviewer confirms each against the opinion. A matching quotation page is a hint, not a check.
+
+## Retrieval dates
+
+A primary retrieval must carry a real `YYYY-MM-DD` date no later than the run date. A missing, invalid or future date holds the filing; a date more than 30 days before the run date draws a review note to retrieve again (the 30 days is this skill's own convention, not a rule).
 
 ## Inbound mode
 
@@ -73,14 +83,16 @@ The verdict is HOLD when any finding is a BLOCKER or OPEN:
 
 - an authority has no ledger entry, no primary retrieval, or an unverified check;
 - an authority was not found, does not say what the document says, has negative treatment, or does not control;
-- a quotation is altered, not found, unattributed, unchecked, or from a speaker that is not the court's holding;
+- a quotation is altered, not found, unattributed, unchecked, carries a result status the gate does not recognize, or is from a speaker that is not the court's holding;
+- the court that decided a case is not identified, or the citation and the ledger name different courts;
+- a primary retrieval has no valid retrieval date, or one after the run date;
 - a Court of Appeals decision was cited without Rule 33.2 facts, or is physical precedent cited unmarked, unreported, or a Rule 36 affirmance;
 - a blocking extraction warning is unacknowledged;
-- the ledger or the quotation results were prepared against different document text;
-- the venue is unknown, its circuit-orders row is not verified, or whether an AI order applies is undetermined;
-- the extractor found no citations at all and nobody acknowledged that.
+- the ledger or the quotation results were prepared against different document text or a different set of quotations, or the results carry no digest of the quotations they checked;
+- the venue is unknown, its circuit-orders row is not verified, the court or judge is not named, or whether an AI order applies is undetermined;
+- the extractor found no legal authority at all (record cites and quotations do not count) and nobody acknowledged that.
 
-REVIEW findings do not hold the filing. They record caveats such as passages-only retrieval, statute text currency and unchecked record cites.
+REVIEW findings do not hold the filing. They record caveats such as passages-only retrieval, statute text currency, unchecked record cites, unchecked pinpoints, bracketed alterations, an old retrieval and short cites to a physical-precedent decision.
 
 ## What the gate never does
 

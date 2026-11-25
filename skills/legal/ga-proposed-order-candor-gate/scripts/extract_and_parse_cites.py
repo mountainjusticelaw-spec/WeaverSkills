@@ -79,6 +79,20 @@ COURT_HINT = {
     "L. Ed. 2d": "Supreme Court of the United States",
 }
 
+# Court named in a citation's own parenthetical, compared after punctuation and case are removed.
+# Court of Appeals Rule 33.2 turns on which court decided the case, so a Georgia court named in the
+# parenthetical must not be lost just because the reporter (a regional reporter, a WL number) is not
+# one of the Georgia reporters.
+PAREN_GA_APPEALS = {"ga ct app", "ga app", "ga court of appeals", "ga ct of app", "ga ct of appeals",
+                    "ga ct appeals", "georgia court of appeals"}
+PAREN_GA_SUPREME = {"ga", "ga sup ct", "ga supreme court", "ga s ct", "georgia supreme court"}
+
+# Words that carry no weight when a short-form case name is matched to a full citation.
+NAME_STOPWORDS = {"v", "of", "and", "the", "in", "ex", "rel", "re", "for", "inc", "co", "corp", "llc", "ltd",
+                  "a", "an", "to", "at", "by", "per", "under", "see", "also", "cf"}
+
+TRAILING_PAREN_RE = re.compile(r"[ \t]*\n?[ \t]*\(([^()\n]{1,120})\)")
+
 SIGNALS = {
     "See", "see", "Accord", "accord", "Cf.", "cf.", "Compare", "compare", "But", "but",
     "Also", "also", "e.g.,", "E.g.,", "citing", "Citing", "quoting", "Quoting", "Contra", "contra",
@@ -141,7 +155,8 @@ IN_RE_NAME = re.compile(r"(?:In\s+re|Ex\s+parte|In\s+the\s+Matter\s+of)\s+[A-Z][
 BLOCKING_WARNINGS = {
     "UNCITED_CASE_NAME", "UNATTRIBUTED_QUOTE", "COVERAGE_MISMATCH_CASES", "COVERAGE_MISMATCH_STATUTES",
     "RECORD_CITE_UNKNOWN_PREFIX", "RECORD_CITE_OUT_OF_RANGE", "INDENTED_BLOCK_POSSIBLE_QUOTE",
-    "CITE_WITHOUT_CASE_NAME", "ODD_QUOTE_MARKS", "SHORT_CITE_NO_ANTECEDENT", "ID_NO_ANTECEDENT",
+    "CITE_WITHOUT_CASE_NAME", "ODD_QUOTE_MARKS", "SHORT_CITE_NO_ANTECEDENT", "SHORT_CITE_AMBIGUOUS",
+    "ID_NO_ANTECEDENT",
 }
 
 
@@ -275,6 +290,106 @@ def case_key(cite: dict) -> str:
     return f"{cite['volume']} {cite['reporter']} {cite['page']}"
 
 
+def court_from_parenthetical(court: str | None) -> str | None:
+    """The court a citation's parenthetical names. Georgia courts are normalized; any other text is kept as written."""
+    if not court:
+        return None
+    compact = re.sub(r"[.\s]+", " ", court).strip().lower()
+    if compact in PAREN_GA_APPEALS:
+        return "Court of Appeals of Georgia"
+    if compact in PAREN_GA_SUPREME:
+        return "Supreme Court of Georgia"
+    return normalize_ws(court)
+
+
+def trailing_parentheticals(text: str, pos: int) -> list[str]:
+    """Parentheticals that directly follow a citation, such as "(physical precedent only)". Stops at the first
+    thing that is not a parenthetical, so a mark that belongs to the next citation is never read as this one's."""
+    items: list[str] = []
+    while True:
+        m = TRAILING_PAREN_RE.match(text, pos)
+        if not m or ANCHOR.search(m.group(1)):
+            break
+        items.append(normalize_ws(m.group(1)))
+        pos = m.end()
+    return items
+
+
+def name_tokens(name: str | None) -> set[str]:
+    return {t for t in re.findall(r"[a-z0-9]+", (name or "").lower()) if t not in NAME_STOPWORDS}
+
+
+def short_name_before(text: str, start: int) -> str | None:
+    """The case name written before a short cite, such as "Beta" in "See Beta, 300 Ga. at 22". Reads leftward from the
+    comma and stops at a signal, a number, or the end of the previous sentence."""
+    before = text[max(0, start - 90):start].replace("\n", " ")
+    comma = re.search(r",\s*$", before)
+    if not comma:
+        return None
+    name: list[str] = []
+    for token in reversed(before[:comma.start()].split()):
+        core = token.rstrip(",;:")
+        bare = core.strip("()[]“”\"")
+        if not bare or bare in SIGNALS or len(name) >= 5:
+            break
+        if bare in CONNECTORS:
+            name.append(bare)
+            continue
+        if not bare[:1].isupper():
+            break
+        if core.endswith(".") and core not in ABBREVIATIONS and name:
+            break
+        name.append(bare)
+    return normalize_ws(" ".join(reversed(name))) if name else None
+
+
+def leading_int(value: str | None) -> int | None:
+    m = re.match(r"\d+", value or "")
+    return int(m.group()) if m else None
+
+
+def matching_page(case: dict, short: dict) -> int | None:
+    for cite in case["citations"]:
+        if cite["volume"] == short["volume"] and cite["reporter"] == short["reporter"]:
+            return leading_int(cite["page"])
+    return None
+
+
+def one_cite_per_authority(short: dict, candidates: list[dict]) -> list[dict]:
+    """A case cited in full twice is still one case. Keep one full cite per authority key: preferably one that comes
+    before the short form, then one that carries a case name, then the nearest. Order of first appearance is kept."""
+    start = short["span"][0]
+
+    def rank(c: dict):
+        before = c["span"][1] <= start
+        return (before, bool(c.get("case_name")), c["span"][1] if before else -c["span"][1])
+
+    best: dict[str, dict] = {}
+    for c in candidates:
+        if c["key"] not in best or rank(c) > rank(best[c["key"]]):
+            best[c["key"]] = c
+    return list(best.values())
+
+
+def resolve_short(short: dict, candidates: list[dict]) -> dict | None:
+    """Pick the one full citation a short form refers to, or None. With two or more full citations sharing the volume
+    and reporter, the short form's name picks one; failing that, a pinpoint that falls before a case's first page rules
+    that case out. A name that fits none of them is never overridden by the pinpoint."""
+    if len(candidates) <= 1:
+        return candidates[0] if candidates else None
+    remaining = candidates
+    tokens = name_tokens(short.get("short_name"))
+    if tokens:
+        remaining = [c for c in candidates if tokens <= name_tokens(c.get("case_name"))]
+        if not remaining:
+            return None
+    if len(remaining) > 1:
+        pin = leading_int(short.get("pinpoint"))
+        if pin is not None:
+            remaining = [c for c in remaining if (matching_page(c, short) or 0) <= pin] or remaining
+    return remaining[0] if len(remaining) == 1 else None
+
+
 # --------------------------------------------------------------------------- extraction
 
 def extract_cases(text: str) -> tuple[list[dict], list[tuple[int, int]]]:
@@ -291,8 +406,8 @@ def extract_cases(text: str) -> tuple[list[dict], list[tuple[int, int]]]:
         name = find_case_name(text, m.start())
         reporters = [c["reporter"] for c in tail["cites"]]
         court_hint = next((COURT_HINT[r] for r in reporters if r in COURT_HINT), None)
-        if court_hint is None and tail["court"] and re.search(r"Cir\.|D\.|Dist\.", tail["court"]):
-            court_hint = tail["court"]
+        if court_hint is None:
+            court_hint = court_from_parenthetical(tail["court"])
         cases.append({
             "kind": "full",
             "raw": normalize_ws(text[m.start():end]),
@@ -302,6 +417,7 @@ def extract_cases(text: str) -> tuple[list[dict], list[tuple[int, int]]]:
             "headnotes": tail["headnotes"],
             "year": tail["year"],
             "court_hint": court_hint,
+            "trailing_parentheticals": trailing_parentheticals(text, end),
             "key": case_key(tail["cites"][0]),
             "span": [m.start(), end],
         })
@@ -315,12 +431,10 @@ def extract_short_cases(text: str, covered: list[tuple[int, int]]) -> list[dict]
     for m in SHORT_ANCHOR.finditer(text):
         if any(a <= m.start() < b for a, b in covered):
             continue
-        before = text[max(0, m.start() - 70):m.start()].replace("\n", " ")
-        name_match = re.search(r"([A-Z][\w.&'’\-]*(?:\s+[A-Za-z][\w.&'’\-]*){0,4}),\s*$", before)
         shorts.append({
             "kind": "short",
             "raw": normalize_ws(text[m.start():m.end()]),
-            "short_name": normalize_ws(name_match.group(1)) if name_match else None,
+            "short_name": short_name_before(text, m.start()),
             "volume": m["vol"], "reporter": reporter_label(m["rep"]), "pinpoint": m["pin"],
             "span": [m.start(), m.end()],
         })
@@ -451,23 +565,55 @@ def extract_record_cites(text: str, record_index: dict | None) -> tuple[list[dic
     return cites, warnings
 
 
+def scan_double_quotes(para: str) -> tuple[list[tuple[int, int]], bool]:
+    """Outermost double-quoted passages of one paragraph as (open, close + 1) offsets, and whether the marks balance.
+
+    A curly opening mark opens, a curly closing mark closes, and a straight mark opens when it follows whitespace, an
+    opening bracket or a dash and closes otherwise. Marks nested inside a passage stay inside it, so a quotation that
+    quotes another passage is one quotation. Single marks are apostrophes or inner quotations and are never delimiters.
+    An unclosed mark or a closing mark with nothing open means the pairing cannot be trusted: the caller reads nothing
+    from that paragraph and says so."""
+    passages: list[tuple[int, int]] = []
+    stack: list[int] = []
+    for i, ch in enumerate(para):
+        if ch == "“":
+            stack.append(i)
+        elif ch == "”":
+            if not stack:
+                return passages, False
+            start = stack.pop()
+            if not stack:
+                passages.append((start, i + 1))
+        elif ch == '"':
+            before = para[i - 1] if i else " "
+            if before.isspace() or before in "([{—–-":
+                stack.append(i)
+            else:
+                if not stack:
+                    return passages, False
+                start = stack.pop()
+                if not stack:
+                    passages.append((start, i + 1))
+    return passages, not stack
+
+
 def extract_quotes(text: str, spans: list[tuple[int, int]], min_words: int, warnings: list[dict]) -> list[dict]:
     quotes = []
     for a, b in spans:
         para = text[a:b]
-        straight = para.count('"')
-        if straight % 2:
-            warnings.append({"code": "ODD_QUOTE_MARKS", "detail": f"Paragraph at offset {a} has an odd number of straight quotation marks; quotations in it were not extracted. Read it."})
-            continue
-        for m in re.finditer(r'[“"]([^“”"]+?)[”"]', para, re.S):
-            inner = m.group(1)
-            words = [w for w in re.split(r"\s+", inner.replace("…", " ").replace(". . .", " ")) if w]
-            if len(words) < min_words:
-                continue
-            quotes.append({
-                "text": normalize_ws(inner), "word_count": len(words), "block": False,
-                "span": [a + m.start(), a + m.end()],
-            })
+        passages, balanced = scan_double_quotes(para)
+        if not balanced:
+            warnings.append({"code": "ODD_QUOTE_MARKS", "detail": f"Paragraph at offset {a} has quotation marks that do not pair (an unclosed or unopened mark); quotations in it were not extracted. Read it."})
+        else:
+            for start, end in passages:
+                inner = para[start + 1:end - 1]
+                words = [w for w in re.split(r"\s+", inner.replace("…", " ").replace(". . .", " ")) if w]
+                if len(words) < min_words:
+                    continue
+                quotes.append({
+                    "text": normalize_ws(inner), "word_count": len(words), "block": False,
+                    "span": [a + start, a + end],
+                })
         for block in re.finditer(r"(?:^|\n)((?:>[^\n]*\n?)+)", para):
             body = normalize_ws(re.sub(r"^\s*>\s?", "", block.group(1), flags=re.M))
             if len(body.split()) >= min_words:
@@ -539,34 +685,53 @@ def build(text: str, min_quote_words: int = 6, record_index: dict | None = None,
     for idx, s in enumerate(shorts, 1):
         s["id"] = f"SC{idx}"
 
-    # Short forms resolve to the full cite with the same volume and reporter.
+    # A short form refers to a full cite with the same volume and reporter. When several full cites share them,
+    # the short form's name (then its pinpoint) must pick one. A short form that cannot be tied to exactly one
+    # full cite stays unresolved and blocks: it is never attached to a case by guesswork.
     for s in shorts:
-        match = next((c for c in cases if c["citations"][0]["volume"] == s["volume"] and c["citations"][0]["reporter"] == s["reporter"]), None)
-        if match is None:
-            match = next((c for c in cases if any(x["volume"] == s["volume"] and x["reporter"] == s["reporter"] for x in c["citations"])), None)
+        candidates = [c for c in cases if c["citations"][0]["volume"] == s["volume"] and c["citations"][0]["reporter"] == s["reporter"]]
+        if not candidates:
+            candidates = [c for c in cases if any(x["volume"] == s["volume"] and x["reporter"] == s["reporter"] for x in c["citations"])]
+        candidates = one_cite_per_authority(s, candidates)
+        match = resolve_short(s, candidates)
+        s["candidates"] = [c["key"] for c in candidates]
         s["resolved_to"] = match["id"] if match else None
         s["key"] = match["key"] if match else None
-        if match is None:
+        if not candidates:
             warnings.append({"code": "SHORT_CITE_NO_ANTECEDENT", "detail": f"Short cite '{s['raw']}' has no matching full citation in the document."})
+        elif match is None:
+            named = f" (name read before it: '{s['short_name']}')" if s.get("short_name") else " (no case name before it)"
+            warnings.append({"code": "SHORT_CITE_AMBIGUOUS", "detail": f"Short cite '{s['raw']}'{named} could refer to any of {', '.join(s['candidates'])}; the extractor will not choose. Read the document and supply the case name."})
 
     occurrences = sorted(
         [{**c, "id": c["id"]} for c in cases] + [{**s, "id": s["id"]} for s in statutes] + [{**r, "id": r["id"]} for r in rules] + [{**s, "id": s["id"]} for s in shorts if s.get("resolved_to")],
         key=lambda o: o["span"][0],
     )
 
+    # "Id." refers to the authority cited just before it. An unresolved short cite counts as that authority, so an
+    # "Id." after one is unresolved too rather than borrowing an earlier case.
+    antecedent_pool = sorted(
+        occurrences + [{"id": s["id"], "key": None, "span": s["span"], "unresolved": s["raw"]} for s in shorts if not s.get("resolved_to")],
+        key=lambda o: o["span"][0],
+    )
     ids: list[dict] = []
     for m in ID_RE.finditer(text):
-        prior = [o for o in occurrences if o["span"][1] <= m.start()]
-        antecedent = prior[-1] if prior else None
+        prior = [o for o in antecedent_pool if o["span"][1] <= m.start()]
+        antecedent = max(prior, key=lambda o: o["span"][1]) if prior else None
+        resolvable = antecedent is not None and not antecedent.get("unresolved")
         entry = {"kind": "id", "raw": normalize_ws(m.group()), "pinpoint": m["pin"], "span": [m.start(), m.end()],
-                 "resolved_to": (antecedent.get("resolved_to") or antecedent["id"]) if antecedent else None,
-                 "key": antecedent.get("key") if antecedent else None}
+                 "resolved_to": (antecedent.get("resolved_to") or antecedent["id"]) if resolvable else None,
+                 "key": antecedent.get("key") if resolvable else None}
         entry["id"] = f"ID{len(ids) + 1}"
         ids.append(entry)
         if antecedent is None:
             warnings.append({"code": "ID_NO_ANTECEDENT", "detail": f"'{entry['raw']}' appears before any authority."})
+        elif not resolvable:
+            warnings.append({"code": "ID_NO_ANTECEDENT", "detail": f"'{entry['raw']}' follows the short cite '{antecedent['unresolved']}', which could not be tied to one full citation, so what it refers to is unknown."})
+            antecedent_pool.append({"id": entry["id"], "key": None, "span": entry["span"], "unresolved": antecedent["unresolved"]})
         else:
             occurrences.append({"id": entry["id"], "key": entry["key"], "span": entry["span"]})
+            antecedent_pool.append({"id": entry["id"], "key": entry["key"], "span": entry["span"]})
     occurrences.sort(key=lambda o: o["span"][0])
 
     # Case names that were not tied to a reporter cite.

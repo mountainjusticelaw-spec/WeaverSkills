@@ -80,6 +80,32 @@ def entry(ledger: dict, key: str) -> dict:
     return ledger["authorities"][key]
 
 
+ORDER_HEAD = "IN THE SUPERIOR COURT OF EXAMPLE COUNTY\nSTATE OF GEORGIA\n\n"
+QUILL = "901 Ga. App. 12"
+QUILL_CITE = "Quillfeather v. Marrowby, 901 Ga. App. 12, 15 (2019)"
+
+
+def audit_for_text(body: str, mutate=None, after_verify=None, with_quotes: bool = True):
+    """Gate a short invented order built from `body`, with the clean ledger re-bound to its text.
+
+    `mutate(ledger)` edits the ledger; `after_verify(extraction, quotes_doc)` edits the inputs after the quotations
+    were checked, which is how a stale or tampered result is simulated. Returns (audit, extraction, quotes_doc).
+    """
+    extraction = support.extractor.build(ORDER_HEAD + body, record_index=support.record_index())
+    ledger = copy.deepcopy(support.fixture_json(support.CLEAN_LEDGER))
+    ledger["document"]["source_sha256"] = extraction["source_sha256"]
+    if mutate:
+        mutate(ledger)
+    quotes_doc = support.verify(extraction) if with_quotes else None
+    if after_verify:
+        after_verify(extraction, quotes_doc)
+    return gate.build_audit(extraction, ledger, quotes_doc), extraction, quotes_doc
+
+
+def authority(audit: dict, key: str) -> dict:
+    return next(a for a in audit["authorities"] if a["key"] == key)
+
+
 # ---------------------------------------------------------------------------------------------------------
 class FixtureGuards(unittest.TestCase):
     def test_ledgers_are_bound_to_the_current_fixture_text(self):
@@ -582,7 +608,8 @@ class Warnings(unittest.TestCase):
         extraction = support.extractor.build("The Court has considered the motion and rules as follows.")
         ledger = {"schema": gate.LEDGER_SCHEMA, "authorities": {},
                   "document": {"artifact": "other", "run_date": "2026-11-25", "source_sha256": extraction["source_sha256"]},
-                  "venue": {"row": "example-circuit-superior", "row_status": "verified_excerpt", "ai_order_applies": False}}
+                  "venue": {"row": "example-circuit-superior", "court": "[synthetic] Superior Court of Example County",
+                            "judge": "[synthetic] Judge Example Placeholder", "row_status": "verified_excerpt", "ai_order_applies": False}}
         self.assertIn("NO_CITATIONS_FOUND", codes(gate.build_audit(extraction, ledger, None), "OPEN"))
         ledger["acknowledged_warnings"] = [{"code": "NO_CITATIONS_FOUND", "reason": "read it; it cites nothing"}]
         self.assertEqual(gate.build_audit(extraction, ledger, None)["verdict"], "ATTORNEY_REVIEW_READY")
@@ -634,6 +661,352 @@ class Venue(unittest.TestCase):
     def test_order_that_does_not_apply_needs_no_certification(self):
         audit = clean(self.venue(ai_order_applies=False, certification_required=None, certification_status=None))
         self.assertEqual(audit["verdict"], "ATTORNEY_REVIEW_READY")
+
+
+class PhysicalPrecedentMark(unittest.TestCase):
+    """The mark must sit in the cite's own trailing parenthetical; the same words elsewhere do not count."""
+
+    @staticmethod
+    def physical(ledger):
+        entry(ledger, QUILL)["controls"]["rule33_2_facts"].update(decision_date="2018-05-02", votes=["full", "full", "dissent"])
+
+    def run_body(self, body, **kwargs):
+        return audit_for_text(body, mutate=self.physical, **kwargs)[0]
+
+    def assert_unmarked(self, audit):
+        self.assertIn("PHYSICAL_PRECEDENT_NOT_MARKED", codes(audit, "BLOCKER"))
+        self.assertEqual(authority(audit, QUILL)["checks"]["controls"]["status"], "FAIL")
+
+    def test_the_mark_in_the_cites_own_parenthetical_counts(self):
+        audit = self.run_body(f"1. {QUILL_CITE} (physical precedent only).")
+        self.assertNotIn("PHYSICAL_PRECEDENT_NOT_MARKED", codes(audit))
+        self.assertEqual(authority(audit, QUILL)["checks"]["controls"]["status"], "PASS")
+
+    def test_the_mark_after_an_explanatory_parenthetical_counts(self):
+        audit = self.run_body(f"1. {QUILL_CITE} (a motion must be decided on the pleadings) (physical precedent only).")
+        self.assertNotIn("PHYSICAL_PRECEDENT_NOT_MARKED", codes(audit))
+
+    def test_words_inside_a_quotation_are_not_a_mark(self):
+        self.assert_unmarked(self.run_body(f'1. {QUILL_CITE} ("this opinion is physical precedent only in the sense nobody told the court").'))
+
+    def test_the_next_cites_mark_does_not_count(self):
+        audit = self.run_body(f"1. {QUILL_CITE}; Vandermeer v. Plinth, 903 Ga. App. 77, 80 (2021) (physical precedent only).")
+        self.assert_unmarked(audit)
+        self.assertEqual({f["target"] for f in findings_for(audit, "PHYSICAL_PRECEDENT_NOT_MARKED")}, {QUILL})
+
+    def test_words_in_a_later_sentence_do_not_count(self):
+        self.assert_unmarked(self.run_body(f"1. {QUILL_CITE}. That decision is physical precedent only."))
+
+    def test_a_negated_mark_does_not_count(self):
+        self.assert_unmarked(self.run_body(f"1. {QUILL_CITE} (not physical precedent)."))
+
+    def test_every_full_cite_to_the_case_needs_the_mark(self):
+        audit = self.run_body(f"1. {QUILL_CITE} (physical precedent only).\n\n2. Quillfeather v. Marrowby, 901 Ga. App. 12, 17 (2019).")
+        self.assert_unmarked(audit)
+        note = authority(audit, QUILL)["checks"]["controls"]["note"]
+        self.assertIn("C2", note)
+        self.assertNotIn("C1", note)
+
+    def test_an_extraction_without_parentheticals_fails_closed(self):
+        def strip(extraction, quotes):
+            for c in extraction["cases"]:
+                c.pop("trailing_parentheticals", None)
+        self.assert_unmarked(self.run_body(f"1. {QUILL_CITE} (physical precedent only).", after_verify=strip))
+
+    def test_a_short_cite_to_a_physical_precedent_decision_is_a_review_note(self):
+        audit = self.run_body(f"1. {QUILL_CITE} (physical precedent only).\n\n2. See Quillfeather, 901 Ga. App. at 16. Id. at 17.")
+        self.assertEqual(authority(audit, QUILL)["checks"]["controls"]["status"], "PASS")
+        self.assertIn("PHYSICAL_PRECEDENT_SHORT_CITE", codes(audit, "REVIEW"))
+        msg = findings_for(audit, "PHYSICAL_PRECEDENT_SHORT_CITE")[0]["message"]
+        self.assertIn("SC1", msg)
+        self.assertIn("ID1", msg)
+
+    def test_a_binding_decision_raises_no_short_cite_note(self):
+        audit = audit_for_text(f"1. {QUILL_CITE}.\n\n2. See Quillfeather, 901 Ga. App. at 16.")[0]
+        self.assertNotIn("PHYSICAL_PRECEDENT_SHORT_CITE", codes(audit))
+
+
+class CourtIdentification(unittest.TestCase):
+    """A cite whose court the extractor could not read must not slip past Rule 33.2 on a reviewer's PASS."""
+    PHYSICAL = {"decision_date": "2018-05-02", "votes": ["full", "dissent", "judgment-only"]}
+    COA = "Court of Appeals of Georgia"
+
+    def audit(self, hint, controls=None, facts=None):
+        extraction = support.extract(support.CLEAN_ORDER)
+        for a in extraction["authorities"]:
+            if a["key"] == QUILL:
+                a["court_hint"] = hint
+        ledger = copy.deepcopy(support.fixture_json(support.CLEAN_LEDGER))
+        block = entry(ledger, QUILL)["controls"]
+        block.update(controls or {})
+        block["rule33_2_facts"].update(facts or {})
+        return gate.build_audit(extraction, ledger, support.verify(extraction))
+
+    def controls(self, audit):
+        return authority(audit, QUILL)["checks"]["controls"]
+
+    def test_an_unidentified_court_is_open_and_the_check_is_not_passed(self):
+        audit = self.audit(None, facts=self.PHYSICAL)
+        self.assertIn("COURT_UNIDENTIFIED", codes(audit, "OPEN"))
+        self.assertEqual(self.controls(audit)["status"], "UNVERIFIED")
+        self.assertNotIn("CONTROLS_JUDGED_NOT_COMPUTED", codes(audit))
+        self.assertEqual(audit["verdict"], "HOLD")
+
+    def test_a_blank_or_non_text_court_in_the_ledger_is_still_unidentified(self):
+        for value in ("", "   ", 5, None):
+            self.assertIn("COURT_UNIDENTIFIED", codes(self.audit(None, controls={"court": value}), "OPEN"), repr(value))
+
+    def test_the_ledger_can_name_the_court_and_rule_33_2_then_runs(self):
+        audit = self.audit(None, controls={"court": self.COA}, facts=self.PHYSICAL)
+        self.assertNotIn("COURT_UNIDENTIFIED", codes(audit))
+        self.assertIn("PHYSICAL_PRECEDENT_NOT_MARKED", codes(audit, "BLOCKER"))
+
+    def test_other_names_for_the_court_of_appeals_are_understood(self):
+        for name in ("Georgia Court of Appeals", "Ga. Ct. App.", "ga court of appeals"):
+            audit = self.audit(None, controls={"court": name}, facts=self.PHYSICAL)
+            self.assertIn("PHYSICAL_PRECEDENT_NOT_MARKED", codes(audit, "BLOCKER"), name)
+
+    def test_a_ledger_court_other_than_the_court_of_appeals_is_judged_not_computed(self):
+        audit = self.audit(None, controls={"court": "Supreme Court of Georgia"}, facts=self.PHYSICAL)
+        self.assertNotIn("COURT_UNIDENTIFIED", codes(audit))
+        self.assertEqual(self.controls(audit)["status"], "PASS")
+        self.assertIn("CONTROLS_JUDGED_NOT_COMPUTED", codes(audit, "REVIEW"))
+
+    def test_a_ledger_court_that_contradicts_the_citation_is_open(self):
+        audit = self.audit(self.COA, controls={"court": "Supreme Court of Georgia"})
+        self.assertIn("COURT_CONFLICT", codes(audit, "OPEN"))
+        self.assertEqual(self.controls(audit)["status"], "UNVERIFIED")
+
+    def test_a_ledger_court_that_agrees_with_the_citation_is_not_a_conflict(self):
+        audit = self.audit(self.COA, controls={"court": "Georgia Court of Appeals"})
+        self.assertNotIn("COURT_CONFLICT", codes(audit))
+        self.assertEqual(self.controls(audit)["status"], "PASS")
+
+
+class RetrievalDates(unittest.TestCase):
+    def set_date(self, value, key=QUILL):
+        def fn(ledger):
+            if value is None:
+                entry(ledger, key)["retrieval"].pop("retrieved_on", None)
+            else:
+                entry(ledger, key)["retrieval"]["retrieved_on"] = value
+        return fn
+
+    def test_a_primary_retrieval_with_no_date_is_open(self):
+        audit = clean(self.set_date(None))
+        self.assertIn("RETRIEVAL_DATE_MISSING", codes(audit, "OPEN"))
+        self.assertEqual(audit["verdict"], "HOLD")
+
+    def test_an_empty_date_counts_as_missing(self):
+        self.assertIn("RETRIEVAL_DATE_MISSING", codes(clean(self.set_date("")), "OPEN"))
+
+    def test_a_date_that_is_not_a_date_is_open(self):
+        for value in ("yesterday", "2026-13-45", "11/25/2026", 20261125, "2026-11-25T10:00:00"):
+            self.assertIn("RETRIEVAL_DATE_INVALID", codes(clean(self.set_date(value)), "OPEN"), repr(value))
+
+    def test_a_retrieval_after_the_run_date_is_open(self):
+        self.assertIn("RETRIEVAL_DATE_AFTER_RUN", codes(clean(self.set_date("2026-12-31")), "OPEN"))
+
+    def test_an_old_retrieval_is_a_review_note_not_a_hold(self):
+        audit = clean(self.set_date("2026-09-01"))
+        self.assertIn("RETRIEVAL_STALE", codes(audit, "REVIEW"))
+        self.assertEqual(audit["verdict"], "ATTORNEY_REVIEW_READY")
+
+    def test_a_statute_retrieval_is_dated_too(self):
+        audit = clean(self.set_date(None, "OCGA 9-11-12"))
+        self.assertEqual({f["target"] for f in findings_for(audit, "RETRIEVAL_DATE_MISSING")}, {"OCGA 9-11-12"})
+
+    def test_a_current_dated_retrieval_raises_no_date_finding(self):
+        self.assertFalse({c for c in codes(clean()) if c.startswith("RETRIEVAL_DATE") or c == "RETRIEVAL_STALE"})
+
+    def test_a_retrieval_that_is_not_primary_already_holds_and_needs_no_date(self):
+        audit = clean(lambda l: (entry(l, QUILL)["retrieval"].update(tier="MIRROR"), entry(l, QUILL)["retrieval"].pop("retrieved_on")))
+        self.assertIn("NO_PRIMARY_RETRIEVAL", codes(audit, "OPEN"))
+        self.assertNotIn("RETRIEVAL_DATE_MISSING", codes(audit))
+
+    def test_the_audit_records_the_retrieval_date(self):
+        self.assertEqual(authority(clean(), QUILL)["retrieval"]["retrieved_on"], "2026-11-25")
+
+
+class QuoteIntegrity(unittest.TestCase):
+    QUOTE_BODY = f'1. {QUILL_CITE} ("a motion to dismiss must be decided on the face of the pleadings alone").'
+
+    def run_quote(self, body=None, **kwargs):
+        return audit_for_text(body or self.QUOTE_BODY, **kwargs)
+
+    def test_a_result_status_the_gate_does_not_know_is_open_not_ignored(self):
+        def tweak(extraction, quotes):
+            quotes["quote_results"][0]["status"] = "LOOKS_FINE"
+        audit, _, _ = self.run_quote(after_verify=tweak)
+        self.assertIn("QUOTE_STATUS_UNRECOGNIZED", codes(audit, "OPEN"))
+        self.assertEqual(audit["verdict"], "HOLD")
+        self.assertNotIn(audit["quotes"][0]["status"], ("EXACT", "NORMALIZED_MATCH"))
+
+    def test_a_result_with_no_status_does_not_crash_and_is_open(self):
+        def tweak(extraction, quotes):
+            quotes["quote_results"][0].pop("status")
+        audit, _, _ = self.run_quote(after_verify=tweak)
+        self.assertIn("QUOTE_STATUS_UNRECOGNIZED", codes(audit, "OPEN"))
+
+    def test_a_result_with_no_quote_id_does_not_crash_and_the_quote_is_unchecked(self):
+        def tweak(extraction, quotes):
+            quotes["quote_results"][0].pop("quote_id")
+        audit, _, _ = self.run_quote(after_verify=tweak)
+        self.assertIn("QUOTE_NOT_CHECKED", codes(audit, "OPEN"))
+
+    def test_results_for_other_quotations_with_the_same_document_are_stale(self):
+        def tweak(extraction, quotes):
+            extraction["quotes"][0]["text"] = "a different sentence that nobody checked"
+        audit, extraction, quotes = self.run_quote(after_verify=tweak)
+        self.assertEqual(quotes["extraction_sha256"], extraction["source_sha256"])
+        self.assertIn("QUOTE_RESULTS_STALE", codes(audit, "BLOCKER"))
+        self.assertIn("quotations", findings_for(audit, "QUOTE_RESULTS_STALE")[0]["message"])
+
+    def test_results_without_a_quotation_digest_are_open(self):
+        def tweak(extraction, quotes):
+            quotes.pop("extraction_quotes_sha256")
+        audit, _, _ = self.run_quote(after_verify=tweak)
+        self.assertIn("QUOTE_RESULTS_UNBOUND", codes(audit, "OPEN"))
+        self.assertNotIn("QUOTE_RESULTS_STALE", codes(audit))
+
+    def test_matching_results_raise_neither_finding(self):
+        audit, _, _ = self.run_quote()
+        self.assertFalse({"QUOTE_RESULTS_STALE", "QUOTE_RESULTS_UNBOUND"} & codes(audit))
+
+    def test_a_bracketed_alteration_is_a_review_note_naming_the_replaced_words(self):
+        body = f'1. {QUILL_CITE} ("[the] motion to dismiss must be decided on the face of the pleadings alone").'
+        audit, _, _ = self.run_quote(body)
+        self.assertEqual(audit["quotes"][0]["status"], "NORMALIZED_MATCH")
+        finding = findings_for(audit, "QUOTE_BRACKETED_ALTERATION")[0]
+        self.assertEqual(finding["severity"], "REVIEW")
+        self.assertIn("[the]", finding["message"])
+        self.assertIn("'a'", finding["message"])
+        self.assertEqual(audit["quotes"][0]["bracket_alterations"][0]["bracket"], "[the]")
+
+    def test_a_bracket_that_swaps_a_legal_word_is_a_blocker(self):
+        body = f'1. {QUILL_CITE} ("a motion to dismiss [may] be decided on the face of the pleadings alone").'
+        audit, _, _ = self.run_quote(body)
+        self.assertIn("QUOTE_ALTERED", codes(audit, "BLOCKER"))
+        self.assertIn("must", findings_for(audit, "QUOTE_ALTERED")[0]["message"])
+
+    def test_an_exact_quotation_has_no_bracket_note(self):
+        audit, _, _ = self.run_quote()
+        self.assertNotIn("QUOTE_BRACKETED_ALTERATION", codes(audit))
+        self.assertNotIn("bracket_alterations", audit["quotes"][0])
+
+    def test_the_row_says_which_pages_of_the_source_hold_the_quotation(self):
+        audit, _, _ = self.run_quote()
+        self.assertEqual(audit["quotes"][0]["source_pages"], {"start": 15, "end": 15})
+
+    def test_a_quotation_with_no_page_markers_has_no_source_pages(self):
+        audit = defective()
+        self.assertTrue(all("source_pages" in q for q in audit["quotes"]))
+        self.assertIsNone(next(q for q in audit["quotes"] if q["status"] == "NO_ATTRIBUTION")["source_pages"])
+
+
+class Pinpoints(unittest.TestCase):
+    def test_a_pinpoint_the_gate_cannot_check_is_a_review_note_per_authority(self):
+        audit = clean()
+        targets = {f["target"] for f in findings_for(audit, "PINPOINTS_UNCHECKED")}
+        self.assertEqual(targets, {QUILL, "903 Ga. App. 77"})
+        by_target = {f["target"]: f for f in findings_for(audit, "PINPOINTS_UNCHECKED")}
+        self.assertIn("15", by_target[QUILL]["message"])
+        self.assertIn("80", by_target["903 Ga. App. 77"]["message"])
+        self.assertEqual(by_target[QUILL]["severity"], "REVIEW")
+        self.assertEqual(audit["verdict"], "ATTORNEY_REVIEW_READY")
+
+    def test_pinpoints_in_short_and_id_cites_are_included(self):
+        audit = audit_for_text(f"1. {QUILL_CITE}.\n\n2. See Quillfeather, 901 Ga. App. at 16. Id. at 17.")[0]
+        msg = findings_for(audit, "PINPOINTS_UNCHECKED")[0]["message"]
+        for pin in ("15", "16", "17"):
+            self.assertIn(pin, msg)
+
+    def test_a_cite_without_a_pinpoint_raises_no_note(self):
+        audit = audit_for_text("1. Quillfeather v. Marrowby, 901 Ga. App. 12 (2019).")[0]
+        self.assertNotIn("PINPOINTS_UNCHECKED", codes(audit))
+
+    def test_the_limits_list_says_pinpoints_are_not_checked(self):
+        self.assertIn("pinpoint", " ".join(clean()["limitations"]).lower())
+
+
+class VenueCourtAndJudge(unittest.TestCase):
+    def venue(self, **changes):
+        return lambda ledger: ledger["venue"].update(changes)
+
+    def test_the_clean_ledger_names_a_court_and_a_judge(self):
+        venue = clean()["venue"]
+        self.assertTrue(venue["court"])
+        self.assertTrue(venue["judge"])
+        self.assertNotIn("VENUE_COURT_OR_JUDGE_MISSING", codes(clean()))
+
+    def test_a_missing_court_or_judge_is_open(self):
+        for field in ("court", "judge"):
+            audit = clean(lambda l: l["venue"].pop(field))
+            self.assertIn("VENUE_COURT_OR_JUDGE_MISSING", codes(audit, "OPEN"), field)
+            self.assertIn(field, findings_for(audit, "VENUE_COURT_OR_JUDGE_MISSING")[0]["message"])
+
+    def test_a_blank_or_non_text_court_or_judge_is_open(self):
+        for value in ("", "  ", 7, None):
+            for field in ("court", "judge"):
+                self.assertIn("VENUE_COURT_OR_JUDGE_MISSING", codes(clean(self.venue(**{field: value})), "OPEN"), f"{field}={value!r}")
+
+    def test_an_unknown_venue_is_reported_once(self):
+        audit = clean(self.venue(row="unknown", court=None, judge=None))
+        self.assertIn("VENUE_UNKNOWN", codes(audit))
+        self.assertNotIn("VENUE_COURT_OR_JUDGE_MISSING", codes(audit))
+
+    def test_the_audit_echoes_the_court_and_judge_it_was_run_for(self):
+        venue = clean(self.venue(court="Example County Superior Court", judge="Judge Example"))["venue"]
+        self.assertEqual((venue["court"], venue["judge"]), ("Example County Superior Court", "Judge Example"))
+
+
+class NoLegalAuthorities(unittest.TestCase):
+    BODY = "1. The Court finds that the complaint was filed (R. 4)."
+
+    def test_record_cites_alone_do_not_count_as_citing_authority(self):
+        audit = audit_for_text(self.BODY)[0]
+        self.assertIn("NO_CITATIONS_FOUND", codes(audit, "OPEN"))
+        self.assertEqual(audit["verdict"], "HOLD")
+
+    def test_the_finding_can_be_acknowledged_with_a_reason(self):
+        ack = lambda l: l.update(acknowledged_warnings=[{"code": "NO_CITATIONS_FOUND", "reason": "a consent order; it cites no authority"}])  # noqa: E731
+        audit = audit_for_text(self.BODY, mutate=ack)[0]
+        self.assertNotIn("NO_CITATIONS_FOUND", codes(audit))
+
+    def test_an_order_that_cites_authority_is_not_asked(self):
+        self.assertNotIn("NO_CITATIONS_FOUND", codes(clean()))
+
+
+class ExtractorWarningsReachTheGate(unittest.TestCase):
+    def test_unbalanced_quotation_marks_hold_until_acknowledged_with_a_reason(self):
+        body = f'1. {QUILL_CITE}.\n\n2. The Court says "unbalanced here and nothing else follows.'
+        held = audit_for_text(body)[0]
+        self.assertIn("EXTRACTION_ODD_QUOTE_MARKS", codes(held, "OPEN"))
+        reason = lambda r: (lambda l: l.update(acknowledged_warnings=[{"code": "ODD_QUOTE_MARKS", "reason": r}]))  # noqa: E731
+        self.assertIn("EXTRACTION_ODD_QUOTE_MARKS", codes(audit_for_text(body, mutate=reason(""))[0], "OPEN"))
+        released = audit_for_text(body, mutate=reason("a stray inch mark; the paragraph has no quotation"))[0]
+        self.assertIn("EXTRACTION_ODD_QUOTE_MARKS_ACKNOWLEDGED", codes(released, "REVIEW"))
+
+    def test_an_ambiguous_short_cite_holds_the_filing(self):
+        body = "Alpha v. One, 300 Ga. 10, 12 (2020). Beta v. Two, 300 Ga. 20, 22 (2021).\n\nThe rule is settled. 300 Ga. at 22.\n"
+        audit = audit_for_text(body)[0]
+        self.assertIn("EXTRACTION_SHORT_CITE_AMBIGUOUS", codes(audit, "OPEN"))
+        self.assertEqual(audit["verdict"], "HOLD")
+
+    def test_a_case_cited_in_full_twice_and_then_short_does_not_hold(self):
+        body = f"1. {QUILL_CITE}.\n\n2. Quillfeather v. Marrowby, 901 Ga. App. 12, 17 (2019).\n\n3. See Quillfeather, 901 Ga. App. at 16."
+        audit = audit_for_text(body)[0]
+        self.assertNotIn("EXTRACTION_SHORT_CITE_AMBIGUOUS", codes(audit))
+
+
+class Limitations(unittest.TestCase):
+    def test_the_en_banc_clause_is_disclosed_as_mirror_sourced(self):
+        text = " ".join(clean()["limitations"])
+        self.assertIn("en banc", text)
+        self.assertIn("mirror", text)
+
+    def test_bracketed_alterations_are_disclosed_as_a_reading_not_a_finding_of_fairness(self):
+        self.assertIn("bracket", " ".join(clean()["limitations"]).lower())
 
 
 class AuditLogSchema(unittest.TestCase):

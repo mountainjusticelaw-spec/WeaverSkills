@@ -222,6 +222,54 @@ class MissingOrBadInputs(unittest.TestCase):
         self.assertTrue(any("March 26, 2026" in n for n in out["notes"]))
 
 
+class InputTypesFailClosed(unittest.TestCase):
+    """A fact of the wrong type is a missing fact, never a guess and never a crash."""
+
+    def assert_cannot_classify(self, field, **facts):
+        out = classify(**facts)
+        self.assertEqual(out["classification"], "CANNOT_CLASSIFY", repr(facts))
+        self.assertTrue(any(field in m for m in out["missing"]), (field, out["missing"]))
+
+    def test_reported_must_be_a_boolean(self):
+        for bad in ("yes", "no", "false", "true", 0, 1, [], {}):
+            self.assert_cannot_classify("reported", decision_date="2021-03-04", votes=["full"] * 3, reported=bad)
+
+    def test_a_string_no_is_not_read_as_a_reported_opinion(self):
+        out = classify(decision_date="2021-03-04", votes=["full"] * 3, reported="no")
+        self.assertNotEqual(out["classification"], "BINDING")
+
+    def test_disposition_must_be_opinion_or_rule36(self):
+        for bad in ("Rule36", "rule 36", "opinion ", "affirmed", 36, None, ""):
+            self.assert_cannot_classify("disposition", decision_date="2021-03-04", votes=["full"] * 3, disposition=bad)
+
+    def test_a_stated_rule36_disposition_is_still_read(self):
+        self.assertEqual(cls(decision_date="2021-03-04", disposition="rule36"), "NO_PRECEDENTIAL_VALUE")
+
+    def test_votes_must_be_a_list_of_vote_strings(self):
+        for bad in ("full", 3, {"full": 3}, [1, 2, 3], [None, "full", "full"], [["full"]]):
+            self.assert_cannot_classify("votes", decision_date="2021-03-04", votes=bad)
+
+    def test_portions_must_be_an_object_of_lists(self):
+        for bad in (["full"], "Division 2", 2, {"Division 2": "full"}, {"Division 2": 3}, {"Division 2": [1, 2, 3]}):
+            self.assert_cannot_classify("portions", decision_date="2021-03-04", portions=bad)
+
+    def test_decision_date_of_the_wrong_type_cannot_classify(self):
+        for bad in (20210304, 2021, ["2021-03-04"], {"y": 2021}):
+            self.assert_cannot_classify("decision_date", decision_date=bad, votes=["full"] * 3)
+
+    def test_en_banc_must_be_a_boolean(self):
+        for bad in ("true", 1, "yes"):
+            self.assert_cannot_classify("en_banc", decision_date="2018-05-02", votes=["full"] * 5, en_banc=bad)
+
+    def test_court_of_the_wrong_type_is_not_encoded_not_a_crash(self):
+        out = rule33.classify({"court": ["ga-app"]})
+        self.assertIn(out["classification"], ("NOT_ENCODED", "CANNOT_CLASSIFY"))
+
+    def test_facts_that_are_not_an_object_cannot_classify(self):
+        for bad in (None, [], "ga-app", 3):
+            self.assertEqual(rule33.classify(bad)["classification"], "CANNOT_CLASSIFY")
+
+
 class CommandLine(unittest.TestCase):
     script = str(support.SCRIPTS / "check_rule33_2_precedent.py")
 
