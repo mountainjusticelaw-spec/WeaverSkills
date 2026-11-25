@@ -39,13 +39,13 @@ List as the owner's assets only what the person told you or a source you checked
 
 ### 2. Generate options
 
-Use the lenses in [references/opportunity-lenses.md](references/opportunity-lenses.md). Aim for breadth first: eight to fifteen options, each one line, before judging any. Include at least one option that is simpler than the starting point and at least one that is more ambitious. If the person asks for a particular number of options, give that number and still screen them.
+Use the lenses in [references/opportunity-lenses.md](references/opportunity-lenses.md). Aim for breadth first: eight to fifteen options, each one line, before judging any. Include at least one option that is simpler than the starting point and at least one that is more ambitious. If the person asks for a particular number of options, give that number and still screen them; with fewer than three, the simpler and more-ambitious requirement does not apply, and say so.
 
 ### 3. Screen
 
 First, check each option against the constraints that decide whether it is usable at all. Do this before scoring, so that a blocked option cannot become the recommendation:
 
-- **Confidential or privileged information.** An option that reuses a client's or third party's confidential material (documents, data, matter details, even in "anonymized" form) needs that party's consent or a lawful basis. Mark it blocked and always add at least one variant that does not depend on that material (for example, built from the owner's own non-client material, public or synthetic data, or a template the client could use on their own data). Screen the variant like any other option.
+- **Confidential or privileged information.** An option that reuses a client's or third party's confidential material (documents, data, matter details, even in "anonymized" form) needs that party's consent or a lawful basis. Mark it blocked and always add at least one variant that does not depend on that material (within a requested count, the variant takes the blocked option's place rather than adding to it) (for example, built from the owner's own non-client material, public or synthetic data, or a template the client could use on their own data). Screen the variant like any other option.
 - **Licenses and ownership.** Reusing third-party code, skills, content, or data depends on its license and any contract terms. Say which licenses need checking.
 - **Professional and regulatory rules.** In regulated professions, rules can limit who may own, share fees in, advertise, or deliver the service. For a law practice, check the jurisdiction's rules of professional conduct, for example on confidentiality and on fee sharing with or ownership by non-lawyers. Flag the question for the responsible professional; do not decide it here.
 
@@ -93,11 +93,11 @@ Give the recommended option and its Stage 0 action. If the top option has not be
 ## Quality bar
 
 - Options are specific to this starting point, not generic business advice.
-- At least one simpler-than-start option and one more-ambitious option appear.
+- At least one simpler-than-start option and one more-ambitious option appear (unless fewer than three options were requested).
 - Every stage has a decision point and a resource statement.
 - No invented market facts; estimates carry their basis.
 - No unlabeled claims about the owner's own assets or circumstances; tools connected to the session are not evidence of what the owner uses.
-- Options that depend on confidential information, unlicensed material, or a professional-conduct question are flagged, with a variant that avoids the problem where one exists.
+- Options that depend on confidential information, unlicensed material, or a professional-conduct question are flagged. Every option blocked for confidential information has at least one variant that avoids the material; for licensing and professional-rule questions, a variant is offered where one exists.
 
 ## Known limitations
 

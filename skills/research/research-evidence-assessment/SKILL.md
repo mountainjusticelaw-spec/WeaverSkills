@@ -37,7 +37,7 @@ Write the research question, the decision it informs, and what would count as a 
 
 Use the source hierarchy in [references/source-grading.md](references/source-grading.md): primary and official first; secondary to find primary; AI-generated text and forums only as leads. Pick the tools available in this session (web search, documentation lookup, repository access, connectors). Say which you could not use.
 
-If no research tool is available, say so at the start. Give what you know from training, label every such claim **Source-reported (training data, unverified)** with your knowledge cutoff, and list the sources that would confirm it. Do not present remembered facts as checked.
+If no research tool is available, say so at the start. Give what you know from training, label every such claim **Assumption (training data, unverified)** with your knowledge cutoff, since no source was checked, keep it out of load-bearing positions where possible, and list the sources that would confirm it. Do not present remembered facts as checked.
 
 ### 3. Collect and inspect
 
