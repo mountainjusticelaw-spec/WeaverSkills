@@ -47,6 +47,17 @@ mkdir -p .agents/skills && cp -R "$WS/skills/$S" ".agents/skills/$N"
 
 Always install **flat** (`<skills-dir>/<skill-name>/`). Do not point a host at this repository's `skills/` folder or copy the category layer.
 
+### Stage with the export tool
+
+`scripts/export_skills.py` makes the same flat copy with checks (the `SKILL.md` name equals the folder and catalog name, no symbolic links, nothing overwritten). It needs only Python 3.10+.
+
+```bash
+python3 "$WS/scripts/export_skills.py" --list
+python3 "$WS/scripts/export_skills.py" --out /tmp/skill-staging --skill systematic-debugging --skill test-driven-development
+```
+
+Each skill lands at `<out>/<name>/` without its `evals/` folder (add `--include-evals`), with a `.weaverskills-export.json` marker recording the version, status and source revision. `--replace` refreshes only folders carrying that marker. The tool warns when a selected skill lists a sibling skill it depends on that was not selected, and it refuses `.claude/skills` and `.agents/skills` unless `--approved-install` is passed, because copying there is the Tier 2 install described above. Staging is not installing and does not change a catalog `status`.
+
 ### Dependencies
 
 - Check the skill's catalog entry (`dependencies`) and its `INSPECTION.md` before installing. Install required sibling skills in the same skills directory; some packages link to siblings by relative path (for example `core-web-vitals` and `performance` link to each other as `../performance/` and `../core-web-vitals/`).
