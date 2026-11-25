@@ -1,0 +1,70 @@
+# Ledger interface
+
+The gate takes two inputs it does not produce: the **retrieval ledger** (what was retrieved, from where, and what the reviewer concluded) and the **text of each authority** it will check quotations against. This file defines the ledger the gate reads, and the fields it needs from a statute-authority ledger so statute and rule rows can be consumed instead of duplicated.
+
+The gate's own format below is a consumer specification written by this skill. It is not an adopted schema from the statute-authority work. Map that work's rows into it once they exist.
+
+## Pipeline
+
+```
+python3 scripts/extract_and_parse_cites.py ORDER.txt [--record-index IDX.json] --out extraction.json
+python3 scripts/verify_quote_exactness.py --extraction extraction.json --sources sources.json --out quotes.json
+python3 scripts/gate_verdict.py --extraction extraction.json --ledger ledger.json --quotes quotes.json \
+        --out audit_log.json --markdown report.md
+```
+
+`sources.json` maps each authority key to a text file and its tier and scope (see the fixtures under `evals/fixtures/`). Every authority key in the extraction needs a ledger entry, and the ledger records the sha256 of the exact document text, so editing the document after verification holds the filing until it is re-extracted and re-checked.
+
+## Ledger format, `candor-gate-ledger/1`
+
+```json
+{
+  "schema": "candor-gate-ledger/1",
+  "document": {"title": "...", "artifact": "proposed_order", "run_date": "YYYY-MM-DD", "source_sha256": "<from extraction.json>"},
+  "venue": {"row": "<row from circuit-ai-orders.md>", "row_status": "verified_excerpt", "ai_order_applies": true,
+            "certification_required": true, "certification_status": "pending_attorney_signature",
+            "trigger_language": "<quoted from the order>"},
+  "authorities": {
+    "<authority key from the extraction>": {
+      "retrieval": {"tier": "PRIMARY_VIA_CONNECTOR", "scope": "full_opinion", "full_text_retrieved": true,
+                    "tool": "...", "retrieved_on": "YYYY-MM-DD", "source_ref": "..."},
+      "exists":     {"status": "PASS", "note": ""},
+      "says_it":    {"status": "PASS", "note": ""},
+      "still_good": {"status": "PASS", "checked_on": "YYYY-MM-DD", "note": ""},
+      "controls":   {"status": "PASS", "note": "", "rule33_2_facts": {"decision_date": "YYYY-MM-DD", "reported": true, "votes": ["full", "full", "dissent"]}, "cited_portion": "Division 2"},
+      "version":    {"status": "NOT_APPLICABLE"}
+    }
+  },
+  "quote_checks": {"Q1": {"speaker": "majority"}},
+  "record_checks": {"RC1": {"status": "PASS", "note": ""}},
+  "acknowledged_warnings": [{"code": "RECORD_CITE_OUT_OF_RANGE", "detail_contains": "R. 999", "reason": "..."}],
+  "attorney": {"reviewed": false, "reviewer": null, "reviewed_on": null}
+}
+```
+
+Allowed values: `artifact` is `proposed_order`, `inbound_proposed_order`, `brief` or `other`. Check statuses are `PASS`, `FAIL`, `UNVERIFIED`; `controls` and `version` also take `NOT_APPLICABLE`. `speaker` is `majority`, `statute_text`, `rule_text`, `constitution_text`, `concurrence`, `dicta`, `dissent`, `party_argument`, `headnote`, `syllabus` or `editorial`. `certification_status` is `not_required`, `pending_attorney_signature` or `signed_by_attorney`.
+
+## What the gate does with the ledger
+
+The ledger states conclusions. The gate re-derives or caps what it can:
+
+- A PASS from a tier that is not primary, or from a scope that is a summary or headnote, is downgraded to UNVERIFIED.
+- A Court of Appeals decision's Rule 33.2 class is computed from `rule33_2_facts`; a declared class is not read. Without the facts, `controls` is UNVERIFIED.
+- A PASS on `still_good` needs `checked_on`.
+- A statute, rule or constitutional provision needs `version` PASS with a `ledger_row` and a primary-tier source. Statute rows that do not say `incorporates_2026_acts: true` draw a currency review note.
+- Quotation results come from the quote checker, not from the ledger. The ledger adds only who is speaking.
+- Acknowledging a blocking extraction warning needs a non-empty `reason`; it is kept in the audit log as a review item.
+
+## What the gate needs from a statute-authority ledger row
+
+| Field | Why |
+|---|---|
+| Stable row id (`ledger_row`) | Ties the gate's "Right version" check to one row |
+| Section and subsection | Matches the extractor's key, for example `OCGA 9-15-14` |
+| Text source tier and scope | `PRIMARY_OFFICIAL` or `PRIMARY_VIA_CONNECTOR` with `statute_text`; a mirror cannot verify |
+| Retrieval date and tool | Audit trail; "via connector, not direct" labelling |
+| Session or compilation the text reflects | So the gate can say whether the 2026 acts are incorporated |
+| Effective date and any applicability clause | Right version on the operative date |
+| Amendment and repeal notes with a checked-on date | Still good |
+
+Until those rows exist, a statute citation can pass only if the reviewer retrieves its text from a primary source and fills the entry by hand.

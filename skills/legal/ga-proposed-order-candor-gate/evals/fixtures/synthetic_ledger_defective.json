@@ -1,0 +1,261 @@
+{
+  "schema": "candor-gate-ledger/1",
+  "document": {
+    "title": "Synthetic defective order",
+    "artifact": "proposed_order",
+    "run_date": "2026-11-25",
+    "source_sha256": "c2a8fe70d8cdab4dd6c6ca9699ee8b0c300a866016ad78defff18a6cc64c5525"
+  },
+  "venue": {
+    "row": "example-circuit-superior",
+    "row_status": "lead",
+    "ai_order_applies": null
+  },
+  "authorities": {
+    "901 Ga. App. 12": {
+      "retrieval": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "full_text_retrieved": true,
+        "scope": "full_opinion",
+        "source_ref": "synthetic: quillfeather.txt"
+      },
+      "exists": {
+        "status": "PASS",
+        "note": "synthetic record located by cite"
+      },
+      "says_it": {
+        "status": "PASS",
+        "note": "reviewer read the proposition in the synthetic opinion"
+      },
+      "still_good": {
+        "status": "PASS",
+        "checked_on": "2026-11-24"
+      },
+      "controls": {
+        "status": "PASS",
+        "note": "",
+        "rule33_2_facts": {
+          "decision_date": "2019-06-10",
+          "reported": true,
+          "votes": [
+            "full",
+            "full",
+            "full"
+          ]
+        }
+      },
+      "version": {
+        "status": "NOT_APPLICABLE"
+      }
+    },
+    "902 Ga. 340": {
+      "retrieval": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "full_text_retrieved": true,
+        "scope": "full_opinion",
+        "source_ref": "synthetic: tessellate.txt"
+      },
+      "exists": {
+        "status": "PASS",
+        "note": "synthetic record located by cite"
+      },
+      "says_it": {
+        "status": "FAIL",
+        "note": "Opinion holds a late answer does NOT waive a jurisdictional defense; the order says it waives every defense."
+      },
+      "still_good": {
+        "status": "PASS",
+        "checked_on": "2026-11-24"
+      },
+      "controls": {
+        "status": "PASS",
+        "note": "Supreme Court of Georgia; binding on this court"
+      },
+      "version": {
+        "status": "NOT_APPLICABLE"
+      }
+    },
+    "903 Ga. App. 77": {
+      "retrieval": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "full_text_retrieved": true,
+        "scope": "full_opinion",
+        "source_ref": "synthetic: vandermeer.txt"
+      },
+      "exists": {
+        "status": "PASS",
+        "note": "synthetic record located by cite"
+      },
+      "says_it": {
+        "status": "PASS",
+        "note": "reviewer read the proposition in the synthetic opinion"
+      },
+      "still_good": {
+        "status": "PASS",
+        "checked_on": "2026-11-24"
+      },
+      "controls": {
+        "status": "PASS",
+        "note": "",
+        "rule33_2_facts": {
+          "decision_date": "2021-05-02",
+          "reported": true,
+          "votes": [
+            "full",
+            "full",
+            "dissent"
+          ]
+        }
+      },
+      "version": {
+        "status": "NOT_APPLICABLE"
+      }
+    },
+    "904 Ga. App. 5": {
+      "retrieval": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "full_text_retrieved": true,
+        "scope": "full_opinion",
+        "source_ref": "synthetic: ostrander.txt"
+      },
+      "exists": {
+        "status": "PASS",
+        "note": "synthetic record located by cite"
+      },
+      "says_it": {
+        "status": "PASS",
+        "note": "reviewer read the proposition in the synthetic opinion"
+      },
+      "still_good": {
+        "status": "PASS",
+        "checked_on": "2026-11-24"
+      },
+      "controls": {
+        "status": "PASS",
+        "note": "",
+        "rule33_2_facts": {
+          "decision_date": "2018-05-02",
+          "reported": true,
+          "votes": [
+            "full",
+            "full",
+            "dissent"
+          ]
+        }
+      },
+      "version": {
+        "status": "NOT_APPLICABLE"
+      }
+    },
+    "905 Ga. App. 210": {
+      "retrieval": {
+        "tier": "NONE",
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "full_text_retrieved": false,
+        "scope": null,
+        "source_ref": "no record found by citation or by case name"
+      },
+      "exists": {
+        "status": "FAIL",
+        "note": "No such case found by citation, name or docket (synthetic)."
+      },
+      "says_it": {
+        "status": "UNVERIFIED"
+      },
+      "still_good": {
+        "status": "UNVERIFIED"
+      },
+      "controls": {
+        "status": "UNVERIFIED"
+      },
+      "version": {
+        "status": "NOT_APPLICABLE"
+      }
+    },
+    "Ct. App. R. 7": {
+      "retrieval": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "full_text_retrieved": true,
+        "scope": "rule_text",
+        "source_ref": "synthetic rule row"
+      },
+      "exists": {
+        "status": "PASS"
+      },
+      "says_it": {
+        "status": "PASS"
+      },
+      "still_good": {
+        "status": "PASS",
+        "checked_on": "2026-11-24"
+      },
+      "controls": {
+        "status": "NOT_APPLICABLE"
+      },
+      "version": {
+        "status": "PASS",
+        "ledger_row": "SYNTHETIC-RULE-ROW-7"
+      }
+    },
+    "OCGA 9-11-12": {
+      "retrieval": {
+        "tier": "MIRROR",
+        "tool": "synthetic mirror",
+        "retrieved_on": "2026-11-25",
+        "full_text_retrieved": true,
+        "scope": "statute_text",
+        "source_ref": "synthetic mirror page"
+      },
+      "exists": {
+        "status": "PASS"
+      },
+      "says_it": {
+        "status": "PASS"
+      },
+      "still_good": {
+        "status": "PASS",
+        "checked_on": "2026-11-24"
+      },
+      "controls": {
+        "status": "NOT_APPLICABLE"
+      },
+      "version": {
+        "status": "PASS",
+        "ledger_row": "SYNTHETIC-ROW-9-11-12"
+      }
+    }
+  },
+  "quote_checks": {
+    "Q1": {
+      "speaker": "majority"
+    },
+    "Q2": {
+      "speaker": "majority"
+    }
+  },
+  "record_checks": {
+    "RC1": {
+      "status": "PASS"
+    },
+    "RC2": {
+      "status": "PASS"
+    },
+    "RC3": {
+      "status": "PASS"
+    }
+  },
+  "attorney": {
+    "reviewed": false
+  }
+}

@@ -1,0 +1,620 @@
+{
+  "schema": "candor-gate-audit-log/1",
+  "tool": {
+    "name": "gate_verdict",
+    "version": "0.1.0"
+  },
+  "document": {
+    "title": "Synthetic defective order",
+    "artifact": "proposed_order",
+    "run_date": "2026-11-25",
+    "source_sha256": "c2a8fe70d8cdab4dd6c6ca9699ee8b0c300a866016ad78defff18a6cc64c5525",
+    "source_chars": 2275
+  },
+  "verdict": "HOLD",
+  "verdict_note": "HOLD: do not file. Resolve every BLOCKER and OPEN finding, re-run, and have an attorney read the authorities.",
+  "summary": {
+    "authorities": 8,
+    "quotations": 4,
+    "record_cites": 5,
+    "blockers": 6,
+    "open": 10,
+    "review": 4
+  },
+  "findings": [
+    {
+      "code": "HOLDING_MISMATCH",
+      "severity": "BLOCKER",
+      "target": "902 Ga. 340",
+      "message": "Says it: Opinion holds a late answer does NOT waive a jurisdictional defense; the order says it waives every defense."
+    },
+    {
+      "code": "PHYSICAL_PRECEDENT_NOT_MARKED",
+      "severity": "BLOCKER",
+      "target": "904 Ga. App. 5",
+      "message": "Controls here: Rule 33.2 class PHYSICAL_PRECEDENT_ONLY but the citation is not marked 'physical precedent only' (C4)"
+    },
+    {
+      "code": "AUTHORITY_NOT_FOUND",
+      "severity": "BLOCKER",
+      "target": "905 Ga. App. 210",
+      "message": "Exists: No such case found by citation, name or docket (synthetic)."
+    },
+    {
+      "code": "NO_LEDGER_ENTRY",
+      "severity": "BLOCKER",
+      "target": "OCGA 9-15-14",
+      "message": "Cited in the document but absent from the retrieval ledger: nothing about it was verified."
+    },
+    {
+      "code": "QUOTE_ALTERED",
+      "severity": "BLOCKER",
+      "target": "Q2 (904 Ga. App. 5)",
+      "message": "Quotation differs from the source; changed words that can reverse meaning: any, not."
+    },
+    {
+      "code": "QUOTE_UNATTRIBUTED",
+      "severity": "BLOCKER",
+      "target": "Q3 (unattributed)",
+      "message": "Quotation has no authority or record cite."
+    },
+    {
+      "code": "CONTROLS_NOT_RUN",
+      "severity": "OPEN",
+      "target": "905 Ga. App. 210",
+      "message": "Controls here: Court of Appeals decision: supply rule33_2_facts (decision date, reported, votes) read off the opinion so the gate can classify it under Rule 33.2"
+    },
+    {
+      "code": "NO_PRIMARY_RETRIEVAL",
+      "severity": "OPEN",
+      "target": "905 Ga. App. 210",
+      "message": "Retrieval tier is NONE. Text from a mirror, a secondary source or no source does not verify an authority; retrieve it from a primary source."
+    },
+    {
+      "code": "SAYS_IT_UNVERIFIED",
+      "severity": "OPEN",
+      "target": "905 Ga. App. 210",
+      "message": "Says it: unverified"
+    },
+    {
+      "code": "STILL_GOOD_UNVERIFIED",
+      "severity": "OPEN",
+      "target": "905 Ga. App. 210",
+      "message": "Still good: unverified"
+    },
+    {
+      "code": "NO_PRIMARY_RETRIEVAL",
+      "severity": "OPEN",
+      "target": "OCGA 9-11-12",
+      "message": "Retrieval tier is MIRROR. Text from a mirror, a secondary source or no source does not verify an authority; retrieve it from a primary source."
+    },
+    {
+      "code": "RECORD_QUOTE_UNCHECKED",
+      "severity": "OPEN",
+      "target": "Q4 (RC5)",
+      "message": "Quotation is attributed to the record; check it against the record text and mark the record cite PASS in the ledger."
+    },
+    {
+      "code": "EXTRACTION_RECORD_CITE_OUT_OF_RANGE",
+      "severity": "OPEN",
+      "target": "extraction",
+      "message": "(R. 999): record index says R ends at page 120"
+    },
+    {
+      "code": "EXTRACTION_UNATTRIBUTED_QUOTE",
+      "severity": "OPEN",
+      "target": "extraction",
+      "message": "Quotation with no citation within 250 characters ('The movant says that the defendant never received notice of the hearin...'). Authority quotation needs a cite; record quotation needs a record cite."
+    },
+    {
+      "code": "AI_ORDER_APPLICABILITY_UNDETERMINED",
+      "severity": "OPEN",
+      "target": "venue",
+      "message": "Whether an AI standing order applies to this filing has not been determined."
+    },
+    {
+      "code": "VENUE_ROW_NOT_VERIFIED",
+      "severity": "OPEN",
+      "target": "venue",
+      "message": "The circuit-orders row for 'example-circuit-superior' is not a verified row (status: lead). Read the court's current order before filing; a lead cannot clear a filing."
+    },
+    {
+      "code": "CONTROLS_JUDGED_NOT_COMPUTED",
+      "severity": "REVIEW",
+      "target": "902 Ga. 340",
+      "message": "Controls here: Supreme Court of Georgia; binding on this court. Judged by the reviewer; the gate does not encode this court's precedential rules."
+    },
+    {
+      "code": "RULE_VERSION_CHECK",
+      "severity": "REVIEW",
+      "target": "Ct. App. R. 7",
+      "message": "Confirm the rule or provision text is the version in force on the filing date; rule numbering and wording move between versions."
+    },
+    {
+      "code": "STATUTE_CURRENCY",
+      "severity": "REVIEW",
+      "target": "OCGA 9-11-12",
+      "message": "Text currency: Georgia Code text retrieved for this skill stops at the 2025 session and the 2026 acts are not incorporated unless the ledger row says they are. Confirm against the current Code before filing."
+    },
+    {
+      "code": "RECORD_CITES_UNCHECKED",
+      "severity": "REVIEW",
+      "target": "record cites",
+      "message": "2 record cite(s) were not checked against the record: (R. 999), (T. 12-14)."
+    }
+  ],
+  "authorities": [
+    {
+      "key": "901 Ga. App. 12",
+      "type": "case",
+      "display": "901 Ga. App. 12, 15 (2) (999 SE2d 100) (2019)",
+      "case_name": "Quillfeather v. Marrowby",
+      "court_hint": "Court of Appeals of Georgia",
+      "occurrences": [
+        "C1"
+      ],
+      "retrieval": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "scope": "full_opinion",
+        "full_text_retrieved": true,
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "source_ref": "synthetic: quillfeather.txt",
+        "label": "via connector, not direct"
+      },
+      "checks": {
+        "exists": {
+          "status": "PASS",
+          "note": "synthetic record located by cite"
+        },
+        "says_it": {
+          "status": "PASS",
+          "note": "reviewer read the proposition in the synthetic opinion"
+        },
+        "still_good": {
+          "status": "PASS",
+          "note": "checked 2026-11-24."
+        },
+        "controls": {
+          "status": "PASS",
+          "note": "Rule 33.2 class BINDING. Encodes Ct. App. R. 33.2 as read from the rules effective March 26, 2026, with the August 1, 2020 cutoff; later amendments and the opinion's own text were not checked. Decided before August 1, 2020: the pre-cutoff test applies."
+        },
+        "version": {
+          "status": "NOT_APPLICABLE",
+          "note": ""
+        }
+      }
+    },
+    {
+      "key": "902 Ga. 340",
+      "type": "case",
+      "display": "902 Ga. 340, 344 (2020)",
+      "case_name": "Tessellate Corp. v. Underhill",
+      "court_hint": "Supreme Court of Georgia",
+      "occurrences": [
+        "C2"
+      ],
+      "retrieval": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "scope": "full_opinion",
+        "full_text_retrieved": true,
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "source_ref": "synthetic: tessellate.txt",
+        "label": "via connector, not direct"
+      },
+      "checks": {
+        "exists": {
+          "status": "PASS",
+          "note": "synthetic record located by cite"
+        },
+        "says_it": {
+          "status": "FAIL",
+          "note": "Opinion holds a late answer does NOT waive a jurisdictional defense; the order says it waives every defense."
+        },
+        "still_good": {
+          "status": "PASS",
+          "note": "checked 2026-11-24."
+        },
+        "controls": {
+          "status": "PASS",
+          "note": "Supreme Court of Georgia; binding on this court. Judged by the reviewer; the gate does not encode this court's precedential rules.",
+          "code": "CONTROLS_JUDGED_NOT_COMPUTED",
+          "severity": "REVIEW"
+        },
+        "version": {
+          "status": "NOT_APPLICABLE",
+          "note": ""
+        }
+      }
+    },
+    {
+      "key": "903 Ga. App. 77",
+      "type": "case",
+      "display": "903 Ga. App. 77 (2021)",
+      "case_name": "Vandermeer v. Plinth",
+      "court_hint": "Court of Appeals of Georgia",
+      "occurrences": [
+        "C3"
+      ],
+      "retrieval": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "scope": "full_opinion",
+        "full_text_retrieved": true,
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "source_ref": "synthetic: vandermeer.txt",
+        "label": "via connector, not direct"
+      },
+      "checks": {
+        "exists": {
+          "status": "PASS",
+          "note": "synthetic record located by cite"
+        },
+        "says_it": {
+          "status": "PASS",
+          "note": "reviewer read the proposition in the synthetic opinion"
+        },
+        "still_good": {
+          "status": "PASS",
+          "note": "checked 2026-11-24."
+        },
+        "controls": {
+          "status": "PASS",
+          "note": "Rule 33.2 class BINDING. Encodes Ct. App. R. 33.2 as read from the rules effective March 26, 2026, with the August 1, 2020 cutoff; later amendments and the opinion's own text were not checked. Decided on or after August 1, 2020: the majority test applies. A dissent exists; read it before relying on the majority's reasoning."
+        },
+        "version": {
+          "status": "NOT_APPLICABLE",
+          "note": ""
+        }
+      }
+    },
+    {
+      "key": "904 Ga. App. 5",
+      "type": "case",
+      "display": "904 Ga. App. 5, 9 (2018)",
+      "case_name": "Ostrander v. Bellweather",
+      "court_hint": "Court of Appeals of Georgia",
+      "occurrences": [
+        "C4"
+      ],
+      "retrieval": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "scope": "full_opinion",
+        "full_text_retrieved": true,
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "source_ref": "synthetic: ostrander.txt",
+        "label": "via connector, not direct"
+      },
+      "checks": {
+        "exists": {
+          "status": "PASS",
+          "note": "synthetic record located by cite"
+        },
+        "says_it": {
+          "status": "PASS",
+          "note": "reviewer read the proposition in the synthetic opinion"
+        },
+        "still_good": {
+          "status": "PASS",
+          "note": "checked 2026-11-24."
+        },
+        "controls": {
+          "status": "FAIL",
+          "note": "Rule 33.2 class PHYSICAL_PRECEDENT_ONLY but the citation is not marked 'physical precedent only' (C4)",
+          "code": "PHYSICAL_PRECEDENT_NOT_MARKED",
+          "severity": "BLOCKER"
+        },
+        "version": {
+          "status": "NOT_APPLICABLE",
+          "note": ""
+        }
+      }
+    },
+    {
+      "key": "905 Ga. App. 210",
+      "type": "case",
+      "display": "905 Ga. App. 210, 213 (2017)",
+      "case_name": "Calloway Freight v. Dunmore",
+      "court_hint": "Court of Appeals of Georgia",
+      "occurrences": [
+        "C5"
+      ],
+      "retrieval": {
+        "tier": "NONE",
+        "scope": null,
+        "full_text_retrieved": false,
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "source_ref": "no record found by citation or by case name",
+        "label": null
+      },
+      "checks": {
+        "exists": {
+          "status": "FAIL",
+          "note": "No such case found by citation, name or docket (synthetic)."
+        },
+        "says_it": {
+          "status": "UNVERIFIED",
+          "note": ""
+        },
+        "still_good": {
+          "status": "UNVERIFIED",
+          "note": ""
+        },
+        "controls": {
+          "status": "UNVERIFIED",
+          "note": "Court of Appeals decision: supply rule33_2_facts (decision date, reported, votes) read off the opinion so the gate can classify it under Rule 33.2",
+          "code": "CONTROLS_NOT_RUN"
+        },
+        "version": {
+          "status": "NOT_APPLICABLE",
+          "note": ""
+        }
+      }
+    },
+    {
+      "key": "Ct. App. R. 7",
+      "type": "rule",
+      "display": "Court of Appeals Rule 7 (e)",
+      "case_name": null,
+      "court_hint": null,
+      "occurrences": [
+        "RL1"
+      ],
+      "retrieval": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "scope": "rule_text",
+        "full_text_retrieved": true,
+        "tool": "synthetic fixture",
+        "retrieved_on": "2026-11-25",
+        "source_ref": "synthetic rule row",
+        "label": "via connector, not direct"
+      },
+      "checks": {
+        "exists": {
+          "status": "PASS",
+          "note": ""
+        },
+        "says_it": {
+          "status": "PASS",
+          "note": ""
+        },
+        "still_good": {
+          "status": "PASS",
+          "note": "checked 2026-11-24."
+        },
+        "controls": {
+          "status": "NOT_APPLICABLE",
+          "note": ""
+        },
+        "version": {
+          "status": "PASS",
+          "note": ""
+        }
+      }
+    },
+    {
+      "key": "OCGA 9-11-12",
+      "type": "statute",
+      "display": "O.C.G.A. § 9-11-12",
+      "case_name": null,
+      "court_hint": null,
+      "occurrences": [
+        "S1"
+      ],
+      "retrieval": {
+        "tier": "MIRROR",
+        "scope": "statute_text",
+        "full_text_retrieved": true,
+        "tool": "synthetic mirror",
+        "retrieved_on": "2026-11-25",
+        "source_ref": "synthetic mirror page",
+        "label": null
+      },
+      "checks": {
+        "exists": {
+          "status": "UNVERIFIED",
+          "note": "source tier is MIRROR; existence is not verified from a mirror, secondary or unknown source",
+          "code": "SOURCE_NOT_PRIMARY"
+        },
+        "says_it": {
+          "status": "UNVERIFIED",
+          "note": "source tier is MIRROR; the proposition is not verified from a mirror, secondary or unknown source",
+          "code": "SOURCE_NOT_PRIMARY"
+        },
+        "still_good": {
+          "status": "UNVERIFIED",
+          "note": "source tier is MIRROR; subsequent history is not verified from a mirror, secondary or unknown source",
+          "code": "SOURCE_NOT_PRIMARY"
+        },
+        "controls": {
+          "status": "NOT_APPLICABLE",
+          "note": ""
+        },
+        "version": {
+          "status": "UNVERIFIED",
+          "note": "source tier is MIRROR; the version is not verified from a mirror, secondary or unknown source",
+          "code": "SOURCE_NOT_PRIMARY"
+        }
+      }
+    },
+    {
+      "key": "OCGA 9-15-14",
+      "type": "statute",
+      "display": "O.C.G.A. § 9-15-14",
+      "case_name": null,
+      "court_hint": null,
+      "occurrences": [
+        "S2"
+      ],
+      "retrieval": {
+        "tier": "NONE",
+        "scope": null,
+        "full_text_retrieved": false
+      },
+      "checks": {
+        "exists": {
+          "status": "UNVERIFIED",
+          "note": "no ledger entry"
+        },
+        "says_it": {
+          "status": "UNVERIFIED",
+          "note": "no ledger entry"
+        },
+        "still_good": {
+          "status": "UNVERIFIED",
+          "note": "no ledger entry"
+        },
+        "controls": {
+          "status": "UNVERIFIED",
+          "note": "no ledger entry"
+        },
+        "version": {
+          "status": "UNVERIFIED",
+          "note": "no ledger entry"
+        }
+      }
+    }
+  ],
+  "quotes": [
+    {
+      "id": "Q1",
+      "text": "a motion to dismiss must be decided on the face of the pleadings alone unless the court gives notice of conversion",
+      "authority_key": "901 Ga. App. 12",
+      "record_cite_id": null,
+      "attribution": "inferred_preceding_near",
+      "speaker": "majority",
+      "status": "EXACT",
+      "note": "",
+      "counts_as_verified": true,
+      "source": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "scope": "full_opinion",
+        "sha256": "dc54e3498a6d5373a2298857ab8da0e7dd1449921220a6623b5be2cea0574708",
+        "retrieved_via": "synthetic fixture",
+        "retrieved_on": "2026-11-25"
+      },
+      "critical_word_changes": null
+    },
+    {
+      "id": "Q2",
+      "text": "the court shall dismiss any claim that is filed after the statute has run and may not consider equitable tolling of any kind",
+      "authority_key": "904 Ga. App. 5",
+      "record_cite_id": null,
+      "attribution": "inferred_preceding_near",
+      "speaker": "majority",
+      "status": "ALTERED",
+      "note": "",
+      "counts_as_verified": false,
+      "source": {
+        "tier": "PRIMARY_VIA_CONNECTOR",
+        "scope": "full_opinion",
+        "sha256": "d718b4a2cea0aa81a88f0cec994c073317575c48b3831fc92de3d1caadca1bfe",
+        "retrieved_via": "synthetic fixture",
+        "retrieved_on": "2026-11-25"
+      },
+      "critical_word_changes": [
+        "any",
+        "not"
+      ]
+    },
+    {
+      "id": "Q3",
+      "text": "The movant says that the defendant never received notice of the hearing and that the defendant was therefore unable to attend on the date the court had set for argument on the motion.",
+      "authority_key": null,
+      "record_cite_id": null,
+      "attribution": "none",
+      "speaker": null,
+      "status": "NO_ATTRIBUTION",
+      "note": "no authority or record cite; attribute it or remove it",
+      "counts_as_verified": false,
+      "source": null,
+      "critical_word_changes": null
+    },
+    {
+      "id": "Q4",
+      "text": "nobody ever told me about the hearing until it was over",
+      "authority_key": null,
+      "record_cite_id": "RC5",
+      "attribution": "record_following_near",
+      "speaker": null,
+      "status": "RECORD_QUOTE",
+      "note": "attributed to the record; check it against the record, not against an authority",
+      "counts_as_verified": false,
+      "source": null,
+      "critical_word_changes": null
+    }
+  ],
+  "record_cites": {
+    "total": 5,
+    "unchecked": 2,
+    "items": [
+      {
+        "id": "RC1",
+        "raw": "(R. 4)",
+        "status": "PASS"
+      },
+      {
+        "id": "RC2",
+        "raw": "(R. 9)",
+        "status": "PASS"
+      },
+      {
+        "id": "RC3",
+        "raw": "(R. 15)",
+        "status": "PASS"
+      },
+      {
+        "id": "RC4",
+        "raw": "(R. 999)",
+        "status": "UNCHECKED"
+      },
+      {
+        "id": "RC5",
+        "raw": "(T. 12-14)",
+        "status": "UNCHECKED"
+      }
+    ]
+  },
+  "extraction_warnings": [
+    {
+      "code": "RECORD_CITE_OUT_OF_RANGE",
+      "detail": "(R. 999): record index says R ends at page 120",
+      "severity": "blocking",
+      "acknowledged": false
+    },
+    {
+      "code": "UNATTRIBUTED_QUOTE",
+      "detail": "Quotation with no citation within 250 characters ('The movant says that the defendant never received notice of the hearin...'). Authority quotation needs a cite; record quotation needs a record cite.",
+      "severity": "blocking",
+      "acknowledged": false
+    }
+  ],
+  "venue": {
+    "row": "example-circuit-superior",
+    "row_status": "lead",
+    "ai_order_applies": null,
+    "certification_required": null,
+    "certification_status": null,
+    "trigger_language": null
+  },
+  "attorney_actions": [
+    "Read every cited authority's full text yourself. A real case cited for a proposition it does not support passes every mechanical check."
+  ],
+  "attorney_review": {
+    "recorded": false,
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": "Recorded for the audit trail only. It does not change the verdict."
+  },
+  "limitations": [
+    "The gate checks structure and records, not meaning. It cannot detect a real case cited for the opposite of its holding; the 'Says it' column is the reviewer's reading, recorded in the ledger and checked only for source quality.",
+    "Citation extraction is pattern matching. Anything it does not recognize is not checked; blocking extraction warnings must be acknowledged with a reason.",
+    "Statute text from a mirror is never treated as verified, and Georgia Code text retrieved for this skill stops at the 2025 session. The 2026 acts are not incorporated unless a ledger row says they are.",
+    "Source text reached 'via connector, not direct' is labelled that way in the audit log. Quote only after reading the opinion itself.",
+    "The Rule 33.2 classification encodes the rule as read from the Court of Appeals rules effective March 26, 2026; confirm the rule version in force when you rely on it.",
+    "This tool has not been evaluated against real filings. Treat HOLD as binding and ATTORNEY_REVIEW_READY as a starting point for attorney review."
+  ]
+}
