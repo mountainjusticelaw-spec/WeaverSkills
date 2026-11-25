@@ -17,6 +17,13 @@ acceptable Georgia filing:
   - No highlighting
   - Footer contains PAGE and NUMPAGES fields
 
+WeaverSkills adaptation: every section is checked (paper size, margins,
+footer); footers count only when a section references them through
+document.xml.rels; spacing and size inherited from styles.xml are resolved
+(paragraph and character styles, basedOn chains, docDefaults, then Word's
+built-in single spacing and 10 pt); navy text is a color marking; a
+malformed .docx is reported as FAIL, not a traceback.
+
 Usage:
     python3 format-check.py <path-to-docx>
 
@@ -36,7 +43,10 @@ from xml.etree import ElementTree as ET
 NS = {
     "w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
     "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+    "pr": "http://schemas.openxmlformats.org/package/2006/relationships",
 }
+WORD_DEFAULT_LINE = 240  # single spacing when nothing sets it
+WORD_DEFAULT_SZ = 20     # 10 pt when nothing sets it
 
 # DXA constants
 DXA_PER_INCH = 1440
@@ -67,46 +77,137 @@ def load_part(zf: zipfile.ZipFile, path: str) -> ET.Element | None:
     return ET.fromstring(data)
 
 
+def sections(root: ET.Element) -> list[ET.Element]:
+    """Every section's properties, in document order."""
+    return root.findall(f".//{qn('w:sectPr')}")
+
+
+def _combine(name: str, per_section: list[CheckResult], missing: str) -> CheckResult:
+    """One result for all sections: the worst status, naming each section that departs."""
+    if not per_section:
+        return CheckResult(name, "FAIL", missing)
+    for status in ("FAIL", "WARN"):
+        bad = [r.detail for r in per_section if r.status == status]
+        if bad:
+            return CheckResult(name, status, "; ".join(bad))
+    n = len(per_section)
+    return CheckResult(name, "PASS", per_section[0].detail + (f" (all {n} sections)" if n > 1 else ""))
+
+
+def _int_attr(el: ET.Element, attr: str) -> int:
+    try:
+        return int(el.get(qn(attr), 0))
+    except ValueError:
+        return 0
+
+
 def check_paper_size(root: ET.Element) -> CheckResult:
-    pg_sz = root.find(f".//{qn('w:sectPr')}/{qn('w:pgSz')}")
-    if pg_sz is None:
-        return CheckResult("Paper size", "FAIL", "No <w:pgSz> element found")
-    w = int(pg_sz.get(qn("w:w"), 0))
-    h = int(pg_sz.get(qn("w:h"), 0))
-    if w == LETTER_WIDTH_DXA and h == LETTER_HEIGHT_DXA:
-        return CheckResult("Paper size", "PASS", f"Letter ({w} x {h} DXA)")
-    if h == LETTER_WIDTH_DXA and w == LETTER_HEIGHT_DXA:
-        return CheckResult("Paper size", "WARN", "Letter in landscape orientation")
-    return CheckResult(
-        "Paper size",
-        "FAIL",
-        f"Expected 12240 x 15840 DXA (Letter), got {w} x {h}",
-    )
+    results = []
+    for i, sect in enumerate(sections(root), 1):
+        label = f"Section {i}: " if len(sections(root)) > 1 else ""
+        pg_sz = sect.find(qn("w:pgSz"))
+        if pg_sz is None:
+            results.append(CheckResult("Paper size", "FAIL", f"{label}No <w:pgSz> element found"))
+            continue
+        w, h = _int_attr(pg_sz, "w:w"), _int_attr(pg_sz, "w:h")
+        if w == LETTER_WIDTH_DXA and h == LETTER_HEIGHT_DXA:
+            results.append(CheckResult("Paper size", "PASS", f"Letter ({w} x {h} DXA)"))
+        elif h == LETTER_WIDTH_DXA and w == LETTER_HEIGHT_DXA:
+            results.append(CheckResult("Paper size", "WARN", f"{label}Letter in landscape orientation"))
+        else:
+            results.append(CheckResult("Paper size", "FAIL",
+                                       f"{label}Expected 12240 x 15840 DXA (Letter), got {w} x {h}"))
+    return _combine("Paper size", results, "No <w:sectPr> (section properties) found")
 
 
 def check_margins(root: ET.Element) -> CheckResult:
-    pg_mar = root.find(f".//{qn('w:sectPr')}/{qn('w:pgMar')}")
-    if pg_mar is None:
-        return CheckResult("Margins", "FAIL", "No <w:pgMar> element found")
-    sides = {
-        "top": int(pg_mar.get(qn("w:top"), 0)),
-        "right": int(pg_mar.get(qn("w:right"), 0)),
-        "bottom": int(pg_mar.get(qn("w:bottom"), 0)),
-        "left": int(pg_mar.get(qn("w:left"), 0)),
-    }
-    small = {k: v for k, v in sides.items() if v < MIN_MARGIN_DXA}
-    if not small:
-        in_sides = {k: f"{v/DXA_PER_INCH:.2f}\"" for k, v in sides.items()}
-        return CheckResult("Margins", "PASS", f"All >= 1\": {in_sides}")
-    in_small = {k: f"{v/DXA_PER_INCH:.2f}\"" for k, v in small.items()}
-    return CheckResult(
-        "Margins",
-        "FAIL",
-        f"Margins below 1\" minimum: {in_small}",
-    )
+    results = []
+    for i, sect in enumerate(sections(root), 1):
+        label = f"Section {i}: " if len(sections(root)) > 1 else ""
+        pg_mar = sect.find(qn("w:pgMar"))
+        if pg_mar is None:
+            results.append(CheckResult("Margins", "FAIL", f"{label}No <w:pgMar> element found"))
+            continue
+        sides = {k: _int_attr(pg_mar, f"w:{k}") for k in ("top", "right", "bottom", "left")}
+        small = {k: v for k, v in sides.items() if v < MIN_MARGIN_DXA}
+        if not small:
+            in_sides = {k: f"{v/DXA_PER_INCH:.2f}\"" for k, v in sides.items()}
+            results.append(CheckResult("Margins", "PASS", f"All >= 1\": {in_sides}"))
+        else:
+            in_small = {k: f"{v/DXA_PER_INCH:.2f}\"" for k, v in small.items()}
+            results.append(CheckResult("Margins", "FAIL", f"{label}Margins below 1\" minimum: {in_small}"))
+    return _combine("Margins", results, "No <w:sectPr> (section properties) found")
 
 
-def check_line_spacing(root: ET.Element) -> CheckResult:
+class Styles:
+    """Spacing and size inherited from styles.xml (docDefaults, styles, basedOn chains)."""
+
+    def __init__(self, root: ET.Element | None):
+        self.by_id: dict[str, ET.Element] = {}
+        self.default_para: str | None = None
+        self.default_line: int | None = None
+        self.default_sz: int | None = None
+        if root is None:
+            return
+        for st in root.findall(qn("w:style")):
+            sid = st.get(qn("w:styleId"))
+            if sid:
+                self.by_id[sid] = st
+            if st.get(qn("w:type")) == "paragraph" and st.get(qn("w:default")) in ("1", "true", "on"):
+                self.default_para = sid
+        defaults = root.find(qn("w:docDefaults"))
+        if defaults is not None:
+            self.default_line = _auto_line(defaults.find(f"{qn('w:pPrDefault')}/{qn('w:pPr')}/{qn('w:spacing')}"))
+            self.default_sz = _sz(defaults.find(f"{qn('w:rPrDefault')}/{qn('w:rPr')}"))
+
+    def _chain(self, sid: str | None):
+        seen = set()
+        while sid and sid in self.by_id and sid not in seen:
+            seen.add(sid)
+            st = self.by_id[sid]
+            yield st
+            based = st.find(qn("w:basedOn"))
+            sid = based.get(qn("w:val")) if based is not None else None
+
+    def line(self, pstyle: str | None) -> int:
+        for st in self._chain(pstyle or self.default_para):
+            v = _auto_line(st.find(f"{qn('w:pPr')}/{qn('w:spacing')}"))
+            if v is not None:
+                return v
+        return self.default_line if self.default_line is not None else WORD_DEFAULT_LINE
+
+    def size(self, rstyle: str | None, pstyle: str | None) -> int:
+        for sid in (rstyle, pstyle or self.default_para):
+            for st in self._chain(sid):
+                v = _sz(st.find(qn("w:rPr")))
+                if v is not None:
+                    return v
+        return self.default_sz if self.default_sz is not None else WORD_DEFAULT_SZ
+
+
+def _auto_line(spacing: ET.Element | None) -> int | None:
+    if spacing is None:
+        return None
+    line = spacing.get(qn("w:line"))
+    if line and line.isdigit() and spacing.get(qn("w:lineRule"), "auto") == "auto":
+        return int(line)
+    return None
+
+
+def _sz(rpr: ET.Element | None) -> int | None:
+    if rpr is None:
+        return None
+    sz = rpr.find(qn("w:sz"))
+    val = sz.get(qn("w:val")) if sz is not None else None
+    return int(val) if val and val.isdigit() else None
+
+
+def _val(parent: ET.Element | None, tag: str) -> str | None:
+    el = parent.find(qn(tag)) if parent is not None else None
+    return el.get(qn("w:val")) if el is not None else None
+
+
+def check_line_spacing(root: ET.Element, styles: Styles | None = None) -> CheckResult:
     """
     Line spacing is expressed as w:spacing with w:line and w:lineRule.
     'auto' rule uses 240ths: 360 = 1.5x, 480 = 2x.
@@ -117,25 +218,14 @@ def check_line_spacing(root: ET.Element) -> CheckResult:
     """
     from collections import Counter
 
-    spacings = root.findall(f".//{qn('w:p')}/{qn('w:pPr')}/{qn('w:spacing')}")
-    if not spacings:
-        return CheckResult(
-            "Line spacing",
-            "WARN",
-            "No paragraph-level spacing found (check styles.xml manually)",
-        )
+    styles = styles or Styles(None)
     values: list[int] = []
-    for s in spacings:
-        line = s.get(qn("w:line"))
-        rule = s.get(qn("w:lineRule"), "auto")
-        if line and rule == "auto":
-            values.append(int(line))
+    for p in root.iter(qn("w:p")):
+        ppr = p.find(qn("w:pPr"))
+        direct = _auto_line(ppr.find(qn("w:spacing")) if ppr is not None else None)
+        values.append(direct if direct is not None else styles.line(_val(ppr, "w:pStyle")))
     if not values:
-        return CheckResult(
-            "Line spacing",
-            "WARN",
-            "No 'auto' line spacing found; using default",
-        )
+        return CheckResult("Line spacing", "FAIL", "No paragraphs found")
     counter = Counter(values)
     mode = counter.most_common(1)[0][0]
     mode_ratio = mode / 240
@@ -160,22 +250,24 @@ def check_line_spacing(root: ET.Element) -> CheckResult:
     )
 
 
-def check_font_size(root: ET.Element) -> CheckResult:
+def check_font_size(root: ET.Element, styles: Styles | None = None) -> CheckResult:
     """
     Font size lives in <w:rPr><w:sz w:val="X"/> where X is half-points.
-    12pt = 24 half-points.
+    12pt = 24 half-points. A run without one inherits from its character
+    style, its paragraph style, docDefaults, then Word's 10 pt.
     """
+    styles = styles or Styles(None)
     sizes: list[int] = []
-    for sz in root.findall(f".//{qn('w:sz')}"):
-        val = sz.get(qn("w:val"))
-        if val and val.isdigit():
-            sizes.append(int(val))
+    for p in root.iter(qn("w:p")):
+        pstyle = _val(p.find(qn("w:pPr")), "w:pStyle")
+        for r in p.iter(qn("w:r")):
+            if r.find(qn("w:t")) is None:
+                continue
+            rpr = r.find(qn("w:rPr"))
+            direct = _sz(rpr)
+            sizes.append(direct if direct is not None else styles.size(_val(rpr, "w:rStyle"), pstyle))
     if not sizes:
-        return CheckResult(
-            "Font size",
-            "WARN",
-            "No explicit <w:sz> found (relying on default)",
-        )
+        return CheckResult("Font size", "FAIL", "No text runs found")
     from collections import Counter
 
     counter = Counter(sizes)
@@ -246,8 +338,8 @@ def check_no_color(root: ET.Element) -> CheckResult:
     violations: list[str] = []
     for color in root.findall(f".//{qn('w:color')}"):
         val = color.get(qn("w:val"), "auto")
-        # Allow black, auto, and blue-black approximations
-        if val not in ("auto", "000000", "000080", "00008B"):
+        # Black only (WeaverSkills: navy 000080/00008B is a color marking)
+        if val.lower() not in ("auto", "000000"):
             violations.append(f"color={val}")
     for hl in root.findall(f".//{qn('w:highlight')}"):
         val = hl.get(qn("w:val"), "none")
@@ -273,16 +365,57 @@ def check_no_color(root: ET.Element) -> CheckResult:
     )
 
 
-def check_footer_pagination(zf: zipfile.ZipFile) -> CheckResult:
+def section_footers(zf: zipfile.ZipFile, doc_root: ET.Element) -> list[list[str]]:
+    """Footer parts each section displays, resolved through document.xml.rels.
+
+    A section without its own footerReference continues the previous
+    section's footers, as Word does.
     """
-    Verify every generated document has the required footer:
+    rels = load_part(zf, "word/_rels/document.xml.rels")
+    targets: dict[str, str] = {}
+    if rels is not None:
+        for rel in rels.findall(qn("pr:Relationship")):
+            target = rel.get("Target", "")
+            if rel.get("TargetMode") == "External" or not target:
+                continue
+            targets[rel.get("Id", "")] = target.lstrip("/") if target.startswith("/") else "word/" + target
+    out: list[list[str]] = []
+    previous: list[str] = []
+    for sect in sections(doc_root):
+        refs = [targets.get(ref.get(qn("r:id"), ""), "") for ref in sect.findall(qn("w:footerReference"))]
+        own = [t for t in refs if t]
+        previous = own if sect.findall(qn("w:footerReference")) else previous
+        out.append(previous)
+    return out
+
+
+def check_footer_pagination(zf: zipfile.ZipFile, doc_root: ET.Element | None = None) -> CheckResult:
+    """
+    Verify every section displays the required footer:
       - PAGE field (current page number)
       - NUMPAGES field (total page count, for "of Y")
       - A document title on the left (non-pagination literal text)
+    Only footer parts a section references count; an orphaned footer part does not.
     """
-    footer_parts = [n for n in zf.namelist() if n.startswith("word/footer") and n.endswith(".xml")]
+    if doc_root is None:
+        doc_root = load_part(zf, "word/document.xml")
+    per_section = section_footers(zf, doc_root) if doc_root is not None else []
+    if not per_section or not any(per_section):
+        return CheckResult("Footer pagination", "FAIL", "No footer is referenced by any section")
+    results = []
+    for i, parts in enumerate(per_section, 1):
+        r = _check_footer_parts(zf, parts)
+        if len(per_section) > 1 and r.status != "PASS":
+            r = CheckResult(r.name, r.status, f"Section {i}: {r.detail}")
+        results.append(r)
+    return _combine("Footer pagination", results, "No footer is referenced by any section")
+
+
+def _check_footer_parts(zf: zipfile.ZipFile, footer_parts: list[str]) -> CheckResult:
     if not footer_parts:
         return CheckResult("Footer pagination", "FAIL", "No footer part found")
+    if not any(p in zf.namelist() for p in footer_parts):
+        return CheckResult("Footer pagination", "FAIL", f"Referenced footer part missing: {footer_parts}")
 
     has_page = False
     has_numpages = False
@@ -346,18 +479,22 @@ def run_checks(docx_path: Path) -> list[CheckResult]:
         return [CheckResult("File", "FAIL", f"Not a .docx file: {docx_path}")]
 
     results: list[CheckResult] = []
-    with zipfile.ZipFile(docx_path) as zf:
-        doc_root = load_part(zf, "word/document.xml")
-        if doc_root is None:
-            return [CheckResult("Structure", "FAIL", "Missing word/document.xml")]
+    try:
+        with zipfile.ZipFile(docx_path) as zf:
+            doc_root = load_part(zf, "word/document.xml")
+            if doc_root is None:
+                return [CheckResult("Structure", "FAIL", "Missing word/document.xml")]
+            styles = Styles(load_part(zf, "word/styles.xml"))
 
-        results.append(check_paper_size(doc_root))
-        results.append(check_margins(doc_root))
-        results.append(check_line_spacing(doc_root))
-        results.append(check_font_family(doc_root))
-        results.append(check_font_size(doc_root))
-        results.append(check_no_color(doc_root))
-        results.append(check_footer_pagination(zf))
+            results.append(check_paper_size(doc_root))
+            results.append(check_margins(doc_root))
+            results.append(check_line_spacing(doc_root, styles))
+            results.append(check_font_family(doc_root))
+            results.append(check_font_size(doc_root, styles))
+            results.append(check_no_color(doc_root))
+            results.append(check_footer_pagination(zf, doc_root))
+    except (zipfile.BadZipFile, ET.ParseError, OSError, KeyError, ValueError) as exc:
+        return [CheckResult("Structure", "FAIL", f"Not a readable .docx ({type(exc).__name__}: {exc})")]
 
     return results
 

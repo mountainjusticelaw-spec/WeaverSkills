@@ -71,7 +71,7 @@ Column "Evaluated / installed" reads "no" for both in every row.
 | Packaged | yes: UPSTREAM.json hashes, local changes recorded, LICENSE in every package |
 | Inspected | yes: every SKILL.md and both scripts read in full by the agent that adapted them (not independent); ga-law-references statute and rule snapshots spot-checked, not read line by line |
 | Structurally checked | yes: `scripts/validate.py` passes on branch `skill/ga-court-docs-import` |
-| Script checks | `case-calendar.py` (ga-deadlines) and `format-check.py` (six packages): 26 tests in `scripts/test_ga_court_docs.py` pass in the cloud sandbox (Python 3.13); year-based deadline defect found by test and repaired |
+| Script checks | `case-calendar.py` (ga-deadlines) and `format-check.py` (six packages): 37 tests in `scripts/test_ga_court_docs.py` pass in the cloud sandbox (Python 3.13); year-based deadline defect found by test and repaired; 2026-11-25 Codex review fixes (mail-extension gating, no-answer discovery start, current garnishment cite, every section and bound footers, inherited styles, navy, malformed files) each checked by reverting the fix (8 of 8 caught) |
 | Host discovery | not tested |
 | Evaluated | no; upstream's 21 prompt evals (plugin-level, not imported) were not run, because no independent executor was available in this session (B-078) |
 | Installed | no |

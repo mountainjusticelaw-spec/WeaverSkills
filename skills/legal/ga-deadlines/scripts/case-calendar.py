@@ -18,7 +18,9 @@ must act within a prescribed period after SERVICE OF A PAPER (not
 process) and that paper was served by mail or e-mail, three days are
 added to the prescribed period. Pass --mail-service to apply it. It
 does NOT apply to service of the original summons and complaint, and
-it is not relevant to statutes of limitation.
+it is not relevant to statutes of limitation. With --rule, it is applied
+only to the rules in MAIL_ELIGIBLE (periods that run from service of a
+paper); for any other rule the flag is ignored and a note says so.
 
 Usage:
     case-calendar.py --from YYYY-MM-DD --days N --mode [calendar|court]
@@ -142,8 +144,18 @@ RULES = {
     "discovery-period": (
         180, "calendar",
         "Default discovery period — 6 months from the filing of the "
-        "answer (extendable by order/local rule)",
-        "USCR 5",
+        "answer (extendable by order/local rule). No answer filed? Use "
+        "discovery-period-no-answer, or run this rule from the extended "
+        "answer deadline set by stipulation or order",
+        "USCR 5.1",
+    ),
+    "discovery-period-no-answer": (
+        210, "calendar",
+        "Discovery period when no answer is filed — 6 months from the "
+        "end of the 30 days after service (enter the service date; if an "
+        "extension or order set another answer deadline, run "
+        "discovery-period from that deadline instead)",
+        "USCR 5.1",
     ),
 
     # --- Summary judgment + motion practice ---
@@ -200,8 +212,10 @@ RULES = {
     ),
     "judgment-dormancy": (
         2557, "calendar",  # 7 years
-        "Judgment becomes dormant 7 years after entry unless a writ of "
-        "execution is issued and entered on the GED",
+        "Judgment becomes dormant 7 years after RENDITION unless execution "
+        "issues and is entered on the GED; after that, 7 years from the "
+        "latest GED entry or recorded public enforcement effort. Enter the "
+        "date of the latest such event, not simply the judgment's entry",
         "O.C.G.A. § 9-12-60",
     ),
     "revive-dormant-judgment": (
@@ -214,10 +228,11 @@ RULES = {
     # --- Garnishment (post-2016 chapter) ---
     "garnishment-claim": (
         20, "calendar",
-        "Defendant's claim/challenge to garnishment — file promptly "
-        "(before disbursement/distribution); ~20 days after the "
-        "garnishee's answer is the practical window",
-        "O.C.G.A. §§ 18-4-15, 18-4-93",
+        "Defendant's claim/challenge to garnishment (§ 18-4-15) — file "
+        "promptly; if no claim or traverse is filed within 20 days after "
+        "the garnishee's answer is filed, the money is distributed "
+        "(§ 18-4-20). Enter the date the garnishee's answer was filed",
+        "O.C.G.A. §§ 18-4-15, 18-4-20",
     ),
 
     # --- FBPA pre-suit demand ---
@@ -316,7 +331,18 @@ YEAR_RULES = {
 # Rules whose period is stated in months (WeaverSkills adaptation): counted to
 # the same day of the later month; when that month is shorter, to its last
 # day; then rolled forward off a weekend or holiday.
-MONTH_RULES = {"discovery-period": 6}
+MONTH_RULES = {"discovery-period": 6, "discovery-period-no-answer": 6}
+
+# Days counted (O.C.G.A. § 1-3-1(d)(3)) before a month rule starts: USCR 5.1
+# runs the no-answer discovery period from the end of 30 days after service.
+MONTH_RULE_OFFSET = {"discovery-period-no-answer": 30}
+
+# Rules whose period runs from service of a paper (not process, not entry of a
+# judgment or order, not an event): the only rules § 9-11-6(e) can extend.
+MAIL_ELIGIBLE = {
+    "amended-pleading-response", "interrogatory-response", "rfp-response",
+    "rfa-response", "motion-response",
+}
 
 LEAP_DAY_NOTE = ("  NOTE: the period starts on February 29 and ends in a year without one; it was counted to March 1. "
                  "Verify the correct anniversary before relying on it.")
@@ -351,8 +377,10 @@ def compute_rule(start: datetime.date, key: str, mail: bool = False):
     if key in YEAR_RULES:
         return add_years(start, YEAR_RULES[key]), False
     if key in MONTH_RULES:
+        if key in MONTH_RULE_OFFSET:
+            start = compute_deadline(start, MONTH_RULE_OFFSET[key], "calendar")
         return add_months(start, MONTH_RULES[key]), False
-    return compute_with_service(start, days, mode, mail)
+    return compute_with_service(start, days, mode, mail and key in MAIL_ELIGIBLE)
 
 
 def _nth_weekday(year: int, month: int, weekday: int, n: int) -> datetime.date:
@@ -568,9 +596,15 @@ def main():
         elif args.rule in MONTH_RULES:
             months = MONTH_RULES[args.rule]
             span = f"  {months} calendar month{'s' if months != 1 else ''} after"
+        if args.rule in MONTH_RULE_OFFSET:
+            span = (f"  {MONTH_RULE_OFFSET[args.rule]} days, then {months} calendar "
+                    f"month{'s' if months != 1 else ''} after")
         print(format_result(start, days, mode, deadline, desc, auth, span))
         if applied:
             print(mail_note)
+        elif args.mail_service:
+            print(f"  NOTE: --mail-service ignored: {args.rule} does not run from service of a paper, "
+                  "so O.C.G.A. § 9-11-6(e) does not extend it")
         if (args.rule in YEAR_RULES and start.month == 2 and start.day == 29
                 and not calendar.isleap(start.year + YEAR_RULES[args.rule])):
             print(LEAP_DAY_NOTE)

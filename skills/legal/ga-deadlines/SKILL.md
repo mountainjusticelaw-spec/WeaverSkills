@@ -69,7 +69,11 @@ limits to flag:
 
 `scripts/case-calendar.py --mail-service` applies the +3 days to a
 forward response period (e.g., a discovery response served by mail:
-`--rule rfp-response --mail-service`).
+`--rule rfp-response --mail-service`). With `--rule` it extends only the
+rules that run from service of a paper (`amended-pleading-response`,
+`interrogatory-response`, `rfp-response`, `rfa-response`,
+`motion-response`); for any other rule (answer, appeal, post-judgment
+motions, limitations) the flag is ignored and the output says so.
 
 ## Georgia legal holidays — O.C.G.A. § 1-4-1
 
@@ -144,7 +148,7 @@ Most commonly invoked (the script holds the exact day counts):
 | `motion-jnov` | Motion for JNOV | O.C.G.A. § 9-11-50(b) |
 | `notice-of-appeal` | Notice of appeal | O.C.G.A. § 5-6-38(a) |
 | `set-aside-judgment` | Motion to set aside (certain grounds) | O.C.G.A. § 9-11-60(f) |
-| `judgment-dormancy` | Judgment becomes dormant | O.C.G.A. § 9-12-60 |
+| `judgment-dormancy` | Judgment becomes dormant (enter rendition, or the latest GED entry or recorded enforcement effort) | O.C.G.A. § 9-12-60 |
 | `revive-dormant-judgment` | Revive a dormant judgment | O.C.G.A. § 9-12-61 |
 | `fbpa-demand` | FBPA written demand *before* filing suit | O.C.G.A. § 10-1-399(b) |
 
@@ -165,8 +169,11 @@ Key qualitative points the day counts encode:
   / holiday handling matters.
 - **Post-judgment**: motion for new trial, JNOV, and notice of appeal
   are each **30 days** (O.C.G.A. §§ 5-5-40, 9-11-50(b), 5-6-38(a)).
-- **Dormancy / revival**: a judgment goes **dormant after 7 years**
-  (O.C.G.A. § 9-12-60) and may be revived within **3 years** of
+- **Dormancy / revival**: a judgment goes **dormant 7 years after
+  rendition** unless execution issues and is entered on the General
+  Execution Docket; after that, 7 years run from the latest GED entry or
+  recorded public enforcement effort (O.C.G.A. § 9-12-60). Run the rule
+  from the latest such event. It may be revived within **3 years** of
   dormancy (O.C.G.A. § 9-12-61).
 - **FBPA**: a written **demand for relief** must be delivered **at
   least 30 days before** filing suit (O.C.G.A. § 10-1-399(b)); it is
@@ -177,8 +184,10 @@ Key qualitative points the day counts encode:
 Year-based periods (limitations, dormancy, revival, set-aside) are counted in calendar
 years to the anniversary date, then rolled forward off a weekend or § 1-4-1 holiday; a
 February 29 start ends on February 29 when the end year has one; otherwise it is counted to March 1 and flagged for verification. Always check
-tolling and revival. The default discovery period (USCR 5) is counted in calendar months the same way: to the same
-day six months later, or the last day of a shorter month.
+tolling and revival. The default discovery period (USCR 5.1) is counted in calendar months the same way: to the same
+day six months later, or the last day of a shorter month. When no answer is filed, USCR 5.1 starts the six months at the
+end of the 30 days after service (`discovery-period-no-answer`, entered from the service date), or at the answer deadline
+an extension or order set (`discovery-period` from that date).
 
 | Claim type | SOL | Authority | Rule key |
 |---|---|---|---|

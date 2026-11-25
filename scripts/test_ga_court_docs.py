@@ -112,6 +112,18 @@ class GeorgiaCalendarTests(unittest.TestCase):
         without = self.rule(D(2026, 12, 30), "sj-motion-before-hearing")
         self.assertEqual(with_mail, without)
 
+    def test_mail_service_only_extends_periods_after_service_of_a_paper(self):
+        # Answer, appeal, and post-judgment motions run from process or entry of judgment.
+        for key in ("answer-due", "notice-of-appeal", "motion-new-trial", "dispossessory-answer",
+                    "interrogatory-response-with-summons", "garnishment-claim"):
+            with self.subTest(rule=key):
+                self.assertEqual(self.rule(D(2026, 11, 2), key, mail=True), self.rule(D(2026, 11, 2), key))
+        self.assertTrue(self.cal.compute_rule(D(2026, 11, 2), "motion-response", True)[1])
+        result = subprocess.run([sys.executable, "-I", str(CALENDAR), "--from", "2026-11-02", "--rule", "answer-due",
+                                 "--mail-service"], capture_output=True, text=True)
+        self.assertIn("--mail-service ignored", result.stdout)
+        self.assertNotIn("+3 days added", result.stdout)
+
     # --- backward periods ---
     def test_backward_period_rolls_earlier(self):
         # 30 days before Mon Dec 28 is Sat Nov 28; the script steps back past
@@ -140,6 +152,18 @@ class GeorgiaCalendarTests(unittest.TestCase):
         self.assertEqual(self.rule(D(2026, 8, 31), "discovery-period"), D(2027, 3, 1))
         # Across a leap year: Tue Aug 31, 2027 -> Tue Feb 29, 2028.
         self.assertEqual(self.rule(D(2027, 8, 31), "discovery-period"), D(2028, 2, 29))
+
+    def test_discovery_period_when_no_answer_is_filed(self):
+        # USCR 5.1: service Mon Mar 1, 2027; 30 days -> Wed Mar 31; six months -> Thu Sep 30, 2027.
+        self.assertEqual(self.rule(D(2027, 3, 1), "discovery-period-no-answer"), D(2027, 9, 30))
+        # Service Thu Oct 1, 2026: day 30 is Sat Oct 31 -> Mon Nov 2; six months -> Sun May 2 -> Mon May 3, 2027.
+        self.assertEqual(self.rule(D(2026, 10, 1), "discovery-period-no-answer"), D(2027, 5, 3))
+        self.assertIn("USCR 5.1", self.cal.RULES["discovery-period"][3])
+
+    def test_garnishment_cites_the_current_chapter(self):
+        auth = self.cal.RULES["garnishment-claim"][3]
+        self.assertIn("18-4-20", auth)
+        self.assertNotIn("18-4-93", auth)
 
     def test_leap_day_start_into_a_leap_year_keeps_february_29_without_warning(self):
         # Four years from Thu Feb 29, 2024 is Tue Feb 29, 2028 (a court day): no move, no note.
@@ -179,18 +203,39 @@ class GeorgiaCalendarTests(unittest.TestCase):
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 
 
+R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+PR = "http://schemas.openxmlformats.org/package/2006/relationships"
+
+
 def make_docx(path: Path, *, width=12240, height=15840, margin=1440, size=24, line=480,
               footer: str | None = "Motion — Civil Action File No. 1 Page {PAGE} of {NUMPAGES}",
-              color: str | None = None, line_numbers=False) -> Path:
+              color: str | None = None, line_numbers=False, second_section: str | None = None,
+              orphan_footer=False, direct=True, styles: str | None = None) -> Path:
+    """Synthetic .docx. `second_section` is extra sectPr content for a trailing section
+    (the first section then sits in the last paragraph's pPr); `direct=False` leaves
+    spacing and size to `styles` (a styles.xml body)."""
     ln = '<w:lnNumType w:countBy="1" w:restart="newPage"/>' if line_numbers else ""
-    rpr = f'<w:rFonts w:ascii="Times New Roman"/><w:sz w:val="{size}"/>' + (f'<w:color w:val="{color}"/>' if color else "")
-    para = f'<w:p><w:pPr><w:spacing w:line="{line}" w:lineRule="auto"/></w:pPr><w:r><w:rPr>{rpr}</w:rPr><w:t>Body</w:t></w:r></w:p>'
-    document = (f'<w:document xmlns:w="{W}"><w:body>{para * 3}<w:sectPr>'
-                f'<w:pgSz w:w="{width}" w:h="{height}"/>'
-                f'<w:pgMar w:top="{margin}" w:right="{margin}" w:bottom="{margin}" w:left="{margin}"/>{ln}'
-                '</w:sectPr></w:body></w:document>')
+    rpr = '<w:rFonts w:ascii="Times New Roman"/>' + (f'<w:sz w:val="{size}"/>' if direct else "") + (
+        f'<w:color w:val="{color}"/>' if color else "")
+    ppr = f'<w:pPr><w:spacing w:line="{line}" w:lineRule="auto"/></w:pPr>' if direct else ""
+    para = f'<w:p>{ppr}<w:r><w:rPr>{rpr}</w:rPr><w:t>Body</w:t></w:r></w:p>'
+    fref = '<w:footerReference w:type="default" r:id="rIdF1"/>' if footer is not None and not orphan_footer else ""
+    sect = (f'{fref}<w:pgSz w:w="{width}" w:h="{height}"/>'
+            f'<w:pgMar w:top="{margin}" w:right="{margin}" w:bottom="{margin}" w:left="{margin}"/>{ln}')
+    if second_section is None:
+        body = f'{para * 3}<w:sectPr>{sect}</w:sectPr>'
+    else:
+        body = (f'{para * 2}<w:p><w:pPr><w:sectPr>{sect}</w:sectPr></w:pPr></w:p>{para}'
+                f'<w:sectPr>{second_section}</w:sectPr>')
+    document = f'<w:document xmlns:w="{W}" xmlns:r="{R}"><w:body>{body}</w:body></w:document>'
     with zipfile.ZipFile(path, "w") as zf:
         zf.writestr("word/document.xml", document)
+        if styles is not None:
+            zf.writestr("word/styles.xml", f'<w:styles xmlns:w="{W}">{styles}</w:styles>')
+        if footer is not None and not orphan_footer:
+            zf.writestr("word/_rels/document.xml.rels",
+                        f'<Relationships xmlns="{PR}"><Relationship Id="rIdF1" Type="{R}/footer" '
+                        'Target="footer1.xml"/></Relationships>')
         if footer is not None:
             runs = ""
             for chunk in footer.replace("{", "|{").replace("}", "}|").split("|"):
@@ -260,6 +305,52 @@ class GeorgiaFormatCheckTests(unittest.TestCase):
         run = lambda p: subprocess.run([sys.executable, "-I", str(FORMAT_CHECK), str(p)], capture_output=True, text=True)
         self.assertEqual(run(ok).returncode, 0)
         self.assertEqual(run(bad).returncode, 1)
+
+    # --- Codex review findings on PR #21 (2026-11-25) ---
+    LETTER_SECTION = ('<w:footerReference w:type="default" r:id="rIdF1"/><w:pgSz w:w="12240" w:h="15840"/>'
+                      '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/>')
+
+    def test_every_section_is_checked(self):
+        ok = self.statuses(make_docx(self.dir / "two.docx", second_section=self.LETTER_SECTION))
+        self.assertEqual(set(ok.values()), {"PASS"}, ok)
+        a4 = self.LETTER_SECTION.replace('w:w="12240" w:h="15840"', 'w:w="11906" w:h="16838"')
+        self.assertEqual(self.statuses(make_docx(self.dir / "a4.docx", second_section=a4))["Paper size"], "FAIL")
+        narrow = self.LETTER_SECTION.replace('w:left="1440"', 'w:left="720"')
+        self.assertEqual(self.statuses(make_docx(self.dir / "m.docx", second_section=narrow))["Margins"], "FAIL")
+
+    def test_orphaned_footer_part_does_not_pass(self):
+        result = self.statuses(make_docx(self.dir / "orphan.docx", orphan_footer=True))
+        self.assertEqual(result["Footer pagination"], "FAIL", result)
+
+    def test_inherited_styles_are_resolved(self):
+        single_10pt = ('<w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="20"/></w:rPr></w:rPrDefault>'
+                       '<w:pPrDefault><w:pPr><w:spacing w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault>'
+                       '</w:docDefaults>')
+        bad = self.statuses(make_docx(self.dir / "s1.docx", direct=False, styles=single_10pt))
+        self.assertEqual((bad["Line spacing"], bad["Font size"]), ("FAIL", "FAIL"), bad)
+        normal = ('<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:pPr>'
+                  '<w:spacing w:line="480" w:lineRule="auto"/></w:pPr><w:rPr><w:sz w:val="24"/></w:rPr></w:style>')
+        good = self.statuses(make_docx(self.dir / "s2.docx", direct=False, styles=single_10pt + normal))
+        self.assertEqual((good["Line spacing"], good["Font size"]), ("PASS", "PASS"), good)
+        none = self.statuses(make_docx(self.dir / "s3.docx", direct=False))  # Word default: single, 10 pt
+        self.assertEqual((none["Line spacing"], none["Font size"]), ("FAIL", "FAIL"), none)
+
+    def test_navy_text_is_a_color_marking(self):
+        for navy in ("000080", "00008B"):
+            result = self.statuses(make_docx(self.dir / f"{navy}.docx", color=navy))
+            self.assertNotEqual(result["No color markings"], "PASS", navy)
+
+    def test_malformed_docx_fails_cleanly(self):
+        (self.dir / "trunc.docx").write_bytes(b"PK\x03\x04 not really a zip")
+        self.assertEqual(self.fc.run_checks(self.dir / "trunc.docx")[0].status, "FAIL")
+        with zipfile.ZipFile(self.dir / "badxml.docx", "w") as zf:
+            zf.writestr("word/document.xml", "<w:document")
+        r = self.fc.run_checks(self.dir / "badxml.docx")
+        self.assertEqual((r[0].name, r[0].status), ("Structure", "FAIL"))
+        run = subprocess.run([sys.executable, "-I", str(FORMAT_CHECK), str(self.dir / "badxml.docx")],
+                             capture_output=True, text=True)
+        self.assertEqual(run.returncode, 1)
+        self.assertNotIn("Traceback", run.stderr)
 
     def test_identical_copies_in_every_package(self):
         copies = sorted(LEGAL.glob("*/scripts/format-check.py"))

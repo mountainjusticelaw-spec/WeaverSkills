@@ -171,11 +171,13 @@ otherwise contests the garnishment — and must do so **before the
 funds are subject to judgment, disbursement, or distribution**. Once
 distributed, the money is gone.
 
-**Timing — O.C.G.A. § 18-4-93**: file the claim **promptly**. The
-practical window is short — generally **within about 20 days after the
-garnishee's answer** (verify the exact period against current
-§ 18-4-93). Do not wait: the controlling event is distribution of the
-funds, so a late claim can be worthless even if technically permitted.
+**Timing — O.C.G.A. § 18-4-20**: file the claim **promptly**. When no
+claim and no traverse is filed **within 20 days after the garnishee's
+answer is filed**, the money is distributed (§ 18-4-20; the claim
+itself is § 18-4-15). Former § 18-4-93 was repealed with the old
+chapter in 2016 (Ga. L. 2016, p. 8) — do not cite it. Do not wait: the
+controlling event is distribution of the funds, so a late claim can be
+worthless even if technically permitted.
 
 ## Property exemptions — O.C.G.A. § 44-13-100
 
@@ -228,7 +230,7 @@ that went dormant and was never timely revived is unenforceable.
    **void judgment** under § 9-11-60(d)(1) for lack of personal
    jurisdiction (no time limit). See `ga-consumer-debt`.
 3. **Bank account garnished holding Social Security** — file the
-   § 18-4-15 claim/traverse **promptly** (watch the § 18-4-93 window),
+   § 18-4-15 claim/traverse **promptly** (watch the § 18-4-20 20-day window),
    asserting the § 18-4-6 federal exemption before the funds are
    disbursed.
 4. **Wage garnishment, low earner** — check the § 18-4-5 floor; if
@@ -267,8 +269,8 @@ that went dormant and was never timely revived is unenforceable.
   judgments
 - `references/garnishment-defense.md` — the post-2016 chapter
   (§§ 18-4-1 to 18-4-90): process/answer § 18-4-4, wage limit
-  § 18-4-5, continuing garnishment § 18-4-20 et seq. / § 18-4-53,
-  the § 18-4-15 claim/traverse and § 18-4-93 timing, with the
+  § 18-4-5, continuing garnishment (Article 2, e.g. § 18-4-42; verify) / § 18-4-53,
+  the § 18-4-15 claim/traverse and § 18-4-20 timing, with the
   *Strickland v. Alexander* background
 - `references/ga-exemptions.md` — § 44-13-100 opt-out exemption
   schedule with the unused-homestead spillover into the wildcard
