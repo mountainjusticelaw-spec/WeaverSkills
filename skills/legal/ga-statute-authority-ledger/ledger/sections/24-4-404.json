@@ -1,0 +1,75 @@
+{
+  "section": "24-4-404",
+  "citation": "O.C.G.A. § 24-4-404",
+  "title_as_reported": "Character evidence not admissible to prove conduct; exceptions; evidence of other crimes",
+  "status": "CONFIRMED-CHECK",
+  "trust_tier": "candidate",
+  "source_tier": "mirror",
+  "source_url": "https://georgiacommons.org/code/24-4-404",
+  "official_page_url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t24-ch1-7-(v20)-2023-pdf.pdf?sfvrsn=27d520aa_0#page=176",
+  "source_file": "t24-ch1-7-(v20)-2023-pdf.pdf",
+  "source_edition": "Volume V20, 2023 edition, pages 176 to 177",
+  "mirror_merge_action": "annotated",
+  "mirror_file_sha256_prefix": "f2f9d1712dd4",
+  "current_through": "2025 Regular Session",
+  "history_last_act": "Code 1981, § 24-4-404, enacted by Ga. L. 2011, p. 99, § 2/HB 24",
+  "later_acts": [],
+  "later_acts_check": "partial",
+  "in_force_as_of": null,
+  "retrieved_on": "2026-11-25",
+  "via": "Firecrawl connector (not direct; sandbox network policy blocks Georgia hosts)",
+  "modules": ["evidence"],
+  "revalidate_by": "2027-07-01",
+  "text_scope": "full",
+  "notes": "Mirror-reported provenance, see 40-6-391 notes. Subsections (a) and (b) are the whole section and are quoted in full, split into sentences or paragraphs. The volume is the 2023 edition while the mirror says current through the 2025 session; the 'current through' claim is the mirror's. The mirror prints a cross reference to Fed. R. Evid. 404. This row is statute text only; appellate case law construing subsection (b), including any admissibility test, is outside the ledger.",
+  "excerpts": [
+    {
+      "pin": "(a)",
+      "proposition": "Character evidence is not admissible to prove action in conformity on a particular occasion, except for the exceptions in (a)(1) through (a)(3).",
+      "quote": "Evidence of a person’s character or a trait of character shall not be admissible for the purpose of proving action in conformity therewith on a particular occasion, except for:",
+      "quote_sha256": "7e38e31e7e1856450ec0034d477cc75b2690f24bf6399b930f3a4962b8428d75"
+    },
+    {
+      "pin": "(a)(1)",
+      "proposition": "Exception: a pertinent character trait offered by the accused, or by the prosecution to rebut it (with a linked rule when the accused offers a victim trait admitted under (a)(2)).",
+      "quote": "Evidence of a pertinent trait of character offered by an accused or by the prosecution to rebut the same; or if evidence of a trait of character of the alleged victim of the crime is offered by an accused and admitted under paragraph (2) of this subsection, evidence of the same trait of character of the accused offered by the prosecution;",
+      "quote_sha256": "60f64e2fe17d5d232b854ad1b08301dde6eade0f267d672ec83192f372d0cb5a"
+    },
+    {
+      "pin": "(a)(2)",
+      "proposition": "Exception: a pertinent trait of the alleged victim, subject to 24-4-412, plus the prosecution's peacefulness-of-victim rebuttal in a homicide case.",
+      "quote": "Subject to the limitations imposed by Code Section 24-4-412, evidence of a pertinent trait of character of the alleged victim of the crime offered by an accused or by the prosecution to rebut the same; or evidence of a character trait of peacefulness of the alleged victim offered by the prosecution in a homicide case to rebut evidence that the alleged victim was the first aggressor; or",
+      "quote_sha256": "49b9baf03895e412e085714b25d81f232f1f2c6bd356f020a269379954985d6d"
+    },
+    {
+      "pin": "(a)(3)",
+      "proposition": "Exception: character of a witness as provided in 24-6-607, 24-6-608 and 24-6-609.",
+      "quote": "Evidence of the character of a witness, as provided in Code Sections 24-6-607, 24-6-608, and 24-6-609.",
+      "quote_sha256": "6ada4e72a295fba01d941ee25ca0486e06669fa34526841b9496e096de7c63ca"
+    },
+    {
+      "pin": "(b) sentence 1",
+      "proposition": "Other crimes, wrongs or acts are not admissible to prove character in order to show action in conformity.",
+      "quote": "Evidence of other crimes, wrongs, or acts shall not be admissible to prove the character of a person in order to show action in conformity therewith.",
+      "quote_sha256": "52a8189d751d173ffbccf7d63eab0823539468a2ee3dab34aa3e652db30ade0e"
+    },
+    {
+      "pin": "(b) sentence 2",
+      "proposition": "Other-acts evidence may be admissible for other purposes, which include (non-exhaustively) motive, opportunity, intent, preparation, plan, knowledge, identity, or absence of mistake or accident.",
+      "quote": "It may, however, be admissible for other purposes, including, but not limited to, proof of motive, opportunity, intent, preparation, plan, knowledge, identity, or absence of mistake or accident.",
+      "quote_sha256": "e8951260753cee8eb932f2c3b8c9fee9bc399ed5c2e4e96794e82915d79f1eb5"
+    },
+    {
+      "pin": "(b) sentence 3",
+      "proposition": "In a criminal proceeding the prosecution must give reasonable pretrial notice of the general nature of other-acts evidence it intends to introduce, unless the court excuses pretrial notice for good cause.",
+      "quote": "The prosecution in a criminal proceeding shall provide reasonable notice to the defense in advance of trial, unless pretrial notice is excused by the court upon good cause shown, of the general nature of any such evidence it intends to introduce at trial.",
+      "quote_sha256": "27781aa60998d6d5dec0634c05dcf6eadd42513dbc9ae38ce28b4042a1b7077d"
+    },
+    {
+      "pin": "(b) sentence 4",
+      "proposition": "No notice is required when the evidence is offered to prove the circumstances immediately surrounding the charged crime, motive, or prior difficulties between the accused and the alleged victim.",
+      "quote": "Notice shall not be required when the evidence of prior crimes, wrongs, or acts is offered to prove the circumstances immediately surrounding the charged crime, motive, or prior difficulties between the accused and the alleged victim.",
+      "quote_sha256": "e1bdbdd00fa18aeaa299acc1f2887ac167f597c12cf2eefe5b492c1c9c91e58c"
+    }
+  ]
+}

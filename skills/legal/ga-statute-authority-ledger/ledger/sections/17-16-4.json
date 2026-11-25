@@ -1,0 +1,75 @@
+{
+  "section": "17-16-4",
+  "citation": "O.C.G.A. § 17-16-4",
+  "title_as_reported": "Disclosure required by prosecuting attorney and defendant; inspections allowed; reducing oral reports to writing; continuing duty to disclose; discovery creating threat of physical or economic harm",
+  "status": "CONFIRMED-CHECK",
+  "trust_tier": "candidate",
+  "source_tier": "mirror",
+  "source_url": "https://georgiacommons.org/code/17-16-4",
+  "official_page_url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t17-(v15)-2020-pdf.pdf?sfvrsn=8c04ccfe_0#page=1462",
+  "source_file": "t17-(v15)-2020-pdf.pdf",
+  "source_edition": "Volume V15, 2020 edition, pages 1462 to 1466",
+  "mirror_merge_action": "annotated",
+  "mirror_file_sha256_prefix": "0b0d45f9c609",
+  "current_through": "2025 Regular Session",
+  "history_last_act": "Ga. L. 2011, p. 99, § 34/HB 24",
+  "later_acts": [],
+  "later_acts_check": "partial",
+  "in_force_as_of": null,
+  "retrieved_on": "2026-11-25",
+  "via": "Firecrawl connector (not direct; sandbox network policy blocks Georgia hosts)",
+  "modules": ["discovery"],
+  "revalidate_by": "2027-07-01",
+  "text_scope": "excerpts",
+  "notes": "Mirror-reported provenance, see 40-6-391 notes. Excerpts cover the prosecution's core disclosure duties in (a)(1) to (a)(4), the defendant's reciprocal duty in (b)(1), the continuing duty in (c) and the alibi cross-reference in (e). Subsections (a)(3)(B), (a)(5), (b)(2), (b)(3) and (d) were read but are not excerpted. Do not describe when these duties are triggered from this row alone: the trigger and timing provisions of Article 1 sit in neighboring sections, and 17-16-2 and 17-16-20 are LEAD rows in this ledger (2026 act HB 1283 per the partial reading of the Legislative Counsel summary; effective date not seen). This section itself was not seen on the 2026 list, but that list is incomplete and the chapter was touched.",
+  "excerpts": [
+    {
+      "pin": "(a)(1) sentence 1",
+      "proposition": "The prosecutor discloses the defendant's relevant written or recorded statements and the substance of relevant oral statements made in response to interrogation by a known law enforcement officer or prosecutor's staff, no later than ten days before trial or as the court orders.",
+      "quote": "The prosecuting attorney shall, no later than ten days prior to trial, or at such time as the court orders, disclose to the defendant and make available for inspection, copying, or photographing any relevant written or recorded statements made by the defendant, or copies thereof, within the possession, custody, or control of the state or prosecution and that portion of any written record containing the substance of any relevant oral statement made by the defendant, whether before or after arrest, in response to interrogation by any person then known to the defendant to be a law enforcement officer or member of the prosecuting attorney’s staff.",
+      "quote_sha256": "4c5172ed9dbf80e4e0aea392e6021e8dd1056e233d63d04b2f35f8fea1b388bb"
+    },
+    {
+      "pin": "(a)(2) sentence 1",
+      "proposition": "The prosecutor furnishes the defendant's GCIC criminal history, if any, no later than ten days before trial or as the court orders.",
+      "quote": "The prosecuting attorney shall, no later than ten days prior to trial, or as otherwise ordered by the court, furnish to the defendant a copy of the defendant’s Georgia Crime Information Center criminal history, if any, as is within the possession, custody, or control of the state or prosecution.",
+      "quote_sha256": "02103f96f09d425e135e3794a558cff212f3c5c98bbd23c4a4929cac09b46885"
+    },
+    {
+      "pin": "(a)(3)(A) sentence 1",
+      "proposition": "The prosecutor permits inspection and copying of documents, objects, recordings and places intended for use in the case-in-chief or rebuttal, or obtained from or belonging to the defendant, no later than ten days before trial or as the court orders (subject to (a)(3)(B)).",
+      "quote": "Except as provided in subparagraph (B) of this paragraph, the prosecuting attorney shall, no later than ten days prior to trial, or as otherwise ordered by the court, permit the defendant at a time agreed to by the parties or ordered by the court to inspect and copy or photograph books, papers, documents, photographs, tangible objects, audio and visual tapes, films and recordings, or copies or portions thereof and to inspect and photograph buildings or places which are within the possession, custody, or control of the state or prosecution and are intended for use by the prosecuting attorney as evidence in the prosecution’s case-in-chief or rebuttal at the trial or were obtained from or belong to the defendant.",
+      "quote_sha256": "9d8ae057504345da6d6817a3920e949778eb771b36113101b979b86193c84d2c"
+    },
+    {
+      "pin": "(a)(3)(A) sentence 2",
+      "proposition": "Evidence held by the GBI Forensic Sciences Division or another laboratory for testing may be examined, tested and analyzed at the holding facility under the facility's reasonable rules.",
+      "quote": "Evidence that is within the possession, custody, or control of the Forensic Sciences Division of the Georgia Bureau of Investigation or other laboratory for the purpose of testing and analysis may be examined, tested, and analyzed at the facility where the evidence is being held pursuant to reasonable rules and regulations adopted by the Forensic Sciences Division of the Georgia Bureau of Investigation or the laboratory where the evidence is being held.",
+      "quote_sha256": "4c13460d77194f961c853868353053e86115c859b2b8a93627913aa74b036790"
+    },
+    {
+      "pin": "(a)(4) sentence 1",
+      "proposition": "The prosecutor permits inspection and copying of reports of physical or mental examinations and scientific tests (with a summary of the expert basis) that the State intends to introduce, no later than ten days before trial or as the court orders.",
+      "quote": "The prosecuting attorney shall, no later than ten days prior to trial, or as otherwise ordered by the court, permit the defendant at a time agreed to by the parties or ordered by the court to inspect and copy or photograph a report of any physical or mental examinations and of scientific tests or experiments, including a summary of the basis for the expert opinion rendered in the report, or copies thereof, if the state intends to introduce in evidence in its case-in-chief or in rebuttal the results of the physical or mental examination or scientific test or experiment.",
+      "quote_sha256": "e29201b6f3190db87c577afdf33bb4b17606aa9a32aa4661e607f12c03217aeb"
+    },
+    {
+      "pin": "(b)(1)",
+      "proposition": "The defendant's reciprocal duty: within ten days of the prosecutor's timely compliance but no later than five days before trial (or as ordered), permit inspection of documents, objects, recordings and places the defense intends to introduce in its case-in-chief or rebuttal.",
+      "quote": "The defendant within ten days of timely compliance by the prosecuting attorney but no later than five days prior to trial, or as otherwise ordered by the court, shall permit the prosecuting attorney at a time agreed to by the parties or as ordered by the court to inspect and copy or photograph books, papers, documents, photographs, tangible objects, audio and visual tapes, films and recordings, or copies or portions thereof and to inspect and photograph buildings or places, which are within the possession, custody, or control of the defendant and which the defendant intends to introduce as evidence in the defense’s case-in-chief or rebuttal at the trial.",
+      "quote_sha256": "17caaa6a603b923bc18f86e10f52e274a826e27a94741d57cbc4bcf84b050ad8"
+    },
+    {
+      "pin": "(c)",
+      "proposition": "Continuing duty: a party who discovers additional previously requested or ordered discoverable material before or during trial promptly notifies the other party and makes it available.",
+      "quote": "If prior to or during trial a party discovers additional evidence or material previously requested or ordered which is subject to discovery or inspection under this article, such party shall promptly notify the other party of the existence of the additional evidence or material and make this additional evidence or material available as provided in this article.",
+      "quote_sha256": "de92c37eea330c0b7f9e4d0c051bf203d62157ce39f923a55d9edc749dc8394f"
+    },
+    {
+      "pin": "(e)",
+      "proposition": "Discovery of alibi witnesses is governed by 17-16-5.",
+      "quote": "Discovery with respect to alibi witnesses shall be as provided for in Code Section 17-16-5.",
+      "quote_sha256": "3f93b7b02caea2be7a6af1f64ee5d8f1b393f404cb75bbd7f7cfdc3b01a4a2ed"
+    }
+  ]
+}
