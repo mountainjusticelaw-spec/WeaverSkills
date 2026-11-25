@@ -144,10 +144,12 @@ function Page() {
 ```jsx
 import Image from 'next/image';
 
-// LCP image with priority
+// LCP image: eager, high fetch priority. Next.js 16 deprecates `priority`;
+// on Next.js 15 and earlier use `priority` instead of the two props below.
 <Image 
   src="/hero.jpg"
-  priority
+  loading="eager"
+  fetchPriority="high"
   fill
   sizes="100vw"
   alt="Hero"

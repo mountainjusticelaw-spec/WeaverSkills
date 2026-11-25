@@ -226,7 +226,7 @@
       "name": "security-audit",
       "category": "security",
       "path": "skills/security/security-audit",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
@@ -258,9 +258,9 @@
       "limitations": [
         "No sandbox recorded, so no finding may be labelled confirmed; source-only review",
         "Single-agent fallback is labelled not independent",
-        "Full-mode default output is under the home directory; the engagement must name an output folder outside this repository"
+        "Findings are confidential to the target's owner: the package now asks for confirmation before writing them into any repository or shared folder; firm engagements still name an output folder outside this repository"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-25"
     },
     {
       "name": "verification-before-completion",
@@ -378,7 +378,7 @@
       "name": "accessibility",
       "category": "web",
       "path": "skills/web/accessibility",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
@@ -408,17 +408,16 @@
       ],
       "limitations": [
         "No compliance guarantee; findings without a rendered-page check are labelled unconfirmed",
-        "Large-text threshold stated in px rather than WCAG pt; some example contrast ratios are approximate",
-        "Level AAA list is partial (23 of 31)",
-        "Upstream example installs axe-core CLI globally; use npx or a disposable environment"
+        "WCAG criterion descriptions are one-line paraphrases; read the W3C text before relying on a criterion",
+        "Lighthouse and axe runs need Node.js, Chrome, and network access to npm and the audited site"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-25"
     },
     {
       "name": "core-web-vitals",
       "category": "web",
       "path": "skills/web/core-web-vitals",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "engagement": "firm-wide",
       "source": {
@@ -428,7 +427,7 @@
         "license": "MIT",
         "path": "skills/core-web-vitals",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -445,13 +444,14 @@
         "network": "only for optional field-data and lab tools"
       },
       "evidence": [
-        "skills/web/core-web-vitals/INSPECTION.md"
+        "skills/web/core-web-vitals/INSPECTION.md",
+        "skills/web/core-web-vitals/CHANGES.md"
       ],
       "limitations": [
         "Must be installed together with performance (relative links in both directions)",
-        "Browser-version claims are time-sensitive"
+        "Browser-version and framework-API claims are time-sensitive (checked 2026-11-25: Speculation Rules support, Next.js 16 image props, Safari 26.2 LCP/INP)"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-25"
     },
     {
       "name": "performance",

@@ -116,7 +116,7 @@ Start conservatively and measure prediction hit rate, transferred bytes, server 
 Caveats:
 - **Bandwidth/CPU cost.** Each prerender is roughly a full page load. Scope `where` carefully (`href_matches` patterns, exclude logout/checkout) and avoid `immediate` outside small sites.
 - **Side effects fire early.** Analytics, ads, and any code that runs on load will fire when the prerender starts, not when the user navigates. Gate side effects on the [`prerenderingchange` event](https://developer.chrome.com/docs/web-platform/prerender-pages#detect_when_a_page_is_prerendered_or_used_for_a_full_navigation) or `document.prerendering`.
-- **Chromium-only.** Safari and Firefox ignore the script — it's a progressive enhancement, never a regression.
+- **Mostly Chromium today.** Chrome's documentation (checked 2026-11-25) lists prerender as supported in Firefox Technology Preview and behind a flag in Safari, so do not count on it in stable Firefox or Safari. Browsers without support ignore the script, so it is a progressive enhancement, never a regression.
 
 ### LCP optimization checklist
 
@@ -173,6 +173,8 @@ When field CLS is poor or a trace reports shifts, read [the CLS reference](refer
 | First-party RUM | Segment current production experience by route, device, release, and attribution |
 | Raw `PerformanceObserver` | Inspect one page session during debugging |
 
+Since December 2025 the current versions of all major browsers expose the Largest Contentful Paint and Event Timing APIs (Safari from 26.2), so first-party RUM can report LCP and INP for Safari and Firefox visits. CrUX still covers eligible Chrome users only, so RUM and CrUX can disagree; say which population a number describes.
+
 Do not route performance through Chrome DevTools MCP's `lighthouse_audit`; that capability intentionally covers non-performance Lighthouse categories. Do not compare a single lab value directly with a field p75 as if they were equivalent samples.
 
 When adding or reviewing production collection, read [the first-party RUM reference](../performance/references/RUM.md). Prefer the `web-vitals` library because raw browser APIs do not by themselves implement every Core Web Vital's lifecycle and reporting rules.
@@ -183,11 +185,13 @@ When adding or reviewing production collection, read [the first-party RUM refere
 
 ### Next.js
 ```jsx
-// LCP: Use next/image with priority
+// LCP: mark the hero image as eager and high priority
 import Image from 'next/image';
-<Image src="/hero.jpg" priority fill alt="Hero" />
+<Image src="/hero.jpg" fill sizes="100vw" alt="Hero" loading="eager" fetchPriority="high" />
+// Next.js 16 deprecates `priority` (use `preload` only when needed); Next.js 15 and earlier: `priority`
 
 // INP: Use dynamic imports
+// (App Router: `ssr: false` is allowed only in a Client Component file)
 const HeavyComponent = dynamic(() => import('./Heavy'), { ssr: false });
 
 // CLS: Image component handles dimensions automatically
@@ -195,8 +199,11 @@ const HeavyComponent = dynamic(() => import('./Heavy'), { ssr: false });
 
 ### React
 ```jsx
-// LCP: Preload in head
-<link rel="preload" href="/hero.jpg" as="image" fetchpriority="high" />
+// LCP: give the hero image high priority (React props are camelCase: fetchPriority)
+<img src="/hero.jpg" alt="Hero" width={1200} height={600} fetchPriority="high" />
+// Explicit preload only when a trace shows late discovery (React 19+):
+// import { preload } from 'react-dom';
+// preload('/hero.jpg', { as: 'image', fetchPriority: 'high' });
 
 // INP: Memoize and useTransition
 const [isPending, startTransition] = useTransition();
@@ -210,8 +217,12 @@ startTransition(() => setExpensiveState(newValue));
 <!-- LCP: Use nuxt/image with preload -->
 <NuxtImg src="/hero.jpg" preload loading="eager" />
 
-<!-- INP: Use async components -->
-<component :is="() => import('./Heavy.vue')" />
+<!-- INP: Use async components (a bare import() function is not a component) -->
+<script setup>
+import { defineAsyncComponent } from 'vue'
+const Heavy = defineAsyncComponent(() => import('./Heavy.vue'))
+</script>
+<Heavy v-if="showHeavy" />
 
 <!-- CLS: Use aspect-ratio CSS -->
 <img :style="{ aspectRatio: '16/9' }" />
