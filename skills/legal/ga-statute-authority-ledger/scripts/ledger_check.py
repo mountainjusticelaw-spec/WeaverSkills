@@ -94,15 +94,23 @@ FOLLOW_RE = re.compile(
 )
 # Any number shaped like a Code section. Used to catch citations written in a form CITE_RE does not
 # read ("Section 17-4-40", "OCGA 17-4-41", the second end of a range), which would otherwise pass unseen.
-SECTION_SHAPED_RE = re.compile(r"(?<![\w.\-])\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?(?![\w\-])")
+# A section-shaped number that touches a hyphen is left alone only when no second section follows the hyphen
+# (a phone number, a Bates number); a hyphen-joined chain of sections is one finding, however many sections
+# it joins ("17-4-20-17-4-25", "Section 17-4-20-17-4-25-17-4-30").
+_DASH = "[-‐-―−﹘﹣－]"  # hyphen-minus, the Unicode hyphens and dashes, minus signs
+_SECTION = r"\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?"
+# One or more further sections joined to a section by a dash, with or without spaces around it. A number is
+# a further section only if no digit or letter follows it, so a date after a dash ("03-03-2026") is not one;
+# a hyphen may follow it, which is how a third section ("17-4-20-17-4-25-17-4-30") shows.
+_DASHED_SECTIONS = r"(?:\s*" + _DASH + r"\s*" + _SECTION + r"(?!\w))+"
+SECTION_SHAPED_RE = re.compile(r"(?<![\w.\-])" + _SECTION + r"(?:" + _DASHED_SECTIONS + r"|(?![\w\-]))")
 # What can trail a read citation and go unchecked: a range or list that runs on into other subsections
 # ("(a)-(z)", "(a) through (c)", "(a) and (b)"), a sibling group after a space or one line break ("(a) (b)",
-# "(a)" then "(b)" on the next line), or a second section joined by a hyphen, with or without spaces
-# around it ("17-4-20-17-4-25", "17-4-20 -17-4-25").
-_DASH = "[-‐-―−﹘﹣－]"  # hyphen-minus, the Unicode hyphens and dashes, minus signs
+# "(a)" then "(b)" on the next line), or a second or later section joined by a hyphen, with or without
+# spaces around it ("17-4-20-17-4-25", "17-4-20 -17-4-25", "17-4-20-17-4-25-17-4-30").
 CONTINUATION_RE = re.compile(
     r"(?:\s*(?:" + _DASH + r"|/|,|;|&|\band\b|\bor\b|\bthrough\b|\bthru\b|\bto\b)\s*\([A-Za-z0-9]{1,4}\)"
-    r"|\s*" + _DASH + r"\s*\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?(?![\w\-])"
+    r"|" + _DASHED_SECTIONS +
     r"|" + _SIBLING_GROUP + r")"
 )
 MIN_QUOTE_CHARS = 20
@@ -145,6 +153,18 @@ def pin_groups(pin: str) -> tuple[str, ...]:
     """Leading parenthesized groups of a pin: '(a)(3)(A) sentence 2' -> ('a', '3', 'A')."""
     match = LEADING_PIN_RE.match(pin or "")
     return tuple(PIN_GROUP_RE.findall(match.group(1))) if match else ()
+
+
+def pin_parts(pin: str) -> tuple[tuple[str, ...], str]:
+    """A pin as (leading groups, qualifier): '(a)(3)(A) Sentence  2' -> (('a', '3', 'A'), 'sentence 2').
+
+    The groups keep their case, since (a) and (A) are different levels. The qualifier is the rest of the
+    pin with spaces collapsed and case folded, so it compares by wording and not by how it was typed.
+    """
+    pin = pin or ""
+    match = LEADING_PIN_RE.match(pin)
+    rest = pin[match.end():] if match else pin
+    return pin_groups(pin), " ".join(rest.split()).casefold()
 
 
 def pin_slug(pin: str) -> str:
@@ -710,8 +730,17 @@ def check_quote(row: dict, text: str, pin: str | None) -> tuple[bool, str]:
     hits = [excerpt["pin"] for excerpt in row.get("excerpts") or []
             if wanted in normalize_quote(excerpt["quote"])]
     if pin is not None:
-        base = pin_groups(pin)
-        pinned = [p for p in hits if p == pin or (base and pin_groups(p) == base and "sentence" not in pin)]
+        wanted_groups, wanted_rest = pin_parts(pin)
+
+        def is_pin(candidate: str) -> bool:
+            groups, rest = pin_parts(candidate)
+            if groups != wanted_groups:
+                return False
+            # A bare "(a)" covers every sentence and sub-passage of (a). Anything written after the groups
+            # ("sentence 2", "proviso", "full text") must match the excerpt's own wording, whatever the case.
+            return rest == wanted_rest if (wanted_rest or not wanted_groups) else True
+
+        pinned = [p for p in hits if is_pin(p)]
         if pinned:
             return True, f"matches ledger excerpt {', '.join(pinned)}"
         if hits:

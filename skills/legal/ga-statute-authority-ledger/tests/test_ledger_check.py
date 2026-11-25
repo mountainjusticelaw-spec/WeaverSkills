@@ -823,6 +823,50 @@ class TestCitations(LedgerCase):
                 self.assertEqual(len(unread), 1)
                 self.assertIn("99-9-2", unread[0]["text"])
 
+    def test_hyphen_chains_of_sections_are_unread_in_every_form(self):
+        # The reader refused any section-shaped number that touched a hyphen, so only a clean two-section
+        # range written with a § symbol was caught. A third or later section, or a chain with no § symbol
+        # ("17-4-20-17-4-25", "Section 17-4-20-17-4-25"), passed unseen or was judged on its first part.
+        for text, last in (
+            ("§ 99-9-1-99-9-2-99-9-3", "99-9-3"),
+            ("§§ 99-9-1-99-9-2-99-9-3", "99-9-3"),
+            ("O.C.G.A. § 99-9-1(a)-99-9-2-99-9-3", "99-9-3"),
+            ("§ 99-9-1-99-9-2-99-9-3-99-9-4", "99-9-4"),
+            ("§ 99-9-1 - 99-9-2 - 99-9-3", "99-9-3"),
+            ("§ 99-9-1 ‑ 99-9-2 ‑ 99-9-3", "99-9-3"),
+            ("§ 99-9-1 -99-9-2 -99-9-3", "99-9-3"),
+            ("§ 99-9-1-99-9-2-30", "99-9-2"),
+            ("§ 99-9-1-99-9-2.1", "99-9-2.1"),
+            ("99-9-1-99-9-2", "99-9-2"),
+            ("Section 99-9-1-99-9-2", "99-9-2"),
+            ("Section 99-9-1-99-9-2-99-9-3", "99-9-3"),
+            ("OCGA 99-9-1-99-9-2", "99-9-2"),
+            ("O.C.G.A. 99-9-1 - 99-9-2", "99-9-2"),
+            ("99-9-1 -99-9-2 -99-9-3", "99-9-3"),
+            ("99-9-1.1-99-9-2.2", "99-9-2.2"),
+            ("99-9-1\n-99-9-2", "99-9-2"),
+        ):
+            with self.subTest(text=text):
+                unread = self.unread_in(text)
+                self.assertEqual(len(unread), 1, (text, unread))  # one finding, not one per section number
+                self.assertEqual(unread[0]["level"], "FAIL")
+                self.assertTrue(unread[0]["text"].endswith(last), (text, unread[0]["text"]))
+
+    def test_hyphen_chain_of_sections_fails_the_cli_check(self):
+        root = self.ledger(list(citation_rows().values()))
+        for text in ("Section 99-9-1-99-9-2", "99-9-1-99-9-2-99-9-3", "§ 99-9-1(a)-99-9-2-99-9-3"):
+            with self.subTest(text=text):
+                code, out = run(*self.argv(root, "cite-check", "-"), stdin=text)
+                self.assertEqual(code, 1, out)
+                self.assertIn("UNREAD", out)
+
+    def test_hyphenated_numbers_that_are_not_two_sections_are_left_alone(self):
+        # The chain rule needs a second section-shaped number after the dash; it is not a hyphen ban.
+        for text in ("Call 404-555-1234 about it.", "Filed 2026-11-25-0500.", "Bates 12-34-56-78 and 03-03-2026.",
+                     "§ 99-9-2 - 03-03-2026 hearing", "§ 99-9-2(a) — 2026-11-25"):
+            with self.subTest(text=text):
+                self.assertEqual(self.unread_in(text), [])
+
     def test_prose_after_a_citation_is_not_a_continuation(self):
         for text in ("§ 99-9-1(a) and the court agreed", "§ 99-9-1(a), which the officer read",
                      "§ 99-9-1(a) (2024)", "§ 99-9-1(a) (see below)", "§ 99-9-1(a) to the jury",
@@ -971,6 +1015,35 @@ class TestQuoteCheck(LedgerCase):
         self.assertTrue(lc.check_quote(row, "Second sentence of subsection e", "(e) sentence 2")[0])
         self.assertTrue(lc.check_quote(row, "Second sentence of subsection e", "(e)")[0])
         self.assertFalse(lc.check_quote(row, "Second sentence of subsection e", "(e) sentence 3")[0])
+
+    def test_a_qualifier_after_the_pin_is_compared_exactly_not_by_keyword(self):
+        # Only a lowercase "sentence" in the cited pin used to make the qualifier count, so "(e) Sentence 3"
+        # or "(e) sent. 3" fell back to the base pin (e) and accepted a quotation from sentence 2.
+        row = self.row()
+        quoted = "Second sentence of subsection e"
+        for pin in ("(e) sentence 2", "(e) Sentence 2", "(e) SENTENCE 2", "(e)  sentence   2", "(e)\tSentence 2"):
+            with self.subTest(pin=pin):
+                self.assertTrue(lc.check_quote(row, quoted, pin)[0], pin)
+        for pin in ("(e) sentence 3", "(e) Sentence 3", "(e) SENTENCE 3", "(e) sent. 3", "(e) 3rd sentence",
+                    "(e) sentence", "(e) second sentence", "(e) lead-in", "(E) sentence 2", "(E)"):
+            with self.subTest(pin=pin):
+                self.assertFalse(lc.check_quote(row, quoted, pin)[0], pin)
+        self.assertIn("not in the pin you cited", lc.check_quote(row, quoted, "(e) Sentence 3")[1])
+
+    def test_a_qualifier_other_than_sentence_does_not_fall_back_to_the_base_pin(self):
+        row = sealed(cc_row(excerpts=[
+            ex("(f)(1) proviso", "The proviso of paragraph one, written for the test."),
+            ex("(f)(1) sentence 1", "The first sentence of paragraph one, written for the test."),
+            ex("full text", "The whole section in one excerpt, written for the test."),
+        ]))
+        self.assertTrue(lc.check_quote(row, "The proviso of paragraph one", "(f)(1) proviso")[0])
+        self.assertTrue(lc.check_quote(row, "The proviso of paragraph one", "(f)(1)")[0])
+        self.assertFalse(lc.check_quote(row, "The first sentence of paragraph one", "(f)(1) proviso")[0])
+        self.assertFalse(lc.check_quote(row, "The proviso of paragraph one", "(f)(1) Sentence 1")[0])
+        self.assertTrue(lc.check_quote(row, "The whole section in one excerpt", "full text")[0])
+        self.assertTrue(lc.check_quote(row, "The whole section in one excerpt", "Full Text")[0])
+        self.assertFalse(lc.check_quote(row, "The whole section in one excerpt", "")[0])
+        self.assertFalse(lc.check_quote(row, "The proviso of paragraph one", "proviso")[0])
 
     def test_cli(self):
         root = self.ledger([self.row()])
