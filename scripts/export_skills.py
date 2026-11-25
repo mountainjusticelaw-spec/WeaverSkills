@@ -54,6 +54,17 @@ from pathlib import Path, PurePosixPath
 TOOL = "scripts/export_skills.py"
 MARKER = ".weaverskills-export.json"
 ALWAYS_SKIP = {"__pycache__", ".pytest_cache", ".git", ".DS_Store"}
+
+
+def is_junk(name: str) -> bool:
+    """True for a file or folder name the copy step leaves out, and the change check ignores.
+
+    One rule serves both: if the digest counted what the copier never wrote, a Finder or Python run inside an
+    installed skill would make an unchanged skill look edited.
+    """
+    return name in ALWAYS_SKIP or name.endswith(".pyc")
+
+
 # Any path with one of these components is treated as a host skills folder, compared without regard to
 # case: Claude Code (`.claude/skills`, user-wide `~/.claude/skills`, plugin skills under `~/.claude/plugins`),
 # the Codex/agents convention (`.agents/skills`, `$HOME/.agents/skills`) and `.codex`. The admin folder
@@ -241,18 +252,23 @@ def check_approval(repo_root: Path, ref: str, names: list[str], project: str) ->
 
 
 def tree_digest(folder: Path) -> str | None:
-    """SHA-256 over a folder's relative paths and file contents, ignoring the marker.
+    """SHA-256 over a folder's relative paths and file contents, ignoring the marker and copy-step junk.
 
-    None when the folder holds a symbolic link or cannot be read, which callers treat as modified.
+    Junk (`__pycache__`, `*.pyc`, `.DS_Store`, ...; see `is_junk`) is ignored because the copy step never
+    writes it, so its appearance later is not an edit. A symbolic link anywhere, junk folders included, is
+    not ignored. None when the folder holds a symbolic link or cannot be read, which callers treat as modified.
     """
     digest = hashlib.sha256()
     try:
         for path in sorted(folder.rglob("*")):
-            rel = path.relative_to(folder).as_posix()
+            relative = path.relative_to(folder)
+            rel = relative.as_posix()
             if rel == MARKER:
                 continue
             if path.is_symlink():
                 return None
+            if any(is_junk(part) for part in relative.parts):
+                continue
             if path.is_dir():
                 digest.update(b"D" + rel.encode() + b"\0")
             elif path.is_file():
@@ -301,7 +317,7 @@ def code_referring_to_evals(package: Path) -> list[str]:
 
 def ignore_for(include_evals: bool, package: Path):
     def ignore(directory: str, names: list[str]) -> set[str]:
-        skipped = {n for n in names if n in ALWAYS_SKIP or n.endswith(".pyc")}
+        skipped = {n for n in names if is_junk(n)}
         if not include_evals and Path(directory) == package and "evals" in names:
             skipped.add("evals")
         return skipped

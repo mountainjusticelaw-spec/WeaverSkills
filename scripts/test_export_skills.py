@@ -202,6 +202,56 @@ class ExportTests(unittest.TestCase):
                 shutil.rmtree(self.out / "alpha")
                 self.run_export(["alpha"])
 
+    def add_junk(self, target: Path) -> None:
+        """What Finder, Python or pytest leave behind in a skill folder: none of it is written by the copier."""
+        write(target / ".DS_Store", "finder\n")
+        write(target / "scripts" / "__pycache__" / "other.cpython-312.pyc", "bytecode\n")
+        write(target / "scripts" / "stray.pyc", "bytecode\n")
+        write(target / ".pytest_cache" / "README.md", "cache\n")
+        write(target / "references" / ".DS_Store", "finder\n")
+
+    def test_digest_ignores_what_the_copier_skips(self):
+        self.run_export(["alpha"])
+        target = self.out / "alpha"
+        before = ex.tree_digest(target)
+        self.add_junk(target)
+        self.assertEqual(ex.tree_digest(target), before)
+        # A real edit is still seen, junk or no junk.
+        write(target / "references" / "notes.md", "edited by hand\n")
+        self.assertNotEqual(ex.tree_digest(target), before)
+
+    def test_replace_is_not_blocked_by_junk_added_after_export(self):
+        self.run_export(["alpha"])
+        target = self.out / "alpha"
+        self.add_junk(target)
+        write(self.repo / "skills" / "legal" / "alpha" / "references" / "notes.md", "new text\n")
+        self.run_export(["alpha"], replace=True)
+        self.assertEqual((target / "references" / "notes.md").read_text(encoding="utf-8"), "new text\n")
+        self.assertFalse((target / ".DS_Store").exists())
+        self.assertFalse((target / "scripts" / "stray.pyc").exists())
+        self.assertEqual(json.loads((target / ex.MARKER).read_text(encoding="utf-8"))["content_sha256"], ex.tree_digest(target))
+
+    def test_junk_does_not_hide_a_real_edit_from_replace(self):
+        self.run_export(["alpha"])
+        target = self.out / "alpha"
+        self.add_junk(target)
+        write(target / "mine.txt", "mine\n")
+        with self.assertRaisesRegex(ex.ExportError, "has changed since it was exported"):
+            self.run_export(["alpha"], replace=True)
+        self.assertTrue((target / "mine.txt").is_file())
+
+    def test_a_symbolic_link_in_a_junk_folder_still_blocks_replace(self):
+        self.run_export(["alpha"])
+        target = self.out / "alpha"
+        (target / "__pycache__").mkdir()
+        try:
+            os.symlink(self.repo / "catalog.json", target / "__pycache__" / "link")
+        except OSError:
+            self.skipTest("symbolic links are not available here")
+        self.assertIsNone(ex.tree_digest(target))
+        with self.assertRaisesRegex(ex.ExportError, "has changed since it was exported"):
+            self.run_export(["alpha"], replace=True)
+
     def test_replace_refuses_a_forged_or_foreign_marker(self):
         write(self.out / "alpha" / "SKILL.md", "precious\n")
         write(self.out / "alpha" / ex.MARKER, "{}\n")

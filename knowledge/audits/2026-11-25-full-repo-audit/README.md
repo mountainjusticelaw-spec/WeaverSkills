@@ -30,7 +30,7 @@ Everything below is Tier 2 or changes the substance of your own skills, so I did
 | D9 | Restore the legal-builder-hub config in this container | Wait for your OK | The config is missing here (F15); the earlier approval covered one restore |
 | D10 | Accept, or reject, the two Codex review items that were only partly fixed: the lean `evals/` default in the export (kept, with a note) and the dirty-tree check (a content digest was added to the marker, but it is not the evaluation fingerprint) | Accept both, or tell me which to change | The bot reviewed only commit `6cbdd6a` and never re-reviewed the head, and all five of its threads were resolved by replies written by me under your account. Only you can record acceptance (PR33-08) |
 | D11 | Should a host install also require a release tag `<skill>/v<semver>`? | Not yet | Tags are Tier 2 item 2, so requiring one would block every install until you create it. The approval record already carries the version and revision |
-| D12 | Require an independent review of the exporter before any real install | Yes | The 81 exporter tests were written by the same session that wrote the code (PR33-14) |
+| D12 | Require an independent review of the exporter before any real install | Yes | The 85 exporter tests were written by the same session that wrote the code (PR33-14) |
 | D13 | Sign release tags and commits | Decide when D11 is decided | Commits here are unsigned (PR33-13); signing matters most for tags |
 
 One design choice in the exporter is yours to confirm: the approval record must already be on `origin/main`, so the owner's merge, not the installing session, is what makes an approval count. The cost is that approving an install always needs a merged decision record first.
@@ -40,7 +40,7 @@ One design choice in the exporter is yours to confirm: the approval record must 
 | Check | Result | Label |
 |---|---|---|
 | `python3 scripts/validate.py` on this branch | OK | Verified |
-| `python3 -m unittest discover -s scripts -p "test_*.py"` | 151 tests OK (70 existing, 81 in the exporter's file) | Verified |
+| `python3 -m unittest discover -s scripts -p "test_*.py"` | 155 tests OK (70 existing, 85 in the exporter's file) | Verified |
 | Flat export of the whole catalog to a scratch folder | 38 of 38 exported, matching `catalog.json` | Verified |
 | Imported Python app (`georgia-criminal-defense-elite`) tests, in an isolated venv | 63 passed | Verified |
 | Imported civil strategist structural check | OK: 19 ledger rows, 27 eval cases, 50 deadline cases, 12 source files | Verified |
@@ -55,7 +55,7 @@ Severity: High (blocks the goal), Medium (should be fixed or decided soon), Low 
 
 | ID | Sev | Finding | Label | Status |
 |---|---|---|---|---|
-| F1 | High | No way to install from the category layout; hosts find only flat folders ([LOADING.md](../../../skills/LOADING.md) records that the category layer is not discovered) | Verified | Fixed in the PR: `scripts/export_skills.py`, 81 exporter tests, README and LOADING docs, CI export check. Hardened after the independent review (approval-record install guard, safe replace); the current exporter code has had no independent review (see PR33-14) |
+| F1 | High | No way to install from the category layout; hosts find only flat folders ([LOADING.md](../../../skills/LOADING.md) records that the category layer is not discovered) | Verified | Fixed in the PR: `scripts/export_skills.py`, 85 exporter tests, README and LOADING docs, CI export check. Hardened after the independent review (approval-record install guard, safe replace); the current exporter code has had no independent review (see PR33-14) |
 | F2 | Medium | CI did not run the imported app's 63 tests or the civil strategist validator, so a regression there would go unseen | Verified | Fixed: new `imported` job |
 | F3 | High | 32 of 38 skills are structurally checked only. The six evaluated skills rest on single runs dated 2026-11-04 on Cursor with Grok 4.7, judge recorded as independent. Pilots show 0 of 9 automatic-mode activations for the process skills; explicit invocation changed the process. No Georgia legal skill is evaluated | Source-reported (statuses, run dates, judge and the "0 of 9" are the repo's own records; I did not re-run any evaluation). The catalog and validator state that no Georgia skill is evaluated: Verified | Open: D4 |
 | F4 | Medium | No root LICENSE. The plugin library carries `postiz` (AGPL-3.0) and `microsoft-docs` (CC-BY-4.0) copies; decision 0008 records no obligation analysis | Verified | Open: D3 |
@@ -142,7 +142,7 @@ Totals: 6 recorded evaluated (not reproduced), 6 Wait, 3 Decide, 23 Usable (38 i
 | File | Change |
 |---|---|
 | `scripts/export_skills.py` (new) | Flat export with checks: every catalog entry validated (slug names, path equals `skills/<category>/<name>`), name equals folder and catalog entry, no symlinks, never overwrites. Any output path with a `.claude`, `.agents` or `.codex` component (case-insensitive, symlinks resolved) or under `/etc/codex/skills` is a host folder and needs `--approval-ref decisions/NNNN-topic.md` and `--project`: the record must have a `Status:` line starting with "accepted", name every skill and the project, and be identical on `HEAD` and `origin/main`; only individual `--skill` picks from a clean git checkout are accepted. The marker records version, status, source revision, dirty state, the approval record and its blob id, the project, and a content digest. `--replace` refuses a folder whose marker is missing, forged or for another skill, or whose files changed since export; the swap happens in a working folder beside the output and rolls back on failure |
-| `scripts/test_export_skills.py` (new) | 81 tests, including a synthetic repo, a temporary git repo with an `origin/main` ref for the approval checks, 15 malformed-catalog cases, replace and rollback cases, and the real catalog |
+| `scripts/test_export_skills.py` (new) | 85 tests, including a synthetic repo, a temporary git repo with an `origin/main` ref for the approval checks, 15 malformed-catalog cases, replace and rollback cases, and the real catalog |
 | `.github/workflows/validate.yml` | Flat-export check in the `validate` job; new `imported` job; concurrency group; timeouts on every job |
 | `.github/dependabot.yml` (new) | Monthly updates for Actions and the three `requirements` locations |
 | `.github/pull_request_template.md` (new) | What changed, why, checks run, Tier 2 actions, limitations |
@@ -175,6 +175,8 @@ A separate agent session reviewed this PR (review 6052865298, 14 findings). I tr
 
 The independent review's three conditions were: record acceptance of the two partial items (D10, open); correct line 44, F7 and the labels (done here); and nobody uses the old `--approved-install` for a real install until PR33-02, -03 and -14 are fixed. That flag no longer exists. PR33-14 is not satisfied by my own tests, so no real install should happen yet.
 
+One more finding came from the Cursor Bugbot automated review of the follow-up commit, not from the independent review: the change check used by `--replace` hashed `.DS_Store`, `__pycache__` and `*.pyc`, which the copy step never writes, so a Finder or Python run inside an installed skill made an unchanged skill look edited and blocked a refresh. Verified against the code and fixed: the copier and the digest now share one skip rule (`is_junk`), and four tests cover it (two of them fail against the previous exporter). A symbolic link, even inside a skipped folder, still counts as a change. This is a convenience fix in the safe direction; it does not loosen the guard against real edits.
+
 ## Proposed BACKLOG entries
 
 Not added to `BACKLOG.md` (conflict risk). IDs are placeholders.
@@ -202,5 +204,5 @@ Not added to `BACKLOG.md` (conflict risk). IDs are placeholders.
 - The branches API shows `main` as `protected: false`. Rulesets, required checks, repository settings, secret scanning, Actions secrets, Dropbox and Supabase state could not be read from this session.
 - The token-shape scan finds credential-shaped strings only; it cannot find client material, and it is not a substitute for the owner's judgment about what the repository holds.
 - The `imported` job failed once on a missing PyYAML install and was fixed in `a24dbad`; run 45557004880 on `9d5016d` passed all four jobs. I had run that check only on a machine with PyYAML installed, which is why local runs missed it. The exporter follow-up has not been seen on GitHub at the time of writing this record.
-- The exporter, its 81 tests and the CI changes are builder-written. The independent review covered the earlier exporter; my fixes to it are not independently reviewed. Nobody should run a real host install until D12 is done.
+- The exporter, its 85 tests and the CI changes are builder-written. The independent review covered the earlier exporter; my fixes to it are not independently reviewed. Nobody should run a real host install until D12 is done.
 - I have not run the exporter on macOS or Windows, and I do not know whether Claude Code or Codex load hidden folders such as the working folder `.weaverskills-export-*` (they are created beside the output folder, not inside it).
