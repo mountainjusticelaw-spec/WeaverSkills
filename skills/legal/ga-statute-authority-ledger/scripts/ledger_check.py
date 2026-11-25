@@ -70,11 +70,20 @@ LEADING_PIN_RE = re.compile(r"^\s*((?:\([A-Za-z0-9]+\))*)")
 
 # O.C.G.A. citation forms recognized by cite-check. Ranges are not expanded: a range or list that
 # runs on after a read citation is reported as UNREAD (see CONTINUATION_RE and SECTION_SHAPED_RE).
-# A pin is a run of parenthesized groups. It may follow the section number directly, "(a)(1)", or after
-# whitespace or a line break, "17-5-30 (a)", "17-5-30\n(a)". After whitespace only a letter group of 1 to 4
-# letters or a number of 1 to 3 digits counts, so a year in parentheses, "(2024)", is not read as a pin.
-# Pins are read from the first group on; ranges and lists that run on are reported UNREAD, never expanded.
-PIN_RUN = r"(?:\([A-Za-z0-9]{1,4}\)|\s+\((?:[A-Za-z]{1,4}|\d{1,3})\))*"
+# A pin is one nested run of parenthesized groups written with no space between them, "(a)(1)(i)". The
+# first group may follow the section number directly, "17-5-30(a)", or after spaces or one line break,
+# "17-5-30 (a)", "17-5-30\n(a)". Only that first group may be spaced: a group that follows a space after
+# the pin, "(a) (b)", is a sibling subsection or the start of the next line or paragraph, not part of the
+# pin, so it is reported UNREAD (see _SIBLING_GROUP and CONTINUATION_RE) and never read as "(a)(b)". A
+# spaced group counts only if it is 1 to 4 letters or 1 to 3 digits, so a year, "(2024)", is not a pin.
+# A blank line ends a citation. Ranges and lists that run on are reported UNREAD, never expanded.
+_HSPACE = r"[^\S\r\n]"
+_NEWLINE = r"(?:\r\n|\r|\n)"
+_GAP = r"(?:" + _HSPACE + r"+(?:" + _NEWLINE + _HSPACE + r"*)?|" + _NEWLINE + _HSPACE + r"*)"  # spaces or one line break
+_SPACED_GROUP = r"\((?:[A-Za-z]{1,4}|\d{1,3})\)"
+_SIBLING_GROUP = _GAP + _SPACED_GROUP
+_FLUSH_GROUP = r"\([A-Za-z0-9]{1,4}\)"
+PIN_RUN = r"(?:(?:" + _FLUSH_GROUP + r"|" + _GAP + _SPACED_GROUP + r")(?:" + _FLUSH_GROUP + r")*)?"
 CITE_RE = re.compile(
     r"(?P<prefix>(?:O\.?\s?C\.?\s?G\.?\s?A\.?\s*)?)(?P<sym>§§?)\s*"
     r"(?P<sec>\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?)(?P<pins>" + PIN_RUN + r")"
@@ -87,10 +96,14 @@ FOLLOW_RE = re.compile(
 # read ("Section 17-4-40", "OCGA 17-4-41", the second end of a range), which would otherwise pass unseen.
 SECTION_SHAPED_RE = re.compile(r"(?<![\w.\-])\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?(?![\w\-])")
 # What can trail a read citation and go unchecked: a range or list that runs on into other subsections
-# ("(a)-(z)", "(a) through (c)", "(a) and (b)"), or a second section joined by a hyphen ("17-4-20-17-4-25").
+# ("(a)-(z)", "(a) through (c)", "(a) and (b)"), a sibling group after a space or one line break ("(a) (b)",
+# "(a)" then "(b)" on the next line), or a second section joined by a hyphen, with or without spaces
+# around it ("17-4-20-17-4-25", "17-4-20 -17-4-25").
+_DASH = "[-‐-―−﹘﹣－]"  # hyphen-minus, the Unicode hyphens and dashes, minus signs
 CONTINUATION_RE = re.compile(
-    r"(?:\s*(?:[-–—]|,|;|&|\band\b|\bor\b|\bthrough\b|\bthru\b|\bto\b)\s*\([A-Za-z0-9]{1,4}\)"
-    r"|-\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?(?![\w\-]))"
+    r"(?:\s*(?:" + _DASH + r"|/|,|;|&|\band\b|\bor\b|\bthrough\b|\bthru\b|\bto\b)\s*\([A-Za-z0-9]{1,4}\)"
+    r"|\s*" + _DASH + r"\s*\d{1,2}-\d{1,3}-\d{1,3}(?:\.\d+)?(?![\w\-])"
+    r"|" + _SIBLING_GROUP + r")"
 )
 MIN_QUOTE_CHARS = 20
 
@@ -609,12 +622,14 @@ def find_unread(text: str, spans: list[tuple[int, int]]) -> list[dict]:
     unread: list[dict] = []
     seen: set[str] = set()
     starts = {start for start, _ in spans}
+    covered = list(spans)  # parts of the text already accounted for, so a range is reported once
     for start, end in spans:
         if end in starts:  # inside a §§ list: the next span carries on from here
             continue
         trailing = CONTINUATION_RE.match(text, end)
         if not trailing:
             continue
+        covered.append((end, end + len(trailing.group(0))))
         shown = (text[start:end] + trailing.group(0)).strip()
         if shown in seen:
             continue
@@ -622,11 +637,12 @@ def find_unread(text: str, spans: list[tuple[int, int]]) -> list[dict]:
         section = SECTION_SHAPED_RE.search(text[start:end])
         unread.append({"section": section.group(0) if section else shown, "pins": [], "text": shown,
                        "line": text.count("\n", 0, start) + 1, "level": "FAIL", "unread": True,
-                       "message": "UNREAD: a range or list runs on after this citation and the rest is not "
-                                  "checked; cite each subsection and each section on its own, in full "
-                                  "(O.C.G.A. § N-N-N(a) and O.C.G.A. § N-N-N(b))"})
+                       "message": "UNREAD: a range, a list or another subsection marker runs on after this "
+                                  "citation and the rest is not checked; cite each subsection and each section "
+                                  "on its own, in full (O.C.G.A. § N-N-N(a) and O.C.G.A. § N-N-N(b)), and end "
+                                  "a citation with punctuation before a line that starts with a marker such as (b)"})
     for match in SECTION_SHAPED_RE.finditer(text):
-        if any(start <= match.start() < end for start, end in spans) or match.group(0) in seen:
+        if any(start <= match.start() < end for start, end in covered) or match.group(0) in seen:
             continue
         seen.add(match.group(0))
         unread.append({"section": match.group(0), "pins": [], "text": match.group(0),

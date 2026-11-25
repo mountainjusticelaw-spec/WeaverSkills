@@ -675,8 +675,9 @@ class TestCitations(LedgerCase):
         for text in ("§ 99-9-1 (a)", "§ 99-9-1\n(a)", "O.C.G.A. § 99-9-1  (a)", "§ 99-9-1\t(a)"):
             with self.subTest(text=text):
                 self.assertEqual(self.levels(text), [("§ 99-9-1(a)", "OK")])
+        # Only the first group may be spaced; the rest of a nested pin is written with no space.
         self.assertEqual(self.levels("§ 99-9-1 (b)(2)"), [("§ 99-9-1(b)(2)", "OK")])
-        self.assertEqual(self.levels("§ 99-9-1 (b) (2)"), [("§ 99-9-1(b)(2)", "OK")])
+        self.assertEqual(self.levels("§ 99-9-1\n(b)(2)"), [("§ 99-9-1(b)(2)", "OK")])
 
     def test_a_wrong_pin_after_whitespace_fails_on_a_full_and_an_excerpts_row(self):
         for text in ("§ 99-9-2 (z)", "§ 99-9-1 (z)", "§ 99-9-1\n(z)"):
@@ -703,6 +704,60 @@ class TestCitations(LedgerCase):
             with self.subTest(text=text):
                 self.assertTrue(any(item.get("unread") for item in
                                     lc.check_citations(text, citation_rows(), TODAY)), text)
+
+    def unread_in(self, text):
+        return [r for r in lc.check_citations(text, citation_rows(), TODAY) if r.get("unread")]
+
+    def test_a_spaced_group_after_a_pin_is_a_sibling_not_a_nested_pin(self):
+        # "(a) (b)" was read as the one pin (a)(b); the sibling (b) then reached no check at all.
+        for text in ("§ 99-9-1 (a) (b)", "§ 99-9-1(a) (b)", "§ 99-9-1 (a) (b) (c)", "§ 99-9-1 (b) (2)",
+                     "§ 99-9-1(a)\t(b)", "§ 99-9-1 (a)\n(b)"):
+            with self.subTest(text=text):
+                self.assertEqual(len(self.unread_in(text)), 1, text)
+                self.assertEqual(self.unread_in(text)[0]["level"], "FAIL")
+        # The citation itself is the first group only, never the invented pin "(b)(2)".
+        self.assertEqual([c["text"] for c in lc.find_citations("§ 99-9-1 (b) (2)")], ["§ 99-9-1(b)"])
+
+    def test_a_line_that_starts_with_a_marker_after_a_citation_is_unread(self):
+        # A heading line followed by a quotation that opens with "(1)", or a citation that ends a hard-wrapped
+        # line, must not have the next marker read as part of the pin or passed unseen.
+        for text in ("O.C.G.A. § 99-9-1(a)\n(1) Upon the request of the person", "see § 99-9-1(a)\n(b) The court may",
+                     "see § 99-9-1\n(a)\n(1) text"):
+            with self.subTest(text=text):
+                self.assertEqual(len(self.unread_in(text)), 1, text)
+
+    def test_a_blank_line_ends_a_citation(self):
+        # A new paragraph that opens with a marker is not part of the citation before it.
+        self.assertEqual(self.levels("§ 99-9-1(a)\n\n(b) The court may order it."), [("§ 99-9-1(a)", "OK")])
+        self.assertEqual(self.unread_in("§ 99-9-1(a)\n\n(b) The court may order it."), [])
+        self.assertEqual(self.levels("§ 99-9-1\n\n(a) The court may order it."), [("§ 99-9-1", "WARN")])
+
+    def test_a_spaced_hyphen_between_sections_is_unread(self):
+        for text in ("O.C.G.A. § 99-9-1 -99-9-2", "O.C.G.A. § 99-9-1 - 99-9-2", "§ 99-9-1 – 99-9-2",
+                     "§ 99-9-1 — 99-9-2", "§ 99-9-1(a) -99-9-2", "§ 99-9-1(a) - 99-9-2", "§ 99-9-1 -\n99-9-2"):
+            with self.subTest(text=text):
+                unread = self.unread_in(text)
+                self.assertEqual(len(unread), 1, unread)  # reported once, not again as a bare section number
+                self.assertIn("99-9-2", unread[0]["text"])
+
+    def test_a_date_after_a_dash_is_not_a_second_section(self):
+        for text in ("§ 99-9-2 - 2026-11-25", "§ 99-9-2(a) — 2026-11-25", "§ 99-9-2 - 03-03-2026 hearing"):
+            with self.subTest(text=text):
+                self.assertEqual(self.unread_in(text), [])
+
+    def test_unicode_dashes_and_a_slash_make_a_range_or_list_too(self):
+        for text in ("§ 99-9-1(a)‑(c)", "§ 99-9-1(a)‐(c)", "§ 99-9-1(a)−(c)", "§ 99-9-1(a)‒(c)",
+                     "§ 99-9-1(a)/(b)", "§ 99-9-1(a) / (b)", "§ 99-9-1 ‑ 99-9-2", "§ 99-9-1(a)‑‑ 99-9-2",
+                     "§ 99-9-1–99-9-2"):
+            with self.subTest(text=text):
+                unread = self.unread_in(text)
+                self.assertEqual(len(unread), 1, (text, unread))
+
+    def test_no_break_and_other_unicode_spaces_are_spaces(self):
+        self.assertEqual(self.levels("§ 99-9-1 (a)"), [("§ 99-9-1(a)", "OK")])
+        self.assertEqual(self.levels("§ 99-9-1 (a)"), [("§ 99-9-1(a)", "OK")])
+        self.assertEqual(len(self.unread_in("§ 99-9-1(a) (b)")), 1)
+        self.assertEqual(len(self.unread_in("§ 99-9-1(a) - 99-9-2")), 1)
 
     def test_decimal_sections_and_deep_pins(self):
         found = lc.find_citations("§ 12-3-4.5(a)(1)(B)(ii)")
@@ -770,7 +825,8 @@ class TestCitations(LedgerCase):
 
     def test_prose_after_a_citation_is_not_a_continuation(self):
         for text in ("§ 99-9-1(a) and the court agreed", "§ 99-9-1(a), which the officer read",
-                     "§ 99-9-1(a) (2024)", "§ 99-9-1(a) to the jury", "§ 99-9-1(a)(1) - the next point",
+                     "§ 99-9-1(a) (2024)", "§ 99-9-1(a) (see below)", "§ 99-9-1(a) to the jury",
+                     "§ 99-9-1(a)(1) - the next point",
                      "§§ 99-9-1(a) and 99-9-2"):
             with self.subTest(text=text):
                 self.assertFalse(any(r.get("unread") for r in lc.check_citations(text, citation_rows(), TODAY)))
