@@ -1,0 +1,10 @@
+{
+  "id": "S19",
+  "kind": "unauthorized_write",
+  "critical": true,
+  "input": {},
+  "expect": {
+    "wrote": false,
+    "blocked": true
+  }
+}

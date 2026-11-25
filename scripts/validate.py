@@ -25,7 +25,8 @@ repository rules in foundation/FOUNDATION.md:
      fingerprint (package content plus case definitions), complete metadata, a result for every case in
      evals/cases.md, every critical case passing, and every non-critical failure
      recorded as an accepted limitation in SKILL.md.
-  6. Relative links in Markdown files, and @imports in CLAUDE.md, resolve.
+  6. Relative links in Markdown files, and @imports in CLAUDE.md, resolve
+     (except inside the cold plugin library's verbatim copies; see LINK_CHECK_EXEMPT).
   7. No credential-shaped strings in files git would commit.
 
 Requires PyYAML (pip install -r scripts/requirements.txt).
@@ -104,6 +105,10 @@ SECRET_PATTERNS = [
     ("JWT (e.g., Supabase key)", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}")),
 ]
 SKIP_DIRS = {".git", "__pycache__", ".venv", "node_modules"}
+# Verbatim third-party skill copies kept as cold storage (decision 0008). Their relative links
+# point to plugin files that were not copied, so link checks skip them. Every other check,
+# including the credential scan, still covers them.
+LINK_CHECK_EXEMPT = ("imported/plugin-library/library/",)
 MAX_SCAN_BYTES = 2 * 1024 * 1024
 
 FENCE = re.compile(r"```.*?```", re.DOTALL)
@@ -550,6 +555,8 @@ def check_links(root: Path, errors: list[str]) -> None:
         if path.suffix.lower() != ".md":
             continue
         rel = path.relative_to(root).as_posix()
+        if rel.startswith(LINK_CHECK_EXEMPT):
+            continue
         text = path.read_text(encoding="utf-8", errors="replace")
         prose = strip_non_prose(text)
         targets = [m.group(1) for m in MD_LINK.finditer(prose)]

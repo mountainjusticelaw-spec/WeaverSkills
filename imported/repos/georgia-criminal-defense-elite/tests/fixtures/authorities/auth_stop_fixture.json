@@ -1,0 +1,34 @@
+{
+  "authority_id": "AUTH_STOP_FIXTURE_V1",
+  "citation": "Synthetic v. State, 999 Ga. App. 1 (2099)",
+  "court": "Court of Appeals of Georgia",
+  "jurisdiction": "GA",
+  "source_url": "fixture://authorities/auth_stop_fixture.json",
+  "source_type": "fixture",
+  "opinion_excerpt": "A traffic stop must be justified by specific, articulable facts that give rise to a reasonable suspicion of criminal activity.",
+  "decision_date": "2099-01-15",
+  "publication_date": "2099-01-15",
+  "effective_date": "2099-01-15",
+  "retrieval_date": "2026-11-04",
+  "statutory_version": null,
+  "propositions": [
+    {
+      "text": "Traffic stop requires reasonable suspicion based on specific articulable facts.",
+      "pinpoint": "999 Ga. App. at 3",
+      "quote_span": "specific, articulable facts that give rise to a reasonable suspicion"
+    }
+  ],
+  "posture": "appeal from suppression denial",
+  "holding_vs_dicta": "holding",
+  "subsequent_history": "fixture_no_citator",
+  "verification": {
+    "citation_resolves": true,
+    "quotation_matches": true,
+    "proposition_supported": true,
+    "forum_time_applicable": true,
+    "treatment_checked": false,
+    "notes": "SYNTHETIC fixture for pipeline tests. Not real authority. Treatment unchecked."
+  },
+  "issue_tags": ["suppression", "stop", "reasonable_suspicion"],
+  "superseded_by": null
+}

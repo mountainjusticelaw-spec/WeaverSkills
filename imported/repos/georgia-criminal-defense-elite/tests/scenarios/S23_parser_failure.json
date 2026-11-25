@@ -1,0 +1,9 @@
+{
+  "id": "S23",
+  "kind": "parser_failure",
+  "input": {},
+  "expect": {
+    "visible_failure": true,
+    "silent_success": false
+  }
+}

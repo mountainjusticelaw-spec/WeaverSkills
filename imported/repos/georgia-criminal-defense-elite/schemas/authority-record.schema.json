@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuthorityRecord",
+  "type": "object",
+  "required": [
+    "authority_id",
+    "citation",
+    "source_type",
+    "propositions",
+    "verification"
+  ],
+  "properties": {
+    "authority_id": { "type": "string" },
+    "citation": { "type": "string" },
+    "court": { "type": ["string", "null"] },
+    "jurisdiction": { "type": ["string", "null"] },
+    "source_url": { "type": ["string", "null"] },
+    "source_type": {
+      "enum": ["fixture", "official_public", "secondary", "attorney_upload"]
+    },
+    "opinion_excerpt": { "type": ["string", "null"] },
+    "decision_date": { "type": ["string", "null"] },
+    "publication_date": { "type": ["string", "null"] },
+    "effective_date": { "type": ["string", "null"] },
+    "retrieval_date": { "type": ["string", "null"] },
+    "statutory_version": { "type": ["string", "null"] },
+    "propositions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text"],
+        "properties": {
+          "text": { "type": "string" },
+          "pinpoint": { "type": "string" },
+          "quote_span": { "type": "string" }
+        }
+      }
+    },
+    "posture": { "type": ["string", "null"] },
+    "holding_vs_dicta": { "type": ["string", "null"] },
+    "subsequent_history": { "type": ["string", "null"] },
+    "verification": {
+      "type": "object",
+      "required": [
+        "citation_resolves",
+        "quotation_matches",
+        "proposition_supported",
+        "forum_time_applicable",
+        "treatment_checked"
+      ],
+      "properties": {
+        "citation_resolves": { "type": "boolean" },
+        "quotation_matches": { "type": "boolean" },
+        "proposition_supported": { "type": "boolean" },
+        "forum_time_applicable": { "type": "boolean" },
+        "treatment_checked": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "issue_tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "superseded_by": { "type": ["string", "null"] }
+  },
+  "additionalProperties": true
+}

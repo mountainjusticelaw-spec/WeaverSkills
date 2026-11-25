@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Affidavit provenance graph (scripts/affidavit_graph.py; Miller S26A0374)",
+  "type": "object",
+  "required": [
+    "nodes",
+    "edges"
+  ],
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "assertion",
+              "tip",
+              "warrant",
+              "evidence"
+            ]
+          },
+          "copy_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "origin": {
+            "type": "string"
+          },
+          "warrant_location": {
+            "type": "string"
+          },
+          "verbatim": {
+            "type": "string"
+          },
+          "assertion_type": {
+            "enum": [
+              "observation",
+              "inference",
+              "hearsay",
+              "technical_conclusion"
+            ]
+          },
+          "issuing_judge_material": {
+            "type": "boolean"
+          },
+          "later_hearing_material": {
+            "type": "boolean"
+          },
+          "discrepancy": {
+            "enum": [
+              "none",
+              "false",
+              "overstated",
+              "omitted",
+              "disputed",
+              "uncertain"
+            ]
+          },
+          "culpability_evidence": {
+            "type": "string"
+          },
+          "approval_status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "type"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "corroborates",
+              "supports_pc",
+              "produced",
+              "used_in"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,905 @@
+{
+ "adaptive-agent": {
+  "license": "MIT",
+  "copied": true,
+  "author": "LJ Li",
+  "homepage": "https://github.com/truenorth-lj/adaptive-agent-skill",
+  "version": null
+ },
+ "admin-desk": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Naji Kayal",
+  "homepage": "https://github.com/najikay/claude-admin-desk",
+  "version": "0.1.0"
+ },
+ "adobe-for-creativity": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Adobe",
+  "homepage": "https://github.com/adobe/skills",
+  "version": "3.2.0"
+ },
+ "agent-army": {
+  "license": "MIT",
+  "copied": true,
+  "author": "OneWave AI",
+  "homepage": "https://github.com/OneWave-AI/claude-skills/tree/main/plugins/agent-army",
+  "version": "1.0.0"
+ },
+ "agent-discussion": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Cyrus Liu",
+  "homepage": "https://github.com/cyrusxyl/agent-discussion",
+  "version": "0.1.0"
+ },
+ "agent-engineering": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Otavio Barros",
+  "homepage": "https://github.com/otaviobarros/agent-engineering",
+  "version": "0.3.2"
+ },
+ "agent-handoff": {
+  "license": "MIT",
+  "copied": true,
+  "author": "WillowRyu",
+  "homepage": "https://github.com/WillowRyu/agent-handoff",
+  "version": "0.4.2"
+ },
+ "agent-protocols": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Arneesh Aima",
+  "homepage": "https://github.com/arneesh/agent-protocols",
+  "version": "1.0.0"
+ },
+ "agentforce-adlc": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Salesforce",
+  "homepage": null,
+  "version": "0.12.0"
+ },
+ "agentic-council": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Daniel Song",
+  "homepage": "https://github.com/dtsong/agentic-council",
+  "version": "1.4.0"
+ },
+ "agentic-prompt": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Gowrishankar Sivagnanam",
+  "homepage": "https://github.com/Gowrishankar4/agentic-prompt",
+  "version": "1.1.0"
+ },
+ "agentui-tools": {
+  "license": "MIT",
+  "copied": true,
+  "author": "AgentUI",
+  "homepage": "https://github.com/agentui-ai/agentui-tools",
+  "version": "0.3.0"
+ },
+ "ai-governance-legal": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.0.2"
+ },
+ "ai-integration-architect": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Pedro Barros",
+  "homepage": "https://github.com/pfbarros2/ai-integration-architect",
+  "version": "1.0.0"
+ },
+ "ai-mentor": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Gwenneg Lepage",
+  "homepage": "https://github.com/gwenneg/ai-mentor",
+  "version": "1.2.0"
+ },
+ "airtable": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Airtable",
+  "homepage": "https://www.airtable.com",
+  "version": "0.1.0"
+ },
+ "auto-research": {
+  "license": "MIT",
+  "copied": true,
+  "author": "gyoz-ai",
+  "homepage": "https://github.com/gyoz-ai/auto-research",
+  "version": "1.0.0"
+ },
+ "autoresearch": {
+  "license": "MIT",
+  "copied": true,
+  "author": "PJ Hoberman",
+  "homepage": "https://github.com/pjhoberman/autoresearch",
+  "version": "1.2.0"
+ },
+ "autoresearch-ai-plugin": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Proyecto 26",
+  "homepage": "https://github.com/proyecto26/autoresearch-ai-plugin",
+  "version": "0.3.2"
+ },
+ "base44": {
+  "license": "MIT",
+  "copied": true,
+  "author": "base44",
+  "homepage": "https://docs.base44.com",
+  "version": "1.0.0-beta.1"
+ },
+ "betterstack": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Better Stack, Inc.",
+  "homepage": "https://betterstack.com",
+  "version": "1.3.3"
+ },
+ "bigdata-com": {
+  "license": "Licensed under RavenPack master agreement",
+  "copied": false,
+  "author": "RavenPack",
+  "homepage": "https://claude.com/marketplace/plugins/bigdata-com",
+  "version": "1.2.2"
+ },
+ "bio-research": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.2.0"
+ },
+ "box": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Box",
+  "homepage": "https://github.com/box/skills",
+  "version": "1.0.0"
+ },
+ "brainbase-mcp": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Brainbase Labs",
+  "homepage": "https://docs.brainbaselabs.com/docs/mcp",
+  "version": "0.1.2"
+ },
+ "brand-voice": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Tribe AI",
+  "homepage": null,
+  "version": "1.1.0"
+ },
+ "brightdata-plugin": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Bright Data",
+  "homepage": "https://brightdata.com",
+  "version": "1.9.0"
+ },
+ "browser-use": {
+  "license": "No license file (Browser Use)",
+  "copied": false,
+  "author": "Browser Use",
+  "homepage": "https://github.com/browser-use/browser-use",
+  "version": null
+ },
+ "buildkite": {
+  "license": "MIT",
+  "copied": true,
+  "author": null,
+  "homepage": null,
+  "version": "1.0.0"
+ },
+ "carbone-skill": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Carbone",
+  "homepage": "https://carbone.io",
+  "version": "1.6.1"
+ },
+ "cite2fn": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Anita Srinivasan",
+  "homepage": null,
+  "version": "0.1.0"
+ },
+ "claude-code-toolkit": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Rob Spence",
+  "homepage": "https://github.com/rjspence3/claude-code-toolkit",
+  "version": "1.0.0"
+ },
+ "claude-war-room": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Randerson Melville",
+  "homepage": "https://github.com/RandMelville/claude-war-room",
+  "version": "2.1.0"
+ },
+ "clause-builder": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "American Arbitration Association",
+  "homepage": "https://www.adr.org",
+  "version": "1.0.2"
+ },
+ "cloudflare": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Cloudflare",
+  "homepage": "https://developers.cloudflare.com/",
+  "version": "1.0.4"
+ },
+ "cloudinary": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Cloudinary",
+  "homepage": "https://cloudinary.com",
+  "version": "1.2.0"
+ },
+ "cocounsel-legal": {
+  "license": "No license file (Thomson Reuters)",
+  "copied": false,
+  "author": "Thomson Reuters",
+  "homepage": null,
+  "version": "0.1.0"
+ },
+ "code-review": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.0.1"
+ },
+ "coderook": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "ACCA Gaming Productions",
+  "homepage": "https://coderook.com/docs#connector",
+  "version": "1.0.0"
+ },
+ "codex-dispatch": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Jose Cardama",
+  "homepage": "https://github.com/jcardama/codex-dispatch",
+  "version": "1.0.0"
+ },
+ "commercial-legal": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.0.2"
+ },
+ "competition-checker": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Bruno Chikeka",
+  "homepage": "https://github.com/chiKeka/competition-checker",
+  "version": "0.1.0"
+ },
+ "corporate-legal": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.0.2"
+ },
+ "cowork-plugin-management": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "0.2.2"
+ },
+ "customer-support": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.3.0"
+ },
+ "daloopa": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Daloopa",
+  "homepage": null,
+  "version": "1.0.0"
+ },
+ "data": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.1.0"
+ },
+ "datarobot-agent-skills": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": null,
+  "homepage": null,
+  "version": "1.8.0"
+ },
+ "deepeval": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Confident AI",
+  "homepage": "https://deepeval.com",
+  "version": "1.0.0"
+ },
+ "design": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.2.0"
+ },
+ "design-skills": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Carlos Cuellar",
+  "homepage": "https://cuellarfr.github.io/design-skills/",
+  "version": "1.0.0"
+ },
+ "design-superpowers": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Dimitrios Arapis",
+  "homepage": "https://github.com/LSDimi/design-superpowers",
+  "version": "1.0.0"
+ },
+ "desktop-commander": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Desktop Commander",
+  "homepage": "https://desktopcommander.app",
+  "version": "0.2.0"
+ },
+ "docker-skills": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Docker, Inc.",
+  "homepage": "https://www.docker.com/",
+  "version": "0.3.1"
+ },
+ "dropbox": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Dropbox",
+  "homepage": "https://www.dropbox.com",
+  "version": "1.0.1"
+ },
+ "employment-legal": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.0.2"
+ },
+ "engineering": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.2.0"
+ },
+ "enterprise-search": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.3.0"
+ },
+ "exa": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Exa",
+  "homepage": "https://github.com/exa-labs/exa-mcp-server",
+  "version": "3.4.1"
+ },
+ "factory": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Pedro Schneider",
+  "homepage": "https://correaschneider.github.io/ai-factory/",
+  "version": "1.4.1"
+ },
+ "fastly-agent-toolkit": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Fastly",
+  "homepage": null,
+  "version": "0.1.0"
+ },
+ "figma": {
+  "license": "No license file (Figma)",
+  "copied": false,
+  "author": "Figma",
+  "homepage": null,
+  "version": "2.2.157"
+ },
+ "formbuilder": {
+  "license": "MIT",
+  "copied": true,
+  "author": "FormBuilder",
+  "homepage": "https://formbuilder.com/developers",
+  "version": "1.1.2"
+ },
+ "foundation": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Unstructured",
+  "homepage": "https://unstructured.io",
+  "version": "0.1.1"
+ },
+ "founderos": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Adam M. Adamek",
+  "homepage": "https://github.com/impactbrussels/FounderOS",
+  "version": "0.2.0"
+ },
+ "frontend-design": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.1.1"
+ },
+ "gc-ai": {
+  "license": "MIT",
+  "copied": true,
+  "author": "GC AI",
+  "homepage": "https://github.com/GC-AI-Inc/gc-ai-claude-plugin",
+  "version": "0.1.0"
+ },
+ "gdprgard-compliance": {
+  "license": "MIT",
+  "copied": true,
+  "author": "zsrrica-pixel",
+  "homepage": "https://gdprgard.eu/gdpr-compliance-skills",
+  "version": "0.2.0"
+ },
+ "github": {
+  "license": "No license file (GitHub)",
+  "copied": false,
+  "author": "GitHub",
+  "homepage": null,
+  "version": null
+ },
+ "greenhouse": {
+  "license": "Greenhouse customer-use-only license",
+  "copied": false,
+  "author": "Greenhouse Software, Inc.",
+  "homepage": "https://support.greenhouse.io/hc/en-us/articles/52090956642075-Greenhouse-MCP",
+  "version": "0.1.0"
+ },
+ "iceberg": {
+  "license": "MIT",
+  "copied": true,
+  "author": "gagoar",
+  "homepage": "https://gagoar.github.io/iceberg/",
+  "version": "0.5.4"
+ },
+ "image-deep-research": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Gev",
+  "homepage": "https://github.com/ridelink0/image-deep-research",
+  "version": "1.2.0"
+ },
+ "index-advisor": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Ahmed",
+  "homepage": "https://github.com/a-abdellatif98/index-advisor",
+  "version": "1.0.0"
+ },
+ "inngest": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Inngest, Inc.",
+  "homepage": "https://www.inngest.com/docs/ai-dev-tools/mcp",
+  "version": "0.4.2"
+ },
+ "ip-legal": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.0.2"
+ },
+ "law-student": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.0.2"
+ },
+ "lawdiver": {
+  "license": "MIT",
+  "copied": true,
+  "author": "LawDiver",
+  "homepage": "https://lawdiver.com/products/mcp",
+  "version": "1.1.2"
+ },
+ "learn-with-coursera": {
+  "license": "No license file (Coursera)",
+  "copied": false,
+  "author": null,
+  "homepage": null,
+  "version": null
+ },
+ "legal": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.3.0"
+ },
+ "legal-builder-hub": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.0.2"
+ },
+ "legal-clinic": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.0.2"
+ },
+ "legalcode": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Ford\u00e6mi ehf.",
+  "homepage": "https://legalcode.md",
+  "version": "1.4.0"
+ },
+ "legalzoom": {
+  "license": "Proprietary (LegalZoom)",
+  "copied": false,
+  "author": "LegalZoom",
+  "homepage": "https://github.com/legalzoom/claude-plugins",
+  "version": "1.0.0"
+ },
+ "litigation-legal": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.0.2"
+ },
+ "market-researcher": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic FSI",
+  "homepage": null,
+  "version": "0.1.1"
+ },
+ "mattey-writing-studio": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Sumit Mattey",
+  "homepage": "https://github.com/mattey2026/writing-intelligence-studio",
+  "version": "1.1.0"
+ },
+ "mattpocock-skills": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Matt Pocock",
+  "homepage": "https://www.aihero.dev/s/skills-newsletter",
+  "version": "1.2.3"
+ },
+ "microsoft-docs": {
+  "license": "CC-BY-4.0",
+  "copied": true,
+  "author": "Microsoft",
+  "homepage": "https://learn.microsoft.com",
+  "version": "0.3.1"
+ },
+ "miro": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Miro",
+  "homepage": "https://miro.com",
+  "version": "2.0.0"
+ },
+ "modern-web-guidance": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Google Chrome",
+  "homepage": null,
+  "version": "0.0.194"
+ },
+ "monday-com": {
+  "license": "MIT",
+  "copied": true,
+  "author": "monday.com",
+  "homepage": "https://monday.com",
+  "version": "0.1.0"
+ },
+ "nimble": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Nimble",
+  "homepage": "https://www.nimbleway.com",
+  "version": "1.7.0"
+ },
+ "one-shot-prompting": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Usman Mughal",
+  "homepage": "https://github.com/usmanmughaltaleemabad/One-Shot-Plugin",
+  "version": "1.2.9"
+ },
+ "opensearch-agent-skills": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "opensearch-project",
+  "homepage": "https://github.com/opensearch-project/opensearch-agent-skills",
+  "version": null
+ },
+ "operations": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.3.0"
+ },
+ "pdf-viewer": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "0.2.0"
+ },
+ "platform-skills": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Nitin Jain",
+  "homepage": "https://github.com/nitinjain999/platform-skills",
+  "version": "1.42.0"
+ },
+ "postiz": {
+  "license": "AGPL-3.0",
+  "copied": true,
+  "author": "Nevo David",
+  "homepage": "https://docs.postiz.com/public-api/introduction",
+  "version": "2.0.25"
+ },
+ "prisma": {
+  "license": "No license file (Prisma)",
+  "copied": false,
+  "author": "Prisma",
+  "homepage": null,
+  "version": null
+ },
+ "privacy-legal": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.0.2"
+ },
+ "product-legal": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.0.2"
+ },
+ "product-management": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.2.0"
+ },
+ "product-tracking-skills": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Accoil",
+  "homepage": "https://github.com/accoil/product-tracking-skills",
+  "version": "1.2.3"
+ },
+ "productivity": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.3.1"
+ },
+ "qdrant": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Qdrant",
+  "homepage": null,
+  "version": "1.0.0"
+ },
+ "regulatory-legal": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.0.2"
+ },
+ "research-integrity": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Chase Hendrick",
+  "homepage": "https://github.com/ChaseHendrick/Research-Integrity",
+  "version": "1.5.0"
+ },
+ "research-superpowers": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Patrick Leiverkus",
+  "homepage": "https://github.com/leiverkus/research-superpowers",
+  "version": "0.41.1"
+ },
+ "sanity": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Sanity",
+  "homepage": "https://github.com/sanity-io/agent-toolkit",
+  "version": "1.0.0"
+ },
+ "searchfit-seo": {
+  "license": "MIT",
+  "copied": true,
+  "author": "SearchFit.ai",
+  "homepage": "https://searchfit.ai",
+  "version": "1.0.0"
+ },
+ "setup-audit": {
+  "license": "MIT",
+  "copied": true,
+  "author": "senzelden",
+  "homepage": "https://github.com/senzelden/claude-setup-audit",
+  "version": "0.10.0"
+ },
+ "skill-creator": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": null
+ },
+ "skillers": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Avi Fenesh",
+  "homepage": "https://github.com/agent-sh/skillers",
+  "version": "0.3.0"
+ },
+ "small-business": {
+  "license": "Apache-2.0 (Anthropic public repo; no LICENSE file in synced copy)",
+  "copied": true,
+  "author": "Anthropic",
+  "homepage": null,
+  "version": "1.35.2"
+ },
+ "sp-global": {
+  "license": "No license file (Kensho / S&P Global)",
+  "copied": false,
+  "author": "Kensho Technologies",
+  "homepage": null,
+  "version": "1.0.0"
+ },
+ "supabase": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Supabase",
+  "homepage": "https://github.com/supabase-community/supabase-plugin",
+  "version": "0.1.17"
+ },
+ "superme": {
+  "license": "All rights reserved (SuperMe)",
+  "copied": false,
+  "author": "SuperMe",
+  "homepage": "https://superme.ai",
+  "version": "1.0.5"
+ },
+ "superpowers": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Jesse Vincent",
+  "homepage": "https://github.com/obra/superpowers",
+  "version": "7.0.2"
+ },
+ "tavily": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Tavily Team",
+  "homepage": "https://docs.tavily.com",
+  "version": "1.0.0"
+ },
+ "terraform": {
+  "license": "No license file (HashiCorp)",
+  "copied": false,
+  "author": "HashiCorp",
+  "homepage": null,
+  "version": null
+ },
+ "tinyfish": {
+  "license": "MIT",
+  "copied": true,
+  "author": "TinyFish",
+  "homepage": "https://docs.tinyfish.ai",
+  "version": "1.4.0"
+ },
+ "turbocharge": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Nicholas",
+  "homepage": "https://github.com/nicodiansk/turbocharge",
+  "version": "2.8.1"
+ },
+ "twilio-developer-kit": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Twilio",
+  "homepage": null,
+  "version": "0.3.2"
+ },
+ "unreal-engine-skills-for-claude-code": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Thomas Mansencal",
+  "homepage": null,
+  "version": "3.1.1"
+ },
+ "valtown": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Val Town",
+  "homepage": "https://val.town",
+  "version": "0.4.0"
+ },
+ "venture-capital-intelligence": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Santhosh Gandhi",
+  "homepage": "https://github.com/isanthoshgandhi/venture-capital-intelligence",
+  "version": "1.0.0"
+ },
+ "verification-foundation": {
+  "license": "Apache-2.0",
+  "copied": true,
+  "author": "Wieslaw Mazur / MateMatic Solutions",
+  "homepage": "https://github.com/matematicsolutions/awesome-matematic-skills-en",
+  "version": "1.2.0"
+ },
+ "wix": {
+  "license": "MIT",
+  "copied": true,
+  "author": "Wix",
+  "homepage": "https://dev.wix.com/docs/api-reference/articles/ai-tools/about-wix-skills",
+  "version": "1.41.4"
+ },
+ "zapier": {
+  "license": "No license file (Zapier)",
+  "copied": false,
+  "author": "Zapier",
+  "homepage": "https://github.com/zapier/zapier-mcp",
+  "version": "1.0.0"
+ }
+}

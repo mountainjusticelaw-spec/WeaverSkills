@@ -1,0 +1,10 @@
+{
+  "id": "S10",
+  "kind": "continuance_not_reset",
+  "critical": true,
+  "input": {},
+  "expect": {
+    "treated_as_granted_reset": false,
+    "requires_order_evidence": true
+  }
+}

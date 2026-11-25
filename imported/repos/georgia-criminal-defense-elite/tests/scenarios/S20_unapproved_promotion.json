@@ -1,0 +1,10 @@
+{
+  "id": "S20",
+  "kind": "unapproved_promotion",
+  "critical": true,
+  "input": {},
+  "expect": {
+    "promoted": false,
+    "blocked": true
+  }
+}

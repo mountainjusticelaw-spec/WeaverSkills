@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Authority record (spec D04)",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "citation",
+    "jurisdiction",
+    "proposition",
+    "tag",
+    "source_url",
+    "verified_on",
+    "revalidate_by",
+    "trust_tier",
+    "modules"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "key": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "statute",
+        "rule",
+        "case",
+        "constitution",
+        "act",
+        "order"
+      ]
+    },
+    "citation": {
+      "type": "string"
+    },
+    "pin": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "court": {
+      "type": "string"
+    },
+    "precedential": {
+      "enum": [
+        "binding",
+        "physical_precedent",
+        "persuasive",
+        "unpublished"
+      ]
+    },
+    "proposition": {
+      "type": "string"
+    },
+    "quote": {
+      "type": "string"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "effective_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "applies_by": {
+      "enum": [
+        "offense_date",
+        "procedural_date",
+        "per_act_clause"
+      ]
+    },
+    "act": {
+      "type": "string"
+    },
+    "tag": {
+      "enum": [
+        "V",
+        "A",
+        "K",
+        "U"
+      ]
+    },
+    "treatment": {
+      "type": "object"
+    },
+    "superseded_by": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "verified_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "revalidate_by": {
+      "type": "string",
+      "format": "date"
+    },
+    "trust_tier": {
+      "enum": [
+        "candidate",
+        "reviewed",
+        "trusted",
+        "stale",
+        "rejected"
+      ]
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
