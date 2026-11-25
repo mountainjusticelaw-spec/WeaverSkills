@@ -214,18 +214,21 @@ startTransition(() => setExpensiveState(newValue));
 
 ### Vue/Nuxt
 ```vue
-<!-- LCP: Use nuxt/image with preload -->
-<NuxtImg src="/hero.jpg" preload loading="eager" />
-
-<!-- INP: Use async components (a bare import() function is not a component) -->
 <script setup>
 import { defineAsyncComponent } from 'vue'
+// INP: lazy-load heavy components (a bare import() function is not a component)
 const Heavy = defineAsyncComponent(() => import('./Heavy.vue'))
 </script>
-<Heavy v-if="showHeavy" />
 
-<!-- CLS: Use aspect-ratio CSS -->
-<img :style="{ aspectRatio: '16/9' }" />
+<template>
+  <!-- LCP: Use nuxt/image with preload -->
+  <NuxtImg src="/hero.jpg" preload loading="eager" />
+
+  <Heavy v-if="showHeavy" />
+
+  <!-- CLS: Use aspect-ratio CSS -->
+  <img :style="{ aspectRatio: '16/9' }" />
+</template>
 ```
 
 ## References
