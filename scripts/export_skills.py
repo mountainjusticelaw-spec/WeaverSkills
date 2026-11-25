@@ -548,15 +548,20 @@ def swap_in(package: Path, out: Path, target: Path, name: str, include_evals: bo
         if aside.exists() and not target.exists():
             try:
                 aside.rename(target)
-            except OSError:
-                keep_holder = True
-                message = (
-                    f"the swap of {name} failed and the earlier copy could not be put back. It is kept at {aside}; "
-                    f"move it back to {target} yourself"
-                )
-                if isinstance(exc, Exception):
-                    raise ExportError(message) from exc
-                print(f"error: {message}", file=sys.stderr)
+            except BaseException as restore_exc:
+                # Anything can interrupt the restore, including a second Ctrl-C. Keep the holder unless the
+                # earlier copy is verifiably back, because the holder may contain the only copy.
+                if aside.exists() and not target.exists():
+                    keep_holder = True
+                    message = (
+                        f"the swap of {name} failed and the earlier copy could not be put back. It is kept at "
+                        f"{aside}; move it back to {target} yourself"
+                    )
+                    if isinstance(restore_exc, Exception) and isinstance(exc, Exception):
+                        raise ExportError(message) from exc
+                    print(f"error: {message}", file=sys.stderr)
+                if not isinstance(restore_exc, Exception):
+                    raise restore_exc
         raise
     finally:
         if not keep_holder:

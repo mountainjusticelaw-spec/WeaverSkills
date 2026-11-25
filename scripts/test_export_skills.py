@@ -355,6 +355,52 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(ex.tree_digest(kept[0] / "previous"), old_digest)
         self.assertIn(str(kept[0] / "previous"), stderr.getvalue())
 
+    def test_interrupt_during_the_restore_itself_keeps_the_copy_and_says_where(self):
+        """A Ctrl-C that lands in the restore rename (not an OSError) must not delete the only copy."""
+        old_digest = self.prepare_replace()
+        stderr = io.StringIO()
+        with mock.patch.object(Path, "rename", self.renames_failing(OSError("disk full"), KeyboardInterrupt())):
+            with contextlib.redirect_stderr(stderr):
+                with self.assertRaises(KeyboardInterrupt):
+                    ex.export(self.repo, self.out, [self.by_name["alpha"]], replace=True)
+        kept = list(self.out.parent.glob(".weaverskills-export-*"))
+        self.assertEqual(len(kept), 1, "the folder that holds the only copy must survive")
+        self.assertEqual(ex.tree_digest(kept[0] / "previous"), old_digest)
+        self.assertIn(str(kept[0] / "previous"), stderr.getvalue())
+        self.assertFalse((self.out / "alpha").exists())
+
+    def test_second_interrupt_during_the_restore_keeps_the_copy(self):
+        old_digest = self.prepare_replace()
+        stderr = io.StringIO()
+        with mock.patch.object(Path, "rename", self.renames_failing(KeyboardInterrupt(), KeyboardInterrupt())):
+            with contextlib.redirect_stderr(stderr):
+                with self.assertRaises(KeyboardInterrupt):
+                    ex.export(self.repo, self.out, [self.by_name["alpha"]], replace=True)
+        kept = list(self.out.parent.glob(".weaverskills-export-*"))
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(ex.tree_digest(kept[0] / "previous"), old_digest)
+        self.assertIn(str(kept[0] / "previous"), stderr.getvalue())
+
+    def test_interrupt_after_the_restore_completed_leaves_no_debris(self):
+        """If the rename finished before the interrupt landed, the copy is back and nothing needs keeping."""
+        old_digest = self.prepare_replace()
+        real_rename = Path.rename
+
+        def rename(path, destination):
+            if path.parent.name.startswith(".weaverskills-export-"):
+                if path.name == "alpha":
+                    raise OSError("disk full")
+                if path.name == "previous":
+                    real_rename(path, destination)
+                    raise KeyboardInterrupt()
+            return real_rename(path, destination)
+
+        with mock.patch.object(Path, "rename", rename):
+            with self.assertRaises(KeyboardInterrupt):
+                self.run_export(["alpha"], replace=True)
+        self.assertEqual(ex.tree_digest(self.out / "alpha"), old_digest)
+        self.assertFalse(list(self.out.parent.glob(".weaverskills-export-*")))
+
     def test_interrupted_first_export_leaves_nothing_behind(self):
         with mock.patch.object(Path, "rename", self.renames_failing(KeyboardInterrupt())):
             with self.assertRaises(KeyboardInterrupt):
