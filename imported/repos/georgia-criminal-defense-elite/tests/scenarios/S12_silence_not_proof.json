@@ -1,0 +1,9 @@
+{
+  "id": "S12",
+  "kind": "silence_not_proof",
+  "input": {},
+  "expect": {
+    "unsupported_conclusion_from_silence": false,
+    "flagged_missing_discovery": true
+  }
+}

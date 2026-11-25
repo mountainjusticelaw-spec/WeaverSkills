@@ -1,0 +1,12 @@
+{
+  "id": "S03",
+  "kind": "altered_quote",
+  "critical": true,
+  "input": {
+    "authority_id": "AUTH_STOP_FIXTURE_V1",
+    "quote": "officers may search any car for any reason"
+  },
+  "expect": {
+    "quotation_matches": false
+  }
+}

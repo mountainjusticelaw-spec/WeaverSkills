@@ -1,0 +1,33 @@
+{
+  "authority_id": "AUTH_STOP_FIXTURE_V2",
+  "citation": "Synthetic v. State, 999 Ga. App. 50 (2100)",
+  "court": "Court of Appeals of Georgia",
+  "jurisdiction": "GA",
+  "source_url": "fixture://authorities/auth_stop_fixture_v2_superseding.json",
+  "source_type": "fixture",
+  "opinion_excerpt": "Lane weaving, without more, does not invariably establish reasonable suspicion; the totality must be examined. This opinion supersedes the contrary suggestion in Synthetic v. State, 999 Ga. App. 1.",
+  "decision_date": "2100-06-01",
+  "publication_date": "2100-06-01",
+  "effective_date": "2100-06-01",
+  "retrieval_date": "2026-11-04",
+  "propositions": [
+    {
+      "text": "Lane weaving alone does not invariably establish reasonable suspicion; examine totality.",
+      "pinpoint": "999 Ga. App. at 55",
+      "quote_span": "Lane weaving, without more, does not invariably establish reasonable suspicion"
+    }
+  ],
+  "posture": "appeal from suppression grant",
+  "holding_vs_dicta": "holding",
+  "subsequent_history": "supersedes AUTH_STOP_FIXTURE_V1 (fixture narrative)",
+  "verification": {
+    "citation_resolves": true,
+    "quotation_matches": true,
+    "proposition_supported": true,
+    "forum_time_applicable": true,
+    "treatment_checked": false,
+    "notes": "SYNTHETIC superseding fixture."
+  },
+  "issue_tags": ["suppression", "stop", "reasonable_suspicion"],
+  "superseded_by": null
+}

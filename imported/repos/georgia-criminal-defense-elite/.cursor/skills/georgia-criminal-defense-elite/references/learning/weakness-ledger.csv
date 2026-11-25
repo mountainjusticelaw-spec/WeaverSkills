@@ -1,0 +1,36 @@
+id,priority_rank,priority,module,title,status,verification,review_date,regression,citator,unknowns
+HYG-01,1,HIGH,Authority hygiene,Citator not run on controlling authorities,BLOCKED,UNVERIFIED,,NOT RUN,NOT RUN,Shepard's/KeyCite not available in this session
+HYG-02,1,HIGH,Authority hygiene,Statute text unofficial and not checked through the 2026 session,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Official OCGA text for cited sections not re-read
+HYG-03,1,HIGH,Authority hygiene,2026 OCGA amendments including 17-6-1 and 42-8-62.1,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,2026 session amendments not re-read
+HYG-04,1,HIGH,Authority hygiene,USCR 4.3 10.2 and 21 amendment effective 2026-11-05,OPEN,VERIFIED-PRIMARY-EXCERPT,2026-11-12,NOT RUN,NOT RUN,Order PDF not read; operative rule text unknown; index entry only
+HYG-05,1,HIGH,Authority hygiene,HB 535 Act 384 quarantine on Sec. 3(a),PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Do not present as settled; bill text not re-read this cycle
+HYG-06,1,HIGH,Authority hygiene,Walker 2025 Court of Appeals decision reversed 2026-06-30,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Official 2026 opinion not re-read this cycle
+HYG-07,1,HIGH,Authority hygiene,Watkins partially overruled by Gines,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Official opinions not re-read this cycle
+IMPL-03,2,HIGH,Preservation,Confrontation objection must name the Sixth Amendment,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Owens not re-read this cycle
+IMPL-15,2,HIGH,Preservation,Preservation gate on every draft motion or objection,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Deadline statutes not re-read this cycle
+IMPL-16,2,MEDIUM,Preservation,Criminal charge objections use 17-8-58 not civil 5-5-24,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,17-8-58 not re-read this cycle
+IMPL-01,3,HIGH,Digital search,Geofence suppression module,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Chatrie Jones Mobley Gary not re-read this cycle
+IMPL-02,3,HIGH,Digital search,Tower-dump general-warrant argument,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Label UNRESOLVED in Georgia until a Georgia case is read
+IMPL-06,3,HIGH,Digital search,Device-warrant particularity,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Wilson and Lenon not re-read this cycle
+IMPL-17,3,ROUTINE,Digital search,Vehicle-data warrantless download,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Mobley not re-read this cycle
+IMPL-22,3,HIGH,Digital search,Gary good-faith exception at risk,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Do not claim Leon applies to Georgia warrants
+IMPL-23,3,ROUTINE,Digital search,ALPR two-track challenge,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,35-1-22 not re-read this cycle
+IMPL-04,4,HIGH,Experts,24-7-702 criminal application is HB 478 not HB 961,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Hearing is discretionary; bill text not re-read this cycle
+IMPL-05,4,MEDIUM,Experts,Notices citing repealed 24-7-707,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Repeal date not re-read this cycle
+IMPL-13,4,MEDIUM,Experts,Firearms toolmark limitation is persuasive only,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,No Georgia appellate rejection claimed
+IMPL-14,4,MEDIUM,Experts,DNA mixture module,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Do not claim a Georgia appellate court rejected probabilistic genotyping
+IMPL-24,4,MEDIUM,Experts,702 hearing request language,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Three reliability prongs not re-read this cycle
+IMPL-09,5,HIGH,DUI and statements,Blood-refusal constitutional challenge,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Do not say breath-refusal law decides blood refusal
+IMPL-18,5,ROUTINE,DUI and statements,Hope of benefit limited to a promise about charge or sentence,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Leverette not re-read this cycle
+IMPL-07,6,HIGH,Revocation,Revocation hearsay due-process objection,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Do not use Crawford as the revocation standard
+IMPL-08,6,HIGH,Revocation,HB 535 revocation-credit rule,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Applicability unresolved
+IMPL-26,6,HIGH,Revocation,Revocation-cap check before any disposition,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Sentence date and written special conditions required
+IMPL-11,7,MEDIUM,Discovery,Facial-recognition discovery set,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Out-of-state cases are persuasive only
+IMPL-12,7,MEDIUM,Discovery,Extraction-tool discovery set,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,17-16 opt-in not re-read this cycle
+IMPL-19,2,MEDIUM,Preservation,Speedy-trial demand formal compliance,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Excerpt only in the October register
+IMPL-10,4,MEDIUM,Experts,AI-enhanced evidence,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Do not state FRE 707 is Georgia law
+IMPL-20,1,HIGH,Research workflow,Verification-label discipline,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Workflow rule; no authority
+IMPL-21,1,HIGH,Research workflow,Ledger delta procedure,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,This daily log is the implementation; not yet verified
+IMPL-25,8,MEDIUM,Ethics,Reject misstatement concealment and improper contact,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Georgia conduct rules not re-read this cycle
+IMPL-27,4,MEDIUM,Evidence,Child hearsay uses 24-8-820 elements not former reliability,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,24-8-820 not re-read this cycle
+HYG-08,8,HIGH,Local orders,Circuit AI-use standing orders before filing in Appalachian Cherokee or Conasauga,PROPOSED,UNVERIFIED,,NOT RUN,NOT RUN,Do not generalize one circuit order

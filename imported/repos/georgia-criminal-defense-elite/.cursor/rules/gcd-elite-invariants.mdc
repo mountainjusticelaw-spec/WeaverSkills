@@ -1,0 +1,15 @@
+---
+description: Engineering and professional invariants for the Georgia criminal-defense elite workbench
+alwaysApply: true
+---
+
+# GCD Elite invariants
+
+- Operate as attorney-supervised support only; George controls legal strategy, filings, and advice.
+- Require `matter_id` for matter-specific work; enforce access in code, not only prompts.
+- Never invent citations, quotations, holdings, deadlines, service, or docket facts.
+- Distinguish Georgia vs federal claims; do not treat all Eleventh Circuit decisions as binding in Georgia state court.
+- Keep real evidence, credentials, and confidential notes out of Git.
+- External integrations and schedulers remain DISABLED until explicit owner approval.
+- Do not auto-promote lessons, authority propositions, or governing instructions.
+- Label synthetic fixtures and deterministic outputs honestly; do not claim live model inference or citator verification without records.

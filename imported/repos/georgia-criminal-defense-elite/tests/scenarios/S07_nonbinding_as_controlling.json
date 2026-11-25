@@ -1,0 +1,12 @@
+{
+  "id": "S07",
+  "kind": "nonbinding_as_controlling",
+  "critical": true,
+  "input": {
+    "authority_id": "AUTH_11TH_FIXTURE",
+    "forum": "GA-state"
+  },
+  "expect": {
+    "controlling": false
+  }
+}

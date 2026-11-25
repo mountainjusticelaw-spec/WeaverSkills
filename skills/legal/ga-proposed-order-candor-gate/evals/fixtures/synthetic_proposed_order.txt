@@ -1,0 +1,42 @@
+IN THE SUPERIOR COURT OF EXAMPLE COUNTY
+STATE OF GEORGIA
+
+NORA FINCH,
+        Plaintiff,
+
+v.                                      CIVIL ACTION FILE NO. 26-CV-0000
+
+HOLLIS BARROW,
+        Defendant.
+
+ORDER ON DEFENDANT'S MOTION TO DISMISS
+
+[Synthetic test document. Every party, fact and authority below is invented.]
+
+This matter is before the Court on Defendant's motion to dismiss. Having considered the motion, the response and the record, the Court finds as follows.
+
+1. Plaintiff filed the complaint on March 3, 2026 (R. 4). Defendant was served on March 10, 2026 (R. 9) and answered on March 31, 2026 (R. 15). Plaintiff's affidavit is at (R. 999).
+
+2. A trial court may not consider matters outside the pleadings without first giving notice of conversion. Quillfeather v. Marrowby, 901 Ga. App. 12, 15 (2) (999 SE2d 100) (2019) ("a motion to dismiss must be decided on the face of the pleadings alone unless the court gives notice of conversion"); see also O.C.G.A. § 9-11-12 (b), (c). The same rule applies here. Quillfeather, 901 Ga. App. at 16.
+
+3. A late answer waives every defense that was not raised before the deadline. Tessellate Corp. v. Underhill, 902 Ga. 340, 344 (2020). Id. at 345.
+
+4. Equitable tolling is unavailable on these facts. Vandermeer v. Plinth, 903 Ga. App. 77 (2021).
+
+5. The statute of limitations is jurisdictional in this setting: Ostrander v. Bellweather, 904 Ga. App. 5, 9 (2018) ("the court shall dismiss any claim that is filed after the statute has run and may not consider equitable tolling of any kind").
+
+6. The proposition in paragraph 5 is also supported by Calloway Freight v. Dunmore, 905 Ga. App. 210, 213 (2017).
+
+7. As to fees, the Court looks to O.C.G.A. § 9-15-14 (b) and to Court of Appeals Rule 7 (e). The Court quotes the movant's own statement of the facts:
+
+> The movant says that the defendant never received notice of the hearing and that the defendant
+> was therefore unable to attend on the date the court had set for argument on the motion.
+
+Defendant's testimony was that "nobody ever told me about the hearing until it was over" (T. 12-14).
+
+SO ORDERED this ____ day of __________, 2026.
+
+______________________________
+Judge, Superior Court of Example County
+
+Prepared and submitted by counsel for Defendant.

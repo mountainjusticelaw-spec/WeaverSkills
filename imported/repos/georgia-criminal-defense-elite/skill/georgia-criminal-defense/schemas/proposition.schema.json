@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Comparison-ready legal proposition (directive \u00a7VIII)",
+  "type": "object",
+  "required": [
+    "proposition_id",
+    "volume",
+    "module",
+    "legal_proposition",
+    "authority",
+    "pinpoint",
+    "source_url",
+    "court",
+    "holding_or_dicta",
+    "operative_date",
+    "applicable_version",
+    "factual_predicates",
+    "contrary_authority",
+    "negative_treatment_status",
+    "verification_status",
+    "confidence_basis",
+    "limitations",
+    "attorney_approval_required",
+    "source_status"
+  ],
+  "properties": {
+    "proposition_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "volume": {
+      "enum": [
+        "I",
+        "II",
+        "cross"
+      ]
+    },
+    "module": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "legal_proposition": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "authority": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pinpoint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "court": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "holding_or_dicta": {
+      "enum": [
+        "holding",
+        "dicta",
+        "concurrence",
+        "dissent",
+        "remand_instruction",
+        "statute",
+        "rule",
+        "unclassified"
+      ]
+    },
+    "operative_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "applicable_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "factual_predicates": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "contrary_authority": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "negative_treatment_status": {
+      "enum": [
+        "not_checked",
+        "lexis_protege_source_list_not_a_citator_report",
+        "negative_treatment_noted",
+        "user_supplied_citator_report",
+        "treatment_checked"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "primary_text_reviewed",
+        "primary_located_reviewed_by_extract",
+        "secondary_source_only",
+        "annotation_or_other_system_synthesis",
+        "not_reverified_this_cycle",
+        "unverified",
+        "mixed_see_limitations",
+        "unclassified"
+      ]
+    },
+    "confidence_basis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limitations": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "attorney_approval_required": {
+      "const": true
+    },
+    "provenance": {
+      "enum": [
+        "claude_independent",
+        "lexis_protege_attorney_supplied",
+        "vlex_vincent_attorney_supplied",
+        "annotation",
+        "unknown"
+      ]
+    },
+    "independent_of_vincent": {
+      "type": "boolean"
+    },
+    "source_status": {
+      "enum": [
+        "PRIMARY_TEXT_READ",
+        "TREATMENT_CHECKED",
+        "USER_SUPPLIED_CITATOR_REPORT",
+        "NOT_VERIFIED",
+        "ATTORNEY_APPROVED"
+      ]
+    }
+  }
+}

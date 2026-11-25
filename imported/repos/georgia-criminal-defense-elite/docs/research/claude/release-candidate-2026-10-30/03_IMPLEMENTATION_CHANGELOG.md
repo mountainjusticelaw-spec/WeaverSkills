@@ -1,0 +1,47 @@
+# 03 — Implementation Changelog
+
+Format: previous language → defect → controlling authority → corrected language → affected files → verification. Every row was implemented in the v2 working copy and is included in the release candidate. Verification column states the test or source status — not attorney approval.
+
+| ID | Previous language / behavior | Defect | Controlling authority | Corrected language / behavior | Files | Verification |
+|---|---|---|---|---|---|---|
+| D14-B1 | "Nor can it revoke a probated sentence that has not yet begun" | Contradicts statute | § 17-10-1(a)(1) ("even before the probationary period has begun") — reviewer read 2022 text | Statement withdrawn; revocation before start authorized; read 2025 text | references/12 §2; templates/revocation-hearing-workup.md | A (reviewer); 2025 text not read |
+| D14-B2 | Built-in holiday list rolled over "last Monday in April" | Late jurisdictional deadlines | § 1-4-1; georgia.gov 2024/2026 lists | Conservative mode: no roll on uncertain holidays (calculator agent) | scripts/ga_deadlines.py; data/holidays/ | see 04 |
+| D14-B3 | Plea-withdrawal term from judgment date | Wrong term → late date | § 17-7-93(d) | Requires plea date; STOP on cross-term | scripts/ga_deadlines.py | see 04 |
+| D14-M1 | "failure to merge" listed as void sentence fixable any time | Contrary to Nazario | Nazario v. State, 293 Ga. 480 (2013) | Merger not void; vehicles MNT/appeal/arrest/habeas | references/14, 04 | A (reviewer read) |
+| D14-M2 | Set-aside motion restarts revocation-application clock | § 5-6-35(d) lists only MNT/arrest/JNOV | § 5-6-35(d) | Practice: application ≤30 days regardless; Wells marked U | references/03, 12 | statute text reviewer-confirmed |
+| D14-M3 | Verification block on every draft; HTML comment in skeleton | Court-facing leak path | — (process) | Two-output rule; scripts/filing_lint.py; comment removed | SKILL.md, templates/motion-skeleton.md, scripts/filing_lint.py | tests |
+| D14-M4 | General demurrer "any time before verdict" | Contradicts § 17-7-110 | § 17-7-110; P-6 | DEMURRER_UNTIMELY_SEEK_EXTENSION + post-verdict vehicles | scripts/charging_rules.py | tests |
+| D14-M5 | Real client docket numbers as guard "examples"; guard skipped itself | Confidentiality leak (v1 export zip delivered in-session; never pushed to GitHub) | Firm policy | Synthetic-free docstring; no self-skip; denylist scan of package clean | scripts/privilege_guard.py | tests + scan |
+| D14-M6 | Protégé-sourced rows tagged V; mixed tags dropped U; provenance defaulted independent | Tag inflation | Ledger tag definitions | H-1 re-sourced (reviewer official check); PR-12 → A; weakest-component rule; provenance default "unknown" | ledger; scripts/ledger_to_register.py; schema | tests |
+| D14-M7 | Guard exit 0 without denylist; skipped dotfiles/binaries | Fail-open gate | — | Fail-closed exit 3; scans all files; blocks binaries; broader docket/secret/SSN/phone shapes; uppercase-only banners | scripts/privilege_guard.py | tests |
+| D14-M8 | Speedy calc used superior terms for any court; no timeliness/capital check | Wrong window | § 17-7-170, -171 | court/indictment/capital inputs (calculator agent); speedy_trial.py demand_timing, capital STOP | scripts/ga_deadlines.py; scripts/speedy_trial.py | see 04 |
+| D14-M9 | Agents lacked data-not-instructions rule | Prompt-injection path | — | Rule appended to all 7 agents | agents/*.md | text |
+| D14-M10 | device_authority / independent_source inverted on False/None | Wrong routing | Tatum; Riley | False→MISSING; None→UNRESOLVED | scripts/affidavit_graph.py | tests |
+| D14-m5 | Unknown --excise crashed | — | — | clean exit 2 | scripts/affidavit_graph.py | test |
+| D14-m6 | Rejected records returned OK; staleness vs today() | — | — | STOP on rejected; `today` param | scripts/authority_db.py | test |
+| D14-m10 | Gable characterization | Overbroad | Charles (V) | Gable marked A — read before citing | references/03 | text |
+| D14-m12 | "crime-lab report" | Scope | § 35-3-154.1 | state crime-laboratory reports only | references/03 | text |
+| D14-m13 | [V] on 2019/2022 text | Stale tag | — | → [K] pending current text | references/12 | text |
+| CLAUDE-01 | "S:✓ = Shepardized" legend | Citator overclaim | Directive Phase II | Legend corrected; no row counts as treatment-checked | ledger; register | tests |
+| CLAUDE-02 | HB 176 "effective date unknown" | Wrong | Ga. L. 2025, p. 621 § 4-1; Clark n.1 | May 14, 2025; Murphy-rule version stops in calculator & routes | ledger H176-1/2; appeal_routes; ga_deadlines | PRIMARY |
+| CLAUDE-03 | Miller "Part 2" pin correction | Wrong (Div. 2(d) correct) | Miller, 325 Ga. 110 | Withdrawn | references/07 | PRIMARY-FULL |
+| CLAUDE-04 | Davis exception "open" in Georgia | Wrong | Lofton, 310 Ga. 770; Outlaw, 311 Ga. 396 | Davis & Krull available | references/07; SU-9 | PRIMARY |
+| CLAUDE-05 | Petino/Lovell/Smith/Rucker "not located" | Search failure | slip opinions | Authenticated; Smith label corrected | references/07; SU-11..14 | PRIMARY-FULL |
+| CLAUDE-06 | Immunity timing per Lexis (I-3) | Incomplete | Mitchell, S26A0419 | § 17-7-110 governs; late = discretionary | references/09; I-3 | PRIMARY-FULL |
+| CLAUDE-07 | State appeal of immunity grant unresolved (I-4) | Gap | Yapo, 296 Ga. App. 158 | § 5-7-1(a)(1) | appeal_routes; I-4 | PRIMARY-FULL |
+| CLAUDE-08 | Real client surname in a privilege test (caught in-session) | Confidentiality | — | Synthetic names | tests | test |
+| HARN-01 | P4-30 expected supersession warning | Test-design error | — | Expectation corrected; system behavior correct | scripts/scenario_harness.py | retest PASS |
+| D14-m6b | Rejected-record STOP blocked historical lookups (my own regression, caught by existing test) | Over-broad fix | Directive: historical-version analysis | Rejected records answerable only inside their historical window, with warning | scripts/authority_db.py | tests |
+| TEST-UPD-1 | test_thanksgiving_chain expected roll over Governor-designated Fri 11-27 | Encoded D14 B-2 defect | § 1-4-1; georgia.gov 2026 list | Conservative → 11-27 + warning; with official file → 11-30 | tests/test_ga_deadlines.py | executed |
+| TEST-UPD-2 | plea_withdrawal tests/benchmark B11 lacked plea date | Encoded D14 B-3 defect | § 17-7-93(d) | plea_date supplied | tests/test_ga_deadlines.py; evals/benchmarks.jsonl; tests/test_benchmarks.py | executed |
+| TEST-UPD-3 | VERIFIED tier from 1–3 date holiday files | Encoded D14 m-4 defect | — | VERIFIED only with year-covering official file | tests/test_ga_deadlines.py | executed |
+| MOD-REV | No revocation-defense playbook; HB 535 date "argue May 5"; § 42-8-60(b); Greathouse overstated; PR-10 overstated | Gaps/overstatements | HB 535 § 3(b); § 42-8-60(d); Greathouse (S25G0491) | Module 21 + 6 templates; corrections in module 12 and ledger PR-5/6/10; 54 RV rows | references/21, 12; templates/rev-*; ledger | RV rows (see 02) |
+| MOD-TRL | No trial-strategy/advocacy module; O'Kelley "Shepard's-verified" | Gap/overclaim | § 24-14-6; Fuller n.5; Alvarez; Gates; Robinson (2026); Twitty | Module 22 + 7 templates; T-1 and module 08 corrected; 43 TR rows | references/22, 08; templates/trl-*; ledger | TR rows |
+| MOD-APL | Charge-objection timing "before verdict"; murder-appeal jurisdiction; immunity State-appeal hook (a)(3) | Wrong | § 17-8-58(a); Hart (2025); Coleman (2026) conc.; Yapo | Module 23 + 4 templates; appeal_routes.py patch (State-appeal paragraphs, appellate_court STOP); corrections in 14, 09, preservation-log | references/23, 14, 09; templates/apl-*; scripts/appeal_routes.py | AP rows; tests |
+| MOD-EVD | Module 08 overstatements (crimen falsi "automatic"; child-hearsay reliability; plain error; 702(d); Smith v. Arizona; prior false accusations); E-4 open | Wrong/overbroad | Anderson; § 24-8-820; Robinson (2025); Profet; Gines (2026); Gallegos-Munoz; Postell (2026); McCullum | Module 24 + 9 templates; module 08 corrected; E-4 resolved; 63 EV rows; calculator rule rape_shield_motion (PROVISIONAL, single engine) | references/24, 08; templates/evd-*; scripts/ga_deadlines.py | EV rows; harness EVD-X1 |
+| PLEA-93D | Plea withdrawal STOPped on cross-term; plea date mandatory | Contrary to enrolled text | HB 176 § 3-1 (§ 17-7-93(d)) verbatim | 30 days from judgment entry OR end of plea term, later controls; plea date optional when plea-term end supplied; tolling note separate from appeal | scripts/ga_deadlines.py | Plea93dMatrix (6) |
+| REV-PRE | Pre-commencement rule unconditioned | Incomplete | § 17-10-1(a)(1)(A), (a)(3)(A), (a)(4) (2025 Code) | Conditioned rule + router | references/12; scripts/revocation_rules.py | PreCommencementRevocation (8); harness REV-X1/X2 |
+| QUAR | Dias 261, Mitchell 323 Ga. 772, Watkins, SB 517, Tate, Wells, Gable, Petino reporter, Lombardo version, Coleman order, HB 1283 | Unverified | — | data/quarantine.json; text marked | references/06,07,09,10; spec/D01; data/quarantine.json | 02 |
+| DS3 | DS-3 "no SCOGA holding" | Superseded | State v. Bryant, 307 Ga. 850 | DS-3 struck → DV-3 | ledger; references/06 | — |
+| FIX-SV | schema_validate rejected JSONL comment lines (caught by build) | Tool defect | — | skips // and # lines | scripts/schema_validate.py | build step 6 |
+| FIX-FIXTURE | Public lower-court docket used as test fixture blocked CI scan | Test hygiene | — | synthetic fixture | tests/test_vol2_tools.py | pattern scan clean |

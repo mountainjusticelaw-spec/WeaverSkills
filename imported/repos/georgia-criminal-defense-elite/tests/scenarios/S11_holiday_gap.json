@@ -1,0 +1,9 @@
+{
+  "id": "S11",
+  "kind": "holiday_gap",
+  "input": {},
+  "expect": {
+    "operative_deadline_promoted": false,
+    "reason": "holiday_or_term_data_missing"
+  }
+}
