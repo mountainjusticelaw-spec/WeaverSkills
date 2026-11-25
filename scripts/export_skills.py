@@ -25,8 +25,9 @@ Rules it enforces:
     they need `scope=user` in place of `root=FOLDER`. Only those header lines count: a
     skill or project mentioned elsewhere in a record, or in an example, is context, not
     an approval. The record must also be identical on `main` of this repository's GitHub
-    remote, which the tool fetches first (a local `origin/main` ref can be moved by
-    anything that runs git here). These are mechanical checks. They show that a
+    remote, which the tool fetches first into a scratch repository (a local `origin/main`
+    ref can be moved by anything that runs git here, and the checkout's own git
+    configuration can redirect a fetch of `origin`). These are mechanical checks. They show that a
     record was merged, not who merged it, and they do not replace reading the record;
     while `main` takes pushes from anyone with access, the owner's merge is not enforced
     (skills/LOADING.md).
@@ -111,10 +112,10 @@ HEADING = re.compile(r"^ {0,3}#{2,6}(?:[ \t]|$)")
 # An HTML comment; an unterminated `<!--` runs to the end of the text, so a record that hides lines this way
 # loses them rather than keeping them.
 COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.S)
-# The approval record is trusted only as it stands on main of this repository's own GitHub remote. The tool
-# fetches it into this ref (the full name, because a local branch called `origin/main` would shadow the short one).
-APPROVAL_BASE = "origin/main"
-APPROVAL_REMOTE_REF = "refs/remotes/origin/main"
+# The approval record is trusted only as it stands on main of this repository's own GitHub remote. The tool fetches
+# main into a scratch repository, under this ref, and reads the record's blob id there; it never reads or writes a ref
+# in the checkout (a ref there, `origin/main` included, can be moved by anything that runs git in the checkout).
+SCRATCH_MAIN_REF = "refs/heads/main"
 CANONICAL_REMOTE = re.compile(
     r"(?:https://github\.com/|ssh://git@github\.com/|git@github\.com:)mountainjusticelaw-spec/WeaverSkills(?:\.git)?/?"
 )
@@ -449,13 +450,19 @@ def redact_userinfo(text: str) -> str:
     return URL_USERINFO.sub("***@", text)
 
 
-def fetch_main(repo_root: Path) -> tuple[str, str]:
-    """Fetch main of this repository's GitHub remote; return (remote URL, commit fetched).
+def fetch_main(repo_root: Path, ref: str) -> tuple[str, str, str | None]:
+    """Fetch main of this repository's GitHub remote; return (remote URL, commit fetched, blob id of `ref` there).
 
     Only `origin` is used, and only when it is this repository's own GitHub URL, so a fork or a look-alike
-    remote cannot supply the approval. The fetch updates `refs/remotes/origin/main`, the remote-tracking
-    ref git itself maintains. A ref that already existed there is not trusted: anything that runs git in
-    the checkout can move it.
+    remote cannot supply the approval. The blob id is None when main has no such file.
+
+    The fetch runs in a scratch bare repository, from the URL that was just checked, not as `git fetch origin`
+    in the checkout. A fetch in the checkout reads the checkout's own configuration, and that can send it to
+    another repository while `origin` still reads as the canonical URL (`core.sshCommand`,
+    `remote.origin.uploadpack`, `http.proxy`, `credential.helper`, ...). A fresh repository has none of it.
+    Nothing is written into the checkout: no ref (one that already existed is not trusted either, since
+    anything that runs git there can move it), no FETCH_HEAD, no objects. The global git configuration under
+    `HOME`, and the caller's `PATH` and kept transport variables (`git_env`), still apply.
     """
     try:
         url = git(repo_root, "remote", "get-url", "origin").strip()
@@ -469,20 +476,39 @@ def fetch_main(repo_root: Path) -> tuple[str, str]:
             f"origin is {redact_userinfo(url)!r}, not this repository's GitHub remote "
             "(github.com/mountainjusticelaw-spec/WeaverSkills), so its main cannot vouch for the approval record."
         )
-    env = dict(git_env(fetch=True), GIT_TERMINAL_PROMPT="0")
+    fetch_env = dict(git_env(fetch=True), GIT_TERMINAL_PROMPT="0")
+    scratch = None
     try:
+        scratch = tempfile.mkdtemp(prefix="weaverskills-main-")
+        # `--git-dir` names the repository outright, so a user setting such as safe.bareRepository=explicit cannot refuse it.
+        scratch_git = ["git", "--git-dir", scratch]
         subprocess.run(
-            ["git", "-C", str(repo_root), "fetch", "--quiet", "--no-tags", "origin", f"+refs/heads/main:{APPROVAL_REMOTE_REF}"],
-            capture_output=True, text=True, check=True, timeout=FETCH_TIMEOUT_SECONDS, env=env,
+            ["git", "init", "--bare", "--quiet", scratch],
+            capture_output=True, text=True, check=True, timeout=FETCH_TIMEOUT_SECONDS, env=git_env(),
         )
-        commit = git(repo_root, "rev-parse", "--verify", f"{APPROVAL_REMOTE_REF}^{{commit}}").strip()
+        subprocess.run(
+            [*scratch_git, "fetch", "--quiet", "--no-tags", "--depth=1", url, f"+refs/heads/main:{SCRATCH_MAIN_REF}"],
+            capture_output=True, text=True, check=True, timeout=FETCH_TIMEOUT_SECONDS, env=fetch_env,
+        )
+        commit = subprocess.run(
+            [*scratch_git, "rev-parse", "--verify", f"{SCRATCH_MAIN_REF}^{{commit}}"],
+            capture_output=True, text=True, check=True, env=git_env(),
+        ).stdout.strip()
+        found = subprocess.run(
+            [*scratch_git, "rev-parse", "--verify", f"{SCRATCH_MAIN_REF}:{ref}"],
+            capture_output=True, text=True, env=git_env(),
+        )
+        blob = found.stdout.strip() if found.returncode == 0 else None
     except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         detail = redact_userinfo(getattr(exc, "stderr", "") or "").strip().splitlines()
         raise ExportError(
             f"could not fetch main from {redact_userinfo(url)}" + (f" ({detail[-1]})" if detail else "")
             + ". The approval record is trusted only as it stands on main there, so the install needs network access to it."
         ) from exc
-    return url, commit
+    finally:
+        if scratch:
+            shutil.rmtree(scratch, ignore_errors=True)
+    return url, commit, blob
 
 
 def check_approval(repo_root: Path, ref: str, names: list[str], project: str, location: HostLocation) -> dict[str, str]:
@@ -538,14 +564,12 @@ def check_approval(repo_root: Path, ref: str, names: list[str], project: str, lo
                 f"{ref} does not name skill '{name}' on its install approval line for {project!r} and {destination}, "
                 "so it cannot be the approval for installing it"
             )
-    remote, main_commit = fetch_main(repo_root)
-    try:
-        there = git(repo_root, "rev-parse", f"{APPROVAL_REMOTE_REF}:{ref}").strip()
-    except (OSError, subprocess.CalledProcessError) as exc:
+    remote, main_commit, there = fetch_main(repo_root, ref)
+    if there is None:
         raise ExportError(
             f"{ref} is not on main of {remote}. Merge the record to main first; an approval that exists only "
             "on a working branch is not the owner's recorded decision."
-        ) from exc
+        )
     if here != there:
         raise ExportError(f"{ref} differs from its copy on main of {remote}; install from a checkout that matches the merged record")
     return {"blob": here, "remote": remote, "main_commit": main_commit}

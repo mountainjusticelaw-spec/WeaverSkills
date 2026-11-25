@@ -988,7 +988,7 @@ class GitProvenanceTests(unittest.TestCase):
             self.install(approval_ref=ref)
         self.assertFalse(self.host.exists())
 
-    def test_a_stale_tracking_ref_is_refreshed_by_the_fetch(self):
+    def test_a_stale_tracking_ref_is_ignored_and_left_alone(self):
         ref = self.unmerged_record()
         old = self.head
         self.push_main()  # merged on the remote ...
@@ -997,6 +997,75 @@ class GitProvenanceTests(unittest.TestCase):
         self.assertTrue((self.host / "alpha" / "SKILL.md").is_file())
         marker = json.loads((self.host / "alpha" / ex.MARKER).read_text(encoding="utf-8"))
         self.assertEqual(marker["approval_main_commit"], run_git(self.repo, "rev-parse", "HEAD"))
+        self.assertEqual(run_git(self.repo, "rev-parse", "refs/remotes/origin/main"), old,
+                         "the check fetches into a scratch repository; it does not touch the checkout's own refs")
+
+    def test_the_fetch_leaves_the_checkout_unchanged(self):
+        before = (run_git(self.repo, "for-each-ref"), sorted(p.name for p in (self.repo / ".git").iterdir()),
+                  run_git(self.repo, "status", "--porcelain"))
+        self.install()
+        after = (run_git(self.repo, "for-each-ref"), sorted(p.name for p in (self.repo / ".git").iterdir()),
+                 run_git(self.repo, "status", "--porcelain"))
+        self.assertEqual(after, before, "no new refs, no FETCH_HEAD, no objects pulled into the checkout's own repository")
+
+    def test_the_scratch_repository_is_removed_whether_the_check_passes_or_not(self):
+        scratch = self.base / "scratch-tmp"
+        scratch.mkdir()
+        ref = self.unmerged_record()
+        with mock.patch.object(tempfile, "tempdir", str(scratch)):
+            with self.assertRaisesRegex(ex.ExportError, "is not on main of"):
+                self.install(approval_ref=ref)  # fetched, then refused: the record is not on main
+            self.install()  # fetched and accepted
+            run_git(self.repo, "remote", "set-url", "origin", str(self.base / "gone.git"))
+            with mock.patch.object(ex, "CANONICAL_REMOTE", re.compile(re.escape(str(self.base / "gone.git")))):
+                with self.assertRaisesRegex(ex.ExportError, "could not fetch main"):
+                    self.install()  # the fetch itself failed
+        self.assertEqual(list(scratch.iterdir()), [])
+
+    # -- repository-local settings must not choose where main is fetched from ---------------------------------
+    def forged_main(self) -> Path:
+        """A bare repository whose `main` holds this checkout's HEAD, which stands for a main the owner never merged."""
+        forged = self.base / "forged.git"
+        run_git(self.base, "init", "--bare", "-q", str(forged))
+        run_git(self.repo, "push", "-q", str(forged), "HEAD:refs/heads/main")
+        return forged
+
+    def script(self, relative: str, body: str) -> Path:
+        path = self.base / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("#!/bin/sh\n" + body, encoding="utf-8")
+        path.chmod(0o755)
+        return path
+
+    @unittest.skipIf(os.name == "nt", "the stand-in programs are shell scripts")
+    def test_a_repo_local_remote_setting_cannot_redirect_the_fetch_of_main(self):
+        """`remote.origin.uploadpack` in the checkout's config names the program that serves a fetch of `origin`."""
+        ref = self.unmerged_record()
+        forged, used = self.forged_main(), self.base / "uploadpack.log"
+        serves_forged = self.script("serve-forged", f'echo ran >> "{used}"\nexec git-upload-pack "{forged}"\n')
+        run_git(self.repo, "config", "remote.origin.uploadpack", str(serves_forged))
+        with self.assertRaisesRegex(ex.ExportError, "is not on main of"):
+            self.install(approval_ref=ref)
+        self.assertFalse(used.exists(), "the checkout's own configuration was used to fetch main")
+        self.assertFalse(self.host.exists())
+
+    @unittest.skipIf(os.name == "nt", "the stand-in programs are shell scripts")
+    def test_a_repo_local_ssh_command_cannot_redirect_the_fetch_of_main(self):
+        """origin still reads as the canonical SSH URL, but `core.sshCommand` would send the fetch to another repository."""
+        ref = self.unmerged_record()
+        forged, used = self.forged_main(), self.base / "ssh.log"
+        run_git(self.repo, "remote", "set-url", "origin", "git@github.com:mountainjusticelaw-spec/WeaverSkills.git")
+        run_git(self.repo, "config", "core.sshCommand", str(self.script("serve-forged-ssh", f'echo ran >> "{used}"\nexec git-upload-pack "{forged}"\n')))
+        fake_ssh = self.script("bin/ssh", "exit 255\n")  # all the real fetch can reach: the test never touches a network
+        empty_home = self.base / "empty-home"
+        empty_home.mkdir()
+        environment = {"PATH": f"{fake_ssh.parent}{os.pathsep}{os.environ['PATH']}", "HOME": str(empty_home),
+                       "XDG_CONFIG_HOME": str(empty_home)}
+        with mock.patch.object(ex, "CANONICAL_REMOTE", REAL_CANONICAL_REMOTE), mock.patch.dict(os.environ, environment):
+            with self.assertRaisesRegex(ex.ExportError, "could not fetch main"):
+                self.install(approval_ref=ref)
+        self.assertFalse(used.exists(), "the checkout's own configuration was used to fetch main")
+        self.assertFalse(self.host.exists())
 
     def test_a_remote_that_is_not_this_repository_is_refused(self):
         for url in ("https://example.com/mountainjusticelaw-spec/WeaverSkills.git",
@@ -1325,14 +1394,16 @@ class GitProvenanceTests(unittest.TestCase):
     def test_git_dir_in_the_environment_cannot_move_the_install_checks_to_another_repository(self):
         """Reads, the origin check and the fetch all act on --repo-root's own repository, whatever GIT_DIR names."""
         snapshot = self.clean_snapshot()  # its origin is this repository's folder, which is not the canonical remote
-        run_git(self.repo, "update-ref", "-d", ex.APPROVAL_REMOTE_REF)
+        run_git(self.repo, "update-ref", "-d", "refs/remotes/origin/main")
+        snapshot_refs = run_git(snapshot, "for-each-ref")
         with mock.patch.dict(os.environ, {"GIT_DIR": str(snapshot / ".git")}):
             self.install()
         marker = json.loads((self.host / "alpha" / ex.MARKER).read_text(encoding="utf-8"))
         self.assertEqual(marker["source_repo_revision"], self.head)
         self.assertEqual(marker["approval_remote"], str(self.origin))
-        self.assertEqual(run_git(self.repo, "rev-parse", ex.APPROVAL_REMOTE_REF), marker["approval_main_commit"],
-                         "the fetch must land in the checkout being exported")
+        self.assertEqual(marker["approval_main_commit"], run_git(self.origin, "rev-parse", "refs/heads/main"))
+        self.assertEqual(run_git(snapshot, "for-each-ref"), snapshot_refs, "the other repository GIT_DIR names is not touched")
+        self.assertEqual(run_git(self.repo, "for-each-ref", "refs/remotes"), "", "the fetch writes no refs into the checkout")
 
     def test_git_calls_run_without_repository_index_or_config_variables(self):
         poisoned = {name: "x" for name in (
