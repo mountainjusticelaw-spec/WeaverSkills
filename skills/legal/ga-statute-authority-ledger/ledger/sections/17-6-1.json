@@ -1,0 +1,129 @@
+{
+  "section": "17-6-1",
+  "citation": "O.C.G.A. § 17-6-1",
+  "title_as_reported": "When offenses bailable; procedure; schedule of bails; appeal bonds",
+  "status": "CONFIRMED-CHECK",
+  "trust_tier": "candidate",
+  "source_tier": "mirror",
+  "source_url": "https://georgiacommons.org/code/17-6-1",
+  "official_page_url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t17-(v15)-pdf.pdf?sfvrsn=6c4dfdf8_0#page=40",
+  "source_file": "t17-(v15)-pdf.pdf",
+  "source_edition": "Volume V15, 2020 edition, 2025 supplement, pages 40 to 46",
+  "mirror_merge_action": "replaced",
+  "mirror_file_sha256_prefix": "9ed85bfde942",
+  "current_through": "2025 Regular Session",
+  "history_last_act": "Ga. L. 2025, p. 460, § 2-5/SB 79, effective July 1, 2025",
+  "later_acts": [],
+  "later_acts_check": "partial",
+  "in_force_as_of": null,
+  "retrieved_on": "2026-11-25",
+  "via": "Firecrawl connector (not direct; sandbox network policy blocks Georgia hosts)",
+  "modules": ["bail", "dui"],
+  "revalidate_by": "2027-07-01",
+  "text_scope": "excerpts",
+  "notes": "Mirror-reported provenance, see 40-6-391 notes. The mirror prints a reading note that a word broken across two lines in the printed volume was joined by rule and could not be checked against the volume's own vocabulary; read the official page before relying on exact wording. This section was amended in 2024 (SB 63 and HB 500) and 2025 (SB 79); the excerpts below include text changed by those acts ((f)(1) proviso, (i), and the 'trafficking of substances' wording in (g), which is not excerpted). The related section 17-6-15 is on the partial 2026 act list (HB 1131), but 17-6-1 itself was not seen on that list; the list is incomplete. Subsection (a) offenses, (c), (d), (f)(2) through (f)(4), (h) and (j) were read but are not excerpted.",
+  "excerpts": [
+    {
+      "pin": "(a)",
+      "proposition": "Lead-in to the list of offenses bailable only before a superior court judge.",
+      "quote": "The following offenses are bailable only before a judge of the superior court:",
+      "quote_sha256": "7b2795e36998cfbaea27bdd183bd3bc24402b336a3ea2abe219c1a676634a8de"
+    },
+    {
+      "pin": "(b)(1) sentence 1",
+      "proposition": "All offenses not in subsection (a), including local-ordinance violations, are bailable by a court of inquiry.",
+      "quote": "All offenses not included in subsection (a) of this Code section, inclusive of offenses that are violations of local ordinances, are bailable by a court of inquiry.",
+      "quote_sha256": "6059bc1fe41b94b1287cef72f1ffaf6b1902ac369f5d3068b72ae8dd248da62a"
+    },
+    {
+      "pin": "(b)(1) sentence 2",
+      "proposition": "A person charged with a misdemeanor is not refused bail at any stage, subject to subsection (g).",
+      "quote": "Except as provided in subsection (g) of this Code section, at no time, either before a court of inquiry, when indicted or accused, after a motion for new trial is made, or while an appeal is pending, shall any person charged with a misdemeanor be refused bail.",
+      "quote_sha256": "2b6db007d641af2ad364649944a3b992ae68a2a986486b0944ea255a71eff881"
+    },
+    {
+      "pin": "(b)(1) sentence 3",
+      "proposition": "Misdemeanor bail: no excessive bail, and only conditions reasonably necessary to ensure appearance and protect safety.",
+      "quote": "When determining bail for a person charged with a misdemeanor, courts shall not impose excessive bail and shall impose only the conditions reasonably necessary to ensure such person attends court appearances and to protect the safety of any person or the public given the circumstances of the alleged offense and the totality of circumstances.",
+      "quote_sha256": "a8aef5c0fa24ab0365953176cca41a2da0d18a710855dfdb675cb8978979d2ef"
+    },
+    {
+      "pin": "(b)(2) lead-in",
+      "proposition": "Lead-in qualifying (b)(2)(A) and (B): they apply except as otherwise provided in the chapter.",
+      "quote": "Except as otherwise provided in this chapter:",
+      "quote_sha256": "6ea4e61890aba0217171990b61f16daafcf75b2394290cdeae4cf5dff987cc35"
+    },
+    {
+      "pin": "(b)(2)(A)",
+      "proposition": "A person charged under 40-6-391 with an alcohol concentration at the (a)(5) level at arrest may be detained up to six hours after booking before release on bail or recognizance.",
+      "quote": "A person charged with violating Code Section 40-6-391 whose alcohol concentration at the time of arrest, as determined by any method authorized by law, violates that provided in paragraph (5) of subsection (a) of Code Section 40-6-391 may be detained for a period of time up to six hours after booking and prior to being released on bail or on recognizance",
+      "quote_sha256": "0ab680aeeda364200f898f24d3a00262cea3f5199210c3e273af9af1294270de"
+    },
+    {
+      "pin": "(b)(2)(B)",
+      "proposition": "After a warrantless family-violence arrest under 17-4-20, the person is not bail-eligible until taken before a judicial officer under 17-4-21.",
+      "quote": "When an arrest is made by a law enforcement officer without a warrant upon an act of family violence or a violation of a criminal family violence order pursuant to Code Section 17-4-20, the person charged with the offense shall not be eligible for bail prior to the arresting officer or some other law enforcement officer taking the arrested person before a judicial officer pursuant to Code Section 17-4-21.",
+      "quote_sha256": "f5406b8038f8a4a0e64b012300343235beab18781fd211d7fafb2715942ecc88"
+    },
+    {
+      "pin": "(e)(1)",
+      "proposition": "Lead-in to the four findings a court must make to be authorized to release a person on bail ((e)(1)(A) through (D)).",
+      "quote": "A court shall be authorized to release a person on bail if the court finds that the person:",
+      "quote_sha256": "0413a7af8833897d3c8f3bcf59711b53974ad412513cb77617319c25c4209a33"
+    },
+    {
+      "pin": "(e)(1)(A)",
+      "proposition": "Bail finding: no significant risk of flight or failure to appear.",
+      "quote": "Poses no significant risk of fleeing from the jurisdiction of the court or failing to appear in court when required;",
+      "quote_sha256": "59d918e011b1ff1cadd46ef27ef768d291efe17b3373924b314e7a39aca93ec0"
+    },
+    {
+      "pin": "(e)(1)(B)",
+      "proposition": "Bail finding: no significant threat or danger to any person, the community, or property.",
+      "quote": "Poses no significant threat or danger to any person, to the community, or to any property in the community;",
+      "quote_sha256": "ae6bb127565089b2d314b7bfbed4e3ef0f8b59217d630a106a5934ee5b470802"
+    },
+    {
+      "pin": "(e)(1)(C)",
+      "proposition": "Bail finding: no significant risk of committing any felony pending trial.",
+      "quote": "Poses no significant risk of committing any felony pending trial; and",
+      "quote_sha256": "3ca1a0a5427e1739ee0a4afae4f23ebaaf8ccc21eb4a9a09a7fc63ae43f1d937"
+    },
+    {
+      "pin": "(e)(1)(D)",
+      "proposition": "Bail finding: no significant risk of intimidating witnesses or otherwise obstructing justice.",
+      "quote": "Poses no significant risk of intimidating witnesses or otherwise obstructing the administration of justice.",
+      "quote_sha256": "4d53afecae057d74e9a6842d693c93605d510127573b4efac282203e20f1603a"
+    },
+    {
+      "pin": "(e)(2)",
+      "proposition": "In setting bail, the court considers financial resources, income, obligations, the purpose of bail, and other appropriate factors ((e)(2)(A) through (E)).",
+      "quote": "When determining bail, as soon as possible, the court shall consider:",
+      "quote_sha256": "bc959e10840a6ae0869d52f02dc12096f220b64ec736a3e26afeee32db1b1f67"
+    },
+    {
+      "pin": "(f)(1) proviso",
+      "proposition": "No bail schedule, standing order, policy, or ordinance may mandate unsecured judicial release before the accused appears before a judge of a court of inquiry.",
+      "quote": "provided, however, that no bail schedule, local standing order, official policy, or local ordinance shall mandate releasing an accused on unsecured judicial release as defined in Code Section 17-6-12 prior to the accused appearing before a judge of any court of inquiry.",
+      "quote_sha256": "939e1cde5d655753dddfd038ff6c40ad41c29c4a13f18040d98fa7c3ab40e5df"
+    },
+    {
+      "pin": "(f)(5)",
+      "proposition": "For violations of 40-6-393, bail is set by a judge individually, not by schedule.",
+      "quote": "For offenses involving violations of Code Section 40-6-393, bail or other release from custody shall be set by a judge on an individual basis and not a schedule of bails pursuant to this Code section.",
+      "quote_sha256": "c333e292fac52bdf8598f978f7a673dea51d2cbeecc4f201a94b188cd2534b64"
+    },
+    {
+      "pin": "(g) sentence 2",
+      "proposition": "Appeal bond after conviction under 40-6-391 (and certain other offenses) is in the convicting court's discretion.",
+      "quote": "The granting of an appeal bond to a person who has been convicted of any other felony offense or of any misdemeanor offense involving an act of family violence as defined in Code Section 19-13-1, or of any offense delineated as a high and aggravated misdemeanor or of any offense set forth in Code Section 40-6-391, shall be in the discretion of the convicting court.",
+      "quote_sha256": "d0371ff64dcbf313c2cd7cee64ad5ba5a0b66ee0205548f41fde2b91f9e11f6f"
+    },
+    {
+      "pin": "(i)",
+      "proposition": "For this Code section, 'bail' means release by secured means (17-6-4, 17-6-5), professional bondsmen (17-6-50), or sheriff-approved property (definition as amended in 2024).",
+      "quote": "As used in this Code section, the term “bail” shall only include the release of a person by the use of secured means as provided in Code Sections 17-6-4 and 17-6-5, professional bondsmen as provided in Code Section 17-6-50, or property as approved by the sheriff in the county where the offense was committed.",
+      "quote_sha256": "fd0e09026638bfcafc798f3ccda383fcdcb64cce28445056341b0ae80d43a7bb"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "section": "17-7-110",
+  "citation": "O.C.G.A. § 17-7-110",
+  "title_as_reported": "Time for filing pretrial motions",
+  "status": "CONFIRMED-CHECK",
+  "trust_tier": "candidate",
+  "source_tier": "mirror",
+  "source_url": "https://georgiacommons.org/code/17-7-110",
+  "official_page_url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t17-(v15)-2020-pdf.pdf?sfvrsn=8c04ccfe_0#page=565",
+  "source_file": "t17-(v15)-2020-pdf.pdf",
+  "source_edition": "Volume V15, 2020 edition, pages 565 to 566",
+  "mirror_merge_action": "annotated",
+  "mirror_file_sha256_prefix": "0b0d45f9c609",
+  "current_through": "2025 Regular Session",
+  "history_last_act": "Code 1981, § 17-7-110, enacted by Ga. L. 2003, p. 154, § 2",
+  "later_acts": [],
+  "later_acts_check": "partial",
+  "in_force_as_of": null,
+  "retrieved_on": "2026-11-25",
+  "via": "Firecrawl connector (not direct; sandbox network policy blocks Georgia hosts)",
+  "modules": ["pretrial", "suppression"],
+  "revalidate_by": "2027-07-01",
+  "text_scope": "full",
+  "notes": "Mirror-reported provenance, see 40-6-391 notes. The section is a single sentence and is quoted in full. The ledger records the text only: computing the date from an arraignment, and any court-ordered extension, belongs to the deadline skill and to the court's order, not to this row. Whether a given motion (for example a motion to suppress under 17-5-30) is a 'pretrial motion' for this section, and what happens on a late filing, are questions for case law, which is outside the ledger.",
+  "excerpts": [
+    {
+      "pin": "full text",
+      "proposition": "All pretrial motions, including demurrers and special pleas, are due within ten days after the date of arraignment unless the court extends the time.",
+      "quote": "All pretrial motions, including demurrers and special pleas, shall be filed within ten days after the date of arraignment, unless the time for filing is extended by the court.",
+      "quote_sha256": "505cf424218013e62f97e749b1bf9289f3e1ee5cce360eee25811972e3a59c99"
+    }
+  ]
+}
