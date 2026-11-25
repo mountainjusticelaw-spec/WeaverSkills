@@ -1,4 +1,4 @@
-# 0009 — Law-office agents: scope, build order, and which AI platforms may read evidence
+# 0012 — Law-office agents: scope, build order, and which AI platforms may read evidence
 
 - **Status:** accepted
 - **Date:** 2026-11-19
