@@ -40,7 +40,7 @@ One design choice in the exporter is yours to confirm: the approval record must 
 | Check | Result | Label |
 |---|---|---|
 | `python3 scripts/validate.py` on this branch | OK | Verified |
-| `python3 -m unittest discover -s scripts -p "test_*.py"` | 155 tests OK (70 existing, 85 in the exporter's file) | Verified |
+| `python3 -m unittest discover -s scripts -p "test_*.py"` | 160 tests OK (70 existing, 90 in the exporter's file) | Verified |
 | Flat export of the whole catalog to a scratch folder | 38 of 38 exported, matching `catalog.json` | Verified |
 | Imported Python app (`georgia-criminal-defense-elite`) tests, in an isolated venv | 63 passed | Verified |
 | Imported civil strategist structural check | OK: 19 ledger rows, 27 eval cases, 50 deadline cases, 12 source files | Verified |
@@ -141,12 +141,13 @@ Totals: 6 recorded evaluated (not reproduced), 6 Wait, 3 Decide, 23 Usable (38 i
 
 | File | Change |
 |---|---|
-| `scripts/export_skills.py` (new) | Flat export with checks: every catalog entry validated (slug names, path equals `skills/<category>/<name>`), name equals folder and catalog entry, no symlinks, never overwrites. Any output path with a `.claude`, `.agents` or `.codex` component (case-insensitive, symlinks resolved) or under `/etc/codex/skills` is a host folder and needs `--approval-ref decisions/NNNN-topic.md` and `--project`: the record must have a `Status:` line starting with "accepted", name every skill and the project, and be identical on `HEAD` and `origin/main`; only individual `--skill` picks from a clean git checkout are accepted. The marker records version, status, source revision, dirty state, the approval record and its blob id, the project, and a content digest. `--replace` refuses a folder whose marker is missing, forged or for another skill, or whose files changed since export; the swap happens in a working folder beside the output and rolls back on failure |
-| `scripts/test_export_skills.py` (new) | 85 tests, including a synthetic repo, a temporary git repo with an `origin/main` ref for the approval checks, 15 malformed-catalog cases, replace and rollback cases, and the real catalog |
+| `scripts/export_skills.py` (new) | Flat export with checks: every catalog entry validated (slug names, path equals `skills/<category>/<name>`), name equals folder and catalog entry, no symlinks, never overwrites. Any output path with a `.claude`, `.agents`, `.codex` or `.cursor` component (case-insensitive, symlinks resolved) or under `/etc/codex/skills` is a host folder and needs `--approval-ref decisions/NNNN-topic.md` and `--project`: the record must have a `Status:` line starting with "accepted", carry an `Install approval` line whose project equals `--project` and whose list includes every skill, and be identical on `HEAD` and `origin/main`; only individual `--skill` picks from a clean git checkout are accepted. The marker records version, status, source revision, dirty state, the approval record and its blob id, the project, and a content digest. `--replace` refuses a folder whose marker is missing, forged or for another skill, or whose files changed since export; the swap happens in a working folder beside the output and rolls back on failure |
+| `scripts/test_export_skills.py` (new) | 90 tests, including a synthetic repo, a temporary git repo with an `origin/main` ref for the approval checks, 15 malformed-catalog cases, replace and rollback cases, and the real catalog |
 | `.github/workflows/validate.yml` | Flat-export check in the `validate` job; new `imported` job; concurrency group; timeouts on every job |
 | `.github/dependabot.yml` (new) | Monthly updates for Actions and the three `requirements` locations |
 | `.github/pull_request_template.md` (new) | What changed, why, checks run, Tier 2 actions, limitations |
 | `.gitignore` | Test and tool caches |
+| `decisions/_TEMPLATE.md` | One optional `Install approval` line, with instructions: the only line the exporter reads as an install approval |
 | `README.md`, `skills/LOADING.md` | `imported/` and `.github/` in the layout, expanded checks, a "Use skills in a project" section, an export-tool section describing the approval-record install, a note that a manual `cp -R` is the same Tier 2 install without the tool's checks, and `mktemp -d` staging folders instead of fixed `/tmp` paths |
 
 Left alone on purpose, to avoid conflicts with open PRs: `STATUS.md`, `BACKLOG.md`, `catalog.json`, `skills/VERIFICATION.md`, `scripts/validate.py`, `knowledge/README.md` (index row for this audit not added; PR #8's branch edits that file).
@@ -159,8 +160,8 @@ A separate agent session reviewed this PR (review 6052865298, 14 findings). I tr
 | ID | Finding in brief | Disposition |
 |---|---|---|
 | PR33-01 | `main` is not protected, so the owner-only merge rule is policy, not control | Owner action: D2, expanded to a ruleset with the four checks. `protected: false` verified (F7) |
-| PR33-02 | `--approved-install` was a flag anyone could pass; no owner record backed an install | Fixed: `--approval-ref` and `--project`, with a record that is accepted, names every skill and the project, and matches `origin/main`. A release tag was deliberately not required (D11). Limit: the record is checked mechanically; whether it says what the owner decided is still a human read |
-| PR33-03 | Host-folder detection missed other spellings and aliases | Fixed: casefold, `.codex`, plugin paths, resolved symlinks. Limits: real macOS and Windows behavior untested; a user-configured skills folder with another name is not detected |
+| PR33-02 | `--approved-install` was a flag anyone could pass; no owner record backed an install | Fixed: `--approval-ref` and `--project`, with a record that is accepted, carries an `Install approval` line naming the project and every skill, and matches `origin/main`. A release tag was deliberately not required (D11). Limit: the record is checked mechanically; whether it says what the owner decided is still a human read |
+| PR33-03 | Host-folder detection missed other spellings and aliases | Fixed: casefold, `.codex`, `.cursor` (added later, see below), plugin paths, resolved symlinks. Limits: real macOS and Windows behavior untested; a skills folder of a host that is not listed, or one with a user-chosen name, is not detected |
 | PR33-04 | Catalog entries were trusted without validation | Fixed: 15 malformed-entry cases plus a malformed top level, each exits 1 with no traceback |
 | PR33-05 | `--replace` could delete a folder the tool did not write or that someone edited | Fixed: marker and digest checks, folder swap with rollback |
 | PR33-06 | Audit record overstated CI status (line 44) | Fixed in this record |
@@ -176,6 +177,13 @@ A separate agent session reviewed this PR (review 6052865298, 14 findings). I tr
 The independent review's three conditions were: record acceptance of the two partial items (D10, open); correct line 44, F7 and the labels (done here); and nobody uses the old `--approved-install` for a real install until PR33-02, -03 and -14 are fixed. That flag no longer exists. PR33-14 is not satisfied by my own tests, so no real install should happen yet.
 
 One more finding came from the Cursor Bugbot automated review of the follow-up commit, not from the independent review: the change check used by `--replace` hashed `.DS_Store`, `__pycache__` and `*.pyc`, which the copy step never writes, so a Finder or Python run inside an installed skill made an unchanged skill look edited and blocked a refresh. Verified against the code and fixed: the copier and the digest now share one skip rule (`is_junk`), and four tests cover it (two of them fail against the previous exporter). A symbolic link, even inside a skipped folder, still counts as a change. This is a convenience fix in the safe direction; it does not loosen the guard against real edits.
+
+Two more findings came from the Cursor Security Reviewer's automated pass on `6253a49` (review 6053206170, both Medium). Both verified against the code and fixed in the commit after it:
+
+- **`.cursor` was not a host folder.** Cursor's documented skill folders are `.cursor/skills/` (project) and `~/.cursor/skills/` (user) (Source-reported: cursor.com/docs/skills, read 2026-11-25), so an export there skipped the approval record, the one-at-a-time rule and the clean-tree rule. `.cursor` is now in the host list, in every spelling the other hosts have. The list is a denylist of named hosts and cannot be complete; a host that is not listed is still not detected (stated in `skills/LOADING.md`).
+- **Approval matching was a presence check.** A record counted if its Status started with "accepted", each skill slug appeared anywhere in the file, and `--project` appeared anywhere as a substring. An accepted decision that mentions a skill for another purpose (decision 0005 says storage does not authorize installation) could be reused, and a short `--project` such as `office` matched ordinary prose. Now only a line `- **Install approval:** project=NAME; skills=a, b` counts: the project must equal `--project` (case aside), and the skill list must include every skill being installed. Decisions 0005 to 0007 carry no such line, so they do not authorize an install through the tool; a new record would be needed, and `decisions/_TEMPLATE.md` now shows the line. Limit unchanged: the tool cannot tell that the line reflects what the owner decided, because any merged record can carry it. Reading the record and the merge itself remain the control.
+
+Five new tests cover these, and every one of them, plus the extended host-folder cases, fails against the previous exporter (16 failing or erroring cases in 8 test methods when run against it).
 
 ## Proposed BACKLOG entries
 
@@ -203,6 +211,6 @@ Not added to `BACKLOG.md` (conflict risk). IDs are placeholders.
 - Descrybe's statute text is a third-party copy, not the official published code.
 - The branches API shows `main` as `protected: false`. Rulesets, required checks, repository settings, secret scanning, Actions secrets, Dropbox and Supabase state could not be read from this session.
 - The token-shape scan finds credential-shaped strings only; it cannot find client material, and it is not a substitute for the owner's judgment about what the repository holds.
-- The `imported` job failed once on a missing PyYAML install and was fixed in `a24dbad`; run 45557004880 on `9d5016d` passed all four jobs. I had run that check only on a machine with PyYAML installed, which is why local runs missed it. The exporter follow-up has not been seen on GitHub at the time of writing this record.
-- The exporter, its 85 tests and the CI changes are builder-written. The independent review covered the earlier exporter; my fixes to it are not independently reviewed. Nobody should run a real host install until D12 is done.
+- The `imported` job failed once on a missing PyYAML install and was fixed in `a24dbad`; run 45557004880 on `9d5016d` and run 45564131673 on `6253a49` passed all four jobs. I had run that check only on a machine with PyYAML installed, which is why local runs missed it. The commit that adds the `.cursor` host folder and the install-approval line has not been seen on GitHub at the time of writing this record.
+- The exporter, its 90 tests and the CI changes are builder-written. The independent review covered the earlier exporter; my fixes to it are not independently reviewed. Nobody should run a real host install until D12 is done.
 - I have not run the exporter on macOS or Windows, and I do not know whether Claude Code or Codex load hidden folders such as the working folder `.weaverskills-export-*` (they are created beside the output folder, not inside it).

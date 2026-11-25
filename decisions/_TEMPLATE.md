@@ -8,6 +8,7 @@ File as `decisions/NNNN-<short-topic>.md`, numbering sequentially. Do not edit a
 
 "Accepted" requires a cited owner statement (message, PR review, or comment naming the decision). Merging a PR incorporates its files into `main` but is not by itself owner acceptance of the policies in them (decision 0003).
 - **Engagement:** (firm-wide, or engagement name)
+- **Install approval:** (only for a decision that approves installing skills in a consuming project, Tier 2 item 3. Replace this whole line with `project=<project name>; skills=<skill-a>, <skill-b>`, one line per project, exact catalog names. `scripts/export_skills.py` reads only this line to allow a host install; a skill or project named anywhere else in a record is context, not an approval. Delete the line otherwise.)
 
 ## Context
 

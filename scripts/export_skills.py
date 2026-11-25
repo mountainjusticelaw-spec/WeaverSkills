@@ -11,13 +11,17 @@ Rules it enforces:
     `--all`. There is no default selection.
   * Copying is not installing. Writing into a host discovery folder is an install
     into a consuming project, which AUTHORIZATION.md lists as Tier 2. A host folder
-    is any output path with a `.claude`, `.agents` or `.codex` component (compared
-    without regard to case, so it covers `.claude/skills`, `~/.claude/plugins/x/skills`
-    and the like) or Codex's `/etc/codex/skills`. Such an install needs
+    is any output path with a `.claude`, `.agents`, `.codex` or `.cursor` component
+    (compared without regard to case, so it covers `.claude/skills`,
+    `~/.claude/plugins/x/skills`, `.cursor/skills` and the like) or Codex's
+    `/etc/codex/skills`. Such an install needs
     `--approval-ref decisions/NNNN-topic.md` and `--project NAME`: the record must
-    exist, have Status "accepted", name every skill and the project, and be identical
-    on `origin/main` (so the owner's merge, not the installing session, put it there).
-    These are mechanical checks; they do not replace reading the record.
+    exist, have Status "accepted", carry an `- **Install approval:** project=NAME;
+    skills=a, b` line that names the project exactly and lists every skill being
+    installed, and be identical on `origin/main` (so the owner's merge, not the
+    installing session, put it there). Only that line counts: a skill or project
+    mentioned elsewhere in a record is context, not an approval. These are
+    mechanical checks; they do not replace reading the record.
   * A host install takes skills one at a time (`--skill`); `--category` and `--all`
     are for staging folders only. It also needs a git checkout with no uncommitted
     changes to the selected packages, `catalog.json` or the record, so the recorded
@@ -67,14 +71,19 @@ def is_junk(name: str) -> bool:
 
 # Any path with one of these components is treated as a host skills folder, compared without regard to
 # case: Claude Code (`.claude/skills`, user-wide `~/.claude/skills`, plugin skills under `~/.claude/plugins`),
-# the Codex/agents convention (`.agents/skills`, `$HOME/.agents/skills`) and `.codex`. The admin folder
-# below is a fixed absolute path (Codex admin skills). See skills/LOADING.md.
-HOST_PARTS = {".claude", ".agents", ".codex"}
+# the Codex/agents convention (`.agents/skills`, `$HOME/.agents/skills`), `.codex`, and Cursor
+# (`.cursor/skills`, `~/.cursor/skills`; Cursor's documented skill folders). The admin folder
+# below is a fixed absolute path (Codex admin skills). A list of known host names cannot be complete:
+# a host not named here is not detected (see skills/LOADING.md).
+HOST_PARTS = {".claude", ".agents", ".codex", ".cursor"}
 ADMIN_HOST_DIRS = (Path("/etc/codex/skills"),)
 CODE_SUFFIXES = {".py", ".sh", ".js", ".mjs", ".ts"}
 EVALS_PATH = re.compile(r"(?<![\w.-])evals(?:/|[\"'])")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 APPROVAL_REF = re.compile(r"decisions/\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md")
+# The one line of a decision record that the exporter reads as an install approval. The project name
+# ends at the first `;` and the skills are a comma-separated list of exact catalog names.
+INSTALL_APPROVAL = re.compile(r"^- \*\*Install approval:\*\*[ \t]*project=([^;\n]+);[ \t]*skills=(.+)$", re.M)
 APPROVAL_BASE = "origin/main"
 
 
@@ -216,10 +225,24 @@ def require_approval_ref_shape(ref: str) -> None:
         raise ExportError(f"--approval-ref must look like decisions/NNNN-topic.md, not {ref!r}")
 
 
+def approved_installs(text: str) -> list[tuple[str, set[str]]]:
+    """Return the (project, skills) pairs on a record's `Install approval` lines.
+
+    Nothing else in the record counts. A skill or project that is merely mentioned (a storage decision,
+    a history of an earlier install, a template placeholder) is not an approval to install it.
+    """
+    found = []
+    for match in INSTALL_APPROVAL.finditer(text):
+        skills = {part.strip() for part in match.group(2).split(",") if part.strip()}
+        found.append((match.group(1).strip(), skills))
+    return found
+
+
 def check_approval(repo_root: Path, ref: str, names: list[str], project: str) -> str:
     """Check the decision record behind a host install; return its git blob id.
 
-    Mechanical only: the record must exist, be accepted, name each skill and the project, and be
+    Mechanical only: the record must exist, be accepted, carry an `Install approval` line whose project
+    equals `project` (ignoring case, not as a fragment) and whose skills include every name, and be
     identical on `origin/main`. Whether it really records the owner's approval is for a person to read.
     """
     require_approval_ref_shape(ref)
@@ -233,11 +256,25 @@ def check_approval(repo_root: Path, ref: str, names: list[str], project: str) ->
     status = re.search(r"^- \*\*Status:\*\*\s*(.+)$", text, re.M)
     if not status or not status.group(1).strip().lower().startswith("accepted"):
         raise ExportError(f"{ref} is not an accepted decision (its Status line must start with 'accepted')")
+    approvals = approved_installs(text)
+    if not approvals:
+        raise ExportError(
+            f"{ref} has no install approval line. Add '- **Install approval:** project=NAME; skills=a, b' "
+            "(see decisions/_TEMPLATE.md); a skill or project mentioned elsewhere in a record is not an approval"
+        )
+    wanted = project.strip().casefold()
+    approved: set[str] = set()
+    for recorded_project, skills in approvals:
+        if recorded_project.casefold() == wanted:
+            approved |= skills
+    if not approved:
+        raise ExportError(f"{ref} does not name the project {project!r} on an install approval line")
     for name in names:
-        if not re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", text):
-            raise ExportError(f"{ref} does not name skill '{name}', so it cannot be the approval for installing it")
-    if project.casefold() not in text.casefold():
-        raise ExportError(f"{ref} does not name the project {project!r}")
+        if name not in approved:
+            raise ExportError(
+                f"{ref} does not name skill '{name}' on its install approval line for {project!r}, "
+                "so it cannot be the approval for installing it"
+            )
     try:
         here = git(repo_root, "rev-parse", f"HEAD:{ref}").strip()
         there = git(repo_root, "rev-parse", f"{APPROVAL_BASE}:{ref}").strip()
@@ -485,8 +522,8 @@ def build_parser() -> argparse.ArgumentParser:
                         help="refresh folders this tool wrote earlier and that have not been changed since")
     parser.add_argument("--dry-run", action="store_true", help="show what would be exported; write nothing")
     parser.add_argument("--approval-ref", metavar="decisions/NNNN-topic.md",
-                        help="host skills folders only (a Tier 2 install): the accepted decision record that "
-                             "names each skill and the project, identical on origin/main")
+                        help="host skills folders only (a Tier 2 install): the accepted decision record whose "
+                             "'Install approval' line lists each skill and the project, identical on origin/main")
     parser.add_argument("--project", metavar="NAME", help="host skills folders only: the consuming project the record names")
     return parser
 

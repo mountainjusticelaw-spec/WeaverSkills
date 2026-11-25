@@ -329,7 +329,7 @@ class ExportTests(unittest.TestCase):
     # -- install guard ------------------------------------------------------
     def test_host_folder_needs_approval(self):
         for host in (".claude/skills", ".agents/skills", ".Claude/Skills", ".CLAUDE/skills", ".claude/plugins/p/skills",
-                     ".codex/skills", ".agents/anything"):
+                     ".codex/skills", ".agents/anything", ".cursor/skills", ".Cursor/Skills"):
             with self.subTest(host=host):
                 out = Path(self._tmp.name).resolve() / "project" / host
                 with self.assertRaisesRegex(ex.ExportError, "Tier 2"):
@@ -366,14 +366,16 @@ class ExportTests(unittest.TestCase):
 
     def test_documented_host_folders_are_recognized(self):
         # Project folders, the user-wide ~/.claude/skills and $HOME/.agents/skills, plugin skill folders,
-        # other case spellings, and Codex's admin folder (a fixed path), per skills/LOADING.md.
+        # other case spellings, Cursor's project and user-wide folders, and Codex's admin folder (a fixed
+        # path), per skills/LOADING.md.
         for path in ("/home/u/.claude/skills", "/home/u/proj/.agents/skills", "/etc/codex/skills",
                      "/home/u/.Claude/Skills", "/home/u/.claude/plugins/x/skills", "/home/u/.codex/skills",
-                     "/home/u/proj/.AGENTS/skills", "/etc/codex/skills/sub", "/ETC/Codex/Skills"):
+                     "/home/u/proj/.AGENTS/skills", "/etc/codex/skills/sub", "/ETC/Codex/Skills",
+                     "/home/u/.cursor/skills", "/home/u/proj/.cursor/skills", "/home/u/proj/.CURSOR/skills"):
             with self.subTest(path=path):
                 self.assertTrue(ex.is_host_dir(Path(path)))
         for path in ("/home/u/skill-staging", "/home/u/claude-skills", "/home/u/my.claude/skills",
-                     "/home/u/skills", "/etc/codexes/skills"):
+                     "/home/u/skills", "/etc/codexes/skills", "/home/u/cursor/skills", "/home/u/my.cursor/skills"):
             with self.subTest(path=path):
                 self.assertFalse(ex.is_host_dir(Path(path)))
 
@@ -623,9 +625,11 @@ class GitProvenanceTests(unittest.TestCase):
         self.host = base / "project" / ".claude" / "skills"
         self.entries = make_repo(self.repo)
         self.by_name = {e["name"]: e for e in self.entries}
-        record = "# {n} — {t}\n\n- **Status:** {s}\n- **Date:** 2026-11-25\n\nThe owner approved installing {skills} in {project}.\n"
+        record = ("# {n} — {t}\n\n- **Status:** {s}\n- **Date:** 2026-11-25\n"
+                  "- **Install approval:** project={project}; skills={skills}\n\n"
+                  "The owner approved installing {skills} in {project}.\n")
         for number, title, status, skills, project in (
-            ("0001", "install alpha and beta", "accepted", "alpha and beta", self.PROJECT),
+            ("0001", "install alpha and beta", "accepted", "alpha, beta", self.PROJECT),
             ("0002", "proposed install", "proposed", "alpha", self.PROJECT),
             ("0003", "install gamma only", "accepted. Not yet copied", "gamma", self.PROJECT),
             ("0004", "install alpha elsewhere", "accepted", "alpha", "Some Other Project"),
@@ -633,6 +637,13 @@ class GitProvenanceTests(unittest.TestCase):
         ):
             write(self.repo / "decisions" / f"{number}-{title.replace(' ', '-')}.md",
                   record.format(n=number, t=title, s=status, skills=skills, project=project))
+        # Accepted records that mention alpha and the project without approving an install of it.
+        write(self.repo / "decisions" / "0008-storage-only.md",
+              f"# 0008\n\n- **Status:** accepted\n\nStoring alpha for {self.PROJECT} is allowed. "
+              "This does not authorize installing it.\n")
+        write(self.repo / "decisions" / "0009-mentions-alpha-in-prose.md",
+              f"# 0009\n\n- **Status:** accepted\n- **Install approval:** project={self.PROJECT}; skills=beta\n\n"
+              f"Earlier, alpha was installed in {self.PROJECT}.\n")
         run_git(self.repo, "init", "-q")
         run_git(self.repo, "add", "-A")
         run_git(self.repo, "commit", "-q", "-m", "initial")
@@ -766,9 +777,43 @@ class GitProvenanceTests(unittest.TestCase):
             self.install(project="Another Office")
         self.assertFalse(self.host.exists())
 
+    def test_record_without_an_install_approval_line_is_refused(self):
+        # Names alpha and the project in prose, as an unrelated accepted decision might.
+        with self.assertRaisesRegex(ex.ExportError, "has no install approval line"):
+            self.install(approval_ref="decisions/0008-storage-only.md")
+        self.assertFalse(self.host.exists())
+
+    def test_skill_named_only_in_prose_is_not_approved(self):
+        with self.assertRaisesRegex(ex.ExportError, "does not name skill 'alpha' on its install approval line"):
+            self.install(approval_ref="decisions/0009-mentions-alpha-in-prose.md")
+        self.assertFalse(self.host.exists())
+        self.install(("beta",), approval_ref="decisions/0009-mentions-alpha-in-prose.md")  # the line's own skill
+        self.assertTrue((self.host / "beta" / "SKILL.md").is_file())
+
+    def test_project_must_equal_the_recorded_name_not_a_fragment(self):
+        for fragment in ("Test", "Office", "est Off", "e"):
+            with self.subTest(project=fragment):
+                with self.assertRaisesRegex(ex.ExportError, "does not name the project"):
+                    self.install(project=fragment)
+        self.assertFalse(self.host.exists())
+        self.install(project=self.PROJECT.upper())  # only the case may differ
+        self.assertTrue((self.host / "alpha" / "SKILL.md").is_file())
+
+    def test_install_approval_line_is_parsed_exactly(self):
+        text = ("- **Install approval:** project=Office A; skills=x, y\n"
+                "- **Install approval:** project=Office B;skills = z\n"          # `skills =` is not the key
+                "- **Install approval:**project=Office C; skills=q\n"
+                "Install approval: project=Office D; skills=r\n"              # not a list item
+                "- **Install approval:** (project=<name>; skills=<a>, <b>)\n")  # placeholder text
+        self.assertEqual(ex.approved_installs(text), [("Office A", {"x", "y"}), ("Office C", {"q"})])
+
+    def test_decision_template_placeholder_is_not_an_approval(self):
+        template = (REAL_ROOT / "decisions" / "_TEMPLATE.md").read_text(encoding="utf-8")
+        self.assertEqual(ex.approved_installs(template), [])
+
     def test_record_that_is_not_on_main_is_refused(self):
         write(self.repo / "decisions" / "0006-unmerged.md",
-              f"# 0006\n\n- **Status:** accepted\n\nalpha in {self.PROJECT}\n")
+              f"# 0006\n\n- **Status:** accepted\n- **Install approval:** project={self.PROJECT}; skills=alpha\n")
         self.commit_all("record on a working branch only")
         with self.assertRaisesRegex(ex.ExportError, "is not on origin/main"):
             self.install(approval_ref="decisions/0006-unmerged.md")
@@ -808,7 +853,7 @@ class GitProvenanceTests(unittest.TestCase):
 
     def test_every_host_spelling_needs_the_record_even_in_a_git_checkout(self):
         base = Path(self._tmp.name).resolve()
-        for host in (".Claude/Skills", ".claude/plugins/p/skills", ".codex/skills"):
+        for host in (".Claude/Skills", ".claude/plugins/p/skills", ".codex/skills", ".cursor/skills", ".Cursor/Skills"):
             with self.subTest(host=host):
                 with self.assertRaisesRegex(ex.ExportError, "Tier 2"):
                     self.export(base / "project" / host)
