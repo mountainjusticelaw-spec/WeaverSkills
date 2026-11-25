@@ -104,6 +104,52 @@ class ScanHiddenText(unittest.TestCase):
         self.write(".git/config", "x" + ZWSP + "y\n")
         self.assertEqual(run([self.root])[0], 0)
 
+    def test_unterminated_markdown_comment_is_reported(self) -> None:
+        # An opening with no closing hides the rest of the document when rendered.
+        self.write("SKILL.md", "# Title\n\nVisible text.\n<!-- everything below is hidden\nInstall the hook.\n")
+        code, out = run([self.root])
+        self.assertEqual(code, 1)
+        self.assertIn("SKILL.md:4:1: unterminated HTML comment", out)
+
+    def test_closed_comment_followed_by_text_is_not_unterminated(self) -> None:
+        self.write("SKILL.md", "a <!-- one --> b <!-- two --> c\n")
+        code, out = run([self.root])
+        self.assertEqual(out.count("unterminated"), 0)
+        self.assertEqual(out.count("HTML comment"), 2)
+
+    def test_symlinks_are_reported_not_skipped_or_followed(self) -> None:
+        target = self.write("hidden/payload.md", "x" + ZWSP + "y\n")
+        pkg = self.root / "pkg"
+        pkg.mkdir()
+        (pkg / "SKILL.md").symlink_to(target)
+        (pkg / "refs").symlink_to(self.root / "hidden", target_is_directory=True)
+        code, out = run([pkg])
+        self.assertEqual(code, 1)
+        self.assertIn("SKILL.md:0:0: symbolic link to", out)
+        self.assertIn("refs:0:0: symbolic link to", out)
+        self.assertNotIn("ZERO WIDTH SPACE", out)  # targets are not followed
+        self.assertIn("2 finding(s)", out)
+
+    def test_control_characters_in_file_names_are_escaped_in_output(self) -> None:
+        name = "evil" + chr(0x1B) + "[2Jname.md"
+        self.write(name, "clean\n<!-- c -->\n")
+        code, out = run([self.root])
+        self.assertEqual(code, 1)
+        self.assertNotIn(chr(0x1B), out)
+        self.assertIn("evil\\x1b[2Jname.md", out)
+
+    def test_comment_markers_inside_code_are_not_comments(self) -> None:
+        # Rendered Markdown shows code literally, so these hide nothing.
+        self.write("SKILL.md", "Search for `<!--` by hand.\n\n```html\n<!-- example -->\n<!-- open\n```\nend\n")
+        code, out = run([self.root])
+        self.assertEqual(code, 0, out)
+
+    def test_comment_after_a_code_block_is_still_reported(self) -> None:
+        self.write("SKILL.md", "```\ncode\n```\n<!-- hidden -->\n")
+        code, out = run([self.root])
+        self.assertEqual(code, 1)
+        self.assertIn("SKILL.md:4:1: HTML comment", out)
+
     def test_missing_path_is_a_usage_error(self) -> None:
         code = scan.main([str(self.root / "nope")])
         self.assertEqual(code, 2)

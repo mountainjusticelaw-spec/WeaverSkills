@@ -1,8 +1,8 @@
 # Daily review rotation
 
-Order for the daily skill review (scheduled task). Created 2026-11-19 from `catalog.json` on `main` at `f566455`.
+Order for the daily skill review (scheduled task). Created 2026-11-19; rebuilt 2026-11-25 from `catalog.json` after `main` was merged into the review branch, so every catalog entry has a place (Codex review of PR #28). The 2026-11-20 run's three skills are at the end, merged in from PR #31.
 
-**Rule:** skills never reviewed in this rotation come first, ordered by the catalog `updated` date (oldest first), then by lowest status (drafted, retrieved, inspected, adapted, structurally-checked, evaluated, installed), then by catalog order. A reviewed skill moves to the end with its review date. Each run takes the next two or three from the top and records them here. New catalog entries join at their `updated` date. A skill on an open pull request is skipped for that day and stays in place.
+**Rule:** skills never reviewed in this rotation come first, ordered by the catalog `updated` date (oldest first), then by lowest status (drafted, retrieved, inspected, adapted, structurally-checked, evaluated, installed), then by catalog order. A reviewed skill moves to the end with its review date. Each run takes the next two or three from the top and records them here, and first adds any catalog entry missing from this table at its `updated` date. A skill on an open pull request is skipped for that day and stays in place.
 
 | # | Skill | Category | Version at queueing | Status at queueing | Catalog updated | Last reviewed | Review |
 |---|---|---|---|---|---|---|---|
@@ -37,16 +37,12 @@ Order for the daily skill review (scheduled task). Created 2026-11-19 from `cata
 | 29 | ga-personal-injury | legal | 0.1.0 | structurally-checked | 2026-11-19 | — |  |
 | 30 | elite-georgia-civil-litigation-strategist | legal | 0.1.0 | structurally-checked | 2026-11-25 | — |  |
 | 31 | ga-proposed-order-candor-gate | legal | 0.1.0 | structurally-checked | 2026-11-25 | — |  |
-| 32 | opportunity-development | consulting | 0.2.0 | structurally-checked | 2026-10-31 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
-| 33 | research-evidence-assessment | research | 0.1.0 | structurally-checked | 2026-10-31 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
-| 34 | engagement-handoff | operations | 0.2.0 | structurally-checked | 2026-10-31 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
-| 35 | institutional-learning | operations | 0.2.0 | structurally-checked | 2026-10-31 | 2026-11-20 | [2026-11-20](2026-11-20.md) |
-| 36 | skill-discovery-assessment | skill-engineering | 0.1.0 | structurally-checked | 2026-10-31 | 2026-11-20 | [2026-11-20](2026-11-20.md) |
-| 37 | skill-creation-improvement | skill-engineering | 0.1.0 | structurally-checked | 2026-10-31 | 2026-11-20 | [2026-11-20](2026-11-20.md) |
-| 38 | security-audit | security | 0.2.0 | structurally-checked | 2026-10-31 | 2026-11-25 | [2026-11-25](2026-11-25.md) |
-| 39 | accessibility | web | 0.2.0 | structurally-checked | 2026-10-31 | 2026-11-25 | [2026-11-25](2026-11-25.md) |
-| 40 | core-web-vitals | web | 0.1.0 | structurally-checked | 2026-10-31 | 2026-11-25 | [2026-11-25](2026-11-25.md) |
-
-## Not in the catalog yet
-
-Packages on open pull requests (for example the Georgia court-document skills on PR #21) join the rotation when they merge into `main`. The six Georgia legal skills merged through PRs #26 and #29 joined on 2026-11-20 at their catalog `updated` dates. `skill-library`, `elite-georgia-civil-litigation-strategist`, and `ga-proposed-order-candor-gate` joined on 2026-11-25, when `main` was merged into this branch.
+| 32 | opportunity-development | consulting | 0.3.0 | structurally-checked | 2026-11-19 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
+| 33 | research-evidence-assessment | research | 0.2.0 | structurally-checked | 2026-11-19 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
+| 34 | engagement-handoff | operations | 0.3.0 | structurally-checked | 2026-11-19 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
+| 35 | institutional-learning | operations | 0.3.0 | structurally-checked | 2026-11-20 | 2026-11-20 | [2026-11-20](2026-11-20.md) |
+| 36 | skill-discovery-assessment | skill-engineering | 0.2.0 | structurally-checked | 2026-11-20 | 2026-11-20 | [2026-11-20](2026-11-20.md) |
+| 37 | skill-creation-improvement | skill-engineering | 0.2.0 | structurally-checked | 2026-11-20 | 2026-11-20 | [2026-11-20](2026-11-20.md) |
+| 38 | security-audit | security | 0.3.0 | structurally-checked | 2026-11-25 | 2026-11-25 | [2026-11-25](2026-11-25.md) |
+| 39 | accessibility | web | 0.3.0 | structurally-checked | 2026-11-25 | 2026-11-25 | [2026-11-25](2026-11-25.md) |
+| 40 | core-web-vitals | web | 0.2.0 | structurally-checked | 2026-11-25 | 2026-11-25 | [2026-11-25](2026-11-25.md) |
