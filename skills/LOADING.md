@@ -47,18 +47,31 @@ mkdir -p .agents/skills && cp -R "$WS/skills/$S" ".agents/skills/$N"
 
 Always install **flat** (`<skills-dir>/<skill-name>/`). Do not point a host at this repository's `skills/` folder or copy the category layer.
 
-### Stage with the export tool
+This manual copy is the same Tier 2 install as the export tool's approved path below, without the tool's checks. If you use it, do those checks by hand: a clean checkout at the approved tag, the `SKILL.md` name equal to the folder name, no symbolic links in the package, no `evals/` folder or caches copied, nothing overwritten, and the owner's approval recorded in `decisions/` and merged to `main`. The export tool is the supported route because it enforces them.
 
-`scripts/export_skills.py` makes the same flat copy with checks (the `SKILL.md` name equals the folder and catalog name, no symbolic links, nothing overwritten). It needs only Python 3.10+.
+### Export with the tool (staging, or an approved install)
+
+`scripts/export_skills.py` makes the same flat copy with checks (the catalog is validated, the `SKILL.md` name equals the folder and catalog name, no symbolic links, nothing overwritten). It needs only Python 3.10+.
 
 ```bash
 python3 "$WS/scripts/export_skills.py" --list
-python3 "$WS/scripts/export_skills.py" --out /tmp/skill-staging --skill systematic-debugging --skill test-driven-development
+STAGE=$(mktemp -d)   # a private folder; avoid shared, predictable paths under /tmp
+python3 "$WS/scripts/export_skills.py" --out "$STAGE/skills" --skill systematic-debugging --skill test-driven-development
 ```
 
-Each skill lands at `<out>/<name>/` without its `evals/` folder (add `--include-evals`), with a `.weaverskills-export.json` marker recording the version, status, source revision, and whether the selected packages or `catalog.json` had uncommitted changes (`source_tree_dirty`; `null` when the checkout is not a git repository). `--replace` refreshes only folders carrying that marker. The tool warns when a selected skill lists a sibling skill it depends on that was not selected. It also warns when code outside `evals/` refers to it: today that is the tests of `evidence-ingest` and `evidence-ingest-legal`, which load fixtures from `evals/fixtures`, so they cannot run in a copy made without `--include-evals` (the skills' own scripts do not use `evals/`, and the pointers to `evals/results.md` in their documents resolve only in this repository, where the evaluation evidence stays authoritative).
+Each skill lands at `<out>/<name>/` without its `evals/` folder (add `--include-evals`), with a `.weaverskills-export.json` marker recording the version, status, source revision, whether the selected packages or `catalog.json` had uncommitted changes (`source_tree_dirty`; `null` when the checkout is not a git repository), and a content digest. The copy is built in a working folder beside `<out>`, not inside it, so a host never sees half a skill. The tool warns when a selected skill lists a sibling skill it depends on that was not selected. It also warns when code outside `evals/` refers to it: today that is the tests of `evidence-ingest` and `evidence-ingest-legal`, which load fixtures from `evals/fixtures`, so they cannot run in a copy made without `--include-evals` (the skills' own scripts do not use `evals/`, and the pointers to `evals/results.md` in their documents resolve only in this repository, where the evaluation evidence stays authoritative).
 
-The tool refuses a host skills folder (`.claude/skills`, `.agents/skills`, including the user-wide `~/.claude/skills` and `$HOME/.agents/skills`, and Codex's `/etc/codex/skills`) unless `--approved-install` is passed, because copying there is the Tier 2 install described above. Even then it accepts only `--skill` selections, not `--category` or `--all`, so an install stays selective, and it stops if the selected packages or `catalog.json` have uncommitted changes, so the recorded revision describes what was installed. Staging is not installing and does not change a catalog `status`.
+`--replace` refreshes only a folder this tool wrote for that skill and that has not been changed since: a folder whose files no longer match the marker's digest, or whose marker is missing, forged or from an older version of the tool, is left alone (delete it yourself if you want it replaced). A refresh moves the old folder aside, swaps the new one in, and puts the old one back if the swap fails.
+
+**Host folders need an approval record.** The tool treats any output path with a `.claude`, `.agents` or `.codex` component (compared without regard to case: `.claude/skills`, `~/.claude/skills`, `~/.claude/plugins/<name>/skills`, `$HOME/.agents/skills`) and Codex's `/etc/codex/skills` as a host folder, because copying there is the Tier 2 install described above. It refuses unless it is given the owner's decision:
+
+```bash
+# in the consuming project's root, after the decision record is merged to main and fetched
+python3 "$WS/scripts/export_skills.py" --out .claude/skills --skill systematic-debugging \
+  --approval-ref decisions/NNNN-topic.md --project "<project name as the record writes it>"
+```
+
+The record must exist, have a `Status:` line that starts with `accepted`, name every skill being installed and the project, and be identical on `origin/main`, so that the owner's merge of the record, not the installing session, is what makes it count. These are mechanical checks. They do not show that the record says what the owner decided, so read it before running the command. A host install also takes only `--skill` selections, never `--category` or `--all`, needs a git checkout in which the selected packages, `catalog.json` and the record have no uncommitted changes (so the recorded revision describes what was installed), and writes the approval record, its blob id and the project into each marker. Staging is not installing and does not change a catalog `status`.
 
 ### Dependencies
 

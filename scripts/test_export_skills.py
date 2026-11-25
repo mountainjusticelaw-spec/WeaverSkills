@@ -77,7 +77,8 @@ class ExportTests(unittest.TestCase):
         self.assertTrue((target / "scripts" / "run.py").is_file())
         self.assertFalse((target / "evals").exists())
         self.assertFalse((target / "scripts" / "__pycache__").exists())
-        self.assertFalse(any(self.out.glob(".*.exporting")), "staging folder must not be left behind")
+        self.assertEqual([p.name for p in self.out.iterdir()], ["alpha"], "nothing else may sit in the output folder")
+        self.assertFalse(list(self.out.parent.glob(".weaverskills-export-*")), "working folder must not be left behind")
 
     def test_marker_records_what_was_exported(self):
         self.run_export(["alpha"])
@@ -87,6 +88,23 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(marker["status"], "structurally-checked")
         self.assertFalse(marker["evals_included"])
         self.assertIn("source_tree_dirty", marker)
+        self.assertEqual(marker["content_sha256"], ex.tree_digest(self.out / "alpha"))
+        self.assertIsNone(marker["approval_ref"])
+        self.assertIsNone(marker["project"])
+
+    def test_working_copy_is_outside_the_output_folder(self):
+        # A host must never see half a skill, so the copy is built beside the output folder, not in it.
+        seen = []
+        real = shutil.copytree
+
+        def spy(src, dst, *args, **kwargs):
+            seen.append(Path(dst))
+            return real(src, dst, *args, **kwargs)
+
+        with mock.patch.object(ex.shutil, "copytree", spy):
+            self.run_export(["alpha"])
+        self.assertTrue(seen, "copytree was not called")
+        self.assertNotIn(self.out, seen[0].parents)  # seen[0] is the top-level copy; later calls are its subfolders
 
     def test_marker_without_git_says_unknown(self):
         # A checkout that is not a git repository must not claim a revision or a clean tree.
@@ -152,12 +170,106 @@ class ExportTests(unittest.TestCase):
             self.run_export(["alpha", "beta"])
         self.assertFalse((self.out / "alpha").exists())
 
-    def test_replace_refreshes_our_own_export(self):
+    def test_replace_refreshes_our_own_unchanged_export(self):
         self.run_export(["alpha"])
-        write(self.out / "alpha" / "stale.txt")
+        before = json.loads((self.out / "alpha" / ex.MARKER).read_text(encoding="utf-8"))
+        source = self.repo / "skills" / "legal" / "alpha"
+        write(source / "references" / "notes.md", "new text\n")
+        (source / "scripts" / "run.py").unlink()
         self.run_export(["alpha"], replace=True)
-        self.assertFalse((self.out / "alpha" / "stale.txt").exists())
+        self.assertEqual((self.out / "alpha" / "references" / "notes.md").read_text(encoding="utf-8"), "new text\n")
+        self.assertFalse((self.out / "alpha" / "scripts" / "run.py").exists())
+        after = json.loads((self.out / "alpha" / ex.MARKER).read_text(encoding="utf-8"))
+        self.assertNotEqual(before["content_sha256"], after["content_sha256"])
+        self.assertEqual(after["content_sha256"], ex.tree_digest(self.out / "alpha"))
+        self.assertEqual([p.name for p in self.out.iterdir()], ["alpha"])
+        self.assertFalse(list(self.out.parent.glob(".weaverskills-export-*")))
+
+    def test_replace_refuses_a_folder_changed_since_export(self):
+        self.run_export(["alpha"])
+        for label, change in (
+            ("added file", lambda: write(self.out / "alpha" / "mine.txt", "mine\n")),
+            ("edited file", lambda: write(self.out / "alpha" / "references" / "notes.md", "edited by hand\n")),
+            ("deleted file", lambda: (self.out / "alpha" / "scripts" / "run.py").unlink()),
+            ("added folder", lambda: (self.out / "alpha" / "empty").mkdir()),
+        ):
+            with self.subTest(change=label):
+                change()
+                with self.assertRaisesRegex(ex.ExportError, "has changed since it was exported"):
+                    self.run_export(["alpha"], replace=True)
+                self.assertTrue((self.out / "alpha" / "SKILL.md").is_file())
+                # Put the folder back so the next change is judged against the original export.
+                shutil.rmtree(self.out / "alpha")
+                self.run_export(["alpha"])
+
+    def test_replace_refuses_a_forged_or_foreign_marker(self):
+        write(self.out / "alpha" / "SKILL.md", "precious\n")
+        write(self.out / "alpha" / ex.MARKER, "{}\n")
+        write(self.out / "beta" / "SKILL.md", "precious\n")
+        write(self.out / "beta" / ex.MARKER, "not json\n")
+        write(self.out / "gamma" / "SKILL.md", "precious\n")
+        write(self.out / "gamma" / ex.MARKER, json.dumps({"tool": ex.TOOL, "skill": "alpha", "content_sha256": "0" * 64}))
+        for name in ("alpha", "beta", "gamma"):
+            with self.subTest(skill=name):
+                with self.assertRaisesRegex(ex.ExportError, "did not write for"):
+                    self.run_export([name], replace=True)
+                self.assertEqual((self.out / name / "SKILL.md").read_text(encoding="utf-8"), "precious\n")
+
+    def test_replace_refuses_an_export_from_an_older_tool(self):
+        self.run_export(["alpha"])
+        marker_path = self.out / "alpha" / ex.MARKER
+        marker = json.loads(marker_path.read_text(encoding="utf-8"))
+        del marker["content_sha256"]
+        marker_path.write_text(json.dumps(marker), encoding="utf-8")
+        with self.assertRaisesRegex(ex.ExportError, "older version"):
+            self.run_export(["alpha"], replace=True)
+
+    def test_dry_run_replace_checks_for_changes_too(self):
+        self.run_export(["alpha"])
+        write(self.out / "alpha" / "mine.txt")
+        with self.assertRaisesRegex(ex.ExportError, "has changed since it was exported"):
+            self.run_export(["alpha"], replace=True, dry_run=True)
+
+    def test_failed_swap_restores_the_previous_copy(self):
+        self.run_export(["alpha"])
+        old_digest = ex.tree_digest(self.out / "alpha")
+        write(self.repo / "skills" / "legal" / "alpha" / "references" / "notes.md", "new text\n")
+        real_rename = Path.rename
+
+        def flaky(path, destination):
+            if path.parent.name.startswith(".weaverskills-export-") and path.name == "alpha":
+                raise OSError("disk full")
+            return real_rename(path, destination)
+
+        with mock.patch.object(Path, "rename", flaky):
+            with self.assertRaisesRegex(ex.ExportError, "Any previous copy was left in place"):
+                self.run_export(["alpha"], replace=True)
+        self.assertEqual(ex.tree_digest(self.out / "alpha"), old_digest)
         self.assertTrue((self.out / "alpha" / ex.MARKER).is_file())
+        self.assertEqual([p.name for p in self.out.iterdir()], ["alpha"])
+        self.assertFalse(list(self.out.parent.glob(".weaverskills-export-*")))
+
+    def test_failed_copy_leaves_previous_copy_and_no_debris(self):
+        self.run_export(["alpha"])
+        old_digest = ex.tree_digest(self.out / "alpha")
+        with mock.patch.object(ex.shutil, "copytree", side_effect=OSError("no space left")):
+            with self.assertRaisesRegex(ex.ExportError, "could not export alpha"):
+                self.run_export(["alpha"], replace=True)
+        self.assertEqual(ex.tree_digest(self.out / "alpha"), old_digest)
+        self.assertFalse(list(self.out.parent.glob(".weaverskills-export-*")))
+
+    def test_symlinked_target_is_refused(self):
+        elsewhere = self.out.parent / "elsewhere"
+        elsewhere.mkdir()
+        self.out.mkdir()
+        try:
+            os.symlink(elsewhere, self.out / "alpha")
+        except (OSError, NotImplementedError):
+            self.skipTest("symbolic links not available")
+        for replace in (False, True):
+            with self.assertRaisesRegex(ex.ExportError, "symbolic link"):
+                self.run_export(["alpha"], replace=replace)
+        self.assertEqual(list(elsewhere.iterdir()), [])
 
     def test_second_export_without_replace_fails(self):
         self.run_export(["alpha"])
@@ -166,24 +278,68 @@ class ExportTests(unittest.TestCase):
 
     # -- install guard ------------------------------------------------------
     def test_host_folder_needs_approval(self):
-        for host in (".claude", ".agents"):
-            out = Path(self._tmp.name).resolve() / "project" / host / "skills"
-            with self.assertRaisesRegex(ex.ExportError, "Tier 2"):
-                ex.export(self.repo, out, [self.by_name["alpha"]])
-            self.assertFalse(out.exists())
+        for host in (".claude/skills", ".agents/skills", ".Claude/Skills", ".CLAUDE/skills", ".claude/plugins/p/skills",
+                     ".codex/skills", ".agents/anything"):
+            with self.subTest(host=host):
+                out = Path(self._tmp.name).resolve() / "project" / host
+                with self.assertRaisesRegex(ex.ExportError, "Tier 2"):
+                    ex.export(self.repo, out, [self.by_name["alpha"]])
+                self.assertFalse(out.exists())
 
-    def test_host_folder_allowed_when_approved(self):
+    def test_host_folder_needs_both_the_record_and_the_project(self):
         out = Path(self._tmp.name).resolve() / "project" / ".claude" / "skills"
-        ex.export(self.repo, out, [self.by_name["alpha"]], approved_install=True)
-        self.assertTrue((out / "alpha" / "SKILL.md").is_file())
+        for kwargs in ({"approval_ref": "decisions/0001-x.md"}, {"project": "office"}):
+            with self.subTest(kwargs=kwargs):
+                with self.assertRaisesRegex(ex.ExportError, "Tier 2"):
+                    ex.export(self.repo, out, [self.by_name["alpha"]], **kwargs)
+                self.assertFalse(out.exists())
+
+    def test_bulk_selection_into_host_folder_refused_by_export_itself(self):
+        out = Path(self._tmp.name).resolve() / "project" / ".claude" / "skills"
+        with self.assertRaisesRegex(ex.ExportError, "one at a time"):
+            ex.export(self.repo, out, list(self.entries), bulk=True,
+                      approval_ref="decisions/0001-x.md", project="office")
+        self.assertFalse(out.exists())
+
+    def test_approval_flags_are_for_host_folders_only(self):
+        with self.assertRaisesRegex(ex.ExportError, "apply only when --out is a host skills folder"):
+            self.run_export(["alpha"], approval_ref="decisions/0001-x.md", project="office")
+        self.assertFalse(self.out.exists())
+
+    def test_host_install_needs_a_git_checkout(self):
+        out = Path(self._tmp.name).resolve() / "project" / ".claude" / "skills"
+        with mock.patch.dict(os.environ, {"GIT_CEILING_DIRECTORIES": str(self.out.parent)}):
+            with self.assertRaisesRegex(ex.ExportError, "cannot read the source checkout's git state"):
+                ex.export(self.repo, out, [self.by_name["alpha"]],
+                          approval_ref="decisions/0001-x.md", project="office")
+        self.assertFalse(out.exists())
 
     def test_documented_host_folders_are_recognized(self):
-        # Project folders, the user-wide ~/.claude/skills and $HOME/.agents/skills (all matched by
-        # their last two parts), and Codex's admin folder (a fixed path), per skills/LOADING.md.
-        for path in ("/home/u/.claude/skills", "/home/u/proj/.agents/skills", "/etc/codex/skills"):
+        # Project folders, the user-wide ~/.claude/skills and $HOME/.agents/skills, plugin skill folders,
+        # other case spellings, and Codex's admin folder (a fixed path), per skills/LOADING.md.
+        for path in ("/home/u/.claude/skills", "/home/u/proj/.agents/skills", "/etc/codex/skills",
+                     "/home/u/.Claude/Skills", "/home/u/.claude/plugins/x/skills", "/home/u/.codex/skills",
+                     "/home/u/proj/.AGENTS/skills", "/etc/codex/skills/sub", "/ETC/Codex/Skills"):
             with self.subTest(path=path):
                 self.assertTrue(ex.is_host_dir(Path(path)))
-        self.assertFalse(ex.is_host_dir(Path("/home/u/skill-staging")))
+        for path in ("/home/u/skill-staging", "/home/u/claude-skills", "/home/u/my.claude/skills",
+                     "/home/u/skills", "/etc/codexes/skills"):
+            with self.subTest(path=path):
+                self.assertFalse(ex.is_host_dir(Path(path)))
+
+    def test_symlink_to_a_host_folder_is_still_a_host_folder(self):
+        base = Path(self._tmp.name).resolve()
+        real = base / "project" / ".claude" / "skills"
+        real.mkdir(parents=True)
+        link = base / "innocent-name"
+        try:
+            os.symlink(real, link)
+        except (OSError, NotImplementedError):
+            self.skipTest("symbolic links not available")
+        self.assertTrue(ex.is_host_dir(link))
+        with self.assertRaisesRegex(ex.ExportError, "Tier 2"):
+            ex.export(self.repo, link, [self.by_name["alpha"]])
+        self.assertEqual(list(real.iterdir()), [])
 
     def test_codex_admin_folder_needs_approval(self):
         # dry_run so that a regression of the guard cannot write into /etc.
@@ -252,6 +408,84 @@ class ExportTests(unittest.TestCase):
         with self.assertRaisesRegex(ex.ExportError, "differs from the catalog name"):
             ex.export(self.repo, self.out, [bad])
 
+    def test_non_utf8_skill_md_is_an_export_error_not_a_traceback(self):
+        (self.repo / "skills" / "legal" / "alpha" / "SKILL.md").write_bytes(b"---\nname: alpha\n---\n\xff\xfe\x80")
+        with self.assertRaisesRegex(ex.ExportError, "cannot read .* as UTF-8"):
+            self.run_export(["alpha"])
+
+    def test_package_folder_that_is_a_symlink_is_refused(self):
+        outside = self.repo.parent / "outside"
+        write(outside / "SKILL.md", "---\nname: alpha\n---\n")
+        package = self.repo / "skills" / "legal" / "alpha"
+        shutil.rmtree(package)
+        try:
+            os.symlink(outside, package)
+        except (OSError, NotImplementedError):
+            self.skipTest("symbolic links not available")
+        with self.assertRaisesRegex(ex.ExportError, "symbolic link"):
+            self.run_export(["alpha"])
+
+    # -- a malformed catalog stops with a message, never a traceback ----------
+    def write_catalog(self, skills) -> None:
+        write(self.repo / "catalog.json", json.dumps({"catalog_version": 1, "skills": skills}))
+
+    def test_malformed_catalog_entries_are_refused_with_a_message(self):
+        good = dict(self.by_name["alpha"])
+        no_path = {k: v for k, v in good.items() if k != "path"}
+        cases = {
+            "missing path": ([no_path], "needs a non-empty text value for 'path'"),
+            "missing name": ([{k: v for k, v in good.items() if k != "name"}], "needs a non-empty text value for 'name'"),
+            "non-text name": ([dict(good, name=7)], "needs a non-empty text value for 'name'"),
+            "entry is a string": (["alpha"], "is not an object"),
+            "entry is null": ([None], "is not an object"),
+            "name not a slug": ([dict(good, name="Alpha Beta", path="skills/legal/Alpha Beta")], "not a lowercase hyphenated slug"),
+            "category not a slug": ([dict(good, category="Legal")], "not a lowercase hyphenated slug"),
+            "absolute path": ([dict(good, path="/etc/alpha")], "path must be"),
+            "parent traversal": ([dict(good, path="skills/../../alpha")], "path must be"),
+            "path in another category": ([dict(good, path="skills/web/alpha")], "path must be"),
+            "folder differs from name": ([dict(good, path="skills/legal/beta")], "differs from the catalog name"),
+            "version is a number": ([dict(good, version=1)], "'version' must be text"),
+            "dependencies is a list": ([dict(good, dependencies=["beta"])], "'dependencies' must be an object"),
+            "dependency skills is text": ([dict(good, dependencies={"skills": "beta"})], "dependencies.skills must be a list"),
+            "dependency skill not text": ([dict(good, dependencies={"skills": [3]})], "dependencies.skills must be a list"),
+        }
+        for label, (skills, expected) in cases.items():
+            with self.subTest(case=label):
+                self.write_catalog(skills)
+                for argv in (["--list"], ["--out", str(self.out), "--skill", "alpha"]):
+                    code, _, err = self.cli(*argv)
+                    self.assertEqual(code, 1, err)
+                    self.assertIn("error:", err)
+                    self.assertIn(expected, err)
+                    self.assertNotIn("Traceback", err)
+                self.assertFalse(self.out.exists())
+
+    def test_malformed_catalog_top_level_is_refused(self):
+        for label, text in (("list", "[]"), ("no skills key", "{}"), ("skills is an object", '{"skills": {}}'),
+                            ("not json", "{"), ("not utf-8", None)):
+            with self.subTest(case=label):
+                path = self.repo / "catalog.json"
+                if text is None:
+                    path.write_bytes(b"\xff\xfe\x00")
+                else:
+                    path.write_text(text, encoding="utf-8")
+                code, _, err = self.cli("--list")
+                self.assertEqual(code, 1, err)
+                self.assertIn("error:", err)
+                self.assertNotIn("Traceback", err)
+
+    def test_cli_non_utf8_skill_md_exits_1(self):
+        (self.repo / "skills" / "legal" / "alpha" / "SKILL.md").write_bytes(b"\xff\xfe\x80")
+        code, _, err = self.cli("--out", str(self.out), "--skill", "alpha")
+        self.assertEqual(code, 1)
+        self.assertIn("cannot read", err)
+        self.assertNotIn("Traceback", err)
+
+    def test_catalog_with_null_dependencies_is_fine(self):
+        self.write_catalog([dict(self.by_name["alpha"], dependencies=None)])
+        code, _, err = self.cli("--out", str(self.out), "--skill", "alpha")
+        self.assertEqual(code, 0, err)
+
     # -- command line -------------------------------------------------------
     def cli(self, *args):
         out, err = io.StringIO(), io.StringIO()
@@ -281,22 +515,31 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("unknown skill", err)
 
-    def test_cli_bulk_selection_into_host_folder_refused_even_when_approved(self):
+    def test_cli_bulk_selection_into_host_folder_refused_even_with_a_record(self):
         host = Path(self._tmp.name).resolve() / "project" / ".claude" / "skills"
         for selection in (["--category", "legal"], ["--all"]):
-            for approval in ([], ["--approved-install"]):
+            for approval in ([], ["--approval-ref", "decisions/0001-x.md", "--project", "office"]):
                 with self.subTest(selection=selection, approval=approval):
                     code, _, err = self.cli("--out", str(host), *selection, *approval)
                     self.assertEqual(code, 1)
                     self.assertIn("one at a time", err)
                     self.assertFalse(host.exists())
 
-    def test_cli_individual_install_into_host_folder_when_approved(self):
+    def test_cli_host_install_without_a_record_exits_1(self):
         host = Path(self._tmp.name).resolve() / "project" / ".agents" / "skills"
-        code, _, err = self.cli("--out", str(host), "--skill", "alpha", "--skill", "beta", "--approved-install")
-        self.assertEqual(code, 0, err)
-        self.assertTrue((host / "alpha" / "SKILL.md").is_file())
-        self.assertTrue((host / "beta" / "SKILL.md").is_file())
+        for flags in ([], ["--approval-ref", "decisions/0001-x.md"], ["--project", "office"]):
+            with self.subTest(flags=flags):
+                code, _, err = self.cli("--out", str(host), "--skill", "alpha", *flags)
+                self.assertEqual(code, 1)
+                self.assertIn("Tier 2", err)
+                self.assertNotIn("Traceback", err)
+                self.assertFalse(host.exists())
+
+    def test_cli_old_approved_install_flag_is_gone(self):
+        host = Path(self._tmp.name).resolve() / "project" / ".agents" / "skills"
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            ex.main(["--repo-root", str(self.repo), "--out", str(host), "--skill", "alpha", "--approved-install"])
+        self.assertFalse(host.exists())
 
     def test_cli_bulk_selection_is_fine_for_staging(self):
         code, _, err = self.cli("--out", str(self.out), "--all")
@@ -318,6 +561,9 @@ def run_git(root: Path, *args: str) -> str:
 class GitProvenanceTests(unittest.TestCase):
     """The marker records the source revision and whether the tree matched it."""
 
+    PROJECT = "Test Office"
+    APPROVAL = "decisions/0001-install-alpha-and-beta.md"
+
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
@@ -327,17 +573,45 @@ class GitProvenanceTests(unittest.TestCase):
         self.host = base / "project" / ".claude" / "skills"
         self.entries = make_repo(self.repo)
         self.by_name = {e["name"]: e for e in self.entries}
+        record = "# {n} — {t}\n\n- **Status:** {s}\n- **Date:** 2026-11-25\n\nThe owner approved installing {skills} in {project}.\n"
+        for number, title, status, skills, project in (
+            ("0001", "install alpha and beta", "accepted", "alpha and beta", self.PROJECT),
+            ("0002", "proposed install", "proposed", "alpha", self.PROJECT),
+            ("0003", "install gamma only", "accepted. Not yet copied", "gamma", self.PROJECT),
+            ("0004", "install alpha elsewhere", "accepted", "alpha", "Some Other Project"),
+            ("0005", "install alphabet", "accepted", "alphabet-soup", self.PROJECT),
+        ):
+            write(self.repo / "decisions" / f"{number}-{title.replace(' ', '-')}.md",
+                  record.format(n=number, t=title, s=status, skills=skills, project=project))
         run_git(self.repo, "init", "-q")
         run_git(self.repo, "add", "-A")
         run_git(self.repo, "commit", "-q", "-m", "initial")
         self.head = run_git(self.repo, "rev-parse", "HEAD")
+        # What the merged `main` looks like to this checkout.
+        run_git(self.repo, "update-ref", "refs/remotes/origin/main", self.head)
 
     def export(self, out: Path, names=("alpha",), **kwargs):
         with contextlib.redirect_stderr(io.StringIO()):
-            ex.export(self.repo, out, [self.by_name[n] for n in names], **kwargs)
+            return ex.export(self.repo, out, [self.by_name[n] for n in names], **kwargs)
+
+    def install(self, names=("alpha",), **kwargs):
+        kwargs.setdefault("approval_ref", self.APPROVAL)
+        kwargs.setdefault("project", self.PROJECT)
+        return self.export(self.host, names, **kwargs)
 
     def marker(self, name="alpha") -> dict:
         return json.loads((self.out / name / ex.MARKER).read_text(encoding="utf-8"))
+
+    def commit_all(self, message="change") -> str:
+        run_git(self.repo, "add", "-A")
+        run_git(self.repo, "commit", "-q", "-m", message)
+        return run_git(self.repo, "rev-parse", "HEAD")
+
+    def cli(self, *args):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = ex.main(["--repo-root", str(self.repo), *args])
+        return code, out.getvalue(), err.getvalue()
 
     def test_clean_tree_records_revision_and_clean(self):
         self.export(self.out)
@@ -369,19 +643,142 @@ class GitProvenanceTests(unittest.TestCase):
     def test_dirty_source_cannot_be_installed(self):
         write(self.repo / "skills" / "legal" / "alpha" / "references" / "notes.md", "edited\n")
         with self.assertRaisesRegex(ex.ExportError, "uncommitted changes"):
-            self.export(self.host, approved_install=True)
+            self.install()
         self.assertFalse(self.host.exists())
 
-    def test_clean_source_can_be_installed(self):
-        self.export(self.host, approved_install=True)
+    def test_clean_source_with_a_merged_record_can_be_installed(self):
+        self.install()
         marker = json.loads((self.host / "alpha" / ex.MARKER).read_text(encoding="utf-8"))
         self.assertEqual(marker["source_repo_revision"], self.head)
         self.assertIs(marker["source_tree_dirty"], False)
+        self.assertEqual(marker["approval_ref"], self.APPROVAL)
+        self.assertEqual(marker["project"], self.PROJECT)
+        self.assertEqual(marker["approval_record_blob"], run_git(self.repo, "rev-parse", f"HEAD:{self.APPROVAL}"))
+        self.assertTrue((self.host / "alpha" / "SKILL.md").is_file())
+        self.assertEqual([p.name for p in self.host.iterdir()], ["alpha"], "the host folder holds only the skill")
+
+    def test_two_skills_named_in_the_record_can_be_installed_one_by_one(self):
+        code, out, err = self.cli("--out", str(self.host), "--skill", "alpha", "--skill", "beta",
+                                  "--approval-ref", self.APPROVAL, "--project", self.PROJECT)
+        self.assertEqual(code, 0, err)
+        self.assertTrue((self.host / "alpha" / "SKILL.md").is_file())
+        self.assertTrue((self.host / "beta" / "SKILL.md").is_file())
 
     def test_dry_run_install_also_refuses_a_dirty_source(self):
         write(self.repo / "skills" / "legal" / "alpha" / "references" / "notes.md", "edited\n")
         with self.assertRaisesRegex(ex.ExportError, "uncommitted changes"):
-            self.export(self.host, approved_install=True, dry_run=True)
+            self.install(dry_run=True)
+
+    def test_install_without_a_record_is_refused(self):
+        with self.assertRaisesRegex(ex.ExportError, "Tier 2"):
+            self.export(self.host)
+        with self.assertRaisesRegex(ex.ExportError, "Tier 2"):
+            self.export(self.host, project=self.PROJECT)
+        self.assertFalse(self.host.exists())
+
+    def test_install_with_a_record_that_does_not_exist_is_refused(self):
+        with self.assertRaisesRegex(ex.ExportError, "does not exist"):
+            self.install(approval_ref="decisions/0099-nothing-here.md")
+        self.assertFalse(self.host.exists())
+
+    def test_install_with_a_malformed_record_path_is_refused(self):
+        for ref in ("../README.md", "README.md", "decisions/_TEMPLATE.md", "decisions/x.md",
+                    "/etc/passwd", "decisions/../README.md", "decisions/0001-install-alpha-and-beta.md/../../x.md"):
+            with self.subTest(ref=ref):
+                with self.assertRaisesRegex(ex.ExportError, "must look like decisions/NNNN-topic.md"):
+                    self.install(approval_ref=ref)
+        self.assertFalse(self.host.exists())
+
+    def test_install_needs_an_accepted_record(self):
+        with self.assertRaisesRegex(ex.ExportError, "not an accepted decision"):
+            self.install(approval_ref="decisions/0002-proposed-install.md")
+        self.assertFalse(self.host.exists())
+
+    def test_status_that_starts_with_accepted_counts(self):
+        self.install(("gamma",), approval_ref="decisions/0003-install-gamma-only.md")
+        self.assertTrue((self.host / "gamma" / "SKILL.md").is_file())
+
+    def test_record_must_name_the_skill_being_installed(self):
+        with self.assertRaisesRegex(ex.ExportError, "does not name skill 'alpha'"):
+            self.install(approval_ref="decisions/0003-install-gamma-only.md")
+        # 'alpha' inside 'alphabet-soup' is not a mention of the skill.
+        with self.assertRaisesRegex(ex.ExportError, "does not name skill 'alpha'"):
+            self.install(approval_ref="decisions/0005-install-alphabet.md")
+        # A record for one skill does not cover a second one.
+        with self.assertRaisesRegex(ex.ExportError, "does not name skill 'gamma'"):
+            self.install(("alpha", "gamma"))
+        self.assertFalse(self.host.exists())
+
+    def test_record_must_name_the_project(self):
+        with self.assertRaisesRegex(ex.ExportError, "does not name the project"):
+            self.install(approval_ref="decisions/0004-install-alpha-elsewhere.md")
+        with self.assertRaisesRegex(ex.ExportError, "does not name the project"):
+            self.install(project="Another Office")
+        self.assertFalse(self.host.exists())
+
+    def test_record_that_is_not_on_main_is_refused(self):
+        write(self.repo / "decisions" / "0006-unmerged.md",
+              f"# 0006\n\n- **Status:** accepted\n\nalpha in {self.PROJECT}\n")
+        self.commit_all("record on a working branch only")
+        with self.assertRaisesRegex(ex.ExportError, "is not on origin/main"):
+            self.install(approval_ref="decisions/0006-unmerged.md")
+        self.assertFalse(self.host.exists())
+
+    def test_install_without_any_main_ref_is_refused(self):
+        run_git(self.repo, "update-ref", "-d", "refs/remotes/origin/main")
+        with self.assertRaisesRegex(ex.ExportError, "is not on origin/main"):
+            self.install()
+        self.assertFalse(self.host.exists())
+
+    def test_record_edited_after_it_was_merged_is_refused(self):
+        record = self.repo / self.APPROVAL
+        record.write_text(record.read_text(encoding="utf-8") + "\nEdited after the merge.\n", encoding="utf-8")
+        self.commit_all("edit the record on this branch only")
+        with self.assertRaisesRegex(ex.ExportError, "differs from its copy on origin/main"):
+            self.install()
+        self.assertFalse(self.host.exists())
+
+    def test_uncommitted_record_edit_is_refused(self):
+        record = self.repo / self.APPROVAL
+        record.write_text(record.read_text(encoding="utf-8") + "\nUncommitted.\n", encoding="utf-8")
+        with self.assertRaisesRegex(ex.ExportError, "uncommitted changes"):
+            self.install()
+        self.assertFalse(self.host.exists())
+
+    def test_install_with_a_symlinked_record_is_refused(self):
+        record = self.repo / "decisions" / "0007-link.md"
+        try:
+            os.symlink(self.repo / self.APPROVAL, record)
+        except (OSError, NotImplementedError):
+            self.skipTest("symbolic links not available")
+        self.commit_all("add link")
+        run_git(self.repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+        with self.assertRaisesRegex(ex.ExportError, "does not exist"):
+            self.install(approval_ref="decisions/0007-link.md")
+
+    def test_every_host_spelling_needs_the_record_even_in_a_git_checkout(self):
+        base = Path(self._tmp.name).resolve()
+        for host in (".Claude/Skills", ".claude/plugins/p/skills", ".codex/skills"):
+            with self.subTest(host=host):
+                with self.assertRaisesRegex(ex.ExportError, "Tier 2"):
+                    self.export(base / "project" / host)
+                self.assertFalse((base / "project" / host).exists())
+
+    def test_bulk_install_into_a_host_folder_is_refused_with_a_record(self):
+        for selection in (["--category", "legal"], ["--all"]):
+            with self.subTest(selection=selection):
+                code, _, err = self.cli("--out", str(self.host), *selection,
+                                        "--approval-ref", self.APPROVAL, "--project", self.PROJECT)
+                self.assertEqual(code, 1)
+                self.assertIn("one at a time", err)
+                self.assertFalse(self.host.exists())
+
+    def test_install_replace_refreshes_only_an_unchanged_install(self):
+        self.install()
+        write(self.host / "alpha" / "mine.txt")
+        with self.assertRaisesRegex(ex.ExportError, "has changed since it was exported"):
+            self.install(replace=True)
+        self.assertTrue((self.host / "alpha" / "mine.txt").is_file())
 
 
 class RealCatalogTests(unittest.TestCase):

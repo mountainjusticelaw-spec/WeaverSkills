@@ -61,13 +61,15 @@ be pointed at directly. List and stage selected skills flat:
 
 ```bash
 python3 scripts/export_skills.py --list
-python3 scripts/export_skills.py --out ~/skill-staging --skill systematic-debugging --skill test-driven-development
+python3 scripts/export_skills.py --out "$(mktemp -d)/skills" --skill systematic-debugging --skill test-driven-development
 ```
 
 Staging is a local copy. Installing into a consuming project is Tier 2 and needs the owner's approval;
-the tool refuses host skills folders (`.claude/skills`, `.agents/skills`, `/etc/codex/skills`) unless
-`--approved-install` is passed, and then accepts only individual `--skill` selections from a clean
-checkout. Details, host behavior, and the confirmation steps are in [skills/LOADING.md](skills/LOADING.md).
+the tool refuses host skills folders (any path with a `.claude`, `.agents` or `.codex` component, and
+`/etc/codex/skills`) unless it is given `--approval-ref decisions/NNNN-topic.md` and `--project NAME`. The
+record must be accepted, name each skill and the project, and match `origin/main`. Even then it takes only
+individual `--skill` selections from a clean git checkout. Details, host behavior, and the confirmation
+steps are in [skills/LOADING.md](skills/LOADING.md).
 
 ## Start a new skill
 
