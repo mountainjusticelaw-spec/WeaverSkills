@@ -32,7 +32,7 @@ Last updated: 2026-11-25. PR #22 (`foundation/consolidate-skill-repos`, B-059) m
 | web | accessibility, core-web-vitals, performance, frontend-design |
 | reliability | observability-and-instrumentation, incident-response |
 | integrations | mcp-builder |
-| legal | ga-criminal-deadline-sentinel 0.1.0 (Georgia criminal and DDS deadlines; PR #26, merged into `main` at `dd520c1`); ga-civil-litigation, ga-domestic-relations, ga-real-property, ga-estates-trusts, ga-personal-injury 0.1.0 (Georgia practice-area workbenches with deadlines, intake and conflicts, case workbench, client updates and authority checks; PR #29, merged into `main` at `eb6d3ae`). Both merged on the owner's instruction of 2026-11-19. All structurally checked, not evaluated, not installed |
+| legal | ga-criminal-deadline-sentinel 0.1.0 (Georgia criminal and DDS deadlines; PR #26, merged into `main` at `dd520c1`); ga-civil-litigation, ga-domestic-relations, ga-real-property, ga-estates-trusts, ga-personal-injury 0.1.0 (Georgia practice-area workbenches with deadlines, intake and conflicts, case workbench, client updates and authority checks; PR #29, merged into `main` at `eb6d3ae`; #26 and #29 merged on the owner's instruction of 2026-11-19); elite-georgia-civil-litigation-strategist 0.1.0 (the owner's standalone v2.8 condensed to a short `SKILL.md` plus references, with a 127-row authority pre-check of 2026-11-25 and 32 eval cases; PR #42, merged into `main` at `d0a4f26`, B-095). All structurally checked, not evaluated |
 | ai-engineering | promptfoo-evals |
 
 ## Integrations
