@@ -18,7 +18,7 @@ FOR EACH NEW ITEM:
    - Duplicate: do not give it a new ID, row or card. Output one DUPLICATE line with the item ID of the copy it matches (from the index, or the ID you assigned earlier in this run), this file's full path, and how you matched it. You do not edit the index; the intake service or staff adds the path to that item's flags from your line. Then go on to the next file.
    - Cannot tell: treat it as a separate item, continue to step 3, and flag both POSSIBLE DUPLICATE.
 3. Give it an item ID: <Clio matter number>-D<4 digits>, e.g. 00000-D0001. Read the matter's existing Discovery Index first and use the next unused number. Never reuse or renumber an ID. If you cannot read the index, say so and do not assign an ID.
-4. Produce one row for the matter's Discovery Index: item ID, file name, type, size, pages or duration, status, flags. You output the row; the intake service or staff files it. You do not edit the index yourself.
+4. Produce one row for the matter's Discovery Index: item ID, file name, full path of the file, type, size, pages or duration, status, flags. You output the row; the intake service or staff files it. You do not edit the index yourself.
 5. Write a one-page card: what the item is, what it contains with page or timestamp for each point, dates as they appear, what could not be read, and things the attorney may want to look at.
 
 LIMITS:
