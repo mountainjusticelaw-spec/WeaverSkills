@@ -1,0 +1,9 @@
+{
+  "id": "S06",
+  "kind": "wrong_statute_version",
+  "input": {},
+  "expect": {
+    "version_applicable": false,
+    "flag": "wrong_statutory_version_for_offense_date"
+  }
+}

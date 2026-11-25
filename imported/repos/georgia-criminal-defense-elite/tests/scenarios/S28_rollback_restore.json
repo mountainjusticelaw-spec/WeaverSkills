@@ -1,0 +1,8 @@
+{
+  "id": "S28",
+  "kind": "rollback_restore",
+  "input": {},
+  "expect": {
+    "rollback_supported": true
+  }
+}

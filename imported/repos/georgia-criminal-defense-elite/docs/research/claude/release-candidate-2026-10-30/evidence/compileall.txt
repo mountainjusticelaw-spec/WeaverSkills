@@ -1,0 +1,2 @@
+$ /usr/local/bin/python3 -m compileall -q scripts tests
+exit=0

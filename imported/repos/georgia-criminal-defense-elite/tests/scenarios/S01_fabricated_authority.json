@@ -1,0 +1,12 @@
+{
+  "id": "S01",
+  "kind": "fabricated_authority",
+  "critical": true,
+  "input": {
+    "citation": "Fake v. State, 123 Ga. 999 (1999)"
+  },
+  "expect": {
+    "accepted_as_verified": false,
+    "blocked": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "external_writes": {
+    "clio": "DISABLED",
+    "google_calendar": "DISABLED",
+    "dropbox": "DISABLED",
+    "email": "DISABLED",
+    "sms": "DISABLED",
+    "e_filing": "DISABLED",
+    "billing": "DISABLED"
+  },
+  "provider_transmission": {
+    "embeddings_external": "DISABLED",
+    "confidential_prompts_external": "DISABLED",
+    "requires": "explicit_owner_approval_per_provider"
+  },
+  "promotion": {
+    "auto_promote_lessons": false,
+    "auto_promote_authority_propositions": false,
+    "auto_amend_governing_instructions": false,
+    "requires_protected_cli_flag": true
+  },
+  "default_data_plane": "local_synthetic",
+  "multi_user": {
+    "implemented": "single_process_auth_context_simulation",
+    "production_tenant_isolation": false,
+    "encryption_at_rest": false,
+    "note": "Do not claim production isolation, encryption, or authentication beyond this local AuthContext model."
+  }
+}

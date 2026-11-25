@@ -46,6 +46,9 @@ jobs:
       - name: evidence-ingest-legal tests (no OCR)
         working-directory: skills/research/evidence-ingest-legal
         run: '"$RUNNER_TEMP/venv/bin/python" -B -m unittest discover -s tests -v'
+      - name: ga-criminal-deadline-sentinel tests (standard library only)
+        working-directory: skills/legal/ga-criminal-deadline-sentinel
+        run: python3 -B -m unittest discover -s tests -v
 
   # The same tests with tesseract and poppler installed. REQUIRE_OCR=1 turns any OCR
   # skip into a failure, so this job proves the OCR and visual-anchor paths ran.

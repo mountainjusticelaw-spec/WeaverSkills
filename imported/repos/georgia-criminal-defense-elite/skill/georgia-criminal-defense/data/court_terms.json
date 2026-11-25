@@ -1,0 +1,53 @@
+{
+ "_source": "O.C.G.A. \u00a7 15-6-3 (Justia 2025 Code, current through 2026 HB 1121), verified 2026-10-29",
+ "_note": "Pattern = (nth weekday index, weekday 0=Mon, months). Local orders may add sessions; statute terms control term-limited deadlines.",
+ "Fannin": {
+  "circuit": "Appalachian",
+  "rule": [
+   2,
+   0,
+   [
+    5,
+    11
+   ]
+  ],
+  "text": "Second Monday in May and second Monday in November"
+ },
+ "Gilmer": {
+  "circuit": "Appalachian",
+  "rule": [
+   2,
+   0,
+   [
+    4,
+    10
+   ]
+  ],
+  "text": "Second Monday in April and second Monday in October"
+ },
+ "Pickens": {
+  "circuit": "Appalachian",
+  "rule": [
+   2,
+   0,
+   [
+    3,
+    9
+   ]
+  ],
+  "text": "Second Monday in March and second Monday in September"
+ },
+ "Cherokee": {
+  "circuit": "Blue Ridge",
+  "rule": [
+   2,
+   0,
+   [
+    1,
+    5,
+    9
+   ]
+  ],
+  "text": "Second Monday in January, May, and September"
+ }
+}
