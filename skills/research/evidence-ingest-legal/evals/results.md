@@ -58,3 +58,11 @@ Codex independently installed and exercised the legal extension from historical 
 - The personal-skill validator rejected the unsupported `compatibility` frontmatter key; the final package header was corrected.
 
 This is installation and script-regression evidence, not B-050 and not an evaluation of legal judgment, relevance, admissibility, authenticity, or legal authority.
+
+## 0.4.0 transcript layer — 2026-11-18 (builder-run)
+
+`tests/test_transcript.py`: 42 synthetic tests (search across an inserted exhibit page, printed-in-original on a page cited by PDF page, offset vote limited to grid pages, inserted PDF page between cited pages, search across a line and page break, unmapped lines and non-consecutive printed pages never cited, printed-in-original entries in the review binding, crop-box rendering, file-offset page check and its effect on verify, line statuses, spacing-resolved disagreements, duplicate numbers, footer number sharing a line, footer disagreement kept, sequence flag, speaker labels, box-rule detection, verify rules for unreviewed, full review, footer-only scope, inferred line, visual line-number correction, cross-page passage, exhibit page, correction not overwriting OCR, stale review after a retracted correction, printed-in-original, retracted review, observed text, speaker label mismatch, missing image hash, missing lines, variant search, counts, CLI exit codes and no-overwrite). Whole package: 85 tests OK (43 earlier + 42), Python 3.12.3, pypdf 6.21.4, tesseract 5.3.4.
+
+Mutation check (each rule broken by hand, suite re-run): disabling the grid-only offset vote, the inserted-page allowance, the crop-box render flag, the unmapped-line block, the consecutive-page check, the printed-in-original binding, the file-offset page check, the flagged-page block in verify, the footer-only rule, the non-citable line-status rule, or the stale-binding rule each failed a test. Taking a footer number that shares its line with other text first passed; the test was strengthened and then failed under that mutation.
+
+Real-document trial: run locally on a client transcript set that is not in this repository (owner's acceptance test, 2026-11-18). Recorded outside the repository; no client text is reproduced here. Builder judge; not an evaluation (B-050 remains open).

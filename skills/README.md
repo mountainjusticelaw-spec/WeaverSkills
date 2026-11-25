@@ -18,6 +18,7 @@ Categories are lowercase, hyphenated, and may evolve. Current categories:
 | `reliability` | Observability and incident response |
 | `integrations` | MCP servers and tool integrations |
 | `ai-engineering` | LLM and prompt evaluation |
+| `legal` | Legal practice skills by jurisdiction (Georgia civil court documents from codearranger/claude-legal) |
 
 Packages from upstream sources keep their upstream files, license, and identity, plus `UPSTREAM.json` (provenance and hashes), `INSPECTION.md`, and, if changed, `CHANGES.md`. Installing: [LOADING.md](LOADING.md). Status evidence: [VERIFICATION.md](VERIFICATION.md).
 
