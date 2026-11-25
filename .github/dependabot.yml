@@ -24,3 +24,9 @@ updates:
     directory: /skills/integrations/mcp-builder/scripts
     schedule:
       interval: monthly
+
+  # Pins for the imported app's test tools in CI; the imported snapshot itself is left verbatim.
+  - package-ecosystem: pip
+    directory: /.github/ci
+    schedule:
+      interval: monthly
