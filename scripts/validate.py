@@ -20,11 +20,13 @@ repository rules in foundation/FOUNDATION.md:
      (node_modules, .venv, __pycache__, ...) are not allowed inside any package.
      Imported packages' working files must not depend on repository governance
      files that a copied package would not have.
-  5. `evaluated` and `installed` need machine-checkable evidence in
+  5. Every entry declares its risk class (low, moderate, high; foundation/AUTHORIZATION.md
+     "Risk classes"). `evaluated`, and `installed` for a high-risk skill, need machine-checkable evidence in
      evals/results.json: a run for the current catalog version and evaluation
      fingerprint (package content plus case definitions), complete metadata, a result for every case in
      evals/cases.md, every critical case passing, and every non-critical failure
-     recorded as an accepted limitation in SKILL.md.
+     recorded as an accepted limitation in SKILL.md. Installing a moderate- or high-risk skill also
+     needs a boundary section in SKILL.md and a critical edge case in evals/cases.md.
   6. Relative links in Markdown files, and @imports in CLAUDE.md, resolve
      (except inside the cold plugin library's verbatim copies; see LINK_CHECK_EXEMPT).
   7. No credential-shaped strings in files git would commit.
@@ -60,7 +62,14 @@ STATUSES = [
     "evaluated",
     "installed",
 ]
-REQUIRED_FIELDS = ["name", "category", "path", "version", "status", "engagement", "source", "updated"]
+REQUIRED_FIELDS = ["name", "category", "path", "version", "status", "risk", "engagement", "source", "updated"]
+# Risk classes (foundation/AUTHORIZATION.md "Risk classes"): extra controls attach to the skill
+# whose function needs them, not to every skill.
+RISK_LEVELS = ("low", "moderate", "high")
+BOUNDARY_HEADING = re.compile(r"^#{2,3}\s.*boundar", re.IGNORECASE | re.MULTILINE)
+SUPERVISED_DECISION = re.compile(r"decisions/\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md")
+DECISION_STATUS = re.compile(r"^- \*\*Status:\*\*(.*)$", re.MULTILINE)
+DECISION_DECIDED_BY = re.compile(r"^- \*\*Decided by:\*\*(.*)$", re.MULTILINE)
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -297,6 +306,8 @@ def check_catalog(root: Path, errors: list[str]) -> set[str]:
         if not DATE.match(str(entry["updated"])):
             errors.append(f"{label}: updated must be YYYY-MM-DD")
 
+        if entry["risk"] not in RISK_LEVELS:
+            errors.append(f"{label}: risk '{entry['risk']}' not one of {list(RISK_LEVELS)}")
         status = entry["status"]
         if status not in STATUSES:
             errors.append(f"{label}: status '{status}' not one of {STATUSES}")
@@ -373,12 +384,71 @@ def check_status_evidence(skill_dir: Path, entry: dict, status: str, source: dic
         errors.append(f"{label}: status '{status}' for an upstream skill requires INSPECTION.md")
     if status == "adapted" and not (skill_dir / "CHANGES.md").is_file():
         errors.append(f"{label}: status 'adapted' requires CHANGES.md")
-    if rank >= STATUSES.index("evaluated"):
+    risk = entry.get("risk")
+    supervised = entry.get("supervised_install")
+    if supervised is not None:
+        problem = supervised_decision_problem(skill_dir.parents[2], supervised)
+        if problem:
+            errors.append(f"{label}: supervised_install {problem}")
+            supervised = None
+    if status == "evaluated" or (status == "installed" and risk == "high" and not supervised):
         check_evaluation_evidence(skill_dir, entry, label, errors)
     if status == "installed":
         installed_in = entry.get("installed_in")
         if not isinstance(installed_in, list) or not installed_in:
             errors.append(f"{label}: status 'installed' requires a non-empty installed_in list")
+        if risk in ("moderate", "high"):
+            check_install_controls(skill_dir, risk, label, errors)
+
+
+def supervised_decision_problem(root: Path, value: object) -> str | None:
+    """Why `value` is not an owner-accepted decision record, or None when it is.
+
+    A supervised installation skips evaluation, so the record must be a real,
+    numbered decision (not the template, not a path outside decisions/) whose
+    header says it is accepted and was decided by the owner.
+    """
+    if not isinstance(value, str) or not SUPERVISED_DECISION.fullmatch(value):
+        return "must name a decision record as decisions/NNNN-<topic>.md"
+    decisions = (root / "decisions").resolve()
+    path = (root / value).resolve()
+    if path.parent != decisions or not path.is_file():
+        return f"must name an existing decisions/ record ({value} not found)"
+    header = path.read_text(encoding="utf-8")
+    statuses = DECISION_STATUS.findall(header)
+    deciders = DECISION_DECIDED_BY.findall(header)
+    if len(statuses) != 1 or len(deciders) != 1:
+        return f"record {value} must have exactly one Status line and one Decided by line"
+    if not statuses[0].strip().lower().startswith("accepted"):
+        return f"record {value} must have Status accepted"
+    if not deciders[0].strip().lower().startswith("owner"):
+        return f"record {value} must be decided by the owner (Decided by line starting 'owner')"
+    return None
+
+
+def check_install_controls(skill_dir: Path, risk: str, label: str, errors: list[str]) -> None:
+    """Extra controls a moderate- or high-risk skill carries before installation."""
+    text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    if not BOUNDARY_HEADING.search(text):
+        errors.append(f"{label}: installing a {risk}-risk skill requires a boundary section in SKILL.md "
+                      "(a heading containing 'boundary': what it may touch, send or spend, and what it asks first)")
+    cases_path = skill_dir / "evals" / "cases.md"
+    boundary_cases = boundary_case_ids(cases_path.read_text(encoding="utf-8")) if cases_path.is_file() else []
+    if not boundary_cases:
+        errors.append(f"{label}: installing a {risk}-risk skill requires a critical edge case (E1, E2, ...) "
+                      "in evals/cases.md whose row names the boundary it tests (contains the word 'boundary')")
+
+
+def boundary_case_ids(text: str) -> list[str]:
+    """Critical edge cases whose row says which boundary they test."""
+    critical = parse_cases(text)
+    found = []
+    for line in HTML_COMMENT.sub("", text).splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        case_id = cells[0].strip("*` ") if cells else ""
+        if case_id.startswith("E") and critical.get(case_id) and "boundary" in line.lower():
+            found.append(case_id)
+    return found
 
 
 def check_evaluation_evidence(skill_dir: Path, entry: dict, label: str, errors: list[str]) -> None:

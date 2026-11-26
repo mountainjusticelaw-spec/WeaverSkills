@@ -32,7 +32,7 @@ Prior 2026-11-05 discovery still holds: open calendar-writing skills (litigation
 1. Engagement `weaver-law-office` for bot-pack / docket-ops concepts (distinct from `legal-builder-hub` and `weaver-it`).
 2. Skill `georgia-obligation-register-draft` under `skills/legal/` — Identified→Proposed workflow, kinds/tiers, conflicts, coverage, protective dates; delegates arithmetic to `ga-deadlines` / `ga-criminal-deadline-sentinel`.
 3. Skill `claim-verification-states` under `skills/research/` — claim states + dimensions A–E.
-4. Decision 0014: office bot instruction packs stay engagement-scoped.
+4. Decision 0017: office bot instruction packs stay engagement-scoped (renumbered from 0014 on merge with `main`, which already used 0014–0016).
 
 ## Not verified this session
 

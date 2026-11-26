@@ -21,12 +21,13 @@ A technical lead the owner can invoke for diagnosis, design, build, audit and in
 
 | What | Location | Notes |
 |---|---|---|
-| Skill package (`weaver-it/` in the release) | [skills/engineering/weaver-it/](../../skills/engineering/weaver-it/SKILL.md) | `SKILL.md`, `agents/openai.yaml`, `references/`, `scripts/` byte-identical to the release |
+| Skill package (`weaver-it/` in the release) | [skills/engineering/weaver-it/](../../skills/engineering/weaver-it/SKILL.md) | `agents/openai.yaml`, `references/`, `scripts/` byte-identical to the release; `SKILL.md` changed in 0.2.0 (see the audit record, section 10) |
 | Release tests (`tests/` in the release) | `skills/engineering/weaver-it/tests/` | One line changed in each of the three files; see below |
-| Evaluation cases | [skills/engineering/weaver-it/evals/cases.md](../../skills/engineering/weaver-it/evals/cases.md) | Added here; 18 cases, no run |
+| Evaluation cases | [skills/engineering/weaver-it/evals/cases.md](../../skills/engineering/weaver-it/evals/cases.md) | Added here; 28 cases in 0.2.0 (7 boundary cases), no run |
 | Rest of the release: README, AGENTS.md, ARCHITECTURE.md, 17 role briefs, intake audit, research register, SHA256SUMS | [release-v0.1.0/](release-v0.1.0/README.md) | Verbatim. `AGENTS.md` there is the package's own development instructions, kept as a record |
 | Roadmap review (WRR-001 to WRR-014) | [reviews/2026-11-25-roadmap-review/](reviews/2026-11-25-roadmap-review/README.md) | Verbatim |
 | Sequence adjudication and reissued findings register | [reviews/2026-11-25-sequence-adjudication/](reviews/2026-11-25-sequence-adjudication/ADJUDICATION.md) | Verbatim except three duplicate folders; see [reviews/README.md](reviews/README.md) |
+| Audit of 2026-11-26 (IA, KA, GA findings; probes) | [audits/2026-11-26-weaver-it-audit/](audits/2026-11-26-weaver-it-audit/README.md) | Read-only, at `2c356e7`; disposition synthetic development only |
 
 ### Uploads received 2026-11-26
 
@@ -92,6 +93,8 @@ Statuses per ../../foundation/OPERATING.md section 4. Steps E-002 to E-009 are t
 | E-008 | Step 5B: fake effect gateway with lost-response reconciliation | open | | | |
 | E-009 | Step 6: complete candidate, migration, findings proposal, logs, pins and independent rerun | open | | | |
 | E-010 | Independent evaluation of the skill against `evals/cases.md` | open | | | Builder judging does not count |
+| E-011 | Instruction fixes from the 2026-11-26 audit: IA-002 first (P0), then IA-001, IA-005, IA-008 before installation, then the P1 and P2 items | active | claude | claude/eloquent-shannon-awbv4y | [audit](audits/2026-11-26-weaver-it-audit/README.md) section 9 |
+| E-012 | Add KA-010, KA-011, KA-013 and the approval maximum lifetime (KA-004) to the Step 6 findings proposal | open | | | [audit](audits/2026-11-26-weaver-it-audit/README.md) section 4 |
 
 ## Open questions
 
