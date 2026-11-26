@@ -1,6 +1,8 @@
 # Foundation
 
-Version 1.0.0. Index of the firm's governing documents. Everything here applies to every engagement and both platforms (Claude and ChatGPT/Codex).
+Version 1.1.0. Index of the firm's governing documents. Everything here applies to every engagement and both platforms (Claude and ChatGPT/Codex).
+
+**How the rules are built:** one baseline applies to every agent and skill, modeled on common industry practice. Extra controls attach only to the individual skills whose function needs them, through risk classes in [AUTHORIZATION.md](AUTHORIZATION.md); the firm as a whole does not carry the controls of its riskiest skill.
 
 ## Read in this order
 
@@ -19,17 +21,20 @@ Platform entry points: [CLAUDE.md](../CLAUDE.md) (imports the first four documen
 
 ## Where each rule lives
 
-Each rule has one home. Other files link to it rather than restate it. (A precedence rule for when a summary elsewhere disagrees with the home is proposed in [decision 0014](../decisions/0014-foundation-consolidation.md), item P5; it is not in force.)
+Each rule has one home. Other files link to it rather than restate it. When a summary elsewhere disagrees with the home, the home governs and the summary is corrected.
 
 | Rule | Home |
 |---|---|
 | What needs owner approval; unlisted actions | AUTHORIZATION.md |
+| Risk classes and the extra controls each skill carries | AUTHORIZATION.md "Risk classes"; checked by `scripts/validate.py` |
+| Information classes and where each may be stored | AUTHORIZATION.md "Information classes" |
 | Skill statuses, evaluation bar, re-evaluation | EVALUATION.md |
 | Evidence labels for notes and reports | OPERATING.md section 9 (crosswalk in GLOSSARY.md) |
 | Finding classes for reviews of existing work | FOUNDATION.md "Assessment of Existing Work" |
 | Handoff contents | FOUNDATION.md "Handoff Contract"; procedure in OPERATING.md section 6 |
 | Branches, commits, pre-commit checks, pull requests | OPERATING.md section 5 |
-| Task records and statuses | OPERATING.md section 4 |
+| Task records, statuses and record numbering | OPERATING.md section 4 |
+| When to write a decision record | OPERATING.md section 2 |
 | Which system is authoritative; synchronization; staging | FOUNDATION.md "Repositories, Storage, and Connections" |
 | GitHub settings, releases and tags | INTEGRATIONS.md "GitHub" |
 | Dropbox location, layout and write rules | INTEGRATIONS.md "Dropbox"; authority for writes in AUTHORIZATION.md |
@@ -45,4 +50,8 @@ These documents hold rules, not status. Current state lives in [STATUS.md](../ST
 
 ## Changing a foundation document
 
-Change it on a branch through a pull request; merging is Tier 2. Record the version change in the [changelog](CHANGELOG.md). (Making a decision record mandatory for every change beyond wording is proposed in decision 0014, item P6.) Which items in these documents the owner has adopted, as opposed to agent-written conventions incorporated by merge, is recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
+Change it on a branch through a pull request; merging is Tier 2. Record the version change in the [changelog](CHANGELOG.md), and write a decision record when OPERATING.md section 2 calls for one. Which items in these documents the owner has adopted, as opposed to agent-written conventions incorporated by merge, is recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md) and later decisions.
+
+## Review
+
+The owner reviews these documents once a year, or sooner when a decision changes a rule. Before each review the agent prepares a one-page summary of changes since the last one from the [changelog](CHANGELOG.md). Next review due: 2027-11-26.

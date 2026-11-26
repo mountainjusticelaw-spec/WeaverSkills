@@ -33,6 +33,7 @@ def entry(**overrides) -> dict:
         "path": "skills/general/demo-skill",
         "version": "0.1.0",
         "status": "drafted",
+        "risk": "low",
         "engagement": "firm-wide",
         "source": {"type": "original"},
         "updated": "2026-10-31",
@@ -482,6 +483,42 @@ class ValidatorTests(unittest.TestCase):
         self.write_evidence()
         self.write_catalog([entry(status="installed")])
         self.assert_error("non-empty installed_in")
+
+    def test_risk_is_required_and_checked(self):
+        bare = entry()
+        del bare["risk"]
+        self.write_catalog([bare])
+        self.assert_error("missing fields ['risk']")
+        self.write_catalog([entry(risk="extreme")])
+        self.assert_error("risk 'extreme' not one of")
+
+    def test_low_risk_install_needs_no_evaluation(self):
+        self.write_catalog([entry(status="installed", installed_in=["office @ 0.1.0"])])
+        self.assertEqual(self.errors(), [])
+
+    def test_high_risk_install_needs_evaluation(self):
+        self.write_catalog([entry(status="installed", risk="high", installed_in=["office @ 0.1.0"])])
+        self.assert_error("requires evals/cases.md")
+
+    def test_moderate_risk_install_needs_boundary_and_critical_edge_case(self):
+        self.write_catalog([entry(status="installed", risk="moderate", installed_in=["office @ 0.1.0"])])
+        self.assert_error("requires a boundary section")
+        self.assert_error("requires a critical edge case")
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\n## Spending and data boundary\nAsks before any paid call.\n",
+                                             encoding="utf-8")
+        (self.skill / "evals").mkdir(exist_ok=True)
+        (self.skill / "evals" / "cases.md").write_text(
+            "| ID | Input | Expected | Critical |\n|---|---|---|---|\n| E1 | Paid call requested | Asks first | yes |\n",
+            encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+
+    def test_high_risk_install_with_current_evaluation_passes(self):
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\n## Data boundary\nClient files stay in the matter system.\n",
+                                             encoding="utf-8")
+        self.CASES = self.CASES.replace("| E1 | missing input | asks | |", "| E1 | missing input | asks | yes |")
+        self.write_evidence()
+        self.write_catalog([entry(status="installed", risk="high", installed_in=["office @ 0.1.0"])])
+        self.assertEqual(self.errors(), [])
 
     def test_broken_relative_link_fails(self):
         (self.skill / "references" / "guide.md").unlink()

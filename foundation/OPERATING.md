@@ -1,14 +1,14 @@
 # Operating Method
 
-Version 1.0.1. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
+Version 1.1.0. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
 
 How work actually moves through WeaverSkills, on either platform. [FOUNDATION.md](FOUNDATION.md) says what the firm is and how it judges; [AUTHORIZATION.md](AUTHORIZATION.md) says what needs approval; this file says how to start, track, hand off, and finish work. Keep it proportional: most requests need only a few of these steps.
 
 ## 1. Starting a session
 
-Every session, Claude or Codex, starts the same way. It takes a few minutes and prevents most duplicated or conflicting work.
+Every session reads the platform entry file (`CLAUDE.md` or `AGENTS.md`) and the foundation it points to. A Quick request (section 2) needs nothing more, because it changes nothing. Before Task or Engagement work, also do steps 2 to 4; they take a few minutes and prevent most duplicated or conflicting work.
 
-1. Read the platform entry file (`CLAUDE.md` or `AGENTS.md`) and the foundation it points to.
+1. Read the platform entry file and the foundation.
 2. Establish the actual state: `git fetch`, current branch, full commit SHA, `git status`. Do not rely on memory of earlier sessions.
 3. Read [`STATUS.md`](../STATUS.md), the top of [`BACKLOG.md`](../BACKLOG.md), and any handoff in [`handoffs/`](../handoffs/) marked **Status: open**.
 4. Note which tools and connections this session really has (GitHub, Dropbox, Supabase, web access, subagents). Never assume another session's access carries over.
@@ -24,6 +24,8 @@ Pick the lightest path that fits. Escalate only when the work grows.
 | **Engagement** | An idea to assess and build, a client project, an office system | `engagements/<name>/` from [the template](../engagements/_TEMPLATE/README.md), tasks tracked there |
 
 Not every request needs an idea assessment, a handoff, or a decision record. Use them when they carry information someone will need later.
+
+**Decision records.** Write one in `decisions/` when the owner changes a rule, approves a Tier 2 action, chooses between alternatives that later work depends on, or sets an engagement's direction. Record other owner choices in the commit message or PR description.
 
 ## 3. Engagements
 
@@ -50,6 +52,8 @@ Each task line carries: ID, title, status, owner, branch, and a link to evidence
 | `dropped` | Deliberately not done; one-line reason |
 
 **Claiming:** set status `active`, owner (`claude`, `codex`, or `owner`), and branch in the first commit on the working branch. If two branches claim the same task, the one merged first keeps it; the other reconciles.
+
+**Numbering.** Before giving a new BACKLOG item or decision record its number, run `git fetch origin` and take the next number not used on `main` or on any remote branch (`git ls-tree -r --name-only` over `git branch -r` lists the files). If two branches still collide, the one merged second renumbers its record.
 
 GitHub Issues may replace this later if both platforms can reliably reach them (see BACKLOG).
 

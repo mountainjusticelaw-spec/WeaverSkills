@@ -249,7 +249,7 @@ Stored skill materials go only in the Dropbox AI skills folder named in [INTEGRA
 
 ### Credentials and confidential material
 
-Do not commit credentials or confidential client material. Establish connections separately with the necessary access. Store API keys in platform secret stores (for example, cloud-environment network secrets), never in environment variables visible to other users, repository files, or skill packages. Handling across systems: [INTEGRATIONS.md](INTEGRATIONS.md) "Credentials".
+Do not commit credentials or confidential client material. Establish connections separately with the necessary access. Store API keys in platform secret stores (for example, cloud-environment network secrets), never in environment variables visible to other users, repository files, or skill packages. Handling across systems: [INTEGRATIONS.md](INTEGRATIONS.md) "Credentials". Information classes (public, internal, confidential, client-privileged) and where each may be stored: [AUTHORIZATION.md](AUTHORIZATION.md) "Information classes".
 
 ## SHARED SKILL ACCESS
 

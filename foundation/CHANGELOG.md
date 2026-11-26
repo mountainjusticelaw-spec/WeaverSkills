@@ -6,13 +6,13 @@ History of the files in `foundation/`. The documents themselves carry only their
 
 | Document | Version | Changed in this version |
 |---|---|---|
-| [FOUNDATION.md](FOUNDATION.md) | 1.2.0 | Version history moved here; Releases and Dropbox details moved to INTEGRATIONS.md, leaving the rule and a pointer (decision 0014) |
-| [AUTHORIZATION.md](AUTHORIZATION.md) | 1.0.1 | Version history moved here. The 1.0.0 label was kept when decision 0005 changed the Dropbox items; 1.0.1 records that the text changed (decision 0014) |
-| [EVALUATION.md](EVALUATION.md) | 1.1.1 | Version history moved here (decision 0014) |
-| [OPERATING.md](OPERATING.md) | 1.0.1 | Version history moved here; section 9 links the glossary's label crosswalk (decision 0014) |
+| [FOUNDATION.md](FOUNDATION.md) | 1.2.0 | Version history moved here; Releases and Dropbox details moved to INTEGRATIONS.md, leaving the rule and a pointer (decision 0014); credentials section links the information classes (decision 0015) |
+| [AUTHORIZATION.md](AUTHORIZATION.md) | 2.0.0 | Baseline plus per-skill risk classes; information classes; item 9 granted per matter and per skill instead of per action; temporary files the agent created may be deleted (decision 0015). Earlier, 1.0.1: version history moved here (decision 0014) |
+| [EVALUATION.md](EVALUATION.md) | 1.2.0 | `installed` evidence depends on the risk class: low-risk skills no longer need evaluation evidence to be installed, high-risk skills do (decision 0015). Earlier: history moved here; status table aligned with the evaluation bar on `evals/results.json` (decision 0014) |
+| [OPERATING.md](OPERATING.md) | 1.1.0 | Quick requests skip the full session start; when to write a decision record; record numbering (decision 0015). Earlier: history moved here; section 9 links the glossary (decision 0014) |
 | [CAPABILITIES.md](CAPABILITIES.md) | 1.1.0 | Skill counts and per-skill statuses removed (they went stale); readers sent to `catalog.json` and `STATUS.md` (decision 0014) |
 | [INTEGRATIONS.md](INTEGRATIONS.md) | 1.1.0 | Rules only: dated observation logs and the stored-items list moved to [knowledge/records/2026-10-31-integration-checks.md](../knowledge/records/2026-10-31-integration-checks.md); release and Dropbox rules from FOUNDATION.md gathered here (decision 0014) |
-| [README.md](README.md), [GLOSSARY.md](GLOSSARY.md) | 1.0.0 | New: index, rule-home map and glossary (decision 0014) |
+| [README.md](README.md), [GLOSSARY.md](GLOSSARY.md) | 1.1.0 | New in 1.0.0: index, rule-home map and glossary (decision 0014). 1.1.0: how the rules are built, precedence of a rule's home, yearly review, risk and information class terms (decision 0015) |
 
 ## Earlier history
 

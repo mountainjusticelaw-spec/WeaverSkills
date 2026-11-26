@@ -1,6 +1,6 @@
 # Glossary
 
-Version 1.0.0. Definitions only; the rules are in the documents each entry points to ([index](README.md)).
+Version 1.1.0. Definitions only; the rules are in the documents each entry points to ([index](README.md)).
 
 ## Authority and records
 
@@ -17,6 +17,9 @@ Version 1.0.0. Definitions only; the rules are in the documents each entry point
 | Decision record | A file in `decisions/`; "accepted" requires a cited owner statement | decisions/_TEMPLATE.md |
 | Engagement | Work with its own objective, kept in `engagements/<name>/`; its choices bind only that engagement | OPERATING.md section 3 |
 | Consuming project | A project that uses a skill, such as a law-office project; installing into one is Tier 2 | AUTHORIZATION.md |
+| Baseline | The rules every agent and skill follows (Tier 1, Tier 2, unlisted actions, information classes) | AUTHORIZATION.md |
+| Risk class | `low`, `moderate` or `high`, set per skill by what it can do; adds controls to that skill only | AUTHORIZATION.md "Risk classes" |
+| Information class | Public, Internal, Confidential, Client-privileged; decides where material may be stored | AUTHORIZATION.md "Information classes" |
 
 ## Two different "stages"
 

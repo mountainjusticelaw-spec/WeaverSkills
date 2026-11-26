@@ -1,6 +1,6 @@
 # 0014 — Consolidate the foundation documents; proposed rule changes
 
-- **Status:** proposed. Parts A and B are implemented on branch `foundation/consolidate-rules` as structure and wording changes; the owner may reject any of them. Part C changes no rule until the owner approves each item.
+- **Status:** proposed; part C partly superseded by decision 0015 (see part C). Parts A and B are implemented on branch `foundation/consolidate-rules` as structure and wording changes; the owner may reject any of them. Part C changes no rule until the owner approves each item.
 - **Date:** 2026-11-26
 - **Decided by:** the owner asked for the consolidation ("yes, draft the consolidation on a branch", 2026-11-26) and set the standard: "The rules need to be to industry standard, proper and safe, but not overly burdensome and conflicting." The changes themselves are the agent's, within Tier 1. No owner decision on part C yet.
 - **Engagement:** firm-wide
@@ -28,7 +28,10 @@ A review on 2026-11-26 found the foundation sound in substance but hard to use a
 
 One conflict is not resolvable by wording and is item C6 below.
 
-## C. Proposed rule changes (not in force; approve, amend or reject each)
+## C. Proposed rule changes
+
+**Outcome (2026-11-26):** after the owner's instruction recorded in [decision 0015](0015-baseline-and-risk-classes.md), C3 to C8 are applied (C3 as AUTHORIZATION.md "Information classes"; C4, C6, C7 in OPERATING.md; C5, C8 in foundation/README.md). C1 (adopt AUTHORIZATION.md) and C2 (protect `main`) still need the owner. The table below is the proposal as first written.
+
 
 Each item is meant to match common practice for a small firm without adding process. Reference points are general, not certifications: the NIST AI Risk Management Framework (AI RMF 1.0, "Govern" function), ISO/IEC 42001:2023 (AI management systems), and GitHub's documented protected-branch practice.
 
