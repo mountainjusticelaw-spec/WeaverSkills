@@ -36,10 +36,10 @@ Inspection: every upstream package was read in full by an inspector before adapt
 | `test-driven-development` | engineering | 0.3.0 | obra/superpowers @ `2ce8aa1` (adapted) | yes | yes | yes | written, run 2026-11-04 (yes) | evaluated 2026-11-04; not installed | no scripts |
 | `accessibility` | web | 0.3.0 | addyosmani/web-quality-skills @ `afa8da9` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `core-web-vitals` | web | 0.2.0 | addyosmani/web-quality-skills @ `afa8da9` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `performance` | web | 0.1.0 | addyosmani/web-quality-skills @ `afa8da9` | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `frontend-design` | web | 0.1.0 | anthropics/skills @ `ca45fc4` | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `performance` | web | 0.2.0 | addyosmani/web-quality-skills @ `afa8da9` (adapted 2026-11-26) | yes | yes | 0.1.0 yes; 0.2.0 not re-observed | written, not run (yes) | no | no scripts |
+| `frontend-design` | web | 0.2.0 | anthropics/skills @ `ca45fc4` (adapted 2026-11-26) | yes | yes | 0.1.0 yes; 0.2.0 not re-observed | written, not run (yes) | no | no scripts |
 | `mcp-builder` | integrations | 0.2.0 | anthropics/skills @ `ca45fc4` (adapted) | yes | yes | yes | written, not run (yes) | no | `connections.py`, `evaluation.py`: Python AST parse ok (not run) |
-| `architecture-designer` | architecture | 0.1.0 | Jeffallan/claude-skills @ `078a25c` | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `architecture-designer` | architecture | 0.2.0 | Jeffallan/claude-skills @ `078a25c` (adapted 2026-11-26) | yes | yes | 0.1.0 yes; 0.2.0 not re-observed | written, not run (yes) | no | no scripts |
 | `sql-pro` | data | 0.2.0 | Jeffallan/claude-skills @ `078a25c` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `greenfield-migration` | data | 0.1.0 | bikundo/greenfield-migration-skill @ `cf89717` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `two-axis-code-review` | engineering | 0.1.0 | mattpocock/skills @ `4ae2317` (adapted) | yes | yes | yes | written, run 2026-11-04 (yes) | evaluated 2026-11-04; not installed | no scripts |
@@ -61,6 +61,15 @@ Column "Evaluated / installed" reads "no" for both in every row.
 - Codex discovery and invocation.
 - Explicit invocation in Claude Code.
 - Running any package script other than security-audit's supplied tests.
+
+## Office-bot concepts rebuild (2026-11-26)
+
+| Skill | Category | Version | Origin | Packaged | Structurally checked | Eval cases | Evaluated / installed | Script checks |
+|---|---|---|---|---|---|---|---|---|
+| `georgia-obligation-register-draft` | legal | 0.1.0 | firm original (Docket v7.2 concepts; packs stay engagement-scoped, decision 0018); risk `high` | yes | yes (this branch) | written, not run | no | `validate_register.py`: unit tests in package `tests/` |
+| `claim-verification-states` | research | 0.1.0 | firm original; risk `high` (filing-ready / citation gates) | yes | yes (this branch) | written, not run | no | no scripts |
+
+Record: [sources/research/2026-11-26-office-bot-concepts-rebuild](../sources/research/2026-11-26-office-bot-concepts-rebuild/README.md).
 
 ## Georgia civil court documents (`skills/legal/`, added 2026-11-17)
 

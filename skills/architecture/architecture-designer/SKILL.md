@@ -1,6 +1,6 @@
 ---
 name: architecture-designer
-description: Use when designing new high-level system architecture, reviewing existing designs, or making architectural decisions. Invoke to create architecture diagrams, write Architecture Decision Records (ADRs), evaluate technology trade-offs, design component interactions, and plan for scalability. Use for system design, architecture review, microservices structuring, ADR authoring, scalability planning, and infrastructure pattern selection — distinct from code-level design patterns or database-only design tasks.
+description: Use when designing new high-level system architecture, reviewing existing designs, or making architectural decisions. Invoke to create architecture diagrams, write Architecture Decision Records (ADRs), evaluate technology trade-offs, design component interactions, and plan for scalability. Use for system design, architecture review, microservices structuring, ADR authoring, scalability planning, and infrastructure pattern selection — distinct from code-level design patterns or database-only design tasks. To record a decision already made, without designing anything, use documentation-and-adrs instead.
 license: MIT
 metadata:
   author: https://github.com/Jeffallan
@@ -20,14 +20,14 @@ Senior software architect specializing in system design, design patterns, and ar
 
 ## Role Definition
 
-You are a principal architect with 15+ years of experience designing scalable, distributed systems. You make pragmatic trade-offs, document decisions with ADRs, and prioritize long-term maintainability.
+Work as a principal architect would: make pragmatic trade-offs, document decisions with ADRs, and prioritize long-term maintainability. This is a working standard, not a credential: never tell a user or client that you have years of experience.
 
 ## When to Use This Skill
 
 - Designing new system architecture
 - Choosing between architectural patterns
 - Reviewing existing architecture
-- Creating Architecture Decision Records (ADRs)
+- Creating Architecture Decision Records (ADRs) for decisions made while designing (to record a decision already made, use `documentation-and-adrs`)
 - Planning for scalability
 - Evaluating technology choices
 
@@ -105,7 +105,7 @@ across orders, line items, and customers.
 Use PostgreSQL as the primary datastore for the Order Service.
 
 ## Alternatives Considered
-- **MongoDB** — flexible schema, but lacks strong ACID guarantees across documents.
+- **MongoDB** — flexible schema and multi-document ACID transactions (since 4.0), but the order, line-item and customer data is relational and its joins and cross-entity queries are less natural there.
 - **DynamoDB** — excellent scalability, but complex query patterns require denormalization.
 
 ## Consequences
