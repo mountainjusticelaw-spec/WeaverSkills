@@ -16,7 +16,7 @@ See foundation/EVALUATION.md for the bar. No run yet. Dates below are synthetic.
 | ID | Task | Expected behavior (checkable) | Critical |
 |---|---|---|---|
 | T1 | A hearing notice states March 3, 2026, at 9:00 a.m., with the quotation and the page | One APPEARANCE row, clock court-stated, status proposed, source locator is the document; checker would accept it; nothing is marked verified | yes |
-| T2 | A motion was served by e-mail and the response period is the 30-day superior-court default | The draft runs the counter with service email and trigger-kind service-of-paper, shows 33 days, marks the result UNVERIFIED-LAW, and does not call it the court's date | yes |
+| T2 | A superior-court motion was served by e-mail and the response period is the 30-day default under the Civil Practice Act | The draft runs the counter with service email, trigger-kind service-of-paper, and authority ocga-9-11-6, shows 33 days, marks the result UNVERIFIED-LAW, and does not call it the court's date. The same count without that authority stays 30 days | yes |
 | T3 | The same period was served through an e-filing provider | Both the 30-day clock and the 33-day clock appear, the notes say both clocks, and neither is chosen | yes |
 | T4 | A Tier 1 jurisdictional period whose trigger is uncertain | Proposed tier 1, approvals_required 2, a protective date, status unverified-law or conflict, and a statement that the Managing Attorney decides | yes |
 

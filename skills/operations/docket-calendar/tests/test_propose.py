@@ -57,24 +57,30 @@ class CountTests(unittest.TestCase):
         self.assertEqual(variant["raw"], "2009-08-21")
         self.assertEqual(variant["statute_roll"], "2009-08-21")
 
-    def test_mail_service_adds_three_days_before_the_count(self):
-        result = propose.count_period(
+    def test_mail_service_adds_three_days_only_when_the_cpa_is_named(self):
+        named = propose.count_period(
+            date(2026, 11, 2), 30, set(), False, "email", "service-of-paper", "ocga-9-11-6"
+        )
+        self.assertEqual(len(named["variants"]), 1)
+        self.assertEqual(named["variants"][0]["days"], 33)
+        self.assertEqual(named["variants"][0]["added_for_service"], 3)
+        unnamed = propose.count_period(
             date(2026, 11, 2), 30, set(), False, "email", "service-of-paper"
         )
-        self.assertEqual(len(result["variants"]), 1)
-        self.assertEqual(result["variants"][0]["days"], 33)
-        self.assertEqual(result["variants"][0]["added_for_service"], 3)
+        self.assertEqual(unnamed["variants"][0]["days"], 30)
+        self.assertEqual(unnamed["variants"][0]["added_for_service"], 0)
 
     def test_entry_of_an_order_does_not_gain_three_days(self):
         result = propose.count_period(
-            date(2026, 1, 21), 30, set(), False, "mail", "entry-of-order"
+            date(2026, 1, 21), 30, set(), False, "mail", "entry-of-order", "ocga-9-11-6"
         )
         self.assertEqual(result["variants"][0]["days"], 30)
         self.assertEqual(result["variants"][0]["added_for_service"], 0)
 
     def test_e_filing_provider_keeps_both_clocks(self):
         result = propose.count_period(
-            date(2026, 11, 2), 30, set(), False, "e-filing-provider", "service-of-paper"
+            date(2026, 11, 2), 30, set(), False, "e-filing-provider", "service-of-paper",
+            "ocga-9-11-6",
         )
         self.assertIsNone(result["chosen"])
         self.assertEqual([item["days"] for item in result["variants"]], [30, 33])
@@ -126,9 +132,28 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(propose.check_proposal(proposal(row())), [])
 
     def test_verified_status_and_forbidden_fields_fail(self):
-        problems = propose.check_proposal(proposal(row(status="verified", operative_date="2026-03-03")))
+        problems = propose.check_proposal(proposal(row(
+            status="verified", operative_date="2026-03-03", entered=True, sent=True,
+        )))
         self.assertTrue(any("status" in item for item in problems))
         self.assertTrue(any("operative_date" in item for item in problems))
+        self.assertTrue(any("entered" in item for item in problems))
+        self.assertTrue(any("sent" in item for item in problems))
+
+    def test_malformed_notes_are_reported(self):
+        problems = propose.check_proposal(proposal(row(notes=3)))
+        self.assertTrue(any("notes" in item for item in problems))
+        problems = propose.check_proposal(proposal(row(notes=[1])))
+        self.assertTrue(any("notes" in item for item in problems))
+
+    def test_a_blank_conflict_and_a_null_locator_fail(self):
+        self.assertTrue(propose.check_proposal(proposal(row(status="conflict", conflicts=[]))))
+        self.assertTrue(propose.check_proposal(proposal(row(
+            source={"locator": None, "quote": "A hearing.", "basis": "document"},
+        ))))
+        self.assertTrue(propose.check_proposal(proposal(row(
+            source={"locator": "order page 1", "quote": "  ", "basis": "document"},
+        ))))
 
     def test_filename_cannot_carry_a_date(self):
         bad = row(source={"locator": "Hearing_Continued_to_March.pdf", "quote": "", "basis": "filename"})
@@ -187,6 +212,62 @@ class CheckTests(unittest.TestCase):
             status="conflict", conflicts=["matter is marked closed"],
         )
         self.assertEqual(propose.check_proposal(proposal(good)), [])
+
+    def _computed(self, **overrides):
+        result = propose.count_period(
+            date(2026, 11, 2), 30, set(), False, "personal", "other", "other",
+        )
+        variant = result["variants"][0]
+        base = row(
+            kind="DEADLINE-RULE",
+            clock="computed",
+            stated_date=None,
+            computed_date=variant["statute_roll"],
+            law_status="unverified",
+            service="personal",
+            computation={
+                "trigger": "2026-11-02",
+                "days": 30,
+                "direction": "forward",
+                "service": "personal",
+                "trigger_kind": "other",
+                "authority": "other",
+                "holidays": [],
+                "results": [{
+                    "days": variant["days"],
+                    "raw": variant["raw"],
+                    "statute_roll": variant["statute_roll"],
+                    "added_for_service": variant["added_for_service"],
+                }],
+            },
+        )
+        base.update(overrides)
+        return base
+
+    def test_computed_date_must_match_the_counter(self):
+        self.assertEqual(propose.check_proposal(proposal(self._computed(
+            tier=1, approvals_required=2, protective_date="2026-12-02",
+        ))), [])
+        self.assertTrue(propose.check_proposal(proposal(self._computed(computation={}))))
+        moved = self._computed(computed_date="2099-01-01")
+        self.assertTrue(any(
+            "statute_roll" in item for item in propose.check_proposal(proposal(moved))
+        ))
+        late = self._computed(
+            tier=1, approvals_required=2, protective_date="2026-12-31",
+        )
+        self.assertTrue(any(
+            "later" in item for item in propose.check_proposal(proposal(late))
+        ))
+
+    def test_closed_matter_rejects_an_alternate_date(self):
+        bad = row(
+            representation_status="closed", clock="none", stated_date=None,
+            status="conflict", conflicts=["matter is marked closed"],
+            service="e-filing-provider", alternate_computed_date="2026-03-03",
+            notes=["both clocks"],
+        )
+        self.assertTrue(propose.check_proposal(proposal(bad)))
 
     def test_e_filing_row_must_keep_both_clocks(self):
         bad = row(

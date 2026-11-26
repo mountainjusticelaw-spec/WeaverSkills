@@ -14,7 +14,9 @@ O.C.G.A. § 9-11-6(e), in those same publications, adds three days when a person
 
 `Tucker v. Brockington`, A26A1584 (Ga. Ct. App. Oct. 16, 2026), held that this three-day addition did not extend the six-month renewal period in O.C.G.A. § 9-2-61(a), because that period runs from entry of the dismissal rather than from service of a paper. The counter therefore adds three days only when the caller says the period runs from service of a paper. That case is one decision about renewal actions. It is not a restatement of every deadline.
 
-Whether service through an e-filing provider is "e-mail" for § 9-11-6(e) was not decided by the text retrieved. The counter returns both the unextended period and the period plus three days, and it does not choose. See [open-decisions.md](open-decisions.md).
+Whether service through an e-filing provider is "e-mail" for § 9-11-6(e) was not decided by the text retrieved. When the caller identifies § 9-11-6 as the authority and the period runs from service of a paper, the counter returns both the unextended period and the period plus three days, and it does not choose. See [open-decisions.md](open-decisions.md).
+
+The three-day addition is not applied unless the caller passes authority `ocga-9-11-6`. A criminal period, or any other period the caller does not identify as governed by § 9-11-6, is counted without those three days. Naming that authority is the caller's claim that the Civil Practice Act applies. The counter still labels the result `UNVERIFIED-LAW`.
 
 ## Holidays
 

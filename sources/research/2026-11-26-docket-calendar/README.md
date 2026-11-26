@@ -18,7 +18,7 @@ Justia's editor's note under § 1-4-1 still describes the federal holiday list a
 
 ## What the package does
 
-The script checks a draft and counts days. It cannot mark a row verified. Package unit tests use synthetic dates, including the August 14, 2009, five-day interval discussed in `Cleveland v. Katz`, 311 Ga. App. 880 (2011). Those tests are builder checks. They are not an evaluation under `foundation/EVALUATION.md`.
+The script checks a draft and counts days. It cannot mark a row verified, entered, or sent. It adds three days only when the caller identifies O.C.G.A. § 9-11-6 and the period runs from service of a paper. A computed date has to match the counter's raw and rolled dates. Package unit tests use synthetic dates, including the August 14, 2009, five-day interval discussed in `Cleveland v. Katz`, 311 Ga. App. 880 (2011). Those tests are builder checks. They are not an evaluation under `foundation/EVALUATION.md`.
 
 ## Left open
 
