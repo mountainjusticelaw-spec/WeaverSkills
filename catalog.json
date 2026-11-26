@@ -45,6 +45,23 @@
       "name": "opportunity-development",
       "category": "consulting",
       "path": "skills/consulting/opportunity-development",
+      "version": "0.3.0",
+      "status": "structurally-checked",
+      "risk": "low",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "updated": "2026-11-19",
+      "evidence": [
+        "sources/inputs/2026-10-31-research/README.md",
+        "reviews/daily/2026-11-19.md"
+      ]
+    },
+    {
+      "name": "research-evidence-assessment",
+      "category": "research",
+      "path": "skills/research/research-evidence-assessment",
       "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
@@ -52,23 +69,10 @@
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31",
+      "updated": "2026-11-19",
       "evidence": [
-        "sources/inputs/2026-10-31-research/README.md"
+        "reviews/daily/2026-11-19.md"
       ]
-    },
-    {
-      "name": "research-evidence-assessment",
-      "category": "research",
-      "path": "skills/research/research-evidence-assessment",
-      "version": "0.1.0",
-      "status": "structurally-checked",
-      "risk": "low",
-      "engagement": "firm-wide",
-      "source": {
-        "type": "original"
-      },
-      "updated": "2026-10-31"
     },
     {
       "name": "evidence-ingest",
@@ -167,16 +171,17 @@
       "name": "engagement-handoff",
       "category": "operations",
       "path": "skills/operations/engagement-handoff",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31",
+      "updated": "2026-11-19",
       "evidence": [
-        "sources/inputs/2026-10-31-research/README.md"
+        "sources/inputs/2026-10-31-research/README.md",
+        "reviews/daily/2026-11-19.md"
       ]
     },
     {
