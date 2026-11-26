@@ -7,6 +7,7 @@
     "path": "skills/category-name/skill-name",
     "version": "0.1.0",
     "status": "drafted | retrieved | inspected | adapted | structurally-checked | evaluated | installed",
+    "risk": "low | moderate | high (foundation/AUTHORIZATION.md \"Risk classes\"; set by what the skill does)",
     "engagement": "firm-wide, or the engagement name",
     "source": {
       "type": "original | upstream",
@@ -17,6 +18,7 @@
     "installed_in": [
       "required when status is installed: project @ release"
     ],
+    "supervised_install": "optional: decisions/NNNN-<topic>.md record, with Status accepted and Decided by owner, approving supervised use of a high-risk skill without evaluation (foundation/AUTHORIZATION.md \"Risk classes\" (c))",
     "updated": "YYYY-MM-DD"
   },
   "skills": [
@@ -26,6 +28,7 @@
       "path": "skills/consulting/idea-assessment",
       "version": "0.3.1",
       "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -42,28 +45,34 @@
       "name": "opportunity-development",
       "category": "consulting",
       "path": "skills/consulting/opportunity-development",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31",
+      "updated": "2026-11-19",
       "evidence": [
-        "sources/inputs/2026-10-31-research/README.md"
+        "sources/inputs/2026-10-31-research/README.md",
+        "reviews/daily/2026-11-19.md"
       ]
     },
     {
       "name": "research-evidence-assessment",
       "category": "research",
       "path": "skills/research/research-evidence-assessment",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31"
+      "updated": "2026-11-19",
+      "evidence": [
+        "reviews/daily/2026-11-19.md"
+      ]
     },
     {
       "name": "evidence-ingest",
@@ -71,6 +80,7 @@
       "path": "skills/research/evidence-ingest",
       "version": "0.3.1",
       "status": "structurally-checked",
+      "risk": "moderate",
       "installed_in": [
         "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); refresh to 0.3.1 at main 6e173f87e4783bf799c7fb58a91f69cb1f07f93a approved in decisions/0007 and not yet copied"
       ],
@@ -121,6 +131,7 @@
       "path": "skills/research/evidence-ingest-legal",
       "version": "0.4.1",
       "status": "structurally-checked",
+      "risk": "high",
       "installed_in": [
         "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); decision 0007 approves refreshing both packages to 0.3.1 at main 6e173f87e4783bf799c7fb58a91f69cb1f07f93a but the copy was not made; that approval does not cover legal 0.3.2 now on main"
       ],
@@ -162,6 +173,7 @@
       "path": "skills/operations/docket-calendar",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -175,62 +187,75 @@
       "name": "engagement-handoff",
       "category": "operations",
       "path": "skills/operations/engagement-handoff",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31",
+      "updated": "2026-11-19",
       "evidence": [
-        "sources/inputs/2026-10-31-research/README.md"
+        "sources/inputs/2026-10-31-research/README.md",
+        "reviews/daily/2026-11-19.md"
       ]
     },
     {
       "name": "institutional-learning",
       "category": "operations",
       "path": "skills/operations/institutional-learning",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31",
+      "updated": "2026-11-20",
       "evidence": [
-        "sources/inputs/2026-10-31-research/README.md"
+        "sources/inputs/2026-10-31-research/README.md",
+        "reviews/daily/2026-11-20.md"
       ]
     },
     {
       "name": "skill-discovery-assessment",
       "category": "skill-engineering",
       "path": "skills/skill-engineering/skill-discovery-assessment",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31"
+      "updated": "2026-11-20",
+      "evidence": [
+        "reviews/daily/2026-11-20.md"
+      ]
     },
     {
       "name": "skill-creation-improvement",
       "category": "skill-engineering",
       "path": "skills/skill-engineering/skill-creation-improvement",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31"
+      "updated": "2026-11-20",
+      "evidence": [
+        "reviews/daily/2026-11-20.md"
+      ]
     },
     {
       "name": "security-audit",
       "category": "security",
       "path": "skills/security/security-audit",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -261,9 +286,9 @@
       "limitations": [
         "No sandbox recorded, so no finding may be labelled confirmed; source-only review",
         "Single-agent fallback is labelled not independent",
-        "Full-mode default output is under the home directory; the engagement must name an output folder outside this repository"
+        "Findings are confidential to the target's owner: the package now asks for confirmation before writing them into any repository or shared folder; firm engagements still name an output folder outside this repository"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-25"
     },
     {
       "name": "verification-before-completion",
@@ -271,6 +296,7 @@
       "path": "skills/engineering/verification-before-completion",
       "version": "0.1.0",
       "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -307,6 +333,7 @@
       "path": "skills/engineering/systematic-debugging",
       "version": "0.1.0",
       "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -347,6 +374,7 @@
       "path": "skills/engineering/test-driven-development",
       "version": "0.3.0",
       "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -381,8 +409,9 @@
       "name": "accessibility",
       "category": "web",
       "path": "skills/web/accessibility",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -411,18 +440,18 @@
       ],
       "limitations": [
         "No compliance guarantee; findings without a rendered-page check are labelled unconfirmed",
-        "Large-text threshold stated in px rather than WCAG pt; some example contrast ratios are approximate",
-        "Level AAA list is partial (23 of 31)",
-        "Upstream example installs axe-core CLI globally; use npx or a disposable environment"
+        "WCAG criterion descriptions are one-line paraphrases; read the W3C text before relying on a criterion",
+        "Lighthouse and axe runs need Node.js, Chrome, and network access to npm and the audited site"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-25"
     },
     {
       "name": "core-web-vitals",
       "category": "web",
       "path": "skills/web/core-web-vitals",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -431,7 +460,7 @@
         "license": "MIT",
         "path": "skills/core-web-vitals",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -448,20 +477,22 @@
         "network": "only for optional field-data and lab tools"
       },
       "evidence": [
-        "skills/web/core-web-vitals/INSPECTION.md"
+        "skills/web/core-web-vitals/INSPECTION.md",
+        "skills/web/core-web-vitals/CHANGES.md"
       ],
       "limitations": [
         "Must be installed together with performance (relative links in both directions)",
-        "Browser-version claims are time-sensitive"
+        "Browser-version and framework-API claims are time-sensitive (checked 2026-11-25: Speculation Rules support, Next.js 16 image props, Safari 26.2 LCP/INP)"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-25"
     },
     {
       "name": "performance",
       "category": "web",
       "path": "skills/web/performance",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -470,7 +501,7 @@
         "license": "MIT",
         "path": "skills/performance",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -488,21 +519,23 @@
         "network": "only for optional tools"
       },
       "evidence": [
-        "skills/web/performance/INSPECTION.md"
+        "skills/web/performance/INSPECTION.md",
+        "skills/web/performance/CHANGES.md"
       ],
       "limitations": [
         "Must be installed together with core-web-vitals",
         "Budget numbers are starting guardrails, not firm pass/fail policy",
-        "Time-sensitive platform claims"
+        "Time-sensitive platform claims (browser support, Baseline status, CrUX and PageSpeed Insights API plans); verify before relying on them"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-26"
     },
     {
       "name": "frontend-design",
       "category": "web",
       "path": "skills/web/frontend-design",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -511,7 +544,7 @@
         "license": "Apache-2.0",
         "path": "skills/frontend-design",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -523,13 +556,14 @@
         "network": "none"
       },
       "evidence": [
-        "skills/web/frontend-design/INSPECTION.md"
+        "skills/web/frontend-design/INSPECTION.md",
+        "skills/web/frontend-design/CHANGES.md"
       ],
       "limitations": [
-        "Memory hints about client preferences must come from the same engagement only",
-        "Visual quality floor is not an accessibility review; pair with accessibility when needed"
+        "Visual quality floor is not an accessibility review; pair with accessibility when needed",
+        "Description says what the skill does but not when to use it; activation not measured"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-26"
     },
     {
       "name": "mcp-builder",
@@ -537,6 +571,7 @@
       "path": "skills/integrations/mcp-builder",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -577,8 +612,9 @@
       "name": "architecture-designer",
       "category": "architecture",
       "path": "skills/architecture/architecture-designer",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -587,7 +623,7 @@
         "license": "MIT",
         "path": "skills/architecture-designer",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -599,15 +635,16 @@
         "network": "none"
       },
       "evidence": [
-        "skills/architecture/architecture-designer/INSPECTION.md"
+        "skills/architecture/architecture-designer/INSPECTION.md",
+        "skills/architecture/architecture-designer/CHANGES.md"
       ],
       "limitations": [
-        "Persona line claims 15+ years of experience; role framing only, the firm does not claim experience",
         "Template example values (technologies, latency and uptime targets) are examples, not requirements",
-        "Some technology claims are dated (for example MongoDB transactions)",
-        "Upstream license copyright line names no holder; attribution kept via metadata"
+        "Upstream license copyright line names no holder; attribution kept via metadata",
+        "Overlaps documentation-and-adrs on ADR writing; routing between them is a judgment (eval case A4)",
+        "Upstream moved the package to plugin/skills/architecture-designer at c9bb262; re-pin from that path"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-26"
     },
     {
       "name": "sql-pro",
@@ -615,6 +652,7 @@
       "path": "skills/data/sql-pro",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -655,6 +693,7 @@
       "path": "skills/data/greenfield-migration",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -693,6 +732,7 @@
       "path": "skills/engineering/two-axis-code-review",
       "version": "0.1.0",
       "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -734,6 +774,7 @@
       "path": "skills/engineering/testing-strategy",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -767,6 +808,7 @@
       "path": "skills/reliability/incident-response",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -805,6 +847,7 @@
       "path": "skills/ai-engineering/promptfoo-evals",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -844,6 +887,7 @@
       "path": "skills/security/security-and-hardening",
       "version": "0.2.0",
       "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -886,6 +930,7 @@
       "path": "skills/architecture/api-and-interface-design",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -920,6 +965,7 @@
       "path": "skills/architecture/documentation-and-adrs",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -951,6 +997,7 @@
       "path": "skills/reliability/observability-and-instrumentation",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -990,6 +1037,7 @@
       "path": "skills/data/deprecation-and-migration",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1025,6 +1073,7 @@
       "path": "skills/engineering/performance-optimization",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1065,7 +1114,7 @@
       "name": "weaver-it",
       "category": "engineering",
       "path": "skills/engineering/weaver-it",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "weaver-it",
@@ -1091,14 +1140,16 @@
         "engagements/weaver-it/reviews/2026-11-25-sequence-adjudication/ADJUDICATION.md",
         "engagements/weaver-it/reviews/2026-11-25-sequence-adjudication/v0.1.0-findings-reissued.md",
         "engagements/weaver-it/reviews/2026-11-25-roadmap-review/findings.json",
-        "skills/engineering/weaver-it/evals/cases.md"
+        "skills/engineering/weaver-it/evals/cases.md",
+        "engagements/weaver-it/audits/2026-11-26-weaver-it-audit/README.md"
       ],
       "limitations": [
-        "Provenance: the owner's Weaver IT v0.1.0 package (upload WeaverIT-v0.1.0.zip, SHA-256 599f9981966cbe7aea87435a3289cd773bdacafd7c09c71163dafbefa7016a30), built for the owner by an AI builder on 2026-11-25; source.type stays original. SKILL.md, agents/, references/ and scripts/ are byte-identical to the release; the three tests/ files differ only in the import-path line",
+        "Provenance: the owner's Weaver IT v0.1.0 package (upload WeaverIT-v0.1.0.zip, SHA-256 599f9981966cbe7aea87435a3289cd773bdacafd7c09c71163dafbefa7016a30), built for the owner by an AI builder on 2026-11-25; source.type stays original. agents/, references/ and scripts/ are byte-identical to the release; the three tests/ files differ only in the import-path line; SKILL.md changed in 0.2.0 (Boundaries section and approval wording, from the 2026-11-26 audit) and is no longer the release text",
+        "Risk class moderate, not high: by its Boundaries section the skill excludes client-privileged material and never acts on external or production systems without the user's approval naming the action; it prepares such actions. If it is ever given matter work, reclassify it as high",
         "The offline reference scripts are a demonstration, not a security boundary, and v0.1.0 carries 22 open findings in the reissued register of 2026-11-25 (20 High, 2 Medium), including no run-wide dispatch budget (WIR-001), no run-scoped concurrency limit (WIR-002), late results accepted after a cancellation-suppressed timeout (WIR-003) and approval reuse not prevented (WIR-005). A remediation candidate is in the review record; the adjudication reports it fails 14 of the 22 original tests (8 pass, 7 failures, 7 errors), and it is not adopted",
         "Production use is not accepted: the adjudication's disposition is synthetic development only; no policy gateway, durable store, host enforcement or independent human release review exists",
         "Overlaps firm skills (verification-before-completion, systematic-debugging, two-axis-code-review, architecture-designer, security-audit, incident-response) and the firm foundation; its evidence labels (Independently Measured, Source Verified, Developer Reported, Unverified, Not Applicable) and permission tiers are its own, not the firm's",
-        "Builder-run checks only: the 22 delivered unit tests pass on Python 3.13.18 in this repository (run 2026-11-26); evals/cases.md has 18 cases and no recorded run"
+        "Builder-run checks only: the 22 delivered unit tests pass on Python 3.13.18 in this repository (run 2026-11-26); evals/cases.md has 28 cases (19 critical, 7 of them boundary cases) and no recorded run"
       ],
       "updated": "2026-11-26"
     },
@@ -1108,6 +1159,7 @@
       "path": "skills/legal/ga-cobb",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1147,6 +1199,7 @@
       "path": "skills/legal/ga-consumer-debt",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1186,6 +1239,7 @@
       "path": "skills/legal/ga-county-courts",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1225,6 +1279,7 @@
       "path": "skills/legal/ga-deadlines",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1268,6 +1323,7 @@
       "path": "skills/legal/ga-discovery",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1307,6 +1363,7 @@
       "path": "skills/legal/ga-draft-declaration",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1347,6 +1404,7 @@
       "path": "skills/legal/ga-draft-motion",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1389,6 +1447,7 @@
       "path": "skills/legal/ga-draft-note",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1431,6 +1490,7 @@
       "path": "skills/legal/ga-draft-order",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1473,6 +1533,7 @@
       "path": "skills/legal/ga-fact-check",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1512,6 +1573,7 @@
       "path": "skills/legal/ga-family-court",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1551,6 +1613,7 @@
       "path": "skills/legal/ga-family-law",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1591,6 +1654,7 @@
       "path": "skills/legal/ga-file-packet",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1633,6 +1697,7 @@
       "path": "skills/legal/ga-first-30-days",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1672,6 +1737,7 @@
       "path": "skills/legal/ga-fulton",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1711,6 +1777,7 @@
       "path": "skills/legal/ga-gwinnett",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1750,6 +1817,7 @@
       "path": "skills/legal/ga-hearings",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1789,6 +1857,7 @@
       "path": "skills/legal/ga-law-references",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1829,6 +1898,7 @@
       "path": "skills/legal/ga-magistrate",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1868,6 +1938,7 @@
       "path": "skills/legal/ga-post-judgment",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1907,6 +1978,7 @@
       "path": "skills/legal/ga-pro-se",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1946,6 +2018,7 @@
       "path": "skills/legal/ga-quality-check",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1989,6 +2062,7 @@
       "path": "skills/legal/ga-schedule-hearing",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -2028,6 +2102,7 @@
       "path": "skills/legal/ga-state-court",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -2067,6 +2142,7 @@
       "path": "skills/legal/ga-statewide-format",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -2110,6 +2186,7 @@
       "path": "skills/legal/ga-submit-order",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -2149,6 +2226,7 @@
       "path": "skills/legal/ga-criminal-deadline-sentinel",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2184,6 +2262,7 @@
       "path": "skills/legal/ga-statute-authority-ledger",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2220,6 +2299,7 @@
       "path": "skills/legal/ga-civil-litigation",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2252,6 +2332,7 @@
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2288,6 +2369,7 @@
       "path": "skills/legal/ga-domestic-relations",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2320,6 +2402,7 @@
       "path": "skills/legal/ga-real-property",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2352,6 +2435,7 @@
       "path": "skills/legal/ga-estates-trusts",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2384,6 +2468,7 @@
       "path": "skills/legal/ga-personal-injury",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2416,6 +2501,7 @@
       "path": "skills/legal/ga-proposed-order-candor-gate",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2457,6 +2543,7 @@
       "path": "skills/operations/skill-library",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "original"

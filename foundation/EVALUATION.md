@@ -1,6 +1,6 @@
 # Skill Status and Evaluation Standard
 
-Version: 1.1.0 (1.0.0 on `main` since merge commit `030657d`; 1.1.0 machine-checkable evidence rules incorporated through PR #2 and PR #3, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md); owner adoption status of its contents: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md); the owner explicitly required machine-checkable evaluation evidence, see 0003)
+Version 1.2.0. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
 
 A skill's status in `catalog.json` is a claim. Each status requires the evidence below. A skill does not advance without it, and `scripts/validate.py` enforces the parts that can be checked mechanically.
 
@@ -13,8 +13,8 @@ A skill's status in `catalog.json` is a claim. Each status requires the evidence
 | `inspected` | Upstream content, scripts, dependencies, and license actually read | `INSPECTION.md` in the skill folder listing what was read, risks found, and license compatibility |
 | `adapted` | Upstream skill modified for our use | `CHANGES.md` in the skill folder recording each adaptation and why |
 | `structurally-checked` | Package is well-formed | `python3 scripts/validate.py` passes with the skill present |
-| `evaluated` | Behavior tested against cases and results recorded | `evals/cases.md` and `evals/results.md` meet the bar below |
-| `installed` | Running in a named consuming project | Catalog `installed_in` names each project and the release installed; Tier 2 approval recorded |
+| `evaluated` | Behavior tested against cases and results recorded | `evals/cases.md` and `evals/results.json` meet the bar below (`evals/results.md` is an optional narrative) |
+| `installed` | Running in a named consuming project | Catalog `installed_in` names each project and the release installed; Tier 2 approval recorded; the controls for the skill's risk class ([AUTHORIZATION.md](AUTHORIZATION.md) "Risk classes"). A low-risk skill can be installed once structurally checked; a high-risk skill needs the `evaluated` evidence first, unless the owner approved supervised use (`supervised_install`) |
 
 Original skills normally go `drafted → structurally-checked → evaluated`. Upstream skills normally go `retrieved → inspected → adapted (if modified) → structurally-checked → evaluated`.
 
@@ -29,7 +29,7 @@ Original skills normally go `drafted → structurally-checked → evaluated`. Up
 
 Case IDs in `evals/cases.md` start with `A` (activation), `T` (core task), or `E` (edge and failure), followed by a number (`A1`, `T2`, `E3`); the last column of each case row says `yes` when the case is critical. At least one case of each kind is required.
 
-`evals/results.json` is the machine-checkable record that `scripts/validate.py` reads before accepting `evaluated` or `installed`. Each run records:
+`evals/results.json` is the machine-checkable record that `scripts/validate.py` reads before accepting `evaluated`, or `installed` for a high-risk skill. Each run records:
 
 - `date` (YYYY-MM-DD), `platform` (Claude, ChatGPT/Codex, or other), `model`, and `skill_version` (the catalog version tested).
 - `content_digest`: the evaluation fingerprint at the time of the run (`python3 scripts/validate.py --digest skills/<category>/<name>`). It covers the package content and the case definitions: every package file, including `evals/cases.md` and any fixtures, prompts, or graders under `evals/`, except the firm's provenance records (`UPSTREAM.json`, `INSPECTION.md`, `CHANGES.md`) and result artifacts (`evals/results.json`, `evals/results.md`, and `evals/results/`, `evals/runs/`, `evals/reports/`). Any change to the skill's instructions or supporting files, or to a case's expected behavior or critical designation, makes earlier runs stale; recording results does not.

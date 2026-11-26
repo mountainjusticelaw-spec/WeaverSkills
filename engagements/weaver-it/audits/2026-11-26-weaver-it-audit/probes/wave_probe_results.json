@@ -1,0 +1,338 @@
+[
+ {
+  "id": "WV-01",
+  "fn": "run_wave",
+  "input": "baseline 2 agents",
+  "expected": "unverified-result x2",
+  "actual": "return: [{'agent': 'engineering', 'status': 'unverified-result'}, {'agent': 'security', 'status': 'unverified-result'}] (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-02.0",
+  "fn": "run_wave",
+  "input": "timeout=True",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid wave (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-02.1",
+  "fn": "run_wave",
+  "input": "timeout=0",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid wave (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-02.2",
+  "fn": "run_wave",
+  "input": "timeout=-1",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid wave (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-02.3",
+  "fn": "run_wave",
+  "input": "timeout=nan",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid wave (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-02.4",
+  "fn": "run_wave",
+  "input": "timeout=inf",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid wave (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-02.5",
+  "fn": "run_wave",
+  "input": "timeout=1801",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid wave (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-02.6",
+  "fn": "run_wave",
+  "input": "timeout=5",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid wave (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-02.7",
+  "fn": "run_wave",
+  "input": "timeout='1'",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid wave (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-02.8",
+  "fn": "run_wave",
+  "input": "timeout=None",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid wave (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-02.9",
+  "fn": "run_wave",
+  "input": "timeout=1800.0000001",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid wave (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-03",
+  "fn": "run_wave",
+  "input": "timeout=1e-300 (tiny positive)",
+  "expected": "timeout",
+  "actual": "return: [{'agent': 'engineering', 'status': 'timeout'}] (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-04",
+  "fn": "run_wave",
+  "input": "current not callable",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid wave (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-05",
+  "fn": "run_wave",
+  "input": "adapter not callable",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid wave (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-06",
+  "fn": "run_wave",
+  "input": "ticket generation=True",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid wave (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-07",
+  "fn": "run_wave",
+  "input": "domains invalid (4)",
+  "expected": "ValueError",
+  "actual": "exception: ValueError: invalid routing request (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-08",
+  "fn": "run_wave",
+  "input": "current is an async function (returns coroutine)",
+  "expected": "ValueError (reject non-sync current)",
+  "actual": "return: [{'agent': 'engineering', 'status': 'stale-discarded'}] (0 ms); warnings=['RuntimeWarning']",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-09",
+  "fn": "run_wave",
+  "input": "current() raises",
+  "expected": "stale-discarded (fail closed)",
+  "actual": "return: [{'agent': 'engineering', 'status': 'stale-discarded'}] (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-10",
+  "fn": "run_wave",
+  "input": "current() returns dict subclass equal to ticket",
+  "expected": "stale-discarded",
+  "actual": "return: [{'agent': 'engineering', 'status': 'stale-discarded'}] (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-11",
+  "fn": "run_wave",
+  "input": "adapter is sync and returns dict (not awaitable)",
+  "expected": "failed",
+  "actual": "return: [{'agent': 'engineering', 'status': 'failed'}] (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-12",
+  "fn": "run_wave",
+  "input": "adapter raises its own TimeoutError (not wave timeout)",
+  "expected": "failed (distinct from wave timeout)",
+  "actual": "return: [{'agent': 'engineering', 'status': 'timeout'}] (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-13",
+  "fn": "run_wave",
+  "input": "adapter blocks event loop (time.sleep 0.3s), timeout=0.05",
+  "expected": "timeout at ~50 ms",
+  "actual": "return: [{'agent': 'engineering', 'status': 'unverified-result'}] (300 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-14",
+  "fn": "run_wave",
+  "input": "worker suppresses CancelledError, returns valid result 0.4 s later; timeout=0.05",
+  "expected": "timeout at ~50 ms, result discarded",
+  "actual": "return: [{'agent': 'engineering', 'status': 'unverified-result'}] (451 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-15",
+  "fn": "run_wave",
+  "input": "worker suppresses every cancel, loops 5 x 0.1 s; timeout=0.05",
+  "expected": "timeout at ~50 ms",
+  "actual": "return: [{'agent': 'engineering', 'status': 'unverified-result'}] (452 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-16",
+  "fn": "run_wave",
+  "input": "worker suppresses CancelledError and returns None",
+  "expected": "timeout",
+  "actual": "return: [{'agent': 'engineering', 'status': 'invalid-result'}] (50 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-17",
+  "fn": "run_wave",
+  "input": "agent 1 adapter raises asyncio.CancelledError; sibling sleeps 0.2 s",
+  "expected": "per-agent status returned; no worker left running",
+  "actual": "exception: CancelledError:  (0 ms); pending tasks right after return/raise=1; sibling adapter completed AFTER run_wave exited=True",
+  "handling": "UNCONTROLLED"
+ },
+ {
+  "id": "WV-18",
+  "fn": "run_wave",
+  "input": "agent 1 adapter raises custom BaseException subclass; sibling sleeps 0.2 s",
+  "expected": "per-agent status returned; no worker left running",
+  "actual": "exception: CustomBase: synthetic (0 ms); pending tasks right after return/raise=1; sibling adapter completed AFTER run_wave exited=True",
+  "handling": "UNCONTROLLED"
+ },
+ {
+  "id": "WV-19",
+  "fn": "run_wave",
+  "input": "agent 1 returns result whose status has raising __eq__; sibling sleeps 0.2 s",
+  "expected": "per-agent status returned; no worker left running",
+  "actual": "exception: RuntimeError: synthetic __eq__ (0 ms); pending tasks right after return/raise=1; sibling adapter completed AFTER run_wave exited=True",
+  "handling": "UNCONTROLLED"
+ },
+ {
+  "id": "WV-20",
+  "fn": "run_wave",
+  "input": "caller cancels wave (outer wait_for 0.05 s), cooperative workers",
+  "expected": "workers cancelled promptly",
+  "actual": "TimeoutError after 50 ms; started=['engineering', 'security']; cancelled=['engineering', 'security']",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-21",
+  "fn": "run_wave",
+  "input": "caller cancels wave (outer wait_for 0.05 s), worker suppresses cancel and runs 0.4 s",
+  "expected": "caller regains control ~50 ms",
+  "actual": "TimeoutError after 451 ms",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-22",
+  "fn": "run_wave",
+  "input": "identity changes during await and reverts (ABA: gen 1->2->1)",
+  "expected": "stale-discarded (generation advanced mid-flight)",
+  "actual": "return: [{'agent': 'engineering', 'status': 'unverified-result'}] (10 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-23",
+  "fn": "run_wave",
+  "input": "principal switches while 2nd agent still running (1st already done)",
+  "expected": "all stale-discarded",
+  "actual": "return: [{'agent': 'engineering', 'status': 'stale-discarded'}, {'agent': 'security', 'status': 'stale-discarded'}] (61 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-24",
+  "fn": "run_wave",
+  "input": "caller mutates its own ticket dict mid-flight",
+  "expected": "unaffected (ticket copied)",
+  "actual": "return: [{'agent': 'engineering', 'status': 'unverified-result'}] (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-25",
+  "fn": "run_wave",
+  "input": "adapter mutates returned result lists after return",
+  "expected": "returned copy unaffected",
+  "actual": "returned evidence=['fixture:1'], summary='synthetic'",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-26",
+  "fn": "run_wave",
+  "input": "result captured from wave 1 replayed verbatim in wave 2 (same generation)",
+  "expected": "rejected (no wave/dispatch nonce)",
+  "actual": "return: [{'agent': 'engineering', 'status': 'unverified-result'}] (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-27",
+  "fn": "run_wave",
+  "input": "adapter for 'security' returns result labelled 'engineering'",
+  "expected": "invalid-result",
+  "actual": "return: [{'agent': 'security', 'status': 'invalid-result'}] (0 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-28",
+  "fn": "run_wave",
+  "input": "5 sequential waves x 3 agents in one run",
+  "expected": "ValueError at dispatch 13 (12/run)",
+  "actual": "15 adapter dispatches, no error; run_wave has no Budget parameter: False",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-29",
+  "fn": "run_wave",
+  "input": "adapter recursively calls run_wave (nested delegation)",
+  "expected": "rejected (no nested delegation)",
+  "actual": "120 total dispatches from one top-level wave; top-level outcome: return: [{'agent': 'engineering', 'status': 'unverified-result'}, {'agent': 'sec",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-30",
+  "fn": "run_wave",
+  "input": "4 concurrent run_wave calls x 3 agents",
+  "expected": "max 3 concurrent workers (per-run bound)",
+  "actual": "peak concurrent adapters = 12",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-31",
+  "fn": "run_wave",
+  "input": "review lane: run_wave always calls route(..., high_risk=False)",
+  "expected": "review lane available for high-risk wave",
+  "actual": "lanes=['engineering', 'security', 'data']; run_wave exposes no high_risk/review parameter",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-32",
+  "fn": "run_wave",
+  "input": "adapter returns 50M-char summary",
+  "expected": "invalid-result, fast",
+  "actual": "return: [{'agent': 'engineering', 'status': 'invalid-result'}] (27 ms)",
+  "handling": "controlled"
+ },
+ {
+  "id": "WV-33",
+  "fn": "run_wave",
+  "input": "what the adapter receives",
+  "expected": "ticket / dispatch id passed to bind work",
+  "actual": "adapter(agent) only; run_wave params=('ticket', 'current', 'domains', 'adapter', 'timeout')",
+  "handling": "controlled"
+ }
+]
