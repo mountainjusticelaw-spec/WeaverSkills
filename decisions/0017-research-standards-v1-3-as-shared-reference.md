@@ -24,6 +24,10 @@ Proposed, for the owner to accept, amend or reject:
 7. **`elite-georgia-civil-litigation-strategist` and `ga-proposed-order-candor-gate` move to 0.2.0.** The strategist takes the standard's rules into its text and evals. The gate takes them as conversation output rules only; no script, test or fixture changes, so `gate_verdict.py` and `report.md` do not yet render the stamp or the COMPLETION block (backlog).
 8. **`ga-research-standards` is risk class high**, because it sets how authorities and deadlines are labelled in work product the attorney relies on, though it files and sends nothing.
 
+## Before merge
+
+This record is **proposed**. Merging the PR would put 0.2.0 text into two operative legal skills, so the strategist and the gate would label authorities by the standard's rules while no owner statement accepts them (decision 0003, items 1 and 3). The PR therefore stays unmerged until the owner names this decision in a message, either accepting it as written or amending items 1 to 8. The agent then records the owner's statement here, changes the status to accepted, and the owner merges. If the owner rejects it, the fallback is the audit alone.
+
 ## Alternatives considered
 
 - **Audit only, no repository changes.** Cheapest if the owner meant something else. Rejected as the default because the remark read as a request to adopt, and a branch can be discarded at no cost.
@@ -36,11 +40,12 @@ Proposed, for the owner to accept, amend or reject:
 - Both Georgia skills now state the standard's stamp, status, deadline, fact and escalation rules, and say where they are stricter. None of the three skills is evaluated; their new cases are written and not run.
 - The standard's unconfirmed claims stay LEAD until primary text is read, and the AM rows stay unmapped until the owner supplies the authority map.
 - Owner choices left open: whether connector text may ever count as VERIFIED; whether ATTORNEY-VERIFIED should map to LEAD; the risk class; the 0.2.0 numbering.
+- The strategist and the gate list `ga-research-standards` as a skill dependency, because each points to its crosswalk; the statute ledger does not.
 - To undo: revert the PR, or delete `skills/legal/ga-research-standards/` and the crosswalk references in the two skills.
 
 ## Evidence
 
 - `skills/legal/ga-research-standards/references/crosswalk.md`, `verification-status.md`, `completion-block.md`
 - `skills/legal/ga-research-standards/evals/cases.md` (23 cases, not run)
-- `skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md` (42 cases) and `skills/legal/ga-proposed-order-candor-gate/evals/cases.md` (52 cases), neither run
+- `skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md` (42 cases) and `skills/legal/ga-proposed-order-candor-gate/evals/cases.md` (53 cases), neither run
 - Verification of the standard's own claims on 2026-11-26 read text through Descrybe and Tavily, "via connector, not direct"; no row is VERIFIED.

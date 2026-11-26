@@ -101,7 +101,7 @@ The attorney's Research Standards v1.3 (kept with the `ga-research-standards` sk
 | Standard status | This gate |
 |---|---|
 | VERIFIED | Never stated. The gate never clears a citation, and text read through a connector is LEAD, "via connector, not direct" |
-| LEAD, UNVERIFIED | Any check at a non-primary tier, a `summary` or `headnote` scope, an `UNVERIFIED` check, and any text delivered by a connector |
+| LEAD, UNVERIFIED | The default status. Any check at a non-primary tier, a `summary` or `headnote` scope, an `UNVERIFIED` check, any text delivered by a connector, and an authority whose text came from a primary official source with every check passed (the gate never clears a citation, so that case is LEAD too) |
 | CHECK CURRENCY | The statute-currency review note (the 2025-session limit) |
 | REPEALED | Report as a failed check (Still good for a case, Right version for a statute), with the successor if known |
 | AUTHORITY NOT FOUND | The finding `AUTHORITY_NOT_FOUND` is the same finding. Write "AUTHORITY NOT FOUND" in the conversation; the script token is unchanged |
@@ -113,7 +113,7 @@ The stamp's six fields map as follows.
 
 | Field | Where it comes from |
 |---|---|
-| Citation and pinpoint | The document's own cite. Every pinpoint is listed in the `PINPOINTS_UNCHECKED` review note and stays unchecked until the reviewer checks it |
+| Citation and pinpoint | The document's own cite. Every pinpoint is listed in the `PINPOINTS_UNCHECKED` review note and stays unchecked until the reviewer checks it. The ledger and `says_it` are per authority: when one authority is cited for more than one distinct proposition, write one stamp line per proposition, record `says_it` `PASS` only if all are supported, and otherwise record `FAIL` or `UNVERIFIED` naming the proposition |
 | Source actually opened | The ledger's `source_ref`, or "none: not retrieved" |
 | Decision or effective date | `controls.rule33_2_facts.decision_date` for a Court of Appeals case, otherwise from the opinion; for a statute, the effective date and applicability clause, if known |
 | Accessed | The ledger's `retrieved_on` |

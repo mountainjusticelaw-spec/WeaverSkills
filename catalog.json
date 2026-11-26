@@ -2322,7 +2322,7 @@
           "Research connectors for pulling statutes, rules and opinions in the session (for example Descrybe, Midpage, Tavily); without one, every authority stays a LEAD",
           "Official sources for final checks: legis.ga.gov, gasupreme.us, gaappeals.gov, georgiacourts.gov"
         ],
-        "skills": [],
+        "skills": ["ga-research-standards"],
         "credentials": [],
         "network": "none required; pulls authority only through research connectors the session already has"
       },
@@ -2495,7 +2495,7 @@
           "Research connector or primary-source access to retrieve full opinion and statute text (for example Descrybe, Midpage, Tavily); a connector's text is labelled via connector, not direct",
           "Statute-authority ledger rows for statute and rule version checks (consumer fields in references/ledger-interface.md)"
         ],
-        "skills": [],
+        "skills": ["ga-research-standards"],
         "credentials": [],
         "network": "none for the scripts; retrieval uses whatever research connectors the session has"
       },
@@ -2516,7 +2516,7 @@
         "Authority notes and the circuit AI-order matrix were verified 2026-11-25 via connector, not direct; Georgia Code text available stops at the 2025 session and the 2026 acts are not incorporated",
         "Court of Appeals Rule 33.2 is encoded from the rules effective March 26, 2026; Supreme Court of Georgia and federal decisions are not encoded; only the Appalachian Judicial Circuit AI-order rows are verified excerpts",
         "v0.2.0 (2026-11-26) adds the owner's Research Standards v1.3 output rules (authority stamp, the exact phrase \"Citator not run\", COMPLETION block, escalation list, embedded-instruction rule) as conversation guidance only; gate_verdict.py and report.md do not render them yet, and no script, test or fixture changed",
-        "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md (52 cases), but no evaluation run is recorded"
+        "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md (53 cases), but no evaluation run is recorded"
       ],
       "updated": "2026-11-26"
     },
@@ -2535,7 +2535,7 @@
         "required": [],
         "optional": [
           "Research connectors for opening primary text when a row in references/verification-status.md is re-checked; without one, every row stays LEAD",
-          "The three Georgia skills it maps onto (elite-georgia-civil-litigation-strategist, ga-proposed-order-candor-gate, ga-statute-authority-ledger); none of them depends on this skill"
+          "The three Georgia skills it maps onto (elite-georgia-civil-litigation-strategist, ga-proposed-order-candor-gate, ga-statute-authority-ledger); the strategist and the gate list this skill as a dependency for the crosswalk, and the statute ledger does not"
         ],
         "skills": [],
         "credentials": [],
