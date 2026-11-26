@@ -22,7 +22,7 @@ Distinct from `legal-builder-hub` (skill authoring) and `weaver-it` (firm IT / i
 
 | Date | Decision | By | Record |
 |---|---|---|---|
-| 2026-11-26 | Office bot packs stay engagement-scoped; promote register + claim-state patterns only | agent (proposed; owner acceptance pending) | [decisions/0017](../../decisions/0017-office-bot-packs-engagement-scoped.md) |
+| 2026-11-26 | Office bot packs stay engagement-scoped; promote register + claim-state patterns only | agent (proposed; owner acceptance pending) | [decisions/0018](../../decisions/0018-office-bot-packs-engagement-scoped.md) |
 
 ## Active firm skills from this engagement
 
@@ -38,10 +38,10 @@ Distinct from `legal-builder-hub` (skill authoring) and `weaver-it` (firm IT / i
 | E-001 | Research rebuild vs existing `ga-deadlines` / criminal sentinel | done |
 | E-002 | Ship `georgia-obligation-register-draft` 0.1.0 | done |
 | E-003 | Ship `claim-verification-states` 0.1.0 | done |
-| E-004 | Owner accept/supersede decision 0017; independent eval; install choice | open (owner) |
+| E-004 | Owner accept/supersede decision 0018; independent eval; install choice | open (owner) |
 
 ## Related
 
 - Research: `sources/research/2026-11-26-office-bot-concepts-rebuild/`
-- Decision: `decisions/0017-office-bot-packs-engagement-scoped.md`
+- Decision: `decisions/0018-office-bot-packs-engagement-scoped.md`
 - Prior analysis (reset session): uploaded Install Packet / Docket v7.2 / Criminal Elite docs — concepts only; packs not committed here

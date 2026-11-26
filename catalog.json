@@ -2314,7 +2314,7 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2327,7 +2327,7 @@
           "Research connectors for pulling statutes, rules and opinions in the session (for example Descrybe, Midpage, Tavily); without one, every authority stays a LEAD",
           "Official sources for final checks: legis.ga.gov, gasupreme.us, gaappeals.gov, georgiacourts.gov"
         ],
-        "skills": [],
+        "skills": ["ga-research-standards"],
         "credentials": [],
         "network": "none required; pulls authority only through research connectors the session already has"
       },
@@ -2335,7 +2335,8 @@
         "skills/legal/elite-georgia-civil-litigation-strategist/references/authority-register.csv",
         "skills/legal/elite-georgia-civil-litigation-strategist/references/register-guide.md",
         "skills/legal/elite-georgia-civil-litigation-strategist/references/changes-from-v2.8.md",
-        "skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md"
+        "skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md",
+        "skills/legal/ga-research-standards/references/crosswalk.md"
       ],
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
@@ -2343,9 +2344,10 @@
         "Pre-check of 127 propositions on 2026-11-25 through research connectors, not official sources; no row is VERIFIED; statute text comes from a mirror current through the 2025 session, so 2026 acts are unchecked; 142 of 217 cited statute sections and most case holdings were not checked",
         "Three register rows are DISCREPANCY (§ 16-14-8, § 9-11-11.1, Forrest v. Peacock) and two case reporter cites are LEADs; the reference files carry the corrected text. The appeal route for an order denying a motion to compel arbitration under the Georgia Arbitration Code is unresolved (§ 9-9-16)",
         "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
-        "Not evaluated; evals/cases.md has 32 cases and no recorded run"
+        "v0.2.0 (2026-11-26) applies the owner's Research Standards v1.3 through the ga-research-standards crosswalk: stricter rule wins, text read through a connector is capped at LEAD, a case row stays at CONFIRMED-CHECK until the attorney records a citator run, and ATTORNEY-VERIFIED maps to LEAD; the standard's AM-xxx row IDs are not in this repository, and its conflict rules and Evidence Code exception are LEAD",
+        "Not evaluated; evals/cases.md has 42 cases and no recorded run"
       ],
-      "updated": "2026-11-25"
+      "updated": "2026-11-26"
     },
     {
       "name": "ga-domestic-relations",
@@ -2483,7 +2485,7 @@
       "name": "ga-proposed-order-candor-gate",
       "category": "legal",
       "path": "skills/legal/ga-proposed-order-candor-gate",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2498,7 +2500,7 @@
           "Research connector or primary-source access to retrieve full opinion and statute text (for example Descrybe, Midpage, Tavily); a connector's text is labelled via connector, not direct",
           "Statute-authority ledger rows for statute and rule version checks (consumer fields in references/ledger-interface.md)"
         ],
-        "skills": [],
+        "skills": ["ga-research-standards"],
         "credentials": [],
         "network": "none for the scripts; retrieval uses whatever research connectors the session has"
       },
@@ -2509,7 +2511,8 @@
         "skills/legal/ga-proposed-order-candor-gate/references/circuit-ai-orders.md",
         "skills/legal/ga-proposed-order-candor-gate/assets/audit_log.schema.json",
         "skills/legal/ga-proposed-order-candor-gate/tests/support.py",
-        "skills/legal/ga-proposed-order-candor-gate/evals/cases.md"
+        "skills/legal/ga-proposed-order-candor-gate/evals/cases.md",
+        "skills/legal/ga-research-standards/references/crosswalk.md"
       ],
       "limitations": [
         "Returns only HOLD or ATTORNEY_REVIEW_READY; never clears a citation, never invents or repairs one, never signs or fills in a court's certification",
@@ -2517,9 +2520,50 @@
         "Extraction is pattern matching: constitutional citation forms are limited and old two-part Code section forms are flagged by a stray-section check, not parsed",
         "Authority notes and the circuit AI-order matrix were verified 2026-11-25 via connector, not direct; Georgia Code text available stops at the 2025 session and the 2026 acts are not incorporated",
         "Court of Appeals Rule 33.2 is encoded from the rules effective March 26, 2026; Supreme Court of Georgia and federal decisions are not encoded; only the Appalachian Judicial Circuit AI-order rows are verified excerpts",
-        "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md, but no evaluation run is recorded"
+        "v0.2.0 (2026-11-26) adds the owner's Research Standards v1.3 output rules (authority stamp, the exact phrase \"Citator not run\", COMPLETION block, escalation list, embedded-instruction rule) as conversation guidance only; gate_verdict.py and report.md do not render them yet, and no script, test or fixture changed",
+        "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md (53 cases), but no evaluation run is recorded"
       ],
-      "updated": "2026-11-25"
+      "updated": "2026-11-26"
+    },
+    {
+      "name": "ga-research-standards",
+      "category": "legal",
+      "path": "skills/legal/ga-research-standards",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Research connectors for opening primary text when a row in references/verification-status.md is re-checked; without one, every row stays LEAD",
+          "The three Georgia skills it maps onto (elite-georgia-civil-litigation-strategist, ga-proposed-order-candor-gate, ga-statute-authority-ledger); the strategist and the gate list this skill as a dependency for the crosswalk, and the statute ledger does not"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required; re-checks use research connectors the session already has"
+      },
+      "evidence": [
+        "skills/legal/ga-research-standards/references/research-standards-v1.3.md",
+        "skills/legal/ga-research-standards/references/crosswalk.md",
+        "skills/legal/ga-research-standards/references/verification-status.md",
+        "skills/legal/ga-research-standards/references/completion-block.md",
+        "skills/legal/ga-research-standards/evals/cases.md"
+      ],
+      "limitations": [
+        "Reference and labelling skill only: it applies the owner's Research Standards v1.3 (a byte-identical copy of the uploaded file, SHA-256 d905505eb2f4f5a96d389bb6d3f3e3ad3ccdbb9811bc8ccb06e76eb4916d83fe) to the Georgia skills; it does not research authority, file, serve or send anything",
+        "Risk class is high because it sets how authorities and deadlines are labelled in work product the attorney relies on, even though it produces no filing; the owner may reclassify it",
+        "Nothing is VERIFIED: every check of the standard's own claims on 2026-11-26 read text through a connector (Descrybe, Tavily), via connector, not direct; the Constitution text came from a 2022-02 file and the Superior Court rules from the 2026-04-09 compilation",
+        "The standard's AM-001 to AM-124 row IDs are not in this repository; the crosswalk maps only the rows the standard's own text describes and writes \"AM-row: none in this repo\" for the rest",
+        "Unconfirmed claims stay LEAD: Ga. Const. art. I, sec. II, para. V \"(a)\" (the retrieved text shows no subdivision), the Almanza clause that the Eleventh Circuit prevails over other circuits (not located), five bare case names (White, Green, Rosenbaum, Lofton, Olevik), HB 176 (2025) and the 2024 appellate-jurisdiction act (CHECK CURRENCY)",
+        "USCR 1.2 as the standard states it is incomplete: a case-specific order under USCR 1.5 may supersede a specific uniform rule",
+        "Criminal-only items in the standard (Brady to Barker, sec. 17-7-110, sec. 17-4-62, USCR 26.1, 31.x) are carried as LEAD and marked N/A for civil and court-document work",
+        "Not evaluated; evals/cases.md has 23 cases and no recorded run"
+      ],
+      "updated": "2026-11-26"
     },
     {
       "name": "skill-library",
@@ -2601,14 +2645,14 @@
       },
       "evidence": [
         "sources/research/2026-11-26-office-bot-concepts-rebuild/README.md",
-        "decisions/0017-office-bot-packs-engagement-scoped.md",
+        "decisions/0018-office-bot-packs-engagement-scoped.md",
         "skills/legal/georgia-obligation-register-draft/evals/cases.md",
         "skills/legal/georgia-obligation-register-draft/tests/test_validate_register.py"
       ],
       "limitations": [
         "Draft-only: statuses stop at Proposed unless human evidence is supplied; never writes calendars",
         "Delegates arithmetic to ga-deadlines / ga-criminal-deadline-sentinel; does not certify holiday or term tables",
-        "Field vocabulary adapted from Docket v7.2 concepts; the instruction packs themselves are engagement-scoped (decision 0017)",
+        "Field vocabulary adapted from Docket v7.2 concepts; the instruction packs themselves are engagement-scoped (decision 0018)",
         "Not evaluated; script tests cover validate_register.py only",
         "Risk class high: legal category / matter deadlines (decision 0015)"
       ],
@@ -2638,7 +2682,7 @@
       },
       "evidence": [
         "sources/research/2026-11-26-office-bot-concepts-rebuild/README.md",
-        "decisions/0017-office-bot-packs-engagement-scoped.md",
+        "decisions/0018-office-bot-packs-engagement-scoped.md",
         "skills/research/claim-verification-states/evals/cases.md"
       ],
       "limitations": [

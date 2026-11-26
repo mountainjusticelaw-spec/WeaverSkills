@@ -66,7 +66,7 @@ Column "Evaluated / installed" reads "no" for both in every row.
 
 | Skill | Category | Version | Origin | Packaged | Structurally checked | Eval cases | Evaluated / installed | Script checks |
 |---|---|---|---|---|---|---|---|---|
-| `georgia-obligation-register-draft` | legal | 0.1.0 | firm original (Docket v7.2 concepts; packs stay engagement-scoped, decision 0017); risk `high` | yes | yes (this branch) | written, not run | no | `validate_register.py`: unit tests in package `tests/` |
+| `georgia-obligation-register-draft` | legal | 0.1.0 | firm original (Docket v7.2 concepts; packs stay engagement-scoped, decision 0018); risk `high` | yes | yes (this branch) | written, not run | no | `validate_register.py`: unit tests in package `tests/` |
 | `claim-verification-states` | research | 0.1.0 | firm original; risk `high` (filing-ready / citation gates) | yes | yes (this branch) | written, not run | no | no scripts |
 
 Record: [sources/research/2026-11-26-office-bot-concepts-rebuild](../sources/research/2026-11-26-office-bot-concepts-rebuild/README.md).

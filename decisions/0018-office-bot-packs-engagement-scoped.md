@@ -1,4 +1,4 @@
-# 0017 — Office bot instruction packs stay engagement-scoped
+# 0018 — Office bot instruction packs stay engagement-scoped
 
 - **Status:** proposed
 - **Date:** 2026-11-26
