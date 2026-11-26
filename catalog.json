@@ -1095,7 +1095,7 @@
       "name": "weaver-it",
       "category": "engineering",
       "path": "skills/engineering/weaver-it",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "weaver-it",
