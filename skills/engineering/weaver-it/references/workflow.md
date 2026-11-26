@@ -5,7 +5,7 @@
 1. Intake: capture request, real-world target, acceptance oracle, risk, capability and authority. Record source of every requirement. Set resource limits and stop conditions.
 2. Discover: inspect actual source and project instructions, exact revision, dependencies, environment, existing tests; prefer read-only commands. Distinguish observed from intended behavior. For errors, preserve reproducer before proposing fixes.
 3. Decide: minimal plan, alternatives, ADR if structural, threat model if security boundary changes. Record authorized paths and effects. Design contract and tests before behavioral edits.
-4. Execute: isolated worktree/sandbox when supported, one writer per artifact, fail-safe changes. Test red (meaningful failure), green (minimal fix), refactor (preserve behavior). For non-code changes use appropriate checks instead of artificial TDD. Do not delete unrelated work. Pin dependencies; review licenses and provenance before install.
+4. Execute: isolated worktree/sandbox when supported, one writer per artifact, fail-safe changes. Test red (meaningful failure), green (minimal fix), refactor (preserve behavior). For non-code changes use appropriate checks instead of artificial TDD. Delete nothing outside the task's working branch or sandbox without approval. Pin dependencies; review licenses and provenance before install.
 5. Verify: targeted and full tests, lint/type checks as applicable, integration/readback, negative/boundary cases and review. For UI inspect rendered behavior, not source alone. For migration validate backup/restore and backwards compatibility. For performance report warmed distributions and resource bounds, not unsupported production throughput.
 6. Deliver: immutable diff/artifact digest, exact check output, review disposition, unresolved items, release and rollback plan. Never merge/deploy/publish merely because local tests passed. Reconcile partial effects before retry; stop at the agreed oracle.
 
@@ -16,6 +16,10 @@ Reproduce with the smallest safe input; compare a working path; trace from failu
 ## Multi-agent coordination
 
 Use native workers only for independent or safely staged tasks. Assign disjoint files or read-only lanes and a single integration owner. Cap wave size and review iterations; do not interpret a spent budget as approval. Validate result schema and scope, confirm all workers terminal, reconcile contradictory outputs against source and tests. Fresh context is useful but not proof of independent judgment. No parallel live writes to the same target; no recursive swarm unless explicitly designed, bounded, and authorized.
+
+## Context budget
+
+Count bytes of this package's instructions loaded into one agent: `SKILL.md` (base, at most 8 KiB), the selected role entry from the specialist table (at most 4 KiB), and each reference file loaded (at most 16 KiB each), at most 32 KiB in total per agent. An audit lane, or an audit done inline without subagents, loads only `SKILL.md`, `evidence.md`, `governance.md` and the independent-technical-auditor skill when it is installed, and that combined load must also fit the 32 KiB cap; do not read the other references for that task. The host's own instructions are outside this budget. `tests/test_budget.py` checks the package sizes.
 
 ## Artifact and state integrity
 
