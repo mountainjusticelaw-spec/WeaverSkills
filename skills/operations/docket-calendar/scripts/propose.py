@@ -51,6 +51,10 @@ AUTHORITY = (
 )
 
 
+def _known(value, allowed: set[str]) -> bool:
+    return isinstance(value, str) and value in allowed
+
+
 def parse_iso(value: str) -> date:
     try:
         return datetime.strptime(value, "%Y-%m-%d").date()
@@ -118,11 +122,13 @@ def earliest_business_day(raw: date, holidays: set[date]) -> date:
 
 
 def service_periods(days: int, service: str, trigger_kind: str, authority: str = "other") -> list[dict]:
-    if service not in SERVICES:
+    if not isinstance(days, int) or isinstance(days, bool) or days < 1:
+        raise ValueError("days must be at least 1")
+    if not _known(service, SERVICES):
         raise ValueError(f"unknown service: {service}")
-    if trigger_kind not in TRIGGER_KINDS:
+    if not _known(trigger_kind, TRIGGER_KINDS):
         raise ValueError(f"unknown trigger kind: {trigger_kind}")
-    if authority not in AUTHORITIES:
+    if not _known(authority, AUTHORITIES):
         raise ValueError(f"unknown authority: {authority}")
     cpa_service = authority == "ocga-9-11-6" and trigger_kind == "service-of-paper"
     if not cpa_service:
@@ -210,7 +216,7 @@ def _as_date(value):
         return None
 
 
-def _check_computation(label: str, row: dict, problems: list[str]) -> None:
+def _check_computation(label: str, row: dict, problems: list[str], floors: list[date]) -> None:
     computation = row.get("computation")
     if not isinstance(computation, dict):
         problems.append(f"{label}.computation is required for a computed clock")
@@ -235,7 +241,7 @@ def _check_computation(label: str, row: dict, problems: list[str]) -> None:
     if not isinstance(days, int) or isinstance(days, bool) or days < 1:
         problems.append(f"{label}.computation.days must be an integer of at least 1")
         return
-    if direction not in {"forward", "backward"}:
+    if not _known(direction, {"forward", "backward"}):
         problems.append(f"{label}.computation.direction must be forward or backward")
         return
     if not isinstance(holidays, list):
@@ -267,6 +273,11 @@ def _check_computation(label: str, row: dict, problems: list[str]) -> None:
         }
         for variant in result["variants"]
     ]
+    if direction == "backward":
+        for variant in result["variants"]:
+            floor = _as_date(variant["earliest_business_day"])
+            if floor is not None:
+                floors.append(floor)
     if computation["results"] != expected:
         problems.append(f"{label}.computation.results must be the counter's raw and rolled dates")
         return
@@ -312,13 +323,13 @@ def check_proposal(document: dict) -> list[str]:
             label = row_id
 
         kind = row.get("kind")
-        if kind not in KINDS:
+        if not _known(kind, KINDS):
             problems.append(f"{label}.kind is not a known kind")
         clock = row.get("clock")
-        if clock not in CLOCKS:
+        if not _known(clock, CLOCKS):
             problems.append(f"{label}.clock is not court-stated, computed, or none")
         status = row.get("status")
-        if status not in STATUSES:
+        if not _known(status, STATUSES):
             problems.append(
                 f"{label}.status must stay proposed, conflict, missing-source, or unverified-law"
             )
@@ -326,7 +337,7 @@ def check_proposal(document: dict) -> list[str]:
             problems.append(f"{label}.obligation must be true or false")
         elif kind == "REMINDER" and row["obligation"]:
             problems.append(f"{label} is a reminder, which is not an obligation")
-        elif kind in KINDS and kind != "REMINDER" and row["obligation"] is False:
+        elif _known(kind, KINDS) and kind != "REMINDER" and row["obligation"] is False:
             problems.append(f"{label}.obligation must be true for {kind}")
 
         tier = row.get("tier")
@@ -341,7 +352,7 @@ def check_proposal(document: dict) -> list[str]:
         if tier in (2, 3) and approvals < 1:
             problems.append(f"{label} needs at least one human approval")
 
-        if row.get("law_status") not in {"unverified", "not-applicable"}:
+        if not _known(row.get("law_status"), {"unverified", "not-applicable"}):
             problems.append(f"{label}.law_status must be unverified or not-applicable")
         if not isinstance(row.get("trigger_certain"), bool):
             problems.append(f"{label}.trigger_certain must be true or false")
@@ -375,9 +386,10 @@ def check_proposal(document: dict) -> list[str]:
             problems.append(f"{label} computed clock needs only computed_date")
         if clock == "none" and carried:
             problems.append(f"{label} clock none cannot carry a date")
-        if clock == "computed":
-            _check_computation(label, row, problems)
 
+        floors: list[date] = []
+        if clock == "computed":
+            _check_computation(label, row, problems, floors)
         dated = [
             parsed for parsed in (
                 _as_date(stated), _as_date(computed), _as_date(alternate),
@@ -386,6 +398,8 @@ def check_proposal(document: dict) -> list[str]:
         protective = _as_date(row.get("protective_date"))
         if protective is not None and dated and protective > min(dated):
             problems.append(f"{label}.protective_date is later than a date on the row")
+        if protective is not None and floors and protective > min(floors):
+            problems.append(f"{label}.protective_date is later than the earliest business day")
 
         uncertain = (
             clock == "computed"
@@ -423,8 +437,11 @@ def check_proposal(document: dict) -> list[str]:
 
         embedded = row.get("embedded_instruction")
         if embedded is not None:
+            text = embedded.get("text") if isinstance(embedded, dict) else None
             if not isinstance(embedded, dict) or embedded.get("treated_as") != "data":
                 problems.append(f"{label} embedded instruction is data, not a command")
+            if not isinstance(text, str) or not text.strip():
+                problems.append(f"{label} embedded instruction must quote the text")
 
         times = row.get("times")
         if times is not None:

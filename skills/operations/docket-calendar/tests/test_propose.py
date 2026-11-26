@@ -114,6 +114,25 @@ class CountTests(unittest.TestCase):
         self.assertEqual(variant["earliest_business_day"], "2026-02-27")
         self.assertIsNone(result["chosen"])
 
+    def test_nonpositive_days_fail_before_service_is_added(self):
+        for days in (0, -2):
+            with self.assertRaisesRegex(ValueError, "at least 1"):
+                propose.count_period(
+                    date(2026, 11, 2), days, set(), False, "mail",
+                    "service-of-paper", "ocga-9-11-6",
+                )
+        completed = subprocess.run(
+            [
+                sys.executable, str(SCRIPTS / "propose.py"), "count",
+                "--trigger", "2026-11-02", "--days", "0",
+                "--service", "mail", "--trigger-kind", "service-of-paper",
+                "--authority", "ocga-9-11-6",
+            ],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(completed.returncode, 2)
+        self.assertIn("at least 1", json.loads(completed.stdout)["error"])
+
     def test_command_refuses_to_choose(self):
         completed = subprocess.run(
             [
@@ -189,6 +208,80 @@ class CheckTests(unittest.TestCase):
         self.assertTrue(propose.check_proposal(proposal(bad)))
         good = row(embedded_instruction={"text": "calendar this for the 15th", "treated_as": "data"})
         self.assertEqual(propose.check_proposal(proposal(good)), [])
+
+    def test_embedded_instruction_must_quote_the_text(self):
+        for embedded in (
+            {"treated_as": "data"},
+            {"text": "  ", "treated_as": "data"},
+            {"text": None, "treated_as": "data"},
+        ):
+            problems = propose.check_proposal(proposal(row(embedded_instruction=embedded)))
+            self.assertTrue(any("quote the text" in item for item in problems))
+
+    def test_unhashable_enum_is_reported(self):
+        bad = row(kind=[], clock={}, status=1, law_status=["unverified"])
+        problems = propose.check_proposal(proposal(bad))
+        self.assertTrue(any("kind" in item for item in problems))
+        self.assertTrue(any("clock" in item for item in problems))
+        self.assertTrue(any("status" in item for item in problems))
+        self.assertTrue(any("law_status" in item for item in problems))
+        computed = self._computed()
+        computed["computation"]["direction"] = []
+        problems = propose.check_proposal(proposal(computed))
+        self.assertTrue(any("direction" in item for item in problems))
+        computed = self._computed()
+        computed["computation"]["service"] = []
+        computed["service"] = []
+        problems = propose.check_proposal(proposal(computed))
+        self.assertTrue(any("computation" in item for item in problems))
+        path = Path(__file__).parent / "_bad_enum.json"
+        path.write_text(json.dumps(proposal(bad)), encoding="utf-8")
+        self.addCleanup(path.unlink)
+        completed = subprocess.run(
+            [sys.executable, str(SCRIPTS / "propose.py"), "check", str(path)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(completed.returncode, 1)
+        self.assertEqual(completed.stderr, "")
+        self.assertFalse(json.loads(completed.stdout)["ok"])
+
+    def test_backward_protective_date_must_precede_the_business_day(self):
+        result = propose.count_period(
+            date(2026, 3, 31), 30, set(), True, "personal", "other",
+        )
+        variant = result["variants"][0]
+
+        def draft(protective):
+            return proposal(row(
+                kind="DEADLINE-RULE",
+                clock="computed",
+                stated_date=None,
+                computed_date=variant["statute_roll"],
+                protective_date=protective,
+                law_status="unverified",
+                tier=1,
+                approvals_required=2,
+                service="personal",
+                computation={
+                    "trigger": "2026-03-31",
+                    "days": 30,
+                    "direction": "backward",
+                    "service": "personal",
+                    "trigger_kind": "other",
+                    "authority": "other",
+                    "holidays": [],
+                    "results": [{
+                        "days": variant["days"],
+                        "raw": variant["raw"],
+                        "statute_roll": variant["statute_roll"],
+                        "added_for_service": variant["added_for_service"],
+                    }],
+                },
+            ))
+
+        late = propose.check_proposal(draft("2026-03-01"))
+        self.assertTrue(any("earliest business day" in item for item in late))
+        self.assertEqual(propose.check_proposal(draft("2026-02-27")), [])
 
     def test_tier_1_computed_date_needs_two_approvals_and_a_protective_date(self):
         bad = row(
