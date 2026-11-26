@@ -1052,6 +1052,7 @@
       "path": "skills/engineering/weaver-it",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "weaver-it",
       "source": {
         "type": "original"
@@ -2456,6 +2457,7 @@
       "path": "skills/engineering/independent-technical-auditor",
       "version": "1.8.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
