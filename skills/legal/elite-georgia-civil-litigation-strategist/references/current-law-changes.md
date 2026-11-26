@@ -41,6 +41,15 @@ Applicability (§ 9(b)): §§ 6–7 (negligent security; § 51-12-1.1) — cause
 | **§ 24-7-702** | Civil since 2005; all proceedings since July 1, 2022 | Daubert; civil hearing and ruling **no later than the final pretrial conference** ((d)). |
 | **Ga. Const. Art. I, § II, ¶ V** (2020) | Acts after Jan. 1, 2021 | Declaratory/injunctive relief against unlawful government acts; name the State or local government itself; prospective relief only; pull ¶ V(b) conditions. |
 
+### Items named by the attorney's Research Standards v1.3, not located here [CHECK CURRENCY]
+
+The standard's section 4 tells the reader to flag these two. Neither was found in this skill's files, and neither is confirmed from an act text or the Governor's signed-legislation list. They are pointers only. Nothing is asserted about their content, and no section is named.
+
+- **HB 176 (2025)**, described in the standard as touching criminal appeals. CHECK CURRENCY: unconfirmed. Applicability clause unknown. Confirm from the act text or the signed-legislation list. Likely irrelevant to civil work, but check whether it changes any provision cited in `references/appellate-routing.md`.
+- **A 2024 appellate-jurisdiction act effective July 1, 2026**, named in the standard without an act number. CHECK CURRENCY: unconfirmed. Applicability clause unknown. This could bear on appellate routing, so confirm the act and its effective date, and re-read the routing rules in `references/appellate-routing.md` before relying on them for any appeal.
+
+The standard also asks for every statute or rule amended since Jan. 1, 2023 to carry the act number, effective date and applicability clause from the History line. Where a row below lacks them, treat that as a gap to fill from the act text.
+
 ### Traps not covered elsewhere
 1. "Answer even while your motion to dismiss is pending" — only if the motion was timely served; answering ends your stay; pre-4/21/2025 defaults aren't cured.
 2. *Am. Multi-Cinema, Inc. v. Brown*, 285 Ga. 442 (2009) is a **trip-and-fall** case (collapsed "wet floor" sign) restating *Robinson v. Kroger* — not negligent security. [V-S]
