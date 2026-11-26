@@ -94,6 +94,57 @@ The verdict is HOLD when any finding is a BLOCKER or OPEN:
 
 REVIEW findings do not hold the filing. They record caveats such as passages-only retrieval, statute text currency, unchecked record cites, unchecked pinpoints, bracketed alterations, an old retrieval and short cites to a physical-precedent decision.
 
+## Research Standards v1.3 crosswalk
+
+The attorney's Research Standards v1.3 (kept with the `ga-research-standards` skill) names statuses, a stamp, a completion block and escalation triggers. This gate adopts them as conversation output rules. Where the two differ, the stricter rule governs: a status may come out lower than the standard allows and never higher. Nothing in this section changes a script, a finding code or a verdict. The standard says "George" where this skill says "the attorney".
+
+| Standard status | This gate |
+|---|---|
+| VERIFIED | Never stated. The gate never clears a citation, and text read through a connector is LEAD, "via connector, not direct" |
+| LEAD, UNVERIFIED | Any check at a non-primary tier, a `summary` or `headnote` scope, an `UNVERIFIED` check, and any text delivered by a connector |
+| CHECK CURRENCY | The statute-currency review note (the 2025-session limit) |
+| REPEALED | Report as a failed check (Still good for a case, Right version for a statute), with the successor if known |
+| AUTHORITY NOT FOUND | The finding `AUTHORITY_NOT_FOUND` is the same finding. Write "AUTHORITY NOT FOUND" in the conversation; the script token is unchanged |
+| (no counterpart) | `FAIL` stays `FAIL` for authority that was pulled and is wrong (misquoted, unsupportive, bad law) |
+
+A source tier decides what a check may pass. The stamp's STATUS is capped lower: `PRIMARY_VIA_CONNECTOR` text can support a PASS on a check, and the authority is still stamped LEAD, because a connector's own good-law or treatment flag is not a citator run and the gate does not clear a citation. The standard's section 1.3 is a work order for where to open text, not a hierarchy of law.
+
+The stamp's six fields map as follows.
+
+| Field | Where it comes from |
+|---|---|
+| Citation and pinpoint | The document's own cite. Every pinpoint is listed in the `PINPOINTS_UNCHECKED` review note and stays unchecked until the reviewer checks it |
+| Source actually opened | The ledger's `source_ref`, or "none: not retrieved" |
+| Decision or effective date | `controls.rule33_2_facts.decision_date` for a Court of Appeals case, otherwise from the opinion; for a statute, the effective date and applicability clause, if known |
+| Accessed | The ledger's `retrieved_on` |
+| STATUS | The table above |
+| Row ID | The ledger's authority key. The standard's AM-xxx IDs are not in this repository: write "AM-row: none in this repo" and never create a row to fill the field |
+
+Every case also carries "Citator not run — attorney must check subsequent treatment." unless the ledger records the reviewer's own citator check with a `checked_on` date, and then the report says which cases and when.
+
+Which law controls (the standard's section 1.1) and whose reading binds a Georgia trial court (section 1.2) are stated in the SKILL.md. The gate computes a class for Court of Appeals decisions only. A decision from a court that does not bind a Georgia trial court, cited as binding, is a finding for the attorney. The conflict rules and the federal-parallel Evidence Code exception are LEAD and are not applied as settled.
+
+### COMPLETION block
+
+Standard section 7: no report is called complete, done or final without this block, which goes at the end of the report as Output item 6.
+
+```
+COMPLETION
+Materials produced: [n]   Opened and reviewed: [n] ([x]%)   Not reviewed: [list]
+Authorities cited: VERIFIED 0 / LEAD [n] / CHECK CURRENCY [n] / AUTHORITY NOT FOUND [n]
+Cases carrying "Citator not run": [n] of [n]
+Deadlines stated: 0
+Open items for the attorney: [list]
+Items the attorney must personally confirm: [local orders, pending bills, citator checks]
+```
+
+- **Materials produced** counts the document text and each authority's retrieved text. **Opened and reviewed** counts what was actually opened and read, with the percentage. **Not reviewed** lists each unopened item by its identifier; a text that could not be opened is never summarized.
+- **Authorities cited** counts each authority once, under its final status. VERIFIED is 0 by construction. A `FAIL` authority is reported in the open items, not hidden in another count, and a repealed authority is named there.
+- **Cases carrying "Citator not run"** is every case cited that has no dated citator check recorded in the ledger.
+- **Deadlines stated** is 0, because the gate states no deadlines.
+- **Items the attorney must personally confirm** include the venue's current AI order and the assigned judge's, any pending court certification, every citator check, every pinpoint, and statute currency past the 2025 session.
+- A count that is zero because the work was not done is stated, never omitted.
+
 ## What the gate never does
 
 It never clears a citation, never signs or fills in a court's certification, never decides what an order should say, and never reads an opinion for you. `ATTORNEY_REVIEW_READY` means no mechanical check failed or was left open.
