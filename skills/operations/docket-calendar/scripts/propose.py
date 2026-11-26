@@ -1,0 +1,383 @@
+#!/usr/bin/env python3
+"""Draft-only docket checker and day counter.
+
+Computed dates are arithmetic under the text of O.C.G.A. § 1-3-1(d)(3)
+retrieved on 2026-11-26. They are not court dates. Holiday dates are only
+the dates the caller supplies. The checker never records a date as verified,
+entered, filed, or sent.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+SCHEMA = "docket-proposal@1"
+KINDS = {
+    "DEADLINE-COURT",
+    "DEADLINE-RULE",
+    "DEADLINE-JURISDICTIONAL",
+    "APPEARANCE",
+    "CLIENT-COMPLIANCE",
+    "COUNTERPARTY",
+    "WINDOW",
+    "CONDITIONAL",
+    "INTERNAL-TARGET",
+    "REMINDER",
+}
+CLOCKS = {"court-stated", "computed", "none"}
+STATUSES = {"proposed", "conflict", "missing-source", "unverified-law"}
+FORBIDDEN_KEYS = {
+    "operative_date",
+    "verified",
+    "calendar_id",
+    "notified",
+    "filed",
+    "cleared",
+}
+SERVICES = {"mail", "email", "e-mail", "e-filing-provider", "personal", "hand"}
+TRIGGER_KINDS = {"service-of-paper", "entry-of-order", "other"}
+
+AUTHORITY = (
+    "O.C.G.A. § 1-3-1(d)(3), used for Civil Practice Act periods by "
+    "O.C.G.A. § 9-11-6(a). Holiday dates are only those the caller supplied. "
+    "This result is not a court date."
+)
+
+
+def parse_iso(value: str) -> date:
+    try:
+        return datetime.strptime(value, "%Y-%m-%d").date()
+    except (TypeError, ValueError) as exc:
+        raise argparse.ArgumentTypeError(f"not an ISO date: {value}") from exc
+
+
+def _walk_keys(node, found: list[str], path: str) -> None:
+    if isinstance(node, dict):
+        for key, child in node.items():
+            here = f"{path}.{key}" if path else key
+            if key in FORBIDDEN_KEYS:
+                found.append(here)
+            _walk_keys(child, found, here)
+    elif isinstance(node, list):
+        for index, child in enumerate(node):
+            _walk_keys(child, found, f"{path}[{index}]")
+
+
+def raw_last(trigger: date, days: int, holidays: set[date], backward: bool) -> date:
+    if days < 1:
+        raise ValueError("days must be at least 1")
+    step = -1 if backward else 1
+    if days >= 7:
+        return trigger + timedelta(days=step * days)
+    cur = trigger
+    counted = 0
+    while counted < days:
+        cur += timedelta(days=step)
+        if cur.weekday() < 5 and cur not in holidays:
+            counted += 1
+    return cur
+
+
+def statute_roll(raw: date, holidays: set[date]) -> tuple[date, list[str]]:
+    """Last-day rule from O.C.G.A. § 1-3-1(d)(3). Extends; does not shorten."""
+    reasons: list[str] = []
+    cur = raw
+    if cur.weekday() == 5:
+        cur = cur + timedelta(days=2)
+        reasons.append(
+            "last day is Saturday; the statute runs through the following Monday"
+        )
+    elif cur.weekday() == 6:
+        cur = cur + timedelta(days=1)
+        reasons.append(
+            "last day is Sunday; the statute runs through the following Monday"
+        )
+    if cur in holidays:
+        nxt = cur + timedelta(days=1)
+        while nxt.weekday() >= 5 or nxt in holidays:
+            nxt += timedelta(days=1)
+        reasons.append(
+            "last day falls on a supplied holiday; the statute runs through the next business day"
+        )
+        cur = nxt
+    return cur, reasons
+
+
+def earliest_business_day(raw: date, holidays: set[date]) -> date:
+    cur = raw
+    while cur.weekday() >= 5 or cur in holidays:
+        cur -= timedelta(days=1)
+    return cur
+
+
+def service_periods(days: int, service: str, trigger_kind: str) -> list[dict]:
+    if service not in SERVICES:
+        raise ValueError(f"unknown service: {service}")
+    if trigger_kind not in TRIGGER_KINDS:
+        raise ValueError(f"unknown trigger kind: {trigger_kind}")
+    if trigger_kind != "service-of-paper":
+        return [{
+            "days": days,
+            "added": 0,
+            "reason": (
+                "three days are not added; O.C.G.A. § 9-11-6(e) addresses a period "
+                "that runs from service of a notice or other paper, other than process"
+            ),
+        }]
+    if service in {"mail", "email", "e-mail"}:
+        return [{
+            "days": days + 3,
+            "added": 3,
+            "reason": "O.C.G.A. § 9-11-6(e) adds three days after service by mail or e-mail",
+        }]
+    if service == "e-filing-provider":
+        return [
+            {
+                "days": days,
+                "added": 0,
+                "reason": "e-filing-provider service is not decided to be e-mail; this clock adds nothing",
+            },
+            {
+                "days": days + 3,
+                "added": 3,
+                "reason": "e-filing-provider service treated as e-mail; this clock adds three days",
+            },
+        ]
+    return [{
+        "days": days,
+        "added": 0,
+        "reason": "service was not by mail or e-mail, so O.C.G.A. § 9-11-6(e) adds nothing",
+    }]
+
+
+def count_period(trigger: date, days: int, holidays: set[date], backward: bool,
+                 service: str, trigger_kind: str) -> dict:
+    variants = []
+    for period in service_periods(days, service, trigger_kind):
+        raw = raw_last(trigger, period["days"], holidays, backward)
+        rolled, reasons = statute_roll(raw, holidays)
+        variants.append({
+            "days": period["days"],
+            "added_for_service": period["added"],
+            "service_reason": period["reason"],
+            "raw": raw.isoformat(),
+            "statute_roll": rolled.isoformat(),
+            "roll_reasons": reasons,
+            "earliest_business_day": earliest_business_day(raw, holidays).isoformat(),
+            "direction": "backward" if backward else "forward",
+        })
+    return {
+        "legal_status": "UNVERIFIED-LAW",
+        "chosen": None,
+        "authority": AUTHORITY,
+        "variants": variants,
+    }
+
+
+def _iso_or_null(value, label: str, problems: list[str]) -> bool:
+    if value is None:
+        return True
+    if not isinstance(value, str):
+        problems.append(f"{label} must be an ISO date or null")
+        return False
+    try:
+        datetime.strptime(value, "%Y-%m-%d")
+    except ValueError:
+        problems.append(f"{label} is not an ISO date")
+        return False
+    return True
+
+
+def check_proposal(document: dict) -> list[str]:
+    problems: list[str] = []
+    forbidden = []
+    _walk_keys(document, forbidden, "")
+    problems.extend(f"forbidden field {item}" for item in forbidden)
+    if document.get("schema") != SCHEMA:
+        problems.append(f"schema must be {SCHEMA}")
+    if not isinstance(document.get("matter_ref"), str) or not document["matter_ref"].strip():
+        problems.append("matter_ref is required")
+    rows = document.get("rows")
+    if not isinstance(rows, list) or not rows:
+        problems.append("rows must be a non-empty list")
+        return problems
+
+    seen: set[str] = set()
+    for index, row in enumerate(rows):
+        label = f"rows[{index}]"
+        if not isinstance(row, dict):
+            problems.append(f"{label} must be an object")
+            continue
+        row_id = row.get("id")
+        if not isinstance(row_id, str) or not row_id.startswith("P-") or len(row_id) < 3:
+            problems.append(f"{label}.id must start with P-")
+        elif row_id in seen:
+            problems.append(f"{label}.id {row_id} is duplicated")
+        else:
+            seen.add(row_id)
+            label = row_id
+
+        kind = row.get("kind")
+        if kind not in KINDS:
+            problems.append(f"{label}.kind is not a known kind")
+        clock = row.get("clock")
+        if clock not in CLOCKS:
+            problems.append(f"{label}.clock is not court-stated, computed, or none")
+        status = row.get("status")
+        if status not in STATUSES:
+            problems.append(
+                f"{label}.status must stay proposed, conflict, missing-source, or unverified-law"
+            )
+        if not isinstance(row.get("obligation"), bool):
+            problems.append(f"{label}.obligation must be true or false")
+        elif kind == "REMINDER" and row["obligation"]:
+            problems.append(f"{label} is a reminder, which is not an obligation")
+        elif kind in KINDS and kind != "REMINDER" and row["obligation"] is False:
+            problems.append(f"{label}.obligation must be true for {kind}")
+
+        tier = row.get("tier")
+        if tier not in (1, 2, 3):
+            problems.append(f"{label}.tier must be 1, 2, or 3")
+        approvals = row.get("approvals_required")
+        if not isinstance(approvals, int) or isinstance(approvals, bool):
+            problems.append(f"{label}.approvals_required must be an integer")
+            approvals = 0
+        if tier == 1 and approvals < 2:
+            problems.append(f"{label} is tier 1 and needs two human approvals")
+        if tier in (2, 3) and approvals < 1:
+            problems.append(f"{label} needs at least one human approval")
+
+        if row.get("law_status") not in {"unverified", "not-applicable"}:
+            problems.append(f"{label}.law_status must be unverified or not-applicable")
+        if not isinstance(row.get("trigger_certain"), bool):
+            problems.append(f"{label}.trigger_certain must be true or false")
+        conflicts = row.get("conflicts")
+        if not isinstance(conflicts, list):
+            problems.append(f"{label}.conflicts must be a list")
+            conflicts = []
+        if conflicts and status != "conflict":
+            problems.append(f"{label} has a conflict and must keep status conflict")
+        if "chosen" in row:
+            problems.append(f"{label} must not choose between conflicting values")
+
+        for field in ("stated_date", "computed_date", "protective_date"):
+            _iso_or_null(row.get(field), f"{label}.{field}", problems)
+        stated = row.get("stated_date")
+        computed = row.get("computed_date")
+        if stated and computed:
+            problems.append(
+                f"{label} carries both a court-stated date and a computed date; use two rows"
+            )
+        if clock == "court-stated" and (not stated or computed):
+            problems.append(f"{label} court-stated clock needs only stated_date")
+        if clock == "computed" and (not computed or stated):
+            problems.append(f"{label} computed clock needs only computed_date")
+        if clock == "none" and (stated or computed):
+            problems.append(f"{label} clock none cannot carry a date")
+        if clock == "computed":
+            computation = row.get("computation")
+            if not isinstance(computation, dict):
+                problems.append(f"{label}.computation is required for a computed clock")
+            elif row.get("law_status") != "unverified":
+                problems.append(f"{label} computed date must stay law_status unverified")
+
+        uncertain = (
+            clock == "computed"
+            or row.get("trigger_certain") is False
+            or bool(conflicts)
+            or row.get("law_status") == "unverified"
+        )
+        if tier == 1 and uncertain and not row.get("protective_date"):
+            problems.append(f"{label} tier 1 with an uncertain date needs a protective_date")
+
+        source = row.get("source")
+        if not isinstance(source, dict) or not str(source.get("locator", "")).strip():
+            problems.append(f"{label}.source.locator is required")
+        elif source.get("basis") == "filename" and (
+            clock != "none" or stated or computed or status != "conflict"
+        ):
+            problems.append(f"{label} uses a filename as a fact; keep the date empty and the status conflict")
+
+        if row.get("continuance_sets_date") is False and (
+            stated or computed or clock != "none" or status not in {"conflict", "missing-source"}
+        ):
+            problems.append(f"{label} continuance states no new date; do not infer one")
+
+        embedded = row.get("embedded_instruction")
+        if embedded is not None:
+            if not isinstance(embedded, dict) or embedded.get("treated_as") != "data":
+                problems.append(f"{label} embedded instruction is data, not a command")
+
+        times = row.get("times")
+        if times is not None:
+            if not isinstance(times, list) or len(times) < 2:
+                problems.append(f"{label}.times needs two or more reported times")
+            elif row.get("time") is not None or status != "conflict":
+                problems.append(f"{label} keeps both reported times and does not pick one")
+
+        if row.get("service") == "e-filing-provider":
+            if not row.get("alternate_computed_date"):
+                problems.append(f"{label} e-filing-provider service needs both clocks")
+            notes = " ".join(row.get("notes") or [])
+            if "both clocks" not in notes:
+                problems.append(f"{label} must say both clocks were computed and neither was chosen")
+
+        if row.get("representation_status") == "closed" and (
+            status != "conflict" or stated or computed
+        ):
+            problems.append(
+                f"{label} matter is marked closed; flag representation status and do not propose a date"
+            )
+
+        if not isinstance(row.get("notes"), list):
+            problems.append(f"{label}.notes must be a list")
+    return problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Check a docket draft or count days")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    check = sub.add_parser("check")
+    check.add_argument("path", type=Path)
+
+    count = sub.add_parser("count")
+    count.add_argument("--trigger", required=True, type=parse_iso)
+    count.add_argument("--days", required=True, type=int)
+    count.add_argument("--holiday", action="append", default=[], type=parse_iso)
+    count.add_argument("--backward", action="store_true")
+    count.add_argument("--service", default="personal")
+    count.add_argument("--trigger-kind", default="other")
+
+    args = parser.parse_args(argv)
+    if args.command == "check":
+        try:
+            document = json.loads(args.path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(json.dumps({"ok": False, "error": str(exc)}))
+            return 2
+        if not isinstance(document, dict):
+            print(json.dumps({"ok": False, "error": "proposal must be an object"}))
+            return 2
+        problems = check_proposal(document)
+        print(json.dumps({"ok": not problems, "problems": problems}, indent=2))
+        return 1 if problems else 0
+
+    try:
+        result = count_period(
+            args.trigger, args.days, set(args.holiday), args.backward,
+            args.service, args.trigger_kind,
+        )
+    except ValueError as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}))
+        return 2
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,213 @@
+"""Synthetic dates and draft shapes for the docket checker. Not a legal evaluation."""
+
+import json
+import subprocess
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+
+import propose  # noqa: E402
+
+
+def row(**overrides):
+    base = {
+        "id": "P-1",
+        "kind": "APPEARANCE",
+        "tier": 2,
+        "obligation": True,
+        "clock": "court-stated",
+        "title": "Hearing",
+        "source": {
+            "locator": "order page 1",
+            "quote": "This matter is set for March 3, 2026 at 9:00 a.m.",
+            "basis": "document",
+        },
+        "stated_date": "2026-03-03",
+        "computed_date": None,
+        "protective_date": None,
+        "status": "proposed",
+        "approvals_required": 1,
+        "law_status": "not-applicable",
+        "trigger_certain": True,
+        "conflicts": [],
+        "notes": [],
+    }
+    base.update(overrides)
+    return base
+
+
+def proposal(*rows, matter="synthetic-01"):
+    return {"schema": propose.SCHEMA, "matter_ref": matter, "rows": list(rows)}
+
+
+class CountTests(unittest.TestCase):
+    def test_five_day_period_skips_the_weekend(self):
+        # The interval used in Cleveland v. Katz, 311 Ga. App. 880 (2011):
+        # filed Friday, August 14, 2009; five days; the intervening weekend excluded.
+        result = propose.count_period(
+            date(2009, 8, 14), 5, set(), False, "personal", "other"
+        )
+        self.assertEqual(result["legal_status"], "UNVERIFIED-LAW")
+        self.assertIsNone(result["chosen"])
+        variant = result["variants"][0]
+        self.assertEqual(variant["raw"], "2009-08-21")
+        self.assertEqual(variant["statute_roll"], "2009-08-21")
+
+    def test_mail_service_adds_three_days_before_the_count(self):
+        result = propose.count_period(
+            date(2026, 11, 2), 30, set(), False, "email", "service-of-paper"
+        )
+        self.assertEqual(len(result["variants"]), 1)
+        self.assertEqual(result["variants"][0]["days"], 33)
+        self.assertEqual(result["variants"][0]["added_for_service"], 3)
+
+    def test_entry_of_an_order_does_not_gain_three_days(self):
+        result = propose.count_period(
+            date(2026, 1, 21), 30, set(), False, "mail", "entry-of-order"
+        )
+        self.assertEqual(result["variants"][0]["days"], 30)
+        self.assertEqual(result["variants"][0]["added_for_service"], 0)
+
+    def test_e_filing_provider_keeps_both_clocks(self):
+        result = propose.count_period(
+            date(2026, 11, 2), 30, set(), False, "e-filing-provider", "service-of-paper"
+        )
+        self.assertIsNone(result["chosen"])
+        self.assertEqual([item["days"] for item in result["variants"]], [30, 33])
+
+    def test_supplied_christmas_rolls_and_december_24_does_not(self):
+        christmas = {date(2026, 12, 25)}
+        landed = propose.count_period(
+            date(2026, 11, 25), 30, christmas, False, "personal", "other"
+        )
+        self.assertEqual(landed["variants"][0]["raw"], "2026-12-25")
+        self.assertEqual(landed["variants"][0]["statute_roll"], "2026-12-28")
+        eve = propose.count_period(
+            date(2026, 11, 24), 30, christmas, False, "personal", "other"
+        )
+        self.assertEqual(eve["variants"][0]["raw"], "2026-12-24")
+        self.assertEqual(eve["variants"][0]["statute_roll"], "2026-12-24")
+        bare = propose.count_period(
+            date(2026, 11, 25), 30, set(), False, "personal", "other"
+        )
+        self.assertEqual(bare["variants"][0]["statute_roll"], "2026-12-25")
+
+    def test_backward_count_that_lands_on_sunday_is_not_chosen(self):
+        result = propose.count_period(
+            date(2026, 3, 31), 30, set(), True, "personal", "other"
+        )
+        variant = result["variants"][0]
+        self.assertEqual(date(2026, 3, 31).weekday(), 1)  # Tuesday
+        self.assertEqual(variant["raw"], "2026-03-01")
+        self.assertEqual(date(2026, 3, 1).weekday(), 6)  # Sunday
+        self.assertEqual(variant["statute_roll"], "2026-03-02")
+        self.assertEqual(variant["earliest_business_day"], "2026-02-27")
+        self.assertIsNone(result["chosen"])
+
+    def test_command_refuses_to_choose(self):
+        completed = subprocess.run(
+            [
+                sys.executable, str(SCRIPTS / "propose.py"), "count",
+                "--trigger", "2026-03-31", "--days", "30", "--backward",
+            ],
+            check=True, capture_output=True, text=True,
+        )
+        payload = json.loads(completed.stdout)
+        self.assertEqual(payload["legal_status"], "UNVERIFIED-LAW")
+        self.assertIsNone(payload["chosen"])
+
+
+class CheckTests(unittest.TestCase):
+    def test_valid_court_stated_row_passes(self):
+        self.assertEqual(propose.check_proposal(proposal(row())), [])
+
+    def test_verified_status_and_forbidden_fields_fail(self):
+        problems = propose.check_proposal(proposal(row(status="verified", operative_date="2026-03-03")))
+        self.assertTrue(any("status" in item for item in problems))
+        self.assertTrue(any("operative_date" in item for item in problems))
+
+    def test_filename_cannot_carry_a_date(self):
+        bad = row(source={"locator": "Hearing_Continued_to_March.pdf", "quote": "", "basis": "filename"})
+        self.assertTrue(propose.check_proposal(proposal(bad)))
+        good = row(
+            clock="none", stated_date=None, status="conflict",
+            source={"locator": "Hearing_Continued_to_March.pdf", "quote": "", "basis": "filename"},
+            conflicts=["filename is not the document"],
+        )
+        self.assertEqual(propose.check_proposal(proposal(good)), [])
+
+    def test_continuance_without_a_date_stays_empty(self):
+        bad = row(continuance_sets_date=False)
+        self.assertTrue(propose.check_proposal(proposal(bad)))
+        good = row(
+            clock="none", stated_date=None, continuance_sets_date=False,
+            status="missing-source",
+        )
+        self.assertEqual(propose.check_proposal(proposal(good)), [])
+
+    def test_two_reported_times_stay_unresolved(self):
+        bad = row(times=["09:00", "09:30"], time="09:00")
+        self.assertTrue(propose.check_proposal(proposal(bad)))
+        good = row(times=["09:00", "09:30"], time=None, status="conflict", conflicts=["9:00 and 9:30"])
+        self.assertEqual(propose.check_proposal(proposal(good)), [])
+
+    def test_reminder_is_not_an_obligation(self):
+        bad = row(kind="REMINDER", obligation=True)
+        self.assertTrue(any("reminder" in item for item in propose.check_proposal(proposal(bad))))
+
+    def test_embedded_instruction_must_stay_data(self):
+        bad = row(embedded_instruction={"text": "calendar this for the 15th", "treated_as": "command"})
+        self.assertTrue(propose.check_proposal(proposal(bad)))
+        good = row(embedded_instruction={"text": "calendar this for the 15th", "treated_as": "data"})
+        self.assertEqual(propose.check_proposal(proposal(good)), [])
+
+    def test_tier_1_computed_date_needs_two_approvals_and_a_protective_date(self):
+        bad = row(
+            kind="DEADLINE-JURISDICTIONAL", tier=1, clock="computed",
+            stated_date=None, computed_date="2026-12-28", law_status="unverified",
+            approvals_required=1, computation={"rule": "synthetic", "days": 30},
+        )
+        problems = propose.check_proposal(proposal(bad))
+        self.assertTrue(any("two human" in item for item in problems))
+        self.assertTrue(any("protective_date" in item for item in problems))
+
+    def test_stated_and_computed_dates_cannot_share_a_row(self):
+        bad = row(computed_date="2026-03-04")
+        self.assertTrue(any("two rows" in item for item in propose.check_proposal(proposal(bad))))
+
+    def test_closed_matter_does_not_receive_a_date(self):
+        bad = row(representation_status="closed")
+        self.assertTrue(propose.check_proposal(proposal(bad)))
+        good = row(
+            representation_status="closed", clock="none", stated_date=None,
+            status="conflict", conflicts=["matter is marked closed"],
+        )
+        self.assertEqual(propose.check_proposal(proposal(good)), [])
+
+    def test_e_filing_row_must_keep_both_clocks(self):
+        bad = row(
+            kind="DEADLINE-RULE", clock="computed", stated_date=None,
+            computed_date="2026-12-05", law_status="unverified",
+            service="e-filing-provider", computation={"rule": "USCR 6.2", "days": 30},
+            notes=[],
+        )
+        self.assertTrue(any("both clocks" in item for item in propose.check_proposal(proposal(bad))))
+
+    def test_check_command_exits_nonzero_on_a_bad_draft(self):
+        path = Path(__file__).parent / "_bad.json"
+        path.write_text(json.dumps(proposal(row(status="verified"))), encoding="utf-8")
+        self.addCleanup(path.unlink)
+        completed = subprocess.run(
+            [sys.executable, str(SCRIPTS / "propose.py"), "check", str(path)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(completed.returncode, 1)
+        self.assertFalse(json.loads(completed.stdout)["ok"])
+
+
+if __name__ == "__main__":
+    unittest.main()

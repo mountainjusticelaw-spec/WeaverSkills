@@ -157,6 +157,21 @@
       "updated": "2026-11-18"
     },
     {
+      "name": "docket-calendar",
+      "category": "operations",
+      "path": "skills/operations/docket-calendar",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "updated": "2026-11-26",
+      "evidence": [
+        "sources/research/2026-11-26-docket-calendar/README.md"
+      ]
+    },
+    {
       "name": "engagement-handoff",
       "category": "operations",
       "path": "skills/operations/engagement-handoff",
