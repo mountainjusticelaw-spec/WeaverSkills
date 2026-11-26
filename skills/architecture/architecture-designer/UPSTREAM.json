@@ -43,5 +43,23 @@
       "bytes": 3009
     }
   },
-  "excluded": []
+  "excluded": [],
+  "local": {
+    "recorded": "2026-11-26",
+    "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
+    "files": {
+      "SKILL.md": {
+        "status": "modified",
+        "sha256": "98f30f0efb25f48a48ace3b83df0d65dcb98f811cd5b9c690ba4623d859b38f0"
+      },
+      "references/database-selection.md": {
+        "status": "modified",
+        "sha256": "94440e25e24f562dc8f5d24e85557ac317d3414ecaa5f10761ea013e347459ca"
+      },
+      "references/system-design.md": {
+        "status": "modified",
+        "sha256": "98644194d0a0976d5e399f45efa6338bd60b0c09d64067dd060d35eb5b19bbab"
+      }
+    }
+  }
 }

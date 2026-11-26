@@ -59,6 +59,7 @@ Last updated: 2026-11-26. The tables below describe the current state; dated cha
 
 ### 2026-11-26
 
+- Daily skill review (branch `research/daily-skill-review-2026-11-26`, draft PR; [review](reviews/daily/2026-11-26.md)): `performance`, `frontend-design` and `architecture-designer` repaired to 0.2.0 with change records and new eval cases; all three stay structurally checked. Discovery: `pleading-injection-guard` (MIT) recorded as a strong candidate for screening received documents before AI reads them (B-123); the Lawve skills blocked in B-112 are readable from the lawve-ai GitHub mirror.
 - PR #48 (`claude/eloquent-shannon-awbv4y`, B-118) merged into `main` at `7aac9d1`: adds `weaver-it` 0.1.0, the owner's technical-lead skill ([decision 0013](decisions/0013-weaver-it-skill.md); [engagement record](engagements/weaver-it/README.md)), structurally checked, 22 builder-run tests pass, not evaluated or installed; its offline reference kernel carries 22 open findings from the 2026-11-25 adjudication (synthetic development only). It also brings in `independent-technical-auditor` 1.8.1 (decision 0012; query-plan evidence now follows the database engine). Both are classed `moderate`.
 
 ### 2026-11-25
