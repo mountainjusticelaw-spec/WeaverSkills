@@ -393,8 +393,16 @@ def check_proposal(document: dict) -> list[str]:
             or bool(conflicts)
             or row.get("law_status") == "unverified"
         )
-        if tier == 1 and uncertain and not row.get("protective_date"):
+        source_basis = row.get("source").get("basis") if isinstance(row.get("source"), dict) else None
+        no_date_row = (
+            row.get("representation_status") == "closed"
+            or source_basis == "filename"
+            or row.get("continuance_sets_date") is False
+        )
+        if tier == 1 and uncertain and not no_date_row and not row.get("protective_date"):
             problems.append(f"{label} tier 1 with an uncertain date needs a protective_date")
+        if no_date_row and row.get("protective_date"):
+            problems.append(f"{label} cannot carry a protective date when it cannot carry a date")
 
         source = row.get("source")
         locator = source.get("locator") if isinstance(source, dict) else None

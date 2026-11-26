@@ -260,6 +260,34 @@ class CheckTests(unittest.TestCase):
             "later" in item for item in propose.check_proposal(proposal(late))
         ))
 
+    def test_undated_tier_1_rows_do_not_invent_a_protective_date(self):
+        closed = row(
+            tier=1, approvals_required=2, representation_status="closed",
+            clock="none", stated_date=None, status="conflict",
+            conflicts=["matter is marked closed"],
+        )
+        self.assertEqual(propose.check_proposal(proposal(closed)), [])
+        closed["protective_date"] = "2026-03-01"
+        self.assertTrue(any(
+            "protective" in item for item in propose.check_proposal(proposal(closed))
+        ))
+        filename = row(
+            tier=1, approvals_required=2, clock="none", stated_date=None,
+            status="conflict", conflicts=["filename is not the document"],
+            source={"locator": "Hearing_Continued_to_March.pdf", "quote": "", "basis": "filename"},
+        )
+        self.assertEqual(propose.check_proposal(proposal(filename)), [])
+        filename["protective_date"] = "2026-03-01"
+        self.assertTrue(propose.check_proposal(proposal(filename)))
+
+    def test_alternate_date_must_be_iso(self):
+        bad = row(
+            service="e-filing-provider", alternate_computed_date="the 15th",
+            notes=["both clocks"],
+        )
+        problems = propose.check_proposal(proposal(bad))
+        self.assertTrue(any("ISO" in item for item in problems))
+
     def test_closed_matter_rejects_an_alternate_date(self):
         bad = row(
             representation_status="closed", clock="none", stated_date=None,
