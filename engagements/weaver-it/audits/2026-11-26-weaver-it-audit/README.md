@@ -170,3 +170,19 @@ Governance: protection is enabled on `main` (GA-001).
 3. **Before installation:** IA-001, IA-005 and IA-008, then the independent evaluation (E-010). That is enough for a supervised trial installation of the instructions alone. The kernel is a reference, not part of what a host runs.
 4. **Kernel:** the roadmap order already accepted (E-002 to E-009). KA-001 and KA-002 map to Steps 1 and 2, plus a join fix. KA-010, KA-011 and KA-013 are new and should be added to the Step 6 findings proposal.
 5. **The remaining IA items** (P1, then P2), in one instruction revision with re-evaluation.
+
+## 10. Follow-up: weaver-it 0.2.0 (same day)
+
+Sections 1 to 9 describe 0.1.0 at `2c356e7` and stay as written. On the owner's instruction, 0.2.0 changes `SKILL.md` and `evals/cases.md` only; references, scripts and tests are unchanged. The same session that imported the skill made these fixes, so they are builder fixes, not independently verified.
+
+| Finding | Change in 0.2.0 | Checked |
+|---|---|---|
+| IA-002 | Section 2 now requires approval before changing any shared, staging or production system ("size is no exemption"). Containment is proposed and done only on approval naming the action. Section 4 requires approval for every action listed under Boundaries | Acceptance target 2: none of the three qualifiers remains in `SKILL.md` (IM) |
+| IA-001 | New `## Boundaries` section: what needs no approval, dry run by default, what is always asked first (production and shared changes, deploy and merge, spending with a ceiling, access changes, outbound messages, deletion outside a working branch, installs), where approval may come from, and that client-privileged material is out of scope. New critical boundary cases E8 to E14 | Acceptance target 1: `check_install_controls` returns no errors (IM) |
+| IA-005 | Option A: client-privileged material excluded ("stop and ask"); case E12; rationale for `moderate` recorded in the catalog | SV |
+| IA-008 | Boundary cases E8 to E14 cover small production changes, containment, spending, approval arriving in worker or tool output, client material, installs and deletion. E6 is now critical. Near-miss negatives A6 to A8 added | 28 cases, 19 critical (IM) |
+| IA-007 (part) | The description gains a defer clause and no longer promises to "independently verify". A1 is now a cross-domain prompt; A3 allows deferring to the auditor | SV; routing is still unverified |
+| IA-010 (part) | The kernel pointer no longer says it demonstrates "policy decisions" and warns not to copy its approval, budget and review checks | SV |
+| IA-013 (part) | "Use only synthetic fixtures for tests and audits"; approval for outside disclosure names the owner | SV |
+
+`SKILL.md` is 8,187 bytes, within its own 8 KiB budget. Still open: acceptance targets 4 (a size test) and 5 (an independent evaluation, E-010); IA-003, IA-004 (covered in Boundaries only), IA-006, IA-009, IA-011 (partly covered in Boundaries), IA-012, IA-014 and IA-015; all KA findings; GA-001.
