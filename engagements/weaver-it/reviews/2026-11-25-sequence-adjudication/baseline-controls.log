@@ -1,0 +1,41 @@
+{
+  "five_waves_dispatches": 15,
+  "concurrent_wave_peak": 9,
+  "late": {
+    "elapsed_ms": 35.48606900000095,
+    "requested_timeout_ms": 5,
+    "results": [
+      {
+        "agent": "engineering",
+        "status": "unverified-result",
+        "result": {
+          "ticket": {
+            "principal": "synthetic",
+            "workspace": "synthetic",
+            "generation": 1
+          },
+          "agent": "engineering",
+          "status": "complete",
+          "summary": "synthetic result",
+          "evidence": [
+            "fixture:1"
+          ],
+          "unknowns": []
+        }
+      }
+    ]
+  },
+  "reuse": [
+    "approved-plan-only",
+    "approved-plan-only"
+  ],
+  "alias_mutation": "approved-plan-only",
+  "oversized_keys": {
+    "keys": 100000,
+    "decision": "deny-invalid",
+    "peak_bytes": 4195296,
+    "current_bytes": 0
+  },
+  "classification": "Independently Measured",
+  "scope": "Original v0.1.0 negative control, not candidate results"
+}

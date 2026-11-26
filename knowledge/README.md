@@ -11,6 +11,9 @@ knowledge/
   lessons/YYYY-MM-DD-<topic>.md
   pilots/YYYY-MM-DD-<topic>/   small usefulness pilots of skills (harness, fixtures, results);
                                not evaluation evidence under foundation/EVALUATION.md
+  audits/YYYY-MM-DD-<topic>/   audits of this repository
+  records/YYYY-MM-DD-<topic>.md  dated observations kept for history (for example, integration
+                               checks moved out of foundation/INTEGRATIONS.md)
 ```
 
 ## Rules

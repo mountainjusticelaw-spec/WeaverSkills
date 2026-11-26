@@ -1,7 +1,7 @@
 # WEAVERSKILLS
 ## Virtual Technology Consulting, Engineering & Skill Development Firm
 
-Version: 1.1.0 (1.0.0 on `main` since merge commit `030657d`; 1.1.0 incorporated into `main` through PR #2, merged on the owner's instruction of 2026-10-31, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md)). Being on `main` makes text the repository's current record; which embedded policies are owner decisions, implemented conventions, proposals, or open questions is recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md). Dropbox wording updated on branch `claude/weaverskills-foundation-byneh5` (PR #4) per the owner's decision 0005.
+Version 1.2.0. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md). Index of all foundation documents: [README.md](README.md).
 Companion standards: [AUTHORIZATION.md](AUTHORIZATION.md), [EVALUATION.md](EVALUATION.md), [OPERATING.md](OPERATING.md) (day-to-day method), [CAPABILITIES.md](CAPABILITIES.md) (capability map), [INTEGRATIONS.md](INTEGRATIONS.md) (Dropbox, Supabase, GitHub requirements)
 
 ---
@@ -226,30 +226,30 @@ The repository is private. Do not assume research drafts, technical packages, wo
 | System | Role | Authority |
 |---|---|---|
 | GitHub (this repository) | Source, skill development, tests, instructions, catalog, decisions, handoffs, releases | **Authoritative.** When records disagree, GitHub `main` controls. |
-| Dropbox | Storage and reference resource: skill packages, supporting references, research, provenance, and evaluation evidence, by category ([decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)) | **Derived.** Copied from GitHub revisions with each item's stage labeled. Storing there is not publication or release and needs no tag or completed evaluation. Versions are never overwritten. Edits made there are not recognized until brought back into GitHub. |
-| Supabase | Searchable catalog, versions, dependencies, evaluations, engagement records, improvement backlog | **Derived; Stage 3.** Not in use yet. When adopted, it is rebuilt from `catalog.json` and repository records, never written as the primary copy. |
+| Dropbox | Storage and reference resource: skill packages, supporting references, research, provenance, and evaluation evidence, by category ([decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)) | **Derived.** Copies of GitHub revisions. Storing there is not publication or release. Edits made there are not recognized until brought back into GitHub. Location and write rules: [INTEGRATIONS.md](INTEGRATIONS.md) "Dropbox". |
+| Supabase | Searchable catalog, versions, dependencies, evaluations, engagement records, improvement backlog | **Derived; Stage 3.** Rebuilt from `catalog.json` and repository records, never written as the primary copy. Requirements: [INTEGRATIONS.md](INTEGRATIONS.md) "Supabase". |
 
 Synchronization is a deliberate, recorded act. Never assume GitHub, Dropbox, and Supabase synchronize automatically.
 
 ### Staging
 
-- **Stage 1 (current):** GitHub only. `catalog.json` at the repository root is the catalog.
-- **Stage 2 (begun 2026-10-31):** the Dropbox AI skills folder stores copies of packages and evidence ([decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)). Indexing it is a separate task.
+- **Stage 1:** GitHub only. `catalog.json` at the repository root is the catalog.
+- **Stage 2:** the Dropbox AI skills folder also stores copies of packages and evidence ([decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)). Indexing it is a separate task.
 - **Stage 3:** add the Supabase index when catalog search, cross-skill dependency queries, or the improvement backlog outgrow the repository files. Record the adoption decision in `decisions/` with the trigger that justified it.
+
+The current stage is recorded in [STATUS.md](../STATUS.md) "Integrations".
 
 ### Releases
 
-Release identifier: `<skill-name>@<semver>` (example: `contract-review@1.2.0`). Git tag: `<skill-name>/v<semver>`. Each release records the source revision, status at release, and evaluation results it relied on. A release is optional and separate from Dropbox storage: storing a version in Dropbox needs neither a tag nor completed evaluation (decision 0005).
+A release is an optional git tag, separate from Dropbox storage: storing a version in Dropbox needs neither a tag nor completed evaluation (decision 0005). Identifier, tag format and what each release records: [INTEGRATIONS.md](INTEGRATIONS.md) "GitHub".
 
 ### Dropbox location
 
-Stored skill materials belong in `/00_WeaverLawOS/05_WorkSpace/01_George Weaver Jr/04_Projects/AI skills` (verified 2026-10-31; [decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)). Do not create a competing location. List the target folder before writing, never overwrite, and label each item's stage (candidate, draft, structurally checked, evaluated). Storage does not authorize installation, execution, adoption, or access to another engagement's confidential information. Layout and records: [INTEGRATIONS.md](INTEGRATIONS.md).
-
-Organize AI skills into useful category subfolders, with each skill in its own folder and a catalog at the top level. Categories may evolve.
+Stored skill materials go only in the Dropbox AI skills folder named in [INTEGRATIONS.md](INTEGRATIONS.md) "Dropbox" ([decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)); do not create a competing location. Path, layout and write rules are there. Storage does not authorize installation, execution, adoption, or access to another engagement's confidential information.
 
 ### Credentials and confidential material
 
-Do not commit credentials or confidential client material. Establish connections separately with the necessary access. Store API keys in platform secret stores (for example, cloud-environment network secrets), never in environment variables visible to other users, repository files, or skill packages.
+Do not commit credentials or confidential client material. Establish connections separately with the necessary access. Store API keys in platform secret stores (for example, cloud-environment network secrets), never in environment variables visible to other users, repository files, or skill packages. Handling across systems: [INTEGRATIONS.md](INTEGRATIONS.md) "Credentials". Information classes (public, internal, confidential, client-privileged) and where each may be stored: [AUTHORIZATION.md](AUTHORIZATION.md) "Information classes".
 
 ## SHARED SKILL ACCESS
 

@@ -42,9 +42,9 @@ For this engagement only.
 
 | Date | Decision | By | Record |
 |---|---|---|---|
-| 2026-11-19 | Five agents, in Claude, ChatGPT and Grok, built in the order 4, 5, 3, 1, 2 | owner | [decision 0012](../../decisions/0012-law-office-agents-scope-and-evidence-platforms.md) |
-| 2026-11-19 | Discovery Intake design approved (two layers: a mechanical record of each item and a short AI-written card) | owner | [decision 0012](../../decisions/0012-law-office-agents-scope-and-evidence-platforms.md); design document kept in the owner's Claude Project, `specs/2026-11-19-discovery-intake-design.md` |
-| 2026-11-19 | Evidence text goes to an AI platform only upon the owner's approval. Approved: Claude and ChatGPT. No other platform is approved; Grok is in scope for the agents but not approved for evidence | owner | [decision 0012](../../decisions/0012-law-office-agents-scope-and-evidence-platforms.md) |
+| 2026-11-19 | Five agents, in Claude, ChatGPT and Grok, built in the order 4, 5, 3, 1, 2 | owner | [decision 0016](../../decisions/0016-law-office-agents-scope-and-evidence-platforms.md) |
+| 2026-11-19 | Discovery Intake design approved (two layers: a mechanical record of each item and a short AI-written card) | owner | [decision 0016](../../decisions/0016-law-office-agents-scope-and-evidence-platforms.md); design document kept in the owner's Claude Project, `specs/2026-11-19-discovery-intake-design.md` |
+| 2026-11-19 | Evidence text goes to an AI platform only upon the owner's approval. Approved: Claude and ChatGPT. No other platform is approved; Grok is in scope for the agents but not approved for evidence | owner | [decision 0016](../../decisions/0016-law-office-agents-scope-and-evidence-platforms.md) |
 
 ## Constraints and requirements
 
@@ -74,7 +74,7 @@ Statuses per ../../foundation/OPERATING.md section 4.
 | E-002 | Discovery Intake: owner confirms the card and index format and the rule for zip archives; then write the build plan | blocked | owner | | Waiting on three format answers |
 | E-003 | Change the evidence rule wording in `skills/research/evidence-ingest/SKILL.md` to "upon my approval", by pull request | open | | | Owner decision of 2026-11-19 |
 | E-004 | Design each remaining agent (5, 3, 1, 2) and get the owner's approval before building | open | | | |
-| E-005 | Test each prompt as a running agent on each platform and record the results. Discovery Intake uses real evidence only on platforms approved for it (decision 0012) and synthetic material elsewhere | open | | | |
+| E-005 | Test each prompt as a running agent on each platform and record the results. Discovery Intake uses real evidence only on platforms approved for it (decision 0016) and synthetic material elsewhere | open | | | |
 
 ## Open questions
 

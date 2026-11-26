@@ -224,7 +224,11 @@ def layout_page(page: int, words: list[dict], width: int, height: int, *,
         ws = sorted(row["words"], key=lambda w: w["box_px"][0])
         text = " ".join(w["text"] for w in ws)
         near = lambda readings: sorted({r["value"] for r in readings if abs(r["y"] - row["y"]) <= tol * 1.6})
-        p_vals, m_vals = near(page_margin), near(margin_pass)
+        p_all, m_all = near(page_margin), near(margin_pass)
+        # A number outside 1..max_line (e.g. "7" misread as "71") is not a line number.
+        p_vals = [v for v in p_all if 1 <= v <= max_line]
+        m_vals = [v for v in m_all if 1 <= v <= max_line]
+        discarded = sorted(set(p_all + m_all) - set(p_vals + m_vals))
         p = p_vals[0] if len(p_vals) == 1 else None
         m = m_vals[0] if len(m_vals) == 1 else None
         expected = None
@@ -235,6 +239,12 @@ def layout_page(page: int, words: list[dict], width: int, height: int, *,
                 expected = int(round(nhat))
         if len(p_vals) > 1 or len(m_vals) > 1:
             status, line = "unresolved", None
+        elif discarded and (p is not None or m is not None):
+            # An out-of-range reading conflicts with the in-range one; only the grid can settle it.
+            if expected is not None and expected in {v for v in (p, m) if v is not None}:
+                status, line = "disagreement_spacing_resolved", expected
+            else:
+                status, line = "unresolved", None
         elif p is not None and m is not None and p == m:
             status, line = "ocr_both", p
         elif p is not None and m is not None:
@@ -254,7 +264,8 @@ def layout_page(page: int, words: list[dict], width: int, height: int, *,
             "row": idx,
             "line": line,
             "line_status": status,
-            "readings": {"page_pass": p_vals, "margin_pass": m_vals, "spacing_expected": expected},
+            "readings": dict({"page_pass": p_all, "margin_pass": m_all, "spacing_expected": expected},
+                             **({"out_of_range": discarded} if discarded else {})),
             "text": text,
             "speaker_label": speaker_of(text),
             "word_ids": [w.get("id") for w in ws],
@@ -677,6 +688,20 @@ def _segment_lines(pg: dict, seg: dict) -> list[dict]:
     return chosen if rows == sorted(rows) else []
 
 
+def contains_phrase(phrase: str, text: str) -> bool:
+    """True when the normalized phrase occurs in the normalized text at word boundaries."""
+    phrase, text = normalize(phrase), normalize(text)
+    if not phrase:
+        return False
+    return re.search(r"(?<!\w)" + re.escape(phrase) + r"(?!\w)", text) is not None
+
+
+def _valid_lines(lines) -> bool:
+    return (isinstance(lines, list) and len(lines) == 2
+            and all(isinstance(n, int) and not isinstance(n, bool) and n >= 1 for n in lines)
+            and lines[0] <= lines[1])
+
+
 def passage_binding(passage: dict, segs: list[dict]) -> str:
     return sha256_text(canonical({
         "source_sha256": passage["source_sha256"],
@@ -721,6 +746,13 @@ def verify_passage(passage: dict, index: dict) -> dict:
                  "grid": pg["grid"], "line_statuses": [], "ocr_text": "", "corrected_text": "", "corrections": [],
                  "sequence_flag": pg["printed_page"].get("sequence_flag"),
                  "offset_flag": pg["printed_page"].get("offset_flag")}
+        if "lines" in seg and seg["lines"] is not None and not _valid_lines(seg["lines"]):
+            res["problems"].append(f"PDF page {seg['pdf_page']}: lines must be two positive whole numbers, "
+                                   f"first <= last (got {seg['lines']!r})")
+            continue
+        numbered = [ln["line"] for ln in pg["lines"] if ln["line"] is not None]
+        entry["page_first_line"] = min(numbered) if numbered else None
+        entry["page_last_line"] = max(numbered) if numbered else None
         if seg.get("lines"):
             chosen = _segment_lines(pg, seg)
             want = list(range(seg["lines"][0], seg["lines"][1] + 1))
@@ -731,23 +763,25 @@ def verify_passage(passage: dict, index: dict) -> dict:
             entry["line_statuses"] = [ln["line_status"] for ln in chosen]
             entry["ocr_text"] = _join([ln["ocr_text"] for ln in chosen])
             entry["corrected_text"] = _join([ln["corrected_text"] for ln in chosen])
-            entry["corrections"] = sorted({c for ln in chosen for c in ln["applied"]})
+            entry["corrections"] = sorted({c for ln in chosen for c in ln["applied"]}
+                                          | set(pg.get("corrections_applied", [])))
             entry["sic"] = [s for ln in chosen for s in ln["sic"]]
             entry["speakers"] = [ln["speaker_label"] for ln in chosen if ln["speaker_label"]]
             entry["first_label"] = chosen[0]["speaker_label"] if chosen else None
         else:
             entry["ocr_text"] = _join([ln["ocr_text"] for ln in pg["lines"]])
             entry["corrected_text"] = _join([ln["corrected_text"] for ln in pg["lines"]])
-            entry["corrections"] = sorted({c for ln in pg["lines"] for c in ln["applied"]})
+            entry["corrections"] = sorted({c for ln in pg["lines"] for c in ln["applied"]}
+                                          | set(pg.get("corrections_applied", [])))
             entry["sic"] = [s for ln in pg["lines"] for s in ln["sic"]]
         segs.append(entry)
     res["segments"] = segs
     binding = passage_binding(passage, segs)
     res["passage_binding_sha256"] = binding
 
-    q = normalize(passage["quotation"])
-    in_ocr = q in normalize(_join([s["ocr_text"] for s in segs]))
-    in_corr = q in normalize(_join([s["corrected_text"] for s in segs]))
+    q = passage["quotation"]
+    in_ocr = contains_phrase(q, _join([s["ocr_text"] for s in segs]))
+    in_corr = contains_phrase(q, _join([s["corrected_text"] for s in segs]))
     res["quotation_found"] = "ocr_text" if in_ocr else ("corrected_text_only" if in_corr else "not_found")
 
     reviews = passage.get("reviews", [])
@@ -766,7 +800,7 @@ def verify_passage(passage: dict, index: dict) -> dict:
         res["blocking"] = ["the passage does not match the line maps: " + "; ".join(res["problems"])]
         return res
     blocking = []
-    for key in ("reviewer", "date", "scope", "inspected", "bound_to"):
+    for key in ("id", "reviewer", "date", "scope", "inspected", "bound_to"):
         if not review.get(key):
             blocking.append(f"review {review.get('id')} missing {key}")
     scope = review.get("scope")
@@ -778,8 +812,11 @@ def verify_passage(passage: dict, index: dict) -> dict:
             blocking.append(f"inspected.{f} must be match, mismatch, or not_inspected")
     images = review.get("image_sha256") or {}
     for s in segs:
-        if not images.get(str(s["pdf_page"])):
+        h = images.get(str(s["pdf_page"]))
+        if not h:
             blocking.append(f"review names no image hash for PDF page {s['pdf_page']}")
+        elif not (isinstance(h, str) and re.fullmatch(r"[0-9a-f]{64}", h)):
+            blocking.append(f"review image hash for PDF page {s['pdf_page']} is not a SHA-256 hex digest")
     if review.get("bound_to") and review["bound_to"] != binding:
         blocking.append("review is stale: the passage, its line map, or an applied correction changed after the review")
     res["review"] = {"id": review.get("id"), "reviewer": review.get("reviewer"), "date": review.get("date"),
@@ -801,7 +838,7 @@ def verify_passage(passage: dict, index: dict) -> dict:
         res["blocking"] = [f"text inspection: {inspected.get('text', 'not_inspected')}"]
         return res
     observed = review.get("observed_text")
-    if not observed or q not in normalize(observed):
+    if not observed or not contains_phrase(q, observed):
         res["citation_status"] = "not_verified"
         res["blocking"] = ["the review's observed_text does not contain the quotation"]
         return res
@@ -831,6 +868,8 @@ def verify_passage(passage: dict, index: dict) -> dict:
     reasons = []
     if grid_segs:
         for s in grid_segs:
+            if not s["grid"]:
+                reasons.append(f"PDF page {s['pdf_page']} has no line grid")
             bad = sorted({st for st in s["line_statuses"] if st not in CITABLE_LINE_STATUSES})
             if bad:
                 reasons.append(f"PDF page {s['pdf_page']}: line position {', '.join(bad)} (not citable)")
@@ -847,7 +886,13 @@ def verify_passage(passage: dict, index: dict) -> dict:
                                                      and b["printed_page"] == a["printed_page"] + 1):
                 reasons.append(f"PDF pages {a['pdf_page']} and {b['pdf_page']}: printed pages "
                                f"{a['printed_page']} and {b['printed_page']} are not consecutive")
-            elif b["pdf_page"] > a["pdf_page"] + 1:
+            elif not (a["lines"] and b["lines"] and a["lines"][1] == a.get("page_last_line")
+                      and b["lines"][0] == b.get("page_first_line")):
+                reasons.append(f"PDF pages {a['pdf_page']} and {b['pdf_page']}: the cited lines are not continuous "
+                               f"across the page break (page {a['printed_page']} ends at line "
+                               f"{a.get('page_last_line')}, page {b['printed_page']} starts at line "
+                               f"{b.get('page_first_line')}); cite each part separately")
+            if b["pdf_page"] > a["pdf_page"] + 1:
                 notes.append(f"PDF pages {a['pdf_page'] + 1}-{b['pdf_page'] - 1} lie between the cited "
                              f"transcript pages (inserted pages); confirm on the images that nothing is omitted")
         if inspected.get("line_numbers") != "match":

@@ -120,6 +120,17 @@ class LayoutTests(unittest.TestCase):
         self.assertEqual((ln7["line"], ln7["line_status"]), (7, "disagreement_spacing_resolved"))
         self.assertEqual(ln7["readings"]["margin_pass"], [71])  # both readings kept
 
+    def test_out_of_range_margin_reading_is_never_cited(self):
+        # Full-page pass misses line 7 and the margin pass misreads it as 71 (max_line 25).
+        words = make_page(TEXT38, numbers=set(range(1, 26)) - {7})
+        mp = margin_readings(range(1, 26))
+        mp[6] = {"value": 71, "y": line_y(7)}
+        pg = tx.layout_page(38, words, W, H, margin_pass=mp)
+        ln7 = next(ln for ln in pg["lines"] if ln["row"] == 7)
+        self.assertEqual((ln7["line"], ln7["line_status"]), (7, "inferred_spacing"))
+        self.assertNotIn(71, [ln["line"] for ln in pg["lines"]])
+        self.assertEqual(ln7["readings"]["out_of_range"], [71])
+
     def test_duplicate_line_numbers_are_unresolved(self):
         words = make_page(TEXT38)
         for w in words:
@@ -501,6 +512,71 @@ class VerifyTests(unittest.TestCase):
         finally:
             tx.subprocess.run = real
         self.assertIn("-cropbox", calls[0])
+
+    # --- Codex review findings on PR #25 (2026-11-25) ---
+    def _reviewed(self, p, corrections=None, **over):
+        b = self.bound(p, corrections)
+        p["reviews"] = [review(b, pages=tuple(s["pdf_page"] for s in p["segments"]),
+                               observed_text=over.pop("observed_text", p["quotation"]), **over)]
+        return self.run_verify([p], corrections)["passages"][0]
+
+    def test_line_cite_needs_a_line_grid(self):
+        self.p38["grid"] = None
+        self.lines_path.write_text(json.dumps(lines_file([self.p38, self.p39])))
+        r = self._reviewed(self.passage(), observed_text="A. I do not remember the blue folder.")
+        self.assertEqual(r["citation_status"], "verified_text_pdf_page", r)
+        self.assertTrue(any("has no line grid" in n for n in r["notes"]), r["notes"])
+
+    def test_cross_page_span_must_be_continuous(self):
+        p = self.passage(quotation="Thank you. A. Yes. We carried the boxes back to the station.",
+                         speaker=None, segments=[{"pdf_page": 38, "lines": [18, 18]}, {"pdf_page": 39, "lines": [1, 2]}])
+        r = self._reviewed(p)
+        self.assertEqual(r["citation_status"], "verified_text_pdf_page", r)
+        self.assertNotIn("38:18-39:2", str(r.get("citation")))
+        self.assertTrue(any("not continuous" in n for n in r["notes"]), r["notes"])
+        p2 = self.passage(quotation="on page thirty-eight. boxes back to the station.", speaker=None,
+                          segments=[{"pdf_page": 38, "lines": [25, 25]}, {"pdf_page": 39, "lines": [2, 2]}])
+        self.assertEqual(self._reviewed(p2)["citation_status"], "verified_text_pdf_page")
+
+    def test_quotation_must_match_whole_words(self):
+        p = self.passage(quotation="I do not remember the blue fold")
+        r = self._reviewed(p, observed_text="A. I do not remember the blue folder.")
+        self.assertEqual(r["quotation_found"], "not_found")
+        self.assertEqual(r["citation_status"], "not_verified")
+        self.assertTrue(tx.contains_phrase("the blue folder", "I do not remember the blue folder."))
+        self.assertFalse(tx.contains_phrase("No", "Nothing"))
+
+    def test_image_hash_must_be_sha256(self):
+        r = self._reviewed(self.passage(), observed_text="A. I do not remember the blue folder.",
+                           image_sha256={"38": "x"})
+        self.assertEqual(r["citation_status"], "not_verified")
+        self.assertTrue(any("not a SHA-256" in x for x in r["blocking"]), r["blocking"])
+
+    def test_boolean_line_endpoints_are_rejected(self):
+        for bad in ([True, True], [0, 1], [3, 2], ["17", "17"]):
+            p = self.passage(segments=[{"pdf_page": 38, "lines": bad}])
+            r = self._reviewed(p, observed_text="A. I do not remember the blue folder.")
+            self.assertEqual(r["citation_status"], "not_verified", bad)
+            self.assertTrue(any("positive whole numbers" in x for x in r["problems"]), (bad, r["problems"]))
+
+    def test_review_needs_an_id(self):
+        r = self._reviewed(self.passage(), observed_text="A. I do not remember the blue folder.", id=None)
+        self.assertEqual(r["citation_status"], "not_verified")
+        self.assertIn("review None missing id", r["blocking"])
+
+    def test_replacing_printed_page_correction_makes_review_stale(self):
+        fix = [{"id": "TC1", "source_sha256": SRC, "pdf_page": 38, "field": "printed_page", "ocr_reading": "38",
+                "confirmed_reading": "38", "kind": "ocr_error", "reviewer": "R", "date": "2026-11-18",
+                "image_sha256": "a" * 64}]
+        p = self.passage()
+        r = self._reviewed(p, fix, observed_text="A. I do not remember the blue folder.")
+        self.assertEqual(r["citation_status"], "verified_page_line", r)
+        self.assertIn("TC1", r["segments"][0]["corrections"])
+        swap = fix + [{"id": "TC2", "retracts": "TC1", "reviewer": "R", "date": "2026-11-19"},
+                      dict(fix[0], id="TC3", date="2026-11-19")]
+        r2 = self.run_verify([p], swap)["passages"][0]
+        self.assertEqual(r2["citation_status"], "not_verified", r2)
+        self.assertTrue(any("stale" in x for x in r2["blocking"]), r2["blocking"])
 
 
 class SearchAndCountTests(unittest.TestCase):
