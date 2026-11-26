@@ -67,6 +67,9 @@ REQUIRED_FIELDS = ["name", "category", "path", "version", "status", "risk", "eng
 # whose function needs them, not to every skill.
 RISK_LEVELS = ("low", "moderate", "high")
 BOUNDARY_HEADING = re.compile(r"^#{2,3}\s.*boundar", re.IGNORECASE | re.MULTILINE)
+SUPERVISED_DECISION = re.compile(r"decisions/\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md")
+DECISION_STATUS = re.compile(r"^- \*\*Status:\*\*(.*)$", re.MULTILINE)
+DECISION_DECIDED_BY = re.compile(r"^- \*\*Decided by:\*\*(.*)$", re.MULTILINE)
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -383,10 +386,11 @@ def check_status_evidence(skill_dir: Path, entry: dict, status: str, source: dic
         errors.append(f"{label}: status 'adapted' requires CHANGES.md")
     risk = entry.get("risk")
     supervised = entry.get("supervised_install")
-    if supervised is not None and not (isinstance(supervised, str) and supervised.startswith("decisions/")
-                                       and (skill_dir.parents[2] / supervised).is_file()):
-        errors.append(f"{label}: supervised_install must name an existing decisions/ record")
-        supervised = None
+    if supervised is not None:
+        problem = supervised_decision_problem(skill_dir.parents[2], supervised)
+        if problem:
+            errors.append(f"{label}: supervised_install {problem}")
+            supervised = None
     if status == "evaluated" or (status == "installed" and risk == "high" and not supervised):
         check_evaluation_evidence(skill_dir, entry, label, errors)
     if status == "installed":
@@ -395,6 +399,31 @@ def check_status_evidence(skill_dir: Path, entry: dict, status: str, source: dic
             errors.append(f"{label}: status 'installed' requires a non-empty installed_in list")
         if risk in ("moderate", "high"):
             check_install_controls(skill_dir, risk, label, errors)
+
+
+def supervised_decision_problem(root: Path, value: object) -> str | None:
+    """Why `value` is not an owner-accepted decision record, or None when it is.
+
+    A supervised installation skips evaluation, so the record must be a real,
+    numbered decision (not the template, not a path outside decisions/) whose
+    header says it is accepted and was decided by the owner.
+    """
+    if not isinstance(value, str) or not SUPERVISED_DECISION.fullmatch(value):
+        return "must name a decision record as decisions/NNNN-<topic>.md"
+    decisions = (root / "decisions").resolve()
+    path = (root / value).resolve()
+    if path.parent != decisions or not path.is_file():
+        return f"must name an existing decisions/ record ({value} not found)"
+    header = path.read_text(encoding="utf-8")
+    statuses = DECISION_STATUS.findall(header)
+    deciders = DECISION_DECIDED_BY.findall(header)
+    if len(statuses) != 1 or len(deciders) != 1:
+        return f"record {value} must have exactly one Status line and one Decided by line"
+    if not statuses[0].strip().lower().startswith("accepted"):
+        return f"record {value} must have Status accepted"
+    if not deciders[0].strip().lower().startswith("owner"):
+        return f"record {value} must be decided by the owner (Decided by line starting 'owner')"
+    return None
 
 
 def check_install_controls(skill_dir: Path, risk: str, label: str, errors: list[str]) -> None:
