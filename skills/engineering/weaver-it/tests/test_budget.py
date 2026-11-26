@@ -1,0 +1,36 @@
+"""Context-budget checks for the weaver-it instruction package (workflow.md "Context budget")."""
+import pathlib
+import unittest
+
+PKG = pathlib.Path(__file__).resolve().parents[1]
+KIB = 1024
+
+
+def size(path: pathlib.Path) -> int:
+    return len(path.read_bytes())
+
+
+class BudgetTests(unittest.TestCase):
+    def test_base_instruction_at_most_8_kib(self):
+        self.assertLessEqual(size(PKG / 'SKILL.md'), 8 * KIB)
+
+    def test_each_reference_at_most_16_kib(self):
+        for ref in sorted((PKG / 'references').glob('*.md')):
+            with self.subTest(ref=ref.name):
+                self.assertLessEqual(size(ref), 16 * KIB)
+
+    def test_each_role_entry_at_most_4_kib(self):
+        lines = (PKG / 'references' / 'specialists.md').read_text(encoding='utf-8').splitlines()
+        rows = [line for line in lines if line.startswith('| ') and not line.startswith('| ID')]
+        self.assertTrue(rows)
+        for row in rows:
+            with self.subTest(role=row.split('|')[1].strip()):
+                self.assertLessEqual(len(row.encode('utf-8')), 4 * KIB)
+
+    def test_whole_package_load_at_most_32_kib(self):
+        total = size(PKG / 'SKILL.md') + sum(size(ref) for ref in (PKG / 'references').glob('*.md'))
+        self.assertLessEqual(total, 32 * KIB)
+
+
+if __name__ == '__main__':
+    unittest.main()

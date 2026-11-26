@@ -1,6 +1,6 @@
 # Specialist registry and task routing
 
-These are scoped role profiles, not running processes. For actual delegation use the active host's supported agent interface with a fresh minimal context. If unavailable, act inline. The lead owns the user contract, authority, shared changes and final synthesis. Reviewers are read-only. Each specialist returns scope, findings, evidence locators, status, residual risk and next steps; do not assert its own release acceptance.
+These are scoped role profiles, not running processes; a role entry is one row of the table below. For actual delegation use the active host's supported agent interface with a fresh minimal context. If unavailable, act inline. The lead owns the user contract, authority, shared changes and final synthesis. Reviewers are read-only. Each specialist returns scope, findings, evidence locators, status, residual risk and next steps; do not assert its own release acceptance.
 
 | ID | Route when | Required evidence / output |
 |---|---|---|
