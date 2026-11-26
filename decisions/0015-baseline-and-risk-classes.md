@@ -28,6 +28,8 @@ By function, first pass by the agent; the owner may move any skill.
 | moderate | 10 | `accessibility` (live audits and keyboard runs through authenticated, user-created state), `evidence-ingest` (user PDFs that may be confidential), `incident-response` (live production, outside communications), `promptfoo-evals` (paid model calls, data to providers), `mcp-builder` (servers acting on external services), `security-audit` (may run code and probes), `greenfield-migration` and `deprecation-and-migration` (move or remove real systems and data), `sql-pro` (queries and schema changes on real databases), `skill-library` (loads uninspected third-party instructions) |
 | low | 21 | all other skills: advice, planning, research, review, design, and engineering method skills. `engagement-handoff` stays low: it commits and pushes a working branch, which is Tier 1 baseline work |
 
+After PR #48 merged on 2026-11-26, `weaver-it` and `independent-technical-auditor` joined the catalog as `moderate`, making 69 skills: 21 low, 12 moderate, 36 high.
+
 None of the 46 moderate and high skills is recorded as installed, so nothing fails today. The controls apply when one is proposed for installation. The two skills installed for supervised use under decision 0006 (`evidence-ingest`, `evidence-ingest-legal`) remain under that decision.
 
 ## Alternatives considered

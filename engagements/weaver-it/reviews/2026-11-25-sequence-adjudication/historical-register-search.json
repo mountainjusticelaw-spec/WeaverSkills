@@ -1,0 +1,72 @@
+[
+  {
+    "archive": "/mnt/data/WeaverIT-delivery/WeaverIT-v0.1.0.zip",
+    "sha256": "599f9981966cbe7aea87435a3289cd773bdacafd7c09c71163dafbefa7016a30",
+    "member_count": 46,
+    "crc_bad_member": null,
+    "occurrences": {}
+  },
+  {
+    "archive": "/mnt/data/weaverit-audit-20261125/WeaverIT-v0.1.0-audit-evidence.zip",
+    "sha256": "892375e24b3b87ecbdeead3c347f0dc6d89d39523214f501c9c5fc1c1504b5ac",
+    "member_count": 10,
+    "crc_bad_member": null,
+    "occurrences": {}
+  },
+  {
+    "archive": "/mnt/data/weaverit-reaudit/WeaverIT-v0.1.0-reaudit-evidence.zip",
+    "sha256": "5c3778917ae98e889cef91b63d507563d4162aced7f7739e24662a397a0757a1",
+    "member_count": 16,
+    "crc_bad_member": null,
+    "occurrences": {}
+  },
+  {
+    "archive": "/mnt/data/WeaverIT-remediation-candidate-audit-evidence.zip",
+    "sha256": "217164d1cee203a09a02ae83ef94fffbb2d106da7d747cca6e744c36976248f3",
+    "member_count": 46,
+    "crc_bad_member": null,
+    "occurrences": {
+      "audit/REPORT.md": [
+        "WIR-001",
+        "WIR-002",
+        "WIR-003",
+        "WIR-004",
+        "WIR-005",
+        "WIR-009",
+        "WIR-015"
+      ],
+      "audit/build_report.py": [
+        "WIR-001",
+        "WIR-002",
+        "WIR-003",
+        "WIR-004",
+        "WIR-005",
+        "WIR-009",
+        "WIR-015"
+      ],
+      "audit/candidate/REMEDIATION.md": [
+        "WIR-001",
+        "WIR-002",
+        "WIR-003",
+        "WIR-004",
+        "WIR-005",
+        "WIR-009"
+      ],
+      "audit/findings.json": [
+        "WIR-001",
+        "WIR-002",
+        "WIR-004",
+        "WIR-005",
+        "WIR-015"
+      ],
+      "audit/source-listings.md": [
+        "WIR-001",
+        "WIR-002",
+        "WIR-003",
+        "WIR-004",
+        "WIR-005",
+        "WIR-009"
+      ]
+    }
+  }
+]
