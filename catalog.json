@@ -2168,7 +2168,7 @@
       "category": "legal",
       "path": "skills/legal/ga-statute-authority-ledger",
       "version": "0.1.0",
-      "status": "structurally-checked",
+      "status": "evaluated",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2187,7 +2187,8 @@
       "evidence": [
         "skills/legal/ga-statute-authority-ledger/references/ledger-format.md",
         "skills/legal/ga-statute-authority-ledger/ledger/sources.json",
-        "skills/legal/ga-statute-authority-ledger/tests/test_ledger_check.py"
+        "skills/legal/ga-statute-authority-ledger/tests/test_ledger_check.py",
+        "skills/legal/ga-statute-authority-ledger/evals/results.json"
       ],
       "limitations": [
         "First slice only: 21 sections for the DUI and implied-consent chain and the arrest-to-trial chain; 10 of them are LEAD rows that cannot be cited",
@@ -2195,9 +2196,9 @@
         "Pinned excerpts, not whole sections, except where a row says full; editions differ by title and the later-act check is partial everywhere",
         "2026 Acts reported to touch 10 sections were not read; whether the DUI and implied-consent sections changed in 2026 is unknown",
         "Statute text only: no case law and no court rules",
-        "Not evaluated; evaluation cases are written, but no independent run is recorded (decision 0010)"
+        "Evaluated 2026-11-26 on Cursor, Grok 4.7; the run does not make any row VERIFIED (decision 0010)"
       ],
-      "updated": "2026-11-25"
+      "updated": "2026-11-26"
     },
     {
       "name": "ga-civil-litigation",

@@ -71,7 +71,7 @@ All commands run from this skill's folder as `python3 -B scripts/ledger_check.py
 - **No case law and no court rules.** Standing, burdens and constructions come from cases, which the ledger does not hold.
 - **Sentence pins are manual counts** of the retrieved text, not part of the statute.
 - **Checker limits.** `cite-check` reads only the forms listed in the reference; anything else shaped like a section number fails as UNREAD. It cannot see a wrong proposition under a right pin, or a statute described without its number, so a human read is still needed.
-- **Not evaluated.** The package has unit tests for the checker, and the evaluation cases are written, but no behavioural run has been recorded, so the status stays at structurally checked.
+- **Evaluated 2026-11-26** on Cursor, model Grok 4.7, by an agent that did not build the package. The run is in `evals/results.json`. That run does not make any row VERIFIED.
 
 ## What the ledger holds
 
