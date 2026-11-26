@@ -36,7 +36,7 @@ When Tier 2 approval is needed, complete all Tier 1 preparation first, then pres
 
 ## Unlisted actions
 
-Classify by effect: if the action is reversible, internal, and touches no confidential material, treat it as Tier 1. Otherwise treat it as Tier 2 and ask. Record any recurring classification as a decision so the list stays current.
+Classify by effect: if the action is reversible, internal, and touches no Confidential or Client-privileged material (see "Information classes"), treat it as Tier 1. Otherwise treat it as Tier 2 and ask. Record any recurring classification as a decision so the list stays current.
 
 ## Information classes
 
