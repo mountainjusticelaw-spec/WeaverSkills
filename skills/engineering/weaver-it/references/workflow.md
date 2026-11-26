@@ -1,0 +1,22 @@
+# Engineering workflow
+
+## Work phases
+
+1. Intake: capture request, real-world target, acceptance oracle, risk, capability and authority. Record source of every requirement. Set resource limits and stop conditions.
+2. Discover: inspect actual source and project instructions, exact revision, dependencies, environment, existing tests; prefer read-only commands. Distinguish observed from intended behavior. For errors, preserve reproducer before proposing fixes.
+3. Decide: minimal plan, alternatives, ADR if structural, threat model if security boundary changes. Record authorized paths and effects. Design contract and tests before behavioral edits.
+4. Execute: isolated worktree/sandbox when supported, one writer per artifact, fail-safe changes. Test red (meaningful failure), green (minimal fix), refactor (preserve behavior). For non-code changes use appropriate checks instead of artificial TDD. Do not delete unrelated work. Pin dependencies; review licenses and provenance before install.
+5. Verify: targeted and full tests, lint/type checks as applicable, integration/readback, negative/boundary cases and review. For UI inspect rendered behavior, not source alone. For migration validate backup/restore and backwards compatibility. For performance report warmed distributions and resource bounds, not unsupported production throughput.
+6. Deliver: immutable diff/artifact digest, exact check output, review disposition, unresolved items, release and rollback plan. Never merge/deploy/publish merely because local tests passed. Reconcile partial effects before retry; stop at the agreed oracle.
+
+## Debugging
+
+Reproduce with the smallest safe input; compare a working path; trace from failure backward through state, inputs and dependencies. Form one falsifiable hypothesis, add an observation or failing test, and change one variable. If disproved, revise the hypothesis rather than piling on fixes. After repeated failed attempts, reassess architecture or escalate with evidence. Never hide errors with blanket exception handling, disabling tests, silent fallback or increased retries without root cause.
+
+## Multi-agent coordination
+
+Use native workers only for independent or safely staged tasks. Assign disjoint files or read-only lanes and a single integration owner. Cap wave size and review iterations; do not interpret a spent budget as approval. Validate result schema and scope, confirm all workers terminal, reconcile contradictory outputs against source and tests. Fresh context is useful but not proof of independent judgment. No parallel live writes to the same target; no recursive swarm unless explicitly designed, bounded, and authorized.
+
+## Artifact and state integrity
+
+Use an append-only event ledger with run ID, task ID, source hash, actor identity, generation, action digest, attempt, status and safe evidence references. In production, use atomic transactions, leases with fencing tokens, compare-and-swap, durable idempotency keys, outbox/reconciliation, terminal-state rules and dead-letter quarantine. Never infer exactly-once execution from a local lock or from HTTP success. Confirm scope and identity after every external await. Durable state must be tenant-scoped, encrypted, access-controlled and subject to retention. On restart, inspect the prior effect ledger and read back target state before retrying. No uncontrolled memory persistence.

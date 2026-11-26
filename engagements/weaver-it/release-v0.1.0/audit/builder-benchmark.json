@@ -1,0 +1,41 @@
+{
+  "classification": "Developer Reported",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "method": "1000 warm-up, 5000 sequential timings per capability count, separate 1000-call tracemalloc; no service, network or concurrency; builder-run",
+  "results": [
+    {
+      "capabilities": 1,
+      "samples": 5000,
+      "mean_us": 4.8735826,
+      "median_us": 4.637,
+      "p95_us": 4.868,
+      "p99_us": 8.533,
+      "variance_us2": 5.05786274597724,
+      "traced_current_bytes": 32,
+      "traced_peak_bytes": 1320
+    },
+    {
+      "capabilities": 16,
+      "samples": 5000,
+      "mean_us": 18.8307236,
+      "median_us": 17.998,
+      "p95_us": 18.93,
+      "p99_us": 43.927,
+      "variance_us2": 28.48764965000304,
+      "traced_current_bytes": 32,
+      "traced_peak_bytes": 1320
+    },
+    {
+      "capabilities": 64,
+      "samples": 5000,
+      "mean_us": 62.5584104,
+      "median_us": 60.294,
+      "p95_us": 76.238,
+      "p99_us": 99.544,
+      "variance_us2": 76.01178140797184,
+      "traced_current_bytes": 32,
+      "traced_peak_bytes": 1320
+    }
+  ]
+}

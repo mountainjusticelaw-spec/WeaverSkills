@@ -1,0 +1,4 @@
+interface:
+  display_name: "Weaver IT"
+  short_description: "Research, build, diagnose and audit technology"
+  default_prompt: "Use Weaver IT to assess the task, choose the right technical workflow, and verify the outcome."

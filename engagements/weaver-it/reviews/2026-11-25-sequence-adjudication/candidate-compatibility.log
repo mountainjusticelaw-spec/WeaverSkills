@@ -1,0 +1,207 @@
+test_bool_generation (test_kernel.Tests.test_bool_generation) ... ok
+test_budget (test_kernel.Tests.test_budget) ... ok
+test_malformed (test_kernel.Tests.test_malformed) ... ok
+test_other_principal (test_kernel.Tests.test_other_principal) ... FAIL
+test_other_workspace (test_kernel.Tests.test_other_workspace) ... FAIL
+test_read_allowed (test_kernel.Tests.test_read_allowed) ... FAIL
+test_result (test_kernel.Tests.test_result) ... FAIL
+test_reviewer_cannot_be_builder (test_kernel.Tests.test_reviewer_cannot_be_builder) ... ERROR
+test_route_bound (test_kernel.Tests.test_route_bound) ... ok
+test_route_review (test_kernel.Tests.test_route_review) ... ok
+test_route_simple (test_kernel.Tests.test_route_simple) ... ok
+test_route_unknown (test_kernel.Tests.test_route_unknown) ... ok
+test_stale (test_kernel.Tests.test_stale) ... FAIL
+test_unknown_effect (test_kernel.Tests.test_unknown_effect) ... ok
+test_unknown_target (test_kernel.Tests.test_unknown_target) ... FAIL
+test_write_never_executes (test_kernel.Tests.test_write_never_executes) ... FAIL
+test_bound (test_wave.WaveTests.test_bound) ... ERROR
+test_error_and_bad_payload (test_wave.WaveTests.test_error_and_bad_payload) ... ERROR
+test_no_dispatch_on_stale_start (test_wave.WaveTests.test_no_dispatch_on_stale_start) ... ERROR
+test_stale (test_wave.WaveTests.test_stale) ... ERROR
+test_timeout (test_wave.WaveTests.test_timeout) ... ERROR
+test_valid (test_wave.WaveTests.test_valid) ... ERROR
+
+======================================================================
+ERROR: test_reviewer_cannot_be_builder (test_kernel.Tests.test_reviewer_cannot_be_builder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_kernel.py", line 38, in test_reviewer_cannot_be_builder
+    self.assertFalse(k.review_gate('same','same','approve',[]))
+                     ^^^^^^^^^^^^^
+AttributeError: module 'kernel' has no attribute 'review_gate'
+
+======================================================================
+ERROR: test_bound (test_wave.WaveTests.test_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_wave.py", line 36, in test_bound
+    with self.assertRaises(ValueError):await run_wave(self.ticket,self.current,['engineering','security','data','architecture'],adapter,timeout=1)
+                                             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_wave() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_error_and_bad_payload (test_wave.WaveTests.test_error_and_bad_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_wave.py", line 23, in test_error_and_bad_payload
+    r=await run_wave(self.ticket,self.current,['engineering','security'],adapter,timeout=1)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_wave() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_no_dispatch_on_stale_start (test_wave.WaveTests.test_no_dispatch_on_stale_start)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_wave.py", line 32, in test_no_dispatch_on_stale_start
+    r=await run_wave(self.ticket,self.current,['engineering'],adapter,timeout=1)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_wave() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_stale (test_wave.WaveTests.test_stale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_wave.py", line 17, in test_stale
+    r=await run_wave(self.ticket,self.current,['engineering'],adapter,timeout=1)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_wave() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_timeout (test_wave.WaveTests.test_timeout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_wave.py", line 27, in test_timeout
+    r=await run_wave(self.ticket,self.current,['engineering'],adapter,timeout=0.001)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_wave() missing 1 required positional argument: 'budget'
+
+======================================================================
+ERROR: test_valid (test_wave.WaveTests.test_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_wave.py", line 11, in test_valid
+    r=await run_wave(self.ticket,self.current,['engineering','security'],adapter,timeout=1)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_wave() missing 1 required positional argument: 'budget'
+
+======================================================================
+FAIL: test_other_principal (test_kernel.Tests.test_other_principal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_kernel.py", line 11, in test_other_principal
+    def test_other_principal(self): self.assertEqual(k.authorize(self.t,{**self.t,'principal':'synthetic-b'},self.a,[self.cap],None,0),'deny-stale')
+                                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deny-invalid' != 'deny-stale'
+- deny-invalid
++ deny-stale
+
+
+======================================================================
+FAIL: test_other_workspace (test_kernel.Tests.test_other_workspace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_kernel.py", line 12, in test_other_workspace
+    def test_other_workspace(self): self.assertEqual(k.authorize(self.t,{**self.t,'workspace':'sandbox-b'},self.a,[self.cap],None,0),'deny-stale')
+                                    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deny-invalid' != 'deny-stale'
+- deny-invalid
++ deny-stale
+
+
+======================================================================
+FAIL: test_read_allowed (test_kernel.Tests.test_read_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_kernel.py", line 9, in test_read_allowed
+    def test_read_allowed(self): self.assertEqual(k.authorize(self.t,self.t,self.a,[self.cap],None,0),'allow-read')
+                                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deny-invalid' != 'allow-read'
+- deny-invalid
++ allow-read
+
+
+======================================================================
+FAIL: test_result (test_kernel.Tests.test_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_kernel.py", line 32, in test_result
+    self.assertTrue(k.accept_result(self.t,self.t,r,'engineering'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_stale (test_kernel.Tests.test_stale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_kernel.py", line 10, in test_stale
+    def test_stale(self): self.assertEqual(k.authorize(self.t,{**self.t,'generation':2},self.a,[self.cap],None,0),'deny-stale')
+                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deny-invalid' != 'deny-stale'
+- deny-invalid
++ deny-stale
+
+
+======================================================================
+FAIL: test_unknown_target (test_kernel.Tests.test_unknown_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_kernel.py", line 13, in test_unknown_target
+    def test_unknown_target(self): self.assertEqual(k.authorize(self.t,self.t,{**self.a,'target':'other'},[self.cap],None,0),'deny-capability')
+                                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deny-invalid' != 'deny-capability'
+- deny-invalid
++ deny-capability
+
+
+======================================================================
+FAIL: test_write_never_executes (test_kernel.Tests.test_write_never_executes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility/tests/test_kernel.py", line 18, in test_write_never_executes
+    self.assertEqual(k.authorize(self.t,self.t,a,[c],None,0),'approval-required')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deny-invalid' != 'approval-required'
+- deny-invalid
++ approval-required
+
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.012s
+
+FAILED (failures=7, errors=7)

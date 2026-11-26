@@ -1,0 +1,101 @@
+# Engagement: weaver-it
+
+Weaver IT is the owner's general-purpose technical-lead skill: one orchestrating `SKILL.md` that routes to 17 specialist profiles, plus an offline reference kernel that demonstrates routing, approval and dispatch checks. This engagement holds the v0.1.0 release record, its two reviews of 2026-11-25, and the remediation roadmap those reviews accepted.
+
+- **Status:** active
+- **Type:** owner idea
+- **Opened:** 2026-11-26
+- **Lead platform(s):** both (v0.1.0 was built and reviewed outside this repository; added here by Claude)
+- **Current stage:** verify (v0.1.0 is structurally checked; the reference kernel has open findings; production is not accepted)
+
+## Objective
+
+A technical lead the owner can invoke for diagnosis, design, build, audit and incident work that stays inside the authority it is given and reports evidence honestly. It works when the skill passes an independent evaluation and, separately, when the reference kernel closes its applicable findings at roadmap Step 6.
+
+## Scope
+
+- In: the `weaver-it` skill ([skills/engineering/weaver-it](../../skills/engineering/weaver-it/SKILL.md)); the offline reference kernel and its tests; the release record and review evidence below; the remediation roadmap.
+- Out: any live gateway, model adapter, hosted service or production deployment (target architecture only, [release-v0.1.0/ARCHITECTURE.md](release-v0.1.0/ARCHITECTURE.md)); installing the third-party plugin archives screened in the intake audit; legal or client-facing action of any kind.
+
+## Where everything is
+
+| What | Location | Notes |
+|---|---|---|
+| Skill package (`weaver-it/` in the release) | [skills/engineering/weaver-it/](../../skills/engineering/weaver-it/SKILL.md) | `SKILL.md`, `agents/openai.yaml`, `references/`, `scripts/` byte-identical to the release |
+| Release tests (`tests/` in the release) | `skills/engineering/weaver-it/tests/` | One line changed in each of the three files; see below |
+| Evaluation cases | [skills/engineering/weaver-it/evals/cases.md](../../skills/engineering/weaver-it/evals/cases.md) | Added here; 18 cases, no run |
+| Rest of the release: README, AGENTS.md, ARCHITECTURE.md, 17 role briefs, intake audit, research register, SHA256SUMS | [release-v0.1.0/](release-v0.1.0/README.md) | Verbatim. `AGENTS.md` there is the package's own development instructions, kept as a record |
+| Roadmap review (WRR-001 to WRR-014) | [reviews/2026-11-25-roadmap-review/](reviews/2026-11-25-roadmap-review/README.md) | Verbatim |
+| Sequence adjudication and reissued findings register | [reviews/2026-11-25-sequence-adjudication/](reviews/2026-11-25-sequence-adjudication/ADJUDICATION.md) | Verbatim except three duplicate folders; see [reviews/README.md](reviews/README.md) |
+
+### Uploads received 2026-11-26
+
+| Upload | SHA-256 | Bytes | Contents check |
+|---|---|---|---|
+| `WeaverIT-v0.1.0.zip` | `599f9981966cbe7aea87435a3289cd773bdacafd7c09c71163dafbefa7016a30` | 226,155 | Its `SHA256SUMS` (45 entries) verified with `sha256sum -c` |
+| `WeaverIT-roadmap-review-evidence.zip` | `6e62a8954165f5f1f68d27890b6ea295ffe26f0711187edbf9bd6e7fb8ada087` | 11,896 | Its `SHA256SUMS` verified |
+| `WeaverIT-sequence-adjudication-and-register-reissue.zip` | `68105286439243242b3c170dd66b6bb9ca6d7f26604c7e9e34a210947b8450a7` | 322,921 | Its `SHA256SUMS` verified |
+
+In this repository, `sha256sum -c --ignore-missing SHA256SUMS` checks 33 files in `release-v0.1.0/` (the other 12 entries are the skill package and tests, now under `skills/engineering/weaver-it/`) and 34 in the adjudication folder; all match. All three were scanned for email addresses, case captions, local user paths and the validator's credential patterns before commit; none found. The intake audit ledgers list third-party plugin files and hashes, not client material.
+
+### Local changes
+
+- `tests/test_kernel.py`, `tests/test_wave.py`, `tests/benchmark.py`: the import path changed from `parents[1]/'weaver-it'/'scripts'` to `parents[1]/'scripts'`, because the tests now sit inside the skill folder. Nothing else changed.
+- `evals/cases.md` added.
+
+## Established decisions
+
+| Date | Decision | By | Record |
+|---|---|---|---|
+| 2026-11-26 | Add Weaver IT to WeaverSkills as a skill | owner ("Add to WeaverSkills as new skill") | [decisions/0013](../../decisions/0013-weaver-it-skill.md) |
+| 2026-11-26 | Category `engineering`, `source.type` original, release record and reviews kept under this engagement, review duplicates dropped | agent, Tier 1 | [decisions/0013](../../decisions/0013-weaver-it-skill.md) |
+| 2026-11-25 | Remediation order 0, 5A, 1, 2, 3, 4, 5B, 6; `run_wave` becomes worker-only; review is a separately scheduled phase | adjudication reviewer (recorded in the review, not an owner decision here) | [ADJUDICATION.md](reviews/2026-11-25-sequence-adjudication/ADJUDICATION.md) |
+
+## Constraints and requirements
+
+- Synthetic data only for the reference kernel. The skill's own text forbids running the kernel on private data.
+- The adjudication's disposition stands: synthetic development only; production not accepted.
+
+## Authorization (stricter than the firm standard, if any)
+
+This engagement follows ../../foundation/AUTHORIZATION.md. Additional restrictions:
+
+- No live provider, connector or remote system is wired to the reference kernel without an owner decision naming it.
+
+## Confidential material
+
+None in this repository. None is needed for the work.
+
+## Findings at a glance
+
+Source: [v0.1.0-findings-reissued.md](reviews/2026-11-25-sequence-adjudication/v0.1.0-findings-reissued.md) and [roadmap findings.json](reviews/2026-11-25-roadmap-review/findings.json). These are the reviewers' records; they were not re-measured here except the 22 baseline tests.
+
+| Register | Entries | Severity | State |
+|---|---|---|---|
+| v0.1.0 reissued (WIR anchors plus V01R) | 22 | 20 High, 2 Medium | All open against v0.1.0. WIR-003 and WIR-009 are closed only for the unadopted candidate |
+| Roadmap review (WRR) | 14 | 11 High, 3 Medium | Open; they bind the remediation design, not v0.1.0 code |
+| Intake (ITI), production readiness | see records | | Carried forward separately; production register open |
+
+## Tasks
+
+Statuses per ../../foundation/OPERATING.md section 4. Steps E-002 to E-009 are the adjudication's accepted order; their closure gates are in [ADJUDICATION.md](reviews/2026-11-25-sequence-adjudication/ADJUDICATION.md).
+
+| ID | Task | Status | Owner | Branch | Evidence |
+|---|---|---|---|---|---|
+| E-001 | Add v0.1.0 as a skill with its release and review records | done | claude | claude/eloquent-shannon-awbv4y | this record; decision 0013 |
+| E-002 | Step 0: restore the seven validator and routing invariants, keep the WIR-003 and WIR-009 fixes, map all 22 original tests to replacements, document routing changes | open | | | `22-test-invariant-map.md` |
+| E-003 | Step 5A: working durable store and operation state machine (SQLite rules in the adjudication), restart reconciliation, declared crash class | open | | | |
+| E-004 | Step 1: run-wide budget that fresh objects and restarts cannot reset; at most 12 launches including reviewer attempts | open | | | |
+| E-005 | Step 2: at most 3 workers and 1 separately scheduled reviewer per run, including recovery | open | | | |
+| E-006 | Step 3: single-use receipts against the store | open | | | |
+| E-007 | Step 4: controlled rejection of invalid results; immutable accepted evidence | open | | | |
+| E-008 | Step 5B: fake effect gateway with lost-response reconciliation | open | | | |
+| E-009 | Step 6: complete candidate, migration, findings proposal, logs, pins and independent rerun | open | | | |
+| E-010 | Independent evaluation of the skill against `evals/cases.md` | open | | | Builder judging does not count |
+
+## Open questions
+
+- Should the skill keep its own evidence labels and permission tiers, or align with the firm's (OPERATING.md section 9, AUTHORIZATION.md)? Owner's call; nothing was changed.
+- Where does Weaver IT sit against the firm's own engineering skills: router over them, or replacement for some? Activation overlap is untested.
+- The skill cites the owner's independent-technical-auditor v1.8 methodology, which is not in this repository. Import it, or drop the reference?
+- Six prior upload versions named in the intake audit were unavailable to the builder; they remain unresolved.

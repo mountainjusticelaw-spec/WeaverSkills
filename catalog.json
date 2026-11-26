@@ -1047,6 +1047,44 @@
       "updated": "2026-10-31"
     },
     {
+      "name": "weaver-it",
+      "category": "engineering",
+      "path": "skills/engineering/weaver-it",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "weaver-it",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Python 3.11+ standard library, only for the offline reference scripts and their tests (scripts/kernel.py, scripts/weaver_wave.py, tests/)",
+          "A host with a genuine subagent tool for multi-lane work; without one the skill works inline and makes no independence claim",
+          "The owner's independent-technical-auditor v1.8 methodology, which references/evidence.md cites for audits; it is not in this repository"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none; the scripts make no network calls"
+      },
+      "evidence": [
+        "engagements/weaver-it/README.md",
+        "engagements/weaver-it/release-v0.1.0/audit/REPORT.md",
+        "engagements/weaver-it/reviews/2026-11-25-sequence-adjudication/ADJUDICATION.md",
+        "engagements/weaver-it/reviews/2026-11-25-sequence-adjudication/v0.1.0-findings-reissued.md",
+        "engagements/weaver-it/reviews/2026-11-25-roadmap-review/findings.json",
+        "skills/engineering/weaver-it/evals/cases.md"
+      ],
+      "limitations": [
+        "Provenance: the owner's Weaver IT v0.1.0 package (upload WeaverIT-v0.1.0.zip, SHA-256 599f9981966cbe7aea87435a3289cd773bdacafd7c09c71163dafbefa7016a30), built for the owner by an AI builder on 2026-11-25; source.type stays original. SKILL.md, agents/, references/ and scripts/ are byte-identical to the release; the three tests/ files differ only in the import-path line",
+        "The offline reference scripts are a demonstration, not a security boundary, and v0.1.0 carries 22 open findings in the reissued register of 2026-11-25 (20 High, 2 Medium), including no run-wide dispatch budget (WIR-001), no run-scoped concurrency limit (WIR-002), late results accepted after a cancellation-suppressed timeout (WIR-003) and approval reuse not prevented (WIR-005). A remediation candidate is in the review record; the adjudication reports it fails 14 of the 22 original tests (8 pass, 7 failures, 7 errors), and it is not adopted",
+        "Production use is not accepted: the adjudication's disposition is synthetic development only; no policy gateway, durable store, host enforcement or independent human release review exists",
+        "Overlaps firm skills (verification-before-completion, systematic-debugging, two-axis-code-review, architecture-designer, security-audit, incident-response) and the firm foundation; its evidence labels (Independently Measured, Source Verified, Developer Reported, Unverified, Not Applicable) and permission tiers are its own, not the firm's",
+        "Builder-run checks only: the 22 delivered unit tests pass on Python 3.13.18 in this repository (run 2026-11-26); evals/cases.md has 18 cases and no recorded run"
+      ],
+      "updated": "2026-11-26"
+    },
+    {
       "name": "ga-cobb",
       "category": "legal",
       "path": "skills/legal/ga-cobb",

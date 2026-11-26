@@ -1,0 +1,269 @@
+{
+  "claimed_historical_slots": 29,
+  "recovered_subject_anchors": 7,
+  "unmapped_slots": 22,
+  "warning": "29 was a previous narrative claim, not a freshly established historical finding count. Recovered anchors do not reconstruct original full rows.",
+  "slots": [
+    {
+      "id": "WIR-001",
+      "recovered_from_archived_evidence": true,
+      "subject_anchor": "Run-wide budget is not enforced by v0.1.0 dispatcher; candidate fixes only per-object accounting.",
+      "original_full_registry_row_recovered": false,
+      "severity": "High",
+      "disposition": "See explicitly reconstructed reissued entry",
+      "evidence_classification": "Source Verified"
+    },
+    {
+      "id": "WIR-002",
+      "recovered_from_archived_evidence": true,
+      "subject_anchor": "No aggregate run-scoped concurrency limiter.",
+      "original_full_registry_row_recovered": false,
+      "severity": "High",
+      "disposition": "See explicitly reconstructed reissued entry",
+      "evidence_classification": "Source Verified"
+    },
+    {
+      "id": "WIR-003",
+      "recovered_from_archived_evidence": true,
+      "subject_anchor": "v0.1.0 accepts results after cancellation-suppressed timeout.",
+      "original_full_registry_row_recovered": false,
+      "severity": "High",
+      "disposition": "See explicitly reconstructed reissued entry",
+      "evidence_classification": "Source Verified"
+    },
+    {
+      "id": "WIR-004",
+      "recovered_from_archived_evidence": true,
+      "subject_anchor": "Approval alias mutation is accepted.",
+      "original_full_registry_row_recovered": false,
+      "severity": "High",
+      "disposition": "See explicitly reconstructed reissued entry",
+      "evidence_classification": "Source Verified"
+    },
+    {
+      "id": "WIR-005",
+      "recovered_from_archived_evidence": true,
+      "subject_anchor": "Approval reuse is not durably or atomically prevented.",
+      "original_full_registry_row_recovered": false,
+      "severity": "High",
+      "disposition": "See explicitly reconstructed reissued entry",
+      "evidence_classification": "Source Verified"
+    },
+    {
+      "id": "WIR-006",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-007",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-008",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-009",
+      "recovered_from_archived_evidence": true,
+      "subject_anchor": "Oversized malformed records allocate a key set before rejection in v0.1.0.",
+      "original_full_registry_row_recovered": false,
+      "severity": "High",
+      "disposition": "See explicitly reconstructed reissued entry",
+      "evidence_classification": "Source Verified"
+    },
+    {
+      "id": "WIR-010",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-011",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-012",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-013",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-014",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-015",
+      "recovered_from_archived_evidence": true,
+      "subject_anchor": "Aggregate instruction loading exceeds the base-file budget and lacks runtime enforcement.",
+      "original_full_registry_row_recovered": false,
+      "severity": "Medium",
+      "disposition": "See explicitly reconstructed reissued entry",
+      "evidence_classification": "Source Verified"
+    },
+    {
+      "id": "WIR-016",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-017",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-018",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-019",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-020",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-021",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-022",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-023",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-024",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-025",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-026",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-027",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-028",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    },
+    {
+      "id": "WIR-029",
+      "recovered_from_archived_evidence": false,
+      "subject_anchor": null,
+      "original_full_registry_row_recovered": false,
+      "severity": "Unverified",
+      "disposition": "Reserved; do not invent or automatically close",
+      "evidence_classification": "Unverified"
+    }
+  ]
+}

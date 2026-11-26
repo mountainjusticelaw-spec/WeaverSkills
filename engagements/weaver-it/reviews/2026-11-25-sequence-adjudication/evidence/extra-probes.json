@@ -1,0 +1,59 @@
+[
+  {
+    "case": "agent object equality raises before type check",
+    "exception": "RuntimeError",
+    "detail": "synthetic equality failure"
+  },
+  {
+    "case": "status object equality raises before type check",
+    "exception": "RuntimeError",
+    "detail": "synthetic equality failure"
+  },
+  {
+    "case": "verdict object equality raises",
+    "exception": "RuntimeError",
+    "detail": "synthetic equality failure"
+  },
+  {
+    "case": "lone surrogate summary accepted",
+    "actual": true
+  },
+  {
+    "case": "negative time accepted for synthetic approval",
+    "actual": "approved-plan-only"
+  },
+  {
+    "case": "result replay",
+    "actual": [
+      true,
+      true
+    ]
+  },
+  {
+    "case": "documented handoff extra scope and next_action",
+    "actual": false
+  },
+  {
+    "case": "nonmatching capability target",
+    "actual": "deny-capability"
+  },
+  {
+    "case": "huge integer time",
+    "actual": "deny-invalid"
+  },
+  {
+    "case": "wave malformed object status",
+    "exception": "RuntimeError",
+    "detail": "synthetic equality failure"
+  },
+  {
+    "case": "adapter self cancellation",
+    "exception": "CancelledError"
+  },
+  {
+    "case": "wave exception leaves sibling running",
+    "exception": "RuntimeError",
+    "sibling_completed_at_exception": false,
+    "sibling_completed_after_wave_exception": true
+  }
+]
