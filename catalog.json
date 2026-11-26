@@ -7,6 +7,7 @@
     "path": "skills/category-name/skill-name",
     "version": "0.1.0",
     "status": "drafted | retrieved | inspected | adapted | structurally-checked | evaluated | installed",
+    "risk": "low | moderate | high (foundation/AUTHORIZATION.md \"Risk classes\"; set by what the skill does)",
     "engagement": "firm-wide, or the engagement name",
     "source": {
       "type": "original | upstream",
@@ -17,6 +18,7 @@
     "installed_in": [
       "required when status is installed: project @ release"
     ],
+    "supervised_install": "optional: decisions/ record approving supervised use of a high-risk skill without evaluation (foundation/AUTHORIZATION.md \"Risk classes\" (c))",
     "updated": "YYYY-MM-DD"
   },
   "skills": [
@@ -26,6 +28,7 @@
       "path": "skills/consulting/idea-assessment",
       "version": "0.3.1",
       "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -44,6 +47,7 @@
       "path": "skills/consulting/opportunity-development",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -59,6 +63,7 @@
       "path": "skills/research/research-evidence-assessment",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -71,6 +76,7 @@
       "path": "skills/research/evidence-ingest",
       "version": "0.3.1",
       "status": "structurally-checked",
+      "risk": "moderate",
       "installed_in": [
         "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); refresh to 0.3.1 at main 6e173f87e4783bf799c7fb58a91f69cb1f07f93a approved in decisions/0007 and not yet copied"
       ],
@@ -121,6 +127,7 @@
       "path": "skills/research/evidence-ingest-legal",
       "version": "0.4.1",
       "status": "structurally-checked",
+      "risk": "high",
       "installed_in": [
         "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); decision 0007 approves refreshing both packages to 0.3.1 at main 6e173f87e4783bf799c7fb58a91f69cb1f07f93a but the copy was not made; that approval does not cover legal 0.3.2 now on main"
       ],
@@ -162,6 +169,7 @@
       "path": "skills/operations/engagement-handoff",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -177,6 +185,7 @@
       "path": "skills/operations/institutional-learning",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -192,6 +201,7 @@
       "path": "skills/skill-engineering/skill-discovery-assessment",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -204,6 +214,7 @@
       "path": "skills/skill-engineering/skill-creation-improvement",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -216,6 +227,7 @@
       "path": "skills/security/security-audit",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -256,6 +268,7 @@
       "path": "skills/engineering/verification-before-completion",
       "version": "0.1.0",
       "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -292,6 +305,7 @@
       "path": "skills/engineering/systematic-debugging",
       "version": "0.1.0",
       "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -332,6 +346,7 @@
       "path": "skills/engineering/test-driven-development",
       "version": "0.3.0",
       "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -368,6 +383,7 @@
       "path": "skills/web/accessibility",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -408,6 +424,7 @@
       "path": "skills/web/core-web-vitals",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -447,6 +464,7 @@
       "path": "skills/web/performance",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -488,6 +506,7 @@
       "path": "skills/web/frontend-design",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -522,6 +541,7 @@
       "path": "skills/integrations/mcp-builder",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -564,6 +584,7 @@
       "path": "skills/architecture/architecture-designer",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -600,6 +621,7 @@
       "path": "skills/data/sql-pro",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -640,6 +662,7 @@
       "path": "skills/data/greenfield-migration",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -678,6 +701,7 @@
       "path": "skills/engineering/two-axis-code-review",
       "version": "0.1.0",
       "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -719,6 +743,7 @@
       "path": "skills/engineering/testing-strategy",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -752,6 +777,7 @@
       "path": "skills/reliability/incident-response",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -790,6 +816,7 @@
       "path": "skills/ai-engineering/promptfoo-evals",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -829,6 +856,7 @@
       "path": "skills/security/security-and-hardening",
       "version": "0.2.0",
       "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -871,6 +899,7 @@
       "path": "skills/architecture/api-and-interface-design",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -905,6 +934,7 @@
       "path": "skills/architecture/documentation-and-adrs",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -936,6 +966,7 @@
       "path": "skills/reliability/observability-and-instrumentation",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -975,6 +1006,7 @@
       "path": "skills/data/deprecation-and-migration",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1010,6 +1042,7 @@
       "path": "skills/engineering/performance-optimization",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1093,6 +1126,7 @@
       "path": "skills/legal/ga-cobb",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1132,6 +1166,7 @@
       "path": "skills/legal/ga-consumer-debt",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1171,6 +1206,7 @@
       "path": "skills/legal/ga-county-courts",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1210,6 +1246,7 @@
       "path": "skills/legal/ga-deadlines",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1253,6 +1290,7 @@
       "path": "skills/legal/ga-discovery",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1292,6 +1330,7 @@
       "path": "skills/legal/ga-draft-declaration",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1332,6 +1371,7 @@
       "path": "skills/legal/ga-draft-motion",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1374,6 +1414,7 @@
       "path": "skills/legal/ga-draft-note",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1416,6 +1457,7 @@
       "path": "skills/legal/ga-draft-order",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1458,6 +1500,7 @@
       "path": "skills/legal/ga-fact-check",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1497,6 +1540,7 @@
       "path": "skills/legal/ga-family-court",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1536,6 +1580,7 @@
       "path": "skills/legal/ga-family-law",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1576,6 +1621,7 @@
       "path": "skills/legal/ga-file-packet",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1618,6 +1664,7 @@
       "path": "skills/legal/ga-first-30-days",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1657,6 +1704,7 @@
       "path": "skills/legal/ga-fulton",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1696,6 +1744,7 @@
       "path": "skills/legal/ga-gwinnett",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1735,6 +1784,7 @@
       "path": "skills/legal/ga-hearings",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1774,6 +1824,7 @@
       "path": "skills/legal/ga-law-references",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1814,6 +1865,7 @@
       "path": "skills/legal/ga-magistrate",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1853,6 +1905,7 @@
       "path": "skills/legal/ga-post-judgment",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1892,6 +1945,7 @@
       "path": "skills/legal/ga-pro-se",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1931,6 +1985,7 @@
       "path": "skills/legal/ga-quality-check",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -1974,6 +2029,7 @@
       "path": "skills/legal/ga-schedule-hearing",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -2013,6 +2069,7 @@
       "path": "skills/legal/ga-state-court",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -2052,6 +2109,7 @@
       "path": "skills/legal/ga-statewide-format",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -2095,6 +2153,7 @@
       "path": "skills/legal/ga-submit-order",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -2134,6 +2193,7 @@
       "path": "skills/legal/ga-criminal-deadline-sentinel",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2169,6 +2229,7 @@
       "path": "skills/legal/ga-statute-authority-ledger",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2205,6 +2266,7 @@
       "path": "skills/legal/ga-civil-litigation",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2237,6 +2299,7 @@
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2273,6 +2336,7 @@
       "path": "skills/legal/ga-domestic-relations",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2305,6 +2369,7 @@
       "path": "skills/legal/ga-real-property",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2337,6 +2402,7 @@
       "path": "skills/legal/ga-estates-trusts",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2369,6 +2435,7 @@
       "path": "skills/legal/ga-personal-injury",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2401,6 +2468,7 @@
       "path": "skills/legal/ga-proposed-order-candor-gate",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2442,6 +2510,7 @@
       "path": "skills/operations/skill-library",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "original"

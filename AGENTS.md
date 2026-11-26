@@ -7,16 +7,16 @@ The firm's common foundation governs all work in this repository. Before doing a
 3. `foundation/EVALUATION.md` — what each skill status requires
 4. `foundation/OPERATING.md` — how to start, track, hand off, and finish work
 
-Reference when relevant: `foundation/CAPABILITIES.md` (capability map), `foundation/INTEGRATIONS.md` (Dropbox, Supabase, GitHub requirements).
+Reference when relevant: `foundation/CAPABILITIES.md` (capability map), `foundation/INTEGRATIONS.md` (Dropbox, Supabase, GitHub requirements), `foundation/GLOSSARY.md` (terms), `foundation/README.md` (index and where each rule lives).
 
 ## Codex-specific notes
 
 - Start each session per OPERATING.md section 1: check branch, full SHA, and working tree; read `STATUS.md`, `BACKLOG.md`, and any handoff in `handoffs/` marked **Status: open** before starting work that might already be in progress.
 - Before committing, run `python3 scripts/validate.py` and `python3 -m unittest discover -s scripts -p "test_*.py"`. Do not commit if either fails. They need PyYAML: `python3 -m pip install -r scripts/requirements.txt`.
 - Work on a branch named `<type>/<short-topic>`, or the branch your environment assigns (decision 0002). Never commit to `main`; merging is Tier 2 in AUTHORIZATION.md.
-- When stopping before a task is finished, write a handoff using `handoffs/_TEMPLATE.md`.
-- Record owner decisions in `decisions/` using `decisions/_TEMPLATE.md`.
-- New skills start from `templates/skill/`. Add a `catalog.json` entry in the same commit.
+- When stopping before a task is finished, write a handoff from `handoffs/_TEMPLATE.md` when OPERATING.md section 6 calls for one.
+- Record owner decisions in `decisions/` using `decisions/_TEMPLATE.md` when OPERATING.md section 2 calls for one; number them per section 4.
+- New skills start from `templates/skill/`. Add a `catalog.json` entry, with its risk class (AUTHORIZATION.md "Risk classes"), in the same commit.
 - Skills in `skills/` use the same `SKILL.md` format Codex reads. They are written platform-neutral; report anything that does not work in Codex as a backlog item.
 - Claude-side connectors (Dropbox, Supabase) may not exist in your environment. Do not assume access; say what is missing.
 - Never place credentials or confidential client material in this repository.
