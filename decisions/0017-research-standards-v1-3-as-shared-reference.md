@@ -1,8 +1,8 @@
 # 0017 — Research Standards v1.3 as a shared reference for the Georgia legal skills
 
-- **Status:** proposed
+- **Status:** accepted
 - **Date:** 2026-11-26
-- **Decided by:** not yet decided. The agent proposes; the owner has not accepted any rule below, and merging the PR that carries this record does not accept them (decision 0003).
+- **Decided by:** the owner, on 2026-11-26 at 16:25 UTC, by choosing "Accept as written" on the decision card "Accept decision 0017 so PR 55 can merge?" (cited statement, recorded verbatim under "Acceptance"). The agent proposed items 1 to 8; the owner accepted them without change.
 - **Engagement:** firm-wide
 
 ## Context
@@ -13,7 +13,7 @@ The standard is stricter than the firm's Georgia skills in places and looser in 
 
 ## Decision
 
-Proposed, for the owner to accept, amend or reject:
+Accepted as written by the owner (see "Acceptance"). The agent had proposed these items for the owner to accept, amend or reject:
 
 1. **Store the standard unmodified** as `skills/legal/ga-research-standards/references/research-standards-v1.3.md` (SHA-256 `d905505eb2f4f5a96d389bb6d3f3e3ad3ccdbb9811bc8ccb06e76eb4916d83fe`), inside a new skill, `ga-research-standards`, that holds the crosswalk to each Georgia skill's own vocabulary, a record of what was checked about the standard's claims, and the COMPLETION template.
 2. **The stricter rule governs.** A status may come out lower than the standard allows, never higher. This is a one-line change in the crosswalk plus a matching change in each skill, so the owner can loosen it.
@@ -24,9 +24,17 @@ Proposed, for the owner to accept, amend or reject:
 7. **`elite-georgia-civil-litigation-strategist` and `ga-proposed-order-candor-gate` move to 0.2.0.** The strategist takes the standard's rules into its text and evals. The gate takes them as conversation output rules only; no script, test or fixture changes, so `gate_verdict.py` and `report.md` do not yet render the stamp or the COMPLETION block (backlog).
 8. **`ga-research-standards` is risk class high**, because it sets how authorities and deadlines are labelled in work product the attorney relies on, though it files and sends nothing.
 
-## Before merge
+## Acceptance
 
-This record is **proposed**. Merging the PR would put 0.2.0 text into two operative legal skills, so the strategist and the gate would label authorities by the standard's rules while no owner statement accepts them (decision 0003, items 1 and 3). The PR therefore stays unmerged until the owner names this decision in a message, either accepting it as written or amending items 1 to 8. The agent then records the owner's statement here, changes the status to accepted, and the owner merges. If the owner rejects it, the fallback is the audit alone.
+Decision 0003 treats a decision as accepted only when the owner's own statement is cited. The statement, as the platform recorded it:
+
+> 2026-11-26T16:25:17Z, owner, on the decision card asking "Accept decision 0017 so PR 55 can merge?": Chose "Accept as written".
+
+What that settles: items 1 to 8 stand as written. That includes the defaults on the four choices the "Consequences" section lists: connector text is never VERIFIED, ATTORNEY-VERIFIED maps to LEAD, `ga-research-standards` is risk class high, and the two Georgia skills are numbered 0.2.0. A later decision can change any of them.
+
+What it does not settle: it is not a statement that any skill is evaluated (none is), it does not map the AM-001 to AM-124 authority rows (the owner has not supplied them), and it does not merge anything. The card asked whether to accept this decision so the PR could merge. Merging is Tier 2 (AUTHORIZATION.md), so the owner merges, and the agent does not.
+
+Before the owner's answer, this record was "proposed" and the PR was held unmerged so that no operative skill took the standard's rules without an owner statement. That hold is now lifted by the statement above.
 
 ## Alternatives considered
 
@@ -39,7 +47,7 @@ This record is **proposed**. Merging the PR would put 0.2.0 text into two operat
 
 - Both Georgia skills now state the standard's stamp, status, deadline, fact and escalation rules, and say where they are stricter. None of the three skills is evaluated; their new cases are written and not run.
 - The standard's unconfirmed claims stay LEAD until primary text is read, and the AM rows stay unmapped until the owner supplies the authority map.
-- Owner choices left open: whether connector text may ever count as VERIFIED; whether ATTORNEY-VERIFIED should map to LEAD; the risk class; the 0.2.0 numbering.
+- Four choices were settled by accepting the items as written, and the owner can reopen any by a later decision: connector text never counts as VERIFIED; ATTORNEY-VERIFIED maps to LEAD; `ga-research-standards` is risk class high; the two Georgia skills are numbered 0.2.0.
 - The strategist and the gate list `ga-research-standards` as a skill dependency, because each points to its crosswalk; the statute ledger does not.
 - To undo: revert the PR, or delete `skills/legal/ga-research-standards/` and the crosswalk references in the two skills.
 
