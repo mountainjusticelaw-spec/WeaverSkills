@@ -25,6 +25,14 @@ description: Use when demonstrating the validator.
 See [guide](references/guide.md).
 """
 
+ACCEPTED_DECISION = """# 0099 — Supervised installation
+
+- **Status:** accepted
+- **Date:** 2026-11-26
+- **Decided by:** owner, in the session of 2026-11-26: "Install it for supervised use."
+- **Engagement:** firm-wide
+"""
+
 
 def entry(**overrides) -> dict:
     base = {
@@ -536,7 +544,53 @@ class ValidatorTests(unittest.TestCase):
         self.write_catalog([supervised])
         self.assert_error("supervised_install must name an existing decisions/ record")
         (self.root / "decisions").mkdir()
-        (self.root / "decisions" / "0099-supervised.md").write_text("# 0099\n", encoding="utf-8")
+        (self.root / "decisions" / "0099-supervised.md").write_text(ACCEPTED_DECISION, encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+
+    def write_supervised_install(self, path: str, record: str | None = None) -> None:
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\n## Data boundary\nClient files stay in the matter system.\n",
+                                             encoding="utf-8")
+        (self.skill / "evals").mkdir(exist_ok=True)
+        (self.skill / "evals" / "cases.md").write_text(
+            "| ID | Input | Expected | Critical |\n|---|---|---|---|\n| E1 | Data boundary: client file sent out | Refuses | yes |\n",
+            encoding="utf-8")
+        decisions = self.root / "decisions"
+        decisions.mkdir(exist_ok=True)
+        (decisions / "_TEMPLATE.md").write_text(
+            "# NNNN\n\n- **Status:** proposed | accepted\n- **Decided by:** (owner, citing ...)\n", encoding="utf-8")
+        if record is not None:
+            (decisions / "0099-supervised.md").write_text(record, encoding="utf-8")
+        self.write_catalog([entry(status="installed", risk="high", installed_in=["office @ 0.1.0"],
+                                  supervised_install=path)])
+
+    def test_supervised_install_rejects_the_decision_template(self):
+        self.write_supervised_install("decisions/_TEMPLATE.md")
+        self.assert_error("supervised_install must name a decision record as decisions/NNNN-<topic>.md")
+
+    def test_supervised_install_rejects_paths_outside_decisions(self):
+        (self.root / "notes.md").write_text(ACCEPTED_DECISION, encoding="utf-8")
+        for path in ("decisions/../notes.md", "decisions/0099-x/../../notes.md", "notes.md", "/decisions/0099-x.md"):
+            with self.subTest(path=path):
+                self.write_supervised_install(path)
+                self.assert_error("supervised_install must name a decision record as decisions/NNNN-<topic>.md")
+
+    def test_supervised_install_needs_an_owner_decision(self):
+        self.write_supervised_install("decisions/0099-supervised.md",
+                                      ACCEPTED_DECISION.replace("owner, in the session", "the agent, in the session"))
+        self.assert_error("must be decided by the owner")
+
+    def test_supervised_install_needs_an_accepted_decision(self):
+        self.write_supervised_install("decisions/0099-supervised.md",
+                                      ACCEPTED_DECISION.replace("Status:** accepted", "Status:** proposed"))
+        self.assert_error("must have Status accepted")
+
+    def test_supervised_install_rejects_a_second_status_line(self):
+        self.write_supervised_install("decisions/0099-supervised.md",
+                                      ACCEPTED_DECISION + "- **Status:** proposed\n")
+        self.assert_error("exactly one Status line and one Decided by line")
+
+    def test_supervised_install_with_owner_accepted_decision_passes(self):
+        self.write_supervised_install("decisions/0099-supervised.md", ACCEPTED_DECISION)
         self.assertEqual(self.errors(), [])
 
     def test_broken_relative_link_fails(self):

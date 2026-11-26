@@ -43,7 +43,7 @@ Best For:
 - Content management
 
 When to Avoid:
-- Complex transactions across documents
+- Workloads that need many multi-document transactions (supported since MongoDB 4.0 on replica sets and 4.2 on sharded clusters, but frequent use suggests the data is relational)
 - Heavy relational queries
 - Strict schema requirements
 ```
