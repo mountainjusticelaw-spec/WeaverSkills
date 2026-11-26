@@ -39,7 +39,7 @@ Ask for what is missing and continue with whatever does not depend on it.
 2. **Keep three questions apart** (standard section 1): which law controls (1.1), whose reading binds a Georgia trial court (1.2), and where to open the text (1.3). The third is a work order, never the hierarchy. State state and federal constitutional grounds separately.
 3. **Apply the crosswalk.** [references/crosswalk.md](references/crosswalk.md) maps the standard's statuses, fact labels, deadline rules and row IDs onto each skill's own vocabulary. The rule is **stricter wins**: a status may come out lower than the standard allows, never higher.
 4. **Cap connector text.** Text read through a research connector (Descrybe, Midpage, Clio, Tavily, Firecrawl or similar) is stamped LEAD with the words "via connector, not direct". It becomes VERIFIED only if the primary text was opened at an official URL, or at a URL section 1.3 accepts, in the same session, and the receiving skill's own conditions are also met. A mirror of statute text never verifies.
-5. **Use the stamp** on every proposition, and "Citator not run — attorney must check subsequent treatment" on every case. A connector's treatment flag or citing-cases list is not a citator run.
+5. **Use the stamp** on every proposition, and "Citator not run — attorney must check subsequent treatment" on every case until the attorney records a dated citator run for that case (service, date, result); that case then reads "Citator run by the attorney on [date], [service]: [result] (attorney-reported)" instead. A connector's treatment flag or citing-cases list is not a citator run.
 6. **Flag currency** (standard section 4): every statute or rule amended since January 1, 2023, and anything changed in 2025 or 2026, with the act number, effective date and applicability clause. An amendment reported but not confirmed from the act text or the Governor's signed-legislation list is CHECK CURRENCY, with what would confirm it.
 7. **Present deadlines** with the seven elements in standard section 5 and the verbatim line "TENTATIVE — ATTORNEY MUST VERIFY AGAINST ORDER/STANDING ORDER". When two notices conflict, present both, say which controls on its face, and escalate.
 8. **Label facts** FACT, ALLEGATION, INFERENCE or UNKNOWN with the exact sentence "Unknown from the materials provided.", and state review coverage and any NOT REVIEWED items at the top of an analysis.
@@ -65,7 +65,7 @@ Ask for what is missing and continue with whatever does not depend on it.
 
 ## Quality bar
 
-- Every legal proposition carries the stamp, and every case carries "Citator not run — attorney must check subsequent treatment".
+- Every legal proposition carries the stamp, and every case carries "Citator not run — attorney must check subsequent treatment" until the attorney records a dated citator run for it.
 - No status is higher than the receiving skill allows, and none is VERIFIED without primary text opened in the session.
 - No computed date lacks the TENTATIVE line, and no deadline silently picks one of two conflicting notices.
 - Review coverage is stated, and a document that could not be opened is listed NOT REVIEWED, never summarized.

@@ -21,9 +21,9 @@ How the standard's vocabulary maps onto each skill's own. Applies to `elite-geor
 | Effective or decision date | Decision date for a case; effective date and applicability clause for a statute or act | `controls.rule33_2_facts.decision_date` for a Court of Appeals case; otherwise from the opinion | `in_force_as_of` |
 | Accessed | Date pulled | `retrieved_on` | `retrieved_on` |
 | STATUS | Crosswalk in section 3 | LEAD, CHECK CURRENCY, AUTHORITY NOT FOUND or FAILED (never VERIFIED) | LEAD or CHECK CURRENCY (never VERIFIED while text is mirror text) |
-| Row ID | The register ID (for example C46), or "AM-row: none in this repo" | The ledger's authority key | The ledger's `section` row |
+| Row ID | The register ID (for example C46), or "AM-row: none in this repo" | Always the literal "AM-row: none in this repo". The ledger's authority key is shown beside the stamp as a label, not as a stamp field | The ledger's `section` row |
 
-Every case also carries: **Citator not run — attorney must check subsequent treatment.** The skills cannot run Shepard's or KeyCite and say so rather than imply currency.
+Every case also carries: **Citator not run — attorney must check subsequent treatment.** The skills cannot run Shepard's or KeyCite and say so rather than imply currency. The sentence clears per case only when the attorney records a dated citator run for it (service, date, result); that case then carries "Citator run by the attorney on [date], [service]: [result] (attorney-reported)" instead, and the other cases keep the sentence. The gate clears it from a ledger `checked_on` date in the same way.
 
 ## 3. Status crosswalk (standard section 3)
 
@@ -31,7 +31,7 @@ Every case also carries: **Citator not run — attorney must check subsequent tr
 |---|---|---|---|
 | VERIFIED | VERIFIED, only from non-connector text with history checked and the stamp complete. For a case, "history checked" means a citator run the attorney has recorded, so a case row stays at CONFIRMED-CHECK until then | **Never stated.** The gate never clears a citation | VERIFIED only for text read from the State's own file with the later-act check complete |
 | LEAD | LEAD; also UNVERIFIED — DO NOT FILE; also CONFIRMED-CHECK, when the text was read through a connector; also ATTORNEY-VERIFIED (attorney-reported, not opened by the skill) | Any check at a non-primary tier, a summary or headnote scope, or `UNVERIFIED` | LEAD; also CONFIRMED-CHECK (mirror text) |
-| CHECK CURRENCY | Add as a flag next to any status when an amendment is pending, recently effective or of unclear applicability. Write "CHECK CURRENCY: [what is pending]" | The statute-currency REVIEW note (2025-session limit) is the gate's CHECK CURRENCY | `later_acts_check` incomplete, or the 2025-session edition limit |
+| CHECK CURRENCY | Add as a flag next to any status when an amendment is pending, recently effective or of unclear applicability. Write "CHECK CURRENCY: [what is pending]". In the COMPLETION counts a flagged authority is counted once, under CHECK CURRENCY, so the flag never double-counts (`completion-block.md`) | The statute-currency REVIEW note (2025-session limit) is the gate's CHECK CURRENCY | `later_acts_check` incomplete, or the 2025-session edition limit |
 | UNVERIFIED | Same as LEAD | Same as LEAD | Same as LEAD |
 | REPEALED | Add as a status. Never cite as current law; name the successor | Report as a failed check (Still good for a case, Right version for a statute), with the successor if known | Report; do not cite |
 | AUTHORITY NOT FOUND | Add. Replaces FAILED where the authority does not exist. Write exactly "AUTHORITY NOT FOUND" at the point in the analysis and list it in the COMPLETION block | The finding code `AUTHORITY_NOT_FOUND` is the same finding. In the conversation, write "AUTHORITY NOT FOUND". The script token is unchanged | Row not created; log in the weakness register |

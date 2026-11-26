@@ -41,6 +41,6 @@ Proposed, for the owner to accept, amend or reject:
 ## Evidence
 
 - `skills/legal/ga-research-standards/references/crosswalk.md`, `verification-status.md`, `completion-block.md`
-- `skills/legal/ga-research-standards/evals/cases.md` (21 cases, not run)
-- `skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md` (40 cases) and `skills/legal/ga-proposed-order-candor-gate/evals/cases.md` (52 cases), neither run
+- `skills/legal/ga-research-standards/evals/cases.md` (23 cases, not run)
+- `skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md` (42 cases) and `skills/legal/ga-proposed-order-candor-gate/evals/cases.md` (52 cases), neither run
 - Verification of the standard's own claims on 2026-11-26 read text through Descrybe and Tavily, "via connector, not direct"; no row is VERIFIED.

@@ -118,7 +118,7 @@ The stamp's six fields map as follows.
 | Decision or effective date | `controls.rule33_2_facts.decision_date` for a Court of Appeals case, otherwise from the opinion; for a statute, the effective date and applicability clause, if known |
 | Accessed | The ledger's `retrieved_on` |
 | STATUS | The table above |
-| Row ID | The ledger's authority key. The standard's AM-xxx IDs are not in this repository: write "AM-row: none in this repo" and never create a row to fill the field |
+| Row ID | Always the literal "AM-row: none in this repo". The standard's AM-xxx IDs are not in this repository, and the gate never creates a row to fill the field. The ledger's authority key is shown beside the stamp as a label so the reader can find the entry; it is not a stamp field |
 
 Every case also carries "Citator not run — attorney must check subsequent treatment." unless the ledger records the reviewer's own citator check with a `checked_on` date, and then the report says which cases and when.
 
@@ -139,7 +139,7 @@ Items the attorney must personally confirm: [local orders, pending bills, citato
 ```
 
 - **Materials produced** counts the document text and each authority's retrieved text. **Opened and reviewed** counts what was actually opened and read, with the percentage. **Not reviewed** lists each unopened item by its identifier; a text that could not be opened is never summarized.
-- **Authorities cited** counts each authority once, under its final status. VERIFIED is 0 by construction. A `FAIL` authority is reported in the open items, not hidden in another count, and a repealed authority is named there.
+- **Authorities cited** counts each authority once, under the first line that applies: AUTHORITY NOT FOUND, then CHECK CURRENCY (a flag on a LEAD authority counts here, so the flag never double-counts), then LEAD. VERIFIED is 0 by construction. A `FAIL` authority is named in the open items and is not in the counts, and a repealed authority is named there too. The three counts plus those named authorities equal the authorities cited.
 - **Cases carrying "Citator not run"** is every case cited that has no dated citator check recorded in the ledger.
 - **Deadlines stated** is 0, because the gate states no deadlines.
 - **Items the attorney must personally confirm** include the venue's current AI order and the assigned judge's, any pending court certification, every citator check, every pinpoint, and statute currency past the 2025 session.
