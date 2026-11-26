@@ -189,8 +189,29 @@ def count_period(trigger: date, days: int, holidays: set[date], backward: bool,
         "legal_status": "UNVERIFIED-LAW",
         "chosen": None,
         "authority": AUTHORITY,
+        "results": [_result_fields(variant) for variant in variants],
         "variants": variants,
     }
+
+
+def _result_fields(variant: dict) -> dict:
+    return {
+        "days": variant["days"],
+        "raw": variant["raw"],
+        "statute_roll": variant["statute_roll"],
+        "added_for_service": variant["added_for_service"],
+    }
+
+
+def _results_match(reported, expected: list[dict]) -> bool:
+    if not isinstance(reported, list) or len(reported) != len(expected):
+        return False
+    for item, wanted in zip(reported, expected):
+        if not isinstance(item, dict):
+            return False
+        if any(item.get(key) != value for key, value in wanted.items()):
+            return False
+    return True
 
 
 def _iso_or_null(value, label: str, problems: list[str]) -> bool:
@@ -264,21 +285,13 @@ def _check_computation(label: str, row: dict, problems: list[str], floors: list[
     except ValueError as exc:
         problems.append(f"{label}.computation {exc}")
         return
-    expected = [
-        {
-            "days": variant["days"],
-            "raw": variant["raw"],
-            "statute_roll": variant["statute_roll"],
-            "added_for_service": variant["added_for_service"],
-        }
-        for variant in result["variants"]
-    ]
+    expected = result["results"]
     if direction == "backward":
         for variant in result["variants"]:
             floor = _as_date(variant["earliest_business_day"])
             if floor is not None:
                 floors.append(floor)
-    if computation["results"] != expected:
+    if not _results_match(computation["results"], expected):
         problems.append(f"{label}.computation.results must be the counter's raw and rolled dates")
         return
     rolls = [item["statute_roll"] for item in expected]

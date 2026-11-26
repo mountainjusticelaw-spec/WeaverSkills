@@ -338,9 +338,25 @@ class CheckTests(unittest.TestCase):
         return base
 
     def test_computed_date_must_match_the_counter(self):
-        self.assertEqual(propose.check_proposal(proposal(self._computed(
+        passed = self._computed(
             tier=1, approvals_required=2, protective_date="2026-12-02",
-        ))), [])
+        )
+        self.assertEqual(propose.check_proposal(proposal(passed)), [])
+        counted = propose.count_period(
+            date(2026, 11, 2), 30, set(), False, "personal", "other", "other",
+        )
+        self.assertEqual(counted["results"], passed["computation"]["results"])
+        copied = self._computed(
+            tier=1, approvals_required=2, protective_date="2026-12-02",
+        )
+        copied["computation"]["results"] = counted["variants"]
+        self.assertEqual(propose.check_proposal(proposal(copied)), [])
+        tampered = dict(counted["variants"][0])
+        tampered["statute_roll"] = "2099-01-01"
+        copied["computation"]["results"] = [tampered]
+        self.assertTrue(any(
+            "results" in item for item in propose.check_proposal(proposal(copied))
+        ))
         self.assertTrue(propose.check_proposal(proposal(self._computed(computation={}))))
         moved = self._computed(computed_date="2099-01-01")
         self.assertTrue(any(
