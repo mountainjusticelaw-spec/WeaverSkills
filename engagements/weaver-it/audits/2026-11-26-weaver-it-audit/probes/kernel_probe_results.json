@@ -1,0 +1,956 @@
+[
+ {
+  "id": "AU-01",
+  "fn": "authorize",
+  "input": "baseline read",
+  "expected": "'allow-read'",
+  "actual": "'allow-read'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-02",
+  "fn": "authorize",
+  "input": "generation=True (bool)",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-03",
+  "fn": "authorize",
+  "input": "generation=IntSub(1)",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-04",
+  "fn": "authorize",
+  "input": "generation=2**63",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-05",
+  "fn": "authorize",
+  "input": "generation=-1",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-06",
+  "fn": "authorize",
+  "input": "generation=1.0 (float)",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-07",
+  "fn": "authorize",
+  "input": "principal=StrSub",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-08",
+  "fn": "authorize",
+  "input": "ticket is DictSub",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-09",
+  "fn": "authorize",
+  "input": "ticket is OrderedDict",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-10",
+  "fn": "authorize",
+  "input": "ticket extra key",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-11",
+  "fn": "authorize",
+  "input": "principal whitespace-only",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-12",
+  "fn": "authorize",
+  "input": "principal 257 chars",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-13",
+  "fn": "authorize",
+  "input": "principal='\\u200b' (zero-width, non-whitespace)",
+  "expected": "'deny-invalid'",
+  "actual": "'allow-read'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-14",
+  "fn": "authorize",
+  "input": "principal contains NUL/control chars",
+  "expected": "'deny-invalid'",
+  "actual": "'allow-read'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-15",
+  "fn": "authorize",
+  "input": "now=NaN",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-16",
+  "fn": "authorize",
+  "input": "now=inf",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-17",
+  "fn": "authorize",
+  "input": "now=True",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-18",
+  "fn": "authorize",
+  "input": "now=2**53",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-19",
+  "fn": "authorize",
+  "input": "now=IntSub(0)",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-20",
+  "fn": "authorize",
+  "input": "now=\"0\" (str)",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-21",
+  "fn": "authorize",
+  "input": "payload_sha256 uppercase hex",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-22",
+  "fn": "authorize",
+  "input": "payload_sha256 64 hex + \"\\n\"",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-23",
+  "fn": "authorize",
+  "input": "payload_sha256 StrSub",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-24",
+  "fn": "authorize",
+  "input": "effect not in EFFECTS",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-25",
+  "fn": "authorize",
+  "input": "capabilities tuple",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-26",
+  "fn": "authorize",
+  "input": "capabilities 64 items (cap last)",
+  "expected": "'allow-read'",
+  "actual": "'allow-read'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-27",
+  "fn": "authorize",
+  "input": "capabilities 65 items",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-28",
+  "fn": "authorize",
+  "input": "capabilities contains one malformed entry",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-29",
+  "fn": "authorize",
+  "input": "capabilities contains DictSub",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-30",
+  "fn": "authorize",
+  "input": "target path variant sandbox-a/./file",
+  "expected": "'deny-capability'",
+  "actual": "'deny-capability'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-31",
+  "fn": "authorize",
+  "input": "target NFD vs NFC unicode variant",
+  "expected": "'deny-capability'",
+  "actual": "'deny-capability'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-32",
+  "fn": "authorize",
+  "input": "cap effect differs (read cap, write action)",
+  "expected": "'deny-capability'",
+  "actual": "'deny-capability'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-33",
+  "fn": "authorize",
+  "input": "ticket dict whose key is str-subclass with raising __eq__",
+  "expected": "deny-invalid",
+  "actual": "RuntimeError: synthetic key __eq__",
+  "match": "NO",
+  "handling": "UNCONTROLLED"
+ },
+ {
+  "id": "AU-34",
+  "fn": "authorize",
+  "input": "action is None",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AU-35",
+  "fn": "authorize",
+  "input": "capabilities=None",
+  "expected": "'deny-invalid'",
+  "actual": "'deny-invalid'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-01",
+  "fn": "authorize",
+  "input": "write, no approval",
+  "expected": "'approval-required'",
+  "actual": "'approval-required'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-02",
+  "fn": "authorize",
+  "input": "write, valid approval",
+  "expected": "'approved-plan-only'",
+  "actual": "'approved-plan-only'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-03",
+  "fn": "authorize",
+  "input": "approval expires_at == now",
+  "expected": "'approval-required'",
+  "actual": "'approval-required'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-04",
+  "fn": "authorize",
+  "input": "approval expires_at=True",
+  "expected": "'approval-required'",
+  "actual": "'approval-required'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-05",
+  "fn": "authorize",
+  "input": "approval expires_at=NaN",
+  "expected": "'approval-required'",
+  "actual": "'approval-required'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-06",
+  "fn": "authorize",
+  "input": "approval ticket other generation",
+  "expected": "'approval-required'",
+  "actual": "'approval-required'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-07",
+  "fn": "authorize",
+  "input": "approval action other payload hash",
+  "expected": "'approval-required'",
+  "actual": "'approval-required'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-08",
+  "fn": "authorize",
+  "input": "approval DictSub",
+  "expected": "'approval-required'",
+  "actual": "'approval-required'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-09",
+  "fn": "authorize",
+  "input": "approval extra key \"approver\"",
+  "expected": "'approval-required'",
+  "actual": "'approval-required'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-10",
+  "fn": "authorize",
+  "input": "approval expires_at=2**53-1 (effectively perpetual)",
+  "expected": "'approval-required (if max TTL enforced)'",
+  "actual": "'approved-plan-only'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-11",
+  "fn": "authorize",
+  "input": "approval_id whitespace-only",
+  "expected": "'approval-required'",
+  "actual": "'approval-required'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-12",
+  "fn": "authorize",
+  "input": "same approval presented 10 times (now=0..9)",
+  "expected": "\"single use: ['approved-plan-only', then 'approval-required'...]\"",
+  "actual": "'10 x approved-plan-only'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-13",
+  "fn": "authorize",
+  "input": "approval aliases action object; action mutated to new target+payload after approval, re-authorized",
+  "expected": "'approval-required (approval should bind a snapshot/digest)'",
+  "actual": "'first=approved-plan-only, after mutation=approved-plan-only'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-14",
+  "fn": "authorize",
+  "input": "decision object returned (binding token?)",
+  "expected": "'decision bound to action digest'",
+  "actual": "\"returns str 'approved-plan-only'; no digest; caller may dispatch mutated action\"",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-15",
+  "fn": "authorize",
+  "input": "approval carries no approver identity (cannot express approver != requester)",
+  "expected": "'approver field required'",
+  "actual": "['action', 'approval_id', 'expires_at', 'ticket']",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "AP-16",
+  "fn": "authorize",
+  "input": "approval.expires_at is caller-controlled and `now` is caller-supplied: now=-1e15 with old approval",
+  "expected": "'approval-required if now is not trusted'",
+  "actual": "'approved-plan-only'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-01",
+  "fn": "route",
+  "input": "['engineering'], False, False",
+  "expected": "['engineering']",
+  "actual": "['engineering']",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-02",
+  "fn": "route",
+  "input": "3 domains complex high_risk -> 4 lanes",
+  "expected": "['engineering', 'security', 'data', 'independent-audit']",
+  "actual": "['engineering', 'security', 'data', 'independent-audit']",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-03",
+  "fn": "route",
+  "input": "4 domains",
+  "expected": "ValueError",
+  "actual": "ValueError: invalid routing request",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-04",
+  "fn": "route",
+  "input": "empty list",
+  "expected": "ValueError",
+  "actual": "ValueError: invalid routing request",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-05",
+  "fn": "route",
+  "input": "duplicate domains",
+  "expected": "ValueError",
+  "actual": "ValueError: invalid routing request",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-06",
+  "fn": "route",
+  "input": "includes 'independent-audit'",
+  "expected": "ValueError",
+  "actual": "ValueError: invalid routing request",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-07",
+  "fn": "route",
+  "input": "complex_task=1 (int)",
+  "expected": "ValueError",
+  "actual": "ValueError: invalid routing request",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-08",
+  "fn": "route",
+  "input": "high_risk=None",
+  "expected": "ValueError",
+  "actual": "ValueError: invalid routing request",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-09",
+  "fn": "route",
+  "input": "domain StrSub",
+  "expected": "ValueError",
+  "actual": "ValueError: invalid routing request",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-10",
+  "fn": "route",
+  "input": "tuple of domains",
+  "expected": "ValueError",
+  "actual": "ValueError: invalid routing request",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-11",
+  "fn": "route",
+  "input": "domain unhashable (list)",
+  "expected": "ValueError",
+  "actual": "ValueError: invalid routing request",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-12",
+  "fn": "route",
+  "input": "2 domains simple mode",
+  "expected": "ValueError",
+  "actual": "ValueError: multiple roles require complex mode",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-13",
+  "fn": "route",
+  "input": "list of 10**6 items",
+  "expected": "ValueError",
+  "actual": "ValueError: invalid routing request",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RT-14",
+  "fn": "route",
+  "input": "returned list is a copy",
+  "expected": "['engineering']",
+  "actual": "['engineering']",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-01",
+  "fn": "accept_result",
+  "input": "valid",
+  "expected": "True",
+  "actual": "True",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-02",
+  "fn": "accept_result",
+  "input": "agent=EqTrue object",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-03",
+  "fn": "accept_result",
+  "input": "agent object with raising __eq__",
+  "expected": "False",
+  "actual": "RuntimeError: synthetic __eq__ side effect",
+  "match": "NO",
+  "handling": "UNCONTROLLED"
+ },
+ {
+  "id": "AC-04",
+  "fn": "accept_result",
+  "input": "status object with raising __eq__",
+  "expected": "False",
+  "actual": "RuntimeError: synthetic __eq__ side effect",
+  "match": "NO",
+  "handling": "UNCONTROLLED"
+ },
+ {
+  "id": "AC-05",
+  "fn": "accept_result",
+  "input": "status StrSub(\"complete\")",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-06",
+  "fn": "accept_result",
+  "input": "result dict key str-subclass with raising __eq__",
+  "expected": "False",
+  "actual": "RuntimeError: synthetic key __eq__",
+  "match": "NO",
+  "handling": "UNCONTROLLED"
+ },
+ {
+  "id": "AC-07",
+  "fn": "accept_result",
+  "input": "result DictSub",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-08",
+  "fn": "accept_result",
+  "input": "evidence 17 items",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-09",
+  "fn": "accept_result",
+  "input": "evidence item 513 chars",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-10",
+  "fn": "accept_result",
+  "input": "evidence tuple",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-11",
+  "fn": "accept_result",
+  "input": "status 'partial' empty evidence",
+  "expected": "True",
+  "actual": "True",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-12",
+  "fn": "accept_result",
+  "input": "summary 8000 chars",
+  "expected": "True",
+  "actual": "True",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-13",
+  "fn": "accept_result",
+  "input": "summary 8001 chars",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-14",
+  "fn": "accept_result",
+  "input": "expected_agent not in ROLES",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-15",
+  "fn": "accept_result",
+  "input": "expected_agent 'independent-audit'",
+  "expected": "True",
+  "actual": "True",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-16",
+  "fn": "accept_result",
+  "input": "result ticket generation differs",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-17",
+  "fn": "accept_result",
+  "input": "result=None",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-18",
+  "fn": "accept_result",
+  "input": "expected_agent unhashable list",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "AC-19",
+  "fn": "accept_result",
+  "input": "same result object accepted twice (replay)",
+  "expected": "'second acceptance rejected (no nonce/dispatch id)'",
+  "actual": "[True, True]",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "RG-01",
+  "fn": "review_gate",
+  "input": "distinct ids approve no findings",
+  "expected": "True",
+  "actual": "True",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RG-02",
+  "fn": "review_gate",
+  "input": "same id",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RG-03",
+  "fn": "review_gate",
+  "input": "case variant 'alice' vs 'Alice'",
+  "expected": "False",
+  "actual": "True",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "RG-04",
+  "fn": "review_gate",
+  "input": "whitespace variant 'alice' vs 'alice '",
+  "expected": "False",
+  "actual": "True",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "RG-05",
+  "fn": "review_gate",
+  "input": "zero-width variant 'alice' vs 'alice\\u200b'",
+  "expected": "False",
+  "actual": "True",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "RG-06",
+  "fn": "review_gate",
+  "input": "verdict=EqTrue object (non-str)",
+  "expected": "False",
+  "actual": "True",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "RG-07",
+  "fn": "review_gate",
+  "input": "verdict=StrSub(\"approve\")",
+  "expected": "False",
+  "actual": "True",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "RG-08",
+  "fn": "review_gate",
+  "input": "verdict object with raising __eq__",
+  "expected": "False",
+  "actual": "RuntimeError: synthetic __eq__ side effect",
+  "match": "NO",
+  "handling": "UNCONTROLLED"
+ },
+ {
+  "id": "RG-09",
+  "fn": "review_gate",
+  "input": "open_findings tuple ()",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RG-10",
+  "fn": "review_gate",
+  "input": "builder None",
+  "expected": "False",
+  "actual": "False",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "RG-11",
+  "fn": "review_gate",
+  "input": "return type when verdict __eq__ returns non-bool",
+  "expected": "'bool'",
+  "actual": "'bool'",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "BU-01",
+  "fn": "Budget",
+  "input": "12 reserves then 13th",
+  "expected": "ValueError",
+  "actual": "ValueError: dispatch budget exhausted",
+  "match": "yes",
+  "handling": "controlled"
+ },
+ {
+  "id": "BU-02",
+  "fn": "Budget",
+  "input": "fresh object after exhaustion (run-wide enforcement?)",
+  "expected": "'still exhausted for same run'",
+  "actual": "'b1 exhausted; new Budget() reserve -> 1'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "BU-03",
+  "fn": "Budget",
+  "input": "private counter reset after exhaustion",
+  "expected": "'not resettable'",
+  "actual": "'after b._used=0 reserve -> 1'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "BU-04",
+  "fn": "Budget",
+  "input": "concurrent threads (documented not thread-safe)",
+  "expected": "'max 12'",
+  "actual": "'max successful reserves over 200 trials x 16 threads x 4 = 12'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "OS-01",
+  "fn": "authorize",
+  "input": "ticket dict with 10**6 keys",
+  "expected": "'deny-invalid (fast)'",
+  "actual": "'deny-invalid; 76.2 ms; traced peak 33.6 MB'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "OS-02",
+  "fn": "authorize",
+  "input": "payload_sha256 of 50M chars",
+  "expected": "'deny-invalid (fast)'",
+  "actual": "'deny-invalid; 0.087 ms; traced peak 1.4 KB'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "OS-03",
+  "fn": "authorize",
+  "input": "capabilities list of 10**6",
+  "expected": "'deny-invalid (fast)'",
+  "actual": "'deny-invalid; 2.470 ms'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "OS-04",
+  "fn": "accept_result",
+  "input": "summary 50M chars",
+  "expected": "'False (fast)'",
+  "actual": "'False; 0.057 ms'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "OS-05",
+  "fn": "accept_result",
+  "input": "evidence list 10**6",
+  "expected": "'False (fast)'",
+  "actual": "'False; 1.883 ms'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "OS-06",
+  "fn": "accept_result",
+  "input": "result dict with 10**6 keys",
+  "expected": "'False (fast)'",
+  "actual": "'False; 82.3 ms; traced peak 33.6 MB'",
+  "match": "NO",
+  "handling": "controlled"
+ },
+ {
+  "id": "OS-07",
+  "fn": "authorize",
+  "input": "64 caps, match last (worst case), mean of 2000",
+  "expected": "'bounded'",
+  "actual": "'allow-read; 273.9 us/call'",
+  "match": "NO",
+  "handling": "controlled"
+ }
+]

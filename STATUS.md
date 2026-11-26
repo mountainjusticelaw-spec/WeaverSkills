@@ -27,7 +27,7 @@ Last updated: 2026-11-26. The tables below describe the current state; dated cha
 | research | research-evidence-assessment, evidence-ingest, evidence-ingest-legal (`evidence-ingest` 0.3.1 on `main` at `f4d47d5`, PR #13; legal 0.3.2 on `main` at `85c1a9e`, with quote-conflict fixes merged at `e544e56` (PR #20); transcription uncertainties or word disagreements touching proposed quotes block until image confirmation, and the gate recomputes conflicts from verified page text and transcription files; supplement-only Bates numbers block until image confirmation, and disagreement between layers stays ambiguous; installed copies remain 0.2.0, decision 0006; decision 0007 approves exact 0.3.1 trees at `6e173f8` but not later legal revisions; script regressions and a builder-run baseline, not evaluated) |
 | operations | engagement-handoff, institutional-learning |
 | skill-engineering | skill-discovery-assessment, skill-creation-improvement |
-| engineering | verification-before-completion, systematic-debugging, test-driven-development, two-axis-code-review, testing-strategy, performance-optimization, weaver-it 0.1.0 (technical-lead orchestrator; PR #48, merged at `7aac9d1`), independent-technical-auditor 1.8.1 |
+| engineering | verification-before-completion, systematic-debugging, test-driven-development, two-axis-code-review, testing-strategy, performance-optimization, weaver-it 0.2.0 (technical-lead orchestrator; 0.1.0 via PR #48 at `7aac9d1`, 0.2.0 via PR #56), independent-technical-auditor 1.8.1 |
 | security | security-and-hardening, security-audit |
 | architecture | architecture-designer, api-and-interface-design, documentation-and-adrs |
 | data | sql-pro, greenfield-migration, deprecation-and-migration |
@@ -59,6 +59,8 @@ Last updated: 2026-11-26. The tables below describe the current state; dated cha
 
 ### 2026-11-26
 
+- Audit of `weaver-it` 0.1.0 at `2c356e7` ([record](engagements/weaver-it/audits/2026-11-26-weaver-it-audit/README.md)): 0 Critical, 5 High, 14 Medium, 11 Low. Disposition unchanged: synthetic development only, not installable. Top items: approval wording in `SKILL.md` (IA-002), missing moderate-class install controls (IA-001), kernel budget and join defects (KA-001, KA-002), unprotected `main` (GA-001). Tasks E-011 and E-012 added to the engagement.
+- `weaver-it` 0.2.0: Boundaries section and approval wording fixed per audit findings IA-001, IA-002, IA-005 and IA-008; 28 eval cases including 7 critical boundary cases; moderate-class install controls now present. Still `structurally-checked`: no evaluation run.
 - PR #48 (`claude/eloquent-shannon-awbv4y`, B-118) merged into `main` at `7aac9d1`: adds `weaver-it` 0.1.0, the owner's technical-lead skill ([decision 0013](decisions/0013-weaver-it-skill.md); [engagement record](engagements/weaver-it/README.md)), structurally checked, 22 builder-run tests pass, not evaluated or installed; its offline reference kernel carries 22 open findings from the 2026-11-25 adjudication (synthetic development only). It also brings in `independent-technical-auditor` 1.8.1 (decision 0012; query-plan evidence now follows the database engine). Both are classed `moderate`.
 
 ### 2026-11-25
