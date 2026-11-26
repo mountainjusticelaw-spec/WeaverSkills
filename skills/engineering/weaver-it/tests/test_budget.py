@@ -32,18 +32,19 @@ class BudgetTests(unittest.TestCase):
         self.assertLessEqual(total, 32 * KIB)
 
     def test_audit_lane_load_at_most_32_kib(self):
-        # workflow.md: an audit loads SKILL.md, evidence.md and the auditor skill only.
+        # workflow.md: an audit loads SKILL.md, evidence.md, governance.md and the auditor skill only.
         auditor = PKG.parent / 'independent-technical-auditor' / 'SKILL.md'
         if not auditor.is_file():
             self.skipTest('independent-technical-auditor is not beside this package')
-        total = size(PKG / 'SKILL.md') + size(PKG / 'references' / 'evidence.md') + size(auditor)
+        refs = PKG / 'references'
+        total = size(PKG / 'SKILL.md') + size(refs / 'evidence.md') + size(refs / 'governance.md') + size(auditor)
         self.assertLessEqual(total, 32 * KIB)
 
     def test_skill_md_routes_audits_to_the_budgeted_set(self):
         # The audit-lane budget only holds if SKILL.md itself sends audits to that set.
         text = (PKG / 'SKILL.md').read_text(encoding='utf-8')
         self.assertIn('Except for audits, read [specialists]', text)
-        self.assertIn('For audits and release claims read only [research and audit](references/evidence.md)', text)
+        self.assertIn('An audit loads only that, governance and, if installed, the independent-technical-auditor skill', text)
 
 
 if __name__ == '__main__':
