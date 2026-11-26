@@ -109,13 +109,13 @@ If neither live tools nor Lighthouse CLI or axe can run (for example, no browser
 | UI components & graphics | 3:1 | 3:1 |
 
 ```css
-/* ❌ Low contrast (2.5:1) */
+/* ❌ Low contrast (#999 on #fff is about 2.85:1) */
 .low-contrast {
   color: #999;
   background: #fff;
 }
 
-/* ✅ Sufficient contrast (7:1) */
+/* ✅ Sufficient contrast (#333 on #fff is about 12.6:1; passes AA and AAA) */
 .high-contrast {
   color: #333;
   background: #fff;
@@ -414,9 +414,8 @@ Prefer a live Lighthouse audit that returns failing rendered nodes directly to t
 # Lighthouse accessibility audit
 npx lighthouse https://example.com --only-categories=accessibility
 
-# axe-core
-npm install @axe-core/cli -g
-axe https://example.com
+# axe-core (npx runs it without a global install; needs Chrome)
+npx @axe-core/cli https://example.com
 ```
 
 ### Manual testing

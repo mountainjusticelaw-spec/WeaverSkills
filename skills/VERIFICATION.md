@@ -30,12 +30,12 @@ Inspection: every upstream package was read in full by an inspector before adapt
 | `skill-library` | operations | 0.1.0 | firm original (decision 0008) | yes | yes | not tested | none yet (B-062) | no | no scripts of its own; uses `imported/plugin-library/scripts/find.py` (search run by the builder on 2026-11-17) |
 | `skill-discovery-assessment` | skill-engineering | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | 25 unittest checks of `scripts/scan_hidden_text.py` on synthetic files pass, builder-run 2026-11-25, Python 3.13 |
 | `skill-creation-improvement` | skill-engineering | 0.2.0 | firm original | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `security-audit` | security | 0.2.0 | cloudflare/security-audit-skill @ `c1c8a8c` (adapted) | yes | yes | yes | written, not run (yes) | no | 2 validators + 2 test files: `node --check` ok; supplied tests **65/65 pass** (Node 22.23.4, scratch copy) |
+| `security-audit` | security | 0.3.0 | cloudflare/security-audit-skill @ `c1c8a8c` (adapted) | yes | yes | yes | written, not run (yes) | no | 2 validators + 2 test files: `node --check` ok; supplied tests **65/65 pass** (Node 22.23.4, scratch copy; re-run 2026-11-25 on Node 22.23.5: 65/65) |
 | `verification-before-completion` | engineering | 0.1.0 | obra/superpowers @ `2ce8aa1` | yes | yes | yes | written, run 2026-11-04 (yes) | evaluated 2026-11-04; not installed | no scripts |
 | `systematic-debugging` | engineering | 0.1.0 | obra/superpowers @ `2ce8aa1` (adapted) | yes | yes | yes | written, run 2026-11-04 (yes) | evaluated 2026-11-04; not installed | `find-polluter.sh`: `bash -n` ok (not run) |
 | `test-driven-development` | engineering | 0.3.0 | obra/superpowers @ `2ce8aa1` (adapted) | yes | yes | yes | written, run 2026-11-04 (yes) | evaluated 2026-11-04; not installed | no scripts |
-| `accessibility` | web | 0.2.0 | addyosmani/web-quality-skills @ `afa8da9` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `core-web-vitals` | web | 0.1.0 | addyosmani/web-quality-skills @ `afa8da9` | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `accessibility` | web | 0.3.0 | addyosmani/web-quality-skills @ `afa8da9` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `core-web-vitals` | web | 0.2.0 | addyosmani/web-quality-skills @ `afa8da9` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `performance` | web | 0.1.0 | addyosmani/web-quality-skills @ `afa8da9` | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `frontend-design` | web | 0.1.0 | anthropics/skills @ `ca45fc4` | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `mcp-builder` | integrations | 0.2.0 | anthropics/skills @ `ca45fc4` (adapted) | yes | yes | yes | written, not run (yes) | no | `connections.py`, `evaluation.py`: Python AST parse ok (not run) |
