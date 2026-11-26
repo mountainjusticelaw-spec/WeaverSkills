@@ -31,6 +31,14 @@ class BudgetTests(unittest.TestCase):
         total = size(PKG / 'SKILL.md') + sum(size(ref) for ref in (PKG / 'references').glob('*.md'))
         self.assertLessEqual(total, 32 * KIB)
 
+    def test_audit_lane_load_at_most_32_kib(self):
+        # workflow.md: an audit loads SKILL.md, evidence.md and the auditor skill only.
+        auditor = PKG.parent / 'independent-technical-auditor' / 'SKILL.md'
+        if not auditor.is_file():
+            self.skipTest('independent-technical-auditor is not beside this package')
+        total = size(PKG / 'SKILL.md') + size(PKG / 'references' / 'evidence.md') + size(auditor)
+        self.assertLessEqual(total, 32 * KIB)
+
 
 if __name__ == '__main__':
     unittest.main()

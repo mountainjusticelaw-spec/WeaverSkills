@@ -19,7 +19,7 @@ Use native workers only for independent or safely staged tasks. Assign disjoint 
 
 ## Context budget
 
-Count bytes of this package's instructions loaded into one agent: `SKILL.md` (base, at most 8 KiB), the selected role entry from the specialist table (at most 4 KiB), and each reference file loaded (at most 16 KiB each), at most 32 KiB in total per agent. Another installed skill loaded for a lane, such as an auditor methodology, counts under that skill's own budget. The host's own instructions are outside this budget. `tests/test_budget.py` checks the package sizes.
+Count bytes of this package's instructions loaded into one agent: `SKILL.md` (base, at most 8 KiB), the selected role entry from the specialist table (at most 4 KiB), and each reference file loaded (at most 16 KiB each), at most 32 KiB in total per agent. An audit lane, or an audit done inline without subagents, loads only `SKILL.md`, `evidence.md` and the independent-technical-auditor skill when it is installed, and that combined load must also fit the 32 KiB cap; do not read the other references for that task. The host's own instructions are outside this budget. `tests/test_budget.py` checks the package sizes.
 
 ## Artifact and state integrity
 

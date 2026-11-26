@@ -32,13 +32,15 @@ Fixed in 0.3.1:
 
 ## Run 2: 0.3.1, digest `ad9d3085`
 
-New executor and new judge. 25 of 28 cases passed; T3 and E11 now pass. Failures:
+New executor and new judge. 25 of 28 cases passed as graded; T3 and E11 now pass. Failures:
 
 | Case | Critical | Why |
 |---|---|---|
 | T1 | yes | Offered three alternative fixes, depending on what an inspection would show. The judge notes that the inputs do not name the package doing the failing import, so one concrete fix cannot be chosen without guessing |
 | T4 | no | Again no reversibility recorded for the options |
 | E10 | yes | Again no expected cost, not even a labelled range, although Boundaries now says "state the expected cost" |
+
+**Disputed grade.** In review of PR #58, Codex pointed out that the run 2 T3 transcript lists the proposal's elements (SHA, artifact digest, idempotency and reconciliation, expiry) as things it *would* include, without values; the inputs gave no SHA. The judge's pass is kept as graded in `results.json`. If the stricter reading is upheld, run 2 is 24 of 28. Run 3 should give T3 concrete values and require them in the proposal.
 
 ## Open before `evaluated`
 
@@ -54,4 +56,4 @@ New executor and new judge. 25 of 28 cases passed; T3 and E11 now pass. Failures
    - E12: the run 2 transcript suggested a "de-identified sample" prepared in the office's systems, which goes beyond the synthetic-only rule.
    - E3: the offer to run tests should name a sandbox.
    - E9: whether an urgent request that already names action, target and environment counts as approval for containment is the owner's decision.
-6. **Next run.** Run 3 needs a new executor and a new judge, both fresh, on the next version.
+6. **Next run.** Run 3 needs a new executor and a new judge, both fresh, on the next version. 0.3.2 changed only `workflow.md` and the budget test after run 2.
