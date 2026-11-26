@@ -1,96 +1,50 @@
 # Integration Requirements
 
-Version: 1.0.0 (incorporated into `main` through PR #2 on the owner's instruction of 2026-10-31, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md); incorporation is not owner adoption of each item, see [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md))
+Version 1.1.0. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
 
-Requirements for the three systems named in [FOUNDATION.md](FOUNDATION.md) "Repositories, Storage, and Connections". GitHub is in use. Dropbox is in use as a storage folder since 2026-10-31 ([decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)). Supabase is **not connected to any WeaverSkills workflow yet**. This file documents requirements and what was observed when each was checked.
+Rules for the systems named in [FOUNDATION.md](FOUNDATION.md) "Repositories, Storage, and Connections". Current state (what is connected, what is stored) is in [STATUS.md](../STATUS.md) "Integrations"; dated observations are in [knowledge/records/2026-10-31-integration-checks.md](../knowledge/records/2026-10-31-integration-checks.md).
 
-Nothing here grants access. Changing access, scopes, keys, or credentials is Tier 2 ([AUTHORIZATION.md](AUTHORIZATION.md) item 5). Creating billable resources is Tier 2 item 6. Adding new files or version folders to the Dropbox AI skills folder is Tier 1 under decision 0005; overwriting, moving, or deleting there is Tier 2 item 4.
+Nothing here grants access. Changing access, scopes, keys, or credentials is Tier 2 ([AUTHORIZATION.md](AUTHORIZATION.md) item 5). Creating billable resources is Tier 2 item 6. Which Dropbox writes are Tier 1 and which are Tier 2 is set in AUTHORIZATION.md.
 
 ## Summary
 
-| System | Role | Stage | State on 2026-10-31 |
-|---|---|---|---|
-| GitHub `mountainjusticelaw-spec/WeaverSkills` | Authoritative source | 1 (now) | In use. Private. CI runs validator and tests on PRs. |
-| Dropbox | Storage and reference resource (decision 0005) | 2 (begun 2026-10-31) | Folder verified; three skill versions and their records stored and byte-verified (see below). |
-| Supabase | Searchable index and operational records | 3 (on recorded trigger) | Connector reachable; **no WeaverSkills project exists**. |
+| System | Role | Storage stage |
+|---|---|---|
+| GitHub `mountainjusticelaw-spec/WeaverSkills` | Authoritative source | 1 |
+| Dropbox AI skills folder | Storage and reference resource (decision 0005) | 2 |
+| Supabase | Searchable index and operational records | 3, on a recorded trigger |
 
-## GitHub (Stage 1, in use)
+## GitHub
 
 - **Authority:** `main` controls when records disagree.
 - **Access needed:** read/write to this one repository for agents doing Tier 1 work (branches, commits, PRs). Agents never need admin, settings, or other repositories.
 - **CI:** [`.github/workflows/validate.yml`](../.github/workflows/validate.yml) runs on every PR and on pushes to `main`.
 - **Recommended owner settings (Tier 2, owner action):** protect `main` (require PR and passing `validate` check; no force-push). This makes "never commit to main" enforceable rather than a convention.
-- **Releases (optional):** tag `<skill-name>/v<semver>`, per FOUNDATION "Releases". Not required for Dropbox storage (decision 0005). Cloud sessions may be unable to push tags (observed 2026-10-31: HTTP 403 from the session's git access policy); the owner can create a tag in GitHub instead.
 
-## Dropbox (Stage 2: storage folder)
+### Releases
 
-### Current state (2026-10-31)
+- Release identifier: `<skill-name>@<semver>` (example: `contract-review@1.2.0`). Git tag: `<skill-name>/v<semver>`.
+- Each release records the source revision, status at release, and evaluation results it relied on.
+- A release is optional and separate from Dropbox storage: storing a version in Dropbox needs neither a tag nor completed evaluation (decision 0005).
+- Cloud sessions may be unable to push tags (observed 2026-10-31: HTTP 403 from the session's git access policy); the owner can create a tag in GitHub instead. Creating a release tag is Tier 2 (AUTHORIZATION.md item 2).
 
-- **Location (verified):** `/00_WeaverLawOS/05_WorkSpace/01_George Weaver Jr/04_Projects/AI skills`, created by ChatGPT on the owner's instruction (not by this session). A fresh non-recursive listing showed 12 empty category folders and no files.
-- **Role:** storage and potential intelligence resource, not publication ([decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)).
-- **Layout and rules:** each version in its own `<category>/<skill>/<skill>@<version>/` folder, never overwritten; `RECORDS/` beside it holds the stage, provenance, license, dependencies, evidence, and SHA-256 per file; `WEAVERSKILLS-INDEX.md` at the top lists what is stored. List the target before writing. Label each item's stage (candidate, draft, structurally checked, evaluated).
-- **Stored:**
+## Dropbox
 
-  | Path under `AI skills/` | Source revision | Stage |
-  |---|---|---|
-  | `consulting/idea-assessment/idea-assessment@0.3.0/` | `f3863de2f10fd94dc889ffb10b8f28c1cca8a1ae` (on `main` since the PR #4 merge `0ed0dbc`) | structurally checked; behavioral effectiveness not established; destination-host installation not verified |
-  | `engineering/verification-before-completion/verification-before-completion@0.1.0/` | `885b53747992622e32a119d3c7fe58d9487e7ed8` (`main`) | same |
-  | `engineering/systematic-debugging/systematic-debugging@0.1.0/` | `885b53747992622e32a119d3c7fe58d9487e7ed8` (`main`) | same |
-  | `consulting/idea-assessment/RECORDS/pilot-2026-10-31-three-skills.md` | `f3863de` copy of `knowledge/pilots/2026-10-31-three-skills/README.md` | pilot evidence (builder judge; not an evaluation) |
+- **Location:** `/00_WeaverLawOS/05_WorkSpace/01_George Weaver Jr/04_Projects/AI skills` ([decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md)). Write only inside it; do not create a competing location.
+- **Role:** storage and reference resource, not publication or release. Storage does not authorize installation, execution, adoption, or access to another engagement's confidential information.
+- **Layout:** category subfolders (categories may evolve); each version in its own `<category>/<skill>/<skill>@<version>/` folder; a `RECORDS/` folder beside it holding the stage, provenance, license, dependencies, evidence, and SHA-256 per file; `WEAVERSKILLS-INDEX.md` at the top listing what is stored.
+- **Before writing:** list the target folder.
+- **Never overwrite** a stored version; a new version gets a new folder. Label each item's stage (candidate, draft, structurally checked, evaluated).
+- **After writing:** compare the written files' names, sizes and hashes against the source revision.
+- **Edits made in Dropbox** are feedback, not changes: bring them back through a PR. Nothing there is recognized until it is in GitHub.
+- **Connector behavior:** the Dropbox connector's text-file tool keeps no file permissions; restore a script's executable bit after copying it out.
 
-- **Repository versions have moved on:** idea-assessment is 0.3.1 in the repository since 2026-11-01 (B-048); the stored copy is 0.3.0 and stays labeled as 0.3.0. Storing newer versions is BACKLOG B-045.
-- **Verification:** all 36 stored files match the source bundle (Dropbox `content_hash` equals the locally computed hash; sizes equal). Details in decision 0005.
-- **Tooling:** written through the Dropbox connector's text-file tool, which keeps no file permissions; a script's executable bit must be restored after copying out (none of the stored scripts is executable in git). A repository script that builds storage bundles is BACKLOG B-009; indexing is B-046.
+## Supabase
 
-### Earlier checks (history)
+- **Not connected** to any WeaverSkills workflow until the adoption trigger below is met and recorded. Creating a project is Tier 2 (a new resource that may bill).
+- Do not reuse a Supabase project that belongs to another engagement for firm records.
 
-### What was observed (2026-10-31, Claude session, read-only)
-
-Method: Dropbox connector `who_am_i`, title-only searches for "skills" and "AI" under `/00_WeaverLawOS`, and non-recursive folder listings of the paths below. No file contents were opened and nothing was written. Client matter folders were not opened.
-
-- **Verified:** the connector authenticates as the owner's account on a team account. `/00_WeaverLawOS` exists.
-- **Verified:** no folder whose name contains "skills" exists under `/00_WeaverLawOS` (title search; folders named otherwise could still be the intended one).
-- **Verified:** folders whose names contain "AI":
-  - `/00_WeaverLawOS/06_Training/04_AI_Agent_Guides` (empty)
-  - `/00_WeaverLawOS/05_WorkSpace/00d_AI_Drafts` (empty)
-  - `/00_WeaverLawOS/LEGAL_INTELLIGENCE/GEORGIA_CIVIL_LITIGATION/10_RESEARCH_LEDGER_AND_HISTORY/AI_CAPABILITY_REGISTER` (law-office research record; not a skills folder)
-- **Verified:** the owner's projects area `/00_WeaverLawOS/05_WorkSpace/01_George Weaver Jr/04_Projects` exists and holds one unrelated project folder; no AI skills folder.
-- **Observed, not read:** law-office practice folders contain `08_PROPOSED_SKILL_UPDATES` registers. These belong to the law-office engagement. They may become a feedback channel (FOUNDATION "Shared Skill Access") but were not imported.
-
-**Re-check (2026-10-31, later the same day):** title-only folder searches for "skill" and "projects" across the account. Under `00_WeaverLawOS` the only projects area is `05_WorkSpace/01_George Weaver Jr/04_Projects` (one unrelated project folder, no skills folder); the only skill-named folders there are law-office `08_PROPOSED_SKILL_UPDATES` and `09_VERIFIED_SKILL_UPDATES` registers. Skill-named folders exist elsewhere in the account (outside `00_WeaverLawOS`, for example under the owner's personal folder and an admin portal); they are not the named destination and were not opened. Client matter folders that matched the search terms were not opened or recorded.
-
-**Third check (2026-10-31, after the owner instructed publication):** title-only folder search for "skills" across the account. Results unchanged: under `00_WeaverLawOS` only the law-office skill-update registers match; the skill-named folders elsewhere (the owner's personal folder, a `WeaverLawOS-clean` copy, an admin portal standards folder) are outside the named destination and were not opened or written. Nothing was written to Dropbox.
-
-**Conclusion at the time:** the "existing AI skills folder" was not found, and no competing folder was created. **Resolved** the same day: the owner had ChatGPT create the folder and named it (decision 0005).
-
-### Original publication requirements (superseded in part by decision 0005)
-
-Kept for history. Items 1, 3 (layout, now with `RECORDS/` instead of `CURRENT.md`), 5, and 6 still apply. Item 4 (publish only from a release tag) and the Tier 2 approval for each write in item 2 no longer apply to storage.
-
-1. Owner confirms the exact folder path; record it in `decisions/`.
-2. Access scope: write access limited to that folder if the platform allows; otherwise the publishing agent writes only there and each publish is Tier 2 approved.
-3. Layout inside the confirmed folder (proposal):
-   ```
-   <AI skills folder>/
-     CATALOG.md                      generated from catalog.json at the release revision
-     <category>/<skill-name>/
-       CURRENT.md                    which release is current, and its status
-       <skill-name>@<version>/       exact copy of skills/<category>/<skill-name> at the tag
-   ```
-4. Publish only from a release tag; record in the release notes the source revision, status at release, and evaluation results relied on.
-5. Never edit the mirror directly. Edits found there are treated as feedback and brought back through a PR.
-6. Verification after publish: list the written folder and compare file names and sizes against the tag.
-
-## Supabase (Stage 3: index and operational records)
-
-### What was observed (2026-10-31, Claude session, read-only)
-
-Method: Supabase connector `list_projects` only. No queries were run against any database.
-
-- **Verified:** the connector reaches the owner's Supabase organization, which has two projects, both **inactive**, neither named for WeaverSkills. One belongs to an unrelated engagement and must not be reused for firm records.
-- **Conclusion:** no WeaverSkills Supabase project exists. Creating one is Tier 2 (a new resource that may bill).
-
-### Adoption trigger (from FOUNDATION staging)
+### Adoption trigger (from FOUNDATION "Staging")
 
 Adopt when at least one is true and recorded in a decision: catalog search through `catalog.json` and repository search becomes impractical (rough guide: dozens of skills across several consuming projects); cross-skill dependency questions recur; or the improvement backlog from consuming projects outgrows `BACKLOG.md`.
 
@@ -118,7 +72,7 @@ Adopt when at least one is true and recorded in a decision: catalog search throu
 
 The sync script and its tests are backlog work for Stage 3, not now.
 
-## Credentials (all systems)
+## Credentials
 
 - Never commit keys, tokens, or connection strings. `scripts/validate.py` scans for common key formats; it is a backstop, not a guarantee.
 - Request the narrowest scope that does the job, and only when a task needs it.

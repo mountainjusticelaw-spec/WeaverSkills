@@ -1,6 +1,6 @@
 # Authorization Standard
 
-Version: 1.0.0 (on `main` since merge commit `030657d`; unchanged by PR #2, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md); owner adoption status of its contents: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md)) Items on Dropbox updated on branch `claude/weaverskills-foundation-byneh5` (PR #4) per the owner's decision 0005, which records this change to Tier 2.
+Version 1.0.1. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
 
 Defines which actions proceed on standing authorization and which require the owner's explicit approval. An engagement may tighten these rules in its own `engagements/<name>/README.md`; it may not loosen Tier 2 without a recorded decision.
 

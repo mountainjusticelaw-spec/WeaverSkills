@@ -1,6 +1,6 @@
 # Operating Method
 
-Version: 1.0.0 (incorporated into `main` through PR #2 on the owner's instruction of 2026-10-31, [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md); incorporation is not owner adoption of each item, see [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md))
+Version 1.0.1. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
 
 How work actually moves through WeaverSkills, on either platform. [FOUNDATION.md](FOUNDATION.md) says what the firm is and how it judges; [AUTHORIZATION.md](AUTHORIZATION.md) says what needs approval; this file says how to start, track, hand off, and finish work. Keep it proportional: most requests need only a few of these steps.
 
@@ -108,7 +108,7 @@ Optional. Use subagents or a second platform when they add depth (specialist res
 
 ## 9. Evidence labels
 
-Use these labels in research notes, assessments, inspection records, and lessons, so readers know how much weight each statement bears:
+Use these labels in research notes, assessments, inspection records, and lessons, so readers know how much weight each statement bears. The firm's audit skills use five evidence classes of their own; [GLOSSARY.md](GLOSSARY.md) shows how they correspond to these:
 
 | Label | Use when |
 |---|---|
