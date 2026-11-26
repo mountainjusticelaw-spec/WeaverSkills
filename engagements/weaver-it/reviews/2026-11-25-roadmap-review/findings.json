@@ -1,0 +1,156 @@
+[
+  {
+    "id": "WRR-001",
+    "severity": "High",
+    "evidence_classification": "Independently Measured",
+    "priority": "P0 before receipt implementation",
+    "finding": "Appendix A step 8 is not JCS-compatible for the declared unrestricted string/integer subset.",
+    "impact": "Different implementations can hash different bytes or accept values outside the intended numeric contract.",
+    "remediation": "Use a pinned conforming implementation and RFC vectors, or name and strictly specify a different canonical profile. Include Unicode ordering, numeric bounds, duplicate-key and invalid-Unicode tests.",
+    "evidence": "R01; RFC 8785 sections 3.1 and 3.2.3",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  },
+  {
+    "id": "WRR-002",
+    "severity": "High",
+    "evidence_classification": "Independently Measured",
+    "priority": "P0 before immutable result/receipt claims",
+    "finding": "Bytes plus default json.loads plus frozen Pydantic models do not establish strict immutable ingress.",
+    "impact": "Duplicate keys are collapsed, non-finite values are parsed, and nested lists remain mutable after validation.",
+    "remediation": "Require exact bytes, bounded parsing, duplicate-key and non-finite rejection, Unicode/depth/byte limits, immutable normalized state and controlled errors.",
+    "evidence": "R02-R03; Python JSON and Pydantic docs",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  },
+  {
+    "id": "WRR-003",
+    "severity": "High",
+    "evidence_classification": "Independently Measured",
+    "priority": "P0 before lifecycle acceptance",
+    "finding": "TaskGroup and timeout do not guarantee the proposed return bound for cancellation-suppressing coroutines.",
+    "impact": "A manager can remain blocked while work survives its deadline.",
+    "remediation": "Scope reference deadlines to cooperative adapters; test noncooperation under an external process watchdog; require actual process termination for hard-bound claims.",
+    "evidence": "R04; Python asyncio docs",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  },
+  {
+    "id": "WRR-004",
+    "severity": "High",
+    "evidence_classification": "Source Verified",
+    "priority": "P0 before store implementation",
+    "finding": "Appendix A separates admission writes and specifies message-based retries without the earlier commit-state safeguards.",
+    "impact": "Budget, permit, receipt and operation state can diverge; a retry can repeat a mutation or operate in an unresolved transaction.",
+    "remediation": "Specify one short atomic admission transaction and conditional row counts. Distinguish BEGIN contention from COMMIT retry; retry the same active COMMIT, use result codes and an absolute retry deadline, and rollback or quarantine.",
+    "evidence": "Supplied executive section 3 versus Appendix A steps 5/7/8; SQLite transaction documentation",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  },
+  {
+    "id": "WRR-005",
+    "severity": "High",
+    "evidence_classification": "Independently Measured",
+    "priority": "P0 before restore/replay acceptance",
+    "finding": "Store presence and expiry do not prevent a pre-consumption backup from resurrecting an unexpired receipt.",
+    "impact": "Restored authority can admit an operation again.",
+    "remediation": "Define restore invalidation/reconciliation or authoritative anti-rollback state; distinguish persisted expiry/clock policy from process-local monotonic deadlines; test backup predating consumption.",
+    "evidence": "R05 illustrates the missing restore policy; not an implemented-gateway test",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  },
+  {
+    "id": "WRR-006",
+    "severity": "High",
+    "evidence_classification": "Source Verified",
+    "priority": "Production blocker; reference contract correction",
+    "finding": "An in-process Authority object is a simulated protocol owner, not a malicious-worker security boundary.",
+    "impact": "Forgery tests can be misrepresented as credential/authorization isolation.",
+    "remediation": "State cooperative same-trust-domain assumptions and exact API tests. Production must enforce separate identity, storage, key and effect boundaries; inspect ambient credentials beyond environment variables.",
+    "evidence": "Supplied Reference Contract and Authority work order",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  },
+  {
+    "id": "WRR-007",
+    "severity": "Medium",
+    "evidence_classification": "Source Verified",
+    "priority": "P1 before host selection",
+    "finding": "The only-Claude-host rationale is contradicted by current official Codex hook documentation.",
+    "impact": "Technology selection relies on an obsolete capability exclusion.",
+    "remediation": "Update the matrix with version-pinned documented denial/rewrite behavior and failure semantics. Keep runtime qualification separate from documentation.",
+    "evidence": "Official Codex PreToolUse documentation",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  },
+  {
+    "id": "WRR-008",
+    "severity": "High",
+    "evidence_classification": "Source Verified",
+    "priority": "P0 before live host integration",
+    "finding": "Installing a policy hook and sandbox without explicit failure and bypass controls does not establish fail-closed enforcement.",
+    "impact": "Hook crashes/timeouts or alternative tool/credential paths can bypass approval.",
+    "remediation": "Pin host version; enforce managed immutable hook/config, block hook failure, require sandbox availability, disable escape paths, and test actual final arguments at exclusive effect dispatch.",
+    "evidence": "Official Claude hooks/sandbox documentation; Codex hook limitations",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  },
+  {
+    "id": "WRR-009",
+    "severity": "High",
+    "evidence_classification": "Source Verified",
+    "priority": "P0 before closing or transferring findings",
+    "finding": "Retired, transferred, accepted-risk and verified-closed findings are conflated in the proposed three-register rules.",
+    "impact": "A project move can hide unresolved system-level risk or create false acceptance.",
+    "remediation": "Keep Tier P open now with accepted owner and cross-reference. Use Tier X only for genuinely removed/not-applicable scope with reactivation triggers. Preserve risk exceptions separately from technical closure.",
+    "evidence": "Supplied sections C5 and 5.4; prior adjudication two-scope contract",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  },
+  {
+    "id": "WRR-010",
+    "severity": "High",
+    "evidence_classification": "Source Verified",
+    "priority": "P0 before handing Appendix A to a builder",
+    "finding": "Guessed git tag/paths, mutable dependency ranges and builder-editable test-change tags do not establish a reproducible protected baseline.",
+    "impact": "Incorrect files may be restored and the builder can self-authorize weakened tests.",
+    "remediation": "Restore from independently verified available bytes/commit paths; lock exact dependencies; protect trusted baseline tests and review test/config changes outside builder authority.",
+    "evidence": "Supplied Appendix A steps 1-2 and dependency header; existing archive-only provenance gap",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  },
+  {
+    "id": "WRR-011",
+    "severity": "High",
+    "evidence_classification": "Source Verified",
+    "priority": "Production qualification blocker",
+    "finding": "Operation count, incident-free days and a prewritten threat model do not replace all time-based qualification or permit suppressing newly discovered defects.",
+    "impact": "Time-dependent failures or newly found vulnerabilities can be excluded from acceptance.",
+    "remediation": "Keep scope bounded but permit evidence-backed threat-model updates. Retain explicit time-based production evidence gap under the selected methodology or record an authorized standards revision/exception.",
+    "evidence": "Supplied sections C5, 5.5 and Appendices; independent-technical-auditor v1.8",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  },
+  {
+    "id": "WRR-012",
+    "severity": "High",
+    "evidence_classification": "Source Verified",
+    "priority": "P0 before client-data processing",
+    "finding": "A consent flag is not a complete confidentiality decision; hash-only payload storage contradicts execution from stored normalized payload.",
+    "impact": "Sensitive data can be disclosed despite inadequate safeguards, or execution/reconciliation data is unavailable.",
+    "remediation": "Use attorney-approved data/provider/matter policy and minimum disclosures, record specific consent when applicable, and separate encrypted least-privilege execution data from minimized audit/telemetry.",
+    "evidence": "Supplied D5 and receipt design; ABA 512 pp.6-7; official Georgia Bar AI guidance",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  },
+  {
+    "id": "WRR-013",
+    "severity": "Medium",
+    "evidence_classification": "Source Verified",
+    "priority": "P1 before treating research as current decision evidence",
+    "finding": "The agent-scaling figures are v1-specific; current paper is v3, and the current Idempotency-Key draft is -09 rather than -08.",
+    "impact": "Version drift makes date-stamped verification misleading.",
+    "remediation": "Pin each research/document version and proposition. Do not infer a five-role optimum or general effectiveness from benchmark summaries.",
+    "evidence": "arXiv 2512.08296 v1/v3; IETF datatracker -09",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  },
+  {
+    "id": "WRR-014",
+    "severity": "Medium",
+    "evidence_classification": "Source Verified",
+    "priority": "P1 before reference-freeze closure",
+    "finding": "The repair table omits crosswalks to the source-supported reissued V01R findings and required aggregate context checks.",
+    "impact": "A finite acceptance gate can accidentally drop replay, Unicode, recovery or context requirements.",
+    "remediation": "Use the current authoritative finding crosswalk; retain missing historical IDs as reserved; test every selected activated reference set, not only base and per-file sizes.",
+    "evidence": "Reissued register and supplied Appendix A step 13",
+    "status": "Open roadmap correction; not a newly implemented-release finding"
+  }
+]

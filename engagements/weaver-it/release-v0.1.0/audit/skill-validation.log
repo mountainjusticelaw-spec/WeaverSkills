@@ -1,0 +1,19 @@
+📦 Packaging skill: /mnt/data/WeaverIT/weaver-it
+   Output directory: /mnt/data/WeaverIT-delivery
+
+🔍 Validating skill...
+✅ Skill is valid!
+
+  Added: weaver-it/SKILL.md
+  Added: weaver-it/references/workflow.md
+  Added: weaver-it/references/hosts.md
+  Added: weaver-it/references/governance.md
+  Added: weaver-it/references/specialists.md
+  Added: weaver-it/references/evidence.md
+  Added: weaver-it/scripts/kernel.py
+  Added: weaver-it/scripts/weaver_wave.py
+  Added: weaver-it/agents/openai.yaml
+
+📏 Archive size: 15,081 bytes
+The upload service validates the configured skill size limits.
+✅ Successfully packaged skill to: /mnt/data/WeaverIT-delivery/skill.zip

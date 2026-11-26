@@ -1,0 +1,288 @@
+[
+  {
+    "original_test": "test_kernel.Tests.test_read_allowed",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      9,
+      9
+    ],
+    "old_invariant": "A valid, exactly scoped read returns allow-read.",
+    "proposed_new_interface": "Pure decision API with a valid canonical action and trusted context fixture.",
+    "replacement_test_requirement": "test_valid_scoped_read; no gateway effect is executed.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_stale",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      10,
+      10
+    ],
+    "old_invariant": "A changed generation denies stale authority.",
+    "proposed_new_interface": "Trusted current context vs immutable captured context; valid action fixture.",
+    "replacement_test_requirement": "test_generation_changed_denies_stale, with no invalid-digest masking.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_other_principal",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      11,
+      11
+    ],
+    "old_invariant": "A different principal cannot reuse authority.",
+    "proposed_new_interface": "Authority resolves principal-bound run and validates receipt binding.",
+    "replacement_test_requirement": "test_cross_principal_denial using otherwise valid input.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_other_workspace",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      12,
+      12
+    ],
+    "old_invariant": "A different workspace cannot reuse authority.",
+    "proposed_new_interface": "Run/receipt workspace binding.",
+    "replacement_test_requirement": "test_cross_workspace_denial using otherwise valid input.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_unknown_target",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      13,
+      13
+    ],
+    "old_invariant": "Capability matching denies an unauthorized target.",
+    "proposed_new_interface": "Recompute valid digest for changed target before capability evaluation.",
+    "replacement_test_requirement": "test_unknown_target_denies_capability, not merely malformed-digest rejection.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_malformed",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      14,
+      14
+    ],
+    "old_invariant": "Incomplete actions are rejected in a controlled way.",
+    "proposed_new_interface": "Cardinality/type/key/value validation before comparison.",
+    "replacement_test_requirement": "test_incomplete_action_rejected; add malformed-type cases.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_bool_generation",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      15,
+      15
+    ],
+    "old_invariant": "Boolean is not an integer identity generation.",
+    "proposed_new_interface": "Exact primitive generation type and range.",
+    "replacement_test_requirement": "test_boolean_generation_rejected.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_write_never_executes",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      16,
+      22
+    ],
+    "old_invariant": "No approval rejects; valid approval gives plan-only; expiry and changed payload reject; function never effects a tool.",
+    "proposed_new_interface": "Pure decision API uses an immutable receipt snapshot; state-changing consumption is separate.",
+    "replacement_test_requirement": "Split into missing receipt, valid plan-only, exact expiry, changed actual payload, and no-effects tests; test consumption separately.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_unknown_effect",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      23,
+      23
+    ],
+    "old_invariant": "Unknown effect classes are rejected.",
+    "proposed_new_interface": "Exact enumerated effect plus valid record cardinality.",
+    "replacement_test_requirement": "test_unknown_effect_rejected.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_route_simple",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      24,
+      24
+    ],
+    "old_invariant": "One ordinary role is valid for a simple task.",
+    "proposed_new_interface": "Keyword-only route policy returns worker roles and separate review_required flag.",
+    "replacement_test_requirement": "test_simple_route_has_one_worker_and_no_review.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_route_review",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      25,
+      25
+    ],
+    "old_invariant": "High-risk routing requires independent review, separate from implementation.",
+    "proposed_new_interface": "Plan has two implementation roles and review_required=true; do not put reviewer into worker wave.",
+    "replacement_test_requirement": "test_review_required_plan_and_later_gate; explicitly replace old flat-list expectation.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_route_bound",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      26,
+      27
+    ],
+    "old_invariant": "More than three primary worker roles is rejected.",
+    "proposed_new_interface": "Strict worker-role admission before budget or task creation.",
+    "replacement_test_requirement": "test_four_workers_rejected_without_launch_or_reservation.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_route_unknown",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      28,
+      29
+    ],
+    "old_invariant": "Unknown role is a controlled validation error.",
+    "proposed_new_interface": "Exact string/allowed-role validation before hashing.",
+    "replacement_test_requirement": "test_unknown_role_rejected; add unhashable and reviewer-primary cases.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_result",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      30,
+      36
+    ],
+    "old_invariant": "Valid result admitted; stale ticket, empty complete evidence, summary over 8000 characters, and mismatched agent rejected.",
+    "proposed_new_interface": "Immutable result envelope includes original ticket/agent plus run/task/attempt/worker correlation; preserve original constraints while adding byte limits.",
+    "replacement_test_requirement": "Split into valid envelope, stale envelope, empty evidence, oversized summary, mismatch, byte-length and task-binding tests.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_reviewer_cannot_be_builder",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      37,
+      40
+    ],
+    "old_invariant": "Same reviewer/builder rejects; unresolved findings reject; distinct valid IDs plus approval can pass a narrow policy gate.",
+    "proposed_new_interface": "Restore review_gate with primitive checks; actual reviewer authority remains external to this predicate.",
+    "replacement_test_requirement": "test_review_gate_separation_and_open_findings; do not claim authenticated independent adjudication.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_kernel.Tests.test_budget",
+    "source": "baseline/tests/test_kernel.py",
+    "lines": [
+      41,
+      43
+    ],
+    "old_invariant": "Twelve reservations succeed; thirteenth is rejected.",
+    "proposed_new_interface": "Durable run-owned reserve(run_id, operation_id, attempt_id); atomic and restart-safe.",
+    "replacement_test_requirement": "test_run_reservation_limit plus fresh-object, restart and concurrent contenders.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_wave.WaveTests.test_valid",
+    "source": "baseline/tests/test_wave.py",
+    "lines": [
+      9,
+      12
+    ],
+    "old_invariant": "Two valid worker results remain unverified results, not approvals.",
+    "proposed_new_interface": "Worker-only wave; no automatic independent-audit lane.",
+    "replacement_test_requirement": "test_two_worker_results_with_no_phantom_reviewer.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_wave.WaveTests.test_stale",
+    "source": "baseline/tests/test_wave.py",
+    "lines": [
+      13,
+      18
+    ],
+    "old_invariant": "Generation change while awaiting discards old results.",
+    "proposed_new_interface": "Authority read after await and before return.",
+    "replacement_test_requirement": "test_identity_switch_discards_results.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_wave.WaveTests.test_error_and_bad_payload",
+    "source": "baseline/tests/test_wave.py",
+    "lines": [
+      19,
+      24
+    ],
+    "old_invariant": "Adapter exception becomes failed; malformed result becomes invalid-result; no raw sensitive exception returned.",
+    "proposed_new_interface": "Typed adapter boundary plus structured sibling cleanup and accounting.",
+    "replacement_test_requirement": "test_adapter_failure_and_invalid_response; add post-await validator exception.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_wave.WaveTests.test_timeout",
+    "source": "baseline/tests/test_wave.py",
+    "lines": [
+      25,
+      28
+    ],
+    "old_invariant": "Cooperative timeout yields timeout.",
+    "proposed_new_interface": "Absolute deadline plus separate bounded cleanup policy.",
+    "replacement_test_requirement": "test_cooperative_timeout and cancellation-suppressed-late-result rejection.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_wave.WaveTests.test_no_dispatch_on_stale_start",
+    "source": "baseline/tests/test_wave.py",
+    "lines": [
+      29,
+      33
+    ],
+    "old_invariant": "Stale start invokes no adapter.",
+    "proposed_new_interface": "Check trusted eligibility before admission/dispatch; distinguish conservative reservations from launches.",
+    "replacement_test_requirement": "test_stale_start_zero_launches.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  },
+  {
+    "original_test": "test_wave.WaveTests.test_bound",
+    "source": "baseline/tests/test_wave.py",
+    "lines": [
+      34,
+      36
+    ],
+    "old_invariant": "Oversized wave launches nothing and raises controlled validation error.",
+    "proposed_new_interface": "Plan/routing validation occurs before admission.",
+    "replacement_test_requirement": "test_overwide_wave_zero_launches.",
+    "replacement_implementation_status": "Not implemented in this review",
+    "replacement_outcome": "Unverified"
+  }
+]

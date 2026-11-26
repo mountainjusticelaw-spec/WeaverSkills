@@ -1,0 +1,130 @@
+[
+  {
+    "id": "U01",
+    "severity": "High",
+    "gap": "Authoritative source commit, tree membership, publisher identity and artifact attestation.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U02",
+    "severity": "High",
+    "gap": "Protected branch/ruleset configuration, required CI checks/reviews, bypass restrictions and signed release path.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U03",
+    "severity": "High",
+    "gap": "Trusted principal/workspace/session-generation, clock, approval issuance and run-to-budget authority.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U04",
+    "severity": "High",
+    "gap": "Full canonical tool-payload schema, immutable receipts and operation-bound authorization at actual dispatch.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U05",
+    "severity": "High",
+    "gap": "Durable approval consumption, operation lifecycle, outbox/reconciliation and crash/replay safety.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U06",
+    "severity": "High",
+    "gap": "Multiprocess/distributed atomicity; normal-load thread-race frequency was not measured. Forced thread interleavings are not a production load benchmark.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U07",
+    "severity": "High",
+    "gap": "OS-enforced isolation, hard cancellation/termination, CPU/memory/egress bounds and least-privilege tool gateway.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U08",
+    "severity": "High",
+    "gap": "Candidate-specific full regression suite and versioned compatibility migration; mutation/property-test campaign not performed.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U09",
+    "severity": "High",
+    "gap": "Independent model-backed reviewer identity and adjudication; no separate qualified human release certification.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U10",
+    "severity": "High",
+    "gap": "Production concurrent load, queue backpressure, provider failure behavior, at least four-hour endurance and chaos testing.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U11",
+    "severity": "High",
+    "gap": "Restart, failure-after-external-acceptance, contradictory replay, dead-letter handling and dual in-memory/SQL parity.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U12",
+    "severity": "Medium",
+    "gap": "Updated SKILL.md/references, actual host aggregate context loading and token/byte enforcement.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U13",
+    "severity": "Medium",
+    "gap": "All-platform/runtime support, full ingress parsing/allocation limits, serialization/Unicode policy and sustained RSS retention.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U14",
+    "severity": "High",
+    "gap": "Accepted production SLAs, workload characterization, operational telemetry, alerts, operator ownership and rollback plan.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U15",
+    "severity": "Not Applicable",
+    "gap": "Database EXPLAIN (ANALYZE, BUFFERS): no database implementation or database access supplied. Future storage design remains pending under U05/U11.",
+    "production_status": "Pending applicability: database implementation now planned",
+    "evidence_classification": "Not Applicable to currently supplied database-free candidate",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  },
+  {
+    "id": "U16",
+    "severity": "Unverified",
+    "gap": "Historical findings outside these four files and the six requested negative controls were not re-adjudicated; no blanket closure is inferred.",
+    "production_status": "Open",
+    "evidence_classification": "Unverified",
+    "reference_note": "Not a production closure. Implement/test applicable offline portions only."
+  }
+]

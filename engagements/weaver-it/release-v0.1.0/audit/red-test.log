@@ -1,0 +1,21 @@
+test_kernel (unittest.loader._FailedTest.test_kernel) ... ERROR
+
+======================================================================
+ERROR: test_kernel (unittest.loader._FailedTest.test_kernel)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_kernel
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/mnt/data/WeaverIT/tests/test_kernel.py", line 3, in <module>
+    import kernel as k
+ModuleNotFoundError: No module named 'kernel'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

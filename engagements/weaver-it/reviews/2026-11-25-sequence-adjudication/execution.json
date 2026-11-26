@@ -1,0 +1,58 @@
+{
+  "environment": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "runs": [
+    {
+      "name": "baseline-tests",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "cwd": "/mnt/data/weaverit-sequence-adjudication-20261125/baseline"
+    },
+    {
+      "name": "candidate-compatibility",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 1,
+      "cwd": "/mnt/data/weaverit-sequence-adjudication-20261125/compatibility"
+    },
+    {
+      "name": "candidate-probes",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-B",
+        "/mnt/data/weaverit-sequence-adjudication-20261125/run_probes.py"
+      ],
+      "exit_code": 0,
+      "cwd": "/mnt/data/weaverit-sequence-adjudication-20261125"
+    },
+    {
+      "name": "baseline-controls",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-B",
+        "/mnt/data/weaverit-sequence-adjudication-20261125/baseline_controls.py"
+      ],
+      "exit_code": 0,
+      "cwd": "/mnt/data/weaverit-sequence-adjudication-20261125"
+    }
+  ]
+}

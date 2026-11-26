@@ -10,7 +10,7 @@ Categories are lowercase, hyphenated, and may evolve. Current categories:
 | `research` | Research and evidence handling |
 | `operations` | How the firm runs: handoffs, learning |
 | `skill-engineering` | Finding, building, and improving skills |
-| `engineering` | Verification, debugging, TDD, code review, test strategy, performance |
+| `engineering` | Verification, debugging, TDD, code review, test strategy, performance, technical-lead orchestration |
 | `security` | Secure building and security audits |
 | `architecture` | System and interface design, decision records |
 | `data` | SQL, migrations, deprecations |

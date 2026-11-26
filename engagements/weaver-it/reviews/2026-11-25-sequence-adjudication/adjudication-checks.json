@@ -1,0 +1,131 @@
+{
+  "v0.1.0": {
+    "empty_evidence": {
+      "return": false
+    },
+    "nonstring_evidence": {
+      "return": false
+    },
+    "oversized_evidence": {
+      "return": false
+    },
+    "unknown_expected_agent": {
+      "return": false
+    },
+    "mismatched_expected_agent": {
+      "return": false
+    },
+    "nonbool_route_flag": {
+      "exception": "ValueError",
+      "message": "invalid routing request"
+    },
+    "reviewer_as_primary": {
+      "exception": "ValueError",
+      "message": "invalid routing request"
+    },
+    "native_status_type_order": {
+      "exception": "RuntimeError",
+      "message": "synthetic equality error"
+    },
+    "review_gate_present": true,
+    "distinct_selfasserted_review_ids": {
+      "return": true
+    },
+    "native_verdict_type_order": {
+      "exception": "RuntimeError",
+      "message": "synthetic equality error"
+    },
+    "duplicate_result": {
+      "return": [
+        true,
+        true
+      ]
+    },
+    "surrogate_summary": {
+      "return": true
+    },
+    "summary_utf8_bytes": {
+      "accepted": true,
+      "bytes": 32000
+    }
+  },
+  "candidate": {
+    "empty_evidence": {
+      "return": true
+    },
+    "nonstring_evidence": {
+      "return": true
+    },
+    "oversized_evidence": {
+      "return": true
+    },
+    "unknown_expected_agent": {
+      "return": true
+    },
+    "mismatched_expected_agent": {
+      "return": true
+    },
+    "nonbool_route_flag": {
+      "return": [
+        "engineering",
+        "independent-audit"
+      ]
+    },
+    "reviewer_as_primary": {
+      "return": [
+        "independent-audit"
+      ]
+    },
+    "native_status_type_order": {
+      "exception": "RuntimeError",
+      "message": "synthetic equality error"
+    },
+    "review_gate_present": false,
+    "duplicate_result": {
+      "return": [
+        true,
+        true
+      ]
+    },
+    "surrogate_summary": {
+      "return": true
+    },
+    "summary_utf8_bytes": {
+      "accepted": true,
+      "bytes": 32000
+    }
+  },
+  "sqlite": {
+    "version": "3.46.1",
+    "experiments": [
+      {
+        "journal_mode": "delete",
+        "synchronous": 3,
+        "contender_begin": {
+          "error": "SQLITE_BUSY",
+          "in_transaction": false
+        },
+        "writer_commit": {
+          "error": "SQLITE_BUSY",
+          "in_transaction": true
+        },
+        "retry_commit": "ok",
+        "final_value": 1
+      },
+      {
+        "journal_mode": "wal",
+        "synchronous": 3,
+        "contender_begin": {
+          "error": "SQLITE_BUSY",
+          "in_transaction": false
+        },
+        "writer_commit": {
+          "result": "ok",
+          "in_transaction": false
+        },
+        "final_value": 1
+      }
+    ],
+    "scope": "Synthetic transaction behavior only; no process-crash or power-loss durability test."
+  }
+}

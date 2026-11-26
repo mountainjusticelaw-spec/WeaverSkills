@@ -1,0 +1,122 @@
+[
+  {
+    "title": "RFC 8785",
+    "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+    "supports": "UTF-16 property ordering, IEEE754 constraints and JSON canonicalization",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "Python asyncio 3.13",
+    "url": "https://docs.python.org/3.13/library/asyncio-task.html",
+    "supports": "TaskGroup and timeout depend on cancellation cooperation",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "Python JSON 3.13",
+    "url": "https://docs.python.org/3.13/library/json.html",
+    "supports": "Default duplicate-key and non-finite handling; untrusted-input resource caution",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "Pydantic models",
+    "url": "https://pydantic.dev/docs/validation/latest/concepts/models/",
+    "supports": "Frozen models do not make nested containers immutable",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "SQLite transactions",
+    "url": "https://www.sqlite.org/lang_transaction.html",
+    "supports": "BEGIN IMMEDIATE; SQLITE_BUSY and still-active COMMIT",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "Codex hooks",
+    "url": "https://learn.chatgpt.com/docs/hooks",
+    "supports": "PreToolUse denial and updatedInput rewriting; deployment-specific failure semantics",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "Claude Code hooks",
+    "url": "https://code.claude.com/docs/en/hooks",
+    "supports": "onFailure block and default failure/timeout behavior",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "Claude Code sandbox",
+    "url": "https://code.claude.com/docs/en/sandboxing",
+    "supports": "failIfUnavailable; allowUnsandboxedCommands; scope and exceptions",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "Scaling agents v1",
+    "url": "https://arxiv.org/abs/2512.08296v1",
+    "supports": "180 configurations/four benchmarks and cited v1 figures",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "Scaling agents v3",
+    "url": "https://arxiv.org/abs/2512.08296v3",
+    "supports": "Latest retrieved version: 260 configurations/six benchmarks",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "Idempotency-Key draft",
+    "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+    "supports": "Active -09 dated 2026-11-21",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "Cloud Run runtime",
+    "url": "https://docs.cloud.google.com/run/docs/container-contract",
+    "supports": "Default writable filesystem is ephemeral in-memory storage",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "Cloud SQL pricing",
+    "url": "https://cloud.google.com/sql/pricing",
+    "supports": "Region-specific component pricing; not a complete pilot budget",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "ABA Formal Opinion 512 mirror",
+    "url": "https://aldia.microjuris.com/wp-content/uploads/2024/08/Opinion-512-ABA.pdf",
+    "supports": "Primary opinion text pp.6-7 viewed and screenshot-checked; official ABA URL returned maintenance",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  },
+  {
+    "title": "Georgia Bar AI guidance",
+    "url": "https://www.gabar.org/programs/law-practice-management/ai-and-emerging-tech",
+    "supports": "Confidentiality, vendor protections and lawyer accountability; not proof of amendment adoption",
+    "retrieved_date": "2026-11-25",
+    "classification": "Source Verified",
+    "limitation": "Documentation/primary text inspected, not product runtime or independent empirical replication."
+  }
+]

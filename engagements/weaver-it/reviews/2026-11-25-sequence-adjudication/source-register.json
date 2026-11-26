@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://www.sqlite.org/lang_transaction.html",
+    "classification": "Source Verified",
+    "supports": "BEGIN IMMEDIATE, DEFERRED defaults, COMMIT busy with active transaction and subsequent commit retry."
+  },
+  {
+    "url": "https://www.sqlite.org/pragma.html#pragma_synchronous",
+    "classification": "Source Verified",
+    "supports": "WAL FULL versus rollback journal FULL/EXTRA durability; verify effective settings."
+  },
+  {
+    "url": "https://docs.python.org/3.13/library/sqlite3.html",
+    "classification": "Source Verified",
+    "supports": "Explicit autocommit/transaction-control configuration in Python 3.13."
+  },
+  {
+    "url": "https://www.sqlite.org/eqp.html",
+    "classification": "Source Verified",
+    "supports": "SQLite EXPLAIN QUERY PLAN exposes query/index strategy, with unstable display format."
+  },
+  {
+    "url": "https://docs.python.org/3.13/library/asyncio-task.html",
+    "classification": "Source Verified",
+    "supports": "Cooperative cancellation and structured-task contracts, not hard termination."
+  },
+  {
+    "url": "https://www.sqlite.org/rescode.html",
+    "classification": "Source Verified",
+    "supports": "Error-code distinctions including SQLITE_BUSY_SNAPSHOT. Its broad no-subsequent-busy wording must not override the transaction document and measured DELETE-mode COMMIT-busy case."
+  }
+]

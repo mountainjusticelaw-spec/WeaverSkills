@@ -1,0 +1,162 @@
+[
+  {
+    "id": "ITI-001",
+    "reported_severity": "High",
+    "original_report_evidence_label": "Independently Measured",
+    "reported_finding": "Duplicate names: 196 entries, 156 distinct names. Ambiguous activation may select a conflicting workflow; `inventory-summary.json`.",
+    "reported_remediation": "Namespace versions, one canonical lifecycle and explicit precedence, admit one implementation per trigger.",
+    "reported_priority": "P0",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-002",
+    "reported_severity": "High",
+    "original_report_evidence_label": "Independently Measured",
+    "reported_finding": "Counterfactual all-entrypoint load 1.79 MB; max 92,371 B; actual startup expansion unknown. Unbounded default loading can exhaust context.",
+    "reported_remediation": "Base \u22648 KiB, reference \u226416 KiB, wave instructions \u226432 KiB; measure real host token cost.",
+    "reported_priority": "P1",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-003",
+    "reported_severity": "High",
+    "original_report_evidence_label": "Source Verified",
+    "reported_finding": "SuperMatt orchestrate lines 19, 105, 118\u2013157 substitutes worker dialog answers and no-timeout waits; risk of unauthorized effects or stalls if followed without external host gates.",
+    "reported_remediation": "Exact approval at external effect, fixed timeout, join/cancel, durable receipts; default disabled.",
+    "reported_priority": "P0",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-004",
+    "reported_severity": "High",
+    "original_report_evidence_label": "Source Verified",
+    "reported_finding": "10x mandatory phase commits (lines 18\u201325); Senior Engineering Partner mandatory commit/push/sync heading (397) can conflict with read-only or draft scope.",
+    "reported_remediation": "Distinguish read, local write, external write; explicit scope and approval; no autonomous commits/push.",
+    "reported_priority": "P0",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-005",
+    "reported_severity": "High",
+    "original_report_evidence_label": "Source Verified",
+    "reported_finding": "Arxitect native implementer asks for full tool access (strategy B) and auto-approves warning-only residual findings after cap. In high-risk settings risk is not resolved by the iteration limit.",
+    "reported_remediation": "Narrow scopes; separate qualified review; risk-based residual approval; block unresolved high issues.",
+    "reported_priority": "P0",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-006",
+    "reported_severity": "High",
+    "original_report_evidence_label": "Source Verified",
+    "reported_finding": "ZSL parallel TDD has wave/coverage caps but persistent watcher and session dependency, lines 228, 563\u2013566; recovery after abrupt host loss not established.",
+    "reported_remediation": "Absolute limits, cancellation acknowledgement, durable leases, checkpoints, reconcile effects on restart.",
+    "reported_priority": "P0",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-007",
+    "reported_severity": "Medium",
+    "original_report_evidence_label": "Source Verified",
+    "reported_finding": "Claude Review Loop hard-depends on PR Review Toolkit, lines 26\u201338, and launches all fixer streams, line 304; host compatibility and aggregate limits not established.",
+    "reported_remediation": "Preflight, global fan-out cap, DAG disjointness, bounded fallback and review.",
+    "reported_priority": "P1",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-008",
+    "reported_severity": "High",
+    "original_report_evidence_label": "Unverified",
+    "reported_finding": "Complete semantic review, supply-chain license/provenance and execution safety for archive hooks/scripts/test fixtures not established.",
+    "reported_remediation": "Per-file human review, exact provenance and license, dependency pinning, sandbox negative tests; no execution until admitted.",
+    "reported_priority": "P0",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-009",
+    "reported_severity": "High",
+    "original_report_evidence_label": "Unverified",
+    "reported_finding": "Actual tenant isolation, stale async data rejection, runtime validation, idempotency and durable recovery in imported execution adapters not established.",
+    "reported_remediation": "Enforce trusted per-call policy and strict contracts; adversarial identity, replay and failure tests for each enabled connector.",
+    "reported_priority": "P0",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-010",
+    "reported_severity": "High",
+    "original_report_evidence_label": "Unverified",
+    "reported_finding": "Repository default HEAD, protected branches, required checks/reviews, bypass settings and actual CI/attestation state not verified.",
+    "reported_remediation": "Retrieve commit/tree, blob checks, rulesets and runs; enforce protected release path; sign/attest release.",
+    "reported_priority": "P0",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-011",
+    "reported_severity": "High",
+    "original_report_evidence_label": "Unverified",
+    "reported_finding": "No independent rerun of historical audits or skill outcome evaluations, including prior WeaverLawAgents handoff.",
+    "reported_remediation": "Reproduce frozen synthetic tests from exact source; use independent adjudicator. Do not inherit test passes.",
+    "reported_priority": "P0",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-012",
+    "reported_severity": "Medium",
+    "original_report_evidence_label": "Independently Measured",
+    "reported_finding": "Six same-name upload events not separately mounted; earlier bytes cannot be compared.",
+    "reported_remediation": "Recover originals with unique filenames or externally supplied SHA-256; verify provenance and differences.",
+    "reported_priority": "P1",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-013",
+    "reported_severity": "High",
+    "original_report_evidence_label": "Source Verified",
+    "reported_finding": "New portable instructions and offline kernel do not authenticate users, implement real tool gateway, durable ledger or sandbox. Profile prompts are not enforceable security.",
+    "reported_remediation": "Implement trusted host adapter, identity authority, isolation and effect gateway before privileged execution.",
+    "reported_priority": "P0",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-014",
+    "reported_severity": "High",
+    "original_report_evidence_label": "Unverified",
+    "reported_finding": "New prototype has no independent reviewer, no live model/provider run, no production load, no real fault recovery.",
+    "reported_remediation": "Independent review, complete test matrix, integration and endurance in isolated environment.",
+    "reported_priority": "P0",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-015",
+    "reported_severity": "Medium",
+    "original_report_evidence_label": "Source Verified",
+    "reported_finding": "Reference async wave uses cooperative `asyncio.wait_for`; a worker that suppresses cancellation may outlast deadline.",
+    "reported_remediation": "OS-enforced isolation, hard process/remote termination, cancellation acknowledgement and reconciliation.",
+    "reported_priority": "P1 (P0 for unattended work)",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  },
+  {
+    "id": "ITI-016",
+    "reported_severity": "High",
+    "original_report_evidence_label": "Source Verified",
+    "reported_finding": "Offline budget is sequential/in-memory; approval records are caller-provided and not authenticated or one-time consumed. `authorize` returns plan-only; not an executor.",
+    "reported_remediation": "Durable atomic budgets, signed/verified approvals, single-use operation IDs, trusted time, transactional state in production gateway.",
+    "reported_priority": "P0",
+    "this_review_evidence_classification": "Source Verified: source contains this row; underlying corpus not newly re-audited",
+    "status": "No closure by this plan adjudication"
+  }
+]
