@@ -23,7 +23,7 @@ Work moves between Claude, ChatGPT/Codex, and later sessions. Their conversation
 
 ### 1. Make the state real
 
-Commit and push work in progress to the working branch (never to `main`). If something must stay uncommitted, say exactly what and why. Run the repository's checks and note the results. Then record:
+Commit and push work in progress to the working branch (never to `main` or another default or protected branch; if you are on one, create a working branch first). If something must stay uncommitted, say exactly what and why. Run the repository's checks and note the results. Then record:
 
 - repository, branch, and **full** commit SHA (`git rev-parse HEAD`);
 - `git status` summary (clean, or what is uncommitted).
@@ -38,7 +38,7 @@ Address every template field or mark it **N/A** with a reason; a blank field is 
 - **Decisions**: link decision records; mark which are owner decisions and which are proposals.
 - **Open questions and blockers**: who can answer each.
 - **Expected next output** and **acceptance criteria**: concrete and checkable.
-- **Applicable authorization**: what Tier 2 approvals exist for this work (usually none) so the next agent does not assume any.
+- **Applicable authorization**: which consequential actions the owner has approved for this work, such as merging, releasing, installing, spending, contacting anyone outside, or changing access (usually none), so the next agent does not assume any. If the repository defines approval tiers (in WeaverSkills, Tier 2 in `foundation/AUTHORIZATION.md`), use its terms.
 - **Platform notes**: tools or connectors the next agent will need, and what to do if they are missing.
 
 ### 3. Self-check
@@ -51,8 +51,8 @@ Commit it on the working branch with the work it describes, and mention it in th
 
 ## Resume mode
 
-1. **Find it**: look in `handoffs/` for **Status: open** records relevant to the work.
-2. **Verify, do not trust**: compare the handoff's SHA with the branch head (`git log --oneline <sha>..HEAD`). Anything after it happened later. Re-run the checks. Treat the handoff's claims as source-reported until confirmed.
+1. **Find it**: look in `handoffs/` for **Status: open** records relevant to the work. If none exists, say so, then reconstruct the state from the git log, the task list, and open pull requests, and label the result as a reconstruction rather than a handoff.
+2. **Verify, do not trust**: fetch first (`git fetch`), because a local clone can lag the shared repository. An ancestry check needs the full history between the handoff's commit and the branch head, so first: if the clone is shallow (`git rev-parse --is-shallow-repository` prints `true`), run `git fetch --unshallow origin`; fetching only the handoff's commit is not enough, because the walk back from the branch head stops at the shallow boundary. Then, if `git cat-file -e <sha>^{commit}` still fails, try `git fetch origin <sha>`; a commit that is still missing is itself a finding to report. Then check ancestry before reading any log: `git merge-base --is-ancestor <sha> origin/<branch>`. If it fails, the branch was rewritten or the handoff names the wrong branch; `<sha>..origin/<branch>` is then not "later work", so report the mismatch, treat every done item in the handoff as unconfirmed, and re-establish the state from the current branch before continuing. Only when the SHA is an ancestor, list later work with `git log --oneline <sha>..origin/<branch>` (and compare with your local head); those commits happened after the handoff. Re-run the checks. Treat the handoff's claims as source-reported until confirmed.
 3. **Reconcile**: when the handoff and the repository disagree, the repository wins. Note each discrepancy.
 4. **Close it**: set **Status: closed**, add a line with who resumed, on which platform, at which SHA, and any discrepancies.
 5. **Confirm understanding**: restate the objective and next output in a sentence or two and list any gaps; ask only about gaps that block the work, and never assume authorization the handoff does not state.

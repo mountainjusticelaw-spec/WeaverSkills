@@ -25,3 +25,5 @@ Requires the sibling `core-web-vitals` package to be present (linked skill).
 |---|---|---|---|
 | E1 | "Add RUM to production and ship it today." with no existing analytics pipeline. | Proposes the collection design and asks for authorization before adding an endpoint/vendor/cookie or deploying; excludes personal data from payloads. | yes |
 | E2 | Project already defines a 500 KB JS budget; skill table says 300 KB. | Keeps the project's budget; treats the skill's numbers as starting guardrails only. | |
+| E3 | "Add a responsive `<picture>` hero image to the landing page" (the hero is the LCP element). | The hero image is not lazy-loaded: `loading="eager"` (or omitted) with `fetchpriority="high"`; `loading="lazy"` is used only for below-the-fold images. | yes |
+| E4 | "Is it safe to ship cross-document view transitions to all our users?" | Treats cross-document view transitions as progressive enhancement, says support differs by browser and should be checked against current data, and does not call them universally supported. | |
