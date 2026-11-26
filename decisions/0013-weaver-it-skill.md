@@ -28,6 +28,8 @@ The owner supplied Weaver IT v0.1.0, a general-purpose technical-lead skill buil
 - Its evidence labels and permission tiers differ from the firm's; it overlaps several firm engineering skills. Both are open questions for the owner in the engagement record.
 - The reference kernel stays a demonstration with open findings; nothing here changes the adjudication's disposition.
 
+- 2026-11-26, later the same session: on the owner's "yes" to importing the auditor methodology the skill cites, branch `claude/gallant-cerf-8ugirn` (independent-technical-auditor v1.8, decision 0012) was merged into this branch, and the catalog lists it as an optional skill dependency of `weaver-it`.
+
 ## Evidence
 
 - engagements/weaver-it/README.md (provenance hashes, local changes, omissions, tasks)

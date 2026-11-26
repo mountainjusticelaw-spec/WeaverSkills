@@ -97,5 +97,5 @@ Statuses per ../../foundation/OPERATING.md section 4. Steps E-002 to E-009 are t
 
 - Should the skill keep its own evidence labels and permission tiers, or align with the firm's (OPERATING.md section 9, AUTHORIZATION.md)? Owner's call; nothing was changed.
 - Where does Weaver IT sit against the firm's own engineering skills: router over them, or replacement for some? Activation overlap is untested.
-- The skill cites the owner's independent-technical-auditor v1.8 methodology, which is not in this repository. Import it, or drop the reference?
+- Resolved 2026-11-26: the owner's independent-technical-auditor v1.8, which `references/evidence.md` cites, is now in this repository at `skills/engineering/independent-technical-auditor` (owner: "yes" to importing it; brought in by merging its branch, decision 0012).
 - Six prior upload versions named in the intake audit were unavailable to the builder; they remain unresolved.

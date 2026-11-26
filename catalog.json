@@ -1060,10 +1060,11 @@
         "required": [],
         "optional": [
           "Python 3.11+ standard library, only for the offline reference scripts and their tests (scripts/kernel.py, scripts/weaver_wave.py, tests/)",
-          "A host with a genuine subagent tool for multi-lane work; without one the skill works inline and makes no independence claim",
-          "The owner's independent-technical-auditor v1.8 methodology, which references/evidence.md cites for audits; it is not in this repository"
+          "A host with a genuine subagent tool for multi-lane work; without one the skill works inline and makes no independence claim"
         ],
-        "skills": [],
+        "skills": [
+          "independent-technical-auditor (optional; references/evidence.md uses its v1.8 methodology for audits; in this repository at skills/engineering/independent-technical-auditor)"
+        ],
         "credentials": [],
         "network": "none; the scripts make no network calls"
       },
