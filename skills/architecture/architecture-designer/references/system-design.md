@@ -2,7 +2,7 @@
 
 ## Design Template
 
-```markdown
+````markdown
 # System: {System Name}
 
 ## Requirements
@@ -87,7 +87,7 @@
 | DB down | Full outage | Multi-AZ failover |
 | Cache down | Degraded perf | Fallback to DB |
 | Auth down | No new logins | Cache valid tokens |
-```
+````
 
 ## Quick Reference
 

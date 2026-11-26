@@ -474,7 +474,7 @@
       "name": "performance",
       "category": "web",
       "path": "skills/web/performance",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -485,7 +485,7 @@
         "license": "MIT",
         "path": "skills/performance",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -503,20 +503,21 @@
         "network": "only for optional tools"
       },
       "evidence": [
-        "skills/web/performance/INSPECTION.md"
+        "skills/web/performance/INSPECTION.md",
+        "skills/web/performance/CHANGES.md"
       ],
       "limitations": [
         "Must be installed together with core-web-vitals",
         "Budget numbers are starting guardrails, not firm pass/fail policy",
-        "Time-sensitive platform claims"
+        "Time-sensitive platform claims (browser support, Baseline status, CrUX and PageSpeed Insights API plans); verify before relying on them"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-26"
     },
     {
       "name": "frontend-design",
       "category": "web",
       "path": "skills/web/frontend-design",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -527,7 +528,7 @@
         "license": "Apache-2.0",
         "path": "skills/frontend-design",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -539,13 +540,14 @@
         "network": "none"
       },
       "evidence": [
-        "skills/web/frontend-design/INSPECTION.md"
+        "skills/web/frontend-design/INSPECTION.md",
+        "skills/web/frontend-design/CHANGES.md"
       ],
       "limitations": [
-        "Memory hints about client preferences must come from the same engagement only",
-        "Visual quality floor is not an accessibility review; pair with accessibility when needed"
+        "Visual quality floor is not an accessibility review; pair with accessibility when needed",
+        "Description says what the skill does but not when to use it; activation not measured"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-26"
     },
     {
       "name": "mcp-builder",
@@ -594,7 +596,7 @@
       "name": "architecture-designer",
       "category": "architecture",
       "path": "skills/architecture/architecture-designer",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -605,7 +607,7 @@
         "license": "MIT",
         "path": "skills/architecture-designer",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -617,15 +619,16 @@
         "network": "none"
       },
       "evidence": [
-        "skills/architecture/architecture-designer/INSPECTION.md"
+        "skills/architecture/architecture-designer/INSPECTION.md",
+        "skills/architecture/architecture-designer/CHANGES.md"
       ],
       "limitations": [
-        "Persona line claims 15+ years of experience; role framing only, the firm does not claim experience",
         "Template example values (technologies, latency and uptime targets) are examples, not requirements",
-        "Some technology claims are dated (for example MongoDB transactions)",
-        "Upstream license copyright line names no holder; attribution kept via metadata"
+        "Upstream license copyright line names no holder; attribution kept via metadata",
+        "Overlaps documentation-and-adrs on ADR writing; routing between them is a judgment (eval case A4)",
+        "Upstream moved the package to plugin/skills/architecture-designer at c9bb262; re-pin from that path"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-26"
     },
     {
       "name": "sql-pro",

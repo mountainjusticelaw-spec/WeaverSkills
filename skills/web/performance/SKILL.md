@@ -168,10 +168,12 @@ debounce(fn, 300);
     width="1200" 
     height="600"
     alt="Hero image"
-    loading="lazy"
-    decoding="async">
+    loading="eager"
+    fetchpriority="high">
 </picture>
 ```
+
+A hero image is usually the LCP element, so it loads eagerly with high priority. Use `loading="lazy"` on the same pattern only for images below the fold: lazy-loading an image in the initial viewport delays LCP.
 
 ### LCP image priority
 ```html
@@ -222,7 +224,7 @@ body {
 /* One file instead of multiple weights */
 @font-face {
   font-family: 'Inter';
-  src: url('/fonts/Inter-Variable.woff2') format('woff2-variations');
+  src: url('/fonts/Inter-Variable.woff2') format('woff2'); /* not the legacy 'woff2-variations' string */
   font-weight: 100 900;
   font-display: swap;
 }
@@ -255,8 +257,11 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.match(event.request).then((cached) => {
         return cached || fetch(event.request).then((response) => {
-          const clone = response.clone();
-          caches.open('static-v1').then((cache) => cache.put(event.request, clone));
+          // Cache only successful responses, or a 404 or 500 is served from cache until the cache name changes
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open('static-v1').then((cache) => cache.put(event.request, clone));
+          }
           return response;
         });
       })
@@ -264,6 +269,8 @@ self.addEventListener('fetch', (event) => {
   }
 });
 ```
+
+Cache-first serves the stored copy until the cache is renamed, so use it for content-hashed assets, or bump the cache name (`static-v2`) and delete old caches in the `activate` handler when unhashed files change.
 
 ## Runtime performance
 
@@ -310,12 +317,12 @@ requestAnimationFrame(animate);
 ```
 
 ### Virtualize long lists
-```javascript
-// For lists > 100 items, render only visible items
-// Use libraries like react-window, vue-virtual-scroller, or native CSS:
-.virtual-list {
+
+For long lists (hundreds of items or more), render only the visible items with a virtualization library such as react-window or vue-virtual-scroller. Where every item must stay in the DOM, CSS can at least skip rendering work for off-screen items; this is not virtualization, because the nodes still exist:
+```css
+.list-item {
   content-visibility: auto;
-  contain-intrinsic-size: 0 50px; /* Estimated item height */
+  contain-intrinsic-size: auto 50px; /* estimated item height; "auto" remembers the rendered size */
 }
 ```
 
@@ -323,7 +330,7 @@ requestAnimationFrame(animate);
 
 The [View Transitions API](https://developer.chrome.com/docs/web-platform/view-transitions) lets the browser cross-fade (or custom-animate) between two DOM states using a single GPU-composited snapshot — no double-render, no layout thrash, and the snapshot doesn't count toward CLS.
 
-**Same-document (SPA-style) — Baseline 2026:**
+**Same-document (SPA-style) — Baseline Newly available since October 2025 (Firefox 144):**
 ```javascript
 // Wrap the DOM mutation that swaps the view
 function navigate(newView) {
@@ -332,7 +339,7 @@ function navigate(newView) {
 }
 ```
 
-**Cross-document (MPA-style) — Chromium-stable, progressive enhancement elsewhere:**
+**Cross-document (MPA-style) — Chrome and Edge 126+, Safari 18.2+; Firefox support partial or absent, so treat it as progressive enhancement and check current support before relying on it:**
 ```css
 /* On both source and destination pages */
 @view-transition { navigation: auto; }
@@ -347,14 +354,14 @@ Pair this with Speculation Rules (above) for instant + animated navigations.
 ## Third-party scripts
 
 ### Load strategies
-```javascript
-// ❌ Blocks main thread
+```html
+<!-- ❌ Parser-blocking: holds up HTML parsing while it downloads and runs -->
 <script src="https://analytics.example.com/script.js"></script>
 
-// ✅ Async loading
+<!-- ✅ Async loading -->
 <script async src="https://analytics.example.com/script.js"></script>
 
-// ✅ Delay until interaction
+<!-- ✅ Delay until the widget scrolls into view -->
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const observer = new IntersectionObserver((entries) => {
