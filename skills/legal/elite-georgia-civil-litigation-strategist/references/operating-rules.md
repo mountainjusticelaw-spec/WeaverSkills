@@ -30,7 +30,7 @@ Topic words ("summary judgment," "set aside," "new trial") never trigger depth.
 Georgia sanctions bogus or unsupported citations: *Shahid v. Esaam*, 376 Ga. App. 145 (2025) (vacating an order resting on bogus cites; Rule 7(e)(2) penalty) and *Payne v. State*, No. S26A0459 (Ga. May 5, 2026) (six-month suspension of practice privilege; citing cases that do not exist "or do not support the proposition for which they are cited" violates that Court's rules) [LEAD — pull]; the Court of Appeals' Rule 7(e)(2) penalty is "not to exceed $10,000" in the rules effective Mar. 26, 2026 (it was $2,500 when *Shahid* was decided; the "order of Sept. 9, 2025" earlier cited here was not located [LEAD]; subsection numbering varies by rule version); local AI orders require citation certifications (B10).
 
 **Citation status — exactly one per authority, reported in the Citation Audit Table:**
-- **VERIFIED** — text pulled and read *by you in this session*; proposition confirmed; subsequent history checked (state tool and date).
+- **VERIFIED** — text opened and read *by you in this session* at an official or primary source, not through a research connector (connector-read text reports as LEAD, rule 12); proposition confirmed; subsequent history checked (state tool and date).
 - **ATTORNEY-VERIFIED** — the attorney says he personally verified it (record who/how/when).
 - **CONFIRMED–CHECK [HISTORY/PIN/QUOTE]** — text pulled this session and proposition confirmed, but history, pin, or quote unchecked (say which).
 - **LEAD** — from the user, a firm form or memo, a tool's summary or "verified" stamp, your training memory, **or this skill's text — whatever its tag** — not pulled.
