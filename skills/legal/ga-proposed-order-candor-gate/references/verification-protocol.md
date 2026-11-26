@@ -139,7 +139,7 @@ Items the attorney must personally confirm: [local orders, pending bills, citato
 ```
 
 - **Materials produced** counts the document text and each authority's retrieved text. **Opened and reviewed** counts what was actually opened and read, with the percentage. **Not reviewed** lists each unopened item by its identifier; a text that could not be opened is never summarized.
-- **Authorities cited** counts each authority once, under the first line that applies: AUTHORITY NOT FOUND, then CHECK CURRENCY (a flag on a LEAD authority counts here, so the flag never double-counts), then LEAD. VERIFIED is 0 by construction. A `FAIL` authority is named in the open items and is not in the counts, and a repealed authority is named there too. The three counts plus those named authorities equal the authorities cited.
+- **Authorities cited** counts each authority once, under the first line that applies: a `FAIL` or repealed authority (named in the open items and not in the three counts, even when it also carries a CHECK CURRENCY flag), then AUTHORITY NOT FOUND, then CHECK CURRENCY (a flag on a LEAD authority counts here, so the flag never double-counts), then LEAD. VERIFIED is 0 by construction. The three counts plus the named `FAIL` and repealed authorities equal the authorities cited.
 - **Cases carrying "Citator not run"** is every case cited that has no dated citator check recorded in the ledger.
 - **Deadlines stated** is 0, because the gate states no deadlines.
 - **Items the attorney must personally confirm** include the venue's current AI order and the assigned judge's, any pending court certification, every citator check, every pinpoint, and statute currency past the 2025 session.

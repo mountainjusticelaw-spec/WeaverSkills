@@ -31,7 +31,7 @@ Every case also carries: **Citator not run — attorney must check subsequent tr
 |---|---|---|---|
 | VERIFIED | VERIFIED, only from non-connector text with history checked and the stamp complete. For a case, "history checked" means a citator run the attorney has recorded, so a case row stays at CONFIRMED-CHECK until then | **Never stated.** The gate never clears a citation | VERIFIED only for text read from the State's own file with the later-act check complete |
 | LEAD | LEAD; also UNVERIFIED — DO NOT FILE; also CONFIRMED-CHECK, when the text was read through a connector; also ATTORNEY-VERIFIED (attorney-reported, not opened by the skill) | The default. Any check at a non-primary tier, a summary or headnote scope, `UNVERIFIED`, and an authority from a primary official source with every check passed (the gate never clears a citation) | LEAD; also CONFIRMED-CHECK (mirror text) |
-| CHECK CURRENCY | Add as a flag next to any status when an amendment is pending, recently effective or of unclear applicability. Write "CHECK CURRENCY: [what is pending]". In the COMPLETION counts a flagged authority is counted once, under CHECK CURRENCY, so the flag never double-counts (`completion-block.md`) | The statute-currency REVIEW note (2025-session limit) is the gate's CHECK CURRENCY | `later_acts_check` incomplete, or the 2025-session edition limit |
+| CHECK CURRENCY | Add as a flag next to any status when an amendment is pending, recently effective or of unclear applicability. Write "CHECK CURRENCY: [what is pending]". In the COMPLETION counts a flagged authority is counted once, under CHECK CURRENCY, so the flag never double-counts; a flagged FAILED or REPEALED authority is the exception and is named in the open items instead (`completion-block.md`) | The statute-currency REVIEW note (2025-session limit) is the gate's CHECK CURRENCY | `later_acts_check` incomplete, or the 2025-session edition limit |
 | UNVERIFIED | Same as LEAD | Same as LEAD | Same as LEAD |
 | REPEALED | Add as a status. Never cite as current law; name the successor | Report as a failed check (Still good for a case, Right version for a statute), with the successor if known | Report; do not cite |
 | AUTHORITY NOT FOUND | Add. Replaces FAILED where the authority does not exist. Write exactly "AUTHORITY NOT FOUND" at the point in the analysis and list it in the COMPLETION block | The finding code `AUTHORITY_NOT_FOUND` is the same finding. In the conversation, write "AUTHORITY NOT FOUND". The script token is unchanged | Row not created; log in the weakness register |
@@ -91,7 +91,7 @@ The standard cites rows AM-001 to AM-124 from an authority map that is **not in 
 
 Also cited by number in the standard, with no ID: "AM rows on expert evidence" (§ 24-7-702(b), Harper). Not mapped.
 
-Use the receiving skill's own row in the stamp's last field. If there is none, write "AM-row: none in this repo". Never create a row to fill the field.
+The stamp's last field takes the receiving skill's own row, as section 2 sets out: the strategist's register ID (or "AM-row: none in this repo" when it has no row), and the statute ledger's `section` row. The gate is the exception: its last field is always the literal "AM-row: none in this repo", and the ledger's authority key is shown beside the stamp as a label, not as a stamp field. A skill with no row of its own writes the literal. Never create a row to fill the field.
 
 ## 8. Criminal-only items (marked N/A for civil and court-document work)
 
