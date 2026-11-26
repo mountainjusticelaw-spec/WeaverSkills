@@ -27,7 +27,7 @@ Last updated: 2026-11-26. The tables below describe the current state; dated cha
 | research | research-evidence-assessment, evidence-ingest, evidence-ingest-legal (`evidence-ingest` 0.3.1 on `main` at `f4d47d5`, PR #13; legal 0.3.2 on `main` at `85c1a9e`, with quote-conflict fixes merged at `e544e56` (PR #20); transcription uncertainties or word disagreements touching proposed quotes block until image confirmation, and the gate recomputes conflicts from verified page text and transcription files; supplement-only Bates numbers block until image confirmation, and disagreement between layers stays ambiguous; installed copies remain 0.2.0, decision 0006; decision 0007 approves exact 0.3.1 trees at `6e173f8` but not later legal revisions; script regressions and a builder-run baseline, not evaluated) |
 | operations | engagement-handoff, institutional-learning |
 | skill-engineering | skill-discovery-assessment, skill-creation-improvement |
-| engineering | verification-before-completion, systematic-debugging, test-driven-development, two-axis-code-review, testing-strategy, performance-optimization, weaver-it 0.1.0 (technical-lead orchestrator; PR #48, merged at `7aac9d1`), independent-technical-auditor 1.8.1 |
+| engineering | verification-before-completion, systematic-debugging, test-driven-development, two-axis-code-review, testing-strategy, performance-optimization, weaver-it 0.2.0 (technical-lead orchestrator; 0.1.0 via PR #48 at `7aac9d1`, 0.2.0 via PR #56), independent-technical-auditor 1.8.1 |
 | security | security-and-hardening, security-audit |
 | architecture | architecture-designer, api-and-interface-design, documentation-and-adrs |
 | data | sql-pro, greenfield-migration, deprecation-and-migration |
