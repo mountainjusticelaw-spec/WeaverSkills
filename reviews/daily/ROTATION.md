@@ -61,7 +61,7 @@ Order for the daily skill review (scheduled task). Created 2026-11-19; rebuilt 2
 | 53 | elite-georgia-civil-litigation-strategist | legal | 0.1.0 | structurally-checked | 2026-11-25 | — |  |
 | 54 | ga-proposed-order-candor-gate | legal | 0.1.0 | structurally-checked | 2026-11-25 | — |  |
 | 55 | ga-statute-authority-ledger | legal | 0.1.0 | structurally-checked | 2026-11-25 | — |  |
-| 56 | weaver-it | engineering | 0.1.0 | structurally-checked | 2026-11-26 | — |  |
+| 56 | weaver-it | engineering | 0.2.0 | structurally-checked | 2026-11-26 | — |  |
 | 57 | independent-technical-auditor | engineering | 1.8.1 | structurally-checked | 2026-11-26 | — |  |
 | 58 | opportunity-development | consulting | 0.3.0 | structurally-checked | 2026-11-19 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
 | 59 | research-evidence-assessment | research | 0.2.0 | structurally-checked | 2026-11-19 | 2026-11-19 | [2026-11-19](2026-11-19.md) |
