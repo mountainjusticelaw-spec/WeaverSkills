@@ -2485,6 +2485,79 @@
         "Changelog skips v1.2 (owner's text, unchanged)"
       ],
       "updated": "2026-11-26"
+    },
+    {
+      "name": "georgia-obligation-register-draft",
+      "category": "legal",
+      "path": "skills/legal/georgia-obligation-register-draft",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "weaver-law-office",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/validate_register.py)"
+        ],
+        "optional": [
+          "ga-deadlines for Georgia civil day counting",
+          "ga-criminal-deadline-sentinel for Georgia criminal and DDS day counting",
+          "Readable calendar-of-record extract for reconciliation (never for auto-write)"
+        ],
+        "skills": [
+          "ga-deadlines",
+          "ga-criminal-deadline-sentinel"
+        ],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "sources/research/2026-11-26-office-bot-concepts-rebuild/README.md",
+        "decisions/0014-office-bot-packs-engagement-scoped.md",
+        "skills/legal/georgia-obligation-register-draft/evals/cases.md",
+        "skills/legal/georgia-obligation-register-draft/tests/test_validate_register.py"
+      ],
+      "limitations": [
+        "Draft-only: statuses stop at Proposed unless human evidence is supplied; never writes calendars",
+        "Delegates arithmetic to ga-deadlines / ga-criminal-deadline-sentinel; does not certify holiday or term tables",
+        "Field vocabulary adapted from Docket v7.2 concepts; the instruction packs themselves are engagement-scoped (decision 0014)",
+        "Not evaluated; script tests cover validate_register.py only"
+      ],
+      "updated": "2026-11-26"
+    },
+    {
+      "name": "claim-verification-states",
+      "category": "research",
+      "path": "skills/research/claim-verification-states",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "ga-fact-check for Georgia filing citation consistency",
+          "ga-statute-authority-ledger for statute text rows",
+          "evidence-ingest-legal for quote and Bates gates"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required; source fetches only when the session already has access"
+      },
+      "evidence": [
+        "sources/research/2026-11-26-office-bot-concepts-rebuild/README.md",
+        "decisions/0014-office-bot-packs-engagement-scoped.md",
+        "skills/research/claim-verification-states/evals/cases.md"
+      ],
+      "limitations": [
+        "Does not run a paid citator or authenticate humans",
+        "Overlaps conceptually with ga-fact-check and ga-statute-authority-ledger; this is the general claim card",
+        "Not evaluated; cases written only"
+      ],
+      "updated": "2026-11-26"
     }
   ]
 }
