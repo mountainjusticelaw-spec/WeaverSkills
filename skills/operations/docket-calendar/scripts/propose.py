@@ -439,7 +439,14 @@ def check_proposal(document: dict) -> list[str]:
             notes_text = ""
         else:
             notes_text = " ".join(notes)
-        if row.get("service") == "e-filing-provider":
+        computation = row.get("computation")
+        both_clocks = (
+            row.get("service") == "e-filing-provider"
+            and isinstance(computation, dict)
+            and computation.get("authority") == "ocga-9-11-6"
+            and computation.get("trigger_kind") == "service-of-paper"
+        )
+        if both_clocks:
             if not alternate:
                 problems.append(f"{label} e-filing-provider service needs both clocks")
             if "both clocks" not in notes_text:

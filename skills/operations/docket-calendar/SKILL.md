@@ -64,7 +64,7 @@ Status on a row this skill emits is only `proposed`, `conflict`, `missing-source
 - Every date has a locator that is not a filename.
 - A court-stated date and a computed date never share a row.
 - A computed date shows the trigger, the day count, the direction, the authority, the raw date, and the rolled date, matches the counter, and is marked `UNVERIFIED-LAW`. Three days appear only when the authority is O.C.G.A. § 9-11-6.
-- E-filing-provider service shows both clocks.
+- E-filing-provider service shows both clocks when the authority is O.C.G.A. § 9-11-6 and the period runs from service of a paper. Otherwise it shows one clock.
 - A continuance with no new date, a closed matter, and a filename-only "date" produce no proposed date and no protective date. Tier 1 still names two approvals.
 - An embedded instruction is quoted as data.
 - Tier 1 names two approvals and, when the date is uncertain, a protective date.

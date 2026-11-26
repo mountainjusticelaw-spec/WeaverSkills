@@ -297,14 +297,50 @@ class CheckTests(unittest.TestCase):
         )
         self.assertTrue(propose.check_proposal(proposal(bad)))
 
-    def test_e_filing_row_must_keep_both_clocks(self):
-        bad = row(
-            kind="DEADLINE-RULE", clock="computed", stated_date=None,
-            computed_date="2026-12-05", law_status="unverified",
-            service="e-filing-provider", computation={"rule": "USCR 6.2", "days": 30},
-            notes=[],
+    def _e_filing(self, authority, **overrides):
+        result = propose.count_period(
+            date(2026, 11, 2), 30, set(), False, "e-filing-provider",
+            "service-of-paper", authority,
         )
-        self.assertTrue(any("both clocks" in item for item in propose.check_proposal(proposal(bad))))
+        variants = result["variants"]
+        rolls = [item["statute_roll"] for item in variants]
+        base = row(
+            kind="DEADLINE-RULE",
+            clock="computed",
+            stated_date=None,
+            computed_date=rolls[0],
+            alternate_computed_date=rolls[1] if len(rolls) == 2 else None,
+            law_status="unverified",
+            service="e-filing-provider",
+            notes=["both clocks"] if len(rolls) == 2 else [],
+            computation={
+                "trigger": "2026-11-02",
+                "days": 30,
+                "direction": "forward",
+                "service": "e-filing-provider",
+                "trigger_kind": "service-of-paper",
+                "authority": authority,
+                "holidays": [],
+                "results": [{
+                    "days": item["days"],
+                    "raw": item["raw"],
+                    "statute_roll": item["statute_roll"],
+                    "added_for_service": item["added_for_service"],
+                } for item in variants],
+            },
+        )
+        base.update(overrides)
+        return base
+
+    def test_e_filing_row_must_keep_both_clocks(self):
+        self.assertEqual(propose.check_proposal(proposal(self._e_filing("other"))), [])
+        kept = self._e_filing("ocga-9-11-6")
+        self.assertEqual(propose.check_proposal(proposal(kept)), [])
+        kept["alternate_computed_date"] = None
+        kept["notes"] = []
+        self.assertTrue(any(
+            "both clocks" in item for item in propose.check_proposal(proposal(kept))
+        ))
 
     def test_check_command_exits_nonzero_on_a_bad_draft(self):
         path = Path(__file__).parent / "_bad.json"
