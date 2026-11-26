@@ -102,7 +102,7 @@ The attorney's Research Standards v1.3 (kept with the `ga-research-standards` sk
 |---|---|
 | VERIFIED | Never stated. The gate never clears a citation, and text read through a connector is LEAD, "via connector, not direct" |
 | LEAD, UNVERIFIED | The default status. Any check at a non-primary tier, a `summary` or `headnote` scope, an `UNVERIFIED` check, any text delivered by a connector, and an authority whose text came from a primary official source with every check passed (the gate never clears a citation, so that case is LEAD too) |
-| CHECK CURRENCY | The statute-currency review note (the 2025-session limit) |
+| CHECK CURRENCY | The statute-currency review note `STATUTE_CURRENCY` (the 2025-session limit), and for a court rule or constitutional provision the rule-version review note `RULE_VERSION_CHECK` |
 | REPEALED | Report as a failed check (Still good for a case, Right version for a statute), with the successor if known |
 | AUTHORITY NOT FOUND | The finding `AUTHORITY_NOT_FOUND` is the same finding. Write "AUTHORITY NOT FOUND" in the conversation; the script token is unchanged |
 | (no counterpart) | `FAIL` stays `FAIL` for authority that was pulled and is wrong (misquoted, unsupportive, bad law) |
