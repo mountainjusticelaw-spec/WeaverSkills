@@ -39,6 +39,12 @@ class BudgetTests(unittest.TestCase):
         total = size(PKG / 'SKILL.md') + size(PKG / 'references' / 'evidence.md') + size(auditor)
         self.assertLessEqual(total, 32 * KIB)
 
+    def test_skill_md_routes_audits_to_the_budgeted_set(self):
+        # The audit-lane budget only holds if SKILL.md itself sends audits to that set.
+        text = (PKG / 'SKILL.md').read_text(encoding='utf-8')
+        self.assertIn('Except for audits, read [specialists]', text)
+        self.assertIn('For audits and release claims read only [research and audit](references/evidence.md)', text)
+
 
 if __name__ == '__main__':
     unittest.main()
