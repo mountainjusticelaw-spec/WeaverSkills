@@ -14,6 +14,6 @@ Emit these sections on every material run (shorten only when a single OBL is req
 
 - Every reviewed trigger accounted for.
 - Correct kind/tier/status; no computed date presented as court-stated.
-- Every computed date has a trace with pinpoint or UNVERIFIED-LAW, produced via `ga-deadlines` or `ga-criminal-deadline-sentinel`.
+- Every computed date has a trace with pinpoint or UNVERIFIED-LAW from the delegated skill’s actual output (`ga-deadlines` or `ga-criminal-deadline-sentinel`). Civil rows may mark raw/roll fields UNKNOWN when the civil tool does not expose them.
 - Conflicts preserved; UNKNOWN fields visible.
 - Date verification, approval to enter, and approval to act remain three separate human steps outside this skill.

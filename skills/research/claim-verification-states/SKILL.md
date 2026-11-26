@@ -39,15 +39,15 @@ Stop silent upgrades from “retrieved” or “model-agreed” to “verified.�
    - `human-verified` — a named qualified human accepted the exact claim and version
    - `externally-entered` — present in a system of record with entry evidence (still not proof the underlying law/fact is correct)
    - `blocked` — material checks open; do not certify for the requested use
-3. **Run verification dimensions** that apply (skip with reason when N/A):
+3. **Run verification dimensions** for every card (always show A–E):
    - **A Identity** — source exists and matches the citation/locator
    - **B Quote/pinpoint** — text matches the cited version and location
    - **C Proposition** — source supports this assertion in context
    - **D Applicability** — forum, issue, posture, time, and precedential status fit
    - **E Treatment** — subsequent history / treatment adequately checked for the use
-   Each dimension: `PASS` | `FAIL` | `UNKNOWN` | `NEEDS REVIEW`, with method, actor, time, and evidence pointer.
+   Each dimension: `PASS` | `FAIL` | `UNKNOWN` | `NEEDS REVIEW` | `N/A`, with method, actor, time, and evidence pointer. Use `N/A` only when the dimension does not apply (e.g. no quotation → B is `N/A`); `N/A` requires an explicit reason and must not be used to hide an unchecked material dimension.
 4. **Refuse false shortcuts.** Successful URL retrieval is not good law. String match is not legal verification. A second model agreeing is not independent authority. Absence of a negative hit is not “good law” without stating search scope.
-5. **Gate the use.** If the requested use is filing-ready, calendar-operative, or client advice, and any material dimension is FAIL, UNKNOWN, or NEEDS REVIEW, set state `blocked` (or keep `proposed`) and emit a QC memo of open items. Continue useful drafting with conspicuous placeholders.
+5. **Gate the use.** If the requested use is filing-ready, calendar-operative, or client advice, and any **material** dimension is FAIL, UNKNOWN, or NEEDS REVIEW, set state `blocked` (or keep `proposed`) and emit a QC memo of open items. `N/A` does not block. Continue useful drafting with conspicuous placeholders.
 6. **Preserve conflicts.** When sources disagree, keep both propositions; do not overwrite.
 
 ## Output

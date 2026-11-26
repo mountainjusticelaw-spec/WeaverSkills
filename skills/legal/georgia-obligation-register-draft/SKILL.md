@@ -30,8 +30,8 @@ Operate as nonlawyer drafting support under attorney supervision. Output is not 
 - Source document text or an extract the session is authorized to read (synthetic fixtures for development).
 - Matter identifier if known (Clio matter ID or a clearly labeled `PROV-YYYY-MM-DD-n` provisional reference).
 - Analytical cutoff timestamp in America/New_York (do not invent host "now" as filing time).
-- Holiday / term tables as required by the delegated deadline skill (or mark UNKNOWN).
-- Optional: independent calculator results (Clio Court Rules, staff worksheet) to place beside—not instead of—the computation trace.
+- For criminal clocks: holiday / term tables as required by `ga-criminal-deadline-sentinel` (or mark UNKNOWN). Civil `ga-deadlines` cannot ingest a firm holiday table; treat floating holidays and local closures as UNKNOWN risk.
+- Optional: independent calculator results (Clio Court Rules, staff worksheet) to place beside—not instead of—the delegated computation output.
 
 If the source is missing, ask for it.
 
@@ -44,8 +44,8 @@ If the source is missing, ask for it.
 5. **Compute when rule-based — by delegation.** Do **not** reimplement Georgia day counting here. Load and follow:
    - Civil / CPA clocks → `ga-deadlines` (`scripts/case-calendar.py`)
    - Criminal / DDS clocks → `ga-criminal-deadline-sentinel` (`scripts/ga_deadlines.py`)
-   Carry the delegated skill’s computation trace into the OBL row. When § 9-11-6(e) applicability is uncertain (including e-filing-provider service), place **both** with-and-without three-day candidates (or an explicit attorney-determination flag) and record the conflict. Counting notes and attorney determinations: [references/georgia-counting.md](references/georgia-counting.md).
-6. **Protective date.** If trigger, clock, rule, or service method is unknown or disputed, propose the earliest plausible operative date, state alternatives, and escalate at Tier 1 speed when any alternative is Tier 1.
+   Carry the delegated skill’s **actual** computation output into the OBL row. When § 9-11-6(e) applicability is uncertain (including e-filing-provider service), place **both** with-and-without three-day candidates (or an explicit attorney-determination flag) and record the conflict. Civil `ga-deadlines` has no holiday-table input and does not expose raw/roll fields — see [references/georgia-counting.md](references/georgia-counting.md); do not reimplement arithmetic to fill those gaps.
+6. **Protective date.** If trigger, clock, rule, holiday coverage, or service method is unknown or disputed — including floating holidays or local closures that `ga-deadlines` cannot ingest — propose the earliest plausible operative date, state alternatives, and escalate at Tier 1 speed when any alternative is Tier 1.
 7. **De-duplicate and preserve conflicts.** One obligation arriving on multiple channels is one OBL with multiple source records. Differing date/time/venue values are conflicts to display, not to average or silently pick.
 8. **Continuances.** A motion is not an order. A granted continuance without a new date does not invent the next setting. A calendar listing alone does not supersede a signed order.
 9. **Validate row shape.** When emitting JSON rows, run [scripts/validate_register.py](scripts/validate_register.py) so required fields, kind/tier enums, and status evidence rules are checked mechanically.
@@ -62,7 +62,7 @@ Produce Markdown (or JSON rows when asked) containing at least:
 - Computation traces for every computed date (from the delegated deadline skill)
 - Status line: `DRAFT DELIVERED`, `READY FOR HUMAN REVIEW`, `BLOCKED`, or `HUMAN ACCEPTED` only when the human acceptance evidence is present in-session
 
-Every row uses statuses only through **Proposed** unless the user pastes human verification evidence; even then, do not claim **Entered** without a real calendar entry ID from the system of record.
+Every row uses statuses only through **Proposed** unless the user pastes human verification evidence; even then, do not claim **Entered** without Verified evidence plus a real calendar entry ID, entry authorization, and Proposed-vs-entered comparison evidence.
 
 ## Quality bar
 
@@ -75,7 +75,8 @@ Every row uses statuses only through **Proposed** unless the user pastes human v
 ## Known limitations
 
 - Does not replace Clio Court Rules, a human recalculation, or malpractice-carrier docketing requirements.
-- Holiday lists, term tables, and local standing orders must be supplied to the delegated skills or marked UNKNOWN.
+- Criminal term/holiday tables must be supplied to `ga-criminal-deadline-sentinel` or marked UNKNOWN. Civil `ga-deadlines` cannot accept a firm holiday table; floating holidays and local closures stay UNKNOWN / protective-date / escalate.
+- Civil traces may lack raw/roll fields; record that gap rather than inventing a second calculator.
 - Whether e-filing-provider service is "e-mail" for § 9-11-6(e) is an attorney determination.
 - Not evaluated for behavioral reliability until `evals/results.json` records an independent passing run.
 - Specialty clocks need the governing primary authority cited per matter; this skill supplies the register workflow, not a complete rule table.

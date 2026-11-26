@@ -21,7 +21,19 @@
 | D | Applicability | Forum, issue, posture, time, precedent status fit | Out-of-jurisdiction; superseded statute version |
 | E | Treatment | Subsequent history/treatment checked to the depth the use requires | “No negative result” without stating scope |
 
-Record for each: result, method (opened official PDF; secondary site; citator upload; human read), actor, timestamp, evidence pointer, scope notes.
+### Dimension results
+
+| Result | Meaning | Blocks filing-ready / calendar-operative use? |
+|---|---|---|
+| PASS | Check performed and succeeded | no |
+| FAIL | Check performed and failed | yes (material) |
+| UNKNOWN | Check not completed or inconclusive | yes (material) |
+| NEEDS REVIEW | Human judgment required | yes (material) |
+| N/A | Dimension does not apply to this claim; **reason required** | no |
+
+Every card still lists A–E. Example: a factual claim with no quotation marks B as `N/A` with reason “no quotation span,” not `UNKNOWN` or `PASS`.
+
+Record for each: result, method (opened official PDF; secondary site; citator upload; human read; or N/A reason), actor, timestamp, evidence pointer, scope notes.
 
 ## Relationship to ordinary research labels
 
