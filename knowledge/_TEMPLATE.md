@@ -11,7 +11,7 @@ File as `knowledge/lessons/YYYY-MM-DD-<topic>.md` and add a line to the index in
 
 ## Evidence
 
-Label each statement (Verified, Source-reported, Assumption, Estimate, Judgment) per foundation/OPERATING.md section 9.
+Label each statement (Verified, Source-reported, Assumption, Estimate, Judgment, Open question) per foundation/OPERATING.md section 9.
 
 ## What to do differently
 

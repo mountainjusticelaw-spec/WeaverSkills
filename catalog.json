@@ -188,6 +188,23 @@
       "name": "institutional-learning",
       "category": "operations",
       "path": "skills/operations/institutional-learning",
+      "version": "0.3.0",
+      "status": "structurally-checked",
+      "risk": "low",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "updated": "2026-11-20",
+      "evidence": [
+        "sources/inputs/2026-10-31-research/README.md",
+        "reviews/daily/2026-11-20.md"
+      ]
+    },
+    {
+      "name": "skill-discovery-assessment",
+      "category": "skill-engineering",
+      "path": "skills/skill-engineering/skill-discovery-assessment",
       "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
@@ -195,36 +212,26 @@
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31",
+      "updated": "2026-11-20",
       "evidence": [
-        "sources/inputs/2026-10-31-research/README.md"
+        "reviews/daily/2026-11-20.md"
       ]
-    },
-    {
-      "name": "skill-discovery-assessment",
-      "category": "skill-engineering",
-      "path": "skills/skill-engineering/skill-discovery-assessment",
-      "version": "0.1.0",
-      "status": "structurally-checked",
-      "risk": "low",
-      "engagement": "firm-wide",
-      "source": {
-        "type": "original"
-      },
-      "updated": "2026-10-31"
     },
     {
       "name": "skill-creation-improvement",
       "category": "skill-engineering",
       "path": "skills/skill-engineering/skill-creation-improvement",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31"
+      "updated": "2026-11-20",
+      "evidence": [
+        "reviews/daily/2026-11-20.md"
+      ]
     },
     {
       "name": "security-audit",
