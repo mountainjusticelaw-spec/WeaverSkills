@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Twenty-five synthetic stress probes of evidence-ingest and evidence-ingest-legal.
 
-Run: python3 -B sources/research/2026-11-26-evidence-ingest-stress/stress_25.py
+Run from the repository root, with the interpreter that has pypdf
+(the PDF worker is started as `sys.executable -I`, so a user-site install is not visible):
+
+    .venv/bin/python -B sources/research/2026-11-26-evidence-ingest-stress/stress_25.py
 
 These probes call the packages' functions. They do not modify those packages.
 Inputs are synthetic. A failure is an observed contract break, not a guess.
@@ -16,6 +19,7 @@ import os
 import multiprocessing
 import shutil
 import statistics
+import subprocess
 import sys
 import tempfile
 import threading
@@ -53,6 +57,33 @@ def wipe(path: Path) -> None:
             with contextlib.suppress(OSError):
                 os.chmod(Path(root) / name, 0o644)
     shutil.rmtree(path, ignore_errors=True)
+
+
+def _require_isolated_pypdf() -> None:
+    """The extraction worker is `sys.executable -I` and cannot see a user-site pypdf."""
+    probe = subprocess.run([sys.executable, "-I", "-B", "-c", "import pypdf"],
+                           capture_output=True, text=True)
+    if probe.returncode == 0:
+        return
+    sys.stderr.write(
+        "pypdf is not importable from this interpreter in isolated mode "
+        f"({sys.executable} -I).\n"
+        "Run .venv/bin/python -B sources/research/2026-11-26-evidence-ingest-stress/stress_25.py "
+        "from the repository root.\n"
+        "The default python3 has PyYAML for the repository checks and does not have pypdf.\n"
+    )
+    sys.stderr.write(probe.stderr)
+    raise SystemExit(2)
+
+
+def _batch_probe(link: str, pipe: str, out: str, queue) -> None:
+    try:
+        manifest = ei.batch([Path(link), Path(pipe)], Path(out), ocr_mode="off")
+        queue.put({"complete": manifest["complete"], "items": [
+            {"status": item["status"], "extraction_dir": item["extraction_dir"],
+             "stored_copy": item["stored_copy"]} for item in manifest["items"]]})
+    except BaseException as exc:  # noqa: BLE001
+        queue.put({"error": f"{type(exc).__name__}: {exc}"})
 
 
 def _bates_pattern_probe(pattern: str, text: str, queue) -> None:
@@ -397,23 +428,26 @@ class Stress(unittest.TestCase):
         link.symlink_to(target)
         pipe = self.tmp / "stream.pdf"
         os.mkfifo(pipe)
-        box = {}
-
-        def run():
-            try:
-                box["manifest"] = ei.batch([link, pipe], self.tmp / "batch", ocr_mode="off")
-            except BaseException as exc:  # noqa: BLE001
-                box["error"] = exc
-
-        thread = threading.Thread(target=run)
-        thread.start()
-        thread.join(5)
-        self.assertFalse(thread.is_alive(), "batch blocked on a symlink or fifo")
+        out = self.tmp / "batch"
+        queue = multiprocessing.Queue()
+        proc = multiprocessing.Process(target=_batch_probe, args=(str(link), str(pipe), str(out), queue))
+        proc.start()
+        proc.join(5)
+        if proc.is_alive():
+            proc.kill()
+            proc.join(2)
+            self.fail("batch blocked on a symlink or fifo; the worker was killed at 5s")
+        self.assertEqual(proc.exitcode, 0)
+        box = queue.get(timeout=1)
         self.assertNotIn("error", box)
-        items = box["manifest"]["items"]
-        self.assertTrue(all(item["status"] == "failed" for item in items))
-        self.assertTrue(all(item["extraction_dir"] is None for item in items))
-        self.assertFalse(box["manifest"]["complete"])
+        self.assertFalse(box["complete"])
+        self.assertTrue(all(item["status"] == "failed" for item in box["items"]))
+        self.assertTrue(all(item["extraction_dir"] is None and item["stored_copy"] is None for item in box["items"]))
+        self.assertEqual(sorted(p.name for p in self.tmp.iterdir() if p.name.startswith(".batch.partial-")), [])
+        files = sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file())
+        dirs = [p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_dir()]
+        self.assertEqual(files, ["manifest.json"])
+        self.assertEqual(dirs, [])
 
     # --- 14 -----------------------------------------------------------------
     def test_14_document_backticks_cannot_close_the_report_fence(self):
@@ -594,15 +628,15 @@ class Stress(unittest.TestCase):
         queue = multiprocessing.Queue()
         proc = multiprocessing.Process(target=_bates_pattern_probe, args=(r"(a+)+$", "a" * 28 + "!", queue))
         proc.start()
-        proc.join(2)
+        proc.join(1)
         if proc.is_alive():
             proc.kill()
             proc.join(2)
-            self.fail("caller-supplied Bates pattern did not return within 2s on 29 characters")
+            self.fail("caller-supplied Bates pattern did not return within 1s on 29 characters")
         self.assertEqual(proc.exitcode, 0)
         box = queue.get(timeout=1)
         self.assertNotIn("error", box)
-        self.assertLess(box["elapsed"], 2)
+        self.assertLess(box["elapsed"], 1)
 
     # --- 24 -----------------------------------------------------------------
     def test_24_tampered_supplement_is_refused_and_a_mixed_report_does_not_pass(self):
@@ -809,6 +843,7 @@ def measure_ingest(root: Path) -> dict:
 
 
 if __name__ == "__main__":
+    _require_isolated_pypdf()
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(Stress)
     outcome = unittest.TextTestRunner(verbosity=2).run(suite)
     timing_dir = Path(tempfile.mkdtemp(prefix="ei-timing-"))

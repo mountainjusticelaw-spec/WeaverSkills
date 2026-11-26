@@ -2,6 +2,14 @@
 
 Synthetic inputs only. The packages under test were not modified. This note records what this session ran and what it did not run.
 
+Rerun from the repository root with the interpreter that has pypdf. The PDF worker is `sys.executable -I`, so the default `python3` (PyYAML only) cannot run the probes:
+
+```
+.venv/bin/python -B sources/research/2026-11-26-evidence-ingest-stress/stress_25.py
+```
+
+The harness exits 2 when that interpreter cannot import pypdf in isolated mode. The recorded run used `/tmp/ei-venv`, which meets the same requirement. Exit code 1 is the two product findings.
+
 **Judge.** This session is not an independent judge under `foundation/EVALUATION.md`. It reconciled the Bates rule on the branch that became PR #13. A builder's measurements do not make either package `evaluated`. Separate-model reviewers were not available: Claude Opus 5.5, GPT-5.6 Sol, and Gemini 4 Argon were rejected for weekly usage, and Claude Fable 5.2 was rejected until its data-retention policy is acknowledged. Those models were not retried and were not replaced.
 
 **Disposition.** Suitable for continued synthetic development under the existing supervised limits. Not a production acceptance. Catalog status stays `structurally-checked`. Installed ChatGPT Work copies stay the 0.2.0 copies in decision 0006. Decision 0007 approves a refresh only to the 0.3.1 trees at `6e173f8` and does not cover legal 0.4.1. This session did not copy either skill into ChatGPT Work. B-050 stays open.
@@ -53,7 +61,7 @@ The probes call the package functions. They are not a reimplementation. Raw unit
 
 - Severity: Medium. Priority: P1.
 - Evidence: Independently Measured.
-- Observed: `bates_for_extraction(..., pattern=r"(a+)+$")` on a near-miss (`"a" * n + "!"`). Status `none` when it returned. Times: 22 characters of `a` then `!` in 0.255s, 24 in 0.972s, 26 in 3.834s. Probe S23 killed the 29-character case (`"a" * 28 + "!"`) at 2.0s because it had not returned. A string of only `a` matches immediately and is not the expensive case. Prefixes are `re.escape`d; S23's `SYNTH.` prefix did not match `SYNTHX0001234` and did match `SYNTH.0001234`.
+- Observed: `bates_for_extraction(..., pattern=r"(a+)+$")` on a near-miss (`"a" * n + "!"`). Status `none` when it returned. Times: 22 characters of `a` then `!` in 0.255s, 24 in 0.972s, 26 in 3.834s. Probe S23 kills the 29-character case (`"a" * 28 + "!"`) at 1 second, the same bound as acceptance target 2. A string of only `a` matches immediately and is not the expensive case. Prefixes are `re.escape`d; S23's `SYNTH.` prefix did not match `SYNTHX0001234` and did match `SYNTH.0001234`.
 - Impact: the pattern is an argument, not text taken from the PDF. Document text alone cannot select it. A caller, config file, or wrapper that passes an untrusted pattern can hold the process. Growth was about four times per two extra characters on this pattern.
 - Remediation: reject or wrap caller patterns with a deadline and raise `GateError` when the deadline trips. Keep `re.escape` on prefixes.
 
@@ -63,7 +71,7 @@ The probes call the package functions. They are not a reimplementation. Raw unit
 - Evidence: Source Verified.
 - Observed: catalog `evidence-ingest-legal` is `0.4.1`. `transcript.py` sets `VERSION = "0.4.0"` and prints that string on verify output. `legal_gate.py` sets `VERSION = "0.3.2"`. `evals/cases.md` says the gate version is intentionally still 0.3.2. `STATUS.md`'s research row still describes legal 0.3.2. The catalog row is the newer identifier.
 - Impact: a verify report and `STATUS.md` can be read as an older package than the catalog entry for this commit.
-- Remediation: bump `transcript.py` `VERSION` when the package version changes, and update the `STATUS.md` research row to 0.4.1. Leave the gate string at 0.3.2 unless the gate behavior changes.
+- Remediation: set `transcript.py` `VERSION` to `0.4.1` on this commit. Acceptance target 3 is unmet until that string matches the catalog. The mismatch is not deferred to a later behavior change. Leave the gate string at 0.3.2, which `evals/cases.md` documents as intentional, and update the `STATUS.md` research row to 0.4.1. This audit does not edit `transcript.py`.
 
 ### F-4 — The two skills declare no instruction-size budget
 
@@ -90,8 +98,8 @@ Expected behavior is the written contract in the two `SKILL.md` files and `refer
 | S09 One blank page | Pass. Images `0`, status `empty`, `complete` true. `complete` does not mean the page had words. Recorded by a separate one-page probe as well as S09 |
 | S10 Page text at the character limit and one over | Pass. At the limit extracted; one over failed that page |
 | S11 One partial PDF and one complete PDF in one batch | Pass. Counts 1 and 1, batch not complete |
-| S12 Twenty-five copies | Pass. Requested 25, extracted complete 25, indexes 1..25. Elapsed 4.748s for that one run |
-| S13 Symlink and fifo | Pass. Returned within 5s, both failed, no extraction directory |
+| S12 Twenty-five copies | Pass. Requested 25, extracted complete 25, indexes 1..25. Elapsed 2.801s for that one run |
+| S13 Symlink and fifo | Pass. The worker process returned within 5s and is killed if it does not. Both items failed. The output folder contains only `manifest.json`; no extraction directory and no partial batch directory remain |
 | S14 Page text with a 12-backtick run | Pass. Report fence stayed outside the run. Coverage stayed a structural flag |
 | S15 Forty citations, one fabricated | Pass. Thirty-nine exact and unreviewed; the fabrication `not_found` |
 | S16 Non-integer pages, including `True` | Pass. `True`, `1.0`, `"1"`, `1.5`, and `None` are incomplete. `0` and `-1` are out of range |
@@ -101,7 +109,7 @@ Expected behavior is the written contract in the two `SKILL.md` files and `refer
 | S20 `SYNTH-000001` and `SYNTH 000001` | Pass. Ambiguous, `bates` null. Same digits, different separators, neither chosen |
 | S21 Prefixes `SYN` and `SYNTH` | Pass. `SYNTH-0001234` was not confirmed as `SYN`. Order of the prefix list did not change the candidate set |
 | S22 Several numbers versus one shared number | Pass. Extras stayed ambiguous. One number in both layers was `found` / `both` |
-| S23 Literal prefix and caller pattern | Fail on the time limit (F-2). The escaped prefix assertions passed |
+| S23 Literal prefix and caller pattern | Fail. The escaped prefix assertions passed. The 29-character near-miss did not return within 1 second |
 | S24 Tampered supplement; one ready row and one uncited assertion | Pass. Ready row stayed ready, `gate_passed` false, tamper raised a hash mismatch |
 | S25 Reading conflict | Pass. A changed word blocked until `verified_against_image` was boolean `True`, and the conflict stayed listed after that. Deleting `layer_comparison` from `check.json` did not clear it. Order-only reversal did not block. Uncertain `or` did not fire inside a longer word |
 | S26 Transcript page:line | Pass. A search hit's citation text starts with `not verified`. An unreviewed passage is `unreviewed`. A bound review of line 17 is `verified_page_line` `38:17`. `footer_only` is `not_verified`. A retracted review drops out. An `inferred_spacing` line is not `verified_page_line` |
@@ -110,13 +118,13 @@ Expected behavior is the written contract in the two `SKILL.md` files and `refer
 
 Not capacity, not an SLA, not production RPS. One process on this host.
 
-Warmed sequential ingest of `memo_v1.pdf` (24,471 bytes), one discarded warmup, then 7 runs: mean 0.1087s, median 0.1082s, p95 0.1122s, p99 0.1126s, variance 0.000006 s². Samples: 0.1110, 0.1058, 0.1079, 0.1058, 0.1082, 0.1093, 0.1127.
+Warmed sequential ingest of `memo_v1.pdf` (24,471 bytes), one discarded warmup (0.1213s), then 7 runs: mean 0.1142s, median 0.1115s, p95 0.1237s, p99 0.1268s, variance 0.000032 s². Samples: 0.1276, 0.1114, 0.1101, 0.1147, 0.1115, 0.1132, 0.1109.
 
-Four of those ingests started together finished in 0.1687s wall time, none still running, no errors.
+Four of those ingests started together finished in 0.1163s wall time, none still running, no errors.
 
 One ingest, `resource.getrusage`: parent max RSS 29,432 KB after the call (23,200 KB before), child max RSS 33,620 KB. One sample. No growth curve across retained extractions.
 
-The 25-copy batch (S12) took 4.748s once. That is sequential accounting, not a throughput claim.
+The 25-copy batch (S12) took 2.801s once. That is sequential accounting, not a throughput claim.
 
 ## Gaps (not passes)
 
@@ -135,6 +143,6 @@ The 25-copy batch (S12) took 4.748s once. That is sequential accounting, not a t
 
 1. `images: false` yields `image_coverage: "unknown"` and `coverage.complete: false` on a memo ingest.
 2. `bates_for_extraction` with `pattern=r"(a+)+$"` and text `"a" * 28 + "!"` returns or raises within 1 second.
-3. `transcript.py` version string equals the catalog version after the next behavior change.
+3. `transcript.py` `VERSION` equals catalog `0.4.1` on this commit. Unmet: the file reports `0.4.0`.
 4. B-050 still required before either package is marked `evaluated`.
 5. No use on real client documents beyond the supervised limits already in decision 0006, and no install of 0.4.1 until the owner names that revision.
