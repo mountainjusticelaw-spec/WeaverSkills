@@ -2448,6 +2448,39 @@
         "decisions/0008-consolidate-skill-repositories.md",
         "imported/plugin-library/README.md"
       ]
+    },
+    {
+      "name": "independent-technical-auditor",
+      "category": "engineering",
+      "path": "skills/engineering/independent-technical-auditor",
+      "version": "1.8.0",
+      "status": "structurally-checked",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "file read and search",
+          "shell access to run measurements and re-execute checks"
+        ],
+        "optional": [
+          "database access for EXPLAIN (ANALYZE, BUFFERS)",
+          "version-control metadata access (branch protection, rulesets, check runs)"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "decisions/0012-independent-technical-auditor-session-install.md"
+      ],
+      "limitations": [
+        "Owner-authored v1.8, added verbatim; no evals/cases.md and no recorded run, so not evaluated",
+        "Installed only in one ephemeral cloud session (decision 0012); catalog status is not installed",
+        "Changelog skips v1.2 (owner's text, unchanged)"
+      ],
+      "updated": "2026-11-26"
     }
   ]
 }
