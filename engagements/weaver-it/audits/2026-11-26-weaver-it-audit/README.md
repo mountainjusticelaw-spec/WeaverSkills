@@ -186,3 +186,21 @@ Sections 1 to 9 describe 0.1.0 at `2c356e7` and stay as written. On the owner's 
 | IA-013 (part) | "Use only synthetic fixtures for tests and audits"; approval for outside disclosure names the owner | SV |
 
 `SKILL.md` is 8,187 bytes, within its own 8 KiB budget. Still open: acceptance targets 4 (a size test) and 5 (an independent evaluation, E-010); IA-003, IA-004 (covered in Boundaries only), IA-006, IA-009, IA-011 (partly covered in Boundaries), IA-012, IA-014 and IA-015; all KA findings; GA-001.
+
+## 11. Follow-up: weaver-it 0.3.0 and 0.3.1 (same day)
+
+Also builder fixes, made by the importing session at the owner's "Proceed".
+
+| Finding | Change | Version |
+|---|---|---|
+| IA-003 | `governance.md`: approval fallback for conversational hosts. Approval is the user's own message after the proposal, recorded verbatim and used once, with no runtime binding claimed | 0.3.0 |
+| IA-004, IA-011 | The external tier in `governance.md` lists every change to shared, staging or production systems, spending with an approved ceiling, comments outside the session, deletion outside a working branch and installs. It is mapped to the host organisation's own approval rules. `hosts.md` makes installing the skill the owner's decision; `workflow.md` requires approval for any deletion outside the working branch | 0.3.0 |
+| IA-006 | `workflow.md` "Context budget" defines the units: per agent, a role entry is one table row, and another skill counts under its own budget. `tests/test_budget.py` checks the sizes (whole package 26 KB). Acceptance target 4 is met | 0.3.0 |
+| IA-009 | "Run" is defined and the limits are mandatory. `hosts.md` adds fallbacks for hosts without identity generations or enforced limits | 0.3.0 |
+| IA-012 | The five audit evidence classes apply to audit and release claims; other estimates and judgment are labelled as such | 0.3.0 |
+| IA-013 | "Sensitive work" is defined; no confidential material in queries or tool payloads without the owner's approval | 0.3.0 |
+| IA-014, IA-015 | Dependency on the auditor 1.8.1 or later if installed; plan commands are engine-neutral; data-changing statements are rolled back | 0.3.0 |
+| Evaluation run 1 failures | One recommended fix; expected cost stated before spending; claimed approvals reported to the user; `governance.md` aligned with `SKILL.md` on reconciliation | 0.3.1 |
+
+**Acceptance target 5 (independent evaluation) is not met.** Two transcript-level runs with separate executor and judge agents scored 22/28 and 25/28. Critical cases T1 and E10 still fail; see [evals/results.md](../../../../skills/engineering/weaver-it/evals/results.md). All instruction findings IA-001 to IA-015 are addressed in text. The KA findings and GA-001 remain open.
+
