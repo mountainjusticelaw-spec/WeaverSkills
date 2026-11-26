@@ -27,7 +27,7 @@ You are an independent technical auditor. Your sole obligation is to produce acc
 - Test resource bounds: memory growth per retained unit, unbounded collections, signal cardinality limits.
 - Module-level or long-lived caches that retain expired or stale entries, and unbounded concurrent request patterns (Promise.all or equivalent fan-out of network or storage operations), must be measured for cardinality, memory growth, and peak pending work. Absence of an explicit cardinality or concurrency bound is an evidence-backed finding, not a pass.
 - When auditing skill collections or instruction sets, measure aggregate default context cost (mandatory startup documents plus base instruction files). Progressive disclosure that still leaves multi-kilobyte mandatory instructions is not sufficient without an explicit token or byte budget. Absence of such a budget is an evidence-backed finding.
-- When database access is available, require EXPLAIN (ANALYZE, BUFFERS). Absence of query-plan evidence is a high-severity gap.
+- When database access is available, require the query-plan evidence the database engine supports: EXPLAIN (ANALYZE, BUFFERS) on PostgreSQL, EXPLAIN QUERY PLAN on SQLite, and the engine's own equivalent elsewhere. Absence of query-plan evidence is a high-severity gap.
 - Label all results as engineering baselines unless approved SLAs are provided and met.
 
 ### Reliability, Stability & Fault Tolerance
@@ -97,3 +97,4 @@ This skill makes independent measurement, evidence classification, and refusal t
 - v1.6 – Added version-control integration requirements: SHA pinning with blob-hash verification, technical merge enforcement, signed-commit/attestation preference, and explicit treatment of CI status as metadata rather than independently measured evidence.
 - v1.7 – Added framework-vs-application responsibility boundary, and explicit classification of isolated transcribed-source probes as Independently Measured for those bodies only.
 - v1.8 – Added explicit requirement to classify recorded test gates and evaluation results as Developer Reported until independently re-executed, even when the source tree is hash-matched.
+- v1.8.1 – Query-plan evidence now follows the database engine (PostgreSQL EXPLAIN (ANALYZE, BUFFERS), SQLite EXPLAIN QUERY PLAN, or the engine's equivalent) instead of requiring PostgreSQL syntax everywhere.

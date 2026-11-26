@@ -20,3 +20,14 @@ Three folders of the uploaded bundle were left out because they duplicate files 
 The bundle's `SHA256SUMS` still lists those paths. To verify what is kept, run `sha256sum -c --ignore-missing SHA256SUMS` in the folder. The full upload's hash is in the engagement record.
 
 Scripts in these bundles were not run during import. They are the reviewers' probes; running them is a separate step on synthetic data.
+
+## Rebuilding the omitted folders
+
+Several adjudication scripts expect the omitted folders at their original paths (`baseline_controls.py`, `adjudication_checks.py` and `build_registers.py` read `baseline/`; `extra_probes.py` reads `snapshot/`). [stage-adjudication.sh](stage-adjudication.sh) rebuilds the bundle in a scratch folder outside the repository:
+
+```
+sh engagements/weaver-it/reviews/stage-adjudication.sh "$(pwd)" /path/to/empty-scratch-folder
+cd /path/to/empty-scratch-folder && sha256sum -c SHA256SUMS
+```
+
+Checked on 2026-11-26: all 86 entries of the bundle's `SHA256SUMS` match after rebuilding, so the staged copy is byte-identical to the upload. Two scripts still cannot be rerun outside the reviewer's own environment, because they read absolute `/mnt/data/...` paths from it: `build_registers.py` and `finalize.py`.
