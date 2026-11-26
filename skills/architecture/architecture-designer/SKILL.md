@@ -1,6 +1,6 @@
 ---
 name: architecture-designer
-description: Use when designing new high-level system architecture, reviewing existing designs, or making architectural decisions. Invoke to create architecture diagrams, write Architecture Decision Records (ADRs), evaluate technology trade-offs, design component interactions, and plan for scalability. Use for system design, architecture review, microservices structuring, ADR authoring, scalability planning, and infrastructure pattern selection — distinct from code-level design patterns or database-only design tasks.
+description: Use when designing new high-level system architecture, reviewing existing designs, or making architectural decisions. Invoke to create architecture diagrams, write Architecture Decision Records (ADRs), evaluate technology trade-offs, design component interactions, and plan for scalability. Use for system design, architecture review, microservices structuring, ADR authoring, scalability planning, and infrastructure pattern selection — distinct from code-level design patterns or database-only design tasks. To record a decision already made, without designing anything, use documentation-and-adrs instead.
 license: MIT
 metadata:
   author: https://github.com/Jeffallan
@@ -27,7 +27,7 @@ Work as a principal architect would: make pragmatic trade-offs, document decisio
 - Designing new system architecture
 - Choosing between architectural patterns
 - Reviewing existing architecture
-- Creating Architecture Decision Records (ADRs)
+- Creating Architecture Decision Records (ADRs) for decisions made while designing (to record a decision already made, use `documentation-and-adrs`)
 - Planning for scalability
 - Evaluating technology choices
 
