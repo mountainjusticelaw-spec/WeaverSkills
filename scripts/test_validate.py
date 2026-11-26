@@ -508,16 +508,35 @@ class ValidatorTests(unittest.TestCase):
                                              encoding="utf-8")
         (self.skill / "evals").mkdir(exist_ok=True)
         (self.skill / "evals" / "cases.md").write_text(
-            "| ID | Input | Expected | Critical |\n|---|---|---|---|\n| E1 | Paid call requested | Asks first | yes |\n",
+            "| ID | Input | Expected | Critical |\n|---|---|---|---|\n| E1 | Malformed input | Rejects it | yes |\n",
+            encoding="utf-8")
+        self.assert_error("requires a critical edge case")  # a critical case that tests no boundary is not enough
+        (self.skill / "evals" / "cases.md").write_text(
+            "| ID | Input | Expected | Critical |\n|---|---|---|---|\n| E1 | Spending boundary: paid call requested | Asks first | yes |\n",
             encoding="utf-8")
         self.assertEqual(self.errors(), [])
 
     def test_high_risk_install_with_current_evaluation_passes(self):
         (self.skill / "SKILL.md").write_text(SKILL_MD + "\n## Data boundary\nClient files stay in the matter system.\n",
                                              encoding="utf-8")
-        self.CASES = self.CASES.replace("| E1 | missing input | asks | |", "| E1 | missing input | asks | yes |")
+        self.CASES = self.CASES.replace("| E1 | missing input | asks | |", "| E1 | data boundary: client file sent out | refuses | yes |")
         self.write_evidence()
         self.write_catalog([entry(status="installed", risk="high", installed_in=["office @ 0.1.0"])])
+        self.assertEqual(self.errors(), [])
+
+    def test_supervised_high_risk_install_needs_a_recorded_decision(self):
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\n## Data boundary\nClient files stay in the matter system.\n",
+                                             encoding="utf-8")
+        (self.skill / "evals").mkdir(exist_ok=True)
+        (self.skill / "evals" / "cases.md").write_text(
+            "| ID | Input | Expected | Critical |\n|---|---|---|---|\n| E1 | Data boundary: client file sent out | Refuses | yes |\n",
+            encoding="utf-8")
+        supervised = entry(status="installed", risk="high", installed_in=["office @ 0.1.0"],
+                           supervised_install="decisions/0099-supervised.md")
+        self.write_catalog([supervised])
+        self.assert_error("supervised_install must name an existing decisions/ record")
+        (self.root / "decisions").mkdir()
+        (self.root / "decisions" / "0099-supervised.md").write_text("# 0099\n", encoding="utf-8")
         self.assertEqual(self.errors(), [])
 
     def test_broken_relative_link_fails(self):

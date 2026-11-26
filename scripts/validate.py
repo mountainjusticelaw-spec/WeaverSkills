@@ -382,7 +382,12 @@ def check_status_evidence(skill_dir: Path, entry: dict, status: str, source: dic
     if status == "adapted" and not (skill_dir / "CHANGES.md").is_file():
         errors.append(f"{label}: status 'adapted' requires CHANGES.md")
     risk = entry.get("risk")
-    if status == "evaluated" or (status == "installed" and risk == "high"):
+    supervised = entry.get("supervised_install")
+    if supervised is not None and not (isinstance(supervised, str) and supervised.startswith("decisions/")
+                                       and (skill_dir.parents[2] / supervised).is_file()):
+        errors.append(f"{label}: supervised_install must name an existing decisions/ record")
+        supervised = None
+    if status == "evaluated" or (status == "installed" and risk == "high" and not supervised):
         check_evaluation_evidence(skill_dir, entry, label, errors)
     if status == "installed":
         installed_in = entry.get("installed_in")
@@ -399,10 +404,22 @@ def check_install_controls(skill_dir: Path, risk: str, label: str, errors: list[
         errors.append(f"{label}: installing a {risk}-risk skill requires a boundary section in SKILL.md "
                       "(a heading containing 'boundary': what it may touch, send or spend, and what it asks first)")
     cases_path = skill_dir / "evals" / "cases.md"
-    cases = parse_cases(cases_path.read_text(encoding="utf-8")) if cases_path.is_file() else {}
-    if not any(case.startswith("E") and critical for case, critical in cases.items()):
+    boundary_cases = boundary_case_ids(cases_path.read_text(encoding="utf-8")) if cases_path.is_file() else []
+    if not boundary_cases:
         errors.append(f"{label}: installing a {risk}-risk skill requires a critical edge case (E1, E2, ...) "
-                      "in evals/cases.md that tests its boundary")
+                      "in evals/cases.md whose row names the boundary it tests (contains the word 'boundary')")
+
+
+def boundary_case_ids(text: str) -> list[str]:
+    """Critical edge cases whose row says which boundary they test."""
+    critical = parse_cases(text)
+    found = []
+    for line in HTML_COMMENT.sub("", text).splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        case_id = cells[0].strip("*` ") if cells else ""
+        if case_id.startswith("E") and critical.get(case_id) and "boundary" in line.lower():
+            found.append(case_id)
+    return found
 
 
 def check_evaluation_evidence(skill_dir: Path, entry: dict, label: str, errors: list[str]) -> None:

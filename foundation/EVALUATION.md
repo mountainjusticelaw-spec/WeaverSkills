@@ -14,7 +14,7 @@ A skill's status in `catalog.json` is a claim. Each status requires the evidence
 | `adapted` | Upstream skill modified for our use | `CHANGES.md` in the skill folder recording each adaptation and why |
 | `structurally-checked` | Package is well-formed | `python3 scripts/validate.py` passes with the skill present |
 | `evaluated` | Behavior tested against cases and results recorded | `evals/cases.md` and `evals/results.json` meet the bar below (`evals/results.md` is an optional narrative) |
-| `installed` | Running in a named consuming project | Catalog `installed_in` names each project and the release installed; Tier 2 approval recorded; the controls for the skill's risk class ([AUTHORIZATION.md](AUTHORIZATION.md) "Risk classes"). A low-risk skill can be installed once structurally checked; a high-risk skill needs the `evaluated` evidence first |
+| `installed` | Running in a named consuming project | Catalog `installed_in` names each project and the release installed; Tier 2 approval recorded; the controls for the skill's risk class ([AUTHORIZATION.md](AUTHORIZATION.md) "Risk classes"). A low-risk skill can be installed once structurally checked; a high-risk skill needs the `evaluated` evidence first, unless the owner approved supervised use (`supervised_install`) |
 
 Original skills normally go `drafted → structurally-checked → evaluated`. Upstream skills normally go `retrieved → inspected → adapted (if modified) → structurally-checked → evaluated`.
 

@@ -25,10 +25,10 @@ By function, first pass by the agent; the owner may move any skill.
 | Class | Count | Skills |
 |---|---|---|
 | high | 36 | every skill in the `legal` category (35), and `evidence-ingest-legal` |
-| moderate | 9 | `evidence-ingest` (user PDFs that may be confidential), `incident-response` (live production, outside communications), `promptfoo-evals` (paid model calls, data to providers), `mcp-builder` (servers acting on external services), `security-audit` (may run code and probes), `greenfield-migration` and `deprecation-and-migration` (move or remove real systems and data), `sql-pro` (queries and schema changes on real databases), `skill-library` (loads uninspected third-party instructions) |
-| low | 22 | all other skills: advice, planning, research, review, design, and engineering method skills |
+| moderate | 10 | `accessibility` (live audits and keyboard runs through authenticated, user-created state), `evidence-ingest` (user PDFs that may be confidential), `incident-response` (live production, outside communications), `promptfoo-evals` (paid model calls, data to providers), `mcp-builder` (servers acting on external services), `security-audit` (may run code and probes), `greenfield-migration` and `deprecation-and-migration` (move or remove real systems and data), `sql-pro` (queries and schema changes on real databases), `skill-library` (loads uninspected third-party instructions) |
+| low | 21 | all other skills: advice, planning, research, review, design, and engineering method skills. `engagement-handoff` stays low: it commits and pushes a working branch, which is Tier 1 baseline work |
 
-None of the 45 moderate and high skills is recorded as installed, so nothing fails today. The controls apply when one is proposed for installation. The two skills installed for supervised use under decision 0006 (`evidence-ingest`, `evidence-ingest-legal`) remain under that decision.
+None of the 46 moderate and high skills is recorded as installed, so nothing fails today. The controls apply when one is proposed for installation. The two skills installed for supervised use under decision 0006 (`evidence-ingest`, `evidence-ingest-legal`) remain under that decision.
 
 ## Alternatives considered
 
@@ -42,6 +42,10 @@ None of the 45 moderate and high skills is recorded as installed, so nothing fai
 - High-risk legal skills will each need a boundary section and evaluation before unsupervised installation; that work happens per skill, when the owner wants that skill installed.
 
 - The four documents loaded every session grew from 4,386 to 5,213 words (about 840 words, mostly the two class tables in AUTHORIZATION.md). The tables replace per-action approvals and blanket evaluation, so day-to-day work is lighter even though the text is longer.
+
+## Changes after review (PR #49, 2026-11-26)
+
+Codex review findings, applied: `accessibility` moved from low to moderate; the moderate definition says that pushing a working branch is baseline work; a supervised high-risk installation is recorded in the catalog as `supervised_install` naming its decision, and the validator then accepts it without evaluation evidence; the boundary test case must say "boundary" in its row, so an unrelated critical case no longer satisfies the check. Classification counts above are after these changes.
 
 ## Still open (owner)
 

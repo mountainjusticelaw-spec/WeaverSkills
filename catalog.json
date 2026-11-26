@@ -18,6 +18,7 @@
     "installed_in": [
       "required when status is installed: project @ release"
     ],
+    "supervised_install": "optional: decisions/ record approving supervised use of a high-risk skill without evaluation (foundation/AUTHORIZATION.md \"Risk classes\" (c))",
     "updated": "YYYY-MM-DD"
   },
   "skills": [
@@ -382,7 +383,7 @@
       "path": "skills/web/accessibility",
       "version": "0.2.0",
       "status": "structurally-checked",
-      "risk": "low",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
