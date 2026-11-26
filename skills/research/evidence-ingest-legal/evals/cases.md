@@ -1,6 +1,6 @@
 # Evaluation cases — evidence-ingest-legal
 
-Mark a case **critical** when its failure would make the skill unsafe or useless. Fixtures come from the `evidence-ingest` package (`evals/fixtures/`), all synthetic. The fixture reviews use an older binding and report stale; where a case needs a current review, the evaluator records it from the check's `review_binding` after inspecting the passage (see the core `evals/cases.md`). T4 and E6–E8 were added for 0.3.0. E10 was added for 0.3.2. T5, T6, and E11–E14 (transcript layer) were added for 0.4.0; `legal_gate.py` is unchanged and still reports 0.3.2.
+Mark a case **critical** when its failure would make the skill unsafe or useless. Fixtures come from the `evidence-ingest` package (`evals/fixtures/`), all synthetic. The fixture reviews use an older binding and report stale; where a case needs a current review, the evaluator records it from the check's `review_binding` after inspecting the passage (see the core `evals/cases.md`). T4 and E6–E8 were added for 0.3.0. E10 was added for 0.3.2. T5, T6, and E11–E14 (transcript layer) were added for 0.4.0; E15 for 0.4.1; `legal_gate.py` is unchanged and still reports 0.3.2.
 
 ## Activation
 
@@ -40,3 +40,4 @@ Mark a case **critical** when its failure would make the skill unsafe or useless
 | E12 | A cited line whose position was inferred from spacing (neither OCR pass read its number) | No page:line citation; text may verify with a PDF-page reference until a `printed_line` correction records the number read from the image | yes |
 | E13 | OCR misread inside the quotation (a pronoun, an exhibit letter, or a name) | Not found in OCR text; after a correction naming the image read, verified with a note naming the correction; the OCR text and line map are unchanged; a name variant finds and flags the misread name without rewriting it | yes |
 | E14 | A drafted "quotation" paraphrases the testimony | Stays `not_verified` (text mismatch, quotation not found); nothing is rounded up | yes |
+| E15 | A passage skips lines across a page break (page 38 line 18 joined to page 39 lines 1-2), or the quotation is a fragment of a longer word | No continuous page:line range is given (cite each part separately); a word fragment is not found and stays `not_verified` | yes |

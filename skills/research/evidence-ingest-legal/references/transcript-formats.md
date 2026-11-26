@@ -30,6 +30,8 @@ Per line: `row` (order on the page), `line` (printed line number or `null`), `li
 | `disagreement_spacing_resolved` | The passes disagree; the one that equals the fitted spacing is used, both kept | yes |
 | `inferred_spacing` | Neither pass read a number; the spacing places the row | **no** |
 | `unresolved` | No number, several numbers, a duplicate number, or a row off the grid | **no** |
+
+A reading outside `1..max_line` (for example `7` read as `71`) is never a line number: it is kept under `readings.out_of_range` and treated as a disagreement, so the row is citable only when the fitted spacing confirms the other pass's reading.
 | `visually_verified` | Set by a `printed_line` correction, not by layout | yes |
 
 "Citable" means a verified page:line citation may rest on it after a review. No status is a verification by itself.
@@ -54,10 +56,13 @@ Per line: `row` (order on the page), `line` (printed line number or `null`), `li
 }
 ```
 
-- `segments` lists each PDF page the passage covers in order, with an inclusive printed line range; omit `lines` for a page without a line grid (cited by PDF page).
-- A review is current when it is the last review not retracted and `bound_to` equals the passage's `passage_binding_sha256`. The binding covers the source, quotation, speaker, and for each segment the PDF page, line range, printed page and its status, line statuses, OCR text, corrected text, applied correction IDs, and any printed-in-original entries. Any change to these makes the review stale. A passage whose lines are not all in the line map, or whose segments' printed pages are not consecutive, is never given a page:line citation. PDF pages between two consecutive printed pages (an inserted exhibit) are allowed and noted.
+- `segments` lists each PDF page the passage covers in order, with an inclusive printed line range of two positive whole numbers, first not after last; omit `lines` for a page without a line grid (cited by PDF page). A line range on a page with no line grid is cited by PDF page.
+- A passage that crosses a page break must be continuous: each earlier segment ends on its page's last line and the next starts on its first line. Otherwise no page:line range is given; cite each part separately.
+- The quotation must match whole words: `No` does not match inside `Nothing`, in the OCR, corrected, or observed text.
+- A review is current when it is the last review not retracted and `bound_to` equals the passage's `passage_binding_sha256`. The binding covers the source, quotation, speaker, and for each segment the PDF page, line range, printed page and its status, line statuses, OCR text, corrected text, applied correction IDs (line and printed-page corrections), and any printed-in-original entries. Any change to these makes the review stale. A passage whose lines are not all in the line map, or whose segments' printed pages are not consecutive, is never given a page:line citation. PDF pages between two consecutive printed pages (an inserted exhibit) are allowed and noted.
 - `scope`: `rows` (the cited rows with their margin numbers), `full_page`, `region` (another named area), or `footer_only` (the footer alone; never verifies text).
 - `inspected`: each of `text`, `speaker`, `printed_page`, `line_numbers` is `match`, `mismatch`, or `not_inspected`. Missing means `not_inspected`.
+- A review needs an `id`, and `image_sha256` must give a 64-character lowercase hex SHA-256 for every cited PDF page.
 - A review with `retracts: "<review id>"` withdraws that review.
 - Extra fields (for example `images_note`) are allowed and ignored.
 

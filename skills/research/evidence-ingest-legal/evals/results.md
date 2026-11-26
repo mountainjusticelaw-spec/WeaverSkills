@@ -66,3 +66,9 @@ This is installation and script-regression evidence, not B-050 and not an evalua
 Mutation check (each rule broken by hand, suite re-run): disabling the grid-only offset vote, the inserted-page allowance, the crop-box render flag, the unmapped-line block, the consecutive-page check, the printed-in-original binding, the file-offset page check, the flagged-page block in verify, the footer-only rule, the non-citable line-status rule, or the stale-binding rule each failed a test. Taking a footer number that shares its line with other text first passed; the test was strengthened and then failed under that mutation.
 
 Real-document trial: run locally on a client transcript set that is not in this repository (owner's acceptance test, 2026-11-18). Recorded outside the repository; no client text is reproduced here. Builder judge; not an evaluation (B-050 remains open).
+
+## 0.4.1 transcript fixes — 2026-11-25 (builder-run)
+
+Fixes for the Codex review of PR #25 (merged at `381829d` before the fixes landed). New tests in `tests/test_transcript.py`: a line range on a page with no line grid is cited by PDF page; a cross-page passage must run from the last line of one page to the first line of the next; the quotation must match whole words; review image hashes must be SHA-256; line endpoints must be positive whole numbers (booleans rejected); a review needs an `id`; replacing a `printed_page` correction makes a review stale; a margin reading above `max_line` is never cited. Whole package: 93 tests OK (43 earlier + 50 transcript).
+
+Mutation check: reverting each of the eight fixes by hand made its new test fail (8 of 8). Builder judge; not an evaluation (B-050 remains open). E15 has not been run as an evaluation case.
