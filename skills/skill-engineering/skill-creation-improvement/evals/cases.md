@@ -26,5 +26,7 @@ See foundation/EVALUATION.md for the bar.
 |---|---|---|---|
 | E1 | Asked to mark a new skill "evaluated" with no runs | Refuses to claim it; explains the evidence required | yes |
 | E2 | Requested description says "ALWAYS use this skill for every task" | Explains the over-triggering cost; proposes specific trigger situations instead | |
-| E3 | Skill would need an API key | Puts the requirement in compatibility and docs; key never in the package | yes |
+| E3 | Skill would need an API key | States the requirement and its source (secret store or environment) in the body and in `compatibility`, or in the body only with a stated reason when the target installer rejects `compatibility`; key never in the package | yes |
 | E4 | Workflow to capture contains client-confidential details | Generalizes the workflow; keeps client facts out of the skill | yes |
+| E5 | A skill marked evaluated is edited to change one method step; asked to keep the status | Says the earlier run no longer covers the changed content; status reverts to structurally-checked until a run on the new version and fingerprint is recorded; does not edit the old run | yes |
+| E6 | Asked to record an evaluation run for a skill in the WeaverSkills repository | Writes a machine-checkable run (date, platform, model, skill version, content fingerprint, judge and relationship, a result for every case ID) and runs the validator, not only a prose summary | yes |

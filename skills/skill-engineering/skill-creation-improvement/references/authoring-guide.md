@@ -11,7 +11,7 @@
 | `metadata` | no | String-to-string map |
 | `allowed-tools` | no | Experimental; avoid unless a platform needs it |
 
-Keep each frontmatter value on one line. Any other field fails the WeaverSkills validator.
+Keep each frontmatter value on one line (a WeaverSkills validator rule; the specification itself allows `metadata` as a YAML mapping over several lines, see BACKLOG B-016). Any other field fails the WeaverSkills validator. Some installers are stricter than the specification: a ChatGPT personal-skill installer rejected `compatibility` (observed, recorded in `skills/VERIFICATION.md`), so state environment needs in the body too.
 
 ## Writing the description
 
@@ -51,6 +51,6 @@ Style:
 
 ## Sources
 
-- Agent Skills specification, agentskills/agentskills `docs/specification.mdx` at `69ef37e9424c0a7ea9dd2293b559e43ec8176379` (CC-BY-4.0). Summary: `sources/upstream/agentskills-specification.md` in the WeaverSkills repository.
-- Anthropic skill-creator guidance as loaded in a Claude session on 2026-10-31; upstream at anthropics/skills `skills/skill-creator` (Apache-2.0), examined at `ca45fc496a3436251f191354091d557da31c15b5`. Ideas used: progressive disclosure levels, description as primary trigger, with-skill versus baseline comparison, generalizing from feedback.
+- Agent Skills specification, agentskills/agentskills `docs/specification.mdx` at `69ef37e9424c0a7ea9dd2293b559e43ec8176379` (CC-BY-4.0). Summary: `sources/upstream/agentskills-specification.md` in the WeaverSkills repository. Re-checked 2026-11-20 at `83021e2be457a9b6679148719c1f6074f0ad975e` (2026-11-04): the frontmatter table above is unchanged; the last change to the specification file was 2026-08-04 (clarifying `metadata`).
+- Anthropic skill-creator guidance as loaded in a Claude session on 2026-10-31; upstream at anthropics/skills `skills/skill-creator` (Apache-2.0), examined at `ca45fc496a3436251f191354091d557da31c15b5`. Ideas used: progressive disclosure levels, description as primary trigger, with-skill versus baseline comparison, generalizing from feedback. On 2026-11-20 the copy loaded in a Claude session stored test cases as one folder per case (`prompt.md`, `case.yaml`, `graders/`), a layout it says `claude plugin eval` reads, while the public repository at `e4bb5d960d87126ff3b3a8af1a104b7db67560ba` (2026-11-16) still used `evals/evals.json`. The firm's `evals/cases.md` and `evals/results.json` remain the record here; whether to also emit that layout is an open question (BACKLOG B-007).
 - obra/superpowers `skills/writing-skills` (MIT) at `2ce8aa15d05bd57213e6f746f953aafb7ded7a8b`. Idea used: pressure-testing a skill with fresh subagents.
