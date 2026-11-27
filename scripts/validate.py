@@ -30,8 +30,8 @@ repository rules in foundation/FOUNDATION.md:
   6. Relative links in Markdown files, and @imports in CLAUDE.md, resolve
      (except inside the cold plugin library's verbatim copies; see LINK_CHECK_EXEMPT).
   7. No credential-shaped strings in files git would commit.
-  8. No two decision records share a number, and a record's heading carries the number of its
-     file (foundation/OPERATING.md section 4, "Numbering").
+  8. No two decision records share a number, and each record's first line is a heading that
+     starts with the number of its file (foundation/OPERATING.md section 4, "Numbering").
 
 Requires PyYAML (pip install -r scripts/requirements.txt).
 
@@ -625,12 +625,13 @@ def check_orphans(root: Path, catalogued: set[str], errors: list[str]) -> None:
 
 
 def check_decision_numbers(root: Path, errors: list[str]) -> None:
-    """Each decision record has a number of its own, and its heading carries the same number.
+    """Each decision record has a number of its own, and its first line is a heading with that number.
 
     Two branches can each take the next free number. foundation/OPERATING.md section 4 has the
     record merged second take the next one; this makes the collision an error instead of
-    something a reader has to notice. Files in decisions/ without a four-digit number
-    (the template, an index) are not records.
+    something a reader has to notice. A record whose heading lacks the number, or carries
+    another one, is what an unfinished renumbering leaves behind. Files in decisions/ without
+    a four-digit number (the template, an index) are not records.
     """
     folder = root / "decisions"
     if not folder.is_dir():
@@ -644,7 +645,10 @@ def check_decision_numbers(root: Path, errors: list[str]) -> None:
         by_number.setdefault(number, []).append(path.name)
         first_line = path.read_text(encoding="utf-8", errors="replace").split("\n", 1)[0]
         heading = DECISION_HEADING_NUMBER.match(first_line)
-        if heading and heading.group(1) != number:
+        if not heading:
+            errors.append(f"decisions/{path.name}: the first line must be a heading that starts with the "
+                          f"record's number, like \"# {number} — <title>\"")
+        elif heading.group(1) != number:
             errors.append(f"decisions/{path.name}: heading says {heading.group(1)}, file name says {number}")
     for number, names in sorted(by_number.items()):
         if len(names) > 1:
