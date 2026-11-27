@@ -15,3 +15,7 @@ Start with a manager-style adapter to OpenAI Agents SDK or another approved prov
 ## Required adapter capabilities
 
 Authenticated user/tenant and monotonic generation; tool discovery and exact schemas; scope validation and approval; isolated execution; bounded concurrency/time/token/cost; cancellation; strict output validation; event ledger and readback; secret-safe telemetry; independent evaluation. Fail closed when an adapter cannot implement a control required by the task. No unreviewed plugin or auto-update. No credentials in Markdown or source control.
+
+## Offline reference scripts
+
+The optional [offline reference kernel](../scripts/kernel.py) is a synthetic demonstration with open findings: not a pattern to copy, not a security control or sandbox, and never for private data.
