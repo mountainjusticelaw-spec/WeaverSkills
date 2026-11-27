@@ -634,7 +634,7 @@
       "name": "sql-pro",
       "category": "data",
       "path": "skills/data/sql-pro",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -664,18 +664,19 @@
         "skills/data/sql-pro/CHANGES.md"
       ],
       "limitations": [
-        "Several SQL accuracy problems found by reading (CTE materialization in PostgreSQL 12+, a window function in WHERE, PERCENTILE_CONT with OVER, a MySQL RANGE claim); verify generated SQL",
+        "PostgreSQL-first; MySQL window-frame syntax corrected from the manual but not run against a MySQL server",
         "Sub-100ms target is an upstream default; the user's target governs",
         "SQLite, MariaDB specifics, and cloud warehouses not covered",
+        "Upstream moved the package to plugin/skills/sql-pro; a re-pin must use the new path",
         "Upstream license copyright line names no holder"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-27"
     },
     {
       "name": "greenfield-migration",
       "category": "data",
       "path": "skills/data/greenfield-migration",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -706,9 +707,9 @@
       "limitations": [
         "Produces plans; production cutover and production data handling need owner approval",
         "README.md is repository documentation; its global install command is not used",
-        "Disposition list and runbook horizon drift slightly between files; reconcile in each plan"
+        "Runbook template's post-cutover table ends at T+14d while SKILL.md keeps the old system read-only 30-90 days; reconcile in each plan"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-27"
     },
     {
       "name": "two-axis-code-review",
@@ -756,7 +757,7 @@
       "name": "testing-strategy",
       "category": "engineering",
       "path": "skills/engineering/testing-strategy",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -767,7 +768,7 @@
         "license": "Apache-2.0",
         "path": "engineering/skills/testing-strategy",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -777,14 +778,14 @@
         "network": "none"
       },
       "evidence": [
-        "skills/engineering/testing-strategy/INSPECTION.md"
+        "skills/engineering/testing-strategy/INSPECTION.md",
+        "skills/engineering/testing-strategy/CHANGES.md"
       ],
       "limitations": [
-        "Thin generic checklist; replace with a firm-written skill if test strategy becomes regular work",
-        "Trigger phrase 'write tests for' overlaps test-driven-development",
+        "Thin generic checklist (about 350 words); replace with a firm-written skill if test strategy becomes regular work",
         "Upstream license has no copyright line; author per plugin.json is Anthropic"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-27"
     },
     {
       "name": "incident-response",
@@ -2332,7 +2333,9 @@
           "Research connectors for pulling statutes, rules and opinions in the session (for example Descrybe, Midpage, Tavily); without one, every authority stays a LEAD",
           "Official sources for final checks: legis.ga.gov, gasupreme.us, gaappeals.gov, georgiacourts.gov"
         ],
-        "skills": ["ga-research-standards"],
+        "skills": [
+          "ga-research-standards"
+        ],
         "credentials": [],
         "network": "none required; pulls authority only through research connectors the session already has"
       },
@@ -2505,7 +2508,9 @@
           "Research connector or primary-source access to retrieve full opinion and statute text (for example Descrybe, Midpage, Tavily); a connector's text is labelled via connector, not direct",
           "Statute-authority ledger rows for statute and rule version checks (consumer fields in references/ledger-interface.md)"
         ],
-        "skills": ["ga-research-standards"],
+        "skills": [
+          "ga-research-standards"
+        ],
         "credentials": [],
         "network": "none for the scripts; retrieval uses whatever research connectors the session has"
       },

@@ -94,12 +94,17 @@ SELECT
 FROM daily_orders;
 
 -- Find gaps in time series
-SELECT
-    event_date,
-    LAG(event_date) OVER (ORDER BY event_date) as prev_date,
-    event_date - LAG(event_date) OVER (ORDER BY event_date) as days_since_last
-FROM events
-WHERE event_date - LAG(event_date) OVER (ORDER BY event_date) > 7;
+-- (WeaverSkills correction: window functions are not allowed in WHERE,
+--  so compute LAG in a subquery and filter outside it)
+SELECT event_date, prev_date, days_since_last
+FROM (
+    SELECT
+        event_date,
+        LAG(event_date) OVER (ORDER BY event_date) as prev_date,
+        event_date - LAG(event_date) OVER (ORDER BY event_date) as days_since_last
+    FROM events
+) t
+WHERE days_since_last > 7;
 
 -- Session analysis with time gaps
 SELECT
@@ -203,14 +208,23 @@ FROM sales;
 
 ```sql
 -- Percentile calculations
+-- (WeaverSkills correction: PostgreSQL does not accept OVER on ordered-set
+--  aggregates such as PERCENTILE_CONT, so compute them once and join;
+--  SQL Server and Oracle do allow PERCENTILE_CONT(...) WITHIN GROUP (...) OVER (...))
 SELECT
-    employee_id,
-    salary,
-    PERCENT_RANK() OVER (ORDER BY salary) as pct_rank,
-    CUME_DIST() OVER (ORDER BY salary) as cumulative_dist,
-    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary) OVER () as median_salary,
-    PERCENTILE_DISC(0.9) WITHIN GROUP (ORDER BY salary) OVER () as p90_salary
-FROM employees;
+    e.employee_id,
+    e.salary,
+    PERCENT_RANK() OVER (ORDER BY e.salary) as pct_rank,
+    CUME_DIST() OVER (ORDER BY e.salary) as cumulative_dist,
+    p.median_salary,
+    p.p90_salary
+FROM employees e
+CROSS JOIN (
+    SELECT
+        PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary) as median_salary,
+        PERCENTILE_DISC(0.9) WITHIN GROUP (ORDER BY salary) as p90_salary
+    FROM employees
+) p;
 
 -- Cohort retention analysis
 WITH user_cohorts AS (

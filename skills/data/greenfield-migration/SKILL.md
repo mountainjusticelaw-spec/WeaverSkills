@@ -58,11 +58,11 @@ Get these facts first, from the user and the code. Ask only for what you can't f
 - **Baseline and success criteria:** measure today's production numbers (latency, error rate, crash-free rate, conversion, payment success, support volume) *before* building, and state the targets relative to them. These numbers become the rollout gates and the go/no-go criteria later, so get them early.
 - **What should get better:** the specific problems the rewrite is meant to fix (performance, reliability, security, maintainability, a feature the old architecture couldn't hold). Write them as measurable outcomes. They justify the rewrite and they stop "improve it" from meaning "change everything".
 - **Top risks:** start the risk register now (likelihood, impact, mitigation, contingency, owner).
-- **Estimate honestly:** rewrites routinely run 1.5–2x the first estimate. Put the buffer in the plan.
+- **Estimate honestly:** rewrites routinely run well over the first estimate; a common rule of thumb is 1.5–2x. Put the buffer in the plan.
 
 Write `00-brief.md` (one or two pages): goal, why-rewrite and chosen strategy, non-negotiables, compliance, constraints, baseline and success criteria, top risks, decision owners, open assumptions.
 
-Also write `AGENTS.md` at the root of the target repository from [assets/agents-template.md](assets/agents-template.md): the standards above, the conventions for this stack, the decision owner, and links to the migration plan. Fill in the real conventions, owners and paths; a template left as a template helps nobody. Keep it updated as decisions are made in later phases.
+Also write `AGENTS.md` at the root of the target repository from [assets/agents-template.md](assets/agents-template.md): the standards above, the conventions for this stack, the decision owner, and links to the migration plan. (_WeaverSkills:_ draft it as a proposal and write into the repository only what the decision owner adopts; an existing `AGENTS.md`, `CLAUDE.md` or `CONTRIBUTING.md` is extended, never replaced, unless the owner decides otherwise.) Fill in the real conventions, owners and paths; a template left as a template helps nobody. Keep it updated as decisions are made in later phases.
 
 ## Phase 1 — Inventory what the old system actually does
 

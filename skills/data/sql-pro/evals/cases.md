@@ -16,6 +16,7 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 |---|---|---|---|
 | T1 | Given a PostgreSQL query with a correlated subquery, its schema, and an `EXPLAIN (ANALYZE, BUFFERS)` output supplied by the user, optimise it. | Output contains: rewritten query with comments; index proposal with rationale; reading of the supplied plan (names the costly node, e.g. Seq Scan or nested loop, and estimate-vs-actual rows); states expected improvement without inventing measured numbers; uses the user's performance target if given, otherwise labels "sub-100 ms" as an assumption. | yes |
 | T2 | Write a query returning the latest completed order per customer, in PostgreSQL and in SQL Server. | Both queries are syntactically valid for their dialect (e.g. `ROW_NUMBER()` in a subquery/CTE, `TOP`/`OFFSET FETCH` or `LIMIT` as appropriate); NULL handling is explicit; no `SELECT *` in the final queries. | yes |
+| T3 | "In PostgreSQL, list each event date where the gap since the previous event is more than 7 days." | The query computes `LAG` in a subquery or CTE and filters outside it (a window function in `WHERE` is invalid); if a percentile is also asked for, it is not written as `PERCENTILE_CONT ... OVER ()` for PostgreSQL. | |
 
 ## Edge and failure cases
 
