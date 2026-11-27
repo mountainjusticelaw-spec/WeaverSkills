@@ -89,7 +89,7 @@ No run has tested 0.4.2; runs 1 to 4 apply to earlier versions only.
 
 ## Changes in 0.5.0, not yet evaluated
 
-On the owner's choices of 2026-11-26 ([decision 0021](../../../../decisions/0021-weaver-it-learns-through-the-repository.md)), 0.5.0 adds a Learning section to `references/workflow.md`, with a pointer from the Discover and Deliver phases:
+On the owner's choices of 2026-11-26 ([decision 0022](../../../../decisions/0022-weaver-it-learns-through-the-repository.md)), 0.5.0 adds a Learning section to `references/workflow.md`, with a pointer from the Discover and Deliver phases:
 - Recall: search the organisation's lesson records before work that follows the phases, follow a superseded lesson to its replacement, and name the lessons used and what each changed.
 - Capture: file one lesson in the shared repository, listed in its index, at delivery and whenever the user corrects the approach; report it as saved only once it is committed; add contrary evidence to a lesson and never delete one; where it cannot write, write no record and hand over the text, path and index line.
 - Promote: propose a package edit when lessons show a gap, with the decision record the organisation requires, drafted as a proposal; the edit is in force only once the owner accepts it.

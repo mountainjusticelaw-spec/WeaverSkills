@@ -3,7 +3,7 @@
 - **Date:** 2026-11-27
 - **Scope:** general (skills with a stated size budget)
 - **Status:** provisional (seen once; the sizes were measured, the load in a live session was not)
-- **Source:** engagement weaver-it, pull request 65 (Codex's review of commit `19462a7`) and [decision 0021](../../decisions/0021-weaver-it-learns-through-the-repository.md)
+- **Source:** engagement weaver-it, pull request 65 (Codex's review of commit `19462a7`) and [decision 0022](../../decisions/0022-weaver-it-learns-through-the-repository.md)
 
 ## What happened
 
@@ -31,4 +31,4 @@ When restating, compare the restatement with the source rule by rule before call
 
 ## Limits and contrary evidence
 
-This applies to packages that declare a size budget. Restating rules instead of loading the other skill means the two can drift, and the restatement can start out incomplete, as it did here; decision 0021 records that cost. A package's budget covers its own instructions and the skills it names, not the host repository's records: filing a lesson in this repository still reads the lesson template (789 bytes) and the index page, `knowledge/README.md` (about 3.6 KB).
+This applies to packages that declare a size budget. Restating rules instead of loading the other skill means the two can drift, and the restatement can start out incomplete, as it did here; decision 0022 records that cost. A package's budget covers its own instructions and the skills it names, not the host repository's records: filing a lesson in this repository still reads the lesson template (789 bytes) and the index page, `knowledge/README.md` (about 3.6 KB).
