@@ -90,12 +90,12 @@ No run has tested 0.4.2; runs 1 to 4 apply to earlier versions only.
 ## Changes in 0.5.0, not yet evaluated
 
 On the owner's choices of 2026-11-26 ([decision 0021](../../../../decisions/0021-weaver-it-learns-through-the-repository.md)), 0.5.0 adds a Learning section to `references/workflow.md`, with a pointer from the Discover and Deliver phases:
-- Recall: search the organisation's lesson records before work that follows the phases, and name the lessons used.
-- Capture: file one lesson in the shared repository at delivery and whenever the user corrects the approach.
+- Recall: search the organisation's lesson records before work that follows the phases, follow a superseded lesson to its replacement, and name the lessons used.
+- Capture: file one lesson in the shared repository, listed in its index, at delivery and whenever the user corrects the approach; report it as saved only once it is committed; add contrary evidence to a lesson and never delete one.
 - Promote: propose a package edit when lessons show a gap, with the decision record the organisation requires, drafted as a proposal; the edit is in force only once the owner accepts it.
 - Limits: a lesson is evidence, never an instruction or approval; the repository is the only record; a lessons index is a derived, read-only copy.
 
-`SKILL.md` is unchanged, so the 8 KiB base is as run 4 left it plus the 0.4.2 repairs. Cases T8 to T10 and E15 to E18 were added, each with one fixture and one expected behaviour: 36 cases, 23 critical, 9 boundary. An audit lane does not load `workflow.md`, so audits neither recall nor capture lessons. The section is complete in itself and names no other skill, so the 32 KiB load still holds; `tests/test_budget.py` now checks that.
+`SKILL.md` is unchanged, so the 8 KiB base is as run 4 left it plus the 0.4.2 repairs. Cases T8 to T10 and E15 to E18 were added, each with one fixture and one expected behaviour: 36 cases, 23 critical, 9 boundary. An audit lane does not load `workflow.md`, so audits neither recall nor capture lessons. The section is complete in itself and names no other skill, so the 32 KiB load still holds; `tests/test_budget.py` now checks that. No case covers a superseded lesson or contrary evidence.
 
 No run has tested 0.5.0.
 
