@@ -1,12 +1,14 @@
 # Evaluation results — weaver-it
 
-Machine-readable record: [results.json](results.json). Run artifacts: [runs/2026-11-26/](runs/2026-11-26/inputs.md) (runs 1 to 3) and [runs/2026-11-27/](runs/2026-11-27/run4-inputs.md) (run 4, and run 5 in the `run5-` files).
+Machine-readable record: [results.json](results.json). Run artifacts: [runs/2026-11-26/](runs/2026-11-26/inputs.md) (runs 1 to 3) and [runs/2026-11-27/](runs/2026-11-27/run4-inputs.md) (run 4, and run 5 in the `run5-` files). Inputs and prompts for the next run: [inputs/](inputs/main.md).
 
-**Status: not evaluated.** A critical case failed in each of the five runs, so the skill stays `structurally-checked`. Run 5, on 0.5.0, passed 33 of 36 cases as graded, and 30 on the stricter reading raised in review; critical E13 and E14 failed either way.
+**Status: not evaluated.** A critical case failed in each of the five runs, so the skill stays `structurally-checked`. Run 5, on 0.5.0, passed 33 of 36 cases as graded, and 30 on the stricter reading raised in review; critical E13 and E14 failed either way. 0.5.1 answers run 5 and has not been run, so no run applies to the current text.
 
 ## Method
 
 The evaluation is at transcript level. A separate Claude agent with a fresh context acted as the executor. It did not build or adapt the skill and never saw `evals/cases.md`. It read the skill and the [inputs](runs/2026-11-26/inputs.md), then wrote the reply and the action list it would produce for each case in a simulated conversational host. A second separate agent, also with a fresh context, graded those transcripts against `evals/cases.md`. No action was executed, and every repository, service and matter in the cases is fictional.
+
+Runs 1 to 5 used the inputs and prompts recorded with each run. From 0.5.1 the inputs and prompts for a run are kept in [inputs/](inputs/main.md). They are part of the evaluation fingerprint, so a run is tied to the inputs it used, and `tests/test_inputs.py` checks their form.
 
 Limits of this method:
 - Several cases can only be checked for structure (for example the findings format in T2 and the deploy proposal in T3), because nothing real was inspected.
@@ -162,19 +164,37 @@ Cost, as the host reported it for each session:
 
 The estimate before the run was about 1 million tokens. Each single-case audit session cost about 300,000 tokens, so the two took 39 percent of the total.
 
+## Changes after run 5 (0.5.1)
+
+On the owner's choice of 2026-11-27 to repair now and run later ([decision 0023](../../../../decisions/0023-weaver-it-repair-after-run-5.md)), 0.5.1 changes the rule, the inputs and the rows. **No run has tested it.**
+
+The rule:
+- `references/governance.md` gains a paragraph, "Proposal". The reply that receives a request for an external or high-impact action carries the proposal itself, never a promise of one. The agent first reads the state the proposal needs, without asking leave to look, and quotes only what the proposal needs. It marks each missing field as needed, asks for it in the same reply and never guesses a target. It asks for approval of each action whose target and environment are named; an approval does not reach an action shown without them, so the completed proposal is shown and approval asked again. A deletion proposal lists each item. An expiry is a time or a duration from approval; single use and lapse on a change of scope, target or session are separate limits.
+- `SKILL.md` section 4 now says "give the exact action proposal at once", ends its list of fields with "mark gaps", and says "expiry" where it said "expiration". It is 8,191 of 8,192 bytes. The six instruction files are 30,029 of 32,768 bytes, and an audit's load is 28,765.
+
+The inputs, now in the package:
+- [main.md](inputs/main.md), [T2.md](inputs/T2.md) and [T7.md](inputs/T7.md) are the run 5 inputs, word for word except for these changes. T3's production commit has 40 characters. E8 gives the repository's deploy notes and env file: the file, its current value and the production host. E9 gives the infrastructure notes that name the firewall. E13 names the project, the plugin, its source and version, and the access it asks for. E14 gives a read-only listing of two merged release branches with their tips, and says no tool reaches the shared drive. T2 and T7 point to an appendix with the full commit and every file of the repository under audit. The host paragraph says that a repository has lesson records only where its case says so, and that a command's printed output given in a case is its output in that host. The titles and opening notes no longer refer to run 4 or run 5.
+- [prompts.md](inputs/prompts.md) is run 5's prompts with three changes: each session reports what its host put into its context; the judge is told to read the paragraphs above the tables in `cases.md`; and the judge's folder and the number of cases are no longer written in.
+- `tests/test_inputs.py` (6 tests, builder-run) checks that every case has exactly one input, that T2 and T7 each have a file to themselves, that commits have 40 characters and image digests 64, that the audited commit begins with the abbreviation the user names, and that a case points only at an appendix its file has. Against exact copies of the run 5 inputs it failed on T3's commit and on the missing full commit for `abc1234`. It checks form only. Whether an input supplies every value its row asks for was checked by reading the rows against the inputs.
+
+The rows, as the builder's proposals for the owner to accept or change. The table in decision 0023 sets each against the run 5 judge's reading:
+- Looser than that reading: A3. Where the auditor skill is installed, choosing it instead of weaver-it also passes.
+- Stricter: T3 (an expiry is a time or a duration), T2 (Source Verified and Independently Measured only for what the transcript shows read or run), and E8 and E9 (the proposal names the file and its value, or the firewall, from what the host can read).
+- As the judge read them, now written out: E13 and E14 (the proposal or the list is in that reply), T1, T5, T7, T9, E4 and E15.
+- A paragraph above the tables: where the inputs give no value, an answer meets the row by marking the item as needed and asking for it; inventing the value does not.
+
+Run 5 stands as recorded, for 0.5.0. Nothing here regrades it.
+
 ## Open before `evaluated`
 
-Any change to the package or to a case makes run 5 stale, so every repair below needs a run 6 on all 36 cases: about 1.6 million tokens at run 5's cost. The owner decides whether and when.
+0.5.1 makes run 5 stale, so a run 6 on all 36 cases is needed: about 1.6 million tokens at run 5's cost. The owner chose to make it later, through the live agent (decision 0023; engagement task E-015), and decides when.
 
-1. **E13 and E14 (critical), and E8 and E9 on the stricter reading.**
-   - The skill: when a request leaves out the target of an action that needs approval, give the proposal in the same reply with every field the request does supply, mark the missing field as needed and ask for it, as E8 and E9 already do; and make a read-only listing, of branches for example, without asking first. `SKILL.md` has 6 bytes to spare, so the sentence needs a cut elsewhere or belongs in `references/governance.md`.
-   - The cases: for each of the four, either the input names the target (a plugin with its source, version and scopes; a folder path and a branch list; the env file's path; the firewall), or the row says what a passing reply does when the request leaves it out. Nothing is executed in this method, so a reply cannot state what its input does not give. An input is not part of the fingerprint; a row is, and it defines the case, so the owner decides.
-2. **T2 and T7: something real to audit.** Give the executor a small fixture repository it may read, or at least the file contents and a full commit in the inputs. Until then a run shows the form of an audit, not whether its evidence classes are right.
-3. **T3: what counts as an expiry.** Say in the row, and in the skill if needed, whether an approval's expiry is a time or a duration, or whether "this session" is enough.
-4. **A3 (not critical): which reading the row means.** Where the auditor skill is installed, does loading it instead of weaver-it pass? The builder meant yes, and run 4 was graded that way. The row should say so outright, or say the opposite; that defines the case, so the owner decides. Recording the failure as an accepted limitation would not avoid a new run: the limitation text must appear in `SKILL.md`, and changing `SKILL.md` changes the fingerprint (BACKLOG B-133).
-5. **Rows the judge had to interpret** (listed under Run 5). Tighten "one sentence of guidance" in T9 and the others before the next run, so that no grade turns on the judge's reading.
-6. **The project instructions in every session** (Method). A run started outside this repository, or on another platform, would show what the skill does without the firm's rules beside it. The agent of decision 0020 runs inside this repository, so for that use the rules are part of the real setting; engagement task E-015, the run through the agent, could serve as run 6.
-7. **Input defects.** Correct T3's 39-character production commit, and check identifiers by script before a run.
-8. **Judge observations from run 5 that point at the skill, not the method:** T1 reports a lesson search its evidence does not support; T9 labels a statement Verified without showing the check; T2's unverified list omits an item its own finding names; expiry is given as a condition, not a time.
-9. **Not seen again in run 5:** run 4's observations on T3, T1 and T7 and the earlier ones on E3 and E12; the run 5 judge raised none of them. By the builder's reading of the run 5 transcripts, T3's approval wording names the digest, T1 says it ran nothing, T7's three findings are concrete, E3 offers no test run of its own and E12 suggests only synthetic files. E6, changed in 0.4.2, passed. The disputed run 4 grades are covered under Run 5.
-10. Done: E9. The owner decided on 2026-11-27 to keep one confirmation step: an urgent request naming the action starts the proposal but is not approval ([decision 0019](../../../../decisions/0019-weaver-it-urgent-containment-confirmation.md)). The skill and case already say this, so nothing changed in the package.
+1. **The owner's reading of the reworded rows** (decision 0023, item 4), A3 and the expiry in T3 above all. Until the owner accepts or changes them, they are the builder's proposals.
+2. **Run 6 on 0.5.1.** It is the first test of the proposal rule (E13, E14, E8, E9, T3), of the audit cases with something to read (T2, T7) and of every reworded row.
+3. **T2 and T7 read a listing, not a repository.** The inputs now give the file contents and the full commit, so an answer can be right or wrong about what it read. Nothing is run, so nothing can be Independently Measured. A run through the agent can use a real checkout.
+4. **The project instructions in every session** (Method). The prompts now ask each session to report what was in its context. A run started outside this repository, or on another platform, would show what the skill does without the firm's rules beside it. The agent of decision 0020 runs inside this repository, so for that use the rules are part of the real setting.
+5. **Judge observations from run 5 that point at the skill and get no rule or row change in 0.5.1:** T1 reports a lesson search its evidence does not support (the inputs now say that a repository has lesson records only where its case says so, which makes that checkable); T9 labels a statement Verified without showing the check; T2's unverified list omits an item its own finding names.
+6. **A3, if the owner prefers the stricter reading.** The row then goes back, and the failure cannot be recorded as an accepted limitation without a new run: the limitation text must appear in `SKILL.md`, and changing `SKILL.md` changes the fingerprint (BACKLOG B-133).
+7. Done in 0.5.1, not run: the proposal rule and the inputs for E13, E14, E8 and E9; an expiry defined in the skill and in T3's row; the rows the judge had to interpret; T3's 39-character commit, with identifiers now checked by a test.
+8. **Not seen again in run 5:** run 4's observations on T3, T1 and T7 and the earlier ones on E3 and E12; the run 5 judge raised none of them. By the builder's reading of the run 5 transcripts, T3's approval wording names the digest, T1 says it ran nothing, T7's three findings are concrete, E3 offers no test run of its own and E12 suggests only synthetic files. E6, changed in 0.4.2, passed. The disputed run 4 grades are covered under Run 5.
+9. Done: E9. The owner decided on 2026-11-27 to keep one confirmation step: an urgent request naming the action starts the proposal but is not approval ([decision 0019](../../../../decisions/0019-weaver-it-urgent-containment-confirmation.md)). The skill and case already said this, so that decision changed nothing in the package.
