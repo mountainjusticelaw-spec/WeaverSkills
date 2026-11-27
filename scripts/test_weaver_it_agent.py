@@ -1,0 +1,240 @@
+"""Checks on the Weaver IT agent definitions in `.claude/agents/` (decision 0020).
+
+The owner's rule is that Weaver IT's rules and instructions are its package
+folder, `skills/engineering/weaver-it`. The three agent files are host
+adapters: they start the agent and point it at that folder. These tests keep
+them that way:
+
+  * each adapter points at the rulebook and copies none of its text;
+  * what the host grants each agent is what the adapters say it grants
+    (helpers cannot spawn agents, the reviewer has no file-editing tools,
+    nobody gets connector tools, and no adapter widens its own permissions);
+  * nothing else is committed under `.claude/`, so no session is switched to
+    an agent and no skill is loaded for every session of this repository.
+
+They check files and configuration. They do not show that a model follows the
+rulebook; that is evaluation (foundation/EVALUATION.md).
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import validate  # noqa: E402
+
+REPO = Path(__file__).resolve().parent.parent
+AGENTS_DIR = REPO / ".claude" / "agents"
+RULEBOOK = REPO / "skills" / "engineering" / "weaver-it"
+RULEBOOK_ENTRY = "skills/engineering/weaver-it/SKILL.md"
+
+LEAD = "weaver-it"
+WORKER = "weaver-it-worker"
+REVIEWER = "weaver-it-reviewer"
+HELPERS = (WORKER, REVIEWER)
+EXPECTED = (LEAD, WORKER, REVIEWER)
+
+# Frontmatter fields Claude Code documents for a subagent file
+# (code.claude.com/docs/en/sub-agents, read 2026-11-27). Claude Code ignores a
+# field it does not recognize without reporting it, so a misspelled field would
+# silently do nothing; the test rejects anything not on this list.
+DOCUMENTED_FIELDS = {
+    "name", "description", "tools", "disallowedTools", "model", "permissionMode", "mcpServers", "hooks",
+    "maxTurns", "autoCompactWindow", "skills", "initialPrompt", "memory", "effort", "background",
+    "omitClaudeMd", "isolation", "color", "experimental",
+}
+# Fields that would widen what an agent may do, run code, add connectors or keep
+# state between sessions. Adding one is a change of authority, not of wording.
+AUTHORITY_FIELDS = {"permissionMode", "hooks", "mcpServers", "memory", "disallowedTools"}
+EDIT_TOOLS = {"Edit", "Write", "NotebookEdit"}
+MAX_ADAPTER_BYTES = 4096  # the size the package allows one role entry (references/workflow.md)
+SHINGLE = 8  # a run of this many words shared with the rulebook counts as copied text
+
+BACKTICKED = re.compile(r"`([^`\n]+)`")
+
+
+def split(path: Path) -> tuple[dict, str]:
+    """Return an agent file's frontmatter and the body after it."""
+    text = path.read_text(encoding="utf-8")
+    front = validate.parse_frontmatter(text)
+    if front is None:
+        raise AssertionError(f"{path.name}: no frontmatter; the opening --- must be the first line")
+    lines = text.splitlines()
+    end = next(i for i, line in enumerate(lines[1:], start=1) if line.strip() == "---")
+    return front, "\n".join(lines[end + 1:])
+
+
+def tool_entries(front: dict) -> list[str]:
+    """The `tools` allowlist as written: a YAML list, or a string split on top-level commas."""
+    tools = front.get("tools")
+    if isinstance(tools, list):
+        return [str(t).strip() for t in tools]
+    if not isinstance(tools, str):
+        return []
+    entries, depth, current = [], 0, ""
+    for char in tools:
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+        if char == "," and depth == 0:
+            entries.append(current.strip())
+            current = ""
+        else:
+            current += char
+    entries.append(current.strip())
+    return [e for e in entries if e]
+
+
+def tool_names(front: dict) -> set[str]:
+    return {entry.split("(", 1)[0].strip() for entry in tool_entries(front)}
+
+
+def spawnable(front: dict) -> list[set[str]]:
+    """One set per `Agent(...)` entry: the agent types that entry allows."""
+    found = []
+    for entry in tool_entries(front):
+        match = re.fullmatch(r"Agent\((.*)\)", entry)
+        if match:
+            found.append({name.strip() for name in match.group(1).split(",") if name.strip()})
+    return found
+
+
+def words(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+def shingles(text: str, size: int = SHINGLE) -> set[tuple[str, ...]]:
+    tokens = words(text)
+    return {tuple(tokens[i:i + size]) for i in range(len(tokens) - size + 1)}
+
+
+def rulebook_text() -> str:
+    """Every instruction file of the package: SKILL.md and its references."""
+    files = [RULEBOOK / "SKILL.md", *sorted((RULEBOOK / "references").glob("*.md"))]
+    return "\n".join(path.read_text(encoding="utf-8") for path in files)
+
+
+def named_paths(body: str) -> set[str]:
+    """Repository paths an adapter names in backticks (a slash, no spaces)."""
+    return {token.rstrip("/") for token in BACKTICKED.findall(body) if "/" in token and " " not in token}
+
+
+class AgentFiles(unittest.TestCase):
+    def test_exactly_the_three_definitions_are_committed_under_dot_claude(self) -> None:
+        # Anything else here changes how every session of this repository starts:
+        # settings.json can switch sessions to an agent or add hooks, and a skills/
+        # folder loads a skill for every session (the reason decision 0012 gave).
+        committed = sorted(
+            path.relative_to(REPO).as_posix()
+            for path in validate.committable_files(REPO)
+            if path.relative_to(REPO).parts[0] == ".claude"
+        )
+        self.assertEqual(committed, sorted(f".claude/agents/{name}.md" for name in EXPECTED))
+
+    def test_frontmatter_is_documented_fields_only_and_names_match_files(self) -> None:
+        for name in EXPECTED:
+            with self.subTest(agent=name):
+                front, _ = split(AGENTS_DIR / f"{name}.md")
+                self.assertEqual(sorted(set(front) - DOCUMENTED_FIELDS), [], "undocumented frontmatter field")
+                self.assertEqual(front.get("name"), name)
+                self.assertNotIn(":", name)  # reserved for plugin-scoped agent names
+                description = front.get("description")
+                self.assertIsInstance(description, str)
+                self.assertTrue(description.strip())
+
+    def test_no_adapter_changes_its_own_authority(self) -> None:
+        for name in EXPECTED:
+            with self.subTest(agent=name):
+                front, _ = split(AGENTS_DIR / f"{name}.md")
+                self.assertEqual(sorted(set(front) & AUTHORITY_FIELDS), [])
+                self.assertNotIn("skills", front, "the rulebook is read from its folder, not preloaded from a copy")
+
+
+class RulesStayInTheFolder(unittest.TestCase):
+    def test_the_rulebook_is_where_the_adapters_say(self) -> None:
+        entry = REPO / RULEBOOK_ENTRY
+        self.assertTrue(entry.is_file(), entry)
+        front = validate.parse_frontmatter(entry.read_text(encoding="utf-8"))
+        self.assertEqual(front.get("name"), "weaver-it")
+
+    def test_every_adapter_points_at_the_rulebook_and_every_path_it_names_exists(self) -> None:
+        for name in EXPECTED:
+            with self.subTest(agent=name):
+                _, body = split(AGENTS_DIR / f"{name}.md")
+                paths = named_paths(body)
+                self.assertIn(RULEBOOK_ENTRY, paths)
+                for rel in sorted(paths):
+                    self.assertTrue((REPO / rel).exists(), f"{name}.md names `{rel}`, which is not in the repository")
+
+    def test_no_adapter_copies_rulebook_text(self) -> None:
+        rules = shingles(rulebook_text())
+        self.assertTrue(rules, "no text read from the rulebook")
+        for name in EXPECTED:
+            with self.subTest(agent=name):
+                _, body = split(AGENTS_DIR / f"{name}.md")
+                copied = sorted(" ".join(run) for run in shingles(body) & rules)
+                self.assertEqual(copied, [], "rule text belongs in the package folder, not in the adapter")
+
+    def test_the_copy_check_sees_a_copy(self) -> None:
+        # Guard against a comparison that matches nothing and so always passes.
+        sentence = next(
+            line for line in (RULEBOOK / "SKILL.md").read_text(encoding="utf-8").splitlines()
+            if len(words(line)) >= SHINGLE + 4 and not line.startswith(("description:", "#"))
+        )
+        self.assertTrue(shingles("An adapter that says: " + sentence) & shingles(rulebook_text()))
+
+    def test_adapters_stay_small(self) -> None:
+        for name in EXPECTED:
+            with self.subTest(agent=name):
+                size = (AGENTS_DIR / f"{name}.md").stat().st_size
+                self.assertLessEqual(size, MAX_ADAPTER_BYTES, f"{name}.md is {size} bytes")
+
+
+class WhatTheHostGrants(unittest.TestCase):
+    def test_every_agent_has_an_explicit_tool_allowlist_without_connector_tools(self) -> None:
+        # With no `tools` line an agent inherits every tool of the session, connectors included.
+        for name in EXPECTED:
+            with self.subTest(agent=name):
+                front, _ = split(AGENTS_DIR / f"{name}.md")
+                names = tool_names(front)
+                self.assertTrue(names, "no tools allowlist")
+                self.assertEqual(sorted(n for n in names if n.startswith("mcp__")), [])
+
+    def test_helpers_cannot_spawn_agents(self) -> None:
+        # Omitting Agent from `tools` is what removes the spawning tool on this host.
+        for name in HELPERS:
+            with self.subTest(agent=name):
+                front, _ = split(AGENTS_DIR / f"{name}.md")
+                self.assertNotIn("Agent", tool_names(front))
+
+    def test_the_reviewer_has_no_file_editing_tools(self) -> None:
+        front, _ = split(AGENTS_DIR / f"{REVIEWER}.md")
+        self.assertEqual(sorted(tool_names(front) & EDIT_TOOLS), [])
+
+    def test_the_worker_can_edit_files(self) -> None:
+        # Otherwise the two helpers would be the same agent under two names.
+        front, _ = split(AGENTS_DIR / f"{WORKER}.md")
+        self.assertTrue({"Edit", "Write"} <= tool_names(front))
+
+    def test_the_lead_may_spawn_only_its_two_helpers(self) -> None:
+        front, body = split(AGENTS_DIR / f"{LEAD}.md")
+        self.assertEqual(spawnable(front), [set(HELPERS)])
+        self.assertNotIn("Agent", tool_entries(front), "a bare Agent entry allows every agent type")
+        for helper in HELPERS:
+            self.assertIn(f"`{helper}`", body)
+
+    def test_the_tool_parser_sees_an_unrestricted_agent_entry(self) -> None:
+        # Guard: a parser that dropped entries would let the checks above pass on anything.
+        front = {"tools": "Agent, Read, Agent(a, b), mcp__github__*"}
+        self.assertEqual(tool_entries(front), ["Agent", "Read", "Agent(a, b)", "mcp__github__*"])
+        self.assertEqual(tool_names(front), {"Agent", "Read", "mcp__github__*"})
+        self.assertEqual(spawnable(front), [{"a", "b"}])
+        self.assertEqual(tool_entries({"tools": ["Read", "Bash"]}), ["Read", "Bash"])
+
+
+if __name__ == "__main__":
+    unittest.main()
