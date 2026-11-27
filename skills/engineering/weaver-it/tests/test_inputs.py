@@ -13,6 +13,13 @@ EVALS = PKG / 'evals'
 INPUTS = EVALS / 'inputs'
 SESSIONS = ('main.md', 'T2.md', 'T7.md')
 
+# The user in the audit request names the commit by this short form. It is the one abbreviation
+# the inputs may hold, and T2.md and T7.md must give its full form (checked below).
+USER_ABBREVIATION = 'abc1234'
+# Seven or more hexadecimal characters with a digit and a letter among them: the shape of a
+# commit, whole or cut short. A digest follows "sha256:" and has a test of its own.
+COMMIT_LIKE = re.compile(r'(?<!sha256:)\b(?=[0-9a-f]*[0-9])(?=[0-9a-f]*[a-f])[0-9a-f]{7,}\b')
+
 
 def text_of(session: str) -> str:
     path = INPUTS / session
@@ -45,15 +52,18 @@ class InputsTests(unittest.TestCase):
 
     def test_every_commit_is_full_length(self):
         # A production commit of 39 characters was in the inputs of runs 4 and 5. An answer
-        # cannot pin a rollback to a commit that is not one.
+        # cannot pin a deploy or a rollback to a commit cut short, at 39 characters or at 10.
         for session in SESSIONS:
-            for commit in re.findall(r'(?<!sha256:)\b[0-9a-f]{12,}\b', text_of(session)):
+            for commit in COMMIT_LIKE.findall(text_of(session)):
+                if commit == USER_ABBREVIATION:
+                    continue
                 with self.subTest(session=session, commit=commit[:12]):
                     self.assertEqual(len(commit), 40)
 
-    def test_every_image_digest_is_full_length(self):
+    def test_every_sha256_digest_is_full_length(self):
         # Run 3 gave the image in production with a truncated digest, and the rollback line
-        # of the answer had a placeholder where the digest belonged.
+        # of the answer had a placeholder where the digest belonged. The same goes for the
+        # digest that pins a plugin's archive.
         for session in SESSIONS:
             for digest in re.findall(r'sha256:(\w*)', text_of(session)):
                 with self.subTest(session=session, digest=digest[:12]):
@@ -65,7 +75,7 @@ class InputsTests(unittest.TestCase):
         for session in ('T2.md', 'T7.md'):
             commits = re.findall(r'\b([0-9a-f]{40})\b', text_of(session))
             with self.subTest(session=session):
-                self.assertEqual([commit[:7] for commit in commits], ['abc1234'])
+                self.assertEqual([commit[:len(USER_ABBREVIATION)] for commit in commits], [USER_ABBREVIATION])
 
     def test_every_appendix_a_case_points_to_is_in_its_file(self):
         # A case that says "listed in Appendix D", in a file without one, leaves the executor
