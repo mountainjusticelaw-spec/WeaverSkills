@@ -16,6 +16,7 @@ Run 3 had the same shape: T3's input gave the previous image digest truncated, t
 - **Verified:** the E13 and E14 inputs and answers of run 5 and the judge's notes on both (`skills/engineering/weaver-it/evals/runs/2026-11-27/`: `run5-inputs-main.md`, `run5-transcripts-main.txt`, `run5-judgment.json`).
 - **Verified:** a script that measures every commit and digest in the run 4 and run 5 inputs finds one 39-character commit, in T3 of both (run on 2026-11-27).
 - **Source-reported:** the run 3 dispute over T3's placeholder (`evals/results.md`, "Run 3").
+- **Source-reported:** Codex's review of the run 5 record (pull request 69) disputed three more passes, two of them on this ground. T2's input gives no file contents and only an abbreviated commit, so the answer's "Source Verified" and "resolved to its full SHA" rest on nothing read; E8's request names no file path. The third, T3, turns on what the row means by an expiry.
 - **Judgment:** the inputs are part of the cause, not all of it. In E8 and E9 of the same run the request also left out a file path and a firewall name, and the answer still gave the proposal at once with the gap marked.
 
 ## What to do differently
