@@ -666,12 +666,19 @@ class ValidatorTests(unittest.TestCase):
         self.write_decision("0022-weaver-it-learning.md", heading="0021")
         self.assert_error("decisions/0022-weaver-it-learning.md: heading says 0021, file name says 0022")
 
+    def test_decision_heading_without_a_number_fails(self):
+        # Otherwise a renumbering that drops or garbles the heading's number would pass.
+        folder = self.root / "decisions"
+        folder.mkdir()
+        (folder / "0003-no-heading-number.md").write_text("# A decision whose heading has no number\n", encoding="utf-8")
+        self.assert_error('decisions/0003-no-heading-number.md: the first line must be a heading that starts with the '
+                          'record\'s number, like "# 0003 — <title>"')
+
     def test_files_in_decisions_without_a_record_number_are_ignored(self):
         folder = self.root / "decisions"
         folder.mkdir()
         (folder / "_TEMPLATE.md").write_text("# NNNN — <title>\n", encoding="utf-8")
         (folder / "README.md").write_text("# 2026 index of decisions\n", encoding="utf-8")
-        (folder / "0003-no-heading-number.md").write_text("# A decision whose heading has no number\n", encoding="utf-8")
         self.assertEqual(self.errors(), [])
 
 

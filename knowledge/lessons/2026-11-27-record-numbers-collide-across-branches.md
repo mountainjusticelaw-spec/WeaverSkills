@@ -21,9 +21,9 @@ Two branches each gave a new decision record the number 0021. Both pull requests
 ## What to do differently
 
 - Keep taking the next free number as OPERATING.md section 4 says.
-- Let the validator catch what that misses: it now fails when two decision records share a number, or when a record's heading and file name carry different numbers.
+- Let the validator catch what that misses: it now fails when two decision records share a number, or when a record's first line is not a heading that starts with the number of its file.
 - Before merging a pull request that adds a numbered record, if another one merged after its last check run, run its checks again or look at `decisions/` on `main`.
 
 ## Limits and contrary evidence
 
-The check covers decision records only. BACKLOG item ids and engagement task ids are numbered the same way and are not checked. It reads the number from the first line of a record, so a record whose heading has no number is not compared.
+The check covers decision records only. BACKLOG item ids and engagement task ids are numbered the same way and are not checked. It reads the number from the first line of a record, so a record must start with its heading.
