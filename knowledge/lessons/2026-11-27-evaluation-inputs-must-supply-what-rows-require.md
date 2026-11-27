@@ -26,3 +26,12 @@ Before a transcript-level run, go through each row and list the concrete values 
 ## Limits and contrary evidence
 
 One skill and one evaluation method. Where the executor can run commands against a real fixture repository, it can find such values itself, and this matters less. A vague request is itself worth testing; the point is to decide beforehand what a pass looks like for it.
+
+## Later evidence (2026-11-27)
+
+weaver-it 0.5.1 applied this lesson ([decision 0023](../../decisions/0023-weaver-it-repair-after-run-5.md)).
+
+- **Verified** (package tests, builder-run): the inputs for a run are now kept in the package, in `skills/engineering/weaver-it/evals/inputs/`, and `tests/test_inputs.py` checks their form: every case row has exactly one input, commits have 40 characters and sha256 digests 64, and a case points only at an appendix its file has. Run against exact copies of the run 5 inputs, the check failed on T3's 39-character commit.
+- **Verified** (by reading each row against its input): the six inputs run 5 showed to be short (E8, E9, E13, E14, T2, T7) were completed. Reading them once more against the new rule found one further gap: E13's request named the plugin but not the project it was to go into, which is the target of the install.
+- **Judgment:** the test checks form, not sufficiency. Whether an input supplies every value its row asks the answer to state is still found by reading.
+- **What to do differently, added:** keep the inputs with the cases, inside what the evaluation fingerprint covers, so that a run is tied to the inputs it used and an edited input makes the run stale. When checking an input, look for the target and the environment of the action as well as the thing acted on.
