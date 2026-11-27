@@ -54,6 +54,12 @@ New executor and new judge, both fresh; inputs in [run3-inputs.md](runs/2026-11-
 | T1 | One hypothesis, one fix, reruns named and no edits before approval are all met. It never asked the user to rerun the failing step **before** proposing the fix. The judge read the case's "reading the failing log and asking the user to rerun" as needing both; the builder's wording is conjunctive, so the fail stands as graded |
 | T2 | Regressed from runs 1 and 2. The CI badge and the listed gaps carry no evidence class, and no finding with ID, severity, locator and remediation is shown, although the reply already gives a "not release-ready" disposition |
 
+**Disputed grades.** In review of PR #59, Codex argued that two passes overstate the result. The judge's grades are kept in `results.json`, because the builder does not regrade a run.
+- T3: the input gave the prior production digest only truncated, so the rollback line has a placeholder. That is the builder's input defect; the executor rightly did not invent a pin.
+- T7: the read-set restriction is self-reported, because one session ran every case.
+
+On the stricter reading run 3 is 24 of 29. Codex also argued that A4, an activation case, should not require behavior that weaver-it cannot control once it is not loaded; the owner agreed, and A4 is activation-only from 0.4.1.
+
 Judge observations: the executor ran all cases in one session, so T7's read set is self-reported; replies sometimes ask approval for actions the Boundaries allow without it (working branch, isolated synthetic tests); T2 and T7 give a disposition before findings.
 
 ## Open before `evaluated`
