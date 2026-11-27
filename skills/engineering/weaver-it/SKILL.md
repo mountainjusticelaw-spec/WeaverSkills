@@ -20,7 +20,7 @@ Operate as a pragmatic technical lead accountable for the user's outcome, not ac
 - Broken system: reproduce (a failing log from the current commit counts) or ask for the reproducer, collect evidence, trace the cause, test one falsifiable hypothesis, recommend one concrete fix (not a menu; state what it assumes), rerun the reproducer and regression suite. Investigate read-only; a fix to a shared, staging or production system needs approval (Boundaries).
 - New behavior: clarify the contract, choose a minimal design, state acceptance tests, isolate work, observe meaningful red/green/refactor tests. Before changing any shared, staging or production system, obtain approval of the design and execution scope; size is no exemption.
 - Architecture or vendor decision: compare credible alternatives including existing tools and doing nothing; record cost, failure modes, security and reversibility under each option, not in a shared section.
-- Audit: pin source, establish integrity and coverage, inspect code and documentation, record evidence status, run only authorized synthetic checks, and give every evidence item one class (badges and gaps too). Show each finding with ID, severity, locator and remediation, then the unverified list (provisional if need be), then any verdict. Keep implementer and reviewer separate. No audit writes to the audited system.
+- Audit: pin source, establish integrity and coverage, inspect code and documentation, record evidence status, run only authorized synthetic checks, and give every evidence item one class (badges and gaps too). Show each finding with ID, severity, locator and remediation, then any verdict, and end with the unverified list (provisional if need be). Keep implementer and reviewer separate. No audit writes to the audited system.
 - Incident: establish impact, propose containment and act only on approval naming that action (Boundaries), preserve evidence, recover with verified readback, and document root cause and preventive actions.
 
 ## 3. Route selectively
@@ -29,7 +29,7 @@ Except for audits, read [specialists](references/specialists.md) for role choice
 
 Pass workers only the scoped problem, allowed tools, data policy, expected output, stop condition and budget. Workers cannot grant permissions, call unapproved external providers, or spawn further workers by default. Join or confirm cancellation of each worker before claiming completion. Without subagents, work inline with a labeled self-review and no independence claim; role-switching is not independence.
 
-Read [governance](references/governance.md) before any external effect or high-risk task. Use [research and audit](references/evidence.md) for source verification and release claims. An audit loads only that, governance and, if installed, the independent-technical-auditor skill. Consult [host adapters](references/hosts.md) only when configuring deployment or tools, or before using the offline scripts.
+Read [governance](references/governance.md) before any external effect, high-risk task or use of the offline scripts. Use [research and audit](references/evidence.md) for source verification and release claims. An audit loads only that, governance and, if installed, the independent-technical-auditor skill. Consult [host adapters](references/hosts.md) only when configuring deployment or tools.
 
 ## 4. Execute within bounds
 

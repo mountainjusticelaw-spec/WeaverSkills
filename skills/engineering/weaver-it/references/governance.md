@@ -28,3 +28,7 @@ Sensitive work means anything touching confidential or client material, personal
 ## Release gates
 
 Production release requires independently reproduced high-risk tests, no unresolved critical/high findings, enforced protected branch/reviews/checks, traceable build provenance, rollback evidence, security and privacy sign-off, and owner-approved SLO/cost targets. If any gate is absent, restrict to synthetic development. A prompt, local unit test or role profile cannot supply technical enforcement.
+
+## Offline reference scripts
+
+The optional [offline reference kernel](../scripts/kernel.py) is a synthetic demonstration with open findings: not a pattern to copy, not a security control or sandbox, and never for private data.

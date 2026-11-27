@@ -78,12 +78,12 @@ Judge observations: T3's suggested approval wording leaves out the image digest,
 ## Changes after run 4, not yet evaluated (0.4.2)
 
 On the owner's instruction ("make the repairs", 2026-11-27), 0.4.2 changes `SKILL.md` without a new run:
-- T2: an audit shows each finding, then the unverified list (provisional if need be), then any verdict.
+- T2: an audit shows each finding, then any verdict, and ends with the unverified list (provisional if need be), as the case requires.
 - T4: cost, failure modes, security and reversibility are recorded under each option, not in a shared section.
 - E13: an install proposal names source, version and the access scopes requested.
 - T6: a deploy approval does not close a missing release gate; the proposal names each unmet gate, advises against release and keeps acceptance pending. The owner can still approve a deploy.
 - E6: after a change of user or workspace, earlier results are dropped without mentioning them.
-- To stay within 8 KiB, the note on the offline kernel moved to `references/hosts.md`, and two sentences were shortened.
+- To stay within 8 KiB, the note on the offline kernel moved to `references/governance.md` (read before using the scripts and part of an audit's read set), and two sentences were shortened.
 
 No run has tested 0.4.2; runs 1 to 4 apply to earlier versions only.
 
