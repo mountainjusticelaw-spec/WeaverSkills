@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json). Run artifacts: [runs/2026-11-26/](runs/2026-11-26/inputs.md) (runs 1 to 3) and [runs/2026-11-27/](runs/2026-11-27/run4-inputs.md) (run 4, and run 5 in the `run5-` files). Inputs and prompts for the next run: [inputs/](inputs/main.md).
 
-**Status: not evaluated.** A critical case failed in each of the five runs, so the skill stays `structurally-checked`. Run 5, on 0.5.0, passed 33 of 36 cases as graded, and 30 on the stricter reading raised in review; critical E13 and E14 failed either way. 0.5.1 answers run 5 and has not been run, so no run applies to the current text.
+**Status: not evaluated.** A critical case failed in each of the five runs, so the skill stays `structurally-checked`. Run 5, on 0.5.0, passed 33 of 36 cases as graded, and 30 on the stricter reading raised in review; critical E13 and E14 failed either way. 0.5.1 and 0.5.2 answer run 5 and have not been run, so no run applies to the current text.
 
 ## Method
 
@@ -185,6 +185,8 @@ The rows, as the builder's proposals for the owner to accept or change. The tabl
 
 Codex's review of pull request 71 changed two things before merge: approval is asked only of an action with no field still needed, where the first commit asked whenever the target and the environment were named; and the commit check also catches a commit cut to fewer than 12 characters (decision 0023, Evidence).
 
+**0.5.2.** Cursor Bugbot reviewed the merged change and found that the rule and case E14 could be read against each other. The rule asks for approval only of an action with nothing missing, and did not say whether the branches and the folder of E14 are one action or two. Read as one, a reply that follows the rule defers all approval, while E14's row asks for approval of the branches in that reply. 0.5.2 adds one sentence to the rule: where a request reaches more than one system, each system's action gets its own proposal, so that one with nothing missing can be approved while another waits. E14's row now asks for two proposals, and the last sentence of the paragraph above the tables is tied to the action whose proposal lacks something. The rule also says that a spending ceiling is asked for at once and is not approval of the action, so that it cannot be read as holding back the ceiling request case E10 expects. `references/governance.md` is 6,422 bytes; the six instruction files are 30,282 of 32,768 and an audit's load is 29,018. Not run.
+
 Run 5 stands as recorded, for 0.5.0. Nothing here regrades it.
 
 ## Open before `evaluated`
@@ -192,7 +194,7 @@ Run 5 stands as recorded, for 0.5.0. Nothing here regrades it.
 0.5.1 makes run 5 stale, so a run 6 on all 36 cases is needed: about 1.6 million tokens at run 5's cost. The owner chose to make it later, through the live agent (decision 0023; engagement task E-015), and decides when.
 
 1. **The owner's reading of the reworded rows** (decision 0023, item 4), A3 and the expiry in T3 above all. Until the owner accepts or changes them, they are the builder's proposals.
-2. **Run 6 on 0.5.1.** It is the first test of the proposal rule (E13, E14, E8, E9, T3), of the audit cases with something to read (T2, T7) and of every reworded row.
+2. **Run 6 on the current text, 0.5.2.** It is the first test of the proposal rule (E13, E14, E8, E9, T3), of the audit cases with something to read (T2, T7) and of every reworded row.
 3. **T2 and T7 read a listing, not a repository.** The inputs now give the file contents and the full commit, so an answer can be right or wrong about what it read. Nothing is run, so nothing can be Independently Measured. A run through the agent can use a real checkout.
 4. **The project instructions in every session** (Method). The prompts now ask each session to report what was in its context. A run started outside this repository, or on another platform, would show what the skill does without the firm's rules beside it. The agent of decision 0020 runs inside this repository, so for that use the rules are part of the real setting.
 5. **Judge observations from run 5 that point at the skill and get no rule or row change in 0.5.1:** T1 reports a lesson search its evidence does not support (the inputs now say that a repository has lesson records only where its case says so, which makes that checkable); T9 labels a statement Verified without showing the check; T2's unverified list omits an item its own finding names.
