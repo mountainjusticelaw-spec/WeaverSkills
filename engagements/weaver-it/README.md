@@ -14,7 +14,7 @@ A technical lead the owner can invoke for diagnosis, design, build, audit and in
 
 ## Scope
 
-- In: the `weaver-it` skill ([skills/engineering/weaver-it](../../skills/engineering/weaver-it/SKILL.md)); the three Claude Code agent definitions that start it (`.claude/agents/`); the offline reference kernel and its tests; the release record and review evidence below; the remediation roadmap.
+- In: the `weaver-it` skill ([skills/engineering/weaver-it](../../skills/engineering/weaver-it/SKILL.md)); the two Claude Code agent definitions that start it (`.claude/agents/`); the offline reference kernel and its tests; the release record and review evidence below; the remediation roadmap.
 - Out: any live gateway, model adapter, hosted service or production deployment (target architecture only, [release-v0.1.0/ARCHITECTURE.md](release-v0.1.0/ARCHITECTURE.md)); installing the third-party plugin archives screened in the intake audit; legal or client-facing action of any kind.
 
 ## Where everything is
@@ -22,7 +22,7 @@ A technical lead the owner can invoke for diagnosis, design, build, audit and in
 | What | Location | Notes |
 |---|---|---|
 | Skill package (`weaver-it/` in the release) | [skills/engineering/weaver-it/](../../skills/engineering/weaver-it/SKILL.md) | `agents/openai.yaml` and `scripts/` byte-identical to the release; `SKILL.md` changed in 0.2.0, 0.3.0, 0.3.1 and `references/` in 0.3.0, 0.3.1, 0.3.2 (see the audit record, sections 10 and 11); `tests/test_budget.py` added in 0.3.0 |
-| Agent definitions: `weaver-it` (lead), `weaver-it-worker`, `weaver-it-reviewer` | [.claude/agents/](../../.claude/agents/weaver-it.md) | Adapters only. They hold no rules and read the skill package in place; see "The agent" below |
+| Agent definitions: `weaver-it` (lead) and `weaver-it-reviewer` (separate review lane) | [.claude/agents/](../../.claude/agents/weaver-it.md) | Adapters only. They hold no rules and read the skill package in place; see "The agent" below |
 | Release tests (`tests/` in the release) | `skills/engineering/weaver-it/tests/` | One line changed in each of the three files; see below |
 | Evaluation cases | [skills/engineering/weaver-it/evals/cases.md](../../skills/engineering/weaver-it/evals/cases.md) | Added here; 29 cases (7 boundary cases); runs 1 to 4 recorded in `evals/results.md`, not yet passing |
 | Rest of the release: README, AGENTS.md, ARCHITECTURE.md, 17 role briefs, intake audit, research register, SHA256SUMS | [release-v0.1.0/](release-v0.1.0/README.md) | Verbatim. `AGENTS.md` there is the package's own development instructions, kept as a record |
@@ -47,16 +47,19 @@ In this repository, `sha256sum -c --ignore-missing SHA256SUMS` checks 33 files i
 
 ## The agent
 
-Weaver IT runs as a Claude Code agent ([decision 0020](../../decisions/0020-weaver-it-agent-rules-in-its-folder.md)). Its rulebook is the skill package folder. The three files in `.claude/agents/` only start it: they tell it to read `skills/engineering/weaver-it/SKILL.md` before any other work, and they hold no rules. An edit to the package therefore changes the agent at its next start, with nothing to synchronize.
+Weaver IT runs as a Claude Code agent ([decision 0020](../../decisions/0020-weaver-it-agent-rules-in-its-folder.md)). Its rulebook is the skill package folder. The two files in `.claude/agents/` only start it: they tell the agent to find the checkout and read `skills/engineering/weaver-it/SKILL.md` before any other work, and they hold no rules. An edit to the package therefore changes the agent at its next start, with nothing to synchronize.
 
 | To do this | Do this | What to expect |
 |---|---|---|
 | Hand Weaver IT a task from an ordinary session | Ask for it by name ("have weaver-it look at ..."), or type `@agent-weaver-it` | It works in its own context and returns a result. It cannot ask you anything from there, so for work that needs your approval it returns a proposal and stops |
-| Work with Weaver IT directly | Start the session as the agent: `claude --agent weaver-it` in a terminal | It can ask you for approval itself, and the host lets it start only its two helpers |
+| Work with Weaver IT directly | Start the session as the agent: `claude --agent weaver-it` in a terminal | It can ask you for approval itself |
+| Get a separate review of its work | Ask for `weaver-it-reviewer` by name, with the handoff the lead gave | A second agent that did not build the work reviews it. It has no file-editing tools |
 
-Where it is available: wherever the host loads this repository's `.claude/agents/`. That is Claude Code in a checkout and cloud sessions on the repository. A cloud thread inside a Claude project does not load repository agents (Claude Code documentation, read 2026-11-27).
+The lead works alone on this host. It cannot start agents, so it has no worker lanes and cannot start its own reviewer; it tells you when a separate review is still needed. Lead-directed lanes are task E-017.
 
-What the host enforces through the tool lists: the two helpers cannot start agents, the reviewer has no file-editing tool, and no agent has a connector. What it does not enforce: lane and dispatch counts, time and cost budgets, approvals, and what a shell command writes. Decision 0020 lists both under Consequences.
+Where the agents are available: wherever the host loads this repository's `.claude/agents/`. That is Claude Code in a checkout and cloud sessions on the repository. A cloud thread inside a Claude project does not load repository agents (Claude Code documentation, read 2026-11-27).
+
+What the host enforces through the tool lists: neither agent can start agents, the reviewer has no file-editing tool, and neither has a connector. What it does not enforce: time and cost budgets, approvals, and what a shell command writes. Decision 0020 lists both under Consequences.
 
 Not yet confirmed: that a session lists the agents, and that a model follows the adapter (task E-014). [scripts/test_weaver_it_agent.py](../../scripts/test_weaver_it_agent.py) checks the files and tool lists only.
 
@@ -67,7 +70,7 @@ Not yet confirmed: that a session lists the agents, and that a model follows the
 | 2026-11-26 | Add Weaver IT to WeaverSkills as a skill | owner ("Add to WeaverSkills as new skill") | [decisions/0013](../../decisions/0013-weaver-it-skill.md) |
 | 2026-11-26 | Category `engineering`, `source.type` original, release record and reviews kept under this engagement, review duplicates dropped | agent, Tier 1 | [decisions/0013](../../decisions/0013-weaver-it-skill.md) |
 | 2026-11-27 | Weaver IT becomes an agent; its rules and instructions are the folder `skills/engineering/weaver-it` on GitHub | owner ("Make WeaverIT an agent, and it rules/instructions will be its repo in GitHub", then the folder's address) | [decisions/0020](../../decisions/0020-weaver-it-agent-rules-in-its-folder.md) |
-| 2026-11-27 | Three adapter definitions in `.claude/agents/` that copy no rule text; explicit tool lists without connectors; one worker definition with the role named in the handoff; nothing else under `.claude/`; package unchanged | agent, Tier 1 | [decisions/0020](../../decisions/0020-weaver-it-agent-rules-in-its-folder.md) |
+| 2026-11-27 | Two adapter definitions in `.claude/agents/` (lead and separate reviewer) that copy no rule text; explicit tool lists with no connector and no `Agent` tool; nothing else under `.claude/`; package unchanged | agent, Tier 1 | [decisions/0020](../../decisions/0020-weaver-it-agent-rules-in-its-folder.md) |
 | 2026-11-25 | Remediation order 0, 5A, 1, 2, 3, 4, 5B, 6; `run_wave` becomes worker-only; review is a separately scheduled phase | adjudication reviewer (recorded in the review, not an owner decision here) | [ADJUDICATION.md](reviews/2026-11-25-sequence-adjudication/ADJUDICATION.md) |
 
 ## Constraints and requirements
@@ -113,10 +116,11 @@ Statuses per ../../foundation/OPERATING.md section 4. Steps E-002 to E-009 are t
 | E-010 | Independent evaluation of the skill against `evals/cases.md` | active | claude | claude/eloquent-shannon-awbv4y | Runs 1 to 4 (2026-11-26 and 27) by separate executor and judge agents: 22/28, 25/28, 26/29, then 27/29 on 0.4.1; in run 4 only critical T2 (no explicit unverified list) and non-critical T4 fail; 0.4.2 repairs them without a new run ([results](../../skills/engineering/weaver-it/evals/results.md)) |
 | E-011 | Instruction fixes from the 2026-11-26 audit: IA-002 first (P0), then IA-001, IA-005, IA-008 before installation, then the P1 and P2 items | active | claude | claude/eloquent-shannon-awbv4y | All addressed except IA-007, which is partial: 0.4.0 narrows the description to cross-domain work, and run 3 routed A1 to A8 correctly, but one transcript run is thin evidence for routing | [audit](audits/2026-11-26-weaver-it-audit/README.md) section 9 |
 | E-012 | Add KA-010, KA-011, KA-013 and the approval maximum lifetime (KA-004) to the Step 6 findings proposal | open | | | [audit](audits/2026-11-26-weaver-it-audit/README.md) section 4 |
-| E-013 | Weaver IT as a Claude Code agent: three adapter definitions that read the rulebook from the package folder, with tests | done | claude | engagement/weaver-it-agent | [decision 0020](../../decisions/0020-weaver-it-agent-rules-in-its-folder.md); `scripts/test_weaver_it_agent.py` (14 tests; 23 deliberate defects each caught) |
-| E-014 | Confirm the agent in a live session: the host lists `weaver-it`; it reports the branch and commit of its rules; its tools include no connector; a helper cannot start agents. Then the owner decides whether the catalog records this repository under `installed_in` | open | | | Not run in the building session: `claude -p --agent weaver-it` stopped at an authentication error before any model call |
+| E-013 | Weaver IT as a Claude Code agent: two adapter definitions (lead and separate reviewer) that read the rulebook from the package folder, with tests | done | claude | engagement/weaver-it-agent | [decision 0020](../../decisions/0020-weaver-it-agent-rules-in-its-folder.md); `scripts/test_weaver_it_agent.py` (15 tests; 30 deliberate defects each caught); Codex review of pull request 64 addressed |
+| E-014 | Confirm the agent in a live session: the host lists `weaver-it` and `weaver-it-reviewer`; the lead reports the branch and commit of its rules; neither has a connector or can start an agent. Then the owner decides whether the catalog records this repository under `installed_in` | open | | | Not run in the building session: `claude -p --agent weaver-it` stopped at an authentication error before any model call |
 | E-015 | Run `evals/cases.md` through the agent, once as the session's own agent and once dispatched, with a judge who did not build it | open | | | Follows E-010 |
 | E-016 | Owner decisions on the agent: (1) Codex and Cursor definitions; (2) an account-wide version for use in other repositories; (3) which connectors, if any, join the lead's `tools` line | blocked | owner | | decision 0020, Alternatives considered |
+| E-017 | Lead-directed lanes on Claude Code: a lead that starts its own workers and reviewer. Needs a way to keep a lead started from an ordinary session from starting other agent types, separate worktrees for workers that edit, and a live test | open | | | Withdrawn from the first version after Codex's review of pull request 64; decision 0020, Alternatives considered |
 
 ## Open questions
 

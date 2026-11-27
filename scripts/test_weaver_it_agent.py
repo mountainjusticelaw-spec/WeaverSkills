@@ -1,14 +1,15 @@
 """Checks on the Weaver IT agent definitions in `.claude/agents/` (decision 0020).
 
 The owner's rule is that Weaver IT's rules and instructions are its package
-folder, `skills/engineering/weaver-it`. The three agent files are host
-adapters: they start the agent and point it at that folder. These tests keep
-them that way:
+folder, `skills/engineering/weaver-it`. The two agent files are host adapters:
+they start the agent and point it at that folder. These tests keep them that
+way:
 
-  * each adapter points at the rulebook and copies none of its text;
+  * each adapter finds the checkout, points at the rulebook and copies none
+    of its text;
   * what the host grants each agent is what the adapters say it grants
-    (helpers cannot spawn agents, the reviewer has no file-editing tools,
-    nobody gets connector tools, and no adapter widens its own permissions);
+    (neither can start agents, the reviewer has no file-editing tools,
+    neither gets connector tools, and no adapter widens its own permissions);
   * nothing else is committed under `.claude/`, so no session is switched to
     an agent and no skill is loaded for every session of this repository.
 
@@ -32,10 +33,9 @@ RULEBOOK = REPO / "skills" / "engineering" / "weaver-it"
 RULEBOOK_ENTRY = "skills/engineering/weaver-it/SKILL.md"
 
 LEAD = "weaver-it"
-WORKER = "weaver-it-worker"
 REVIEWER = "weaver-it-reviewer"
-HELPERS = (WORKER, REVIEWER)
-EXPECTED = (LEAD, WORKER, REVIEWER)
+EXPECTED = (LEAD, REVIEWER)
+FIND_CHECKOUT = "git rev-parse --show-toplevel"
 
 # Frontmatter fields Claude Code documents for a subagent file
 # (code.claude.com/docs/en/sub-agents, read 2026-11-27). Claude Code ignores a
@@ -93,16 +93,6 @@ def tool_names(front: dict) -> set[str]:
     return {entry.split("(", 1)[0].strip() for entry in tool_entries(front)}
 
 
-def spawnable(front: dict) -> list[set[str]]:
-    """One set per `Agent(...)` entry: the agent types that entry allows."""
-    found = []
-    for entry in tool_entries(front):
-        match = re.fullmatch(r"Agent\((.*)\)", entry)
-        if match:
-            found.append({name.strip() for name in match.group(1).split(",") if name.strip()})
-    return found
-
-
 def words(text: str) -> list[str]:
     return re.findall(r"[a-z0-9]+", text.lower())
 
@@ -124,7 +114,7 @@ def named_paths(body: str) -> set[str]:
 
 
 class AgentFiles(unittest.TestCase):
-    def test_exactly_the_three_definitions_are_committed_under_dot_claude(self) -> None:
+    def test_exactly_the_two_definitions_are_committed_under_dot_claude(self) -> None:
         # Anything else here changes how every session of this repository starts:
         # settings.json can switch sessions to an agent or add hooks, and a skills/
         # folder loads a skill for every session (the reason decision 0012 gave).
@@ -170,6 +160,16 @@ class RulesStayInTheFolder(unittest.TestCase):
                 for rel in sorted(paths):
                     self.assertTrue((REPO / rel).exists(), f"{name}.md names `{rel}`, which is not in the repository")
 
+    def test_every_adapter_finds_the_checkout_before_it_reads(self) -> None:
+        # Claude Code finds project agents by walking up from the working directory, so a session
+        # can start below the checkout root. A bare relative path would then miss the rulebook
+        # and the agent would refuse all work (Codex review of PR #64).
+        for name in EXPECTED:
+            with self.subTest(agent=name):
+                _, body = split(AGENTS_DIR / f"{name}.md")
+                self.assertIn(f"`{FIND_CHECKOUT}`", body)
+                self.assertLess(body.index(FIND_CHECKOUT), body.index("from start to finish"))
+
     def test_no_adapter_copies_rulebook_text(self) -> None:
         rules = shingles(rulebook_text())
         self.assertTrue(rules, "no text read from the rulebook")
@@ -204,9 +204,13 @@ class WhatTheHostGrants(unittest.TestCase):
                 self.assertTrue(names, "no tools allowlist")
                 self.assertEqual(sorted(n for n in names if n.startswith("mcp__")), [])
 
-    def test_helpers_cannot_spawn_agents(self) -> None:
-        # Omitting Agent from `tools` is what removes the spawning tool on this host.
-        for name in HELPERS:
+    def test_no_agent_can_start_agents(self) -> None:
+        # Omitting Agent from `tools` is what removes the spawning tool on this host. A type list
+        # such as Agent(a, b) is no substitute: Claude Code applies it only to an agent running as
+        # the session's own agent and ignores it for an agent that another agent started, which
+        # could then start any type, including one that inherits the session's connectors
+        # (Codex review of PR #64).
+        for name in EXPECTED:
             with self.subTest(agent=name):
                 front, _ = split(AGENTS_DIR / f"{name}.md")
                 self.assertNotIn("Agent", tool_names(front))
@@ -215,24 +219,21 @@ class WhatTheHostGrants(unittest.TestCase):
         front, _ = split(AGENTS_DIR / f"{REVIEWER}.md")
         self.assertEqual(sorted(tool_names(front) & EDIT_TOOLS), [])
 
-    def test_the_worker_can_edit_files(self) -> None:
-        # Otherwise the two helpers would be the same agent under two names.
-        front, _ = split(AGENTS_DIR / f"{WORKER}.md")
-        self.assertTrue({"Edit", "Write"} <= tool_names(front))
+    def test_the_lead_can_edit_files_and_ask_the_user(self) -> None:
+        # Otherwise the two agents would be the same agent under two names.
+        front, _ = split(AGENTS_DIR / f"{LEAD}.md")
+        self.assertTrue({"Edit", "Write", "AskUserQuestion"} <= tool_names(front))
 
-    def test_the_lead_may_spawn_only_its_two_helpers(self) -> None:
-        front, body = split(AGENTS_DIR / f"{LEAD}.md")
-        self.assertEqual(spawnable(front), [set(HELPERS)])
-        self.assertNotIn("Agent", tool_entries(front), "a bare Agent entry allows every agent type")
-        for helper in HELPERS:
-            self.assertIn(f"`{helper}`", body)
+    def test_the_lead_is_told_where_the_review_lane_is(self) -> None:
+        _, body = split(AGENTS_DIR / f"{LEAD}.md")
+        self.assertIn(f"`{REVIEWER}`", body)
 
-    def test_the_tool_parser_sees_an_unrestricted_agent_entry(self) -> None:
+    def test_the_tool_parser_sees_every_kind_of_entry(self) -> None:
         # Guard: a parser that dropped entries would let the checks above pass on anything.
         front = {"tools": "Agent, Read, Agent(a, b), mcp__github__*"}
         self.assertEqual(tool_entries(front), ["Agent", "Read", "Agent(a, b)", "mcp__github__*"])
         self.assertEqual(tool_names(front), {"Agent", "Read", "mcp__github__*"})
-        self.assertEqual(spawnable(front), [{"a", "b"}])
+        self.assertEqual(tool_names({"tools": "Agent(a, b), Read"}), {"Agent", "Read"})
         self.assertEqual(tool_entries({"tools": ["Read", "Bash"]}), ["Read", "Bash"])
 
 
