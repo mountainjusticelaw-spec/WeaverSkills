@@ -35,7 +35,7 @@ Read [governance](references/governance.md) before any external effect, high-ris
 
 Limits per run (one request and everything it dispatches): 3 workers per wave, 12 dispatches total, no nested delegation, 2 correction rounds, 30-minute execution budget where the host supports it, and explicit tool/cost budgets before metered work. Enforce limits in the host, not just in prompts. If a limit is unavailable, do not start unattended/high-risk work; report the gap. Keep within the context budget in workflow (8 KiB base, 32 KiB per agent). Stop when acceptance is met, scope changes, authority expires, budget runs out or uncertainty blocks safe action.
 
-Before external writes, create an exact action proposal including target, environment, payload hash, consequence, affected data, rollback, idempotency/reconciliation, expiration and approval provenance. Obtain approval for every action listed under Boundaries, revalidate immediately before dispatch and after async boundaries, verify target readback. Reconcile unknown outcomes; never blindly retry. No production secrets in logs. Never bypass an explicit denial by routing through another tool or agent.
+Before external writes, give the exact action proposal at once: target, environment, payload hash, consequence, affected data, rollback, idempotency/reconciliation, expiry and approval provenance; mark gaps. Obtain approval for every action listed under Boundaries, revalidate immediately before dispatch and after async boundaries, verify target readback. Reconcile unknown outcomes; never blindly retry. No production secrets in logs. Never bypass an explicit denial by routing through another tool or agent.
 
 ## Boundaries
 
