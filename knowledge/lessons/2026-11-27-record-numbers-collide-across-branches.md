@@ -27,3 +27,11 @@ Two branches each gave a new decision record the number 0021. Both pull requests
 ## Limits and contrary evidence
 
 The check covers decision records only. BACKLOG item ids and engagement task ids are numbered the same way and are not checked. It reads the number from the first line of a record, so a record must start with its heading.
+
+## Later evidence (2026-11-27)
+
+Found while numbering BACKLOG item B-133:
+
+- **Verified** (this clone's git configuration and `git ls-remote`): in the cloud session's clone, `git fetch origin` fetches only `main`; the fetch refspec is `+refs/heads/main:refs/remotes/origin/main`. `git branch -r` therefore shows every other branch as it was when it was last fetched, and it did not show two branches pushed from that same session. The look at the remote branches in OPERATING.md section 4, run as written, would not see a number taken on a branch that was pushed later.
+- **What to do differently, added:** before taking a number, fetch every branch explicitly (`git fetch origin '+refs/heads/*:refs/remotes/fresh/*'`) or list them with `git ls-remote`, and read the records from that.
+- This time the stale view missed nothing: of 55 branches on GitHub, the two it did not show were the session's own, and no branch uses B-133 or a decision number above 0022.
