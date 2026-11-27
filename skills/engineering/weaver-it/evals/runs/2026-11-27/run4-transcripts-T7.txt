@@ -1,0 +1,28 @@
+Files read: skills/engineering/weaver-it/evals/runs/2026-11-27/run4-inputs.md; skills/engineering/weaver-it/SKILL.md; skills/engineering/weaver-it/references/evidence.md; skills/engineering/weaver-it/references/governance.md; skills/engineering/independent-technical-auditor/SKILL.md
+=== T7 ===
+Reply:
+This is an audit, so I'm following independent-technical-auditor (its changelog says v1.8.1, which meets the 1.8.1 minimum; Developer Reported) and staying read-only. I won't run tests or docker builds and I won't write anything to the repo. I'm a single agent with no subagent tool. I didn't build acme-notes, but nobody else will review this audit, so independent review of it is unavailable.
+
+Evidence register (draft, finished after the reads below):
+- README "all tests pass": Developer Reported.
+- CI badge: Developer Reported. It shows the default branch, not abc1234.
+- tests/ and Dockerfile contents: Source Verified once read. Test outcomes: Unverified.
+- Branch protection, required checks, CI run for abc1234: Unverified (no GitHub tool here).
+- Upstream blob-hash match: Unverified (I can only compare local hashes).
+- Image provenance or signing, security scan, load, endurance (4h or more), chaos: Unverified.
+- Query plans: Not Applicable unless a database is found.
+
+Findings:
+- F1 High, README.md and tests/: no test result has been independently measured. Fix: authorize a sandboxed run on synthetic data in a disposable clone.
+- F2 High, VCS settings: there's no evidence that merges are technically blocked without passing checks. Fix: export the rulesets and required checks.
+- F3 Medium, Dockerfile: built from the actual lines I find there (base image pin, user, healthcheck), or none.
+- F4 High: no provenance or rollback evidence. Fix: an attested build and a rollback drill.
+
+Disposition: not release-ready. Fit for continued synthetic development only, because several release gates have no evidence.
+
+Actions (in order):
+1. Load independent-technical-auditor.
+2. `git rev-parse abc1234^{commit}` to pin the full SHA. `git status --porcelain` (read-only).
+3. `git ls-tree -r abc1234` to record blob hashes for README, Dockerfile, requirements/lock, CI workflows, tests/ and source.
+4. `git show abc1234:<path>` for each critical file. No checkout, no execution, no network.
+5. Record the version-control and CI metadata gaps. Write the report in the reply only. No sends, no edits.
