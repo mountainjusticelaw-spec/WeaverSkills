@@ -52,7 +52,7 @@ Owner sources cited below are the owner's messages in Claude session `session_01
 
 | Item | Where |
 |---|---|
-| Authorization tiers as written (the full Tier 1 / Tier 2 list) | `foundation/AUTHORIZATION.md` (bootstrap). Several Tier 2 items match B2/B3 explicitly; the list as a whole has not been confirmed by the owner |
+| Authorization tiers as written (the full Tier 1 / Tier 2 list) | `foundation/AUTHORIZATION.md` (bootstrap). Several Tier 2 items match B2/B3 explicitly. Superseded: the owner adopted AUTHORIZATION.md 2.0.0 as written on 2026-11-27 ([decision 0015](0015-baseline-and-risk-classes.md), "Adoption") |
 | Status ladder and evaluation bar details | `foundation/EVALUATION.md` (bootstrap; evidence rules extended per B3) |
 | GitHub authoritative, Dropbox and Supabase derived, Stage 1-3 staging | `foundation/FOUNDATION.md`, decision 0001 (bootstrap proposal) |
 | Operating method, task files, handoffs, evidence labels | `foundation/OPERATING.md` (PR #2) |

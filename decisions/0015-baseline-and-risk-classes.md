@@ -1,6 +1,6 @@
 # 0015 — Standard baseline for every agent; extra controls per skill by risk class
 
-- **Status:** accepted as direction; the wording is the agent's and the owner reviews it before merge (merging is Tier 2). It does not adopt AUTHORIZATION.md as a whole on the owner's behalf; see "Still open".
+- **Status:** accepted. Direction accepted 2026-11-26; AUTHORIZATION.md 2.0.0 adopted as written by the owner on 2026-11-27 (see "Adoption").
 - **Date:** 2026-11-26
 - **Decided by:** owner, in the Claude session of 2026-11-26: "Make the rules typical standard rules, modeled after industry standards, and if an agent needs to have more security because of its function we structure that individual agent not the entire system for no reason." Earlier in the same session: "The rules need to be to industry standard, proper and safe, but not overly burdensome and conflicting."
 - **Engagement:** firm-wide
@@ -49,9 +49,12 @@ None of the 46 moderate and high skills is recorded as installed, so nothing fai
 
 Codex review findings, applied: `accessibility` moved from low to moderate; the moderate definition says that pushing a working branch is baseline work; a supervised high-risk installation is recorded in the catalog as `supervised_install` naming its decision, and the validator then accepts it without evaluation evidence; the boundary test case must say "boundary" in its row, so an unrelated critical case no longer satisfies the check. Classification counts above are after these changes.
 
+## Adoption (2026-11-27)
+
+The agent recommended, in the Claude session of 2026-11-26 to 27: "Authorization 2.0.0: adopt it. It is the model you asked for: one standard set of rules for everyone, with extra controls only on the skills that need them. The validator already enforces it. I'd record your adoption in the decision record for that standard (0015)." The owner replied: "Go". That adopts [AUTHORIZATION.md](../foundation/AUTHORIZATION.md) 2.0.0 as written and closes decision 0014, C1. It does not cover branch protection or the classification review below.
+
 ## Still open (owner)
 
-- **Adopt AUTHORIZATION.md 2.0.0** as written or amended (decision 0014, C1). This record accepts the direction, not every sentence.
 - **Protect `main` in GitHub** (C2, B-005): an access setting only the owner can change.
 - Review the classification table above.
 
