@@ -1,9 +1,10 @@
-# 0021 — Weaver IT learns through the repository; Supabase holds a searchable copy, built when needed
+# 0022 — Weaver IT learns through the repository; Supabase holds a searchable copy, built when needed
 
 - **Status:** accepted
 - **Date:** 2026-11-27
 - **Decided by:** owner, in the Claude session of 2026-11-26 (evening, US Eastern; 2026-11-27 UTC), by three choices among options the agent laid out. The owner wrote: "Option 2. But again only if it needs it, so basically the connect is there if it needs it"; then "A"; then "Option 1". Context quotes each question and its options. Items 1 to 3 under Decision are the owner's. Items 4 to 9 are the agent's choices within Tier 1 and are not owner decisions.
 - **Engagement:** weaver-it
+- **Renumbered:** 0021 until 2026-11-27. Pull request 66 merged a different decision 0021 into `main` at 04:05 UTC, fourteen minutes before pull request 65 merged this one, and the record merged second takes the next number ([OPERATING.md](../foundation/OPERATING.md) section 4). Commit messages, review replies and the text of pull request 65 call this record 0021.
 
 ## Context
 

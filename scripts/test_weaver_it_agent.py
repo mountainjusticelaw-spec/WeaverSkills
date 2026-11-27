@@ -192,7 +192,7 @@ class RulesStayInTheFolder(unittest.TestCase):
                     self.assertTrue((REPO / rel).exists(), f"{name}.md names `{rel}`, which is not in the repository")
 
     def test_every_adapter_says_where_the_lesson_records_are(self) -> None:
-        # The rulebook tells the agent to recall and record lessons (decision 0021) but, being
+        # The rulebook tells the agent to recall and record lessons (decision 0022) but, being
         # portable, does not say where an organisation keeps them. On this host that is a fact
         # for the adapter, like the path of the auditor skill. It names the records and their
         # template, not another skill: loading one would exceed the package's context budget.
