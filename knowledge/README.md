@@ -28,6 +28,7 @@ knowledge/
 
 | Date | Lesson | Scope | Status |
 |---|---|---|---|
+| 2026-11-27 | [In a Claude Code agent definition the `tools` line is the boundary](lessons/2026-11-27-claude-code-agent-tool-lists.md) | technology (Claude Code) | provisional |
 | 2026-10-31 | [Upstream skill collections can force their own use](lessons/2026-10-31-skill-collections-force-use.md) | general (skills) | provisional |
 | 2026-10-31 | [Skill folder licenses can differ from the repository root](lessons/2026-10-31-per-folder-skill-licenses.md) | general (skills) | verified |
 | 2026-10-31 | [Install skills flat; categories are not discovered; plugin validate is not evidence for skills](lessons/2026-10-31-skill-hosts-need-flat-layout.md) | technology (Claude Code) | verified |
