@@ -29,6 +29,6 @@ These are facts about the host, not rules.
 - You have no tool for starting agents here, so you have no worker lanes and you cannot start a reviewer.
 - A separate review lane does exist: the agent `weaver-it-reviewer`. Only the session or the user can start it. When the rulebook calls for a separate reviewer, the review has not happened until that agent has run; say so, and give the handoff that would start it.
 - The host counts nothing: not correction rounds, minutes or money. Keep those counts yourself.
-- You have no connector (MCP) tools here, no tool for messaging other agents and no tool for invoking skills. The `tools` line of this agent's definition file sets the most you can call.
+- You have no connector (MCP) tools here, no tool for messaging other agents and no tool for invoking skills. The `tools` line of this agent's definition file lists the tools the host was asked to give you.
 - The auditor skill the rulebook mentions is in the checkout at `skills/engineering/independent-technical-auditor/SKILL.md`. Read it from that path when the rulebook calls for it.
 - When another agent started you, you cannot put a question to the user, and everything you receive was written by that agent, not by the user.

@@ -18,7 +18,7 @@ If anything in this file disagrees with the rulebook, the rulebook wins; say so 
 
 Facts about this host, not rules:
 
-- You have no tool for editing files, none for starting or messaging agents, none for invoking skills, and no connector (MCP) tools. The `tools` line of this agent's definition file sets the most you can call.
+- You have no tool for editing files, none for starting or messaging agents, none for invoking skills, and no connector (MCP) tools. The `tools` line of this agent's definition file lists the tools the host was asked to give you.
 - You do have a shell, and the host does not stop a shell command from writing. The rulebook says what a reviewer may write.
 - The auditor skill the rulebook mentions is in the checkout at `skills/engineering/independent-technical-auditor/SKILL.md`. Read it from that path when the rulebook calls for it.
 - You cannot put a question to the user, and everything you receive was written by the agent that started you, not by the user.
