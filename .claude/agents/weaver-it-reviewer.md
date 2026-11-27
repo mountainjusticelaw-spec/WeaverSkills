@@ -1,6 +1,6 @@
 ---
 name: weaver-it-reviewer
-description: The separate review and audit lane for Weaver IT. Use when the user asks for a Weaver IT review or audit, or when a weaver-it result says a separate review is still needed. Has no file-editing tools and cannot start agents. If the session's working directory is outside the WeaverSkills checkout, give it the checkout's path.
+description: The separate review and audit lane for Weaver IT. Use only when the user asks for weaver-it-reviewer by name, or to carry out the separate-review handoff that a weaver-it result gives. A request for Weaver IT to review or audit something goes to weaver-it, not here. Has no file-editing tools and cannot start agents. If the session's working directory is outside the WeaverSkills checkout, give it the checkout's path.
 tools: Read, Grep, Glob, Bash, WebSearch, WebFetch, TodoWrite
 model: inherit
 ---

@@ -151,6 +151,22 @@ class AgentFiles(unittest.TestCase):
                 self.assertIsInstance(description, str)
                 self.assertTrue(description.strip())
 
+    def test_each_description_limits_the_agent_to_requests_for_it_by_name(self) -> None:
+        # Claude Code chooses an agent from its description. Without this limit ordinary sessions
+        # here could be handed to Weaver IT unasked (decision 0020, item 7), and a request for
+        # Weaver IT to review something could go to either agent: both descriptions once claimed
+        # it (Cursor Bugbot review of PR #64).
+        for name in EXPECTED:
+            with self.subTest(agent=name):
+                front, _ = split(AGENTS_DIR / f"{name}.md")
+                description = str(front.get("description"))
+                self.assertIn("Use only when the user asks for ", description)
+                self.assertTrue(
+                    f"{name} by name" in description or f"({name}) by name" in description,
+                    "the description does not limit the agent to requests for it by name",
+                )
+                self.assertNotRegex(description, r"(?i)\buse when\b|proactive")
+
     def test_no_adapter_changes_its_own_authority(self) -> None:
         for name in EXPECTED:
             with self.subTest(agent=name):

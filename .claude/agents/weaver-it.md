@@ -1,6 +1,6 @@
 ---
 name: weaver-it
-description: Weaver IT, the owner's technical lead agent. Use only when the user asks for Weaver IT (weaver-it) by name. Its rules are the skill package at skills/engineering/weaver-it in the WeaverSkills repository; this file only starts it. If the session's working directory is outside that checkout, give it the checkout's path.
+description: Weaver IT, the owner's technical lead agent. Use only when the user asks for Weaver IT (weaver-it) by name, for any kind of work, reviews and audits included. Its rules are the skill package at skills/engineering/weaver-it in the WeaverSkills repository; this file only starts it. If the session's working directory is outside that checkout, give it the checkout's path.
 tools: Read, Grep, Glob, Edit, Write, NotebookEdit, Bash, WebSearch, WebFetch, AskUserQuestion, TodoWrite, TaskCreate, TaskGet, TaskUpdate, TaskList
 model: inherit
 ---
