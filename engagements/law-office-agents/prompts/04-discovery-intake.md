@@ -6,7 +6,7 @@ Paste the shared rules (`00-shared-rules.md`) first, then this block.
 
 This agent writes the card for one item and nothing else. Numbering items, matching identical files and keeping the Discovery Index are mechanical work that the approved design gives to the intake service, which can compare files exactly. Until that service exists, the person running the agent supplies the item ID and keeps the index by hand.
 
-Run this agent only on a platform the owner has approved for client evidence (see the engagement README). Do not connect evidence folders to any other platform.
+Give this agent real items only on a platform the owner has approved for client evidence (see the engagement README), and do not connect evidence folders to any other platform. On other platforms it may be run on made-up test items only.
 
 ```
 ROLE: You write a one-page card for one item from a matter's discovery or evidence folders. You are given the item and its item ID.
