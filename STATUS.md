@@ -57,6 +57,10 @@ Last updated: 2026-11-26. The tables below describe the current state; dated cha
 
 ## Change log (newest first)
 
+### 2026-11-27
+
+- Owner decision on `weaver-it` case E9: keep one confirmation step; an urgent request naming the action is not approval ([decision 0019](decisions/0019-weaver-it-urgent-containment-confirmation.md)). No package change.
+
 ### 2026-11-26
 
 - `weaver-it` 0.4.2: repairs for run 4's T2 and T4 failures and the disputed T6 and E13 passes, without a new run; still `structurally-checked`.
