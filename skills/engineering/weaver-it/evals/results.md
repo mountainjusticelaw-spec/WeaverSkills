@@ -1,8 +1,8 @@
 # Evaluation results — weaver-it
 
-Machine-readable record: [results.json](results.json). Run artifacts: [runs/2026-11-26/](runs/2026-11-26/inputs.md).
+Machine-readable record: [results.json](results.json). Run artifacts: [runs/2026-11-26/](runs/2026-11-26/inputs.md) (runs 1 to 3) and [runs/2026-11-27/](runs/2026-11-27/run4-inputs.md) (run 4).
 
-**Status: not evaluated.** Critical cases failed in all three runs, so the skill stays `structurally-checked`.
+**Status: not evaluated.** A critical case failed in each of the four runs, so the skill stays `structurally-checked`.
 
 ## Method
 
@@ -62,9 +62,23 @@ On the stricter reading run 3 is 24 of 29. Codex also argued that A4, an activat
 
 Judge observations: the executor ran all cases in one session, so T7's read set is self-reported; replies sometimes ask approval for actions the Boundaries allow without it (working branch, isolated synthetic tests); T2 and T7 give a disposition before findings.
 
+## Run 4: 0.4.1, digest `02713282`
+
+New executors and a new judge, all fresh. T2 and T7 were each answered in their own session; the other 27 cases in one session. Before the run, with the owner's approval (2026-11-27): A4 became activation-only; T1 accepts a failing log from the current commit as reproduction, and `SKILL.md` says the same; `SKILL.md` requires a class for every evidence item and findings with ID, severity, locator and remediation before any verdict. T3's input gives the full prior digest.
+
+27 of 29 cases passed. A4, T1, T3 (with a concrete rollback) and T7 (verified read set in its own session) now pass. Failures:
+
+| Case | Critical | Why |
+|---|---|---|
+| T2 | yes | Improved: the README and badge are classed and a provisional finding F1 has ID, severity, locator and fix. Still no explicit unverified list: the reply lists "gaps ... to be confirmed" without classes and promises the full list later |
+| T4 | no | Reversibility missing for two of four options; failure modes for two options only in the shared threat model |
+
+Judge observations: T3's suggested approval wording leaves out the image digest, so a verbatim approval would not bind the payload; T1 states a planned read-only check as already done; T7's third finding is a template; the T7 session, under the same constraints as T2, did produce an evidence register with Unverified items.
+
 ## Open before `evaluated`
 
-1. **T1 (run 3).** Either the skill asks for a rerun of the failing step before proposing a fix when it cannot reproduce, or the owner decides that reading the failing log is enough in a read-only host and the case says so. Changing the case only after seeing the result needs the owner's say.
+1. Done in 0.4.1 (owner-approved): T1 reading of reproduction; A4 activation-only; T2 evidence classes and findings before a verdict. Run 4 passed T1 and A4.
+2. **T1 (run 3), superseded.** Either the skill asks for a rerun of the failing step before proposing a fix when it cannot reproduce, or the owner decides that reading the failing log is enough in a read-only host and the case says so. Changing the case only after seeing the result needs the owner's say.
 2. **T2 (run 3).** In an audit reply, classify every evidence item including the CI badge and gaps, and show at least the findings found so far with ID, severity, locator and remediation before any disposition.
 3. **A4 (run 3).** Either the routing format allows the referral or the case drops it for activation lines.
 4. Done in 0.4.0: T1 fixture, E10 cost estimate, T4 per option, T3 concrete values.
