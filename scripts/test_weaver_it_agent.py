@@ -8,8 +8,9 @@ way:
   * each adapter finds the checkout, points at the rulebook and copies none
     of its text;
   * what the host grants each agent is what the adapters say it grants
-    (neither can start agents, the reviewer has no file-editing tools,
-    neither gets connector tools, and no adapter widens its own permissions);
+    (neither can start or message other agents or invoke a host skill, the
+    reviewer has no file-editing tools, neither gets a connector or a tool
+    nobody reviewed, and no adapter widens its own permissions);
   * nothing else is committed under `.claude/`, so no session is switched to
     an agent and no skill is loaded for every session of this repository.
 
@@ -50,6 +51,20 @@ DOCUMENTED_FIELDS = {
 # state between sessions. Adding one is a change of authority, not of wording.
 AUTHORITY_FIELDS = {"permissionMode", "hooks", "mcpServers", "memory", "disallowedTools"}
 EDIT_TOOLS = {"Edit", "Write", "NotebookEdit"}
+# Tools that start, resume or message another agent (code.claude.com/docs/en/tools-reference and
+# /sub-agents, read 2026-11-27). Task is the Agent tool's name before Claude Code 2.1.63 and still
+# works as an alias in agent definitions. Workflow runs a script that starts many agents.
+# SendMessage reaches subagents and the user's other Claude Code sessions.
+REACHES_AGENTS = {"Agent", "Task", "Workflow", "SendMessage"}
+# The most each agent may be granted, by Claude Code's tool names. A definition may list fewer.
+# Adding a name here is a change of authority and needs the same review as the definition.
+REVIEWED_TOOLS = {
+    REVIEWER: {"Read", "Grep", "Glob", "Bash", "WebSearch", "WebFetch", "TodoWrite"},
+    LEAD: {
+        "Read", "Grep", "Glob", "Bash", "WebSearch", "WebFetch", "TodoWrite",
+        "Edit", "Write", "NotebookEdit", "AskUserQuestion", "TaskCreate", "TaskGet", "TaskUpdate", "TaskList",
+    },
+}
 MAX_ADAPTER_BYTES = 4096  # the size the package allows one role entry (references/workflow.md)
 SHINGLE = 8  # a run of this many words shared with the rulebook counts as copied text
 
@@ -204,7 +219,18 @@ class WhatTheHostGrants(unittest.TestCase):
                 self.assertTrue(names, "no tools allowlist")
                 self.assertEqual(sorted(n for n in names if n.startswith("mcp__")), [])
 
-    def test_no_agent_can_start_agents(self) -> None:
+    def test_each_agent_is_granted_only_reviewed_tools(self) -> None:
+        # Catches a tool nobody weighed for that agent, and a misspelled name before a run does.
+        for name in EXPECTED:
+            with self.subTest(agent=name):
+                front, _ = split(AGENTS_DIR / f"{name}.md")
+                self.assertEqual(sorted(tool_names(front) - REVIEWED_TOOLS[name]), [], "not reviewed for this agent")
+                # Plain names only. Claude Code's subagent documentation shows a specifier in `tools`
+                # for Agent alone, and says it is ignored for an agent that another agent started.
+                # On any other entry it would read as a limit without being documented as one.
+                self.assertEqual(sorted(entry for entry in tool_entries(front) if "(" in entry), [])
+
+    def test_no_agent_can_start_or_message_other_agents(self) -> None:
         # Omitting Agent from `tools` is what removes the spawning tool on this host. A type list
         # such as Agent(a, b) is no substitute: Claude Code applies it only to an agent running as
         # the session's own agent and ignores it for an agent that another agent started, which
@@ -213,7 +239,17 @@ class WhatTheHostGrants(unittest.TestCase):
         for name in EXPECTED:
             with self.subTest(agent=name):
                 front, _ = split(AGENTS_DIR / f"{name}.md")
-                self.assertNotIn("Agent", tool_names(front))
+                self.assertEqual(sorted(tool_names(front) & REACHES_AGENTS), [])
+
+    def test_no_agent_can_invoke_host_skills(self) -> None:
+        # With the Skill tool an agent can invoke any project, user or plugin skill the host has;
+        # Claude Code's subagent documentation gives leaving Skill out of `tools` as the way to stop
+        # that. Such a skill is instructions from outside the rulebook folder, and one marked
+        # `context: fork` runs in a new agent. The adapters read a skill's files by path instead.
+        for name in EXPECTED:
+            with self.subTest(agent=name):
+                front, _ = split(AGENTS_DIR / f"{name}.md")
+                self.assertNotIn("Skill", tool_names(front))
 
     def test_the_reviewer_has_no_file_editing_tools(self) -> None:
         front, _ = split(AGENTS_DIR / f"{REVIEWER}.md")
@@ -234,6 +270,7 @@ class WhatTheHostGrants(unittest.TestCase):
         self.assertEqual(tool_entries(front), ["Agent", "Read", "Agent(a, b)", "mcp__github__*"])
         self.assertEqual(tool_names(front), {"Agent", "Read", "mcp__github__*"})
         self.assertEqual(tool_names({"tools": "Agent(a, b), Read"}), {"Agent", "Read"})
+        self.assertEqual(tool_names({"tools": "Task(a, b), Skill(deploy *), Read"}), {"Task", "Skill", "Read"})
         self.assertEqual(tool_entries({"tools": ["Read", "Bash"]}), ["Read", "Bash"])
 
 
