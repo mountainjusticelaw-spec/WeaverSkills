@@ -28,6 +28,7 @@ knowledge/
 
 | Date | Lesson | Scope | Status |
 |---|---|---|---|
+| 2026-11-27 | [A record number taken on a branch is only safe if something checks it again at merge time](lessons/2026-11-27-record-numbers-collide-across-branches.md) | general (numbered records) | provisional |
 | 2026-11-27 | [A skill that sends the agent to another skill adds that skill's file to its context budget](lessons/2026-11-27-named-skills-count-against-context-budget.md) | general (skills) | provisional |
 | 2026-11-27 | [In a Claude Code agent definition the `tools` line is the boundary](lessons/2026-11-27-claude-code-agent-tool-lists.md) | technology (Claude Code) | provisional |
 | 2026-10-31 | [Upstream skill collections can force their own use](lessons/2026-10-31-skill-collections-force-use.md) | general (skills) | provisional |

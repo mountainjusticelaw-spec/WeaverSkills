@@ -30,6 +30,8 @@ repository rules in foundation/FOUNDATION.md:
   6. Relative links in Markdown files, and @imports in CLAUDE.md, resolve
      (except inside the cold plugin library's verbatim copies; see LINK_CHECK_EXEMPT).
   7. No credential-shaped strings in files git would commit.
+  8. No two decision records share a number, and a record's heading carries the number of its
+     file (foundation/OPERATING.md section 4, "Numbering").
 
 Requires PyYAML (pip install -r scripts/requirements.txt).
 
@@ -70,6 +72,8 @@ BOUNDARY_HEADING = re.compile(r"^#{2,3}\s.*boundar", re.IGNORECASE | re.MULTILIN
 SUPERVISED_DECISION = re.compile(r"decisions/\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md")
 DECISION_STATUS = re.compile(r"^- \*\*Status:\*\*(.*)$", re.MULTILINE)
 DECISION_DECIDED_BY = re.compile(r"^- \*\*Decided by:\*\*(.*)$", re.MULTILINE)
+DECISION_RECORD = re.compile(r"^(\d{4})-.+\.md$")
+DECISION_HEADING_NUMBER = re.compile(r"^#\s+(\d{4})\b")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -620,6 +624,34 @@ def check_orphans(root: Path, catalogued: set[str], errors: list[str]) -> None:
             errors.append(f"{rel_dir}: skill folder has no catalog.json entry")
 
 
+def check_decision_numbers(root: Path, errors: list[str]) -> None:
+    """Each decision record has a number of its own, and its heading carries the same number.
+
+    Two branches can each take the next free number. foundation/OPERATING.md section 4 has the
+    record merged second take the next one; this makes the collision an error instead of
+    something a reader has to notice. Files in decisions/ without a four-digit number
+    (the template, an index) are not records.
+    """
+    folder = root / "decisions"
+    if not folder.is_dir():
+        return
+    by_number: dict[str, list[str]] = {}
+    for path in sorted(folder.iterdir()):
+        match = DECISION_RECORD.match(path.name) if path.is_file() else None
+        if not match:
+            continue
+        number = match.group(1)
+        by_number.setdefault(number, []).append(path.name)
+        first_line = path.read_text(encoding="utf-8", errors="replace").split("\n", 1)[0]
+        heading = DECISION_HEADING_NUMBER.match(first_line)
+        if heading and heading.group(1) != number:
+            errors.append(f"decisions/{path.name}: heading says {heading.group(1)}, file name says {number}")
+    for number, names in sorted(by_number.items()):
+        if len(names) > 1:
+            errors.append(f"decisions: {len(names)} records share number {number} ({', '.join(names)}); "
+                          "the one merged second takes the next free number (foundation/OPERATING.md section 4)")
+
+
 def check_links(root: Path, errors: list[str]) -> None:
     for path in iter_files(root):
         if path.suffix.lower() != ".md":
@@ -689,6 +721,7 @@ def validate(root: Path) -> list[str]:
     errors: list[str] = []
     catalogued = check_catalog(root, errors)
     check_orphans(root, catalogued, errors)
+    check_decision_numbers(root, errors)
     check_links(root, errors)
     check_secrets(root, errors)
     return errors

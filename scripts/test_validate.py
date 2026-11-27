@@ -645,6 +645,35 @@ class ValidatorTests(unittest.TestCase):
         (stray / "SKILL.md").write_text(SKILL_MD, encoding="utf-8")
         self.assert_error("skills must be at skills/<category>/<skill>/SKILL.md")
 
+    def write_decision(self, name: str, heading: str | None = None) -> None:
+        folder = self.root / "decisions"
+        folder.mkdir(exist_ok=True)
+        (folder / name).write_text(f"# {heading or name[:4]} — A decision\n\n- **Status:** proposed\n", encoding="utf-8")
+
+    def test_two_decision_records_with_one_number_fail(self):
+        # What happened on 2026-11-27: two branches each took 0021 and both were merged.
+        self.write_decision("0021-law-office-agents.md")
+        self.write_decision("0021-weaver-it-learning.md")
+        self.assert_error("decisions: 2 records share number 0021 (0021-law-office-agents.md, 0021-weaver-it-learning.md)")
+
+    def test_decision_records_with_their_own_numbers_pass(self):
+        self.write_decision("0021-law-office-agents.md")
+        self.write_decision("0022-weaver-it-learning.md")
+        self.assertEqual(self.errors(), [])
+
+    def test_decision_heading_must_carry_the_file_number(self):
+        # A renumbering that renames the file and leaves the heading still shows the old number.
+        self.write_decision("0022-weaver-it-learning.md", heading="0021")
+        self.assert_error("decisions/0022-weaver-it-learning.md: heading says 0021, file name says 0022")
+
+    def test_files_in_decisions_without_a_record_number_are_ignored(self):
+        folder = self.root / "decisions"
+        folder.mkdir()
+        (folder / "_TEMPLATE.md").write_text("# NNNN — <title>\n", encoding="utf-8")
+        (folder / "README.md").write_text("# 2026 index of decisions\n", encoding="utf-8")
+        (folder / "0003-no-heading-number.md").write_text("# A decision whose heading has no number\n", encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+
 
 class UpstreamToolTests(unittest.TestCase):
     """End-to-end: retrieve from a throwaway git repository, validate, then diff."""
