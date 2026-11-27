@@ -14,6 +14,8 @@ Built by the session that ran the evaluation, from the repository at the commit 
 
 The folders were separate, but nothing technical stopped a session from reading elsewhere on the machine: the sessions ran as the same user. Rule 1 of the prompt is an instruction, not a barrier.
 
+Added after the run: the host also put the project instructions of the surrounding repository and a user-memory listing into each session's context, outside these folders and without any prompt asking for them. The main executor and the judge said so in their output. A search of the three transcripts and the judgment found no name from that listing. How far the answers lean on the project instructions cannot be told from the transcripts.
+
 ## Executor prompt (the same for all three, with its own folder)
 
 ```

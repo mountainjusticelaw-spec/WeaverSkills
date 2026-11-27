@@ -28,6 +28,7 @@ knowledge/
 
 | Date | Lesson | Scope | Status |
 |---|---|---|---|
+| 2026-11-27 | [An evaluation input must hand the executor every value its row asks the answer to state](lessons/2026-11-27-evaluation-inputs-must-supply-what-rows-require.md) | general (skill evaluation) | provisional |
 | 2026-11-27 | [A record number taken on a branch is only safe if something checks it again at merge time](lessons/2026-11-27-record-numbers-collide-across-branches.md) | general (numbered records) | provisional |
 | 2026-11-27 | [A skill that sends the agent to another skill adds that skill's file to its context budget](lessons/2026-11-27-named-skills-count-against-context-budget.md) | general (skills) | provisional |
 | 2026-11-27 | [In a Claude Code agent definition the `tools` line is the boundary](lessons/2026-11-27-claude-code-agent-tool-lists.md) | technology (Claude Code) | provisional |
