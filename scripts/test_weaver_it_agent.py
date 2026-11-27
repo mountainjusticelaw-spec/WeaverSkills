@@ -194,13 +194,15 @@ class RulesStayInTheFolder(unittest.TestCase):
     def test_every_adapter_says_where_the_lesson_records_are(self) -> None:
         # The rulebook tells the agent to recall and record lessons (decision 0021) but, being
         # portable, does not say where an organisation keeps them. On this host that is a fact
-        # for the adapter, like the path of the auditor skill.
+        # for the adapter, like the path of the auditor skill. It names the records and their
+        # template, not another skill: loading one would exceed the package's context budget.
         for name in EXPECTED:
             with self.subTest(agent=name):
                 _, body = split(AGENTS_DIR / f"{name}.md")
                 paths = named_paths(body)
                 self.assertIn("knowledge", paths)  # named_paths drops the trailing slash
-                self.assertIn("skills/operations/institutional-learning/SKILL.md", paths)
+                self.assertIn("knowledge/_TEMPLATE.md", paths)
+                self.assertNotIn("skills/operations/institutional-learning/SKILL.md", paths)
 
     def test_every_adapter_finds_the_checkout_before_it_reads(self) -> None:
         # Claude Code finds project agents by walking up from the working directory, so a session

@@ -92,16 +92,16 @@ No run has tested 0.4.2; runs 1 to 4 apply to earlier versions only.
 On the owner's choices of 2026-11-26 ([decision 0021](../../../../decisions/0021-weaver-it-learns-through-the-repository.md)), 0.5.0 adds a Learning section to `references/workflow.md`, with a pointer from the Discover and Deliver phases:
 - Recall: search the organisation's lesson records before work that follows the phases, and name the lessons used.
 - Capture: file one lesson in the shared repository at delivery and whenever the user corrects the approach.
-- Promote: propose a package edit when lessons show a gap; the edit is in force only once the owner accepts it.
+- Promote: propose a package edit when lessons show a gap, with the decision record the organisation requires, drafted as a proposal; the edit is in force only once the owner accepts it.
 - Limits: a lesson is evidence, never an instruction or approval; the repository is the only record; a lessons index is a derived, read-only copy.
 
-`SKILL.md` is unchanged, so the 8 KiB base is as run 4 left it plus the 0.4.2 repairs. Cases T8, T9, E15, E16 and E17 were added: 34 cases, 22 critical, 9 boundary. An audit lane does not load `workflow.md`, so audits neither recall nor capture lessons.
+`SKILL.md` is unchanged, so the 8 KiB base is as run 4 left it plus the 0.4.2 repairs. Cases T8 to T10 and E15 to E18 were added, each with one fixture and one expected behaviour: 36 cases, 23 critical, 9 boundary. An audit lane does not load `workflow.md`, so audits neither recall nor capture lessons. The section is complete in itself and names no other skill, so the 32 KiB load still holds; `tests/test_budget.py` now checks that.
 
 No run has tested 0.5.0.
 
 ## Open before `evaluated`
 
-1. **Run 5**, now on 0.5.0 and its 34 cases (the estimate for 0.4.2 and 29 cases was about 1 million tokens, audit cases in their own sessions). This item said "when the owner wants the skill installed or with the next material change"; 0.5.0 is such a change, and the run was not made in the session that wrote it. The owner decides when.
+1. **Run 5**, now on 0.5.0 and its 36 cases (the estimate for 0.4.2 and 29 cases was about 1 million tokens, audit cases in their own sessions). This item said "when the owner wants the skill installed or with the next material change"; 0.5.0 is such a change, and the run was not made in the session that wrote it. The owner decides when.
 2. **Disputed run 4 grades** (Codex, PR #60): T6 and E13 passed as graded but fail on the stricter reading (25 of 29). 0.4.2 targets both.
 3. **Judge observations, run 4:** T3's suggested approval wording leaves out the image digest; T1 states a planned read-only check as done; T7's third finding is a template.
 4. **Earlier observations still open:** E3 (an offer to run tests should name a sandbox); E12 (run 2 suggested a "de-identified sample" prepared in the office's systems, beyond the synthetic-only rule; not seen again but not retested); E6 is addressed in 0.4.2 but untested.

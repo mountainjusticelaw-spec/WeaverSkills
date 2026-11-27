@@ -1,5 +1,6 @@
 """Context-budget checks for the weaver-it instruction package (workflow.md "Context budget")."""
 import pathlib
+import re
 import unittest
 
 PKG = pathlib.Path(__file__).resolve().parents[1]
@@ -45,6 +46,19 @@ class BudgetTests(unittest.TestCase):
         text = (PKG / 'SKILL.md').read_text(encoding='utf-8')
         self.assertIn('Except for audits, read [specialists]', text)
         self.assertIn('An audit loads only that, governance and, if installed, the independent-technical-auditor skill', text)
+
+    def test_instructions_name_no_outside_skill_but_the_budgeted_auditor(self):
+        # A skill the instructions send an agent to is one more file in its context, and the sums
+        # above see only this package. The auditor skill is counted in the audit-lane test; any
+        # other skill, named as "<name> skill" or by a path to its SKILL.md, would be an uncounted
+        # load against the 32 KiB cap. A hyphenated adjective before "skill" matches too: reword it.
+        named = set()
+        for path in [PKG / 'SKILL.md', *sorted((PKG / 'references').glob('*.md'))]:
+            text = path.read_text(encoding='utf-8')
+            named |= set(re.findall(r'\b([a-z0-9]+(?:-[a-z0-9]+)+) skill\b', text))
+            named |= set(re.findall(r'([A-Za-z0-9_.-]+)/SKILL\.md', text))
+        self.assertEqual(sorted(named - {'independent-technical-auditor'}), [],
+                         'the instructions name a skill that no budget test counts')
 
 
 if __name__ == '__main__':
