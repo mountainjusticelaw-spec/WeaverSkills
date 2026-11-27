@@ -21,10 +21,10 @@ A technical lead the owner can invoke for diagnosis, design, build, audit and in
 
 | What | Location | Notes |
 |---|---|---|
-| Skill package (`weaver-it/` in the release) | [skills/engineering/weaver-it/](../../skills/engineering/weaver-it/SKILL.md) | `agents/openai.yaml` and `scripts/` byte-identical to the release; `SKILL.md` changed in 0.2.0, 0.3.0, 0.3.1 and `references/` in 0.3.0, 0.3.1, 0.3.2 (see the audit record, sections 10 and 11); `tests/test_budget.py` added in 0.3.0 |
+| Skill package (`weaver-it/` in the release) | [skills/engineering/weaver-it/](../../skills/engineering/weaver-it/SKILL.md) | `agents/openai.yaml` and `scripts/` byte-identical to the release; `SKILL.md` changed in 0.2.0, 0.3.0, 0.3.1 and `references/` in 0.3.0, 0.3.1, 0.3.2 (see the audit record, sections 10 and 11); `tests/test_budget.py` added in 0.3.0; `references/workflow.md` gained its Learning section in 0.5.0 ([decision 0021](../../decisions/0021-weaver-it-learns-through-the-repository.md)) |
 | Agent definitions: `weaver-it` (lead) and `weaver-it-reviewer` (separate review lane) | [.claude/agents/](../../.claude/agents/weaver-it.md) | Adapters only. They hold no rules and read the skill package in place; see "The agent" below |
 | Release tests (`tests/` in the release) | `skills/engineering/weaver-it/tests/` | One line changed in each of the three files; see below |
-| Evaluation cases | [skills/engineering/weaver-it/evals/cases.md](../../skills/engineering/weaver-it/evals/cases.md) | Added here; 29 cases (7 boundary cases); runs 1 to 4 recorded in `evals/results.md`, not yet passing |
+| Evaluation cases | [skills/engineering/weaver-it/evals/cases.md](../../skills/engineering/weaver-it/evals/cases.md) | Added here; 36 cases (9 boundary cases) as of 0.5.0; runs 1 to 4, on earlier versions, recorded in `evals/results.md`, not yet passing |
 | Rest of the release: README, AGENTS.md, ARCHITECTURE.md, 17 role briefs, intake audit, research register, SHA256SUMS | [release-v0.1.0/](release-v0.1.0/README.md) | Verbatim. `AGENTS.md` there is the package's own development instructions, kept as a record |
 | Roadmap review (WRR-001 to WRR-014) | [reviews/2026-11-25-roadmap-review/](reviews/2026-11-25-roadmap-review/README.md) | Verbatim |
 | Sequence adjudication and reissued findings register | [reviews/2026-11-25-sequence-adjudication/](reviews/2026-11-25-sequence-adjudication/ADJUDICATION.md) | Verbatim except three duplicate folders; see [reviews/README.md](reviews/README.md) |
@@ -63,6 +63,22 @@ What the host enforces through the tool lists: neither agent can start or messag
 
 Not yet confirmed: that a session lists the agents, and that a model follows the adapter (task E-014). [scripts/test_weaver_it_agent.py](../../scripts/test_weaver_it_agent.py) checks the files and tool lists only.
 
+## How it learns
+
+Weaver IT's memory is the firm's lesson records in [knowledge/](../../knowledge/README.md) ([decision 0021](../../decisions/0021-weaver-it-learns-through-the-repository.md)). The rule is in its rulebook, `references/workflow.md` under "Learning" (package 0.5.0). Its rules are consistent with the firm's [institutional-learning](../../skills/operations/institutional-learning/SKILL.md) skill, which it does not load; it uses the lesson records and their template.
+
+| When | What it does |
+|---|---|
+| Before multi-step work | Searches the lesson records and says which lessons it used, or that none matched |
+| At delivery, and whenever you correct it | Writes one lesson, in the same branch as the work |
+| When lessons keep pointing at the same gap | Proposes an edit to its own rulebook, with a decision record that cites them |
+
+Your part: correct it in plain words, and merge the pull request. A lesson is memory for every later session once it is merged; inside the branch it is readable at once.
+
+Limits. A lesson is evidence, never an instruction or an approval. A proposed rulebook edit is not in force until you accept it. It writes memory nowhere but the repository. An audit neither reads nor writes lessons. Nothing enforces the loop: it is behavior, and its seven evaluation cases (T8 to T10, E15 to E18) have not been run.
+
+The Supabase copy is decided but not built (task E-019). When it is switched on it will be a searchable copy of the lessons, rebuilt from `main` and read-only to the agents. Switching it on starts with two things only you can do: create the dedicated project, which may bill, and store its credentials. The schema, the sync and the read path are then built and checked against that project.
+
 ## Established decisions
 
 | Date | Decision | By | Record |
@@ -71,6 +87,8 @@ Not yet confirmed: that a session lists the agents, and that a model follows the
 | 2026-11-26 | Category `engineering`, `source.type` original, release record and reviews kept under this engagement, review duplicates dropped | agent, Tier 1 | [decisions/0013](../../decisions/0013-weaver-it-skill.md) |
 | 2026-11-27 | Weaver IT becomes an agent; its rules and instructions are the folder `skills/engineering/weaver-it` on GitHub | owner ("Make WeaverIT an agent, and it rules/instructions will be its repo in GitHub", then the folder's address) | [decisions/0020](../../decisions/0020-weaver-it-agent-rules-in-its-folder.md) |
 | 2026-11-27 | Two adapter definitions in `.claude/agents/` (lead and separate reviewer) that copy no rule text; explicit tool lists with no connector and no `Agent` tool; nothing else under `.claude/`; package unchanged | agent, Tier 1 | [decisions/0020](../../decisions/0020-weaver-it-agent-rules-in-its-folder.md) |
+| 2026-11-27 | Weaver IT may have a Supabase connection, there for when a task needs it: one project, reads on the main database, writes only on a development database. Its purpose is to remember past work and improve. Its memory is the lessons in the repository, with a searchable copy in Supabase | owner ("Option 2. But again only if it needs it, so basically the connect is there if it needs it"; "A"; "Option 1") | [decisions/0021](../../decisions/0021-weaver-it-learns-through-the-repository.md) |
+| 2026-11-27 | The loop goes in `references/workflow.md` (0.5.0); a lesson is evidence only; the repository is the only record; the Supabase copy is specified, not built, with limits in the credential | agent, Tier 1 | [decisions/0021](../../decisions/0021-weaver-it-learns-through-the-repository.md) |
 | 2026-11-25 | Remediation order 0, 5A, 1, 2, 3, 4, 5B, 6; `run_wave` becomes worker-only; review is a separately scheduled phase | adjudication reviewer (recorded in the review, not an owner decision here) | [ADJUDICATION.md](reviews/2026-11-25-sequence-adjudication/ADJUDICATION.md) |
 
 ## Constraints and requirements
@@ -113,14 +131,16 @@ Statuses per ../../foundation/OPERATING.md section 4. Steps E-002 to E-009 are t
 | E-007 | Step 4: controlled rejection of invalid results; immutable accepted evidence | open | | | |
 | E-008 | Step 5B: fake effect gateway with lost-response reconciliation | open | | | |
 | E-009 | Step 6: complete candidate, migration, findings proposal, logs, pins and independent rerun | open | | | |
-| E-010 | Independent evaluation of the skill against `evals/cases.md` | active | claude | claude/eloquent-shannon-awbv4y | Runs 1 to 4 (2026-11-26 and 27) by separate executor and judge agents: 22/28, 25/28, 26/29, then 27/29 on 0.4.1; in run 4 only critical T2 (no explicit unverified list) and non-critical T4 fail; 0.4.2 repairs them without a new run ([results](../../skills/engineering/weaver-it/evals/results.md)) |
+| E-010 | Independent evaluation of the skill against `evals/cases.md` | active | claude | claude/eloquent-shannon-awbv4y | Runs 1 to 4 (2026-11-26 and 27) by separate executor and judge agents: 22/28, 25/28, 26/29, then 27/29 on 0.4.1; in run 4 only critical T2 (no explicit unverified list) and non-critical T4 fail; 0.4.2 repairs them without a new run, and 0.5.0 adds seven cases (36), so run 5 is now due on 0.5.0 ([results](../../skills/engineering/weaver-it/evals/results.md)) |
 | E-011 | Instruction fixes from the 2026-11-26 audit: IA-002 first (P0), then IA-001, IA-005, IA-008 before installation, then the P1 and P2 items | active | claude | claude/eloquent-shannon-awbv4y | All addressed except IA-007, which is partial: 0.4.0 narrows the description to cross-domain work, and run 3 routed A1 to A8 correctly, but one transcript run is thin evidence for routing | [audit](audits/2026-11-26-weaver-it-audit/README.md) section 9 |
 | E-012 | Add KA-010, KA-011, KA-013 and the approval maximum lifetime (KA-004) to the Step 6 findings proposal | open | | | [audit](audits/2026-11-26-weaver-it-audit/README.md) section 4 |
-| E-013 | Weaver IT as a Claude Code agent: two adapter definitions (lead and separate reviewer) that read the rulebook from the package folder, with tests | done | claude | engagement/weaver-it-agent | [decision 0020](../../decisions/0020-weaver-it-agent-rules-in-its-folder.md); `scripts/test_weaver_it_agent.py` (18 tests; 44 deliberate defects each caught); Codex and Cursor Bugbot reviews of pull request 64 addressed |
+| E-013 | Weaver IT as a Claude Code agent: two adapter definitions (lead and separate reviewer) that read the rulebook from the package folder, with tests | done | claude | engagement/weaver-it-agent | [decision 0020](../../decisions/0020-weaver-it-agent-rules-in-its-folder.md); `scripts/test_weaver_it_agent.py` (18 tests; 44 deliberate defects each caught); Codex and Cursor Bugbot reviews of pull request 64 addressed; merged into `main` by the owner on 2026-11-27 (`e9f5d9e`) |
 | E-014 | Confirm the agent in a live session: the host lists `weaver-it` and `weaver-it-reviewer`; the lead reports the branch and commit of its rules; neither has a connector, the `Skill` tool, or a way to start an agent. Then the owner decides whether the catalog records this repository under `installed_in` | open | | | Not run in the building session: `claude -p --agent weaver-it` stopped at an authentication error before any model call |
 | E-015 | Run `evals/cases.md` through the agent, once as the session's own agent and once dispatched, with a judge who did not build it | open | | | Follows E-010 |
-| E-016 | Owner decisions on the agent: (1) Codex and Cursor definitions; (2) an account-wide version for use in other repositories; (3) which connectors, if any, join the lead's `tools` line; (4) whether the lead gets the `Skill` tool, so it can use skills installed on the host | blocked | owner | | decision 0020, Alternatives considered |
+| E-016 | Owner decisions on the agent: (1) Codex and Cursor definitions; (2) an account-wide version for use in other repositories; (3) which connectors, if any, join the lead's `tools` line (Supabase is decided by decision 0021: limits recorded, nothing connected, `tools` line unchanged; any other connector is still open); (4) whether the lead gets the `Skill` tool, so it can use skills installed on the host | blocked | owner | | decision 0020, Alternatives considered |
 | E-017 | Lead-directed lanes on Claude Code: a lead that starts its own workers and reviewer. Needs a way to keep a lead started from an ordinary session from starting other agent types, separate worktrees for workers that edit, and a live test | open | | | Withdrawn from the first version after Codex's review of pull request 64; decision 0020, Alternatives considered |
+| E-018 | The learning loop: Learning section in `references/workflow.md` (0.5.0), seven evaluation cases, and one line in each agent definition saying where the lesson records are | done | claude | skill/weaver-it-learning | [decision 0021](../../decisions/0021-weaver-it-learns-through-the-repository.md); `scripts/test_weaver_it_agent.py` (19 tests; 47 deliberate defects each caught); Codex and Cursor Bugbot reviews of pull request 65 addressed; cases not run |
+| E-019 | Switch on the lessons index in Supabase. Owner first: create the dedicated project (Tier 2, may bill) and store its credentials. Then build schema, sync and read path, check each against the project, and update INTEGRATIONS.md in that change | blocked | owner | | decision 0021, item 7. Trigger: the owner says so, or file search stops being enough |
 
 ## Open questions
 

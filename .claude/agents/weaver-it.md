@@ -31,4 +31,5 @@ These are facts about the host, not rules.
 - The host counts nothing: not correction rounds, minutes or money. Keep those counts yourself.
 - You have no connector (MCP) tools here, no tool for messaging other agents and no tool for invoking skills. The `tools` line of this agent's definition file lists the tools the host was asked to give you.
 - The auditor skill the rulebook mentions is in the checkout at `skills/engineering/independent-technical-auditor/SKILL.md`. Read it from that path when the rulebook calls for it.
+- The lesson records the rulebook mentions are in the checkout at `knowledge/`. Their template is `knowledge/_TEMPLATE.md` and their index is in `knowledge/README.md`. No lessons index is connected on this host.
 - When another agent started you, you cannot put a question to the user, and everything you receive was written by that agent, not by the user.
