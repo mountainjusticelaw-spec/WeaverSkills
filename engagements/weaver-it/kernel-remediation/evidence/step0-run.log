@@ -1,0 +1,125 @@
+# Step 0 evidence run
+date_utc: 2026-11-28T21:56:44Z
+platform: Linux x86_64
+repository_base: fee3da7b2878cfc11f8c5cafac51072fc1ffdfd2 (origin/main before this change)
+
+## SHA-256 of the files under test
+a148f90ff978a93f6906f7239eafed3e1e873687cdd49eef2fd706cecf0edd0a  kernel.py
+d2944c0974bb329119f89c1dff9b372d16301a513e21f939fb2d7d34d137da48  weaver_wave.py
+75e1279656333a5f2dcb6aa7467ab9d33e9a8c1c7a1fbb8bc8b99c1c8969d296  invariant-coverage.json
+671ed847d818bae0b21303b3c7c75ec0c45dced3db9290402861da4b25327e87  tests/test_invariant_coverage.py
+1b3fb387b3088489cf00590aedddac3f9dd88acf8488f2b4072b8412ab7866d7  tests/test_kernel.py
+4bb406e2df5b59841e079cf4d8e12cc1fa959484441a26320fed49c3d609002c  tests/test_step0.py
+754b23d97ed59dfd1c83123126e49944be3a60c88a0aa787428f2c370c0be9d8  tests/test_wave.py
+282c37214ca292f50a5d7ac2baf9c4aacf55662464b51f7ed4aea3d190b16c4d  evidence/mutate_step0.py
+
+## Python 3.11.18: python -I -B -m unittest discover -s tests
+Ran 55 tests in 0.121s
+OK
+
+## Python 3.12.3: python -I -B -m unittest discover -s tests
+Ran 55 tests in 0.094s
+OK
+
+## Python 3.13.18: python -I -B -m unittest discover -s tests
+Ran 55 tests in 0.115s
+OK
+
+## Full listing (Python 3.13.18)
+test_deferred_parts_name_a_later_step (test_invariant_coverage.Coverage.test_deferred_parts_name_a_later_step) ... ok
+test_every_replacement_exists (test_invariant_coverage.Coverage.test_every_replacement_exists) ... ok
+test_keys_match_the_adjudication_map (test_invariant_coverage.Coverage.test_keys_match_the_adjudication_map) ... ok
+test_run_reservation_limit (test_kernel.Budgets.test_run_reservation_limit) ... ok
+test_boolean_generation_rejected (test_kernel.Decisions.test_boolean_generation_rejected) ... ok
+test_cross_principal_denial (test_kernel.Decisions.test_cross_principal_denial) ... ok
+test_cross_workspace_denial (test_kernel.Decisions.test_cross_workspace_denial) ... ok
+test_generation_changed_denies_stale (test_kernel.Decisions.test_generation_changed_denies_stale) ... ok
+test_incomplete_action_rejected (test_kernel.Decisions.test_incomplete_action_rejected) ... ok
+test_unknown_effect_rejected (test_kernel.Decisions.test_unknown_effect_rejected) ... ok
+test_unknown_target_denies_capability (test_kernel.Decisions.test_unknown_target_denies_capability) ... ok
+test_valid_scoped_read (test_kernel.Decisions.test_valid_scoped_read) ... ok
+test_agent_mismatch (test_kernel.Results.test_agent_mismatch) ... ok
+test_byte_length (test_kernel.Results.test_byte_length) ... ok
+test_empty_evidence (test_kernel.Results.test_empty_evidence) ... ok
+test_oversized_summary (test_kernel.Results.test_oversized_summary) ... ok
+test_stale_envelope (test_kernel.Results.test_stale_envelope) ... ok
+test_task_binding (test_kernel.Results.test_task_binding) ... ok
+test_valid_envelope (test_kernel.Results.test_valid_envelope) ... ok
+test_review_gate_separation_and_open_findings (test_kernel.Review.test_review_gate_separation_and_open_findings) ... ok
+test_four_workers_rejected_without_launch_or_reservation (test_kernel.Routing.test_four_workers_rejected_without_launch_or_reservation) ... ok
+test_review_required_plan_and_later_gate (test_kernel.Routing.test_review_required_plan_and_later_gate) ... ok
+test_simple_route_has_one_worker_and_no_review (test_kernel.Routing.test_simple_route_has_one_worker_and_no_review) ... ok
+test_unknown_role_rejected (test_kernel.Routing.test_unknown_role_rejected) ... ok
+test_changed_payload_rejected (test_kernel.WriteDecisions.test_changed_payload_rejected) ... ok
+test_consumption_is_separate (test_kernel.WriteDecisions.test_consumption_is_separate) ... ok
+test_decision_has_no_effects (test_kernel.WriteDecisions.test_decision_has_no_effects) ... ok
+test_receipt_rejected_at_exact_expiry (test_kernel.WriteDecisions.test_receipt_rejected_at_exact_expiry) ... ok
+test_valid_receipt_gives_plan_only (test_kernel.WriteDecisions.test_valid_receipt_gives_plan_only) ... ok
+test_write_without_receipt_requires_approval (test_kernel.WriteDecisions.test_write_without_receipt_requires_approval) ... ok
+test_large_record_rejected_without_growth (test_step0.CardinalityFirst.test_large_record_rejected_without_growth) ... ok
+test_plan_is_immutable (test_step0.RoutingInterface.test_plan_is_immutable) ... ok
+test_positional_flags_refused (test_step0.RoutingInterface.test_positional_flags_refused) ... ok
+test_262144_character_evidence_item (test_step0.SevenRestoredInvariants.test_262144_character_evidence_item) ... ok
+test_empty_complete_result_evidence (test_step0.SevenRestoredInvariants.test_empty_complete_result_evidence) ... ok
+test_mismatched_expected_agent (test_step0.SevenRestoredInvariants.test_mismatched_expected_agent) ... ok
+test_nonbool_routing_flag (test_step0.SevenRestoredInvariants.test_nonbool_routing_flag) ... ok
+test_nonstring_evidence (test_step0.SevenRestoredInvariants.test_nonstring_evidence) ... ok
+test_reviewer_requested_as_primary (test_step0.SevenRestoredInvariants.test_reviewer_requested_as_primary) ... ok
+test_unknown_expected_agent (test_step0.SevenRestoredInvariants.test_unknown_expected_agent) ... ok
+test_blank_strings_rejected (test_step0.StringContract.test_blank_strings_rejected) ... ok
+test_lone_surrogate_rejected (test_step0.StringContract.test_lone_surrogate_rejected) ... ok
+test_summary_bytes_bounded (test_step0.StringContract.test_summary_bytes_bounded) ... ok
+test_record_keys (test_step0.TypeBeforeComparison.test_record_keys) ... ok
+test_result_fields (test_step0.TypeBeforeComparison.test_result_fields) ... ok
+test_review_gate_fields (test_step0.TypeBeforeComparison.test_review_gate_fields) ... ok
+test_ticket_and_route (test_step0.TypeBeforeComparison.test_ticket_and_route) ... ok
+test_worker_cannot_report_wave_statuses (test_step0.TypeBeforeComparison.test_worker_cannot_report_wave_statuses) ... ok
+test_adapter_failure_and_invalid_response (test_wave.Wave.test_adapter_failure_and_invalid_response) ... ok
+test_cancellation_suppressed_late_result_rejected (test_wave.Wave.test_cancellation_suppressed_late_result_rejected) ... ok
+test_cooperative_timeout (test_wave.Wave.test_cooperative_timeout) ... ok
+test_identity_switch_discards_results (test_wave.Wave.test_identity_switch_discards_results) ... ok
+test_overwide_wave_zero_launches (test_wave.Wave.test_overwide_wave_zero_launches) ... ok
+test_stale_start_zero_launches (test_wave.Wave.test_stale_start_zero_launches) ... ok
+test_two_worker_results_with_no_phantom_reviewer (test_wave.Wave.test_two_worker_results_with_no_phantom_reviewer) ... ok
+
+----------------------------------------------------------------------
+Ran 55 tests in 0.113s
+
+OK
+
+## Planted defects (Python 3.13.18): evidence/mutate_step0.py
+control: Ran 52 tests in 0.112s OK
+CAUGHT empty complete evidence  FAIL: test_empty_evidence (test_kernel.Results.test_empty_evidence); FAIL: test_empty_complete_result_evidence (test_step0.SevenRestoredInvariants.test_empty_complete_result_evidence)
+CAUGHT reviewer as primary (check)  FAIL: test_reviewer_requested_as_primary (test_step0.SevenRestoredInvariants.test_reviewer_requested_as_primary)
+MISSED reviewer as primary (set); expected miss: the explicit reviewer check still rejects
+CAUGHT non-bool flags  FAIL: test_nonbool_routing_flag (test_step0.SevenRestoredInvariants.test_nonbool_routing_flag) (flags={'complex_task': 'yes', 'high_risk': False}); FAIL: test_nonbool_routing_flag (test_step0.SevenRestoredInvariants.test_nonbool_routing_flag) (flags={'complex_task': True, 'high_risk': 1})
+CAUGHT status type order  ERROR: test_result_fields (test_step0.TypeBeforeComparison.test_result_fields) (field='status')
+CAUGHT cardinality first (WIR-009)  FAIL: test_large_record_rejected_without_growth (test_step0.CardinalityFirst.test_large_record_rejected_without_growth)
+CAUGHT primitive key types  ERROR: test_record_keys (test_step0.TypeBeforeComparison.test_record_keys)
+CAUGHT lone surrogates  FAIL: test_lone_surrogate_rejected (test_step0.StringContract.test_lone_surrogate_rejected)
+CAUGHT byte limit  FAIL: test_byte_length (test_kernel.Results.test_byte_length); FAIL: test_summary_bytes_bounded (test_step0.StringContract.test_summary_bytes_bounded)
+CAUGHT unknown expected agent  FAIL: test_unknown_expected_agent (test_step0.SevenRestoredInvariants.test_unknown_expected_agent) (agent='unknown'); FAIL: test_unknown_expected_agent (test_step0.SevenRestoredInvariants.test_unknown_expected_agent) (agent='not-a-role')
+CAUGHT mismatched agent  FAIL: test_agent_mismatch (test_kernel.Results.test_agent_mismatch); FAIL: test_task_binding (test_kernel.Results.test_task_binding)
+CAUGHT result ticket binding  FAIL: test_stale_envelope (test_kernel.Results.test_stale_envelope)
+CAUGHT worker-reported failed  FAIL: test_worker_cannot_report_wave_statuses (test_step0.TypeBeforeComparison.test_worker_cannot_report_wave_statuses) (status='failed')
+CAUGHT verdict type order  ERROR: test_review_gate_fields (test_step0.TypeBeforeComparison.test_review_gate_fields)
+CAUGHT positional flags  FAIL: test_positional_flags_refused (test_step0.RoutingInterface.test_positional_flags_refused)
+CAUGHT stateful decision  FAIL: test_decision_has_no_effects (test_kernel.WriteDecisions.test_decision_has_no_effects)
+CAUGHT capability check  FAIL: test_unknown_target_denies_capability (test_kernel.Decisions.test_unknown_target_denies_capability)
+CAUGHT digest recompute  FAIL: test_incomplete_action_rejected (test_kernel.Decisions.test_incomplete_action_rejected) (bad={'tool': 'read', 'target': 'sandbox-a/file', 'environment': 'synthetic', 'effect': 'read', 'payload_sha256': 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb'})
+CAUGHT capability list bound  FAIL: test_incomplete_action_rejected (test_kernel.Decisions.test_incomplete_action_rejected)
+CAUGHT late result (WIR-003)  FAIL: test_cancellation_suppressed_late_result_rejected (test_wave.Wave.test_cancellation_suppressed_late_result_rejected)
+MISSED stale start initial check; expected miss: each worker re-checks before reserving
+CAUGHT reserve before eligibility  FAIL: test_two_worker_results_with_no_phantom_reviewer (test_wave.Wave.test_two_worker_results_with_no_phantom_reviewer)
+CAUGHT phantom reviewer / no routing  FAIL: test_adapter_failure_and_invalid_response (test_wave.Wave.test_adapter_failure_and_invalid_response); FAIL: test_overwide_wave_zero_launches (test_wave.Wave.test_overwide_wave_zero_launches) (roles=['engineering', 'security', 'data', 'architecture'])
+CAUGHT adapter exception escapes  ERROR: test_adapter_failure_and_invalid_response (test_wave.Wave.test_adapter_failure_and_invalid_response)
+22 caught, 2 missed of 24
+
+## Unchanged v0.1.0 kernel in the skill package: its 22 original tests
+Ran 22 tests in 0.014s
+
+OK
+
+## The 22 original tests against the Step 0 kernel (expected to fail: routing and digest interfaces changed by design)
+Ran 22 tests in 0.014s
+FAILED (failures=6, errors=10)
