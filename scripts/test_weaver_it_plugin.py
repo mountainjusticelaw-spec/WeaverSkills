@@ -41,6 +41,15 @@ class Bundle(unittest.TestCase):
         for name, version in bundled.items():
             self.assertEqual(version, catalog[name], name)
 
+    def test_content_change_needs_a_new_version(self):
+        # Claude Code keeps an installed copy until the version changes.
+        releases = json.loads((PLUGIN / build.RELEASES).read_text())['versions']
+        version = json.loads((PLUGIN / '.claude-plugin' / 'plugin.json').read_text())['version']
+        self.assertIn(version, releases, 'add the new version and its digest to RELEASES.json')
+        self.assertEqual(releases[version], build.content_digest(),
+                         'content changed: raise the version and record build_weaver_it_plugin.py --digest')
+        self.assertEqual(len(set(releases.values())), len(releases), 'two versions share one digest')
+
     def test_markdown_links_stay_inside_the_plugin(self):
         for md in sorted(PLUGIN.rglob('*.md')):
             for target in MD_LINK.findall(md.read_text(encoding='utf-8')):
@@ -68,13 +77,16 @@ class Manifests(unittest.TestCase):
         self.assertEqual(entries['weaver-it']['source'], './plugins/weaver-it')
         self.assertEqual(entries['weaver-it']['version'], self.plugin['version'])
         self.assertIn('not for reproduction', self.market['description'].lower())
+        self.assertIn('not for reproduction', entries['weaver-it']['description'].lower())
 
-    def test_personal_plugin_adds_no_hooks_connectors_or_commands(self):
-        # A plugin hook or connector applies to every session where the plugin
-        # is enabled. Adding one is a separate decision (decision 0024).
-        for name in ('hooks', '.mcp.json', 'commands', 'monitors', 'bin', '.lsp.json'):
+    def test_personal_plugin_adds_no_skills_hooks_connectors_or_commands(self):
+        # A plugin's skills, hooks and connectors reach every session where the
+        # plugin is enabled; a skill whose description matches loads on its own.
+        # The rulebook therefore sits under rules/, read by the agents only.
+        for name in ('skills', 'hooks', '.mcp.json', 'commands', 'monitors', 'bin', '.lsp.json', 'output-styles'):
             self.assertFalse((PLUGIN / name).exists(), name)
-        for key in ('hooks', 'mcpServers', 'commands', 'lspServers', 'monitors'):
+        self.assertEqual(build.BUNDLE_DIR, 'rules')
+        for key in ('skills', 'hooks', 'mcpServers', 'commands', 'lspServers', 'monitors', 'outputStyles'):
             self.assertNotIn(key, self.plugin)
         self.assertEqual(sorted(p.name for p in (PLUGIN / 'agents').iterdir()),
                          sorted(f'{a}.md' for a in AGENTS))
@@ -105,7 +117,7 @@ class Agents(unittest.TestCase):
         for agent in AGENTS:
             _, body = frontmatter(PLUGIN / 'agents' / f'{agent}.md')
             refs = ROOT_REF.findall(body)
-            self.assertIn('skills/weaver-it/SKILL.md', refs, agent)
+            self.assertIn('rules/weaver-it/SKILL.md', refs, agent)
             for rel in refs:
                 with self.subTest(agent=agent, path=rel):
                     self.assertTrue((PLUGIN / rel.rstrip('.,')).exists())
@@ -120,6 +132,10 @@ class Agents(unittest.TestCase):
                                   'git rev-parse'):
                     self.assertNotIn(repo_path, body)
                 self.assertIn('Lesson to file', body)
+                # A knowledge/ folder alone does not make a project this repository.
+                self.assertIn('git remote get-url origin', body)
+                self.assertIn('mountainjusticelaw-spec/WeaverSkills', body)
+                self.assertIn('if you are unsure', body)
 
     def test_reviewer_named_with_plugin_namespace(self):
         _, body = frontmatter(PLUGIN / 'agents' / 'weaver-it.md')

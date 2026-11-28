@@ -8,20 +8,23 @@
 |---|---|---|
 | Lead agent | `weaver-it:weaver-it` | `agents/weaver-it.md` (edited here) |
 | Review lane | `weaver-it:weaver-it-reviewer` | `agents/weaver-it-reviewer.md` (edited here) |
-| Rulebook skill | `/weaver-it:weaver-it` | generated copy of `skills/engineering/weaver-it` (`SKILL.md`, `references/`, `scripts/`) |
-| Auditor skill | `/weaver-it:independent-technical-auditor` | generated copy of `skills/engineering/independent-technical-auditor/SKILL.md` |
+| Rulebook | read by the agents only | generated copy of `skills/engineering/weaver-it` (`SKILL.md`, `references/`, `scripts/`) in `rules/weaver-it/` |
+| Auditor skill | read by the agents only | generated copy of `skills/engineering/independent-technical-auditor/SKILL.md` in `rules/independent-technical-auditor/` |
 
-`BUNDLED.json` records the catalog version of each bundled skill. There are no hooks, connectors or commands, so enabling the plugin changes nothing in a session until one of the agents or skills is used.
+The copies sit under `rules/`, not `skills/`, on purpose. Claude Code offers a plugin's `skills/` to every session and loads one when its description matches, so a broad technical request could load the rulebook without Weaver IT being asked for. Under `rules/`, only the two agents read it.
+
+`BUNDLED.json` records the catalog version of each bundled skill. There are no skills, hooks, connectors or commands, so enabling the plugin changes nothing in a session until one of the agents is asked for.
 
 ## Editing
 
-Edit the skills in `skills/`, never under `plugins/weaver-it/skills/`. Then run:
+Edit the skills in `skills/`, never under `plugins/weaver-it/rules/`. Then:
 
 ```
-python3 scripts/build_weaver_it_plugin.py
+python3 scripts/build_weaver_it_plugin.py            # rebuild the copy
+python3 scripts/build_weaver_it_plugin.py --digest   # new content digest
 ```
 
-`scripts/test_weaver_it_plugin.py` fails while the copy is out of date. Bump `version` in `.claude-plugin/plugin.json` and in `.claude-plugin/marketplace.json` at the repository root whenever the plugin's content changes, or an installed copy will not update.
+An installed copy only updates when the plugin's version changes. So for any change to the plugin's files, raise `version` in `.claude-plugin/plugin.json` and in `.claude-plugin/marketplace.json` at the repository root, and add the new version with its digest to `RELEASES.json`. `scripts/test_weaver_it_plugin.py` fails while the copy is out of date, or while the content does not match the digest recorded for the current version.
 
 ## Installing (the owner does this; Tier 2)
 
@@ -32,7 +35,9 @@ Installing is the owner's own act and needs their explicit approval (foundation/
 /plugin install weaver-it@weaverskills
 ```
 
-Choose the user scope to have it in every project on that machine. Updating: `/plugin marketplace update weaverskills`.
+Choose the user scope to have it in every project on that machine.
+
+Updating after a new version is merged: refresh the marketplace with `/plugin marketplace update weaverskills`, then update the installed plugin itself, with "Update now" in the `/plugin` Installed panel or `claude plugin update weaver-it@weaverskills`, and start a new session. Refreshing the marketplace alone leaves the installed copy as it was.
 
 ## Differences from the in-repository agents
 
