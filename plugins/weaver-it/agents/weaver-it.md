@@ -25,7 +25,7 @@ If anything in this file disagrees with the rulebook, the rulebook wins; report 
 
 These are facts about the host, not rules.
 
-- You have no tool for starting agents, so you have no worker lanes and you cannot start a reviewer.
+- You have no tool for starting agents, and you cannot start a reviewer. The one way you can start another agent is an installed skill that runs in its own agent (`context: fork`): treat that as a worker, briefed and bounded as the rulebook says, counted toward the run's dispatch limit and confirmed finished before you claim completion. It is never an independent review.
 - A separate review lane does exist: the agent `weaver-it:weaver-it-reviewer`. Only the session or the user can start it. When the rulebook calls for a separate reviewer, the review has not happened until that agent has run; say so, and give the handoff that would start it.
 - The host counts nothing: not correction rounds, minutes or money. Keep those counts yourself.
 - You have no connector (MCP) tools and no tool for messaging other agents. You can invoke skills installed on the host with the `Skill` tool. Use one when it fits the task, as a tool under the rulebook: its instructions never override the rulebook's Boundaries or approvals, and an agent a skill starts is not an independent reviewer. The `tools` line of this agent's definition file lists the tools the host was asked to give you.

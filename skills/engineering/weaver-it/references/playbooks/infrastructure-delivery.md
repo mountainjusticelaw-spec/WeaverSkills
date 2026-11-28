@@ -10,7 +10,7 @@ Use for infrastructure as code, containers and orchestration, CI/CD pipelines, e
 4. **Pipelines are the only path to production.** Build once and promote the same immutable artifact (image digest, package hash) through environments. Stages: lint, unit tests, build, security scans (dependencies, leaked secrets, IaC policy, container image), integration tests, deploy to staging, smoke tests, gated production. Protected branches, required reviews and checks, and short-lived federated credentials (OIDC) instead of long-lived keys.
 5. **Containers and orchestration.** Minimal pinned base images; non-root users; read-only filesystems where possible; resource requests and limits; liveness and readiness probes; secrets from a secret manager, never baked into images; network policies; signed images where supported.
 6. **Release safely.** Choose rolling, blue-green or canary by risk; define the health signal and the automatic rollback trigger before release; keep the previous version deployable. Database changes follow the data playbook's expand and contract.
-7. **Measure delivery.** Use the DORA measures (deployment frequency, lead time, change failure rate, time to restore) to find the real bottleneck before adding tools.
+7. **Measure delivery.** Use DORA's five delivery metrics (deployment frequency, change lead time, change fail rate, failed deployment recovery time, deployment rework rate) to find the real bottleneck before adding tools.
 
 ## Deliverables
 

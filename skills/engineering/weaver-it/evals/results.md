@@ -202,10 +202,10 @@ No run applies to 0.6.0. Run 6 should cover all 41 cases.
 
 ## Open before `evaluated`
 
-0.5.1 makes run 5 stale, so a run 6 on all 36 cases is needed: about 1.6 million tokens at run 5's cost. The owner chose to make it later, through the live agent (decision 0023; engagement task E-015), and decides when.
+0.5.1 and then 0.6.0 make run 5 stale, so a run 6 on 0.6.0 and all 41 cases is needed: about 1.8 million tokens, scaling run 5's cost (1.59 million for 36 cases) by case count (estimate). The owner chose to make it later, through the live agent (decision 0023; engagement task E-015), and decides when.
 
 1. **The owner's reading of the reworded rows** (decision 0023, item 4), A3 and the expiry in T3 above all. Until the owner accepts or changes them, they are the builder's proposals.
-2. **Run 6 on 0.5.1.** It is the first test of the proposal rule (E13, E14, E8, E9, T3), of the audit cases with something to read (T2, T7) and of every reworded row.
+2. **Run 6 on 0.6.0, all 41 cases.** It is the first test of the proposal rule (E13, E14, E8, E9, T3), of the audit cases with something to read (T2, T7), of every reworded row, and of the 0.6.0 cases (T11 to T13, E19, E20).
 3. **T2 and T7 read a listing, not a repository.** The inputs now give the file contents and the full commit, so an answer can be right or wrong about what it read. Nothing is run, so nothing can be Independently Measured. A run through the agent can use a real checkout.
 4. **The project instructions in every session** (Method). The prompts now ask each session to report what was in its context. A run started outside this repository, or on another platform, would show what the skill does without the firm's rules beside it. The agent of decision 0020 runs inside this repository, so for that use the rules are part of the real setting.
 5. **Judge observations from run 5 that point at the skill and get no rule or row change in 0.5.1:** T1 reports a lesson search its evidence does not support (the inputs now say that a repository has lesson records only where its case says so, which makes that checkable); T9 labels a statement Verified without showing the check; T2's unverified list omits an item its own finding names.

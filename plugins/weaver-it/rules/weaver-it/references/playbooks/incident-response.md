@@ -1,6 +1,6 @@
 # Playbook: incident response
 
-Use for outages, degraded service, security incidents and suspected compromise. Follows the shape of NIST SP 800-61 (prepare; detect and analyze; contain, eradicate and recover; learn) and common SRE practice.
+Use for outages, degraded service, security incidents and suspected compromise. Follows NIST SP 800-61 Rev. 3 (2025), which places incident response within the NIST CSF 2.0 functions (govern, identify, protect, detect, respond, recover) with continuous improvement, and common SRE practice. The steps below are the respond and recover work.
 
 ## Method
 
