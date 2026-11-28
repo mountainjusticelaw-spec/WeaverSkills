@@ -63,6 +63,7 @@ REVIEWED_TOOLS = {
     LEAD: {
         "Read", "Grep", "Glob", "Bash", "WebSearch", "WebFetch", "TodoWrite",
         "Edit", "Write", "NotebookEdit", "AskUserQuestion", "TaskCreate", "TaskGet", "TaskUpdate", "TaskList",
+        "Skill",  # decision 0025: the lead may use skills installed on the host, under the rulebook
     },
 }
 MAX_ADAPTER_BYTES = 4096  # the size the package allows one role entry (references/workflow.md)
@@ -270,15 +271,17 @@ class WhatTheHostGrants(unittest.TestCase):
                 front, _ = split(AGENTS_DIR / f"{name}.md")
                 self.assertEqual(sorted(tool_names(front) & REACHES_AGENTS), [])
 
-    def test_no_agent_can_invoke_host_skills(self) -> None:
-        # With the Skill tool an agent can invoke any project, user or plugin skill the host has;
-        # Claude Code's subagent documentation gives leaving Skill out of `tools` as the way to stop
-        # that. Such a skill is instructions from outside the rulebook folder, and one marked
-        # `context: fork` runs in a new agent. The adapters read a skill's files by path instead.
-        for name in EXPECTED:
-            with self.subTest(agent=name):
-                front, _ = split(AGENTS_DIR / f"{name}.md")
-                self.assertNotIn("Skill", tool_names(front))
+    def test_only_the_lead_can_invoke_host_skills_and_the_rulebook_wins(self) -> None:
+        # With the Skill tool an agent can invoke any project, user or plugin skill the host has:
+        # instructions from outside the rulebook, and one marked `context: fork` runs in a new
+        # agent. The owner gave the lead that reach (decision 0025) on condition that the rulebook
+        # still governs. The reviewer stays without it, so the review lane loads only the rulebook.
+        front, _ = split(AGENTS_DIR / f"{REVIEWER}.md")
+        self.assertNotIn("Skill", tool_names(front))
+        front, body = split(AGENTS_DIR / f"{LEAD}.md")
+        self.assertIn("Skill", tool_names(front))
+        self.assertIn("never override the rulebook's Boundaries or approvals", body)
+        self.assertIn("not an independent reviewer", body)
 
     def test_the_reviewer_has_no_file_editing_tools(self) -> None:
         front, _ = split(AGENTS_DIR / f"{REVIEWER}.md")

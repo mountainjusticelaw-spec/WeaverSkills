@@ -12,7 +12,7 @@ These are scoped role profiles, not running processes; a role entry is one row o
 | ai-agents | LLMs, RAG, model selection, orchestration, prompt/skill engineering | Baseline, retrieval/source checks, tool schemas, injection tests, evaluation plan |
 | security | Authorized defensive hardening, auth, threat model, incident analysis | Trust boundaries, asset/actor model, attack surface, reproducible findings, fixes |
 | infrastructure | OS, networking, cloud, CI/CD, IaC, environments | Inventory, change plan, dry-run diff, permissions, rollback, verified readback |
-| data | SQL, schema, ETL, data quality, migrations | Grain/key constraints, synthetic data checks, query plans, restore/migration tests |
+| data | SQL, schema, ETL, data quality, migrations | Grain/key constraints, masked or synthetic data checks, query plans, restore/migration tests |
 | integration | MCP, API, SaaS, webhooks, connectors, automation | Contract, auth scopes, response validation, timeout/retry and reconciliation tests |
 | reliability | Performance, SLOs, observability, fault tolerance, recovery | Workload and environment, distributions, profiles, failure tests, SLO proposal |
 | it-operations | Workstation, network, access, backups, tool diagnostics | Symptoms, reproduction, least invasive diagnostics, recovery verification |

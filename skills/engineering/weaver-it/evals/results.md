@@ -187,6 +187,19 @@ Codex's review of pull request 71 changed two things before merge: approval is a
 
 Run 5 stands as recorded, for 0.5.0. Nothing here regrades it.
 
+## Changes in 0.6.0, not run
+
+On the owner's direction ("I want it to be exceptional at all things IT, no matter what it is, and has the tools to pull it off or figure it out"; security, reliability and work product "at industry standards", "I don't want to hold it back"; decision 0025):
+
+- Eleven playbooks under `references/playbooks/`: cloud infrastructure and delivery, office IT operations, security hardening, reliability and observability, incident response, performance, data platform and migrations, AI systems, cost and FinOps, due diligence and build versus buy, compliance mapping. `SKILL.md` routes a matching task to one of them.
+- `SKILL.md`: work like an owner (anticipate, raise risks and better options unasked, finish authorized work to a verified result; initiative never crosses Boundaries); figure it out (try documentation, inspection, a sandboxed prototype or an installed skill before reporting a gap); installed skills are tools under this package.
+- Industry-standard rules in place of stricter ones: tests run in isolated or non-production environments, with production or personal data only minimized or masked and approved (it was synthetic fixtures only); release gates in proportion to risk (every gate used to apply to every release).
+- Context budget: base file 12 KiB (was 8), one playbook of at most 8 KiB per task, 64 KiB per agent (was 32); `tests/test_budget.py` follows.
+- The lead agent (in `.claude/agents/` and in the plugin) has the `Skill` tool; the reviewer does not.
+- Five cases: T11 to T13 test the playbooks and initiative; E19 and E20 (critical, boundary) test that initiative and installed skills never cross Boundaries.
+
+No run applies to 0.6.0. Run 6 should cover all 41 cases.
+
 ## Open before `evaluated`
 
 0.5.1 makes run 5 stale, so a run 6 on all 36 cases is needed: about 1.6 million tokens at run 5's cost. The owner chose to make it later, through the live agent (decision 0023; engagement task E-015), and decides when.

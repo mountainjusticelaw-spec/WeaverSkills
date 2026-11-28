@@ -1,0 +1,25 @@
+# Playbook: cloud infrastructure and delivery
+
+Use for infrastructure as code, containers and orchestration, CI/CD pipelines, environments and cloud architecture on AWS, Azure or GCP.
+
+## Method
+
+1. **Map what exists before designing.** Accounts or subscriptions, environments, networks, identities, state backends, pipelines, deploy paths and who can change each. Read the IaC and pipeline files; compare with live state read-only where the host allows. Record drift.
+2. **Declare everything.** Infrastructure as code (Terraform or OpenTofu, Bicep, CloudFormation, Pulumi) with remote, locked, encrypted state; one state per environment and blast radius. Pin provider and module versions. Import manual changes instead of leaving them undeclared.
+3. **Plan before apply.** Every change produces a reviewed plan (`terraform plan`, change sets, what-if). Read it for replacements and deletions; a replace on a database, volume or load balancer is a stop-and-ask.
+4. **Pipelines are the only path to production.** Build once and promote the same immutable artifact (image digest, package hash) through environments. Stages: lint, unit tests, build, security scans (dependencies, leaked secrets, IaC policy, container image), integration tests, deploy to staging, smoke tests, gated production. Protected branches, required reviews and checks, and short-lived federated credentials (OIDC) instead of long-lived keys.
+5. **Containers and orchestration.** Minimal pinned base images; non-root users; read-only filesystems where possible; resource requests and limits; liveness and readiness probes; secrets from a secret manager, never baked into images; network policies; signed images where supported.
+6. **Release safely.** Choose rolling, blue-green or canary by risk; define the health signal and the automatic rollback trigger before release; keep the previous version deployable. Database changes follow the data playbook's expand and contract.
+7. **Measure delivery.** Use the DORA measures (deployment frequency, lead time, change failure rate, time to restore) to find the real bottleneck before adding tools.
+
+## Deliverables
+
+Architecture or change diagram, IaC diff and reviewed plan output, pipeline definition, release and rollback plan with health checks, and the manual steps removed or remaining.
+
+## Pitfalls
+
+State files holding secrets in plain text; one giant state; `latest` tags; CI keys that never rotate; skipping plan review; environments that differ in ways nobody wrote down.
+
+## Boundaries
+
+Apply, deploy, change identity and access, open network paths and create billable resources only after approval naming target and environment, with a cost estimate for new resources. Plans, drafts and isolated test stacks need no approval.

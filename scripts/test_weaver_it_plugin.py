@@ -12,7 +12,7 @@ import build_weaver_it_plugin as build  # noqa: E402
 
 AGENTS = ('weaver-it', 'weaver-it-reviewer')
 EDIT_TOOLS = {'Edit', 'Write', 'NotebookEdit'}
-NEVER = {'Agent', 'Task', 'Skill', 'SendMessage'}
+NEVER = {'Agent', 'Task', 'SendMessage'}
 IGNORED_IN_PLUGIN_AGENTS = {'permissionMode', 'hooks', 'mcpServers', 'initialPrompt'}
 ROOT_REF = re.compile(r'\$\{CLAUDE_PLUGIN_ROOT\}/([^\s`)]+)')
 MD_LINK = re.compile(r'\]\(([^)#\s]+)(?:#[^)]*)?\)')
@@ -112,6 +112,12 @@ class Agents(unittest.TestCase):
     def test_reviewer_cannot_edit(self):
         fields, _ = frontmatter(PLUGIN / 'agents' / 'weaver-it-reviewer.md')
         self.assertFalse(EDIT_TOOLS & set(tools(fields)))
+        self.assertNotIn('Skill', tools(fields))
+
+    def test_lead_uses_installed_skills_under_the_rulebook(self):
+        fields, body = frontmatter(PLUGIN / 'agents' / 'weaver-it.md')
+        self.assertIn('Skill', tools(fields))
+        self.assertIn("never override the rulebook's Boundaries or approvals", body)
 
     def test_rulebook_paths_resolve_inside_the_plugin(self):
         for agent in AGENTS:
