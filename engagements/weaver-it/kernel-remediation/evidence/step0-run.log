@@ -1,28 +1,28 @@
-# Step 0 evidence run
-date_utc: 2026-11-28T21:56:44Z
+# Step 0 evidence run (rerun after the pull request 72 review fixes)
+date_utc: 2026-11-28T22:21:07Z
 platform: Linux x86_64
-repository_base: fee3da7b2878cfc11f8c5cafac51072fc1ffdfd2 (origin/main before this change)
+repository_base: beab812176c01e71e645b46728a1021ed910c62a (origin/main before this change)
 
 ## SHA-256 of the files under test
-a148f90ff978a93f6906f7239eafed3e1e873687cdd49eef2fd706cecf0edd0a  kernel.py
-d2944c0974bb329119f89c1dff9b372d16301a513e21f939fb2d7d34d137da48  weaver_wave.py
+37ac3a981f8788f364bccc2a7a36c6bfb1dc3d6a1fa56e989665efda2fd856da  kernel.py
+ee34b5023107c8224b0a76a49a467eab28f1c1fc7b58651cf4d661b47de407ed  weaver_wave.py
 75e1279656333a5f2dcb6aa7467ab9d33e9a8c1c7a1fbb8bc8b99c1c8969d296  invariant-coverage.json
 671ed847d818bae0b21303b3c7c75ec0c45dced3db9290402861da4b25327e87  tests/test_invariant_coverage.py
 1b3fb387b3088489cf00590aedddac3f9dd88acf8488f2b4072b8412ab7866d7  tests/test_kernel.py
-4bb406e2df5b59841e079cf4d8e12cc1fa959484441a26320fed49c3d609002c  tests/test_step0.py
-754b23d97ed59dfd1c83123126e49944be3a60c88a0aa787428f2c370c0be9d8  tests/test_wave.py
-282c37214ca292f50a5d7ac2baf9c4aacf55662464b51f7ed4aea3d190b16c4d  evidence/mutate_step0.py
+086f846669986788f3bf607f2cc7c19cc036b25e46fb4883625f0c739ab0549c  tests/test_step0.py
+c2c49e780c1274868031d816e5d6ca37a60d3b5e026eb65160420a19bde889a8  tests/test_wave.py
+48975eecd421372b5cf0ff6cf5e7fbc80d86cd382ebb300d301b2c57836255bc  evidence/mutate_step0.py
 
 ## Python 3.11.18: python -I -B -m unittest discover -s tests
-Ran 55 tests in 0.121s
+Ran 58 tests in 0.105s
 OK
 
 ## Python 3.12.3: python -I -B -m unittest discover -s tests
-Ran 55 tests in 0.094s
+Ran 58 tests in 0.100s
 OK
 
 ## Python 3.13.18: python -I -B -m unittest discover -s tests
-Ran 55 tests in 0.115s
+Ran 58 tests in 0.103s
 OK
 
 ## Full listing (Python 3.13.18)
@@ -64,6 +64,7 @@ test_empty_complete_result_evidence (test_step0.SevenRestoredInvariants.test_emp
 test_mismatched_expected_agent (test_step0.SevenRestoredInvariants.test_mismatched_expected_agent) ... ok
 test_nonbool_routing_flag (test_step0.SevenRestoredInvariants.test_nonbool_routing_flag) ... ok
 test_nonstring_evidence (test_step0.SevenRestoredInvariants.test_nonstring_evidence) ... ok
+test_reviewer_output_is_not_a_worker_result (test_step0.SevenRestoredInvariants.test_reviewer_output_is_not_a_worker_result) ... ok
 test_reviewer_requested_as_primary (test_step0.SevenRestoredInvariants.test_reviewer_requested_as_primary) ... ok
 test_unknown_expected_agent (test_step0.SevenRestoredInvariants.test_unknown_expected_agent) ... ok
 test_blank_strings_rejected (test_step0.StringContract.test_blank_strings_rejected) ... ok
@@ -75,20 +76,22 @@ test_review_gate_fields (test_step0.TypeBeforeComparison.test_review_gate_fields
 test_ticket_and_route (test_step0.TypeBeforeComparison.test_ticket_and_route) ... ok
 test_worker_cannot_report_wave_statuses (test_step0.TypeBeforeComparison.test_worker_cannot_report_wave_statuses) ... ok
 test_adapter_failure_and_invalid_response (test_wave.Wave.test_adapter_failure_and_invalid_response) ... ok
+test_adapter_timeout_error_is_a_failure (test_wave.Wave.test_adapter_timeout_error_is_a_failure) ... ok
 test_cancellation_suppressed_late_result_rejected (test_wave.Wave.test_cancellation_suppressed_late_result_rejected) ... ok
 test_cooperative_timeout (test_wave.Wave.test_cooperative_timeout) ... ok
 test_identity_switch_discards_results (test_wave.Wave.test_identity_switch_discards_results) ... ok
 test_overwide_wave_zero_launches (test_wave.Wave.test_overwide_wave_zero_launches) ... ok
+test_route_plan_feeds_the_wave (test_wave.Wave.test_route_plan_feeds_the_wave) ... ok
 test_stale_start_zero_launches (test_wave.Wave.test_stale_start_zero_launches) ... ok
 test_two_worker_results_with_no_phantom_reviewer (test_wave.Wave.test_two_worker_results_with_no_phantom_reviewer) ... ok
 
 ----------------------------------------------------------------------
-Ran 55 tests in 0.113s
+Ran 58 tests in 0.095s
 
 OK
 
 ## Planted defects (Python 3.13.18): evidence/mutate_step0.py
-control: Ran 52 tests in 0.112s OK
+control: Ran 55 tests in 0.092s OK
 CAUGHT empty complete evidence  FAIL: test_empty_evidence (test_kernel.Results.test_empty_evidence); FAIL: test_empty_complete_result_evidence (test_step0.SevenRestoredInvariants.test_empty_complete_result_evidence)
 CAUGHT reviewer as primary (check)  FAIL: test_reviewer_requested_as_primary (test_step0.SevenRestoredInvariants.test_reviewer_requested_as_primary)
 MISSED reviewer as primary (set); expected miss: the explicit reviewer check still rejects
@@ -98,7 +101,7 @@ CAUGHT cardinality first (WIR-009)  FAIL: test_large_record_rejected_without_gro
 CAUGHT primitive key types  ERROR: test_record_keys (test_step0.TypeBeforeComparison.test_record_keys)
 CAUGHT lone surrogates  FAIL: test_lone_surrogate_rejected (test_step0.StringContract.test_lone_surrogate_rejected)
 CAUGHT byte limit  FAIL: test_byte_length (test_kernel.Results.test_byte_length); FAIL: test_summary_bytes_bounded (test_step0.StringContract.test_summary_bytes_bounded)
-CAUGHT unknown expected agent  FAIL: test_unknown_expected_agent (test_step0.SevenRestoredInvariants.test_unknown_expected_agent) (agent='unknown'); FAIL: test_unknown_expected_agent (test_step0.SevenRestoredInvariants.test_unknown_expected_agent) (agent='not-a-role')
+CAUGHT unknown expected agent  FAIL: test_reviewer_output_is_not_a_worker_result (test_step0.SevenRestoredInvariants.test_reviewer_output_is_not_a_worker_result); FAIL: test_unknown_expected_agent (test_step0.SevenRestoredInvariants.test_unknown_expected_agent) (agent='unknown')
 CAUGHT mismatched agent  FAIL: test_agent_mismatch (test_kernel.Results.test_agent_mismatch); FAIL: test_task_binding (test_kernel.Results.test_task_binding)
 CAUGHT result ticket binding  FAIL: test_stale_envelope (test_kernel.Results.test_stale_envelope)
 CAUGHT worker-reported failed  FAIL: test_worker_cannot_report_wave_statuses (test_step0.TypeBeforeComparison.test_worker_cannot_report_wave_statuses) (status='failed')
@@ -113,7 +116,10 @@ MISSED stale start initial check; expected miss: each worker re-checks before re
 CAUGHT reserve before eligibility  FAIL: test_two_worker_results_with_no_phantom_reviewer (test_wave.Wave.test_two_worker_results_with_no_phantom_reviewer)
 CAUGHT phantom reviewer / no routing  FAIL: test_adapter_failure_and_invalid_response (test_wave.Wave.test_adapter_failure_and_invalid_response); FAIL: test_overwide_wave_zero_launches (test_wave.Wave.test_overwide_wave_zero_launches) (roles=['engineering', 'security', 'data', 'architecture'])
 CAUGHT adapter exception escapes  ERROR: test_adapter_failure_and_invalid_response (test_wave.Wave.test_adapter_failure_and_invalid_response)
-22 caught, 2 missed of 24
+CAUGHT reviewer admitted as worker result (PR 72 review)  FAIL: test_reviewer_output_is_not_a_worker_result (test_step0.SevenRestoredInvariants.test_reviewer_output_is_not_a_worker_result)
+CAUGHT RoutePlan tuple refused (PR 72 review)  ERROR: test_route_plan_feeds_the_wave (test_wave.Wave.test_route_plan_feeds_the_wave)
+CAUGHT adapter TimeoutError reported as timeout (PR 72 review)  FAIL: test_adapter_timeout_error_is_a_failure (test_wave.Wave.test_adapter_timeout_error_is_a_failure)
+25 caught, 2 missed of 27
 
 ## Unchanged v0.1.0 kernel in the skill package: its 22 original tests
 Ran 22 tests in 0.014s

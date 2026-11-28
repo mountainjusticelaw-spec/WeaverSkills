@@ -11,7 +11,7 @@ M = [
  ('kernel.py', "    if not all(type(k) is str for k in x):\n        return False\n", "", 'primitive key types'),
  ('kernel.py', "        encoded = x.encode('utf-8')  # lone surrogates raise here", "        encoded = x.encode('utf-8', 'surrogatepass')", 'lone surrogates'),
  ('kernel.py', "    return len(encoded) <= max_bytes", "    return True", 'byte limit'),
- ('kernel.py', "type(expected_agent) is str and expected_agent in ROLES", "type(expected_agent) is str", 'unknown expected agent'),
+ ('kernel.py', "type(expected_agent) is str and expected_agent in WORKER_ROLES", "type(expected_agent) is str", 'unknown expected agent'),
  ('kernel.py', "type(result['agent']) is str and result['agent'] == expected_agent", "type(result['agent']) is str", 'mismatched agent'),
  ('kernel.py', "_ticket(result['ticket']) and result['ticket'] == current", "_ticket(result['ticket'])", 'result ticket binding'),
  ('kernel.py', "RESULT_STATUSES = frozenset(('complete', 'partial', 'blocked'))", "RESULT_STATUSES = frozenset(('complete', 'partial', 'blocked', 'failed'))", 'worker-reported failed'),
@@ -26,6 +26,9 @@ M = [
  ('weaver_wave.py', "    async def invoke(agent):\n        if not eligible():\n            return stale(agent)\n", "    async def invoke(agent):\n        budget.reserve()\n        if not eligible():\n            return stale(agent)\n", 'reserve before eligibility'),
  ('weaver_wave.py', "    plan = route(worker_roles, complex_task=True, high_risk=False)\n    agents = plan.worker_roles", "    agents = tuple(worker_roles) + (('independent-audit',) if len(worker_roles) > 1 else ())", 'phantom reviewer / no routing'),
  ('weaver_wave.py', "            return {'agent': agent, 'status': 'failed'} if eligible() else stale(agent)", "            raise", 'adapter exception escapes'),
+ ('kernel.py', "type(expected_agent) is str and expected_agent in WORKER_ROLES", "type(expected_agent) is str and expected_agent in ROLES", 'reviewer admitted as worker result (PR 72 review)'),
+ ('weaver_wave.py', "    if type(worker_roles) is tuple:  # RoutePlan.worker_roles\n        worker_roles = list(worker_roles)\n", "", 'RoutePlan tuple refused (PR 72 review)'),
+ ('weaver_wave.py', "status = 'timeout' if time.monotonic() >= deadline - DEADLINE_SLACK else 'failed'", "status = 'timeout'", 'adapter TimeoutError reported as timeout (PR 72 review)'),
 ]
 def run(root):
     # discover puts the start directory on sys.path, so -I is safe here.

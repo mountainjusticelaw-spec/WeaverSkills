@@ -1,0 +1,15 @@
+{
+  "name": "weaverskills",
+  "owner": {
+    "name": "WeaverSkills"
+  },
+  "description": "The owner's personal plugins, from this private repository. Not for reproduction or distribution.",
+  "plugins": [
+    {
+      "name": "weaver-it",
+      "source": "./plugins/weaver-it",
+      "description": "Weaver IT, the owner's personal technical-lead agent, with a separate review lane. Personal use only; not for reproduction or distribution.",
+      "version": "0.1.0"
+    }
+  ]
+}
