@@ -791,7 +791,7 @@
       "name": "incident-response",
       "category": "reliability",
       "path": "skills/reliability/incident-response",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -820,17 +820,17 @@
         "skills/reliability/incident-response/CHANGES.md"
       ],
       "limitations": [
-        "Assesses, drafts, and records; production actions and outward communication need explicit owner approval",
+        "Assesses, drafts, and records; posts, pages, incident-record changes and production actions are drafts until approved by name",
         "Severity table and response times are generic examples",
         "argument-hint moved under metadata, so Claude Code may not display it"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-28"
     },
     {
       "name": "promptfoo-evals",
       "category": "ai-engineering",
       "path": "skills/ai-engineering/promptfoo-evals",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -862,9 +862,9 @@
       "limitations": [
         "Sibling skills promptfoo-provider-setup and the redteam skills are not included",
         "Running evals sends data to third-party model providers and may bill; owner approval; no confidential material",
-        "A bare npx promptfoo without a local install may download the current registry version"
+        "CLI facts checked against Promptfoo docs at 0.126.0 (2026-11-28); not run against a real provider"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-28"
     },
     {
       "name": "security-and-hardening",
