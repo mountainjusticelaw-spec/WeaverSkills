@@ -90,6 +90,9 @@ jobs:
       - name: ga-proposed-order-candor-gate tests (standard library only)
         working-directory: skills/legal/ga-proposed-order-candor-gate
         run: python3 -B -m unittest discover -s tests -v
+      - name: weaver-it kernel remediation tests (standard library only)
+        working-directory: engagements/weaver-it/kernel-remediation
+        run: python3 -I -B -m unittest discover -s tests -v
 
   # The same tests with tesseract and poppler installed. REQUIRE_OCR=1 turns any OCR
   # skip into a failure, so this job proves the OCR and visual-anchor paths ran.

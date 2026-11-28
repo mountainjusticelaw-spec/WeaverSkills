@@ -28,6 +28,7 @@ A technical lead the owner can invoke for diagnosis, design, build, audit and in
 | Rest of the release: README, AGENTS.md, ARCHITECTURE.md, 17 role briefs, intake audit, research register, SHA256SUMS | [release-v0.1.0/](release-v0.1.0/README.md) | Verbatim. `AGENTS.md` there is the package's own development instructions, kept as a record |
 | Roadmap review (WRR-001 to WRR-014) | [reviews/2026-11-25-roadmap-review/](reviews/2026-11-25-roadmap-review/README.md) | Verbatim |
 | Sequence adjudication and reissued findings register | [reviews/2026-11-25-sequence-adjudication/](reviews/2026-11-25-sequence-adjudication/ADJUDICATION.md) | Verbatim except three duplicate folders; see [reviews/README.md](reviews/README.md) |
+| Kernel remediation working copy (Steps 0 to 6 of the adjudication) | [kernel-remediation/](kernel-remediation/README.md) | Step 0 done; the package keeps v0.1.0's kernel until Step 6 |
 | Audit of 2026-11-26 (IA, KA, GA findings; probes) | [audits/2026-11-26-weaver-it-audit/](audits/2026-11-26-weaver-it-audit/README.md) | Read-only, at `2c356e7`; disposition synthetic development only |
 
 ### Uploads received 2026-11-26
@@ -125,7 +126,7 @@ Statuses per ../../foundation/OPERATING.md section 4. Steps E-002 to E-009 are t
 | ID | Task | Status | Owner | Branch | Evidence |
 |---|---|---|---|---|---|
 | E-001 | Add v0.1.0 as a skill with its release and review records | done | claude | claude/eloquent-shannon-awbv4y | this record; decision 0013 |
-| E-002 | Step 0: restore the seven validator and routing invariants, keep the WIR-003 and WIR-009 fixes, map all 22 original tests to replacements, document routing changes | open | | | `22-test-invariant-map.md` |
+| E-002 | Step 0: restore the seven validator and routing invariants, keep the WIR-003 and WIR-009 fixes, map all 22 original tests to replacements, document routing changes | done | claude | claude/eloquent-shannon-awbv4y | [kernel-remediation/](kernel-remediation/README.md): 55 tests pass on Python 3.11 to 3.13; 22 of 22 original invariants mapped (`invariant-coverage.json`); 22 of 24 planted defects caught, the 2 misses being guards a second check backs up; builder-judged, independent rerun at Step 6 (E-009); the skill package's kernel is unchanged |
 | E-003 | Step 5A: working durable store and operation state machine (SQLite rules in the adjudication), restart reconciliation, declared crash class | open | | | |
 | E-004 | Step 1: run-wide budget that fresh objects and restarts cannot reset; at most 12 launches including reviewer attempts | open | | | |
 | E-005 | Step 2: at most 3 workers and 1 separately scheduled reviewer per run, including recovery | open | | | |

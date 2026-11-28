@@ -1,0 +1,109 @@
+{
+  "source": "engagements/weaver-it/reviews/2026-11-25-sequence-adjudication/22-test-invariant-map.json",
+  "note": "Each of the 22 original tests, the Step 0 tests that now carry its invariant, and any part of the map's required replacement that belongs to a later step. tests/test_invariant_coverage.py checks that the 22 keys match the map and that every named test exists.",
+  "tests": {
+    "test_kernel.Tests.test_read_allowed": {
+      "replacements": ["test_kernel.Decisions.test_valid_scoped_read"],
+      "deferred": []
+    },
+    "test_kernel.Tests.test_stale": {
+      "replacements": ["test_kernel.Decisions.test_generation_changed_denies_stale"],
+      "deferred": []
+    },
+    "test_kernel.Tests.test_other_principal": {
+      "replacements": ["test_kernel.Decisions.test_cross_principal_denial"],
+      "deferred": [{"part": "Authority resolves a principal-bound run and validates receipt binding", "step": "3"}]
+    },
+    "test_kernel.Tests.test_other_workspace": {
+      "replacements": ["test_kernel.Decisions.test_cross_workspace_denial"],
+      "deferred": [{"part": "Run and receipt workspace binding", "step": "3"}]
+    },
+    "test_kernel.Tests.test_unknown_target": {
+      "replacements": ["test_kernel.Decisions.test_unknown_target_denies_capability"],
+      "deferred": []
+    },
+    "test_kernel.Tests.test_malformed": {
+      "replacements": ["test_kernel.Decisions.test_incomplete_action_rejected", "test_step0.TypeBeforeComparison.test_ticket_and_route"],
+      "deferred": []
+    },
+    "test_kernel.Tests.test_bool_generation": {
+      "replacements": ["test_kernel.Decisions.test_boolean_generation_rejected"],
+      "deferred": []
+    },
+    "test_kernel.Tests.test_write_never_executes": {
+      "replacements": [
+        "test_kernel.WriteDecisions.test_write_without_receipt_requires_approval",
+        "test_kernel.WriteDecisions.test_valid_receipt_gives_plan_only",
+        "test_kernel.WriteDecisions.test_receipt_rejected_at_exact_expiry",
+        "test_kernel.WriteDecisions.test_changed_payload_rejected",
+        "test_kernel.WriteDecisions.test_decision_has_no_effects",
+        "test_kernel.WriteDecisions.test_consumption_is_separate"
+      ],
+      "deferred": [{"part": "Immutable receipt snapshot and durable, atomic consumption (WIR-004, WIR-005)", "step": "3"}]
+    },
+    "test_kernel.Tests.test_unknown_effect": {
+      "replacements": ["test_kernel.Decisions.test_unknown_effect_rejected"],
+      "deferred": []
+    },
+    "test_kernel.Tests.test_route_simple": {
+      "replacements": ["test_kernel.Routing.test_simple_route_has_one_worker_and_no_review"],
+      "deferred": []
+    },
+    "test_kernel.Tests.test_route_review": {
+      "replacements": ["test_kernel.Routing.test_review_required_plan_and_later_gate"],
+      "deferred": [{"part": "Review scheduled as a separate phase over frozen worker outputs, counted against the run budget", "step": "5B"}]
+    },
+    "test_kernel.Tests.test_route_bound": {
+      "replacements": ["test_kernel.Routing.test_four_workers_rejected_without_launch_or_reservation", "test_wave.Wave.test_overwide_wave_zero_launches"],
+      "deferred": []
+    },
+    "test_kernel.Tests.test_route_unknown": {
+      "replacements": ["test_kernel.Routing.test_unknown_role_rejected", "test_step0.SevenRestoredInvariants.test_reviewer_requested_as_primary"],
+      "deferred": []
+    },
+    "test_kernel.Tests.test_result": {
+      "replacements": [
+        "test_kernel.Results.test_valid_envelope",
+        "test_kernel.Results.test_stale_envelope",
+        "test_kernel.Results.test_empty_evidence",
+        "test_kernel.Results.test_oversized_summary",
+        "test_kernel.Results.test_agent_mismatch",
+        "test_kernel.Results.test_byte_length",
+        "test_kernel.Results.test_task_binding"
+      ],
+      "deferred": [{"part": "Run, task, attempt and worker correlation in the result envelope (V01R-002)", "step": "4"}]
+    },
+    "test_kernel.Tests.test_reviewer_cannot_be_builder": {
+      "replacements": ["test_kernel.Review.test_review_gate_separation_and_open_findings", "test_step0.TypeBeforeComparison.test_review_gate_fields"],
+      "deferred": []
+    },
+    "test_kernel.Tests.test_budget": {
+      "replacements": ["test_kernel.Budgets.test_run_reservation_limit"],
+      "deferred": [{"part": "Durable run-owned reservation: fresh-object, restart and concurrent contenders (WIR-001)", "step": "1"}]
+    },
+    "test_wave.WaveTests.test_valid": {
+      "replacements": ["test_wave.Wave.test_two_worker_results_with_no_phantom_reviewer"],
+      "deferred": []
+    },
+    "test_wave.WaveTests.test_stale": {
+      "replacements": ["test_wave.Wave.test_identity_switch_discards_results"],
+      "deferred": []
+    },
+    "test_wave.WaveTests.test_error_and_bad_payload": {
+      "replacements": ["test_wave.Wave.test_adapter_failure_and_invalid_response"],
+      "deferred": [{"part": "Structured sibling cleanup and terminal accounting (V01R-004)", "step": "4"}]
+    },
+    "test_wave.WaveTests.test_timeout": {
+      "replacements": ["test_wave.Wave.test_cooperative_timeout", "test_wave.Wave.test_cancellation_suppressed_late_result_rejected"],
+      "deferred": [{"part": "Separate bounded cleanup policy after the deadline", "step": "4"}]
+    },
+    "test_wave.WaveTests.test_no_dispatch_on_stale_start": {
+      "replacements": ["test_wave.Wave.test_stale_start_zero_launches"],
+      "deferred": []
+    },
+    "test_wave.WaveTests.test_bound": {
+      "replacements": ["test_wave.Wave.test_overwide_wave_zero_launches"],
+      "deferred": []
+    }
+  }
+}
