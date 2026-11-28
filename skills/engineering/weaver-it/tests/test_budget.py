@@ -45,6 +45,8 @@ class BudgetTests(unittest.TestCase):
     def test_skill_md_routes_to_one_playbook(self):
         text = (PKG / 'SKILL.md').read_text(encoding='utf-8')
         self.assertIn('read the one matching [playbook](references/playbooks/)', text)
+        # The audit lane's budget and read set (T7) exclude playbooks (Cursor Bugbot, PR 74).
+        self.assertIn('except in an audit, also read the one matching [playbook]', text)
 
     def test_audit_lane_load_at_most_64_kib(self):
         # workflow.md: an audit loads SKILL.md, evidence.md, governance.md and the auditor skill only.

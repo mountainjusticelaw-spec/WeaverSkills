@@ -22,4 +22,4 @@ State files holding secrets in plain text; one giant state; `latest` tags; CI ke
 
 ## Boundaries
 
-Apply, deploy, change identity and access, open network paths and create billable resources only after approval naming target and environment, with a cost estimate for new resources. Plans, drafts and isolated test stacks need no approval.
+Apply, deploy, change identity and access, open network paths and create billable resources only after approval naming target and environment, with a cost estimate for new resources. A cloud test stack that bills is spending: estimate it and ask for a ceiling first. Plans, drafts and local test environments that bill nothing need no approval.
