@@ -16,6 +16,8 @@ import time
 from kernel import Budget, _ticket, accept_result, route
 
 MAX_TIMEOUT = 1800
+# asyncio may fire wait_for's timer up to its clock resolution early.
+DEADLINE_SLACK = max(0.001, time.get_clock_info('monotonic').resolution)
 
 
 async def run_wave(ticket, current, worker_roles, adapter, budget, *, timeout=30):
@@ -29,6 +31,8 @@ async def run_wave(ticket, current, worker_roles, adapter, budget, *, timeout=30
     """
     if not isinstance(budget, Budget):
         raise ValueError('shared budget required')
+    if type(worker_roles) is tuple:  # RoutePlan.worker_roles
+        worker_roles = list(worker_roles)
     plan = route(worker_roles, complex_task=True, high_risk=False)
     agents = plan.worker_roles
     if (not _ticket(ticket) or type(timeout) not in (int, float)
@@ -64,7 +68,10 @@ async def run_wave(ticket, current, worker_roles, adapter, budget, *, timeout=30
         try:
             result = await asyncio.wait_for(adapter(agent), timeout=remaining)
         except TimeoutError:
-            return {'agent': agent, 'status': 'timeout'} if eligible() else stale(agent)
+            # wait_for raises TimeoutError at the deadline; an adapter that
+            # raises its own TimeoutError earlier has failed, not timed out.
+            status = 'timeout' if time.monotonic() >= deadline - DEADLINE_SLACK else 'failed'
+            return {'agent': agent, 'status': status} if eligible() else stale(agent)
         except Exception:
             # Never return the adapter's exception text.
             return {'agent': agent, 'status': 'failed'} if eligible() else stale(agent)

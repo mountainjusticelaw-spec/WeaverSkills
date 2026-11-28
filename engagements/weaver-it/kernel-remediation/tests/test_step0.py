@@ -47,6 +47,9 @@ class SevenRestoredInvariants(unittest.TestCase):
     def test_262144_character_evidence_item(self):
         self.assertFalse(k.accept_result(T, T, result(evidence=['a' * 262144]), 'engineering'))
 
+    def test_reviewer_output_is_not_a_worker_result(self):
+        self.assertFalse(k.accept_result(T, T, result(agent=k.REVIEWER), k.REVIEWER))
+
     def test_unknown_expected_agent(self):
         # The result names the same unknown agent, so only the role check rejects it.
         for agent in ('unknown', 'not-a-role'):

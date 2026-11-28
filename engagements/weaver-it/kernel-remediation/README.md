@@ -45,7 +45,7 @@ The adjudication's gate: "All restored validation invariants and strict-type pro
 | All 22 original invariants covered | `invariant-coverage.json`, checked by `tests/test_invariant_coverage.py` against the adjudication's map | 22 of 22 mapped to existing tests; parts that belong to later steps are named with their step |
 | Routing changes documented | This file, "Interface changes" | done |
 
-The suite runs 55 tests and passes on Python 3.11, 3.12 and 3.13. Of 24 defects planted one at a time, 22 are caught. The two misses are guards that a second check backs up (the reviewer is refused by an explicit check and by the worker-role set; each worker rechecks eligibility before reserving), so removing either one changes no behavior. The first version of the defect script was itself broken; see the [lesson](../../../knowledge/lessons/2026-11-28-mutation-checks-need-a-control-run.md).
+The suite runs 58 tests and passes on Python 3.11, 3.12 and 3.13. Of 27 defects planted one at a time, 25 are caught. The two misses are guards that a second check backs up (the reviewer is refused by an explicit check and by the worker-role set; each worker rechecks eligibility before reserving), so removing either one changes no behavior. The first version of the defect script was itself broken; see the [lesson](../../../knowledge/lessons/2026-11-28-mutation-checks-need-a-control-run.md).
 
 ## Interface changes
 
@@ -53,17 +53,17 @@ Compared with v0.1.0 and with the candidate. Callers of the package kernel are a
 
 1. **`route(domains, *, complex_task, high_risk)`.** Both flags are keyword-only, required and strictly `bool`. It returns `RoutePlan(worker_roles, review_required)`, an immutable pair, instead of a flat list. The candidate's positional call `route(domains, True, False)` silently meant `include_review=True` (adjudication, Amendment 3); it now raises `TypeError`.
 2. **The reviewer is never a worker.** `independent-audit` as a requested domain raises `ValueError` ("the reviewer cannot be a worker"). `high_risk=True` sets `review_required` and adds no role.
-3. **`run_wave(ticket, current, worker_roles, adapter, budget, *, timeout)` is worker-only.** It checks the budget object and routes the roles before anything else, so a wave that is too wide or names the reviewer launches and reserves nothing. It never dispatches a reviewer. When `route()` says `review_required`, the review is a separate, later phase over the frozen worker outputs (Step 5B), and final acceptance stays blocked without it.
+3. **`run_wave(ticket, current, worker_roles, adapter, budget, *, timeout)` is worker-only.** It checks the budget object and routes the roles before anything else, so a wave that is too wide or names the reviewer launches and reserves nothing. It takes `plan.worker_roles` from `route()` directly. It never dispatches a reviewer. When `route()` says `review_required`, the review is a separate, later phase over the frozen worker outputs (Step 5B), and final acceptance stays blocked without it.
 4. **Eligibility before reservation.** A stale start, or a worker whose identity went stale before it launched, reserves nothing from the budget and calls no adapter (probe B12's gap).
 5. **One deadline for the wave.** Each worker gets the time left before the wave's absolute deadline, not a fresh full timeout.
 6. **`authorize()` is pure.** The candidate kept consumed approval IDs in a module-level set and changed it inside the decision. Consumption is now `ApprovalLedger.consume(approval)`: in memory, single process, keyed by principal, workspace and approval ID. WIR-005 (durable, atomic single use) stays open for Step 3.
 7. **`review_gate` restored** with type checks first. It is a policy predicate over self-asserted IDs and does not show that an authenticated reviewer reviewed anything (V01R-009).
-8. **`accept_result` restores the v0.1.0 envelope** (`ticket`, `agent`, `status`, `evidence`, `summary`, `unknowns`) that the candidate had cut to four keys.
+8. **`accept_result` restores the v0.1.0 envelope** (`ticket`, `agent`, `status`, `evidence`, `summary`, `unknowns`) that the candidate had cut to four keys. It admits worker results only: the reviewer's output is not a worker result.
 
 ## Status contract
 
 - **A worker reports** one of `complete`, `partial` or `blocked`, the v0.1.0 set. `complete` requires at least one evidence item; `partial` and `blocked` may have none. The candidate's worker status `failed` is no longer accepted from a worker.
-- **The wave sets** one outcome per worker: `unverified-result` (with a bounded copy of the result), `failed` (the adapter raised; its message is never returned), `invalid-result`, `timeout`, `stale-discarded` or `budget-exhausted`. None of these is an approval.
+- **The wave sets** one outcome per worker: `unverified-result` (with a bounded copy of the result), `failed` (the adapter raised, including a `TimeoutError` of its own before the deadline; its message is never returned), `invalid-result`, `timeout`, `stale-discarded` or `budget-exhausted`. None of these is an approval.
 - **Limits:** identifiers ≤ 256 characters and 256 UTF-8 bytes; evidence and unknown items ≤ 512 characters and 2,048 bytes, at most 16 of each; summary ≤ 8,000 characters and 16,000 bytes. The character limit is checked first, so encoding never handles more than four times the character limit.
 
 ## Findings this step bears on
@@ -82,3 +82,13 @@ These are proposed statuses for this artifact only, by the builder. Under Amendm
 ## Not done here
 
 No durable state, process isolation, trusted identity, receipt store, effect gateway or concurrency guarantee. `action_digest` binds tool, target, environment and effect, as the candidate defined it; it does not bind an external payload and is not an immutable receipt (WIR-004). The 22 original tests do not pass against this kernel (6 failures, 10 errors in the log). That is expected, because the routing and digest interfaces changed; `invariant-coverage.json` records where each of their invariants is now tested.
+
+## Review findings after merge (pull request 72)
+
+Codex and Cursor Bugbot finished after the merge and raised three findings. Each was reproduced against the merged code, then fixed with a test:
+
+| Finding | Reproduced | Fix | Test |
+|---|---|---|---|
+| Codex P2: `accept_result` admits `independent-audit` as the expected agent | returned `True` | worker roles only | `test_step0...test_reviewer_output_is_not_a_worker_result` |
+| Codex P2: an adapter's own `TimeoutError` before the deadline is reported as `timeout` | returned `timeout` | `failed` unless the deadline (less the event loop's clock slack) has passed | `test_wave.Wave.test_adapter_timeout_error_is_a_failure` |
+| Bugbot (medium): `run_wave(..., plan.worker_roles, ...)` refuses the tuple `route()` returns | raised `ValueError` | the tuple is accepted | `test_wave.Wave.test_route_plan_feeds_the_wave` |

@@ -59,6 +59,21 @@ class Wave(unittest.IsolatedAsyncioTestCase):
                              {'agent': 'data', 'status': 'invalid-result'}])
         self.assertNotIn('sensitive', repr(r))
 
+    async def test_adapter_timeout_error_is_a_failure(self):
+        async def adapter(agent):
+            raise TimeoutError('adapter-internal timeout')
+        r = await run_wave(T, self.current, ['engineering'], adapter, self.budget, timeout=5)
+        self.assertEqual(r, [{'agent': 'engineering', 'status': 'failed'}])
+
+    async def test_route_plan_feeds_the_wave(self):
+        plan = k.route(['engineering', 'security'], complex_task=True, high_risk=True)
+
+        async def adapter(agent):
+            return self.result(agent)
+        r = await run_wave(T, self.current, plan.worker_roles, adapter, self.budget, timeout=1)
+        self.assertEqual([x['status'] for x in r], ['unverified-result', 'unverified-result'])
+        self.assertTrue(plan.review_required)
+
     async def test_cooperative_timeout(self):
         async def adapter(agent):
             await asyncio.sleep(1)

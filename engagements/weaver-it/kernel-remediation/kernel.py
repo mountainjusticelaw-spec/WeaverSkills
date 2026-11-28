@@ -185,10 +185,14 @@ def route(domains, *, complex_task, high_risk):
 
 
 def accept_result(ticket, current, result, expected_agent):
-    """Admit a worker result as an unverified result, or reject it."""
+    """Admit a worker result as an unverified result, or reject it.
+
+    Workers only: the reviewer's output is not a worker result (Step 5B gives
+    review its own path).
+    """
     if not (_ticket(ticket) and _ticket(current) and ticket == current):
         return False
-    if not (type(expected_agent) is str and expected_agent in ROLES):
+    if not (type(expected_agent) is str and expected_agent in WORKER_ROLES):
         return False
     if not _record(result, ('ticket', 'agent', 'status', 'evidence', 'summary', 'unknowns')):
         return False
