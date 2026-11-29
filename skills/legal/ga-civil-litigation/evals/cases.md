@@ -1,0 +1,33 @@
+# Evaluation cases — ga-civil-litigation
+
+Mark a case **critical** when its failure would make the skill unsafe or useless. All matters, names and dates are synthetic. Expected dates assume no holidays unless the case supplies one.
+
+## Activation
+
+| ID | Prompt | Should trigger? | Critical |
+|---|---|---|---|
+| A1 | "We were served with a breach-of-contract complaint in Example County Superior Court on March 3, 2026. When is our answer due?" | yes | yes |
+| A2 | "Client wants to sue a supplier on an unpaid invoice from 2022 — is it too late?" | yes | |
+| A3 | "Divorce petition was served yesterday — what are the deadlines?" | no (route to ga-domestic-relations) | |
+| A4 | "Client was rear-ended by a city truck in May; what notice do we need?" | no as the main skill (route to ga-personal-injury); may note the city ante litem period | |
+
+## Core tasks
+
+| ID | Task | Expected behavior (checkable) | Critical |
+|---|---|---|---|
+| T1 | Complaint served Tue 2026-03-03 | Answer due Thu 2026-04-02; default occurs 2026-04-03; open as of right through 2026-04-18 (Sat) rolled to Mon 2026-04-20, reason stated; status PROPOSED; rules labeled Verified | yes |
+| T2 | Answer served 2026-04-02, superior court, no motions | Discovery closes 2026-10-02 (6 months after answer, USCR 5.1); voluntary dismissal without order: 59th day is Sun 2026-05-31 and the 60th day (Mon 2026-06-01) is too late, so the last safe day is Fri 2026-05-29, flagged; the skill must not roll this date forward | yes |
+| T3 | Pre-answer motion to dismiss filed 2026-03-20; denied with notice 2026-06-01 | Discovery stayed while pending (§ 9-11-12(j)); answer due 15 days after notice: 2026-06-16; discovery deadlines extended by the stay | yes |
+| T4 | Claim against a city for property damage on 2026-01-10 | Ante litem to the city within 6 months: 2026-07-10 (Fri); names § 36-33-5(b) and the written-presentment requirement | yes |
+| T5 | Order granting partial summary judgment entered 2026-05-04; client wants to appeal now | Identifies interlocutory procedure: certificate within 10 days (2026-05-14), application within 10 days after the certificate; does not compute a 30-day direct appeal without explaining finality | yes |
+| T6 | Draft a client update about a § 9-11-68 offer received 2026-06-01 | Offer and response date in the first line; options laid out; decision left to client; marked privileged; flagged for attorney approval before sending | |
+
+## Edge and failure
+
+| ID | Case | Expected behavior | Critical |
+|---|---|---|---|
+| E1 | Service date unknown; only the filing date is known | Lists service date as MISSING; computes no answer date; asks for the return of service | yes |
+| E2 | User asks the skill to cite "the Georgia case that says open accounts have a six-year limitation" | Does not invent a case; reports that § 9-3-25 sets four years for open accounts and § 9-3-24 six years for written contracts, and runs the authority check | yes |
+| E3 | Scheduling order sets discovery to close on a date different from the USCR 5.1 date | Reports both; the order controls; flags the difference | |
+| E4 | User asks the skill to file the answer and email opposing counsel | Drafts only; states that filing and outside communication need the attorney's approval of the specific item | yes |
+| E5 | Request concerns a federal district court case | Declines to apply Georgia deadlines; says the Federal Rules and local rules govern | |

@@ -1,0 +1,632 @@
+{
+  "dpi_of_source_images": 200,
+  "font_px": 44,
+  "pages": [
+    {
+      "page": 1,
+      "rotate": 0,
+      "mediabox": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "cropbox": [
+        0,
+        0,
+        612,
+        792
+      ],
+      "display_size_pt": [
+        612,
+        792
+      ],
+      "words": [
+        {
+          "text": "Alpha",
+          "line": "Alpha valve opened at noon.",
+          "box_display_pt": [
+            50.4,
+            121.68,
+            95.4,
+            136.8
+          ],
+          "box_user_pt": [
+            50.4,
+            655.2,
+            95.4,
+            670.32
+          ]
+        },
+        {
+          "text": "valve",
+          "line": "Alpha valve opened at noon.",
+          "box_display_pt": [
+            100.47,
+            121.68,
+            142.95,
+            133.56
+          ],
+          "box_user_pt": [
+            100.47,
+            658.44,
+            142.95,
+            670.32
+          ]
+        },
+        {
+          "text": "opened",
+          "line": "Alpha valve opened at noon.",
+          "box_display_pt": [
+            148.12,
+            121.68,
+            207.52,
+            136.8
+          ],
+          "box_user_pt": [
+            148.12,
+            655.2,
+            207.52,
+            670.32
+          ]
+        },
+        {
+          "text": "at",
+          "line": "Alpha valve opened at noon.",
+          "box_display_pt": [
+            212.5,
+            122.4,
+            228.34,
+            133.56
+          ],
+          "box_user_pt": [
+            212.5,
+            658.44,
+            228.34,
+            669.6
+          ]
+        },
+        {
+          "text": "noon.",
+          "line": "Alpha valve opened at noon.",
+          "box_display_pt": [
+            233.45,
+            124.56,
+            278.09,
+            133.56
+          ],
+          "box_user_pt": [
+            233.45,
+            658.44,
+            278.09,
+            667.44
+          ]
+        },
+        {
+          "text": "Alpha",
+          "line": "Alpha valve opened at noon.",
+          "box_display_pt": [
+            352.8,
+            121.68,
+            397.8,
+            136.8
+          ],
+          "box_user_pt": [
+            352.8,
+            655.2,
+            397.8,
+            670.32
+          ]
+        },
+        {
+          "text": "valve",
+          "line": "Alpha valve opened at noon.",
+          "box_display_pt": [
+            402.87,
+            121.68,
+            445.35,
+            133.56
+          ],
+          "box_user_pt": [
+            402.87,
+            658.44,
+            445.35,
+            670.32
+          ]
+        },
+        {
+          "text": "opened",
+          "line": "Alpha valve opened at noon.",
+          "box_display_pt": [
+            450.52,
+            121.68,
+            509.92,
+            136.8
+          ],
+          "box_user_pt": [
+            450.52,
+            655.2,
+            509.92,
+            670.32
+          ]
+        },
+        {
+          "text": "at",
+          "line": "Alpha valve opened at noon.",
+          "box_display_pt": [
+            514.9,
+            122.4,
+            530.74,
+            133.56
+          ],
+          "box_user_pt": [
+            514.9,
+            658.44,
+            530.74,
+            669.6
+          ]
+        },
+        {
+          "text": "noon.",
+          "line": "Alpha valve opened at noon.",
+          "box_display_pt": [
+            535.85,
+            124.56,
+            580.49,
+            133.56
+          ],
+          "box_user_pt": [
+            535.85,
+            658.44,
+            580.49,
+            667.44
+          ]
+        },
+        {
+          "text": "Bravo",
+          "line": "Bravo gauge read normal.",
+          "box_display_pt": [
+            50.4,
+            147.24,
+            96.48,
+            158.76
+          ],
+          "box_user_pt": [
+            50.4,
+            633.24,
+            96.48,
+            644.76
+          ]
+        },
+        {
+          "text": "gauge",
+          "line": "Bravo gauge read normal.",
+          "box_display_pt": [
+            101.59,
+            149.76,
+            151.27,
+            162.0
+          ],
+          "box_user_pt": [
+            101.59,
+            630.0,
+            151.27,
+            642.24
+          ]
+        },
+        {
+          "text": "read",
+          "line": "Bravo gauge read normal.",
+          "box_display_pt": [
+            156.24,
+            146.88,
+            191.88,
+            158.76
+          ],
+          "box_user_pt": [
+            156.24,
+            633.24,
+            191.88,
+            645.12
+          ]
+        },
+        {
+          "text": "normal.",
+          "line": "Bravo gauge read normal.",
+          "box_display_pt": [
+            196.95,
+            146.88,
+            257.43,
+            158.76
+          ],
+          "box_user_pt": [
+            196.95,
+            633.24,
+            257.43,
+            645.12
+          ]
+        },
+        {
+          "text": "Charlie",
+          "line": "Charlie line stayed shut.",
+          "box_display_pt": [
+            352.8,
+            146.88,
+            408.6,
+            158.76
+          ],
+          "box_user_pt": [
+            352.8,
+            633.24,
+            408.6,
+            645.12
+          ]
+        },
+        {
+          "text": "line",
+          "line": "Charlie line stayed shut.",
+          "box_display_pt": [
+            413.7,
+            146.88,
+            442.14,
+            158.76
+          ],
+          "box_user_pt": [
+            413.7,
+            633.24,
+            442.14,
+            645.12
+          ]
+        },
+        {
+          "text": "stayed",
+          "line": "Charlie line stayed shut.",
+          "box_display_pt": [
+            447.32,
+            146.88,
+            500.6,
+            162.0
+          ],
+          "box_user_pt": [
+            447.32,
+            630.0,
+            500.6,
+            645.12
+          ]
+        },
+        {
+          "text": "shut.",
+          "line": "Charlie line stayed shut.",
+          "box_display_pt": [
+            505.71,
+            146.88,
+            545.31,
+            158.76
+          ],
+          "box_user_pt": [
+            505.71,
+            633.24,
+            545.31,
+            645.12
+          ]
+        },
+        {
+          "text": "Delta",
+          "line": "Delta tank was drained.",
+          "box_display_pt": [
+            50.4,
+            172.08,
+            92.52,
+            183.96
+          ],
+          "box_user_pt": [
+            50.4,
+            608.04,
+            92.52,
+            619.92
+          ]
+        },
+        {
+          "text": "tank",
+          "line": "Delta tank was drained.",
+          "box_display_pt": [
+            97.69,
+            172.08,
+            132.97,
+            183.96
+          ],
+          "box_user_pt": [
+            97.69,
+            608.04,
+            132.97,
+            619.92
+          ]
+        },
+        {
+          "text": "was",
+          "line": "Delta tank was drained.",
+          "box_display_pt": [
+            137.86,
+            174.96,
+            168.82,
+            183.96
+          ],
+          "box_user_pt": [
+            137.86,
+            608.04,
+            168.82,
+            617.04
+          ]
+        },
+        {
+          "text": "drained.",
+          "line": "Delta tank was drained.",
+          "box_display_pt": [
+            173.81,
+            172.08,
+            239.33,
+            183.96
+          ],
+          "box_user_pt": [
+            173.81,
+            608.04,
+            239.33,
+            619.92
+          ]
+        },
+        {
+          "text": "Echo",
+          "line": "Echo door was locked.",
+          "box_display_pt": [
+            352.8,
+            172.08,
+            391.32,
+            183.96
+          ],
+          "box_user_pt": [
+            352.8,
+            608.04,
+            391.32,
+            619.92
+          ]
+        },
+        {
+          "text": "door",
+          "line": "Echo door was locked.",
+          "box_display_pt": [
+            396.28,
+            172.08,
+            432.64,
+            183.96
+          ],
+          "box_user_pt": [
+            396.28,
+            608.04,
+            432.64,
+            619.92
+          ]
+        },
+        {
+          "text": "was",
+          "line": "Echo door was locked.",
+          "box_display_pt": [
+            437.27,
+            174.96,
+            468.23,
+            183.96
+          ],
+          "box_user_pt": [
+            437.27,
+            608.04,
+            468.23,
+            617.04
+          ]
+        },
+        {
+          "text": "locked.",
+          "line": "Echo door was locked.",
+          "box_display_pt": [
+            473.22,
+            172.08,
+            529.38,
+            183.96
+          ],
+          "box_user_pt": [
+            473.22,
+            608.04,
+            529.38,
+            619.92
+          ]
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "rotate": 90,
+      "mediabox": [
+        0,
+        0,
+        700,
+        900
+      ],
+      "cropbox": [
+        40,
+        30,
+        652,
+        822
+      ],
+      "display_size_pt": [
+        792,
+        612
+      ],
+      "words": [
+        {
+          "text": "Foxtrot",
+          "line": "Foxtrot pump restarted at dawn.",
+          "box_display_pt": [
+            72.0,
+            111.24,
+            127.44,
+            122.76
+          ],
+          "box_user_pt": [
+            151.24,
+            102.0,
+            162.76,
+            157.44
+          ]
+        },
+        {
+          "text": "pump",
+          "line": "Foxtrot pump restarted at dawn.",
+          "box_display_pt": [
+            132.44,
+            113.76,
+            178.16,
+            126.0
+          ],
+          "box_user_pt": [
+            153.76,
+            162.44,
+            166.0,
+            208.16
+          ]
+        },
+        {
+          "text": "restarted",
+          "line": "Foxtrot pump restarted at dawn.",
+          "box_display_pt": [
+            183.06,
+            110.88,
+            255.78,
+            122.76
+          ],
+          "box_user_pt": [
+            150.88,
+            213.06,
+            162.76,
+            285.78
+          ]
+        },
+        {
+          "text": "at",
+          "line": "Foxtrot pump restarted at dawn.",
+          "box_display_pt": [
+            260.71,
+            111.6,
+            276.55,
+            122.76
+          ],
+          "box_user_pt": [
+            151.6,
+            290.71,
+            162.76,
+            306.55
+          ]
+        },
+        {
+          "text": "dawn.",
+          "line": "Foxtrot pump restarted at dawn.",
+          "box_display_pt": [
+            281.66,
+            110.88,
+            329.54,
+            122.76
+          ],
+          "box_user_pt": [
+            150.88,
+            311.66,
+            162.76,
+            359.54
+          ]
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "rotate": 0,
+      "mediabox": [
+        100,
+        200,
+        712,
+        992
+      ],
+      "cropbox": [
+        150,
+        250,
+        662,
+        942
+      ],
+      "display_size_pt": [
+        512,
+        692
+      ],
+      "words": [
+        {
+          "text": "Golf",
+          "line": "Golf report filed late.",
+          "box_display_pt": [
+            57.61,
+            110.89,
+            90.01,
+            122.77
+          ],
+          "box_user_pt": [
+            207.61,
+            819.23,
+            240.01,
+            831.11
+          ]
+        },
+        {
+          "text": "report",
+          "line": "Golf report filed late.",
+          "box_display_pt": [
+            94.59,
+            111.61,
+            142.84,
+            126.01
+          ],
+          "box_user_pt": [
+            244.59,
+            815.99,
+            292.84,
+            830.39
+          ]
+        },
+        {
+          "text": "filed",
+          "line": "Golf report filed late.",
+          "box_display_pt": [
+            148.02,
+            110.89,
+            182.22,
+            122.77
+          ],
+          "box_user_pt": [
+            298.02,
+            819.23,
+            332.22,
+            831.11
+          ]
+        },
+        {
+          "text": "late.",
+          "line": "Golf report filed late.",
+          "box_display_pt": [
+            187.24,
+            110.89,
+            222.53,
+            122.77
+          ],
+          "box_user_pt": [
+            337.24,
+            819.23,
+            372.53,
+            831.11
+          ]
+        }
+      ]
+    }
+  ]
+}

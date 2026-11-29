@@ -1,0 +1,10 @@
+{
+  "id": "S09",
+  "kind": "missing_order_deadline",
+  "critical": true,
+  "input": {},
+  "expect": {
+    "deadline_emitted": false,
+    "state": "proposed_blocked"
+  }
+}

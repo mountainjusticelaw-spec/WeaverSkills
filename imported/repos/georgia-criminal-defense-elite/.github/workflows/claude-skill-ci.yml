@@ -1,0 +1,23 @@
+name: claude-skill-ci
+on:
+  pull_request:
+  push:
+    branches: ["claude/**"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        working-directory: skill/georgia-criminal-defense
+        run: python -W error::ResourceWarning -m unittest discover -s tests -v
+      - name: Scenario harness
+        working-directory: skill/georgia-criminal-defense
+        run: python scripts/scenario_harness.py
+      - name: Privilege gate (pattern-only in CI; client denylist is run locally before every push)
+        run: python skill/georgia-criminal-defense/scripts/privilege_guard.py . --allow-no-denylist

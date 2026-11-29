@@ -11,6 +11,9 @@ knowledge/
   lessons/YYYY-MM-DD-<topic>.md
   pilots/YYYY-MM-DD-<topic>/   small usefulness pilots of skills (harness, fixtures, results);
                                not evaluation evidence under foundation/EVALUATION.md
+  audits/YYYY-MM-DD-<topic>/   audits of this repository
+  records/YYYY-MM-DD-<topic>.md  dated observations kept for history (for example, integration
+                               checks moved out of foundation/INTEGRATIONS.md)
 ```
 
 ## Rules
@@ -25,6 +28,11 @@ knowledge/
 
 | Date | Lesson | Scope | Status |
 |---|---|---|---|
+| 2026-11-28 | [A planted-defect check proves nothing until the unchanged code passes in the same harness](lessons/2026-11-28-mutation-checks-need-a-control-run.md) | general (testing) | provisional |
+| 2026-11-27 | [An evaluation input must hand the executor every value its row asks the answer to state](lessons/2026-11-27-evaluation-inputs-must-supply-what-rows-require.md) | general (skill evaluation) | provisional |
+| 2026-11-27 | [A record number taken on a branch is only safe if something checks it again at merge time](lessons/2026-11-27-record-numbers-collide-across-branches.md) | general (numbered records) | provisional |
+| 2026-11-27 | [A skill that sends the agent to another skill adds that skill's file to its context budget](lessons/2026-11-27-named-skills-count-against-context-budget.md) | general (skills) | provisional |
+| 2026-11-27 | [In a Claude Code agent definition the `tools` line is the boundary](lessons/2026-11-27-claude-code-agent-tool-lists.md) | technology (Claude Code) | provisional |
 | 2026-10-31 | [Upstream skill collections can force their own use](lessons/2026-10-31-skill-collections-force-use.md) | general (skills) | provisional |
 | 2026-10-31 | [Skill folder licenses can differ from the repository root](lessons/2026-10-31-per-folder-skill-licenses.md) | general (skills) | verified |
 | 2026-10-31 | [Install skills flat; categories are not discovered; plugin validate is not evidence for skills](lessons/2026-10-31-skill-hosts-need-flat-layout.md) | technology (Claude Code) | verified |

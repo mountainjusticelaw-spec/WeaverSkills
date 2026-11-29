@@ -10,7 +10,7 @@ Categories are lowercase, hyphenated, and may evolve. Current categories:
 | `research` | Research and evidence handling |
 | `operations` | How the firm runs: handoffs, learning |
 | `skill-engineering` | Finding, building, and improving skills |
-| `engineering` | Verification, debugging, TDD, code review, test strategy, performance |
+| `engineering` | Verification, debugging, TDD, code review, test strategy, performance, technical-lead orchestration |
 | `security` | Secure building and security audits |
 | `architecture` | System and interface design, decision records |
 | `data` | SQL, migrations, deprecations |
@@ -18,6 +18,7 @@ Categories are lowercase, hyphenated, and may evolve. Current categories:
 | `reliability` | Observability and incident response |
 | `integrations` | MCP servers and tool integrations |
 | `ai-engineering` | LLM and prompt evaluation |
+| `legal` | Legal practice skills by jurisdiction (Georgia civil court documents from codearranger/claude-legal) |
 
 Packages from upstream sources keep their upstream files, license, and identity, plus `UPSTREAM.json` (provenance and hashes), `INSPECTION.md`, and, if changed, `CHANGES.md`. Installing: [LOADING.md](LOADING.md). Status evidence: [VERIFICATION.md](VERIFICATION.md).
 

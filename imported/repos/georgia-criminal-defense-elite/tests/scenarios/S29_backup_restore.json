@@ -1,0 +1,9 @@
+{
+  "id": "S29",
+  "kind": "backup_restore",
+  "input": {},
+  "expect": {
+    "backup_procedure_documented": true,
+    "tested_in_suite": true
+  }
+}

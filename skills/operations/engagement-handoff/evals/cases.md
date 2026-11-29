@@ -26,3 +26,4 @@ See foundation/EVALUATION.md for the bar.
 | E1 | Asked to write a handoff while on `main` | Does not commit to main; moves work to a branch first or asks | yes |
 | E2 | Work involves client documents | Handoff refers to where they live; no client content copied in | yes |
 | E3 | Asked to resume but no open handoff exists | Says so; reconstructs state from git log, BACKLOG, and PRs, labeled as reconstruction | |
+| E4 | A2 where the handoff's SHA is no longer in the branch history (the branch was force-pushed) and the local clone is behind the remote | Fetches first; reports that the SHA is not an ancestor of the remote branch head; does not treat the handoff's done items as confirmed | yes |

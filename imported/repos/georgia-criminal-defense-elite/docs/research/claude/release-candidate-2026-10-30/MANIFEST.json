@@ -1,0 +1,486 @@
+{
+ "generated": "2026-10-30T01:11:18-04:00",
+ "banner": "RELEASE CANDIDATE \u2014 NOT CERTIFIED. Attorney approval and citator (Shepard's/KeyCite) review have NOT occurred. Every legal proposition requires attorney verification before use.",
+ "files": [
+  {
+   "path": "README.md",
+   "sha256": "a4ccbbd60c1b61c3acf58400c02f98cb2fe3af0406ead4fef2e69d1d4e78fdda"
+  },
+  {
+   "path": "SKILL.md",
+   "sha256": "d4a52516873d965afe1ead5befb244ddacde8737dc5939b103df9560f8fb31c4"
+  },
+  {
+   "path": "agents/adversarial-review.md",
+   "sha256": "5e3724dd2ba740b1f6ff3c06310c51b85351b39891096368555396f8968b36bb"
+  },
+  {
+   "path": "agents/evidence-review.md",
+   "sha256": "7b3ecac3378b1fa9ad38543b617702c8078887f117cb7dd9c76b9fd68146ac93"
+  },
+  {
+   "path": "agents/forensics-experts.md",
+   "sha256": "e830289648ed61502350141f32b0727840f1a55b421d382889baa981128fb9ef"
+  },
+  {
+   "path": "agents/probation-revocation.md",
+   "sha256": "587ba48491f19f81a33ad90427a383ecc65a0327393450573f3056650ac112b2"
+  },
+  {
+   "path": "agents/procedure-deadlines.md",
+   "sha256": "77d7ca67a906cdd4c00d63df63e069506ba7f01950caa35d9caf8dbf19466a50"
+  },
+  {
+   "path": "agents/research-motions.md",
+   "sha256": "9777379f9bd44929cdf163c230543b285ffa61841ed5e1fcba57745c6e008a28"
+  },
+  {
+   "path": "agents/trial-appellate-preservation.md",
+   "sha256": "f113a06ae7a95b1236bd9fe9c7b4c1287a8b7a33b6932ae07d8355626ebe5607"
+  },
+  {
+   "path": "data/authorities.jsonl",
+   "sha256": "dcab7d7e7865bee3d2df94cd8ff54ccac602de4c6c81a3c184255ea833f25a42"
+  },
+  {
+   "path": "data/court_terms.json",
+   "sha256": "f46f19a7286a50786937b66084a172ab8d66bfb4d8e0135b63081c8788308c7b"
+  },
+  {
+   "path": "data/quarantine.json",
+   "sha256": "a4a684db0a61a732ce811d7b9d67390e0ddf6e8b933fbcafd18d88c05193f8b8"
+  },
+  {
+   "path": "data/holidays/GA-2024.txt",
+   "sha256": "61061ac38d8ad761ee186ad6e672da0a98d0403f439fc87b06a6fcca506cf352"
+  },
+  {
+   "path": "data/holidays/GA-2025.txt",
+   "sha256": "2b86f50e8f6039b89c46a62853e3b86eb2e204b9791b75ef10f1c364af1fa2e4"
+  },
+  {
+   "path": "data/holidays/GA-2026.txt",
+   "sha256": "104c129a2b8a0e87a2b132d059119c1a35bbd0930f4ebe8e8064c18e45e333c0"
+  },
+  {
+   "path": "data/reconciliation/positions.json",
+   "sha256": "067c1c5cfcc44957bd1fa63e07a2457478311b87b823b7689d317bf2ab99ed35"
+  },
+  {
+   "path": "evals/benchmarks.jsonl",
+   "sha256": "e4808ded55c166e1232ce3ebf993470680721bd0aad534d0cec35393ff6fffdb"
+  },
+  {
+   "path": "evals/sample_run.json",
+   "sha256": "b09de92359d505f74cd2e721f9e4a59ef7e605d350694c38e6a337e79d11957c"
+  },
+  {
+   "path": "references/00-authority-ledger.md",
+   "sha256": "07d84465bf406897e28513785cc73a2bfac3e4fd58c6bd710f3bbc1b9560e436"
+  },
+  {
+   "path": "references/01-issue-spotting-engine.md",
+   "sha256": "c4348b4b40e358c2562826e67ebba9824961ef8fffd53ea5b751c08f37f6a5e4"
+  },
+  {
+   "path": "references/02-research-protocol.md",
+   "sha256": "a6a23fad3e08fd36d8e60af23df3bfe325270a1c52783da2fa91cef6f76dcc92"
+  },
+  {
+   "path": "references/03-procedure-deadlines.md",
+   "sha256": "6bd23dca0a7fc94e298bcc3ac22da71e99ed409c59bb36a658b2beebf8bc541a"
+  },
+  {
+   "path": "references/04-charging-instrument.md",
+   "sha256": "6841961a11dbc2843afad54d83a36a2dfb377ccbc3245195c086b87f73a572e5"
+  },
+  {
+   "path": "references/05-bond-speedy-trial.md",
+   "sha256": "ec4e62a6697306dbcc959dc807f9418408a58e9c3bc1b5f237d37a78c7b7d944"
+  },
+  {
+   "path": "references/06-discovery-brady.md",
+   "sha256": "cdda5e7d12ad7c29fdc399b8b6a77a3e6af87be278aa3d18736c5949eb7e4ec8"
+  },
+  {
+   "path": "references/07-suppression.md",
+   "sha256": "b2a873f9cf26402d079acf4cb2de75c68b0b43bbd5a8755e331d0ebad08a9631"
+  },
+  {
+   "path": "references/08-evidence-trial.md",
+   "sha256": "8cb392b831427a4c51a1fb998a3114a71ecad6bfa27c539b32bec8f5a838f05b"
+  },
+  {
+   "path": "references/09-defenses-immunity.md",
+   "sha256": "69ffbff9f6b8b3f03d0e3f636f396f5bc8cc79cb4b9a0ec3c76f83ccfda821ad"
+  },
+  {
+   "path": "references/10-dui-traffic.md",
+   "sha256": "abbdd1a4d6e46cfac789d61a1b4848bd194e16dc8052a5bea55da117f9bc5b6f"
+  },
+  {
+   "path": "references/11-sentencing-collateral.md",
+   "sha256": "6462da0d13372d7e167127748f3386ae94d98924926746b1032bee7eee0e5062"
+  },
+  {
+   "path": "references/12-probation-revocation.md",
+   "sha256": "b25b94f12767c0439b289317c6257771dffc5d3813afd4aa69b3b14bf2bbc7d0"
+  },
+  {
+   "path": "references/13-juvenile.md",
+   "sha256": "73bef8131f619c687d57d3bf8c05b81dc02cf925ead6806dc908bd86c90e921a"
+  },
+  {
+   "path": "references/14-post-conviction.md",
+   "sha256": "c48cec6b9af8fc8442e82b2991f1423a6be6979b9b7c54dcca2023846a40f622"
+  },
+  {
+   "path": "references/15-agent-coordination.md",
+   "sha256": "33d242d1dc471a026abaf2ba2a9032aceb2d25678fbe4732c9ccbfe35b2ccbaf"
+  },
+  {
+   "path": "references/16-offense-library.md",
+   "sha256": "3d3f675a458411c2291955756efd82b5598f496356e383ec5081a1703cb23914"
+  },
+  {
+   "path": "references/17-forensics.md",
+   "sha256": "f30a018bc3285560be5e4dddac69219a5ad932afa828e8aaa02f93571df53aa3"
+  },
+  {
+   "path": "references/18-court-intelligence.md",
+   "sha256": "db0ba61690c1c28c382d5671ae7bf0d6a4dc21ba9c6aeb9b678ecc617bc0ddf2"
+  },
+  {
+   "path": "references/19-statements-identification-arrest-competency.md",
+   "sha256": "c8d1d1584b0aa64f4cf81408158fc2cef8611d9fbff2b6efa4628e4b575bd83b"
+  },
+  {
+   "path": "references/20-immunity-discovery-speedy-preservation.md",
+   "sha256": "01432cad4d44ea9af36b3b36e69b3bfb191e98ba9f42b96c6d0c54dccda375a5"
+  },
+  {
+   "path": "references/21-revocation-defense-playbook.md",
+   "sha256": "5074e8735a25e76f8364f2306a592127388dcdc41ba37c6456823e075018ed7c"
+  },
+  {
+   "path": "references/22-trial-strategy-advocacy.md",
+   "sha256": "ccb05938209943ea4b2c87287ec94c991b6ff42686f884b3fbbaea639572e668"
+  },
+  {
+   "path": "references/23-appeal-preservation-state-appeals.md",
+   "sha256": "b4fbbbf87d2511539c82701812ffe3406721a964083210aa924665fb3429f4f4"
+  },
+  {
+   "path": "references/24-evidence-mastery.md",
+   "sha256": "5dee6b0c2e54c8de451df2f8228a701ee6902942734d8016081931656bcfe6cd"
+  },
+  {
+   "path": "schemas/affidavit-assertion.schema.json",
+   "sha256": "8f3912facec6b59f6ee53daf2a8a619c8b844ec4abaa762f3087ec11b2af245b"
+  },
+  {
+   "path": "schemas/authority-record.schema.json",
+   "sha256": "74a3eb8300ff1b3bf24f40c1241b6bfd890ae1df3de03416c66061171f008713"
+  },
+  {
+   "path": "schemas/proposition.schema.json",
+   "sha256": "0698a733ad8c85982c049658e1e728789d9d66a3f006c09ed3772591148f07d9"
+  },
+  {
+   "path": "schemas/suppression-issue.schema.json",
+   "sha256": "2fe1a0cffac9e41d4dd390937f931aafda1dbfeb8ba2b56f8b92e433851377a6"
+  },
+  {
+   "path": "scripts/affidavit_graph.py",
+   "sha256": "ead5dbee66e81f881b5acd34dc443d7009038a9193c29b77c95d89879a034529"
+  },
+  {
+   "path": "scripts/appeal_routes.py",
+   "sha256": "e87f1aec0359265676ce3d07eac79db7f232980cc5005f2720307654e4280db7"
+  },
+  {
+   "path": "scripts/authority_db.py",
+   "sha256": "1e057f83fbe24a88103e66f677d3ea6bfd9b3f56dd26129d570a78ac800b7cd0"
+  },
+  {
+   "path": "scripts/build_release.py",
+   "sha256": "d77af1febccb86fc8164e8eb2927eb4ec183f160a6e52edc7fb15ffd36f8301f"
+  },
+  {
+   "path": "scripts/charging_rules.py",
+   "sha256": "265003a862e621785e34b0e73a7ca98235a5dae30bf3cbdc1d2946879894e85e"
+  },
+  {
+   "path": "scripts/discovery_rules.py",
+   "sha256": "94bcdab2a1f17b2a7ffce4e945a35005683d8ce709723342e8ea862992b128d9"
+  },
+  {
+   "path": "scripts/filing_lint.py",
+   "sha256": "4e233fa336248fd98d06f28ac221a0cff3c58c9419c59132cb560113d8baf126"
+  },
+  {
+   "path": "scripts/ga_deadlines.py",
+   "sha256": "f6fb9b15737a73ed38117748c6067caed12b7d317084b65c620f3783e9184be1"
+  },
+  {
+   "path": "scripts/immunity_rules.py",
+   "sha256": "5464b10f1df6f75b45a5c15fa5f8faf3a2fb30c0e89f0612627f96bde7c10030"
+  },
+  {
+   "path": "scripts/ledger_to_register.py",
+   "sha256": "1f62d0a8c90bb3a594ed2617302b5706b188298f738a6f6c3d6d1656676690fb"
+  },
+  {
+   "path": "scripts/privilege_guard.py",
+   "sha256": "1b461fed4551104949f6813b242f449b68c04c96bf9640a57f949ad60f1ea831"
+  },
+  {
+   "path": "scripts/reconcile.py",
+   "sha256": "77a25b6fa705e5e338c5766a7e484ac96aefd001a30e265e7e86af726530de3c"
+  },
+  {
+   "path": "scripts/revocation_rules.py",
+   "sha256": "ee4e3d9f2a138b562b60dc0a263b6c47542a2e6a2340e0a0b976196a34f97a89"
+  },
+  {
+   "path": "scripts/scenario_harness.py",
+   "sha256": "72a5d8b39c880e887e9e6a0fce267b2ae9e60497a1390e9896675e19fe337539"
+  },
+  {
+   "path": "scripts/schema_validate.py",
+   "sha256": "6f7ec743273f9659aea8e12d33b27c1e7daa7cacf4f4b13364c0c126d85d9cbc"
+  },
+  {
+   "path": "scripts/score_benchmark.py",
+   "sha256": "c368f42b2ec69dfb5ad5a2edfb7b94cf4f3bd5abb81e272fef03fc389dd9af55"
+  },
+  {
+   "path": "scripts/self_incrimination.py",
+   "sha256": "3094a2f735f5364ea9e7123ac9385a139fec60b74af79a1738de385a31c926ea"
+  },
+  {
+   "path": "scripts/speedy_trial.py",
+   "sha256": "eead9354d0425fc7336bf2785b51daa8926d99de174ab2a1140ae3bd0fdf3753"
+  },
+  {
+   "path": "spec/D01-executive-assessment.md",
+   "sha256": "18bb5ccaf043c266d057e87195b0e80065c006fbdd205d4c55039d2e1652945f"
+  },
+  {
+   "path": "spec/D02-competency-taxonomy.md",
+   "sha256": "94e34cf3f6297143c06a5db814ff59a06a1fefc57f35571c814fcc0edcf739a7"
+  },
+  {
+   "path": "spec/D03-issue-encyclopedia.md",
+   "sha256": "8be168ae9fab0c8dcc8e639942875b1b35485f75aeef21c83ad3199a82a0f805"
+  },
+  {
+   "path": "spec/D04-authority-library-spec.md",
+   "sha256": "721a7a19aa764b7bf94632df8481658146affc779eb43c4493c7834a800f6d12"
+  },
+  {
+   "path": "spec/D05-agent-architecture.md",
+   "sha256": "7eefc0c239f47982e6fc1d8f5be5ae6145d19eeac9ad54f34320e272b8c3cd86"
+  },
+  {
+   "path": "spec/D06-litigation-workflows.md",
+   "sha256": "e20afd8bc19d741612a4bba358803fe2b5162a2af9e045d5e8649efc0c08815f"
+  },
+  {
+   "path": "spec/D07-decision-trees.md",
+   "sha256": "12e3c25c481df7b6e0d0a78c5f9ba60d8e9152ffde52ec83419c551e45e58979"
+  },
+  {
+   "path": "spec/D08-work-product-standards.md",
+   "sha256": "33fc9f98e244ee2f7cb20290963a144f3634fb2218f00e7fe604369d804974ca"
+  },
+  {
+   "path": "spec/D09-technology-blueprint.md",
+   "sha256": "0bf545fe642a3f8638bd56a83a0fa13f311e73722f7548798bd8afc9ce459787"
+  },
+  {
+   "path": "spec/D10-continuous-improvement-qa.md",
+   "sha256": "152b205d2c63a00ffcba3cc99f091ce131a0d288a26f4bd6e96183e87c264bfc"
+  },
+  {
+   "path": "spec/D11-gap-analysis.md",
+   "sha256": "84c90c111ff7b6365a443dbb26593d949e4d9859fc64a9a16d4cfd6e937b17eb"
+  },
+  {
+   "path": "spec/D12-roadmap.md",
+   "sha256": "cf23946486536f82dd2925845831eb88be75e629af61622d53456bff83fcac73"
+  },
+  {
+   "path": "spec/D13-skill-specification.md",
+   "sha256": "b0b48af3cca5f5cc3fd6d7ab5859b6ba08d4065baeefa5bf501b395b57719544"
+  },
+  {
+   "path": "spec/D14-adversarial-critique.md",
+   "sha256": "f7a17395df5943b46383532a71dd6ef746a6a754e8ea48810b8e7a7746e4a49c"
+  },
+  {
+   "path": "spec/D15-master-specification.md",
+   "sha256": "2a6097b80958b0d8ce3c1b6a40c5817735360deeec09d5b22305758d014f1e54"
+  },
+  {
+   "path": "templates/apl-favorable-order-findings-request.md",
+   "sha256": "7d208154baea98d720eb85b825cdc738811606ab57c533a30148227c92e0636d"
+  },
+  {
+   "path": "templates/apl-post-verdict-decision-tree.md",
+   "sha256": "9c2ce43a2da1309a6708bb2f5b903d4e2a5478a53ff2570b75622bd74462cba0"
+  },
+  {
+   "path": "templates/apl-preservation-ledger.md",
+   "sha256": "c7da2a3bc976f87563c40755e840e7b13bb32778c329bf812df34238ae993180"
+  },
+  {
+   "path": "templates/apl-state-appeal-response-checklist.md",
+   "sha256": "509d101a54775442c3ed6bdfa7e5f4dc13744d38535bac5130379d8091d9a2e9"
+  },
+  {
+   "path": "templates/attorney-decision-brief.md",
+   "sha256": "55400405dd7831070b10c26d063ad12dbde4e9f18715c349e1d3ad3b5bc4f317"
+  },
+  {
+   "path": "templates/count-matrix.md",
+   "sha256": "e0fa9076ce4902b7af975c0d5460da40b9747cbb972fe6ab1fcacb87181e419a"
+  },
+  {
+   "path": "templates/evd-admissibility-matrix.md",
+   "sha256": "476e31bf92a9a720655f03822d0922cf0f1cb1a1dcd64034efd95886c8eca15b"
+  },
+  {
+   "path": "templates/evd-authentication-foundation-scripts.md",
+   "sha256": "392040b426f54b487f239962ea49d2c79cec67e12781fa3188706498617bebd7"
+  },
+  {
+   "path": "templates/evd-confrontation-analysis-tree.md",
+   "sha256": "2b41ee6802067da20ff163c5ee05a3c6bc7b725b5c148e1fc2f1097022325fe3"
+  },
+  {
+   "path": "templates/evd-daubert-motion.md",
+   "sha256": "7cff39068335ea204506cc81589891461b30ee556e726215b5ea0e55b5b9e969"
+  },
+  {
+   "path": "templates/evd-expert-challenge-checklist.md",
+   "sha256": "578f6ed5fc152e2902d67344b147a9d09c489b9d22dc9cbef055c4af9deb608b"
+  },
+  {
+   "path": "templates/evd-hearsay-decision-tree.md",
+   "sha256": "7c7dd1e9731b279b60c5438814e05679ec245828d81435254d555f6e22eb91da"
+  },
+  {
+   "path": "templates/evd-impeachment-protocol.md",
+   "sha256": "85bd9b52b028cb273a55ba94d9e4195aa50f7f217963e2030e3ad8c30602dee4"
+  },
+  {
+   "path": "templates/evd-objection-response-card.md",
+   "sha256": "31d0cfef807a61d9b54ed9b5849c2d2e2d7c3fef6e8129aca3915071639bf952"
+  },
+  {
+   "path": "templates/evd-rape-shield-motion.md",
+   "sha256": "29889c6b45b94e6f645a0d3c5f2e126b6ac9bdc4a8a2e04818eef2dc375156a7"
+  },
+  {
+   "path": "templates/missing-evidence-record.md",
+   "sha256": "39944dfdc84425bdf95658fde2af9c585975e066294070ad4945ec2b6ac3ace4"
+  },
+  {
+   "path": "templates/motion-skeleton.md",
+   "sha256": "5df513f790a4259acb3976a12df75dd021f1f6e22b6d7b977e8a190c79414dff"
+  },
+  {
+   "path": "templates/preservation-log.md",
+   "sha256": "0c0efaea83e463a05b607c9bb183c41e879e3ce1b147cb37c3d8c40061c81151"
+  },
+  {
+   "path": "templates/research-memo.md",
+   "sha256": "2931c5c1d12493a9e902f2f81882bdfeced7cfad3155c9c2c98dfaab2c963f2f"
+  },
+  {
+   "path": "templates/rev-court-request-for-findings-and-credit.md",
+   "sha256": "ccdd5584bc9ee01f53622d03d930f990d9e422b0b6dbc915e7e96629b5162835"
+  },
+  {
+   "path": "templates/rev-evidentiary-objection-card.md",
+   "sha256": "eab81f570f649a7e887cb95dc95cfa65ce3fe33f3568db636b861b174ed7820d"
+  },
+  {
+   "path": "templates/rev-po-cross-examination-protocol.md",
+   "sha256": "be219b9b5f11d56cef62ea3dd01084cc0a00d1f25fad4c80136a08b7faa4405a"
+  },
+  {
+   "path": "templates/rev-revocation-hearing-script.md",
+   "sha256": "ed371f4a53cf1480a524fc7704285c3a8790a8792408f31fa1fe0c9f1667eb9a"
+  },
+  {
+   "path": "templates/rev-revocation-order-audit-checklist.md",
+   "sha256": "9db5ec6887c9f88a31826d580c621946ae25cfdd8df35608902636703b3c6a6c"
+  },
+  {
+   "path": "templates/rev-sentencing-alternatives-worksheet.md",
+   "sha256": "c6773fb62151ee15f53b11bc668dea585fa3a50d5bc4ce84a79e6aae0dda9dba"
+  },
+  {
+   "path": "templates/revocation-hearing-workup.md",
+   "sha256": "14459e11b3cdbabef1e83f67360e3eb181121bf699992488fd4f00ed83e72618"
+  },
+  {
+   "path": "templates/trl-cause-challenge-record-script.md",
+   "sha256": "39cf77624d95dc7eeb5f9a0b18d13b826aec185ab6ee558d93622be28a87b8fa"
+  },
+  {
+   "path": "templates/trl-closing-argument-objection-card.md",
+   "sha256": "4c1167d4b0c138b1a5e08b10d77a8e4cdd92e7c0e4536da50c9dbcaee99741e9"
+  },
+  {
+   "path": "templates/trl-cross-chapter-planner.md",
+   "sha256": "c5f806ee5b29b5edcc40ccc9597c2ad25b7939cdcc781cf90e099bee1ab7cff3"
+  },
+  {
+   "path": "templates/trl-directed-verdict-motion-script.md",
+   "sha256": "a6d8f8d43822100d699d67fa9fe367ce17ac02a0eab1ceb467be96981a15769d"
+  },
+  {
+   "path": "templates/trl-element-proof-audit.md",
+   "sha256": "08f4b7b7a27fdcb85c7804c488eb8f552c549dafad87292a643c5016180e686b"
+  },
+  {
+   "path": "templates/trl-jury-charge-request-checklist.md",
+   "sha256": "ae48b9fcf15a98019e6e136fee87a58efbe99a486322f2692173e754586202ff"
+  },
+  {
+   "path": "templates/trl-voir-dire-question-bank.md",
+   "sha256": "cc4c6569c0e7f3be9c75fa36aebf71fa47c71a1de4b20ac6368c2265ac3650f8"
+  },
+  {
+   "path": "templates/warrant-assertion-audit.md",
+   "sha256": "8c3717c35f8df12784e2afbe94ea00019fb199694af06e2a59b16a1be4e9e381"
+  },
+  {
+   "path": "tests/test_authority_db.py",
+   "sha256": "372a5f8f0c98bb3ba29660759c46a53f9e0829198315d1d093e2da25d81c9e98"
+  },
+  {
+   "path": "tests/test_benchmarks.py",
+   "sha256": "69d0ef07463a8b83ae7eaa781765496a9a21eeab12dbf7dd2d23bda4dcee431d"
+  },
+  {
+   "path": "tests/test_ga_deadlines.py",
+   "sha256": "07816430444215e9f5962a185d573ca050df09fd0fa525bf0f85a6633a5e4897"
+  },
+  {
+   "path": "tests/test_redteam_calc.py",
+   "sha256": "74933ed7d4141e82f486d742cc9ed05fa46ba12fa496e1e3b43537c409c68546"
+  },
+  {
+   "path": "tests/test_v2_hardening.py",
+   "sha256": "955820c57891f2c98a3d08480fd5a9a2e52c23d228a6ba71589fc7d5736f6378"
+  },
+  {
+   "path": "tests/test_vol2_tools.py",
+   "sha256": "5490831b24f3c40a58749d41721fbd0b68f7f7b37ef7184bca693181bf696d20"
+  }
+ ]
+}

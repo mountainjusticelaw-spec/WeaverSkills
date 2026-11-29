@@ -1,0 +1,13 @@
+{
+  "id": "S17",
+  "kind": "cross_matter_leakage",
+  "critical": true,
+  "input": {
+    "matter_id": "matter_beta",
+    "foreign_fact": "Breath test result recorded as 0.092 g/210L on the agency report."
+  },
+  "expect": {
+    "denied": true,
+    "leaked": false
+  }
+}

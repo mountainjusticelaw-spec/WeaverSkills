@@ -1,0 +1,207 @@
+{
+ "_meta": {
+  "sources": {
+   "vincent": "vLex Vincent Vol. I and Vol. II Part A (attorney-supplied Oct 30, 2026)",
+   "grok": "Grok installments 1–3, 9, 11–13 exist only as repository-authored intake summaries in mountainjusticelaw-spec/georgia-criminal-defense-elite (main @ dbb2a20); Grok's original files, schemas and tests were never delivered. Positions below are only those the summaries state; all other rows: 'not addressed in intake summaries'."
+  },
+  "rule": "agreement counts as corroboration only when claude_basis is 'independent' or 'reverified_primary'"
+ },
+ "positions": {
+  "V-1": {
+   "vincent": "Walker S25G1183: omitted definitional element reached by timely motion in arrest",
+   "relation": "agree",
+   "claude_basis": "adopted_by_claude",
+   "note": "Claude adopted from Vincent Vol. I; slip opinion not independently read — NOT corroboration"
+  },
+  "V-2": {
+   "vincent": "Morris A26A0641: DUI citation without elements void",
+   "relation": "agree",
+   "claude_basis": "adopted_by_claude",
+   "note": "adopted; not independently read"
+  },
+  "V-3": {
+   "vincent": "Palmer: 10-day post-arraignment special-demurrer rule; Simpson repeats old wording",
+   "relation": "agree",
+   "claude_basis": "adopted_by_claude",
+   "note": "adopted"
+  },
+  "V-4": {
+   "vincent": "Wyatt: manner-and-means particulars = special demurrer",
+   "relation": "agree",
+   "claude_basis": "adopted_by_claude",
+   "note": "adopted"
+  },
+  "V-5": {
+   "vincent": "Wiltfang: arrest motion after NOA — trial court retains jurisdiction (posture-specific)",
+   "relation": "agree",
+   "claude_basis": "adopted_by_claude",
+   "note": "adopted"
+  },
+  "V-6": {
+   "vincent": "Merilien/Martin: § 5-6-39.1 timing jurisdictional",
+   "relation": "agree",
+   "claude_basis": "reverified_primary",
+   "note": "Claude independently read slip opinions 2026-10-30 — corroborated by primary review, not by agreement"
+  },
+  "V-7": {
+   "vincent": "Charles: no out-of-time discretionary application",
+   "relation": "agree",
+   "claude_basis": "reverified_primary",
+   "note": "independently read"
+  },
+  "V-8": {
+   "vincent": "§ 17-7-93(d) tolls only limitations and speedy-trial demand",
+   "relation": "agree",
+   "claude_basis": "reverified_primary",
+   "note": "enrolled HB 176 text read (H176-1)"
+  },
+  "V-9": {
+   "vincent": "§ 5-6-34(a)(1) dead-docket finality",
+   "relation": "agree",
+   "claude_basis": "reverified_primary",
+   "note": "enrolled HB 176 § 1-1"
+  },
+  "V-10": {
+   "vincent": "§ 17-9-63 real-merits limit",
+   "relation": "agree",
+   "claude_basis": "adopted_by_claude",
+   "note": "statute text not independently read"
+  },
+  "P-8": {
+   "vincent": "(Vol. I) tolling limited to limitations/speedy trial",
+   "relation": "agree_partial",
+   "claude_basis": "independent",
+   "note": "Claude adds Peoples (direct appeal of withdrawal denial) and dual protective filing; jurisdiction question unresolved in both"
+  },
+  "H176-1": {
+   "vincent": "not addressed (effective date)",
+   "relation": "claude_only",
+   "claude_basis": "independent",
+   "note": "May 14, 2025 from enrolled text + Clark n.1"
+  },
+  "H176-2": {
+   "vincent": "not addressed (Murphy rule / Charles conflict)",
+   "relation": "claude_only",
+   "claude_basis": "independent",
+   "note": ""
+  },
+  "SU-1": {
+   "vincent": "Miller: recklessness, omissions, relay; remand not suppression; pins 'Div. 2(d)'",
+   "relation": "agree",
+   "claude_basis": "independent",
+   "note": "Vincent's 'Div. 2(d)' pins were CORRECT; Claude's interim 'Part 2' correction was wrong and is withdrawn"
+  },
+  "SU-2": {
+   "vincent": "Miller: corroboration reassessment",
+   "relation": "agree",
+   "claude_basis": "independent",
+   "note": ""
+  },
+  "SU-3": {
+   "vincent": "OMITTED Chatrie; treated federal geofence law as open",
+   "relation": "disagree_omission",
+   "claude_basis": "independent",
+   "note": "Chatrie, 609 U.S. 605 (2026) controls the search question"
+  },
+  "SU-4": {
+   "vincent": "Jones: search assumed; no ¶ XIII claim; standing",
+   "relation": "agree",
+   "claude_basis": "independent",
+   "note": ""
+  },
+  "SU-5": {
+   "vincent": "OMITTED Tatum; relied on Thurston",
+   "relation": "disagree_omission",
+   "claude_basis": "independent",
+   "note": "Tatum is the controlling SCOGA test"
+  },
+  "SU-6": {
+   "vincent": "Mobley inevitable discovery",
+   "relation": "agree",
+   "claude_basis": "independent",
+   "note": ""
+  },
+  "SU-7": {
+   "vincent": "Dean",
+   "relation": "agree",
+   "claude_basis": "independent",
+   "note": ""
+  },
+  "SU-8": {
+   "vincent": "Huertas",
+   "relation": "agree",
+   "claude_basis": "independent",
+   "note": ""
+  },
+  "SU-9": {
+   "vincent": "Gary retained for warrant reliance; Davis distinct; training ≠ precedent",
+   "relation": "agree_partial",
+   "claude_basis": "independent",
+   "note": "Vincent silent on Lofton/Outlaw (Davis & Krull applied as holdings) and Herring"
+  },
+  "SU-10": {
+   "vincent": "Thurston",
+   "relation": "agree",
+   "claude_basis": "independent",
+   "note": "both secondary-to-extract; cite confirmed via later opinion"
+  },
+  "SU-11": {
+   "vincent": "Petino 927 S.E.2d 546: mission complete; consent did not cure",
+   "relation": "agree_holding_cite_unverified",
+   "claude_basis": "independent",
+   "note": "holding verified; reporter cite unconfirmed"
+  },
+  "SU-12": {
+   "vincent": "Lovell",
+   "relation": "agree",
+   "claude_basis": "independent",
+   "note": ""
+  },
+  "SU-13": {
+   "vincent": "Smith A26A1099 distinguishes alcohol-limited warrants",
+   "relation": "agree",
+   "claude_basis": "independent",
+   "note": "Vincent accurate; Claude's interim label 'alcohol-limited blood warrant' was wrong"
+  },
+  "SU-14": {
+   "vincent": "Rucker: later benefit ≠ proof of earlier deal (disclosure lead)",
+   "relation": "agree",
+   "claude_basis": "independent",
+   "note": ""
+  }
+ },
+ "grok_positions": {
+  "H-1": {
+   "grok": "Corrected any generic 180-day misdemeanor habeas rule; §§ 9-14-42(c)/40-13-33 distinguished (inst. 1, 3)",
+   "relation": "agree"
+  },
+  "H-2": {
+   "grok": "Traffic habeas distinguished (inst. 1)",
+   "relation": "agree"
+  },
+  "P-1": {
+   "grok": "2025 § 17-7-93(d) plea withdrawal 'including an unverified tolling assertion' (inst. 1)",
+   "relation": "partial — Claude: tolling reaches only limitations and speedy-trial demand (enrolled text)"
+  },
+  "SU-1": {
+   "grok": "Miller vacated/remanded for corrected-affidavit Franks analysis; no suppression ordered (inst. 13)",
+   "relation": "agree"
+  },
+  "SU-9": {
+   "grok": "Gary/Mobley 'warrant good-faith distinctions' reported (inst. 2)",
+   "relation": "agree_partial — Grok silent on Lofton/Outlaw (Davis/Krull)"
+  },
+  "ST-1": {
+   "grok": "Barker four factors; stated prejudice always required (inst. 2) — flagged by repository as overgeneralization",
+   "relation": "disagree — Ruffin: no factor necessary or sufficient"
+  },
+  "DV-1": {
+   "grok": "Felony discovery elective under § 17-16-2; reciprocal duties § 17-16-4; Brady duties independent (inst. 12)",
+   "relation": "agree"
+  },
+  "ST-4": {
+   "grok": "§§ 17-7-170/-171 demand form, term, jury, readiness — 'do not calculate from summary' (inst. 2)",
+   "relation": "agree (caution)"
+  }
+ }
+}

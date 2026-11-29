@@ -1,0 +1,460 @@
+{
+  "baseline": {
+    "archive": "/mnt/data/WeaverIT-delivery/WeaverIT-v0.1.0.zip",
+    "sha256": "599f9981966cbe7aea87435a3289cd773bdacafd7c09c71163dafbefa7016a30",
+    "members": {
+      "AGENTS.md": {
+        "sha256": "e23952e6bbdf504288a528189414e3f3883f948ba47bb1d2edc1e96b38ac2baa",
+        "git_blob_sha1": "2f640208be7f001d3df812b66a80bc335ff65698",
+        "bytes": 916
+      },
+      "ARCHITECTURE.md": {
+        "sha256": "b039ee3d096071897fd76fe3791c2fd67f7e28ef15b4194965aebb3ac0dbc19c",
+        "git_blob_sha1": "fbf89084970bc320a825a63768af3ccc00ad4970",
+        "bytes": 6449
+      },
+      "README.md": {
+        "sha256": "b54eeb25faac5b5794b2dd236e178c6458deac695e4991fba60a82f331496548",
+        "git_blob_sha1": "fe2293c0732debfaa42a4e94740642aa74cda83e",
+        "bytes": 3844
+      },
+      "SHA256SUMS": {
+        "sha256": "15d23b186678af6a68baebaaf2e22d04c1ccc8ff75acff9025c278d6bb193dca",
+        "git_blob_sha1": "41d0b07c40f8198e7537e3aadc30f6b39538b3e9",
+        "bytes": 4006
+      },
+      "agents/ai-agents.md": {
+        "sha256": "e4004ba958b01cfec4bc8e5af0f6f8845064469dc394ad13bc2f8daaaa5fd1b3",
+        "git_blob_sha1": "f555c469771d30726d42e2fb456dd798724c8a97",
+        "bytes": 833
+      },
+      "agents/architecture.md": {
+        "sha256": "10db8d80245c2b1df9635800af56dc935a241187a068a2ae4c8a1010e612147d",
+        "git_blob_sha1": "ebe18f50bfe6608e56164e57631ce19ff02b1e95",
+        "bytes": 784
+      },
+      "agents/compliance.md": {
+        "sha256": "fe3b6acc3805fbc085372460955707d5025b7eeaefaa4bf408ee92d87e9ef0e1",
+        "git_blob_sha1": "f527316568aa8a2bd7b73253a5ec4ec085c6b377",
+        "bytes": 804
+      },
+      "agents/data.md": {
+        "sha256": "1aa91af733b4d2abde7e981366e173519c89ad69969ff41e1c1ef746c00ffab3",
+        "git_blob_sha1": "be38104714d03fc82c7135c9ca2bea4ed7d39aee",
+        "bytes": 811
+      },
+      "agents/engineering.md": {
+        "sha256": "dd8556081ba5f3f90f9748783cd7ab9ca45493f519789ef1fe4f57a18649ef32",
+        "git_blob_sha1": "3ce5b4c939f27f54a4d16dacf979bb71951ed606",
+        "bytes": 803
+      },
+      "agents/evaluation.md": {
+        "sha256": "db59758f83995ecb35276a01302951b8c0d21f7dc9a1818f948a6b17e29d9192",
+        "git_blob_sha1": "2bb27c7c5580e20ec9696abfd562a5a8f40985f7",
+        "bytes": 815
+      },
+      "agents/frontend.md": {
+        "sha256": "7741e985518196fc9ddb8789702f70d1e25e0818f9aea544d088a7b10e76141d",
+        "git_blob_sha1": "e9e1ded7be715ea18074045b56410293f646dbbd",
+        "bytes": 832
+      },
+      "agents/independent-audit.md": {
+        "sha256": "9b05a21ae9eda79bf9cbd67bc20d58aa04f1892e66cd539070672cac5ac0b1f8",
+        "git_blob_sha1": "9f47e5ef494687435e509e1d8cf14f3ec569ed1e",
+        "bytes": 836
+      },
+      "agents/infrastructure.md": {
+        "sha256": "916a18f98f27f1522ec1347aa9e53e61ebca11b4f3cdaa7797741f65ef48159c",
+        "git_blob_sha1": "e03eca8e788eb0040df30fc8baadfdcf10b45c5e",
+        "bytes": 788
+      },
+      "agents/integration.md": {
+        "sha256": "cf63fdd48618b809fee097a315f6716783e36be453ea8c434dd71bf7c847babc",
+        "git_blob_sha1": "1a2fabdc680e22ce396dd5c7fb94dfa313e74425",
+        "bytes": 823
+      },
+      "agents/it-operations.md": {
+        "sha256": "781a4c6b5e1d022214b49dda63bc3ed7369e9b40f5e4517bbebc8d770182fe2e",
+        "git_blob_sha1": "6c8747db70d318b3fb3d518c54b83e52d78659ec",
+        "bytes": 785
+      },
+      "agents/knowledge.md": {
+        "sha256": "953f6b07046a0efc25b17d84aee7b7b66b79debc8d741b7d963e19dc10a77753",
+        "git_blob_sha1": "33ab09a262cfdd5a2db30da8bec5f32bbae33f29",
+        "bytes": 822
+      },
+      "agents/product.md": {
+        "sha256": "9f99711db10d23d4fc30b2dcee5fb03c927e79e6b72b6e1e99dcaacaaa7b28d7",
+        "git_blob_sha1": "ec6fd969cbc0b4a6384c6e41586a87c9845b24db",
+        "bytes": 741
+      },
+      "agents/reliability.md": {
+        "sha256": "a74e0e265ba0c5b4ca402dc5bd94bbff1fc58a11044a07fd29bb6ce09a3cc087",
+        "git_blob_sha1": "143c149d0acd16a411d8a9c406c7bd0ebaf949b4",
+        "bytes": 821
+      },
+      "agents/research.md": {
+        "sha256": "8b74cd8cccc63378b247ec1d0a53ee4afaa94caf80aa88d7fa84bcf6b719a3c7",
+        "git_blob_sha1": "f4ecdd160aaf33ac691e3ade3120a9991261f22f",
+        "bytes": 794
+      },
+      "agents/security.md": {
+        "sha256": "a4a91639f6f5df2e53191eb51cc79724ebc23222ab0bbd8e8b321beec1cc2b22",
+        "git_blob_sha1": "75d4370be6988c5f118343445f56caa23a1c938e",
+        "bytes": 835
+      },
+      "agents/strategy.md": {
+        "sha256": "2cc5aa9fdd857c65b0d529938fc9edde4ce530c5cbd534ce66c6e0f836920212",
+        "git_blob_sha1": "6215de5dc2dabf5e8f56769f7e93b5d73a700d1f",
+        "bytes": 801
+      },
+      "audit/REPORT.md": {
+        "sha256": "b4e0e73596380125431391904453844ae48ec19002fff105e6a1c287f46ef526",
+        "git_blob_sha1": "6f93357482951015672f5c8ef5c6c5bdcc90e99a",
+        "bytes": 24617
+      },
+      "audit/builder-benchmark.json": {
+        "sha256": "441c6cfc2e9fd1ab3736fe74a6e14480e94d8e236c5a22245723eb28057a2a22",
+        "git_blob_sha1": "d577cfef75185279f455881abf0b92d470e2c8f1",
+        "bytes": 1149
+      },
+      "audit/file-ledger.csv": {
+        "sha256": "cb0937274b0a9fa6c9f65df2465c82f9c532c8186491c43f2d59fe01025e46e6",
+        "git_blob_sha1": "68558290ea2d659e644906914902eb962efbe798",
+        "bytes": 353394
+      },
+      "audit/green-test.log": {
+        "sha256": "8675bbf3266a1f9997b9e6c1410e05e38149d82961dd3cd7b6b5625d04475485",
+        "git_blob_sha1": "465d9181aac0c7fb5ea295413780589167e324e5",
+        "bytes": 1517
+      },
+      "audit/intake.csv": {
+        "sha256": "6bb202d87c09f6fedf3281e61839b21844062533436a3e59d14f4f9fa53ccb42",
+        "git_blob_sha1": "48842c0b897340481de58feb4f61772d086034fb",
+        "bytes": 2809
+      },
+      "audit/inventory-summary.json": {
+        "sha256": "0c0d8fa836a997637037d51b9660b82db6e84cf9a27acef6d53ac127d570df00",
+        "git_blob_sha1": "d189bf47e4207e5f9529def3d31bcdb5ad4f299d",
+        "bytes": 1639
+      },
+      "audit/inventory.py": {
+        "sha256": "b31bc127aa4e1bd4fe2d68c89eda4ea5d9d4b871300daf19815e330fba0edde6",
+        "git_blob_sha1": "7605e60659fad83f9a58a5be76fbd9d12c78e9f7",
+        "bytes": 7811
+      },
+      "audit/red-test.log": {
+        "sha256": "e71fee45858fe45e43ec0453ed859bd947642cecc0f51f163472a4d35ea8753b",
+        "git_blob_sha1": "21b2317883b7a01c71b3746c8372ff75b5db7f1f",
+        "bytes": 860
+      },
+      "audit/skill-ledger.csv": {
+        "sha256": "4dcbaf82569c0e55371eb10e7b4964e6838e85d257bbb777bee3ec73b840bb5d",
+        "git_blob_sha1": "7f3a3f1dd930950b062aa407722dc5097dfba6cc",
+        "bytes": 170695
+      },
+      "audit/skill-validation.log": {
+        "sha256": "b94052549235368bab340f59baf25bde20189b338fff540f28c99e8d4a3f5587",
+        "git_blob_sha1": "b1a231194ef5d7ca7ee895eb574e73de91fd5f08",
+        "bytes": 674
+      },
+      "audit/wave-red-test.log": {
+        "sha256": "dd08b557a0294c6218f63e58f9e623ae4115d7b453da15b7babf8f9242e3d937",
+        "git_blob_sha1": "52cd01e2688ba84a11116dc9f30f6f4b8d0e3bd5",
+        "bytes": 1903
+      },
+      "research/source-register.md": {
+        "sha256": "89a0a5f148a5d71c97de310e164084b68920db4286d891b4ed22c42e4ece2f5d",
+        "git_blob_sha1": "24b0a16ab80a8a115e3d5eaeeb08f330d009681e",
+        "bytes": 13017
+      },
+      "research/upstream-entrypoints.tsv": {
+        "sha256": "5933648561898d4d91b988e22d6e2647cc20df804436b2eecb1d789cbc2a3657",
+        "git_blob_sha1": "01521cb06e5a7b63fbc679979adfe0e78f116fec",
+        "bytes": 2667
+      },
+      "tests/benchmark.py": {
+        "sha256": "388d6214f98a26d9f8dd9274a0819c0d1537495dfb6f64b4b1bc05b3e8115e4b",
+        "git_blob_sha1": "ace8d5abbc90657826b8c6ede158c91d857dfc5a",
+        "bytes": 1556
+      },
+      "tests/test_kernel.py": {
+        "sha256": "8e15d7d59afac6cc23d873744a44c2372db6cf633a11f4d70562045ebce4ac9a",
+        "git_blob_sha1": "5418c053193317c4a79c4111d7290e7115d1f230",
+        "bytes": 3576
+      },
+      "tests/test_wave.py": {
+        "sha256": "961653c2a58b539f75cf2dae937eb4c0008ee3d1327d83510a6e400a95bad24e",
+        "git_blob_sha1": "7f4329ad6b0cc3a5ab3c3a3a61e30c8b2b459a5c",
+        "bytes": 2211
+      },
+      "weaver-it/SKILL.md": {
+        "sha256": "387e18cf39a67fa2d0df1cb8646a31955fa2c689208358029dd676579bbe2d6a",
+        "git_blob_sha1": "47bd6d57650209359139a7a98e801ba42ba0e3c2",
+        "bytes": 7294
+      },
+      "weaver-it/agents/openai.yaml": {
+        "sha256": "aa8917a1376fdcaa4cc29df9ed7947dfab1d3da8e9b5f39ab4f2a11d40ad9f64",
+        "git_blob_sha1": "c79c42278d1f779bcbccad089518564b523745d5",
+        "bytes": 224
+      },
+      "weaver-it/references/evidence.md": {
+        "sha256": "91de9202ff6307f64b4bb522b561a1b9578b097a3cb2ce30e6df60a7597736d8",
+        "git_blob_sha1": "6bddd780f203f7d4444510a9a90260b512533770",
+        "bytes": 2515
+      },
+      "weaver-it/references/governance.md": {
+        "sha256": "f4a20051279beefff3fc1ec80a209a0e89ef5c152c3947f8555b12c7ce5669b0",
+        "git_blob_sha1": "ed3374d4a9a65a05b613bbc18ea352bfca64658a",
+        "bytes": 3548
+      },
+      "weaver-it/references/hosts.md": {
+        "sha256": "93d2f8312fba72b2abb1ce7afc5121b1b81c70172a70330039c65c69a7ed681b",
+        "git_blob_sha1": "e4499f44984ec2def927e4c7381225eadfc3d297",
+        "bytes": 2254
+      },
+      "weaver-it/references/specialists.md": {
+        "sha256": "aa0051b21fe7a19013782956403b1ba907aec24eb02fad193e032709d4716db4",
+        "git_blob_sha1": "ba8af884ca826c0ac657b86f8c9aa58cc301cc46",
+        "bytes": 4183
+      },
+      "weaver-it/references/workflow.md": {
+        "sha256": "89be4f59507da820c14d96eacf887e0bfab5c2f418cc568b0ee6306d7b705251",
+        "git_blob_sha1": "82f886bf1c6770441e3c8088605cfad378a7058d",
+        "bytes": 3387
+      },
+      "weaver-it/scripts/kernel.py": {
+        "sha256": "00d5d14f22562fc4384f7a74bda3a18a039fb1ef0b3f0c8c6b5f26f3b4c5f13b",
+        "git_blob_sha1": "b156a6487f18f5d6f6622c1eaaf820465370d209",
+        "bytes": 4136
+      },
+      "weaver-it/scripts/weaver_wave.py": {
+        "sha256": "17b81b031670099def62048c4d9cb2ee6ff4633ae319d3f8a70cd647832ef54c",
+        "git_blob_sha1": "093b49515e64743f9ce255e3b3f2cea0a8680941",
+        "bytes": 2069
+      }
+    },
+    "manifest": [
+      {
+        "path": "AGENTS.md",
+        "match": true
+      },
+      {
+        "path": "ARCHITECTURE.md",
+        "match": true
+      },
+      {
+        "path": "README.md",
+        "match": true
+      },
+      {
+        "path": "agents/ai-agents.md",
+        "match": true
+      },
+      {
+        "path": "agents/architecture.md",
+        "match": true
+      },
+      {
+        "path": "agents/compliance.md",
+        "match": true
+      },
+      {
+        "path": "agents/data.md",
+        "match": true
+      },
+      {
+        "path": "agents/engineering.md",
+        "match": true
+      },
+      {
+        "path": "agents/evaluation.md",
+        "match": true
+      },
+      {
+        "path": "agents/frontend.md",
+        "match": true
+      },
+      {
+        "path": "agents/independent-audit.md",
+        "match": true
+      },
+      {
+        "path": "agents/infrastructure.md",
+        "match": true
+      },
+      {
+        "path": "agents/integration.md",
+        "match": true
+      },
+      {
+        "path": "agents/it-operations.md",
+        "match": true
+      },
+      {
+        "path": "agents/knowledge.md",
+        "match": true
+      },
+      {
+        "path": "agents/product.md",
+        "match": true
+      },
+      {
+        "path": "agents/reliability.md",
+        "match": true
+      },
+      {
+        "path": "agents/research.md",
+        "match": true
+      },
+      {
+        "path": "agents/security.md",
+        "match": true
+      },
+      {
+        "path": "agents/strategy.md",
+        "match": true
+      },
+      {
+        "path": "audit/REPORT.md",
+        "match": true
+      },
+      {
+        "path": "audit/builder-benchmark.json",
+        "match": true
+      },
+      {
+        "path": "audit/file-ledger.csv",
+        "match": true
+      },
+      {
+        "path": "audit/green-test.log",
+        "match": true
+      },
+      {
+        "path": "audit/intake.csv",
+        "match": true
+      },
+      {
+        "path": "audit/inventory-summary.json",
+        "match": true
+      },
+      {
+        "path": "audit/inventory.py",
+        "match": true
+      },
+      {
+        "path": "audit/red-test.log",
+        "match": true
+      },
+      {
+        "path": "audit/skill-ledger.csv",
+        "match": true
+      },
+      {
+        "path": "audit/skill-validation.log",
+        "match": true
+      },
+      {
+        "path": "audit/wave-red-test.log",
+        "match": true
+      },
+      {
+        "path": "research/source-register.md",
+        "match": true
+      },
+      {
+        "path": "research/upstream-entrypoints.tsv",
+        "match": true
+      },
+      {
+        "path": "tests/benchmark.py",
+        "match": true
+      },
+      {
+        "path": "tests/test_kernel.py",
+        "match": true
+      },
+      {
+        "path": "tests/test_wave.py",
+        "match": true
+      },
+      {
+        "path": "weaver-it/SKILL.md",
+        "match": true
+      },
+      {
+        "path": "weaver-it/agents/openai.yaml",
+        "match": true
+      },
+      {
+        "path": "weaver-it/references/evidence.md",
+        "match": true
+      },
+      {
+        "path": "weaver-it/references/governance.md",
+        "match": true
+      },
+      {
+        "path": "weaver-it/references/hosts.md",
+        "match": true
+      },
+      {
+        "path": "weaver-it/references/specialists.md",
+        "match": true
+      },
+      {
+        "path": "weaver-it/references/workflow.md",
+        "match": true
+      },
+      {
+        "path": "weaver-it/scripts/kernel.py",
+        "match": true
+      },
+      {
+        "path": "weaver-it/scripts/weaver_wave.py",
+        "match": true
+      }
+    ]
+  },
+  "candidate": {
+    "archive": "/mnt/data/WeaverIT-remediation-candidate.zip",
+    "sha256": "af2156a25234eea3722c4f2c5b2f8299dc57b5d453e80621ddad63c4bdf1ceee",
+    "members": {
+      "SHA256SUMS": {
+        "sha256": "422deeadc19e27e593d4cc3f131eb4a439591c5a08746f57c2003f0d39a10986",
+        "git_blob_sha1": "f338d33d4debefef0a4f61a388aa674d1837b2dc",
+        "bytes": 238
+      },
+      "REMEDIATION.md": {
+        "sha256": "d0f7d2b0f933a1113a4293bbb3674fe4a6e4b0709b677ef8486e08b0a47c27e0",
+        "git_blob_sha1": "b4e2179eeb53ac567a532e970ec74df234ab93b6",
+        "bytes": 899
+      },
+      "kernel.py": {
+        "sha256": "c7f0737db27a888f08d3516b90e3a8ac2f0ac7f31f5d6bd9f0a8d4adf5a3df5c",
+        "git_blob_sha1": "0798fa0d73dabe56201185f8043894423069934a",
+        "bytes": 4454
+      },
+      "weaver_wave.py": {
+        "sha256": "a5b90534e3e6b9990c4776b7168ec809e8fff007101d32bcff36d4a0e290b0ce",
+        "git_blob_sha1": "ab9ff37ddcde61f832c7c5b2dbff2456319d9eb5",
+        "bytes": 2277
+      }
+    },
+    "manifest": [
+      {
+        "path": "kernel.py",
+        "match": true
+      },
+      {
+        "path": "weaver_wave.py",
+        "match": true
+      },
+      {
+        "path": "REMEDIATION.md",
+        "match": true
+      }
+    ]
+  }
+}

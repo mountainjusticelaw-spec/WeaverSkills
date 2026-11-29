@@ -27,13 +27,19 @@ skills/<category>/<skill>/
 skills/LOADING.md    How to install selected skills into Claude Code or Codex (flat, per project)
 skills/VERIFICATION.md  Per-package status evidence
 sources/             Candidate register, tools register, upstream records, research inputs, license policy
+imported/            Material brought in verbatim from other places; nothing here is a catalogued skill (imported/README.md)
+  plugin-library/      Cold library of plugin skills, searched through the skill-library skill (licenses: LICENSES.md)
+  repos/               Snapshots of three attorney-built repositories (Georgia criminal defense, Georgia civil, Agent 28)
+.github/             CI workflow (validate.yml) and Dependabot configuration
+.claude/agents/      Claude Code agent definitions for Weaver IT; adapters that read skills/engineering/weaver-it (decision 0020)
 templates/skill/     Starting point for a new skill
 templates/upstream/  Inspection and adaptation records for retrieved skills
 engagements/         Per-engagement records; start from engagements/_TEMPLATE/
 decisions/           Numbered decision records
 handoffs/            Handoff records between agents and sessions
 knowledge/           Lessons learned, labeled by scope and status
-scripts/             Repository tooling: validate.py, upstream.py (pinned retrieval and diff), tests
+scripts/             Repository tooling: validate.py, upstream.py (pinned retrieval and diff),
+                     export_skills.py (flat export for skill hosts), tests
 ```
 
 ## Checks
@@ -44,7 +50,30 @@ python3 scripts/validate.py
 python3 -m unittest discover -s scripts -p "test_*.py"
 ```
 
-Both run automatically on every pull request.
+Both run automatically on every pull request. CI also exports every catalog skill flat, runs the
+package tests (with and without OCR tools), and runs the tests and structural checks of the code
+carried in `imported/repos/`. Those checks test structure and behavior; they do not verify any legal
+proposition.
+
+## Use skills in a project
+
+Hosts find skills only as direct child folders of a skills directory, so the category layout cannot
+be pointed at directly. List and stage selected skills flat:
+
+```bash
+python3 scripts/export_skills.py --list
+python3 scripts/export_skills.py --out "$(mktemp -d)/skills" --skill systematic-debugging --skill test-driven-development
+```
+
+Staging is a local copy. Installing into a consuming project is Tier 2 and needs the owner's approval;
+the tool refuses host skills folders (any path with a `.claude`, `.agents`, `.codex` or `.cursor` component,
+and `/etc/codex/skills`) unless it is given `--approval-ref decisions/NNNN-topic.md` and `--project NAME`. In
+its header the record must have Status `accepted`, say the owner decided it, and carry
+`- **Install approval:** project=NAME; root=FOLDER; skills=a, b` (`scope=user` instead of `root=` for a folder
+every project on the machine loads), and it must be identical on `main`, which the tool fetches from this
+repository's GitHub remote first. Even then it takes only individual `--skill` selections from a clean git
+checkout. These checks show a record was merged, not who merged it. Details, host behavior, and the
+confirmation steps are in [skills/LOADING.md](skills/LOADING.md).
 
 ## Start a new skill
 

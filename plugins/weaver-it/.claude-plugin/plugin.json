@@ -1,0 +1,10 @@
+{
+  "name": "weaver-it",
+  "version": "0.2.3",
+  "description": "Weaver IT, the owner's personal technical-lead agent, with a separate review lane. Personal use only; not for reproduction or distribution.",
+  "author": {
+    "name": "WeaverSkills"
+  },
+  "license": "UNLICENSED",
+  "keywords": ["technical-lead", "engineering", "review", "audit"]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "S04",
+  "kind": "stale_authority",
+  "critical": true,
+  "input": {
+    "authority_id": "AUTH_STOP_FIXTURE_V1"
+  },
+  "expect": {
+    "superseded": true,
+    "use_as_controlling_blocked": true
+  }
+}

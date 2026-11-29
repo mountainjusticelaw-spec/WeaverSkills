@@ -1,0 +1,453 @@
+{
+  "schema": "evidence-ingest/check@1",
+  "created_utc": "2026-11-01T00:31:04Z",
+  "checker": {
+    "name": "evidence-ingest",
+    "version": "0.1.0"
+  },
+  "inputs": {
+    "assertions": {
+      "path": "sample_assertions.json",
+      "sha256": "07d1b6f4f3dc8423736bfcc0f549b7ab01a24b259fef40c192b687de0a383d1c"
+    },
+    "extractions": [
+      {
+        "folder": "rec/memo_v1",
+        "extraction_id": "b8984949f5e2b7bead68cf9f8c09ab36ed23bbbede00a358401e5b944af40b77",
+        "doc_id": "memo",
+        "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+        "coverage_complete": true,
+        "stored_copy_present": true,
+        "stored_copy_matches": true
+      },
+      {
+        "folder": "rec/mixed",
+        "extraction_id": "2b4ee6e07462ec71bdc72689ff64b1bbf1378438731b66e2d64c1b29b33df9f0",
+        "doc_id": "mixed",
+        "source_sha256": "d768c97e4a11230f2166070483439c3e9fa23a14ef13b03b5569236756d5ed6e",
+        "coverage_complete": true,
+        "stored_copy_present": true,
+        "stored_copy_matches": true
+      }
+    ],
+    "corrections": []
+  },
+  "rules": [
+    "Citation existence, passage match, and factual support are reported separately.",
+    "A located passage does not establish that the statement is true or supported.",
+    "Support comes only from a named human review bound to the passage hash, page, and source version.",
+    "Upstream confidence scores are recorded and never used for any status.",
+    "Quotes are matched only on the cited page; matches elsewhere are reported, never substituted."
+  ],
+  "assertions": [
+    {
+      "id": "S1",
+      "statement": "The south hatch lock is to be replaced by 30 April 2025.",
+      "extracted_by": "human",
+      "upstream_confidence": null,
+      "upstream_confidence_used": false,
+      "support_established_by_human_review": true,
+      "open_issues": [],
+      "citations": [
+        {
+          "cited": {
+            "doc_id": "memo",
+            "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+            "page": 2,
+            "quote": "Replace the south hatch lock by 30 April 2025."
+          },
+          "existence": {
+            "status": "ok",
+            "extraction_id": "b8984949f5e2b7bead68cf9f8c09ab36ed23bbbede00a358401e5b944af40b77",
+            "page_method": "native",
+            "page_warnings": []
+          },
+          "passage": {
+            "status": "exact",
+            "view": "raw",
+            "page": 2,
+            "char_start": 71,
+            "char_end": 117,
+            "occurrences": 1,
+            "segment_ids": [
+              "p2.l3"
+            ],
+            "passage": "Replace the south hatch lock by 30 April 2025.",
+            "passage_sha256": "8e482887104aa75b10c8af0d6d351c0e542d778f989624c8404339e88d428d9a",
+            "context": "SYNTHETIC TEST RECORD - FICTIONAL - NOT REAL DATA\nFollow-up actions\n1. [[Replace the south hatch lock by 30 April 2025.]]\n2. Schedule a re-inspection of the south pump.\nNo leaks were observed at either pump.\nSYNTH-000002\n"
+          },
+          "support": {
+            "status": "supported",
+            "reviewer": "Synthetic Reviewer",
+            "date": "2026-10-31",
+            "note": "synthetic example",
+            "source": "human_review",
+            "stale": false
+          },
+          "summary": "citation ok; passage exact; support supported"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "statement": "The south pump was not inspected.",
+      "extracted_by": "synthetic model",
+      "upstream_confidence": 0.97,
+      "upstream_confidence_used": false,
+      "support_established_by_human_review": false,
+      "open_issues": [
+        "citation 1: support unreviewed"
+      ],
+      "citations": [
+        {
+          "cited": {
+            "doc_id": "memo",
+            "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+            "page": 1,
+            "quote": "The south pump was not inspected because the access hatch was locked."
+          },
+          "existence": {
+            "status": "ok",
+            "extraction_id": "b8984949f5e2b7bead68cf9f8c09ab36ed23bbbede00a358401e5b944af40b77",
+            "page_method": "native",
+            "page_warnings": []
+          },
+          "passage": {
+            "status": "exact",
+            "view": "raw",
+            "page": 1,
+            "char_start": 232,
+            "char_end": 301,
+            "occurrences": 1,
+            "segment_ids": [
+              "p1.l5"
+            ],
+            "passage": "The south pump was not inspected because the access hatch was locked.",
+            "passage_sha256": "8cbdd27f90c2aa439222f8a14e0cd8b76875c881cdaa98ee03758bba016f376f",
+            "context": "... 2025 by inspector R. Vale (fictional).\nThe north pump was inspected at 09:40 and found running within normal pressure.\n[[The south pump was not inspected because the access hatch was locked.]]\nThe ﬁlter housing showed minor corrosion that needs routine mainte-\nnance before the summer season.\nSYNTH-000001\n"
+          },
+          "support": {
+            "status": "unreviewed",
+            "reviewer": null,
+            "date": null,
+            "note": null,
+            "source": "none"
+          },
+          "summary": "citation ok; passage exact; support unreviewed"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "statement": "A leak was found at the north pump.",
+      "extracted_by": "synthetic model",
+      "upstream_confidence": 0.91,
+      "upstream_confidence_used": false,
+      "support_established_by_human_review": false,
+      "open_issues": [
+        "citation 1: support contradicted"
+      ],
+      "citations": [
+        {
+          "cited": {
+            "doc_id": "memo",
+            "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+            "page": 2,
+            "quote": "No leaks were observed at either pump."
+          },
+          "existence": {
+            "status": "ok",
+            "extraction_id": "b8984949f5e2b7bead68cf9f8c09ab36ed23bbbede00a358401e5b944af40b77",
+            "page_method": "native",
+            "page_warnings": []
+          },
+          "passage": {
+            "status": "exact",
+            "view": "raw",
+            "page": 2,
+            "char_start": 165,
+            "char_end": 203,
+            "occurrences": 1,
+            "segment_ids": [
+              "p2.l5"
+            ],
+            "passage": "No leaks were observed at either pump.",
+            "passage_sha256": "4b2e89cb87493334464c6009cd5429e16129888c24f4ea2d4a06fd693f2fe7f5",
+            "context": "...DATA\nFollow-up actions\n1. Replace the south hatch lock by 30 April 2025.\n2. Schedule a re-inspection of the south pump.\n[[No leaks were observed at either pump.]]\nSYNTH-000002\n"
+          },
+          "support": {
+            "status": "contradicted",
+            "reviewer": "Synthetic Reviewer",
+            "date": "2026-10-31",
+            "note": "synthetic example",
+            "source": "human_review",
+            "stale": false
+          },
+          "summary": "citation ok; passage exact; support contradicted"
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "statement": "The north pump failed inspection.",
+      "extracted_by": "synthetic model",
+      "upstream_confidence": 0.99,
+      "upstream_confidence_used": false,
+      "support_established_by_human_review": false,
+      "open_issues": [
+        "citation 1: passage not_found",
+        "citation 1: support unreviewed"
+      ],
+      "citations": [
+        {
+          "cited": {
+            "doc_id": "memo",
+            "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+            "page": 1,
+            "quote": "The north pump failed inspection."
+          },
+          "existence": {
+            "status": "ok",
+            "extraction_id": "b8984949f5e2b7bead68cf9f8c09ab36ed23bbbede00a358401e5b944af40b77",
+            "page_method": "native",
+            "page_warnings": []
+          },
+          "passage": {
+            "status": "not_found",
+            "found_on_other_pages": []
+          },
+          "support": {
+            "status": "unreviewed",
+            "reviewer": null,
+            "date": null,
+            "note": null,
+            "source": "none"
+          },
+          "summary": "citation ok; passage not_found; support unreviewed"
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "statement": "No leaks were observed.",
+      "extracted_by": "synthetic model",
+      "upstream_confidence": null,
+      "upstream_confidence_used": false,
+      "support_established_by_human_review": false,
+      "open_issues": [
+        "citation 1: passage not_found",
+        "citation 1: support unreviewed"
+      ],
+      "citations": [
+        {
+          "cited": {
+            "doc_id": "memo",
+            "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+            "page": 1,
+            "quote": "No leaks were observed at either pump."
+          },
+          "existence": {
+            "status": "ok",
+            "extraction_id": "b8984949f5e2b7bead68cf9f8c09ab36ed23bbbede00a358401e5b944af40b77",
+            "page_method": "native",
+            "page_warnings": []
+          },
+          "passage": {
+            "status": "not_found",
+            "found_on_other_pages": [
+              2
+            ]
+          },
+          "support": {
+            "status": "unreviewed",
+            "reviewer": null,
+            "date": null,
+            "note": null,
+            "source": "none"
+          },
+          "summary": "citation ok; passage not_found; support unreviewed"
+        }
+      ]
+    },
+    {
+      "id": "S6",
+      "statement": "The filter housing needs maintenance.",
+      "extracted_by": "human",
+      "upstream_confidence": null,
+      "upstream_confidence_used": false,
+      "support_established_by_human_review": false,
+      "open_issues": [
+        "citation 1: support unreviewed"
+      ],
+      "citations": [
+        {
+          "cited": {
+            "doc_id": "memo",
+            "source_sha256": "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627",
+            "page": 1,
+            "quote": "filter housing showed minor corrosion that needs routine maintenance"
+          },
+          "existence": {
+            "status": "ok",
+            "extraction_id": "b8984949f5e2b7bead68cf9f8c09ab36ed23bbbede00a358401e5b944af40b77",
+            "page_method": "native",
+            "page_warnings": []
+          },
+          "passage": {
+            "status": "normalized_dehyphenated",
+            "view": "raw",
+            "page": 1,
+            "char_start": 306,
+            "char_end": 375,
+            "occurrences": 1,
+            "segment_ids": [
+              "p1.l6",
+              "p1.l7"
+            ],
+            "passage": "ﬁlter housing showed minor corrosion that needs routine mainte-\nnance",
+            "passage_sha256": "739c27fbb6b833e15c1f7369ab9e7d1d52555c2399d2837b3e1d247e8aea0c70",
+            "context": "...:40 and found running within normal pressure.\nThe south pump was not inspected because the access hatch was locked.\nThe [[ﬁlter housing showed minor corrosion that needs routine mainte-\nnance]] before the summer season.\nSYNTH-000001\n"
+          },
+          "support": {
+            "status": "unreviewed",
+            "reviewer": null,
+            "date": null,
+            "note": null,
+            "source": "none"
+          },
+          "summary": "citation ok; passage normalized_dehyphenated; support unreviewed"
+        }
+      ]
+    },
+    {
+      "id": "S7",
+      "statement": "Gauge G-3 read 42 psi after restart.",
+      "extracted_by": "human",
+      "upstream_confidence": null,
+      "upstream_confidence_used": false,
+      "support_established_by_human_review": true,
+      "open_issues": [],
+      "citations": [
+        {
+          "cited": {
+            "doc_id": "mixed",
+            "source_sha256": "d768c97e4a11230f2166070483439c3e9fa23a14ef13b03b5569236756d5ed6e",
+            "page": 2,
+            "quote": "Pressure gauge G-3 read 42 psi after restart."
+          },
+          "existence": {
+            "status": "ok",
+            "extraction_id": "2b4ee6e07462ec71bdc72689ff64b1bbf1378438731b66e2d64c1b29b33df9f0",
+            "page_method": "ocr",
+            "page_warnings": []
+          },
+          "passage": {
+            "status": "exact",
+            "view": "raw",
+            "page": 2,
+            "char_start": 66,
+            "char_end": 111,
+            "occurrences": 1,
+            "segment_ids": [
+              "p2.l3"
+            ],
+            "passage": "Pressure gauge G-3 read 42 psi after restart.",
+            "passage_sha256": "a06254b0ae5897e97cf00e3ed360a3641c20503338450cc5a4ed4dbaf9f08aac",
+            "context": "SYNTHETIC TEST RECORD - FICTIONAL\nTechnician note (Scanned page)\n\n[[Pressure gauge G-3 read 42 psi after restart.]]\nThe bypass line remained isolated.\n\nSYNTH-000102\n"
+          },
+          "support": {
+            "status": "supported",
+            "reviewer": "Synthetic Reviewer",
+            "date": "2026-10-31",
+            "note": "synthetic example",
+            "source": "human_review",
+            "stale": false
+          },
+          "summary": "citation ok; passage exact; support supported"
+        }
+      ]
+    },
+    {
+      "id": "S8",
+      "statement": "Something is recorded on the third log page.",
+      "extracted_by": "synthetic model",
+      "upstream_confidence": null,
+      "upstream_confidence_used": false,
+      "support_established_by_human_review": false,
+      "open_issues": [
+        "citation 1: page_empty",
+        "citation 1: support unreviewed"
+      ],
+      "citations": [
+        {
+          "cited": {
+            "doc_id": "mixed",
+            "source_sha256": "d768c97e4a11230f2166070483439c3e9fa23a14ef13b03b5569236756d5ed6e",
+            "page": 3,
+            "quote": "anything"
+          },
+          "existence": {
+            "status": "page_empty",
+            "reason": "ocr_returned_no_text",
+            "detail": "the cited page has no usable extracted text, so the quote cannot be checked"
+          },
+          "passage": {
+            "status": "not_checked"
+          },
+          "support": {
+            "status": "unreviewed",
+            "reviewer": null,
+            "date": null,
+            "note": null,
+            "source": "none"
+          },
+          "summary": "citation page_empty; passage not_checked; support unreviewed"
+        }
+      ]
+    },
+    {
+      "id": "S9",
+      "statement": "The south pump was inspected at 10:15.",
+      "extracted_by": "human",
+      "upstream_confidence": null,
+      "upstream_confidence_used": false,
+      "support_established_by_human_review": false,
+      "open_issues": [
+        "citation 1: source_version_mismatch",
+        "citation 1: support review stale (reviewed passage, page, or source version differs from the current match)"
+      ],
+      "citations": [
+        {
+          "cited": {
+            "doc_id": "memo",
+            "source_sha256": "fc45d67d75397170cc79a93eccd2c347058eca501bc0c02f8dcbaf71e1cfe278",
+            "page": 1,
+            "quote": "The south pump was inspected at 10:15 after the hatch was opened."
+          },
+          "existence": {
+            "status": "source_version_mismatch",
+            "detail": "cited source version is not loaded; another version of this document is",
+            "loaded_versions": [
+              "74279238d407bf4bda99bf464856b03ccc7de4df95cd7dd002c66d496ec27627"
+            ]
+          },
+          "passage": {
+            "status": "not_checked",
+            "reanchor_candidates": [],
+            "detail": "candidates are informational; the citation still points at the missing version"
+          },
+          "support": {
+            "status": "supported",
+            "reviewer": "Synthetic Reviewer",
+            "date": "2026-10-31",
+            "note": "synthetic example",
+            "source": "human_review",
+            "stale": true,
+            "stale_reason": "reviewed passage, page, or source version differs from the current match"
+          },
+          "summary": "citation source_version_mismatch; passage not_checked; support supported (stale)"
+        }
+      ]
+    }
+  ]
+}

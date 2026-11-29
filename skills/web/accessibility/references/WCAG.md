@@ -71,7 +71,13 @@
 
 | Criterion | Description |
 |-----------|-------------|
+| **1.2.6** Sign Language (Prerecorded) | Sign language interpretation for prerecorded audio in synchronized media |
+| **1.2.7** Extended Audio Description (Prerecorded) | Video pauses for extended audio description where pauses are too short |
+| **1.2.8** Media Alternative (Prerecorded) | A full text alternative for prerecorded synchronized and video-only media |
+| **1.2.9** Audio-only (Live) | A text alternative for live audio-only content |
+| **1.3.6** Identify Purpose | Purpose of UI components, icons, and regions can be determined programmatically |
 | **1.4.6** Contrast (Enhanced) | 7:1 for normal text, 4.5:1 for large text |
+| **1.4.7** Low or No Background Audio | Prerecorded speech has no, switchable, or quiet (20 dB lower) background sound |
 | **1.4.8** Visual Presentation | Foreground/background colors can be selected |
 | **1.4.9** Images of Text (No Exception) | No images of text |
 | **2.1.3** Keyboard (No Exception) | All functionality keyboard accessible |
@@ -86,6 +92,8 @@
 | **2.4.10** Section Headings | Sections have headings |
 | **2.4.12** Focus Not Obscured (Enhanced) | No part of the focused element is hidden by author-created content |
 | **2.4.13** Focus Appearance | Focus indicator has sufficient area, contrast, and is not obscured |
+| **2.5.5** Target Size (Enhanced) | Pointer targets at least 44 × 44 CSS pixels, with exceptions |
+| **2.5.6** Concurrent Input Mechanisms | Content does not restrict use of available input modalities |
 | **3.1.3** Unusual Words | Definitions available for unusual words |
 | **3.1.4** Abbreviations | Abbreviations expanded |
 | **3.1.5** Reading Level | Alternative content for complex text |

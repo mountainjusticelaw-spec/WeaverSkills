@@ -48,7 +48,7 @@ SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM users;  -- NULL-safe
 
 -- MySQL (automatic type conversion)
 SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM users;
-SELECT first_name + ' ' + last_name FROM users;  -- ERROR in MySQL
+SELECT first_name + ' ' + last_name FROM users;  -- Wrong in MySQL: + is numeric addition, strings convert to numbers (usually 0, with warnings)
 
 -- SQL Server
 SELECT first_name + ' ' + last_name AS full_name FROM users;
@@ -302,17 +302,20 @@ SELECT
     ) as rolling_7day
 FROM orders;
 
--- MySQL (8.0+) - Limited RANGE support (no intervals)
+-- MySQL (8.0+) - RANGE with INTERVAL on a temporal ORDER BY column
+-- (WeaverSkills correction: upstream said MySQL had no interval support)
 SELECT
     order_date,
     total,
     SUM(total) OVER (
         ORDER BY order_date
-        ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
-    ) as rolling_7rows
+        RANGE BETWEEN INTERVAL 7 DAY PRECEDING AND CURRENT ROW
+    ) as rolling_7day
 FROM orders;
 
--- SQL Server - Full support
+-- SQL Server - RANGE allows only UNBOUNDED and CURRENT ROW bounds, not value
+-- offsets, so a time-based window needs ROWS over one row per day (as below,
+-- which counts rows, not days) or a join on a date range
 SELECT
     order_date,
     total,

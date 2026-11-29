@@ -8,12 +8,18 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same pull request supersedes the older run.
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install validator dependencies
@@ -22,3 +28,104 @@ jobs:
         run: python3 -m unittest discover -s scripts -p "test_*.py" -v
       - name: Validate repository
         run: python3 scripts/validate.py
+      # Skill hosts only find flat folders, so every catalog skill must export cleanly.
+      - name: Flat export of every skill (staging folder, nothing installed)
+        run: |
+          python3 scripts/export_skills.py --all --out "$RUNNER_TEMP/flat-skills"
+          expected=$(python3 -c 'import json; print(len(json.load(open("catalog.json"))["skills"]))')
+          actual=$(find "$RUNNER_TEMP/flat-skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc -l)
+          echo "catalog skills: $expected, exported: $actual"
+          test "$expected" -eq "$actual"
+
+  # Code and data carried in imported/ that is not a catalog skill. Without these jobs a
+  # regression there would go unseen. They check structure and behavior only; they do not
+  # verify any legal proposition.
+  imported:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Isolated environment for georgia-criminal-defense-elite
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv-gcd"
+          "$RUNNER_TEMP/venv-gcd/bin/python" -m pip install -r imported/repos/georgia-criminal-defense-elite/requirements-dev.txt
+      - name: georgia-criminal-defense-elite tests
+        working-directory: imported/repos/georgia-criminal-defense-elite
+        run: '"$RUNNER_TEMP/venv-gcd/bin/python" -B -m pytest -q -p no:cacheprovider'
+      - name: PyYAML for the civil strategist check
+        run: python3 -m pip install -r scripts/requirements.txt
+      - name: elite-georgia-civil-litigation-strategist structural checks
+        run: python3 -B imported/repos/elite-georgia-civil-litigation-strategist/scripts/validate.py
+
+  # Deterministic package tests: no OCR tools installed, so OCR-dependent tests skip
+  # (and say so). Uses a virtual environment so nothing is installed system-wide.
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Isolated environment for evidence-ingest
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install -r skills/research/evidence-ingest/scripts/requirements.txt
+      - name: evidence-ingest tests (no OCR)
+        working-directory: skills/research/evidence-ingest
+        run: |
+          if command -v tesseract >/dev/null || command -v pdftoppm >/dev/null; then
+            echo "note: OCR tools present on the runner; OCR tests will run here too"
+          fi
+          "$RUNNER_TEMP/venv/bin/python" -B -m unittest discover -s tests -v
+      - name: evidence-ingest-legal tests (no OCR)
+        working-directory: skills/research/evidence-ingest-legal
+        run: '"$RUNNER_TEMP/venv/bin/python" -B -m unittest discover -s tests -v'
+      - name: ga-criminal-deadline-sentinel tests (standard library only)
+        working-directory: skills/legal/ga-criminal-deadline-sentinel
+        run: python3 -B -m unittest discover -s tests -v
+      - name: ga-proposed-order-candor-gate tests (standard library only)
+        working-directory: skills/legal/ga-proposed-order-candor-gate
+        run: python3 -B -m unittest discover -s tests -v
+      - name: weaver-it package tests (standard library only)
+        working-directory: skills/engineering/weaver-it
+        run: python3 -I -B -m unittest discover -s tests -v
+      - name: weaver-it plugin bundle matches its sources
+        run: python3 -B scripts/build_weaver_it_plugin.py --check
+      - name: weaver-it kernel remediation tests (standard library only)
+        working-directory: engagements/weaver-it/kernel-remediation
+        run: python3 -I -B -m unittest discover -s tests -v
+
+  # The same tests with tesseract and poppler installed. REQUIRE_OCR=1 turns any OCR
+  # skip into a failure, so this job proves the OCR and visual-anchor paths ran.
+  packages-ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: OCR tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng poppler-utils
+          tesseract --version
+          pdftoppm -v
+      - name: Isolated environment for evidence-ingest
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install -r skills/research/evidence-ingest/scripts/requirements.txt
+      - name: evidence-ingest tests (OCR required)
+        working-directory: skills/research/evidence-ingest
+        env:
+          REQUIRE_OCR: "1"
+        run: '"$RUNNER_TEMP/venv/bin/python" -B -m unittest discover -s tests -v'
+      - name: evidence-ingest-legal tests (OCR required)
+        working-directory: skills/research/evidence-ingest-legal
+        env:
+          REQUIRE_OCR: "1"
+        run: '"$RUNNER_TEMP/venv/bin/python" -B -m unittest discover -s tests -v'

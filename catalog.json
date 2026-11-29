@@ -7,6 +7,7 @@
     "path": "skills/category-name/skill-name",
     "version": "0.1.0",
     "status": "drafted | retrieved | inspected | adapted | structurally-checked | evaluated | installed",
+    "risk": "low | moderate | high (foundation/AUTHORIZATION.md \"Risk classes\"; set by what the skill does)",
     "engagement": "firm-wide, or the engagement name",
     "source": {
       "type": "original | upstream",
@@ -17,6 +18,7 @@
     "installed_in": [
       "required when status is installed: project @ release"
     ],
+    "supervised_install": "optional: decisions/NNNN-<topic>.md record, with Status accepted and Decided by owner, approving supervised use of a high-risk skill without evaluation (foundation/AUTHORIZATION.md \"Risk classes\" (c))",
     "updated": "YYYY-MM-DD"
   },
   "skills": [
@@ -25,105 +27,219 @@
       "category": "consulting",
       "path": "skills/consulting/idea-assessment",
       "version": "0.3.1",
-      "status": "structurally-checked",
+      "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-11-01",
+      "updated": "2026-11-04",
       "evidence": [
         "sources/inputs/2026-10-31-research/README.md",
         "skills/consulting/idea-assessment/CHANGES.md",
-        "knowledge/pilots/2026-10-31-three-skills/README.md"
+        "knowledge/pilots/2026-10-31-three-skills/README.md",
+        "skills/consulting/idea-assessment/evals/results.json"
       ]
     },
     {
       "name": "opportunity-development",
       "category": "consulting",
       "path": "skills/consulting/opportunity-development",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31",
+      "updated": "2026-11-19",
       "evidence": [
-        "sources/inputs/2026-10-31-research/README.md"
+        "sources/inputs/2026-10-31-research/README.md",
+        "reviews/daily/2026-11-19.md"
       ]
     },
     {
       "name": "research-evidence-assessment",
       "category": "research",
       "path": "skills/research/research-evidence-assessment",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31"
+      "updated": "2026-11-19",
+      "evidence": [
+        "reviews/daily/2026-11-19.md"
+      ]
+    },
+    {
+      "name": "evidence-ingest",
+      "category": "research",
+      "path": "skills/research/evidence-ingest",
+      "version": "0.3.1",
+      "status": "structurally-checked",
+      "risk": "moderate",
+      "installed_in": [
+        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); refresh to 0.3.1 at main 6e173f87e4783bf799c7fb58a91f69cb1f07f93a approved in decisions/0007 and not yet copied"
+      ],
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10+",
+          "pypdf>=6,<7 (isolated environment; scripts/requirements.txt)",
+          "shell to run scripts"
+        ],
+        "optional": [
+          "tesseract 5.x with language data (OCR and OCR word locations)",
+          "pdftoppm from poppler-utils (OCR rasterization)",
+          "reportlab and Pillow (regenerating test fixtures only)"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/research/evidence-ingest/evals/results.md",
+        "skills/research/evidence-ingest/references/gap-and-design.md",
+        "skills/research/evidence-ingest/THIRD_PARTY_NOTICES.md",
+        "sources/research/2026-10-31-evidence-ingest-candidates.md",
+        "sources/research/2026-10-31-evidence-ingest-baseline/README.md",
+        "decisions/0006-evidence-ingest-supervised-installation.md",
+        "decisions/0007-evidence-ingest-0.3.1-refresh-approved.md",
+        "sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md",
+        "sources/research/2026-11-02-evidence-ingest-0.3.1/README.md"
+      ],
+      "limitations": [
+        "PDF only; batch records other formats as unsupported and does not extract them; quotes matched within one page",
+        "Tesseract is weaker than visual reading on faint, handwritten, and stamped text; record visual readings as transcriptions",
+        "Visual anchors for OCR text only; native-text geometry deferred",
+        "Process limits, not a sandbox (POSIX group kill; Windows descendant cleanup unverified); reviewer entries unauthenticated",
+        "Reviews bind to the exact extraction and location, so reviews recorded under 0.2.0 or for an earlier extraction must be re-recorded",
+        "Script regressions and one builder-run baseline only; no behavioral evaluation",
+        "0.3.1 extraction ids differ from 0.3.0 because the extractor version is part of the id"
+      ],
+      "updated": "2026-11-02"
+    },
+    {
+      "name": "evidence-ingest-legal",
+      "category": "research",
+      "path": "skills/research/evidence-ingest-legal",
+      "version": "0.4.1",
+      "status": "structurally-checked",
+      "risk": "high",
+      "installed_in": [
+        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); decision 0007 approves refreshing both packages to 0.3.1 at main 6e173f87e4783bf799c7fb58a91f69cb1f07f93a but the copy was not made; that approval does not cover legal 0.3.2 now on main"
+      ],
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10+ standard library",
+          "evidence-ingest 0.3.1 records (extraction@1/@2, check@3; 0.3.0 records still load)"
+        ],
+        "optional": [],
+        "skills": [
+          "evidence-ingest"
+        ],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/research/evidence-ingest-legal/evals/results.md",
+        "decisions/0006-evidence-ingest-supervised-installation.md",
+        "decisions/0007-evidence-ingest-0.3.1-refresh-approved.md",
+        "sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md",
+        "sources/research/2026-11-02-evidence-ingest-0.3.1/README.md"
+      ],
+      "limitations": [
+        "Record citations only; does not check legal authority",
+        "Bates detection is regex over primary text and the OCR supplement; a supplement-only number needs image confirmation; disagreement is not guessed; prefix required to confirm",
+        "Transcript page:line citations need a bound review of the page image; layout assumes numbered lines in a left margin and the printed page number at the foot; inferred or unresolved line positions are never cited; speaker labels are pattern-matched; reviews and corrections are unauthenticated",
+        "A quote conflict is an uncertain span, including a one-character word, or a word one reading has and the other lacks on that quote's text layer; the gate recomputes it from the transcription files; order-only differences are not surfaced",
+        "Hash re-verification detects inconsistency with recorded identities; it does not authenticate reviewers or document origin"
+      ],
+      "updated": "2026-11-18"
     },
     {
       "name": "engagement-handoff",
       "category": "operations",
       "path": "skills/operations/engagement-handoff",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31",
+      "updated": "2026-11-19",
       "evidence": [
-        "sources/inputs/2026-10-31-research/README.md"
+        "sources/inputs/2026-10-31-research/README.md",
+        "reviews/daily/2026-11-19.md"
       ]
     },
     {
       "name": "institutional-learning",
       "category": "operations",
       "path": "skills/operations/institutional-learning",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31",
+      "updated": "2026-11-20",
       "evidence": [
-        "sources/inputs/2026-10-31-research/README.md"
+        "sources/inputs/2026-10-31-research/README.md",
+        "reviews/daily/2026-11-20.md"
       ]
     },
     {
       "name": "skill-discovery-assessment",
       "category": "skill-engineering",
       "path": "skills/skill-engineering/skill-discovery-assessment",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31"
+      "updated": "2026-11-20",
+      "evidence": [
+        "reviews/daily/2026-11-20.md"
+      ]
     },
     {
       "name": "skill-creation-improvement",
       "category": "skill-engineering",
       "path": "skills/skill-engineering/skill-creation-improvement",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-10-31"
+      "updated": "2026-11-20",
+      "evidence": [
+        "reviews/daily/2026-11-20.md"
+      ]
     },
     {
       "name": "security-audit",
       "category": "security",
       "path": "skills/security/security-audit",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -154,16 +270,17 @@
       "limitations": [
         "No sandbox recorded, so no finding may be labelled confirmed; source-only review",
         "Single-agent fallback is labelled not independent",
-        "Full-mode default output is under the home directory; the engagement must name an output folder outside this repository"
+        "Findings are confidential to the target's owner: the package now asks for confirmation before writing them into any repository or shared folder; firm engagements still name an output folder outside this repository"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-25"
     },
     {
       "name": "verification-before-completion",
       "category": "engineering",
       "path": "skills/engineering/verification-before-completion",
       "version": "0.1.0",
-      "status": "structurally-checked",
+      "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -186,19 +303,21 @@
         "network": "none"
       },
       "evidence": [
-        "skills/engineering/verification-before-completion/INSPECTION.md"
+        "skills/engineering/verification-before-completion/INSPECTION.md",
+        "skills/engineering/verification-before-completion/evals/results.json"
       ],
       "limitations": [
         "Does not say what to do when a check cannot be run (production-only, missing credentials); report the actual status instead"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-04"
     },
     {
       "name": "systematic-debugging",
       "category": "engineering",
       "path": "skills/engineering/systematic-debugging",
       "version": "0.1.0",
-      "status": "structurally-checked",
+      "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -223,21 +342,23 @@
       },
       "evidence": [
         "skills/engineering/systematic-debugging/INSPECTION.md",
-        "skills/engineering/systematic-debugging/CHANGES.md"
+        "skills/engineering/systematic-debugging/CHANGES.md",
+        "skills/engineering/systematic-debugging/evals/results.json"
       ],
       "limitations": [
         "find-polluter.sh works only with npm and is a linear search, not bisection",
         "TypeScript example is illustrative and not runnable as-is",
         "Pressure-test prompts reference an outdated upstream path"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-04"
     },
     {
       "name": "test-driven-development",
       "category": "engineering",
       "path": "skills/engineering/test-driven-development",
       "version": "0.3.0",
-      "status": "structurally-checked",
+      "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -259,20 +380,22 @@
       },
       "evidence": [
         "skills/engineering/test-driven-development/INSPECTION.md",
-        "skills/engineering/test-driven-development/CHANGES.md"
+        "skills/engineering/test-driven-development/CHANGES.md",
+        "skills/engineering/test-driven-development/evals/results.json"
       ],
       "limitations": [
         "Examples assume TypeScript and npm",
         "Broad description may trigger on config or documentation edits, which are listed exceptions"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-04"
     },
     {
       "name": "accessibility",
       "category": "web",
       "path": "skills/web/accessibility",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -301,18 +424,18 @@
       ],
       "limitations": [
         "No compliance guarantee; findings without a rendered-page check are labelled unconfirmed",
-        "Large-text threshold stated in px rather than WCAG pt; some example contrast ratios are approximate",
-        "Level AAA list is partial (23 of 31)",
-        "Upstream example installs axe-core CLI globally; use npx or a disposable environment"
+        "WCAG criterion descriptions are one-line paraphrases; read the W3C text before relying on a criterion",
+        "Lighthouse and axe runs need Node.js, Chrome, and network access to npm and the audited site"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-25"
     },
     {
       "name": "core-web-vitals",
       "category": "web",
       "path": "skills/web/core-web-vitals",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -321,7 +444,7 @@
         "license": "MIT",
         "path": "skills/core-web-vitals",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -338,20 +461,22 @@
         "network": "only for optional field-data and lab tools"
       },
       "evidence": [
-        "skills/web/core-web-vitals/INSPECTION.md"
+        "skills/web/core-web-vitals/INSPECTION.md",
+        "skills/web/core-web-vitals/CHANGES.md"
       ],
       "limitations": [
         "Must be installed together with performance (relative links in both directions)",
-        "Browser-version claims are time-sensitive"
+        "Browser-version and framework-API claims are time-sensitive (checked 2026-11-25: Speculation Rules support, Next.js 16 image props, Safari 26.2 LCP/INP)"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-25"
     },
     {
       "name": "performance",
       "category": "web",
       "path": "skills/web/performance",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -360,7 +485,7 @@
         "license": "MIT",
         "path": "skills/performance",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -378,21 +503,23 @@
         "network": "only for optional tools"
       },
       "evidence": [
-        "skills/web/performance/INSPECTION.md"
+        "skills/web/performance/INSPECTION.md",
+        "skills/web/performance/CHANGES.md"
       ],
       "limitations": [
         "Must be installed together with core-web-vitals",
         "Budget numbers are starting guardrails, not firm pass/fail policy",
-        "Time-sensitive platform claims"
+        "Time-sensitive platform claims (browser support, Baseline status, CrUX and PageSpeed Insights API plans); verify before relying on them"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-26"
     },
     {
       "name": "frontend-design",
       "category": "web",
       "path": "skills/web/frontend-design",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -401,7 +528,7 @@
         "license": "Apache-2.0",
         "path": "skills/frontend-design",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -413,13 +540,14 @@
         "network": "none"
       },
       "evidence": [
-        "skills/web/frontend-design/INSPECTION.md"
+        "skills/web/frontend-design/INSPECTION.md",
+        "skills/web/frontend-design/CHANGES.md"
       ],
       "limitations": [
-        "Memory hints about client preferences must come from the same engagement only",
-        "Visual quality floor is not an accessibility review; pair with accessibility when needed"
+        "Visual quality floor is not an accessibility review; pair with accessibility when needed",
+        "Description says what the skill does but not when to use it; activation not measured"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-26"
     },
     {
       "name": "mcp-builder",
@@ -427,6 +555,7 @@
       "path": "skills/integrations/mcp-builder",
       "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -461,14 +590,15 @@
         "Several Python and v1 TypeScript API details appear outdated (found by reading, not running)",
         "evaluation.py handles only the first tool call per turn and defaults to an older model"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-29"
     },
     {
       "name": "architecture-designer",
       "category": "architecture",
       "path": "skills/architecture/architecture-designer",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -477,7 +607,7 @@
         "license": "MIT",
         "path": "skills/architecture-designer",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -489,22 +619,24 @@
         "network": "none"
       },
       "evidence": [
-        "skills/architecture/architecture-designer/INSPECTION.md"
+        "skills/architecture/architecture-designer/INSPECTION.md",
+        "skills/architecture/architecture-designer/CHANGES.md"
       ],
       "limitations": [
-        "Persona line claims 15+ years of experience; role framing only, the firm does not claim experience",
         "Template example values (technologies, latency and uptime targets) are examples, not requirements",
-        "Some technology claims are dated (for example MongoDB transactions)",
-        "Upstream license copyright line names no holder; attribution kept via metadata"
+        "Upstream license copyright line names no holder; attribution kept via metadata",
+        "Overlaps documentation-and-adrs on ADR writing; routing between them is a judgment (eval case A4)",
+        "Upstream moved the package to plugin/skills/architecture-designer at c9bb262; re-pin from that path"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-26"
     },
     {
       "name": "sql-pro",
       "category": "data",
       "path": "skills/data/sql-pro",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -532,19 +664,21 @@
         "skills/data/sql-pro/CHANGES.md"
       ],
       "limitations": [
-        "Several SQL accuracy problems found by reading (CTE materialization in PostgreSQL 12+, a window function in WHERE, PERCENTILE_CONT with OVER, a MySQL RANGE claim); verify generated SQL",
+        "PostgreSQL-first; MySQL window-frame syntax corrected from the manual but not run against a MySQL server",
         "Sub-100ms target is an upstream default; the user's target governs",
         "SQLite, MariaDB specifics, and cloud warehouses not covered",
+        "Upstream moved the package to plugin/skills/sql-pro; a re-pin must use the new path",
         "Upstream license copyright line names no holder"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-27"
     },
     {
       "name": "greenfield-migration",
       "category": "data",
       "path": "skills/data/greenfield-migration",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -573,16 +707,17 @@
       "limitations": [
         "Produces plans; production cutover and production data handling need owner approval",
         "README.md is repository documentation; its global install command is not used",
-        "Disposition list and runbook horizon drift slightly between files; reconcile in each plan"
+        "Runbook template's post-cutover table ends at T+14d while SKILL.md keeps the old system read-only 30-90 days; reconcile in each plan"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-27"
     },
     {
       "name": "two-axis-code-review",
       "category": "engineering",
       "path": "skills/engineering/two-axis-code-review",
       "version": "0.1.0",
-      "status": "structurally-checked",
+      "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -608,21 +743,23 @@
       },
       "evidence": [
         "skills/engineering/two-axis-code-review/INSPECTION.md",
-        "skills/engineering/two-axis-code-review/CHANGES.md"
+        "skills/engineering/two-axis-code-review/CHANGES.md",
+        "skills/engineering/two-axis-code-review/evals/results.json"
       ],
       "limitations": [
         "Renamed from upstream code-review to avoid colliding with Claude Code's built-in /code-review",
         "Sub-agent separation is not independent verification; the sequential fallback is labelled single-context",
         "Reviews committed work only (fixed point to HEAD)"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-04"
     },
     {
       "name": "testing-strategy",
       "category": "engineering",
       "path": "skills/engineering/testing-strategy",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -631,7 +768,7 @@
         "license": "Apache-2.0",
         "path": "engineering/skills/testing-strategy",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -641,21 +778,22 @@
         "network": "none"
       },
       "evidence": [
-        "skills/engineering/testing-strategy/INSPECTION.md"
+        "skills/engineering/testing-strategy/INSPECTION.md",
+        "skills/engineering/testing-strategy/CHANGES.md"
       ],
       "limitations": [
-        "Thin generic checklist; replace with a firm-written skill if test strategy becomes regular work",
-        "Trigger phrase 'write tests for' overlaps test-driven-development",
+        "Thin generic checklist (about 350 words); replace with a firm-written skill if test strategy becomes regular work",
         "Upstream license has no copyright line; author per plugin.json is Anthropic"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-27"
     },
     {
       "name": "incident-response",
       "category": "reliability",
       "path": "skills/reliability/incident-response",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -682,18 +820,19 @@
         "skills/reliability/incident-response/CHANGES.md"
       ],
       "limitations": [
-        "Assesses, drafts, and records; production actions and outward communication need explicit owner approval",
+        "Assesses, drafts, and records; posts, pages, incident-record changes and production actions are drafts until approved by name",
         "Severity table and response times are generic examples",
         "argument-hint moved under metadata, so Claude Code may not display it"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-28"
     },
     {
       "name": "promptfoo-evals",
       "category": "ai-engineering",
       "path": "skills/ai-engineering/promptfoo-evals",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -723,16 +862,17 @@
       "limitations": [
         "Sibling skills promptfoo-provider-setup and the redteam skills are not included",
         "Running evals sends data to third-party model providers and may bill; owner approval; no confidential material",
-        "A bare npx promptfoo without a local install may download the current registry version"
+        "CLI facts checked against Promptfoo docs at 0.126.0 (2026-11-28); not run against a real provider"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-28"
     },
     {
       "name": "security-and-hardening",
       "category": "security",
       "path": "skills/security/security-and-hardening",
       "version": "0.2.0",
-      "status": "structurally-checked",
+      "status": "evaluated",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -759,14 +899,15 @@
       },
       "evidence": [
         "skills/security/security-and-hardening/INSPECTION.md",
-        "skills/security/security-and-hardening/CHANGES.md"
+        "skills/security/security-and-hardening/CHANGES.md",
+        "skills/security/security-and-hardening/evals/results.json"
       ],
       "limitations": [
         "Credential rotation and history rewriting need the owner's explicit approval first",
         "Package-manager install-script table is a point-in-time snapshot",
         "Overlaps security-audit triggers for 'auditing an input handler'"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-04"
     },
     {
       "name": "api-and-interface-design",
@@ -774,6 +915,7 @@
       "path": "skills/architecture/api-and-interface-design",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -808,6 +950,7 @@
       "path": "skills/architecture/documentation-and-adrs",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -839,6 +982,7 @@
       "path": "skills/reliability/observability-and-instrumentation",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -878,6 +1022,7 @@
       "path": "skills/data/deprecation-and-migration",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -913,6 +1058,7 @@
       "path": "skills/engineering/performance-optimization",
       "version": "0.1.0",
       "status": "structurally-checked",
+      "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
@@ -948,6 +1094,1620 @@
         "Budget numbers are upstream examples, not firm policy"
       ],
       "updated": "2026-10-31"
+    },
+    {
+      "name": "weaver-it",
+      "category": "engineering",
+      "path": "skills/engineering/weaver-it",
+      "version": "0.6.2",
+      "status": "structurally-checked",
+      "risk": "moderate",
+      "engagement": "weaver-it",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Python 3.11+ standard library, only for the offline reference scripts and their tests (scripts/kernel.py, scripts/weaver_wave.py, tests/)",
+          "A host with a genuine subagent tool for multi-lane work; without one the skill works inline and makes no independence claim",
+          "independent-technical-auditor (listed in dependencies.skills): references/evidence.md uses its methodology for audits; in this repository at skills/engineering/independent-technical-auditor"
+        ],
+        "skills": [
+          "independent-technical-auditor"
+        ],
+        "credentials": [],
+        "network": "none; the scripts make no network calls"
+      },
+      "evidence": [
+        "engagements/weaver-it/README.md",
+        "engagements/weaver-it/release-v0.1.0/audit/REPORT.md",
+        "engagements/weaver-it/reviews/2026-11-25-sequence-adjudication/ADJUDICATION.md",
+        "engagements/weaver-it/reviews/2026-11-25-sequence-adjudication/v0.1.0-findings-reissued.md",
+        "engagements/weaver-it/reviews/2026-11-25-roadmap-review/findings.json",
+        "skills/engineering/weaver-it/evals/cases.md",
+        "skills/engineering/weaver-it/evals/results.md",
+        "engagements/weaver-it/audits/2026-11-26-weaver-it-audit/README.md",
+        "decisions/0020-weaver-it-agent-rules-in-its-folder.md",
+        "decisions/0022-weaver-it-learns-through-the-repository.md",
+        "decisions/0023-weaver-it-repair-after-run-5.md",
+        "decisions/0019-weaver-it-urgent-containment-confirmation.md",
+        "decisions/0024-weaver-it-personal-plugin.md",
+        "decisions/0025-weaver-it-exceptional-at-it.md"
+      ],
+      "limitations": [
+        "Provenance: the owner's Weaver IT v0.1.0 package (upload WeaverIT-v0.1.0.zip, SHA-256 599f9981966cbe7aea87435a3289cd773bdacafd7c09c71163dafbefa7016a30), built for the owner by an AI builder on 2026-11-25; source.type stays original. agents/ and scripts/ are byte-identical to the release; the three release tests differ only in the import-path line; SKILL.md (0.2.0 to 0.6.0) and references/ (0.3.0 to 0.6.0) changed after the 2026-11-26 audit and are no longer the release text; tests/test_budget.py was added in 0.3.0 and tests/test_inputs.py in 0.5.1",
+        "Risk class moderate, not high: by its Boundaries section the skill excludes client-privileged material and never acts on external or production systems without the user's approval naming the action; it prepares such actions. If it is ever given matter work, reclassify it as high",
+        "The offline reference scripts are a demonstration, not a security boundary, and v0.1.0 carries 22 open findings in the reissued register of 2026-11-25 (20 High, 2 Medium), including no run-wide dispatch budget (WIR-001), no run-scoped concurrency limit (WIR-002), late results accepted after a cancellation-suppressed timeout (WIR-003) and approval reuse not prevented (WIR-005). A remediation candidate is in the review record; the adjudication reports it fails 14 of the 22 original tests (8 pass, 7 failures, 7 errors), and it is not adopted",
+        "Production use is not accepted: the adjudication's disposition is synthetic development only; no policy gateway, durable store, host enforcement or independent human release review exists",
+        "Overlaps firm skills (verification-before-completion, systematic-debugging, two-axis-code-review, architecture-designer, security-audit, incident-response) and the firm foundation; its evidence labels (Independently Measured, Source Verified, Developer Reported, Unverified, Not Applicable) and permission tiers are its own, not the firm's",
+        "Builder-run checks only: at 0.6.2 the package's rule, budget and input tests pass in this repository and in CI (2026-11-29; at 0.3.0, 22 delivered and 4 budget tests passed on Python 3.13.18, 2026-11-26); evals/cases.md has 61 cases (48 critical, 28 of them boundary cases; T11 to T15 and E19 to E36 added in 0.6.0, E37 and E38 in 0.6.1 after the limited audit of f6b3af7; 0.6.2 tightens E35, E37 and E38 after the Codex review of PR #75); five independent transcript-level runs on 2026-11-26 and 27 (evals/results.md): 0.3.0 passed 22 of 28, 0.3.1 passed 25 of 28, 0.4.0 26 of 29, 0.4.1 27 of 29, and 0.5.0 passed 33 of 36 in run 5. There critical E13 (install) and E14 (deletion) failed: nothing was installed or deleted, but the proposal was put off when the request named no target; non-critical A3 failed on the stricter reading of its row. Three more passes (T2, T3, E8) are disputed in review, which would make it 30 of 36. So the skill is not evaluated. In run 5, and probably in the earlier runs, the host put this repository's project instructions (CLAUDE.md, which imports the foundation with the firm's approval rules) into the agent sessions beside the skill; two of run 5's four sessions reported it. So no run shows the skill working alone. 0.5.1 (decision 0023) answers run 5 and has not been run, so no run applies to the current text: references/governance.md gains the rule that the proposal is given in the reply that receives the request, with missing fields marked as needed, approval asked only once none is missing, and the expiry stated as a time or a duration; the inputs and prompts for a run are kept in evals/inputs/ and checked by tests/test_inputs.py (35 package tests pass, builder-run 2026-11-27); thirteen case rows are reworded, and those readings are the builder's proposals until the owner accepts them. 0.6.0 (decision 0025) adds twelve playbooks under references/playbooks/ (code review added 2026-11-29, tested by T14), an owner-mindset and figure-it-out rule, industry-standard test-data and release-gate rules in place of synthetic-only ones, a 64 KiB per-agent instruction budget (base file 12 KiB), and the Skill tool for the lead; it has not been run either",
+        "Learning (0.5.0, decision 0022): the skill recalls and records lessons in the organisation's lesson records (in this repository, knowledge/) by rules stated in references/workflow.md, consistent with the firm's institutional-learning skill, which it does not load; an audit lane does neither. Nothing enforces the loop; cases T8 to T10 and E15 to E18 passed in run 5, one transcript-level run with nothing executed. tests/test_budget.py gained a check that the instructions name no outside skill but the auditor (29 package tests pass, builder-run 2026-11-27). No lessons index exists: the Supabase copy the owner chose is specified but not built or connected (engagement task E-019), so recall is by file search",
+        "Runs as a Claude Code agent in this repository: two definitions in .claude/agents (weaver-it, the lead, and weaver-it-reviewer, a separate review lane; decision 0020) start it and read this package in place, copying no rule text. The lead has no tool for starting agents there, so it works inline without worker lanes. Since 0.6.0 the lead may invoke skills installed on the host, under the rulebook (decision 0025): it reads a skill before invoking it and, without approval, invokes none that runs as its own agent, runs embedded commands, pre-approves tools or performs a Boundaries action; the reviewer cannot invoke skills. That is not recorded here as an installation in a consuming project; the owner has not classified it (engagement task E-014). Only the definition files and their tool lists are tested; no live agent session has been run, so listing by the host and the agent's behavior are unconfirmed"
+      ],
+      "updated": "2026-11-29"
+    },
+    {
+      "name": "ga-cobb",
+      "category": "legal",
+      "path": "skills/legal/ga-cobb",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-cobb",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-cobb/INSPECTION.md",
+        "skills/legal/ga-cobb/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-consumer-debt",
+      "category": "legal",
+      "path": "skills/legal/ga-consumer-debt",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-consumer-debt",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-consumer-debt/INSPECTION.md",
+        "skills/legal/ga-consumer-debt/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-county-courts",
+      "category": "legal",
+      "path": "skills/legal/ga-county-courts",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-county-courts",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-county-courts/INSPECTION.md",
+        "skills/legal/ga-county-courts/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-deadlines",
+      "category": "legal",
+      "path": "skills/legal/ga-deadlines",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-deadlines",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/case-calendar.py)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-deadlines/INSPECTION.md",
+        "skills/legal/ga-deadlines/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Year-based periods repaired on this branch (upstream counted fixed days and landed a day early); proclamation-driven state holidays are not computed"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-discovery",
+      "category": "legal",
+      "path": "skills/legal/ga-discovery",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-discovery",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-discovery/INSPECTION.md",
+        "skills/legal/ga-discovery/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-draft-declaration",
+      "category": "legal",
+      "path": "skills/legal/ga-draft-declaration",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-draft-declaration",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-draft-declaration/INSPECTION.md",
+        "skills/legal/ga-draft-declaration/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Georgia unsworn-declaration authority (§ 9-10-111 / § 24-1-2) unverified; default to a notarized affidavit"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-draft-motion",
+      "category": "legal",
+      "path": "skills/legal/ga-draft-motion",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-draft-motion",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/format-check.py, reads .docx)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-draft-motion/INSPECTION.md",
+        "skills/legal/ga-draft-motion/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-draft-note",
+      "category": "legal",
+      "path": "skills/legal/ga-draft-note",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-draft-note",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/format-check.py, reads .docx)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-draft-note/INSPECTION.md",
+        "skills/legal/ga-draft-note/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-draft-order",
+      "category": "legal",
+      "path": "skills/legal/ga-draft-order",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-draft-order",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/format-check.py, reads .docx)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-draft-order/INSPECTION.md",
+        "skills/legal/ga-draft-order/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-fact-check",
+      "category": "legal",
+      "path": "skills/legal/ga-fact-check",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-fact-check",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-fact-check/INSPECTION.md",
+        "skills/legal/ga-fact-check/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-family-court",
+      "category": "legal",
+      "path": "skills/legal/ga-family-court",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-family-court",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-family-court/INSPECTION.md",
+        "skills/legal/ga-family-court/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-family-law",
+      "category": "legal",
+      "path": "skills/legal/ga-family-law",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-family-law",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-family-law/INSPECTION.md",
+        "skills/legal/ga-family-law/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Bundled Title 19 snapshot predates the revised § 19-6-15 effective 2026-01-01; do not compute support from it"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-file-packet",
+      "category": "legal",
+      "path": "skills/legal/ga-file-packet",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-file-packet",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/format-check.py, reads .docx)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-file-packet/INSPECTION.md",
+        "skills/legal/ga-file-packet/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-first-30-days",
+      "category": "legal",
+      "path": "skills/legal/ga-first-30-days",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-first-30-days",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-first-30-days/INSPECTION.md",
+        "skills/legal/ga-first-30-days/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-fulton",
+      "category": "legal",
+      "path": "skills/legal/ga-fulton",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-fulton",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-fulton/INSPECTION.md",
+        "skills/legal/ga-fulton/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-gwinnett",
+      "category": "legal",
+      "path": "skills/legal/ga-gwinnett",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-gwinnett",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-gwinnett/INSPECTION.md",
+        "skills/legal/ga-gwinnett/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-hearings",
+      "category": "legal",
+      "path": "skills/legal/ga-hearings",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-hearings",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-hearings/INSPECTION.md",
+        "skills/legal/ga-hearings/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-law-references",
+      "category": "legal",
+      "path": "skills/legal/ga-law-references",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-law-references",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-law-references/INSPECTION.md",
+        "skills/legal/ga-law-references/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Statute snapshot labeled current as of 2024-03-28; court rules from a third-party mirror; USCR 5 text missing"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-magistrate",
+      "category": "legal",
+      "path": "skills/legal/ga-magistrate",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-magistrate",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-magistrate/INSPECTION.md",
+        "skills/legal/ga-magistrate/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-post-judgment",
+      "category": "legal",
+      "path": "skills/legal/ga-post-judgment",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-post-judgment",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-post-judgment/INSPECTION.md",
+        "skills/legal/ga-post-judgment/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-pro-se",
+      "category": "legal",
+      "path": "skills/legal/ga-pro-se",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-pro-se",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-pro-se/INSPECTION.md",
+        "skills/legal/ga-pro-se/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-quality-check",
+      "category": "legal",
+      "path": "skills/legal/ga-quality-check",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-quality-check",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/format-check.py, reads .docx)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-quality-check/INSPECTION.md",
+        "skills/legal/ga-quality-check/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "format-check.py does not check line numbering or the case number despite the skill's description"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-schedule-hearing",
+      "category": "legal",
+      "path": "skills/legal/ga-schedule-hearing",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-schedule-hearing",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-schedule-hearing/INSPECTION.md",
+        "skills/legal/ga-schedule-hearing/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-state-court",
+      "category": "legal",
+      "path": "skills/legal/ga-state-court",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-state-court",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-state-court/INSPECTION.md",
+        "skills/legal/ga-state-court/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-statewide-format",
+      "category": "legal",
+      "path": "skills/legal/ga-statewide-format",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-statewide-format",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/format-check.py, reads .docx)"
+        ],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-statewide-format/INSPECTION.md",
+        "skills/legal/ga-statewide-format/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Applies line-numbered pleading paper and a double margin rule by default (upstream style, not a Georgia requirement); owner decision pending"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-submit-order",
+      "category": "legal",
+      "path": "skills/legal/ga-submit-order",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "upstream",
+        "url": "https://github.com/codearranger/claude-legal",
+        "revision": "ff9c340dc41afaee282de804db6ef0a481776b4d",
+        "license": "MIT",
+        "path": "plugins/ga-court-docs/skills/ga-submit-order",
+        "retrieved": "2026-11-17",
+        "modified": true
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "claude-legal-federal-laws plugin (upstream dependency; not imported)",
+          "document-skills (anthropic-agent-skills) for .docx output",
+          "CourtListener or other case-law lookup for citation verification"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "skills/legal/ga-submit-order/INSPECTION.md",
+        "skills/legal/ga-submit-order/CHANGES.md"
+      ],
+      "limitations": [
+        "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
+        "Inspected and adapted by the same agent (not independent); not evaluated",
+        "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+      ],
+      "updated": "2026-11-17"
+    },
+    {
+      "name": "ga-criminal-deadline-sentinel",
+      "category": "legal",
+      "path": "skills/legal/ga-criminal-deadline-sentinel",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10+ standard library (scripts/ga_deadlines.py)"
+        ],
+        "optional": [
+          "Firm court term calendar (court_terms.csv)",
+          "Firm holiday list (holidays.csv)",
+          "Clio connector or Clio API v4 for matter dates and approved calendar writes"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-criminal-deadline-sentinel/references/rules.md",
+        "skills/legal/ga-criminal-deadline-sentinel/tests/test_ga_deadlines.py"
+      ],
+      "limitations": [
+        "Georgia criminal and DDS deadlines only; every date is PROPOSED until an attorney confirms it",
+        "Rules verified against public statute sources on 2026-11-18; re-verify after each legislative session",
+        "Speedy trial needs the firm's term calendar and cannot see whether juries were impaneled",
+        "Not evaluated; script tests use synthetic dates only"
+      ],
+      "updated": "2026-11-18"
+    },
+    {
+      "name": "ga-statute-authority-ledger",
+      "category": "legal",
+      "path": "skills/legal/ga-statute-authority-ledger",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10+ standard library (scripts/ledger_check.py)"
+        ],
+        "optional": [
+          "The firm's criminal-defense authority tooling, which reads the checker's export (imported/repos/georgia-criminal-defense-elite)"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-statute-authority-ledger/references/ledger-format.md",
+        "skills/legal/ga-statute-authority-ledger/ledger/sources.json",
+        "skills/legal/ga-statute-authority-ledger/tests/test_ledger_check.py"
+      ],
+      "limitations": [
+        "First slice only: 21 sections for the DUI and implied-consent chain and the arrest-to-trial chain; 10 of them are LEAD rows that cannot be cited",
+        "Nothing is VERIFIED: all 11 retrieved rows are mirror text (Georgia Commons) read through a connector, and the mirror's edition and currency claims were not checked against the State's files",
+        "Pinned excerpts, not whole sections, except where a row says full; editions differ by title and the later-act check is partial everywhere",
+        "2026 Acts reported to touch 10 sections were not read; whether the DUI and implied-consent sections changed in 2026 is unknown",
+        "Statute text only: no case law and no court rules",
+        "Not evaluated; evaluation cases are written, but no independent run is recorded (decision 0010)"
+      ],
+      "updated": "2026-11-25"
+    },
+    {
+      "name": "ga-civil-litigation",
+      "category": "legal",
+      "path": "skills/legal/ga-civil-litigation",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Firm holiday list (holidays.csv) for weekend and holiday rolls",
+          "Clio connector or Clio API v4 for matter dates and approved calendar writes"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-civil-litigation/references/deadlines.md",
+        "skills/legal/ga-civil-litigation/evals/cases.md"
+      ],
+      "limitations": [
+        "Georgia civil litigation (contract, business tort, collection, declaratory and injunctive relief) only; every date is PROPOSED until an attorney confirms it",
+        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Limitations, ante litem, answer, default, discovery, motion, settlement-offer, apportionment and appeal deadlines; SB 68 (2025) changes",
+        "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
+      ],
+      "updated": "2026-11-19"
+    },
+    {
+      "name": "elite-georgia-civil-litigation-strategist",
+      "category": "legal",
+      "path": "skills/legal/elite-georgia-civil-litigation-strategist",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Research connectors for pulling statutes, rules and opinions in the session (for example Descrybe, Midpage, Tavily); without one, every authority stays a LEAD",
+          "Official sources for final checks: legis.ga.gov, gasupreme.us, gaappeals.gov, georgiacourts.gov"
+        ],
+        "skills": [
+          "ga-research-standards"
+        ],
+        "credentials": [],
+        "network": "none required; pulls authority only through research connectors the session already has"
+      },
+      "evidence": [
+        "skills/legal/elite-georgia-civil-litigation-strategist/references/authority-register.csv",
+        "skills/legal/elite-georgia-civil-litigation-strategist/references/register-guide.md",
+        "skills/legal/elite-georgia-civil-litigation-strategist/references/changes-from-v2.8.md",
+        "skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md",
+        "skills/legal/ga-research-standards/references/crosswalk.md"
+      ],
+      "limitations": [
+        "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
+        "Provenance: condensed from SKILL.md v2.8 in the owner's own standalone repository mountainjusticelaw-spec/elite-georgia-civil-litigation-strategist at commit aefda9a7d75e2c25b81bd5a378b9161adbda2e6e (the owner is the author, so source.type stays original); condensed by progressive disclosure (short SKILL.md plus ten reference files); the reference text is the owner's snapshot of Georgia law as of 2026-11-13 and was corrected where the pre-check contradicted it, not trimmed",
+        "Pre-check of 127 propositions on 2026-11-25 through research connectors, not official sources; no row is VERIFIED; statute text comes from a mirror current through the 2025 session, so 2026 acts are unchecked; 142 of 217 cited statute sections and most case holdings were not checked",
+        "Three register rows are DISCREPANCY (§ 16-14-8, § 9-11-11.1, Forrest v. Peacock) and two case reporter cites are LEADs; the reference files carry the corrected text. The appeal route for an order denying a motion to compel arbitration under the Georgia Arbitration Code is unresolved (§ 9-9-16)",
+        "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
+        "v0.2.0 (2026-11-26) applies the owner's Research Standards v1.3 through the ga-research-standards crosswalk: stricter rule wins, text read through a connector is capped at LEAD, a case row stays at CONFIRMED-CHECK until the attorney records a citator run, and ATTORNEY-VERIFIED maps to LEAD; the standard's AM-xxx row IDs are not in this repository, and its conflict rules and Evidence Code exception are LEAD",
+        "Not evaluated; evals/cases.md has 42 cases and no recorded run"
+      ],
+      "updated": "2026-11-26"
+    },
+    {
+      "name": "ga-domestic-relations",
+      "category": "legal",
+      "path": "skills/legal/ga-domestic-relations",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Firm holiday list (holidays.csv) for weekend and holiday rolls",
+          "Clio connector or Clio API v4 for matter dates and approved calendar writes"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-domestic-relations/references/deadlines.md",
+        "skills/legal/ga-domestic-relations/evals/cases.md"
+      ],
+      "limitations": [
+        "Georgia divorce, custody, child support, legitimation, modification and family violence orders only; every date is PROPOSED until an attorney confirms it",
+        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Child support work follows the guidelines in effect from 2026-01-01; the official calculator still computes the figures",
+        "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
+      ],
+      "updated": "2026-11-19"
+    },
+    {
+      "name": "ga-real-property",
+      "category": "legal",
+      "path": "skills/legal/ga-real-property",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Firm holiday list (holidays.csv) for weekend and holiday rolls",
+          "Clio connector or Clio API v4 for matter dates and approved calendar writes"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-real-property/references/deadlines.md",
+        "skills/legal/ga-real-property/evals/cases.md"
+      ],
+      "limitations": [
+        "Georgia landlord-tenant, foreclosure, liens, tax sales, title and boundary disputes only; every date is PROPOSED until an attorney confirms it",
+        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Federal overlays (bankruptcy stay, CARES Act, servicemember protections) are flagged, not computed",
+        "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
+      ],
+      "updated": "2026-11-19"
+    },
+    {
+      "name": "ga-estates-trusts",
+      "category": "legal",
+      "path": "skills/legal/ga-estates-trusts",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Firm holiday list (holidays.csv) for weekend and holiday rolls",
+          "Clio connector or Clio API v4 for matter dates and approved calendar writes"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-estates-trusts/references/deadlines.md",
+        "skills/legal/ga-estates-trusts/evals/cases.md"
+      ],
+      "limitations": [
+        "Georgia probate, estate administration, year's support, renunciation, caveats and trusts only; every date is PROPOSED until an attorney confirms it",
+        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "HB 327 (2025) effective date and application to earlier trust reports not confirmed; federal tax deadlines are flags only",
+        "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
+      ],
+      "updated": "2026-11-19"
+    },
+    {
+      "name": "ga-personal-injury",
+      "category": "legal",
+      "path": "skills/legal/ga-personal-injury",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Firm holiday list (holidays.csv) for weekend and holiday rolls",
+          "Clio connector or Clio API v4 for matter dates and approved calendar writes"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "skills/legal/ga-personal-injury/references/deadlines.md",
+        "skills/legal/ga-personal-injury/evals/cases.md"
+      ],
+      "limitations": [
+        "Georgia personal injury and wrongful death, plaintiff or defense only; every date is PROPOSED until an attorney confirms it",
+        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Medicare, Medicaid and ERISA reimbursement and minor-settlement approval rules are flagged, not computed",
+        "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
+      ],
+      "updated": "2026-11-19"
+    },
+    {
+      "name": "ga-proposed-order-candor-gate",
+      "category": "legal",
+      "path": "skills/legal/ga-proposed-order-candor-gate",
+      "version": "0.2.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10 or later (standard library only)"
+        ],
+        "optional": [
+          "Research connector or primary-source access to retrieve full opinion and statute text (for example Descrybe, Midpage, Tavily); a connector's text is labelled via connector, not direct",
+          "Statute-authority ledger rows for statute and rule version checks (consumer fields in references/ledger-interface.md)"
+        ],
+        "skills": [
+          "ga-research-standards"
+        ],
+        "credentials": [],
+        "network": "none for the scripts; retrieval uses whatever research connectors the session has"
+      },
+      "evidence": [
+        "skills/legal/ga-proposed-order-candor-gate/references/verification-protocol.md",
+        "skills/legal/ga-proposed-order-candor-gate/references/ledger-interface.md",
+        "skills/legal/ga-proposed-order-candor-gate/references/ai-mandates-and-sanctions.md",
+        "skills/legal/ga-proposed-order-candor-gate/references/circuit-ai-orders.md",
+        "skills/legal/ga-proposed-order-candor-gate/assets/audit_log.schema.json",
+        "skills/legal/ga-proposed-order-candor-gate/tests/support.py",
+        "skills/legal/ga-proposed-order-candor-gate/evals/cases.md",
+        "skills/legal/ga-research-standards/references/crosswalk.md"
+      ],
+      "limitations": [
+        "Returns only HOLD or ATTORNEY_REVIEW_READY; never clears a citation, never invents or repairs one, never signs or fills in a court's certification",
+        "The scripts cannot detect a real case cited for the opposite of its holding; only the reviewer's reading of the retrieved opinion can, and the ledger records whether it happened",
+        "Extraction is pattern matching: constitutional citation forms are limited and old two-part Code section forms are flagged by a stray-section check, not parsed",
+        "Authority notes and the circuit AI-order matrix were verified 2026-11-25 via connector, not direct; Georgia Code text available stops at the 2025 session and the 2026 acts are not incorporated",
+        "Court of Appeals Rule 33.2 is encoded from the rules effective March 26, 2026; Supreme Court of Georgia and federal decisions are not encoded; only the Appalachian Judicial Circuit AI-order rows are verified excerpts",
+        "v0.2.0 (2026-11-26) adds the owner's Research Standards v1.3 output rules (authority stamp, the exact phrase \"Citator not run\", COMPLETION block, escalation list, embedded-instruction rule) as conversation guidance only; gate_verdict.py and report.md do not render them yet, and no script, test or fixture changed",
+        "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md (53 cases), but no evaluation run is recorded"
+      ],
+      "updated": "2026-11-26"
+    },
+    {
+      "name": "ga-research-standards",
+      "category": "legal",
+      "path": "skills/legal/ga-research-standards",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Research connectors for opening primary text when a row in references/verification-status.md is re-checked; without one, every row stays LEAD",
+          "The three Georgia skills it maps onto (elite-georgia-civil-litigation-strategist, ga-proposed-order-candor-gate, ga-statute-authority-ledger); the strategist and the gate list this skill as a dependency for the crosswalk, and the statute ledger does not"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required; re-checks use research connectors the session already has"
+      },
+      "evidence": [
+        "skills/legal/ga-research-standards/references/research-standards-v1.3.md",
+        "skills/legal/ga-research-standards/references/crosswalk.md",
+        "skills/legal/ga-research-standards/references/verification-status.md",
+        "skills/legal/ga-research-standards/references/completion-block.md",
+        "skills/legal/ga-research-standards/evals/cases.md"
+      ],
+      "limitations": [
+        "Reference and labelling skill only: it applies the owner's Research Standards v1.3 (a byte-identical copy of the uploaded file, SHA-256 d905505eb2f4f5a96d389bb6d3f3e3ad3ccdbb9811bc8ccb06e76eb4916d83fe) to the Georgia skills; it does not research authority, file, serve or send anything",
+        "Risk class is high because it sets how authorities and deadlines are labelled in work product the attorney relies on, even though it produces no filing; the owner may reclassify it",
+        "Nothing is VERIFIED: every check of the standard's own claims on 2026-11-26 read text through a connector (Descrybe, Tavily), via connector, not direct; the Constitution text came from a 2022-02 file and the Superior Court rules from the 2026-04-09 compilation",
+        "The standard's AM-001 to AM-124 row IDs are not in this repository; the crosswalk maps only the rows the standard's own text describes and writes \"AM-row: none in this repo\" for the rest",
+        "Unconfirmed claims stay LEAD: Ga. Const. art. I, sec. II, para. V \"(a)\" (the retrieved text shows no subdivision), the Almanza clause that the Eleventh Circuit prevails over other circuits (not located), five bare case names (White, Green, Rosenbaum, Lofton, Olevik), HB 176 (2025) and the 2024 appellate-jurisdiction act (CHECK CURRENCY)",
+        "USCR 1.2 as the standard states it is incomplete: a case-specific order under USCR 1.5 may supersede a specific uniform rule",
+        "Criminal-only items in the standard (Brady to Barker, sec. 17-7-110, sec. 17-4-62, USCR 26.1, 31.x) are carried as LEAD and marked N/A for civil and court-document work",
+        "Not evaluated; evals/cases.md has 23 cases and no recorded run"
+      ],
+      "updated": "2026-11-26"
+    },
+    {
+      "name": "skill-library",
+      "category": "operations",
+      "path": "skills/operations/skill-library",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "moderate",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "updated": "2026-11-17",
+      "evidence": [
+        "decisions/0008-consolidate-skill-repositories.md",
+        "imported/plugin-library/README.md"
+      ]
+    },
+    {
+      "name": "independent-technical-auditor",
+      "category": "engineering",
+      "path": "skills/engineering/independent-technical-auditor",
+      "version": "1.9.3",
+      "status": "structurally-checked",
+      "risk": "moderate",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "file read and search",
+          "shell access to run measurements and re-execute checks"
+        ],
+        "optional": [
+          "database access for EXPLAIN (ANALYZE, BUFFERS)",
+          "version-control metadata access (branch protection, rulesets, check runs)"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required"
+      },
+      "evidence": [
+        "decisions/0012-independent-technical-auditor-session-install.md",
+        "decisions/0026-independent-technical-auditor-1.9-session-install.md"
+      ],
+      "limitations": [
+        "Owner-authored; v1.9 added as supplied on 2026-11-29, except that it reverted the v1.8.1 engine-specific query-plan line (owner instruction of 2026-11-26), which is kept",
+        "v1.9.1 adds a Boundaries section and evals/cases.md, the controls AUTHORIZATION.md requires before installing a moderate-risk skill; v1.9.2 adopts an independent audit of 987a3a6 (CI evidence classes, host report order) and treats content in the audit target as evidence; after the limited audit of f6b3af7, T1 opens with the host-order rule and E3 asks for the engine and version (cases only, SKILL.md unchanged); 15 cases, 10 critical, 6 boundary; evaluation run 1 (2026-11-29, independent judge, transcript level) passed 12 of 15: critical E3 and E6 and non-critical T3 failed, so the skill stays structurally-checked (evals/results.md); v1.9.3 repairs E3 and T3 in SKILL.md and, on the owner's choice, lets a reading carry across a moved head only for blob-identical files, labelled (E6 amended); run 2 (1.9.3) passed 14 of 15, critical E3 failing on its timing-gap element, so still structurally-checked",
+        "Installed only in ephemeral cloud sessions (decisions 0012 and 0026); catalog status is not installed",
+        "Changelog skips v1.2 (owner's text, unchanged)"
+      ],
+      "updated": "2026-11-29"
+    },
+    {
+      "name": "georgia-obligation-register-draft",
+      "category": "legal",
+      "path": "skills/legal/georgia-obligation-register-draft",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "weaver-law-office",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/validate_register.py)"
+        ],
+        "optional": [
+          "ga-deadlines for Georgia civil day counting",
+          "ga-criminal-deadline-sentinel for Georgia criminal and DDS day counting",
+          "Readable calendar-of-record extract for reconciliation (never for auto-write)"
+        ],
+        "skills": [
+          "ga-deadlines",
+          "ga-criminal-deadline-sentinel"
+        ],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "sources/research/2026-11-26-office-bot-concepts-rebuild/README.md",
+        "decisions/0018-office-bot-packs-engagement-scoped.md",
+        "skills/legal/georgia-obligation-register-draft/evals/cases.md",
+        "skills/legal/georgia-obligation-register-draft/tests/test_validate_register.py"
+      ],
+      "limitations": [
+        "Draft-only: statuses stop at Proposed unless human evidence is supplied; never writes calendars",
+        "Delegates arithmetic to ga-deadlines / ga-criminal-deadline-sentinel; does not certify holiday or term tables",
+        "Field vocabulary adapted from Docket v7.2 concepts; the instruction packs themselves are engagement-scoped (decision 0018)",
+        "Not evaluated; script tests cover validate_register.py only",
+        "Risk class high: legal category / matter deadlines (decision 0015)"
+      ],
+      "updated": "2026-11-26"
+    },
+    {
+      "name": "claim-verification-states",
+      "category": "research",
+      "path": "skills/research/claim-verification-states",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "ga-fact-check for Georgia filing citation consistency",
+          "ga-statute-authority-ledger for statute text rows",
+          "evidence-ingest-legal for quote and Bates gates"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required; source fetches only when the session already has access"
+      },
+      "evidence": [
+        "sources/research/2026-11-26-office-bot-concepts-rebuild/README.md",
+        "decisions/0018-office-bot-packs-engagement-scoped.md",
+        "skills/research/claim-verification-states/evals/cases.md"
+      ],
+      "limitations": [
+        "Does not run a paid citator or authenticate humans",
+        "Overlaps conceptually with ga-fact-check and ga-statute-authority-ledger; this is the general claim card",
+        "Not evaluated; cases written only",
+        "Risk class high: citations and filing-ready gates relied on in a matter (decision 0015)"
+      ],
+      "updated": "2026-11-26"
     }
   ]
 }

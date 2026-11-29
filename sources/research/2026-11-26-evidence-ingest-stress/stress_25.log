@@ -1,0 +1,58 @@
+test_01_mixed_batch_accounts_for_every_input_and_refuses_a_second_write (__main__.Stress.test_01_mixed_batch_accounts_for_every_input_and_refuses_a_second_write) ... ok
+test_02_two_names_for_one_file_stay_two_accounted_extractions (__main__.Stress.test_02_two_names_for_one_file_stay_two_accounted_extractions) ... ok
+test_03_hostile_doc_id_does_not_change_coverage_or_break_json (__main__.Stress.test_03_hostile_doc_id_does_not_change_coverage_or_break_json) ... ok
+test_04_page_range_keeps_omitted_and_impossible_pages_incomplete (__main__.Stress.test_04_page_range_keeps_omitted_and_impossible_pages_incomplete) ... ok
+test_05_page_cap_stops_later_pages_without_dropping_them (__main__.Stress.test_05_page_cap_stops_later_pages_without_dropping_them) ... ok
+test_06_zero_time_budget_cannot_report_complete_coverage (__main__.Stress.test_06_zero_time_budget_cannot_report_complete_coverage) ... ok
+test_07_unknown_image_count_on_one_page_blocks_complete (__main__.Stress.test_07_unknown_image_count_on_one_page_blocks_complete) ... ok
+test_08_image_count_types_follow_the_coverage_contract (__main__.Stress.test_08_image_count_types_follow_the_coverage_contract) ... 
+  test_08_image_count_types_follow_the_coverage_contract (__main__.Stress.test_08_image_count_types_follow_the_coverage_contract) (images=False) ... FAIL
+test_09_blank_page_is_listed_empty_and_complete_only_if_images_were_counted (__main__.Stress.test_09_blank_page_is_listed_empty_and_complete_only_if_images_were_counted) ... ok
+test_10_page_text_at_the_limit_is_kept_and_one_char_over_fails_that_page (__main__.Stress.test_10_page_text_at_the_limit_is_kept_and_one_char_over_fails_that_page) ... ok
+test_11_one_partial_pdf_keeps_a_mixed_batch_incomplete (__main__.Stress.test_11_one_partial_pdf_keeps_a_mixed_batch_incomplete) ... ok
+test_12_twenty_five_copy_batch_preserves_the_accounting_identity (__main__.Stress.test_12_twenty_five_copy_batch_preserves_the_accounting_identity) ... ok
+test_13_symlink_and_fifo_return_without_reading_the_target (__main__.Stress.test_13_symlink_and_fifo_return_without_reading_the_target) ... 
+[S12] 25-file batch elapsed 2.801s (one sequential run, not a capacity claim)
+ok
+test_14_document_backticks_cannot_close_the_report_fence (__main__.Stress.test_14_document_backticks_cannot_close_the_report_fence) ... ok
+test_15_forty_citations_keep_one_fabrication_unlocated (__main__.Stress.test_15_forty_citations_keep_one_fabrication_unlocated) ... ok
+test_16_non_integer_pages_are_incomplete_and_bool_is_not_page_one (__main__.Stress.test_16_non_integer_pages_are_incomplete_and_bool_is_not_page_one) ... ok
+test_17_wrong_doc_id_is_not_replaced_with_the_record_label (__main__.Stress.test_17_wrong_doc_id_is_not_replaced_with_the_record_label) ... ok
+test_18_two_loaded_versions_block_until_one_is_designated_current (__main__.Stress.test_18_two_loaded_versions_block_until_one_is_designated_current) ... ok
+test_19_supplement_only_bates_needs_real_true_and_disagreement_picks_neither (__main__.Stress.test_19_supplement_only_bates_needs_real_true_and_disagreement_picks_neither) ... ok
+test_20_separator_variants_of_one_number_are_not_collapsed (__main__.Stress.test_20_separator_variants_of_one_number_are_not_collapsed) ... ok
+test_21_a_shorter_prefix_does_not_steal_a_longer_one (__main__.Stress.test_21_a_shorter_prefix_does_not_steal_a_longer_one) ... ok
+test_22_several_numbers_stay_ambiguous_and_one_shared_number_is_both (__main__.Stress.test_22_several_numbers_stay_ambiguous_and_one_shared_number_is_both) ... ok
+test_23_prefix_metacharacters_are_literal_and_a_catastrophic_pattern_is_bounded (__main__.Stress.test_23_prefix_metacharacters_are_literal_and_a_catastrophic_pattern_is_bounded) ... FAIL
+test_24_tampered_supplement_is_refused_and_a_mixed_report_does_not_pass (__main__.Stress.test_24_tampered_supplement_is_refused_and_a_mixed_report_does_not_pass) ... ok
+test_25_reading_conflict_blocks_until_image_confirmation_and_ignores_order_only (__main__.Stress.test_25_reading_conflict_blocks_until_image_confirmation_and_ignores_order_only) ... ok
+test_26_transcript_search_is_not_a_citation_and_footer_cannot_verify (__main__.Stress.test_26_transcript_search_is_not_a_citation_and_footer_cannot_verify) ... ok
+
+======================================================================
+FAIL: test_08_image_count_types_follow_the_coverage_contract (__main__.Stress.test_08_image_count_types_follow_the_coverage_contract) (images=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/agent/repos/WeaverSkills/sources/research/2026-11-26-evidence-ingest-stress/stress_25.py", line 334, in test_08_image_count_types_follow_the_coverage_contract
+    self.assertEqual(record["pages"][0]["image_coverage"], coverage)
+AssertionError: 'none' != 'unknown'
+- none
++ unknown
+
+
+======================================================================
+FAIL: test_23_prefix_metacharacters_are_literal_and_a_catastrophic_pattern_is_bounded (__main__.Stress.test_23_prefix_metacharacters_are_literal_and_a_catastrophic_pattern_is_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/agent/repos/WeaverSkills/sources/research/2026-11-26-evidence-ingest-stress/stress_25.py", line 635, in test_23_prefix_metacharacters_are_literal_and_a_catastrophic_pattern_is_bounded
+    self.fail("caller-supplied Bates pattern did not return within 1s on 29 characters")
+AssertionError: caller-supplied Bates pattern did not return within 1s on 29 characters
+
+----------------------------------------------------------------------
+Ran 26 tests in 7.554s
+
+FAILED (failures=2)
+
+INGEST_BASELINE {"input": "memo_v1.pdf", "input_bytes": 24471, "discarded_warmup_s": 0.1213, "runs": 7, "seconds": [0.1276, 0.1114, 0.1101, 0.1147, 0.1115, 0.1132, 0.1109], "mean_s": 0.1142, "median_s": 0.1115, "p95_s": 0.1237, "p99_s": 0.1268, "variance_s2": 3.2e-05, "label": "engineering baseline; one process; not capacity or an SLA"}
+CONCURRENT_BASELINE {"copies": 4, "wall_s": 0.1163, "still_running": 0, "errors": [], "label": "four in-process ingests; not capacity or an SLA"}
+
+ran 26 failures 2 errors 0

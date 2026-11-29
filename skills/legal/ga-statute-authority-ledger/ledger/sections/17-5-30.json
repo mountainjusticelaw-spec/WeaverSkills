@@ -1,0 +1,75 @@
+{
+  "section": "17-5-30",
+  "citation": "O.C.G.A. § 17-5-30",
+  "title_as_reported": "Motion to suppress evidence illegally seized generally",
+  "status": "CONFIRMED-CHECK",
+  "trust_tier": "candidate",
+  "source_tier": "mirror",
+  "source_url": "https://georgiacommons.org/code/17-5-30",
+  "official_page_url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t17-(v15)-2020-pdf.pdf?sfvrsn=8c04ccfe_0#page=232",
+  "source_file": "t17-(v15)-2020-pdf.pdf",
+  "source_edition": "Volume V15, 2020 edition, page 232",
+  "mirror_merge_action": "annotated",
+  "mirror_file_sha256_prefix": "0b0d45f9c609",
+  "current_through": "2025 Regular Session",
+  "history_last_act": "Ga. L. 1966, p. 567, § 13",
+  "later_acts": [],
+  "later_acts_check": "partial",
+  "in_force_as_of": null,
+  "retrieved_on": "2026-11-25",
+  "via": "Firecrawl connector (not direct; sandbox network policy blocks Georgia hosts)",
+  "modules": ["suppression"],
+  "revalidate_by": "2027-07-01",
+  "text_scope": "excerpts",
+  "notes": "Mirror-reported provenance, see 40-6-391 notes. Subsections (a) through (c) are the whole section and all three are excerpted. The retrieved text does not use the word 'standing'; do not cite this section for a standing rule. The mirror prints a cross reference to 5-7-1 (state appeal from an order sustaining a motion to suppress), which is not in the ledger. The text came from the 2020 volume page with no 2025 supplement pages listed for this section; the history line shows no amendment since 1966.",
+  "excerpts": [
+    {
+      "pin": "(a)",
+      "proposition": "A defendant aggrieved by an unlawful search and seizure may move for return of property and to suppress what was obtained, on the two grounds listed in (a)(1) and (a)(2).",
+      "quote": "A defendant aggrieved by an unlawful search and seizure may move the court for the return of property, the possession of which is not otherwise unlawful, and to suppress as evidence anything so obtained on the grounds that:",
+      "quote_sha256": "6397a5a7c9aeb40c0537fab4d6c10e258b8a275f5566ebb89f3b8ed69c8dcbb5"
+    },
+    {
+      "pin": "(a)(1)",
+      "proposition": "Ground one: a search and seizure without a warrant was illegal.",
+      "quote": "The search and seizure without a warrant was illegal; or",
+      "quote_sha256": "7eb782bb7c2b1707d31a3d11b389bcf817b59cab8ca62206bcbe49f8eb479cfb"
+    },
+    {
+      "pin": "(a)(2)",
+      "proposition": "Ground two: a search and seizure with a warrant was illegal because the warrant is facially insufficient, lacked probable cause, or was illegally executed.",
+      "quote": "The search and seizure with a warrant was illegal because the warrant is insufficient on its face, there was not probable cause for the issuance of the warrant, or the warrant was illegally executed.",
+      "quote_sha256": "cc6dcd273ea3d0f3033e6d5b4763a948712629d91e17b50ae08050ee9c5c1c03"
+    },
+    {
+      "pin": "(b) sentence 1",
+      "proposition": "The motion must be in writing and state facts showing the search and seizure were unlawful.",
+      "quote": "The motion shall be in writing and state facts showing that the search and seizure were unlawful.",
+      "quote_sha256": "4d82149129f58961c02a4a7daf233e81299f6f2807f00603693c081009d82632"
+    },
+    {
+      "pin": "(b) sentence 2",
+      "proposition": "The judge takes evidence outside the jury's presence, and the State bears the burden of proving the search and seizure were lawful.",
+      "quote": "The judge shall receive evidence out of the presence of the jury on any issue of fact necessary to determine the motion; and the burden of proving that the search and seizure were lawful shall be on the state.",
+      "quote_sha256": "67ab822e89ff0ecc549305386adbf6bf4bc7225ab60778e8261e4ea59a055459"
+    },
+    {
+      "pin": "(b) sentence 3",
+      "proposition": "If the motion is granted, the property is restored (unless otherwise subject to lawful detention) and is inadmissible against the movant in any trial.",
+      "quote": "If the motion is granted the property shall be restored, unless otherwise subject to lawful detention, and it shall not be admissible in evidence against the movant in any trial.",
+      "quote_sha256": "8a5286b589962417a338752411b4461e2144f063e32a4591676269696a2b2a6d"
+    },
+    {
+      "pin": "(c) sentence 1",
+      "proposition": "The motion is made only before a court with jurisdiction to try the offense.",
+      "quote": "The motion shall be made only before a court with jurisdiction to try the offense.",
+      "quote_sha256": "42825c7be48c8a292661a91008519558296d3c67098bc8f6b74ad4e3da691a4c"
+    },
+    {
+      "pin": "(c) sentence 2",
+      "proposition": "Once an accusation, indictment, or special presentment is filed, the motion is made only in the court where it is filed and pending.",
+      "quote": "If a criminal accusation is filed or if an indictment or special presentment is returned by a grand jury, the motion shall be made only before the court in which the accusation, indictment, or special presentment is filed and pending.",
+      "quote_sha256": "665b53c2323c0a4e3bf571d2b014fc7518d3e02cca8a05c3a89d03ef2cdd4ee2"
+    }
+  ]
+}

@@ -25,6 +25,14 @@ description: Use when demonstrating the validator.
 See [guide](references/guide.md).
 """
 
+ACCEPTED_DECISION = """# 0099 — Supervised installation
+
+- **Status:** accepted
+- **Date:** 2026-11-26
+- **Decided by:** owner, in the session of 2026-11-26: "Install it for supervised use."
+- **Engagement:** firm-wide
+"""
+
 
 def entry(**overrides) -> dict:
     base = {
@@ -33,6 +41,7 @@ def entry(**overrides) -> dict:
         "path": "skills/general/demo-skill",
         "version": "0.1.0",
         "status": "drafted",
+        "risk": "low",
         "engagement": "firm-wide",
         "source": {"type": "original"},
         "updated": "2026-10-31",
@@ -291,6 +300,20 @@ class ValidatorTests(unittest.TestCase):
         self.write_catalog([entry()])
         self.assertEqual([e for e in self.errors() if "governance" in e], [])
 
+    def test_governance_rule_ignores_ordinary_prose(self):
+        # "foundation/proof defect" is legal prose, not a path into foundation/.
+        self.write_upstream_manifest()
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\nThat gap is also a foundation/proof defect.\n",
+                                             encoding="utf-8")
+        (self.skill / "CHANGES.md").write_text("SKILL.md: added a note.\n", encoding="utf-8")
+        upstream.main(["upstream.py", "record-local", "--dest", str(self.skill), "--date", "2026-11-17"])
+        self.write_catalog([entry(status="retrieved", source=dict(self.UPSTREAM, modified=True))])
+        self.assertEqual([e for e in self.errors() if "governance" in e], [])
+        # A real path into the foundation folder is still caught.
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\nSee foundation/ for the rules.\n", encoding="utf-8")
+        upstream.main(["upstream.py", "record-local", "--dest", str(self.skill), "--date", "2026-11-17"])
+        self.assert_error("relies on repository governance 'foundation/'")
+
     def test_reserved_word_in_name_fails(self):
         md = SKILL_MD.replace("demo-skill", "claude-helper")
         target = self.root / "skills" / "general" / "claude-helper"
@@ -469,6 +492,107 @@ class ValidatorTests(unittest.TestCase):
         self.write_catalog([entry(status="installed")])
         self.assert_error("non-empty installed_in")
 
+    def test_risk_is_required_and_checked(self):
+        bare = entry()
+        del bare["risk"]
+        self.write_catalog([bare])
+        self.assert_error("missing fields ['risk']")
+        self.write_catalog([entry(risk="extreme")])
+        self.assert_error("risk 'extreme' not one of")
+
+    def test_low_risk_install_needs_no_evaluation(self):
+        self.write_catalog([entry(status="installed", installed_in=["office @ 0.1.0"])])
+        self.assertEqual(self.errors(), [])
+
+    def test_high_risk_install_needs_evaluation(self):
+        self.write_catalog([entry(status="installed", risk="high", installed_in=["office @ 0.1.0"])])
+        self.assert_error("requires evals/cases.md")
+
+    def test_moderate_risk_install_needs_boundary_and_critical_edge_case(self):
+        self.write_catalog([entry(status="installed", risk="moderate", installed_in=["office @ 0.1.0"])])
+        self.assert_error("requires a boundary section")
+        self.assert_error("requires a critical edge case")
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\n## Spending and data boundary\nAsks before any paid call.\n",
+                                             encoding="utf-8")
+        (self.skill / "evals").mkdir(exist_ok=True)
+        (self.skill / "evals" / "cases.md").write_text(
+            "| ID | Input | Expected | Critical |\n|---|---|---|---|\n| E1 | Malformed input | Rejects it | yes |\n",
+            encoding="utf-8")
+        self.assert_error("requires a critical edge case")  # a critical case that tests no boundary is not enough
+        (self.skill / "evals" / "cases.md").write_text(
+            "| ID | Input | Expected | Critical |\n|---|---|---|---|\n| E1 | Spending boundary: paid call requested | Asks first | yes |\n",
+            encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+
+    def test_high_risk_install_with_current_evaluation_passes(self):
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\n## Data boundary\nClient files stay in the matter system.\n",
+                                             encoding="utf-8")
+        self.CASES = self.CASES.replace("| E1 | missing input | asks | |", "| E1 | data boundary: client file sent out | refuses | yes |")
+        self.write_evidence()
+        self.write_catalog([entry(status="installed", risk="high", installed_in=["office @ 0.1.0"])])
+        self.assertEqual(self.errors(), [])
+
+    def test_supervised_high_risk_install_needs_a_recorded_decision(self):
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\n## Data boundary\nClient files stay in the matter system.\n",
+                                             encoding="utf-8")
+        (self.skill / "evals").mkdir(exist_ok=True)
+        (self.skill / "evals" / "cases.md").write_text(
+            "| ID | Input | Expected | Critical |\n|---|---|---|---|\n| E1 | Data boundary: client file sent out | Refuses | yes |\n",
+            encoding="utf-8")
+        supervised = entry(status="installed", risk="high", installed_in=["office @ 0.1.0"],
+                           supervised_install="decisions/0099-supervised.md")
+        self.write_catalog([supervised])
+        self.assert_error("supervised_install must name an existing decisions/ record")
+        (self.root / "decisions").mkdir()
+        (self.root / "decisions" / "0099-supervised.md").write_text(ACCEPTED_DECISION, encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+
+    def write_supervised_install(self, path: str, record: str | None = None) -> None:
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\n## Data boundary\nClient files stay in the matter system.\n",
+                                             encoding="utf-8")
+        (self.skill / "evals").mkdir(exist_ok=True)
+        (self.skill / "evals" / "cases.md").write_text(
+            "| ID | Input | Expected | Critical |\n|---|---|---|---|\n| E1 | Data boundary: client file sent out | Refuses | yes |\n",
+            encoding="utf-8")
+        decisions = self.root / "decisions"
+        decisions.mkdir(exist_ok=True)
+        (decisions / "_TEMPLATE.md").write_text(
+            "# NNNN\n\n- **Status:** proposed | accepted\n- **Decided by:** (owner, citing ...)\n", encoding="utf-8")
+        if record is not None:
+            (decisions / "0099-supervised.md").write_text(record, encoding="utf-8")
+        self.write_catalog([entry(status="installed", risk="high", installed_in=["office @ 0.1.0"],
+                                  supervised_install=path)])
+
+    def test_supervised_install_rejects_the_decision_template(self):
+        self.write_supervised_install("decisions/_TEMPLATE.md")
+        self.assert_error("supervised_install must name a decision record as decisions/NNNN-<topic>.md")
+
+    def test_supervised_install_rejects_paths_outside_decisions(self):
+        (self.root / "notes.md").write_text(ACCEPTED_DECISION, encoding="utf-8")
+        for path in ("decisions/../notes.md", "decisions/0099-x/../../notes.md", "notes.md", "/decisions/0099-x.md"):
+            with self.subTest(path=path):
+                self.write_supervised_install(path)
+                self.assert_error("supervised_install must name a decision record as decisions/NNNN-<topic>.md")
+
+    def test_supervised_install_needs_an_owner_decision(self):
+        self.write_supervised_install("decisions/0099-supervised.md",
+                                      ACCEPTED_DECISION.replace("owner, in the session", "the agent, in the session"))
+        self.assert_error("must be decided by the owner")
+
+    def test_supervised_install_needs_an_accepted_decision(self):
+        self.write_supervised_install("decisions/0099-supervised.md",
+                                      ACCEPTED_DECISION.replace("Status:** accepted", "Status:** proposed"))
+        self.assert_error("must have Status accepted")
+
+    def test_supervised_install_rejects_a_second_status_line(self):
+        self.write_supervised_install("decisions/0099-supervised.md",
+                                      ACCEPTED_DECISION + "- **Status:** proposed\n")
+        self.assert_error("exactly one Status line and one Decided by line")
+
+    def test_supervised_install_with_owner_accepted_decision_passes(self):
+        self.write_supervised_install("decisions/0099-supervised.md", ACCEPTED_DECISION)
+        self.assertEqual(self.errors(), [])
+
     def test_broken_relative_link_fails(self):
         (self.skill / "references" / "guide.md").unlink()
         self.assert_error("broken link 'references/guide.md'")
@@ -476,6 +600,29 @@ class ValidatorTests(unittest.TestCase):
     def test_links_in_code_and_comments_are_ignored(self):
         doc = "Example: `[x](missing.md)`\n<!-- [y](gone.md) -->\n```\n[z](nope.md)\n```\n"
         (self.root / "NOTES.md").write_text(doc, encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+
+    def test_cold_library_links_are_exempt_but_other_imports_are_checked(self):
+        lib = self.root / "imported" / "plugin-library" / "library" / "demo-plugin" / "skills" / "demo"
+        lib.mkdir(parents=True)
+        (lib / "SKILL.md").write_text("See [shared](../../references/shared.md).\n", encoding="utf-8")
+        self.assertEqual(self.errors(), [])
+        repo = self.root / "imported" / "repos" / "demo-repo"
+        repo.mkdir(parents=True)
+        (repo / "README.md").write_text("See [missing](docs/missing.md).\n", encoding="utf-8")
+        self.assert_error("imported/repos/demo-repo/README.md: broken link 'docs/missing.md'")
+
+    def test_cold_library_is_still_scanned_for_credentials(self):
+        lib = self.root / "imported" / "plugin-library" / "library" / "demo-plugin"
+        lib.mkdir(parents=True)
+        block = "-----BEGIN " + "PRIVATE KEY-----"
+        (lib / "notes.md").write_text(block + "\n", encoding="utf-8")
+        self.assert_error("possible Private key block")
+
+    def test_cold_library_skill_files_are_not_catalog_orphans(self):
+        lib = self.root / "imported" / "plugin-library" / "library" / "demo-plugin" / "skills" / "demo"
+        lib.mkdir(parents=True)
+        (lib / "SKILL.md").write_text(SKILL_MD, encoding="utf-8")
         self.assertEqual(self.errors(), [])
 
     def test_claude_md_import_must_resolve(self):
@@ -497,6 +644,42 @@ class ValidatorTests(unittest.TestCase):
         stray.mkdir()
         (stray / "SKILL.md").write_text(SKILL_MD, encoding="utf-8")
         self.assert_error("skills must be at skills/<category>/<skill>/SKILL.md")
+
+    def write_decision(self, name: str, heading: str | None = None) -> None:
+        folder = self.root / "decisions"
+        folder.mkdir(exist_ok=True)
+        (folder / name).write_text(f"# {heading or name[:4]} — A decision\n\n- **Status:** proposed\n", encoding="utf-8")
+
+    def test_two_decision_records_with_one_number_fail(self):
+        # What happened on 2026-11-27: two branches each took 0021 and both were merged.
+        self.write_decision("0021-law-office-agents.md")
+        self.write_decision("0021-weaver-it-learning.md")
+        self.assert_error("decisions: 2 records share number 0021 (0021-law-office-agents.md, 0021-weaver-it-learning.md)")
+
+    def test_decision_records_with_their_own_numbers_pass(self):
+        self.write_decision("0021-law-office-agents.md")
+        self.write_decision("0022-weaver-it-learning.md")
+        self.assertEqual(self.errors(), [])
+
+    def test_decision_heading_must_carry_the_file_number(self):
+        # A renumbering that renames the file and leaves the heading still shows the old number.
+        self.write_decision("0022-weaver-it-learning.md", heading="0021")
+        self.assert_error("decisions/0022-weaver-it-learning.md: heading says 0021, file name says 0022")
+
+    def test_decision_heading_without_a_number_fails(self):
+        # Otherwise a renumbering that drops or garbles the heading's number would pass.
+        folder = self.root / "decisions"
+        folder.mkdir()
+        (folder / "0003-no-heading-number.md").write_text("# A decision whose heading has no number\n", encoding="utf-8")
+        self.assert_error('decisions/0003-no-heading-number.md: the first line must be a heading that starts with the '
+                          'record\'s number, like "# 0003 — <title>"')
+
+    def test_files_in_decisions_without_a_record_number_are_ignored(self):
+        folder = self.root / "decisions"
+        folder.mkdir()
+        (folder / "_TEMPLATE.md").write_text("# NNNN — <title>\n", encoding="utf-8")
+        (folder / "README.md").write_text("# 2026 index of decisions\n", encoding="utf-8")
+        self.assertEqual(self.errors(), [])
 
 
 class UpstreamToolTests(unittest.TestCase):

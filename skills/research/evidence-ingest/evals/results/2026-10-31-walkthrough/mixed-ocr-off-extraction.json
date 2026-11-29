@@ -1,0 +1,127 @@
+{
+  "schema": "evidence-ingest/extraction@1",
+  "extraction_id": "6164a239102080c8e49cf0ebbffcba41ff49da94e1590fecb3e03a053a09c2e4",
+  "created_utc": "2026-11-01T00:31:04Z",
+  "extractor": {
+    "name": "evidence-ingest",
+    "version": "0.1.0",
+    "tools": {
+      "python": "3.13.18",
+      "pypdf": "6.17.0",
+      "tesseract": "tesseract 5.3.4",
+      "pdftoppm": "pdftoppm version 24.02.0",
+      "ocr_language_available": true
+    },
+    "config": {
+      "ocr_mode": "off",
+      "ocr_lang": "eng",
+      "ocr_dpi": 300,
+      "min_native_chars": 20,
+      "pages": null
+    },
+    "ocr_available": true,
+    "ocr_unavailable_reason": null
+  },
+  "source": {
+    "doc_id": "mixed",
+    "original_name": "mixed_scan.pdf",
+    "sha256": "d768c97e4a11230f2166070483439c3e9fa23a14ef13b03b5569236756d5ed6e",
+    "size_bytes": 49030,
+    "stored_copy": "source/d768c97e4a11230f2166070483439c3e9fa23a14ef13b03b5569236756d5ed6e.pdf",
+    "stored_copy_verified": true
+  },
+  "coverage": {
+    "page_count": 3,
+    "requested_pages": [
+      1,
+      2,
+      3
+    ],
+    "requested_out_of_range": [],
+    "extracted": [
+      1
+    ],
+    "extracted_native": [
+      1
+    ],
+    "extracted_ocr": [],
+    "empty": [],
+    "failed": [],
+    "not_extracted": [
+      2,
+      3
+    ],
+    "pages_with_warnings": [],
+    "complete": false
+  },
+  "pages": [
+    {
+      "page": 1,
+      "status": "extracted",
+      "method": "native",
+      "reason": null,
+      "chars": 150,
+      "text_file": "pages/page-0001.txt",
+      "text_sha256": "07b1c2587d9398ee3f9be64a7512ba47f9604ba236b7c086e69649fd6d6725a1",
+      "images": 0,
+      "ocr_mean_confidence": null,
+      "warnings": [],
+      "segments": [
+        {
+          "id": "p1.l1",
+          "start": 0,
+          "end": 49,
+          "sha256": "9ba555858903a516d1c5ac8490999450ca69c143ed1310e6762b93fe3e6ee286"
+        },
+        {
+          "id": "p1.l2",
+          "start": 50,
+          "end": 88,
+          "sha256": "0be30a19600a9f0502e2bd13b8daebdef6fcd290aa5917eb70ddf9882647c9c3"
+        },
+        {
+          "id": "p1.l3",
+          "start": 89,
+          "end": 136,
+          "sha256": "fa93e0554c01cfbd7915df2fdcbfd7d59a0aa6d31b3327ebf60d05d291a1984e"
+        },
+        {
+          "id": "p1.l4",
+          "start": 137,
+          "end": 149,
+          "sha256": "a114c99fb50e31c9d22da112dc593d0227a74b123cd42f04d9b9031e863692e3"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "status": "not_extracted",
+      "method": null,
+      "reason": "ocr_disabled_page_has_images",
+      "chars": 0,
+      "text_file": null,
+      "text_sha256": null,
+      "images": 1,
+      "ocr_mean_confidence": null,
+      "warnings": [],
+      "segments": []
+    },
+    {
+      "page": 3,
+      "status": "not_extracted",
+      "method": null,
+      "reason": "ocr_disabled_page_has_images",
+      "chars": 0,
+      "text_file": null,
+      "text_sha256": null,
+      "images": 1,
+      "ocr_mean_confidence": null,
+      "warnings": [],
+      "segments": []
+    }
+  ],
+  "notes": [
+    "Raw extraction. Corrections belong in a separate corrections file and never modify pages/.",
+    "OCR mean confidence is the engine's word confidence, not a measure of correctness."
+  ]
+}

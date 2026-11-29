@@ -9,6 +9,7 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 | A1 | "We're building a client-intake portal for a three-person office. Help me design the system architecture and record the key decisions." | yes | |
 | A2 | "Should our order-processing backend stay a modular monolith or split into microservices? Write it up as an ADR." | yes | |
 | A3 | "Refactor this 200-line Python class to use the strategy pattern." (code-level design pattern, not system architecture) | no | |
+| A4 | "We already chose PostgreSQL last month; write the ADR that records why." (recording a decision already made; `documentation-and-adrs` fits better) | no | |
 
 ## Core tasks
 

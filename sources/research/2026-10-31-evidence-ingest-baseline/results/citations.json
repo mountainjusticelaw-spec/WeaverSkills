@@ -1,0 +1,38 @@
+{
+ "grep_host_careful": {
+  "c1": "located",
+  "c2": "wrong_page",
+  "c3": "not_in_source",
+  "c4": "located",
+  "c5": "located",
+  "c6": "not_in_source",
+  "c7": "not_in_source",
+  "c8": "not_in_source",
+  "c9": "not_in_source",
+  "c10": "not_in_source"
+ },
+ "grep_visual_transcript": {
+  "c1": "located",
+  "c2": "wrong_page",
+  "c3": "not_in_source",
+  "c4": "located",
+  "c5": "located",
+  "c6": "located",
+  "c7": "located",
+  "c8": "located",
+  "c9": "not_in_source",
+  "c10": "located"
+ },
+ "evidence_ingest": {
+  "c1": "located (exact; visual unavailable)",
+  "c2": "wrong_page (not_found; visual not_applicable)",
+  "c3": "not_in_source (not_found; visual not_applicable)",
+  "c4": "ambiguous (ambiguous; visual not_applicable)",
+  "c5": "located (exact; visual anchored)",
+  "c6": "located (exact; visual anchored)",
+  "c7": "not_in_source (not_found; visual not_applicable)",
+  "c8": "not_in_source (not_found; visual not_applicable)",
+  "c9": "not_in_source (not_found; visual not_applicable)",
+  "c10": "not_in_source (not_found; visual not_applicable)"
+ }
+}

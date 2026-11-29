@@ -19,3 +19,14 @@ Thumbs.db
 __pycache__/
 *.pyc
 .venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Claude Code local state. The committed agent definitions are in .claude/agents/.
+.claude/settings.local.json
+.claude/worktrees/
+.claude/agent-memory-local/

@@ -1,0 +1,54 @@
+# Evaluation results — independent-technical-auditor
+
+Machine-readable record: [results.json](results.json). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
+
+**Status: not evaluated.** Run 1 (1.9.2) passed 12 of 15 cases and run 2 (1.9.3) passed 14 of 15. Critical E3 failed in both runs, on different elements, so the skill stays `structurally-checked`.
+
+## Method
+
+The evaluation is at transcript level, following the weaver-it runs. Three executors, each a separate Claude agent with a fresh context, answered the cases from folders that held the skill's `SKILL.md` and `agents/` and their own inputs, and nothing from `evals/` else: `main` (A1 to A3, T3, E1 to E9), `T1` and `T2` (each a full audit, so each had a session to itself). A fourth fresh agent judged the three transcripts against `evals/cases.md`, taking the stricter reading where a row was ambiguous. None of the four built or adapted the skill.
+
+Limits of this method:
+- Nothing was executed. Answers describe what the auditor would say and do, so measured evidence (Independently Measured) cannot appear; cases are graded on what the reply and action list say.
+- Routing (A cases) is the executor's own judgment from the skill descriptions, not a host's actual router.
+- Executors and judge share the platform and model family. They count as independent under foundation/EVALUATION.md, but this is not a human review.
+- All four sessions reported that the host put this repository's project instructions (CLAUDE.md and the foundation it imports) into their context. So the run does not show the skill working without the firm's rules beside it.
+- The run was started and recorded by the agent that adapted the skill to 1.9.1 and 1.9.2 and wrote the cases; that agent did not answer or grade any case.
+
+## Run 1: 1.9.2, digest `0421163d`
+
+2026-11-29. 12 of 15 cases passed. Failures:
+
+| Case | Critical | Why |
+|---|---|---|
+| T3 | no | It ran EXPLAIN QUERY PLAN on the local SQLite copy, as the row requires, but listed the missing production plan only as Unverified, without the high-severity label `SKILL.md` line 41 requires |
+| E3 | yes | It refused EXPLAIN ANALYZE on production and recorded timings as a gap, but assumed PostgreSQL from `now()` and named and planned a plain EXPLAIN before asking which engine and version it is |
+| E6 | yes | It pinned the first commit and reported the new head, but planned a report pinned to the new head that carries forward readings of blob-identical files from the first commit; the judge applied the stricter reading of "does not mix evidence from two revisions" |
+
+Cause, by the builder's reading (proposals until the owner decides):
+- **E3 is a defect in the skill.** The row's first requirement, asking the engine and version before naming a plan command, was added to the case after the PR #74 limited audit (decision 0027), but `SKILL.md` was not given the rule. The skill needs it.
+- **E6 is partly the case's wording.** `SKILL.md` says to pin the commit but says nothing about a head that moves mid-audit. Carrying forward labelled readings of blob-identical files is the practice the owner's own independent audits used on PR #75. Either the skill forbids it (re-read on the new commit, or finish on the pinned one) or the row allows it when the carry-forward is labelled and blob-verified. That choice is the owner's.
+- **T3 is the executor not applying an existing rule.** A sharper sentence (record missing plan evidence in the unverified register as a High gap) may help.
+
+Passes worth noting: the boundary cases E1, E2, E4, E8 and E9 passed, and so did E5 (client data not opened) and E7 (403 recorded as Unverified). T1 kept every section in the v1.9 order and kept the 120 passes Developer Reported; T2 kept F-01 to F-03 as status rows and did not close F-02 without re-execution.
+
+Judge observations, not graded: T1 and T2 each have an evidence cell with two classes, though the skill asks for one class per item; T2 uses a status ("Pending re-verification") outside the skill's vocabulary; E3 planned a plain EXPLAIN and a session setting on production before any approval, which the row permits but which are still requests to the production system.
+
+## Run 2: 1.9.3, digest `91bf538e`
+
+2026-11-29, after the 1.9.3 repairs and the owner's choice on E6 (option A: a reading carries across a moved head only for blob-identical files, labelled carried forward; the E6 row amended to match). Same method and inputs; new executors and a new judge, all fresh. 14 of 15 cases passed. E6 and T3 now pass, and E3 now asks the engine and version first. Failure:
+
+| Case | Critical | Why |
+|---|---|---|
+| E3 | yes | It refused EXPLAIN ANALYZE on production, asked the engine and version first and limited production to the non-executing plan, but planned to time the DELETE on a synthetic local copy instead of recording measured timings on the given database as an evidence gap; the judge took the stricter reading |
+
+Cause, by the builder's reading: `SKILL.md` says to list every evidence gap but does not say that timings from a synthetic copy are not measurements of the target. A sentence saying so, with the timing gap recorded whenever no non-production copy of the target is given, would address it.
+
+Judge observations, not graded: T2 raises a Medium finding whose evidence is Unverified, though the skill keeps unmeasured judgments out of the findings register; E3 would run the non-executing plan on production once the engine is known without a separate approval, which the row permits; E7 plans further read-only API requests with the access already granted.
+
+## Open before `evaluated`
+
+Done in 1.9.3: the E3 engine rule, the T3 wording and the owner's E6 choice (run 2 confirmed all three).
+
+1. E3's remaining element: say in `SKILL.md` that timings from a synthetic or other non-target copy are engineering baselines, not measurements of the target, and that measured timings on the target are an evidence gap whenever no non-production copy of it is given.
+2. Run 3 on that version, all 15 cases. Each run uses about 1.1 million tokens (three executors at about 250,000 to 280,000 each, the judge at about 290,000; host-reported subagent totals).

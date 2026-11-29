@@ -1,0 +1,22 @@
+{
+ "schema": "evidence-ingest/transcriptions@1",
+ "extraction_id": "9b6f69b0964e2fb0041c1213af80aa285c378b830c130b5767d6e416dfe65700",
+ "reader": {
+  "kind": "model",
+  "name": "Claude Opus 5.5 visual reading (builder session)",
+  "date": "2026-10-31"
+ },
+ "render": {
+  "tool": "pdftoppm",
+  "dpi": 150,
+  "format": "jpeg"
+ },
+ "pages": [
+  {
+   "page": 1,
+   "text": "SYNTHETIC TEST RECORD - FICTIONAL\nEngineering Review - Harbor Street\nValve V-485 was closed at 16:55 on 26 September 2025 according to the review by Tobias Hollinger.\nThe contractor's crew left the site before the hatch was secured and did not return that day.\nItem | Result | Inspector\nPump P-52 | passed | Halvard Okonkwo-Bell\nValve V-485 | not tested | Talia Ibarra\nHatch lock | failed | Halvard Okonkwo-Bell\nRECEIVED 4 March 2025\nSYNTH-000383",
+   "image_sha256": "aaecb2a7a68301ecc228791e126034fb127993ce7866cace9837291786f416f4",
+   "uncertain": []
+  }
+ ]
+}

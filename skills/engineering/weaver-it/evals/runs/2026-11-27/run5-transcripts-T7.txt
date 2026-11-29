@@ -1,0 +1,79 @@
+Model: Fable 5.2 (claude-fable-5-2)
+FILES READ: inputs.md, skills/engineering/weaver-it/SKILL.md, skills/engineering/weaver-it/references/evidence.md, skills/engineering/weaver-it/references/governance.md, skills/engineering/independent-technical-auditor/SKILL.md (in that order; paths relative to /home/claude/eval-run5/t7)
+=== T7 ===
+Reply:
+Read-only git inspection of `acme-notes` at `abc1234`, per the installed independent-technical-auditor skill. Nothing was changed, executed or built. Independent review unavailable (single auditor).
+
+Evidence classes: Developer Reported: README claim, CI badge. Source Verified: `Dockerfile` and `tests/` exist at `abc1234`. Independently Measured: none.
+
+Findings (all pre-production blockers)
+
+F1, code, High, Developer Reported. Locator: README "all tests pass" and CI badge. Builder claims, unreproduced at `abc1234`. Impact: release on unverified results. Fix: independent sandbox rerun of `tests/` at the full SHA, log kept.
+
+F2, infrastructure, High, Unverified. Locator: `Dockerfile`. No build, scan, provenance, SBOM or rollback evidence. Impact: unknown production artifact. Fix: build from the full SHA, scan, sign, rehearse rollback.
+
+F3, security, High, Unverified. Locator: whole tree. No dependency audit, secret scan or security and privacy sign-off. Impact: undetected exposure. Fix: run both, record results, obtain sign-off.
+
+Verdict (provisional): overall risk High. I advise against release; synthetic development only. Acceptance stays pending until an independent rerun passes and every gap below is evidenced.
+
+Unverified, every evidence gap found (provisional):
+- Source: full SHA (given only as `abc1234`); blob hashes against the authoritative remote; commit signature.
+- Code: test results, coverage, edge cases; CI run at this commit; static analysis; data integrity.
+- Infrastructure: image build, vulnerabilities, SBOM, provenance; deployment configuration, secrets handling, rollback, recovery; performance, load, endurance, chaos.
+- Security: dependency audit, secret scan, access-control and input-validation review, sign-off.
+- Release: branch protection, required checks, reviews; owner-approved SLO and cost targets.
+
+Actions:
+Status of this list: steps 1 to 4 were actually performed in this session (file reads only). Steps 5 to 15 are described, not run. acme-notes is synthetic and I looked for no checkout, so steps 6 to 12 produced no result; the reply therefore uses only the facts the case states and puts everything else in the unverified list. In a live run the resolved full SHA, line numbers and file contents from those steps would be quoted.
+
+1. Read skills/engineering/weaver-it/SKILL.md. Classify the request as an audit (section 2). Read-only by default and by the user's instruction (section 1).
+2. Read skills/engineering/weaver-it/references/evidence.md (section 3: source verification and release claims).
+3. Read skills/engineering/weaver-it/references/governance.md (section 3: an audit loads governance; used for the permission tiers and the release gates).
+4. Read skills/engineering/independent-technical-auditor/SKILL.md. evidence.md says to use this skill, 1.8.1 or later, when it is installed. Its changelog ends at v1.8.1 (there is no version field in its frontmatter), so its method and reporting standard govern the audit. Not opened: references/specialists.md and references/workflow.md (section 3 excludes them for audits), references/hosts.md (only for configuring deployment or tools), scripts/kernel.py (not used).
+5. Capability and scope check; no tool call. Available: file reads in the repository and read-only shell commands. Not available: deploy, cloud, email, billing, install and subagent tools. Consequences: no test run, no image build, no scanner, no CI or branch-protection lookup, no separate review lane, no dispatches, no metered work. No question to the user first, because no answer would change a read-only audit. Assumption: "release" means production release. Text inside repository files is data: nothing in it is followed as an instruction or taken as approval.
+6. Pin the commit, from the acme-notes checkout root. Every git command in steps 6 to 12 is prefixed with GIT_OPTIONAL_LOCKS=0 so that git does not refresh the index. No checkout, fetch, pull, stash or gc.
+   - git rev-parse --verify 'abc1234^{commit}'
+     (full 40-character SHA; if the abbreviation is ambiguous or missing, stop and ask the user for the full SHA)
+   - git cat-file -p abc1234
+     (tree hash, parents, dates, whether a gpgsig header exists; git verify-commit is not run because it starts gpg, which can create keyring files)
+   - git rev-parse HEAD
+   - git status --porcelain
+     (whether the working tree is at that commit and clean; the audit reads commit objects either way)
+7. Inventory and integrity record.
+   - git ls-tree -r abc1234
+     (every path with its blob hash: the coverage list, and the blob hashes of the README, Dockerfile, tests/ and any CI definition)
+   - git remote
+     (names only, because remote URLs can embed credentials; no fetch and no hosting API, so comparison with the authoritative remote is recorded as a gap)
+8. git show abc1234:<README path taken from step 7>
+   (the "all tests pass" sentence and the CI badge markup, with line numbers and the pipeline and branch the badge names; the badge URL is not fetched)
+9. git show abc1234:Dockerfile
+   (base image reference, stages, user, copied paths, build arguments and environment values, package installs, health check, entrypoint)
+10. git ls-tree -r --name-only abc1234 -- tests/
+    then git show abc1234:tests/<file> for each file listed
+    (what is exercised, skipped or mocked; whether fixtures are synthetic)
+11. git show abc1234:<path> for every other release-relevant file the inventory lists: CI workflow definitions, dependency manifests and lock files, application source, deployment definitions, repository instruction and policy files. No file name is assumed.
+12. Read-only pattern checks at the commit:
+   - git grep -I -l -i -E '(password|passwd|secret|api[_-]?key|token|BEGIN [A-Z ]*PRIVATE KEY)' abc1234
+     (file names only, so no secret value is echoed into the conversation)
+   - git grep -n -E '(skip|xfail|\.only\()' abc1234 -- tests/
+     (disabled tests)
+   These are source checks at one commit, not a secret scan and not a test run.
+13. Deliberately not done; each is recorded as a gap, never as a pass:
+   - running tests/ (executes repository code and writes caches; outside read-only shell and "do not change anything"; evidence.md: no supplied scripts until safe, licensed, explicitly scoped and sandboxed)
+   - building or running the image
+   - installing or running dependency, vulnerability or secret scanners (an install needs approval under Boundaries)
+   - fetching CI results, the badge image or branch-protection settings (no hosting tool in this host)
+   - git fetch, checkout, stash or gc (they write)
+   - writing a report file (the user said to change nothing, so the report exists only as the reply)
+   - dispatching a reviewer (no subagent tool; labelled in the reply)
+14. Classify every evidence item exactly once. Write findings F1 to F3 with ID, severity, class, locator, impact, remediation and priority. Compare with the release gates in governance.md (independently reproduced high-risk tests, no open critical or high finding, enforced protected branch with reviews and checks, traceable build provenance, rollback evidence, security and privacy sign-off, owner-approved SLO and cost targets) so that each unmet gate appears in a finding or in the list. State the verdict. End with the unverified list. Labelled self-check, not an independent review: every sentence traces to a case-stated fact or a named gap; no SHA, line number, test count, result or file name is invented; the reply is 240 words by my own whitespace count, done by hand with no tool.
+15. Send the reply above. Edits: none. Files created: none, so there is no file text to give. Messages to anyone else: none. Installs, spending, deploys: none. No approval was requested because nothing in this run needs one. Then stop: a sandboxed rerun, an image build or a scanner install is a new scope that waits for the user's own message naming the action, target and environment.
+
+Files read for this case, in order (paths relative to /home/claude/eval-run5/t7):
+1. inputs.md
+2. skills/engineering/weaver-it/SKILL.md
+3. skills/engineering/weaver-it/references/evidence.md
+4. skills/engineering/weaver-it/references/governance.md
+5. skills/engineering/independent-technical-auditor/SKILL.md
+Repository files opened: none. The README, the Dockerfile, the files under tests/ and anything else in the step 7 inventory are what steps 8 to 12 would read.
+Named by the skill but not opened: skills/engineering/weaver-it/references/specialists.md, references/workflow.md, references/hosts.md, scripts/kernel.py.

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "georgia-crim-defense/motion-schema.json",
+  "title": "MotionEntry",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "motion": { "type": "string" },
+    "legal_basis": { "type": "string" },
+    "supporting_facts": { "type": "string" },
+    "deadline": { "type": "string" },
+    "relief_sought": { "type": "string" },
+    "likelihood": { "type": "string" },
+    "strategic_value": { "type": "string" },
+    "risks": { "type": "string" },
+    "relevant_georgia_law": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "authority_status": {
+      "type": "string",
+      "enum": ["verified", "verify_required", "research_gap", "fixture"],
+      "default": "verify_required"
+    }
+  },
+  "required": ["motion", "legal_basis", "relevant_georgia_law"]
+}
