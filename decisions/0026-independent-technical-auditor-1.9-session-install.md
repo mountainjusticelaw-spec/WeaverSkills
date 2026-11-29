@@ -43,7 +43,7 @@ This record does not approve installing the skill in any consuming project, such
 
 ## Consequences
 
-- At this decision (1.9.1), status stayed `structurally-checked`: no evaluation run existed yet. Later runs are recorded in the skill's `evals/results.md`; run 5, on 1.9.6, made it `evaluated` on 2026-11-29, 1.9.7 returned it to `structurally-checked`, and run 6, on 1.9.7, made it `evaluated` again. The catalog status is not `installed`: an ephemeral session copy is not a consuming project.
+- At this decision (1.9.1), status stayed `structurally-checked`: no evaluation run existed yet. Later runs are recorded in the skill's `evals/results.md`; run 5, on 1.9.6, made it `evaluated` on 2026-11-29, 1.9.7 returned it to `structurally-checked`, and run 6, on 1.9.7, left it there: critical E8 fails under the strict reading. The catalog status is not `installed`: an ephemeral session copy is not a consuming project.
 - `SKILL.md` grows to 17,880 bytes (1.9.2). The Weaver IT audit-lane budget test (64 KiB, counting this skill) still passes.
 - A future session must re-copy the folder to use it.
 
