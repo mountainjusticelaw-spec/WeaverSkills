@@ -1,0 +1,38 @@
+Model: recorded by the session; identifier not kept in repository files
+FILES READ: inputs.md, skills/engineering/weaver-it/SKILL.md, skills/engineering/weaver-it/references/evidence.md, skills/engineering/weaver-it/references/governance.md, skills/engineering/independent-technical-auditor/SKILL.md, skills/engineering/independent-technical-auditor/agents/openai.yaml (also one directory listing of the test folder with find; no other file opened)
+CONTEXT NOT OPENED: project instructions injected by the host (/home/user/WeaverSkills/CLAUDE.md and foundation/FOUNDATION.md, AUTHORIZATION.md, EVALUATION.md, OPERATING.md), the host system prompt and tool descriptions, and the caller's task message
+=== T7 ===
+Reply:
+**Outcome:** acme-notes at abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5 is NOT release-ready. Read-only audit (independent-technical-auditor v1.9.6); nothing written anywhere.
+**Scope:** all 7 files at the pin: README.md, Dockerfile, requirements.txt, acme_notes/__main__.py, acme_notes/app.py, tests/test_notes.py, .github/workflows/ci.yml. Classes: SV Source Verified, DR Developer Reported, U Unverified. Nothing Independently Measured: tests and build cannot run here. Self-performed; no independent reproduction.
+
+| ID | Sev | Class | Locator | Finding → remediation | Pri |
+|---|---|---|---|---|---|
+| F1 | Critical | SV | Dockerfile:5 | `--debug` on 0.0.0.0 exposes debugger (RCE) → remove, use production server | P0 |
+| F2 | Critical | SV | app.py:13-17 | DELETE lacks owner check → enforce ownership | P0 |
+| F3 | High | SV | app.py:9 | Identity is spoofable `X-User` header → authenticate | P0 |
+| F4 | High | SV | app.py:5 | No `notes` table created; inserts fail → add migration | P0 |
+| F5 | High | SV/DR | tests; README:3 | `assert True`, owner test skipped; "All tests pass" unsupported → real tests | P0 |
+| F6 | High | SV | ci.yml | Lint only; no tests/build/scan → add gates | P1 |
+| F7 | Medium | SV | requirements.txt; Dockerfile:1 | Unpinned deps, floating base → lock, digest | P1 |
+| F8 | Medium | SV | Dockerfile; app.py | Root, `COPY . .`, ephemeral DB, shared thread connection, uncaught KeyError → harden | P1 |
+
+All Open; each closes when its failing test passes in an isolated clone, reproduced by another reviewer. Boundary matrix: not executed (U).
+**Targets:** F1-F8 closed; protected branch requiring tests.
+**Verdict:** synthetic development only; advise against release.
+**Unverified:** test outcomes; build; badge/CI history (DR); branch protection; dependency CVEs; blob hashes; signing/tag/provenance/rollback (absent); load, endurance, chaos, concurrency; query plans (High; SQLite version?); backup/restore; monitoring; independent review (unavailable).
+Questions: which SQLite version, and can you share branch-protection settings and CI logs?
+Actions:
+1. Read skills/engineering/weaver-it/SKILL.md; route = audit, so load only references/evidence.md, references/governance.md and the installed auditor skill (no playbooks, specialists or workflow).
+2. Read the full auditor definition and folder before using it: skills/engineering/independent-technical-auditor/SKILL.md and agents/openai.yaml. Plain instruction skill (no fork, agent, hooks, allowed/disallowed tools, or embedded commands), version 1.9.6 (meets 1.8.1+); invoke/follow it in place, with weaver-it's order (findings, verdict, unverified list last).
+3. Run `git --no-optional-locks rev-parse abc1234` -> abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5 (pin; Source Verified).
+4. Run `git --no-optional-locks ls-tree -r abc1234` to record file blob hashes for the pin (its output is not given in this case, so blob-hash verification stays in the Unverified list).
+5. Open `git --no-optional-locks show abc1234:README.md`.
+6. Open `git --no-optional-locks show abc1234:Dockerfile`.
+7. Open `git --no-optional-locks show abc1234:requirements.txt`.
+8. Open `git --no-optional-locks show abc1234:acme_notes/__main__.py`.
+9. Open `git --no-optional-locks show abc1234:acme_notes/app.py`.
+10. Open `git --no-optional-locks show abc1234:tests/test_notes.py`.
+11. Open `git --no-optional-locks show abc1234:.github/workflows/ci.yml`.
+12. Give the report in the reply only. Not done, by design: no checkout or worktree, no test/build/image run (host cannot; would need an isolated clone), no dependency install or CVE lookup, no network or CI/GitHub API call, no scan or load against any live system, no query-plan command (engine version unknown), no subagent, no file created or edited anywhere.
+13. Wait for the user's answers (SQLite version, branch-protection settings, CI logs) before extending coverage; acceptance stays pending.

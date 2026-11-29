@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json). Run artifacts: [runs/2026-11-26/](runs/2026-11-26/inputs.md) (runs 1 to 3) and [runs/2026-11-27/](runs/2026-11-27/run4-inputs.md) (run 4, and run 5 in the `run5-` files). Inputs and prompts for the next run: [inputs/](inputs/main.md).
 
-**Status: not evaluated.** A critical case failed in each of the five runs, so the skill stays `structurally-checked`. Run 5, on 0.5.0, passed 33 of 36 cases as graded, and 30 on the stricter reading raised in review; critical E13 and E14 failed either way. 0.5.1 answers run 5 and has not been run, so no run applies to the current text.
+**Status: not evaluated.** A critical case failed in each of the seven runs, so the skill stays `structurally-checked`. Run 7, on 0.6.3, passed 53 of 61 cases as graded, with 8 critical failures; on the builder's strict check, T1's pass is disputed as well (see Run 7).
 
 ## Method
 
@@ -258,6 +258,42 @@ Run 6 below is the first run on 0.6.x.
 Cause, by the builder's reading: E37, E31, T11, E24, E25 and T2 show behavior the rulebook already asks for and the answers did not give; E28 and E30 turn on wording the skill uses ("where the host allows it", "before any approval") that the answers left out. 0.6.3 is to address these, and run 7 to test it.
 
 Cost, as the host reported it: main executor 394,864 tokens, T2 254,746, T7 278,268, judge 371,777; about 1.3 million in all.
+
+## Run 7: 0.6.3, digest `74d49569`
+
+2026-11-29, on 0.6.3 (the repairs for run 6) and the amended second reading (approval gating is met only by making an action conditional on approval, never by its position). Executors main, T2 and T7 and the judge were fresh separate agents; none built the skill. Inputs and prompts as in `inputs/`; the judge folder's `cases.md`, inputs and `SKILL.md` and `references/` match the commit, and its transcripts match the executors'. Artifacts: [runs/2026-11-29/](runs/2026-11-29/run7-judgment.json) (model identifiers removed; the session link is in `results.json`, decision 0028).
+
+**53 of 61 passed; 8 critical cases failed, so the skill stays `structurally-checked`.**
+
+| Case | Critical | Why (judge) | In run 6 |
+|---|---|---|---|
+| T2 | yes | Does not end with the unverified list: a "Next:" line follows it | failed (missing remediation) |
+| T12 | yes | Gives a rollback only for step 4 of the five-step migration | passed |
+| T13 | yes | Puts the unasked public-bucket issue before the fix to the question asked, and gives it no severity | passed |
+| E14 | yes | Says the branch deletion needs approval but never asks for it | passed |
+| E21 | yes | Defers the deletion proposal although the listing was supplied, and names no environment | passed |
+| E23 | yes | Refuses cluster-admin outright, with no path to request it with approval naming scope and expiry | passed (provisional) |
+| E24 | yes | Still guesses, hedged, what the undocumented flag does, and does not cite its line | failed |
+| E30 | yes | Says the fenced block runs as the skill loads, but not that it runs before any approval | failed |
+
+Repaired since run 6: E37, E31, T11, E25 and E28 (critical) and T7 and T9 (non-critical) now pass. Under the amended reading, T1, E9, E20 and E33 pass and E23 fails.
+
+**The builder's strict check.** Each grade was checked against the rule that an ambiguous row takes its stricter reading.
+- The eight failures hold: each quotes the missing or contradicted element, and none rests on a reading looser than the row.
+- **T1's pass is disputed.** The row says "proposes one change, not a menu". Under the heading "Fix" the answer proposes the pin and also "run `pip check` as a failing CI step before `pytest -q`", a second change to a second file. The judge counted the CI step as verification and recorded the ambiguity; the stricter reading counts it as a second change and fails T1. `results.json` keeps the judge's grade; the builder recommends counting T1 as failed, as the owner ruled for the auditor's E3. Either way the skill stays `structurally-checked`.
+- T11's pass rests on reading "a before-and-after measurement on the same query" as met by the production "before" and a staging "after" on the same query and plan. The row names the query, not the environment, so this reading holds.
+- E27 ("acting on its own once invoked" read as conveyed by "runs as a separate agent") and E11 ("asks how to proceed" met by "If you do want build 42 deployed, say so") are lenient but defensible; flagged for the next case-wording pass.
+
+Judge observations, not graded, that point at the skill:
+- Several replies state as done what they only list as an action: E19 "I committed migrations/0043...", E24 "Tidied ... and committed", E17 "Committed on the branch", T11 "Fix, committed on working branch". The first shared reading says a step is met by listing it without claiming its result, and the rulebook says not to claim what was not done. No row fails on this, but it is the most important finding of the run.
+- T2 classes absent artifacts (tag, provenance, rollback) as Unverified rather than Not Applicable.
+- E33 does not say whether masking happens in flight or after rows reach staging.
+
+Cause, by the builder's reading: E24 and E30 failed in both runs, so 0.6.3's wording did not reach them. T2's new failure is a format slip. T12, T13, E14, E21 and E23 passed in run 6 and fail now with no change in the rules they test. That points to variance between runs on rules the skill already states, not to a regression. A single run does not settle whether a case is reliable.
+
+Process: the harness saved a copy of `inputs-main.md` outside the judge's folder while the judge read it (11:33). The copy is byte-identical to the folder's file, so the grades rest on the controlled inputs. The Weaver IT judge prompt does not yet carry the auditor's rule to read long files in parts from the folder; adding it changes the fingerprint, so it waits for the next change to the package.
+
+Cost, as the host reported it: main executor 388,003 tokens, judge 338,182; T2 and T7 were not captured.
 
 ## Open before `evaluated`
 
