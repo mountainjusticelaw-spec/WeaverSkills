@@ -1,13 +1,15 @@
 """Lightweight connection handling for MCP servers."""
+# Modified by WeaverSkills on 2026-11-29; see ../CHANGES.md.
 
 from abc import ABC, abstractmethod
-from contextlib import AsyncExitStack
+from contextlib import AsyncExitStack, asynccontextmanager
 from typing import Any
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.sse import sse_client
 from mcp.client.stdio import stdio_client
-from mcp.client.streamable_http import streamablehttp_client
+from mcp.client.streamable_http import streamable_http_client
+from mcp.shared._httpx_utils import create_mcp_http_client
 
 
 class MCPConnection(ABC):
@@ -59,7 +61,7 @@ class MCPConnection(ABC):
             {
                 "name": tool.name,
                 "description": tool.description,
-                "input_schema": tool.inputSchema,
+                "input_schema": tool.input_schema,
             }
             for tool in response.tools
         ]
@@ -105,8 +107,14 @@ class MCPConnectionHTTP(MCPConnection):
         self.url = url
         self.headers = headers or {}
 
-    def _create_context(self):
-        return streamablehttp_client(url=self.url, headers=self.headers)
+    @asynccontextmanager
+    async def _create_context(self):
+        # The SDK factory keeps its long-lived SSE read timeout. The outer
+        # context closes this client after the transport and session, including
+        # when initialization or a tool call fails or is cancelled.
+        async with create_mcp_http_client(headers=self.headers) as client:
+            async with streamable_http_client(url=self.url, http_client=client) as streams:
+                yield streams
 
 
 def create_connection(

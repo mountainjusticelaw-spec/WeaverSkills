@@ -78,7 +78,11 @@
       },
       "scripts/requirements.txt": {
         "status": "modified",
-        "sha256": "023ac25a5538bff4d0f03da87320d47fa3294ca24bd9e9f70ae6de4d50e88be0"
+        "sha256": "1124ce04aeee75b606de64b325f0cff31d8526ccfefcc83f5aa73857cc480185"
+      },
+      "scripts/connections.py": {
+        "status": "modified",
+        "sha256": "c25bca25f24bc9cab1d6916688d52d8fd8197b5eff0131fe085772dc6ee2c320"
       }
     }
   }

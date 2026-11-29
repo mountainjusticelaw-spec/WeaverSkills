@@ -15,7 +15,10 @@ Required for status `adapted`. One entry per change from the upstream revision n
 | 6 | `reference/evaluation.md` | Added the Apache modification notice and a "Before running the harness" boundary note at the start of Setup (the executable steps). | Same brief: executable reference steps must carry the boundary. | 2026-10-31 | Claude (lead), targeted repairs |
 | 7 | `scripts/requirements.txt` | Raised the `mcp` floor from `>=1.1.0` to `>=2.3.0` (Dependabot, PR #38, merged by the owner) and added the Apache modification notice. | Dependency update merged into `main` without a provenance record; recorded so the package validates. | 2026-11-29 | Claude (lead), record repair |
 
-No other file differs from upstream. `reference/*`, `LICENSE.txt` and every script but `scripts/requirements.txt` are byte-identical to the pinned revision.
+| 8 | `scripts/requirements.txt` | Raise the Anthropic minimum to `2.14.0` and record the resulting local file digest. | The dependency PR must update the adaptation record for its own requirement bytes. | 2026-11-29 | Codex |
+| 9 | `scripts/connections.py` | Add the modification notice; migrate Streamable HTTP to the MCP 2.x factory with an owned HTTP client and SDK default timeouts; read tool schemas through `input_schema`. | MCP 2.3.0 removes the old factory/headers argument and exposes typed tool fields in snake case. Preserve headers and cleanup on success, initialization failure and cancellation. | 2026-11-29 | Codex |
+
+No other file differs from upstream. `reference/*`, `LICENSE.txt` and every script but `scripts/requirements.txt` and `scripts/connections.py` are byte-identical to the pinned revision.
 
 ## Upstream changes since adaptation
 
