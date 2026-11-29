@@ -274,16 +274,17 @@ code_path=src/rate-limiter.js
 doc_path=docs/rate-limiter.md
 code=$(git log -1 --format=%H -- "$code_path")
 doc=$(git log -1 --format=%H -- "$doc_path")
-if [ -z "$code" ] || [ -z "$doc" ]; then echo "can't tell: no commit touches one of the paths (check spelling, renames, untracked files)"
+if [ ! -e "$code_path" ] || [ ! -e "$doc_path" ] || [ -z "$code" ] || [ -z "$doc" ]; then echo "can't tell: a path is missing or has no commits (check spelling, renames, untracked files)"
 elif [ "$code" = "$doc" ]; then echo "no drift signal: changed in the same commit"
 elif git merge-base --is-ancestor "$doc" "$code"; then echo "review: code changed after the doc"
+elif git show -M --format= --name-status "$doc" | grep -q "^R100.*[[:space:]]$doc_path\$"; then echo "can't tell: the doc's last commit only renamed it"
 elif git merge-base --is-ancestor "$code" "$doc"; then echo "no drift signal: doc changed after the code"
 else echo "can't tell"; fi
 ```
 
-<!-- WeaverSkills adaptation (2026-11-29; see CHANGES.md): empty-history guard, quoted paths, and verdict wording. -->
+<!-- WeaverSkills adaptation (2026-11-29; see CHANGES.md): missing-path and empty-history guard, pure-rename check, quoted paths, and verdict wording. -->
 
-The check orders commits; it does not read the text. "Review" means read the doc against the code changes since the doc's commit (`git diff "$doc" "$code" -- "$code_path"`); many code changes leave a doc accurate. "No drift signal" is not proof the doc is accurate either. Unordered history (divergent branches, a rebase, a shallow clone), a path with no commits (a typo, an untracked file, a file renamed without `--follow`), and uncommitted edits (`git status -- "$code_path" "$doc_path"`) all mean "can't tell". Say that; never report it as current.
+The check orders commits; it does not read the text. "Review" means read the doc against the code changes since the doc's commit (`git diff "$doc" "$code" -- "$code_path"`); many code changes leave a doc accurate. "No drift signal" is not proof the doc is accurate either: any commit that touches the doc counts, including a reformat or a rename combined with small edits, so look at what that commit changed (`git show --stat "$doc"`). Unordered history (divergent branches, a rebase, a shallow clone), a missing path or one with no commits (a typo, an untracked file, the old name of a renamed file), a doc whose last commit only renamed it, and uncommitted edits (`git status -- "$code_path" "$doc_path"`) all mean "can't tell". Say that; never report it as current.
 
 When you correct a doc that has a change log, append a dated entry that says why it changed. Never rewrite or collapse earlier entries: git keeps the old text, but the log is the only record of the reasons.
 
