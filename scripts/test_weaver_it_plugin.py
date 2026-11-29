@@ -125,6 +125,7 @@ class Agents(unittest.TestCase):
         # Skill hooks register on invocation and stay active for the session (Claude Code docs; PR 74 review).
         self.assertIn("declares `context: fork`, `hooks` or `allowed-tools`", body)
         self.assertIn("contains `` !` `` command lines", body)
+        self.assertIn("command lines or ```` ```! ```` blocks, or whose purpose", body)
 
     def test_rulebook_paths_resolve_inside_the_plugin(self):
         for agent in AGENTS:

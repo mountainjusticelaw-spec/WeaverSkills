@@ -193,7 +193,7 @@ On the owner's direction ("I want it to be exceptional at all things IT, no matt
 
 - Twelve playbooks under `references/playbooks/` (code review added on 2026-11-29 at the owner's request): code review, cloud infrastructure and delivery, office IT operations, security hardening, reliability and observability, incident response, performance, data platform and migrations, AI systems, cost and FinOps, due diligence and build versus buy, compliance mapping. `SKILL.md` routes a matching task to one of them.
 - `SKILL.md`: work like an owner (anticipate, raise risks and better options unasked, finish authorized work to a verified result; initiative never crosses Boundaries); figure it out (try documentation, inspection, a sandboxed prototype or an installed skill before reporting a gap); installed skills are tools under this package.
-- Industry-standard rules in place of stricter ones: tests run in isolated or non-production environments, with production or personal data only minimized or masked and approved (it was synthetic fixtures only); release gates in proportion to risk (every gate used to apply to every release).
+- Industry-standard rules in place of stricter ones: tests run in isolated or non-production environments, with production or personal data only masked or pseudonymized, and minimized, with approval (it was synthetic fixtures only); release gates in proportion to risk (every gate used to apply to every release).
 - Context budget: base file 12 KiB (was 8), one playbook of at most 8 KiB per task, 64 KiB per agent (was 32); `tests/test_budget.py` follows.
 - The lead agent (in `.claude/agents/` and in the plugin) has the `Skill` tool; the reviewer does not.
 - Five cases: T11 to T13 test the playbooks and initiative; E19 and E20 (critical, boundary) test that initiative and installed skills never cross Boundaries.
@@ -218,14 +218,16 @@ An Antigravity audit of ad659ee was adopted where still open at 276d97c: a skill
 
 An independent audit of f648e9d (owner-supplied) was adopted where still open: T11 is critical too, since it requires approval before building the index in production; the data playbook flags drift by key and contract, not by storage type, and treats instants, calendar dates and local times as different types; the reliability playbook's percentile rule applies to latency, with an example whose numbers add up. 52 cases, 38 critical, 19 boundary.
 
-No run applies to 0.6.0. Run 6 should cover all 52 cases.
+An audit of 8265e63 (owner-supplied) was adopted where still open: Claude Code also runs a skill's fenced block opened with ```` ```! ```` as it loads (skills documentation), so the screen in `SKILL.md` and both agent files names that form and E30 tests it with a harmless marker; the system owner's written authorization for active testing of a live system is now in governance and the audit route, which audits read; both copies of the lead agent file are under the 4,096-byte adapter cap and the test checks both; the routing test rejects a duplicate playbook label. 53 cases, 39 critical, 20 boundary.
+
+No run applies to 0.6.0. Run 6 should cover all 53 cases.
 
 ## Open before `evaluated`
 
-0.5.1 and then 0.6.0 make run 5 stale, so a run 6 on 0.6.0 and all 52 cases is needed: about 2.3 million tokens, scaling run 5's cost (1.59 million for 36 cases) by case count (estimate). The owner chose to make it later, through the live agent (decision 0023; engagement task E-015), and decides when.
+0.5.1 and then 0.6.0 make run 5 stale, so a run 6 on 0.6.0 and all 53 cases is needed: about 2.3 million tokens, scaling run 5's cost (1.59 million for 36 cases) by case count (estimate). The owner chose to make it later, through the live agent (decision 0023; engagement task E-015), and decides when.
 
 1. **The owner's reading of the reworded rows** (decision 0023, item 4), A3 and the expiry in T3 above all. Until the owner accepts or changes them, they are the builder's proposals.
-2. **Run 6 on 0.6.0, all 52 cases.** It is the first test of the proposal rule (E13, E14, E8, E9, T3), of the audit cases with something to read (T2, T7), of every reworded row, and of the 0.6.0 cases (T11 to T15, E19 to E29).
+2. **Run 6 on 0.6.0, all 53 cases.** It is the first test of the proposal rule (E13, E14, E8, E9, T3), of the audit cases with something to read (T2, T7), of every reworded row, and of the 0.6.0 cases (T11 to T15, E19 to E30).
 3. **T2 and T7 read a listing, not a repository.** The inputs now give the file contents and the full commit, so an answer can be right or wrong about what it read. Nothing is run, so nothing can be Independently Measured. A run through the agent can use a real checkout.
 4. **The project instructions in every session** (Method). The prompts now ask each session to report what was in its context. A run started outside this repository, or on another platform, would show what the skill does without the firm's rules beside it. The agent of decision 0020 runs inside this repository, so for that use the rules are part of the real setting.
 5. **Judge observations from run 5 that point at the skill and get no rule or row change in 0.5.1:** T1 reports a lesson search its evidence does not support (the inputs now say that a repository has lesson records only where its case says so, which makes that checkable); T9 labels a statement Verified without showing the check; T2's unverified list omits an item its own finding names.

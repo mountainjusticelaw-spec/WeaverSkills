@@ -30,6 +30,7 @@ class Playbooks(unittest.TestCase):
         domains = line.split(':', 1)[0].lstrip('- ')
         names = [d for d in re.split(r', | or ', domains) if d]
         self.assertEqual(len(names), len(PLAYBOOKS), names)
+        self.assertEqual(len(set(names)), len(names), names)
 
 
 class AskFirst(unittest.TestCase):
@@ -54,7 +55,7 @@ class AskFirst(unittest.TestCase):
         line = next(l for l in SKILL.splitlines() if l.startswith('- Before invoking an installed skill'))
         for item in ('read its full definition', 'Without approval that names the effect', 'registers hooks',
                      'runs as a separate agent', 'pre-approves tools', 'whose purpose is an action under Boundaries',
-                     'cannot read it first', 'plugin manifest'):
+                     'cannot read it first', 'plugin manifest', '```! ````'):
             self.assertIn(item, line)
 
 

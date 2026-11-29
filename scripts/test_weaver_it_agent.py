@@ -237,6 +237,10 @@ class RulesStayInTheFolder(unittest.TestCase):
             with self.subTest(agent=name):
                 size = (AGENTS_DIR / f"{name}.md").stat().st_size
                 self.assertLessEqual(size, MAX_ADAPTER_BYTES, f"{name}.md is {size} bytes")
+                # The plugin's copies are adapters too (PR 74 review): the same cap applies.
+                plugin_copy = REPO / "plugins" / "weaver-it" / "agents" / f"{name}.md"
+                size = plugin_copy.stat().st_size
+                self.assertLessEqual(size, MAX_ADAPTER_BYTES, f"plugin {name}.md is {size} bytes")
 
 
 class WhatTheHostGrants(unittest.TestCase):
@@ -290,6 +294,7 @@ class WhatTheHostGrants(unittest.TestCase):
         # Skill hooks register on invocation and stay active for the session (Claude Code docs; PR 74 review).
         self.assertIn("declares `context: fork`, `hooks` or `allowed-tools`", body)
         self.assertIn("contains `` !` `` command lines", body)
+        self.assertIn("command lines or ```` ```! ```` blocks, or whose purpose", body)
 
     def test_the_reviewer_has_no_file_editing_tools(self) -> None:
         front, _ = split(AGENTS_DIR / f"{REVIEWER}.md")
