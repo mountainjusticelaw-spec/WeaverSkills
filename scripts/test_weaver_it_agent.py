@@ -287,6 +287,8 @@ class WhatTheHostGrants(unittest.TestCase):
         # A skill can act as it is invoked (fork, embedded commands, allowed-tools): read first (PR 74 review).
         self.assertIn("read a skill's `SKILL.md` before invoking it", body)
         self.assertIn("do not invoke one that declares `context: fork`", body)
+        # Skill hooks register on invocation and stay active for the session (Claude Code docs; PR 74 review).
+        self.assertIn("declares `context: fork`, `hooks` or `allowed-tools`", body)
 
     def test_the_reviewer_has_no_file_editing_tools(self) -> None:
         front, _ = split(AGENTS_DIR / f"{REVIEWER}.md")

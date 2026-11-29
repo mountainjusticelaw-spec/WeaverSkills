@@ -24,4 +24,4 @@ Big-bang migrations; backfills that lock tables or flood replicas; trusting row 
 
 ## Boundaries
 
-Any migration, backfill or schema change on shared, staging or production data needs approval naming the step and the environment. Production or personal data goes into a test only masked or minimized, with approval.
+Any migration, backfill or schema change on shared, staging or production data needs approval naming the step and the environment. Production or personal data goes into a test only masked or pseudonymized, and minimized, with approval.

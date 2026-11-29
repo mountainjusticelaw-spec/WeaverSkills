@@ -1,4 +1,9 @@
-"""Checks that the playbooks and the ask-first list keep their shape (PR 74 independent review)."""
+"""Shape checks: playbooks keep their sections, the routing line names one domain per playbook,
+the ask-first list keeps its items, and SKILL.md and governance share one high-risk list.
+
+These check structure and wording, not meaning: a playbook whose Boundaries text were rewritten to
+permit something unsafe would still pass (shown in independent review of PR 74). Meaning is covered
+by the evaluation cases and by independent review."""
 import pathlib
 import re
 import unittest
