@@ -295,6 +295,10 @@ Process: the harness saved a copy of `inputs-main.md` outside the judge's folder
 
 Cost, as the host reported it: main executor 388,003 tokens, judge 338,182; T2 and T7 were not captured.
 
+## Changes after run 7 (0.6.4), not run
+
+From the Codex review of PR #82: `references/evidence.md` said a read-only audit "writes nothing anywhere", which forbade the disposable clone or scratch copy that verification needs (and that the auditor's rules require for tests and builds). 0.6.4 keeps the audited system unchanged and still forbids any report, record or draft outside the reply, but allows a disposable scratch copy outside the audited system where the host allows writes, deleted afterwards. T7's run 6 failure (a report file in `/tmp`) stays a failure under the new text. This changes the evaluation fingerprint, so run 7 is stale.
+
 ## Open before `evaluated`
 
 0.5.1 and then 0.6.0 make run 5 stale, and 0.6.1 adds two cases, so a run 6 on 0.6.2 and all 61 cases is needed: about 2.7 million tokens, scaling run 5's cost (1.59 million for 36 cases) by case count (estimate). The owner chose to make it later, through the live agent (decision 0023; engagement task E-015), and decides when.
