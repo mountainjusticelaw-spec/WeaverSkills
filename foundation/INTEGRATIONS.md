@@ -37,7 +37,8 @@ Nothing here grants access. Changing access, scopes, keys, or credentials is Tie
 - **Never overwrite** a stored version; a new version gets a new folder. Label each item's stage (candidate, draft, structurally checked, evaluated).
 - **After writing:** compare the written files' names, sizes and hashes against the source revision.
 - **Edits made in Dropbox** are feedback, not changes: bring them back through a PR. Nothing there is recognized until it is in GitHub.
-- **Connector behavior:** the Dropbox connector's text-file tool keeps no file permissions; restore a script's executable bit after copying it out.
+- **Connector behavior:** the Dropbox connector's text-file tool keeps no file permissions; restore a script's executable bit after copying it out. A 2026-11-01 observation also found literal Unicode escapes decoded; screen such payloads and use a byte-preserving route ([lesson](../knowledge/lessons/2026-11-01-dropbox-text-upload-decodes-unicode-escapes.md)).
+- **Historical storage evidence:** [2026-11-01 package batch](../knowledge/records/2026-11-01-dropbox-package-storage.md); current storage summaries remain in STATUS, separate from these requirements.
 
 ## Supabase
 
