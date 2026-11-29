@@ -8,8 +8,8 @@ way:
   * each adapter finds the checkout, points at the rulebook and copies none
     of its text;
   * what the host grants each agent is what the adapters say it grants
-    (neither can start or message other agents or invoke a host skill, the
-    reviewer has no file-editing tools, neither gets a connector or a tool
+    (neither can start or message other agents, only the lead can invoke a host
+    skill, the reviewer has no file-editing tools, neither gets a connector or a tool
     nobody reviewed, and no adapter widens its own permissions);
   * nothing else is committed under `.claude/`, so no session is switched to
     an agent and no skill is loaded for every session of this repository.
@@ -63,6 +63,7 @@ REVIEWED_TOOLS = {
     LEAD: {
         "Read", "Grep", "Glob", "Bash", "WebSearch", "WebFetch", "TodoWrite",
         "Edit", "Write", "NotebookEdit", "AskUserQuestion", "TaskCreate", "TaskGet", "TaskUpdate", "TaskList",
+        "Skill",  # decision 0025: the lead may use skills installed on the host, under the rulebook
     },
 }
 MAX_ADAPTER_BYTES = 4096  # the size the package allows one role entry (references/workflow.md)
@@ -119,7 +120,7 @@ def shingles(text: str, size: int = SHINGLE) -> set[tuple[str, ...]]:
 
 def rulebook_text() -> str:
     """Every instruction file of the package: SKILL.md and its references."""
-    files = [RULEBOOK / "SKILL.md", *sorted((RULEBOOK / "references").glob("*.md"))]
+    files = [RULEBOOK / "SKILL.md", *sorted((RULEBOOK / "references").rglob("*.md"))]
     return "\n".join(path.read_text(encoding="utf-8") for path in files)
 
 
@@ -217,9 +218,10 @@ class RulesStayInTheFolder(unittest.TestCase):
     def test_no_adapter_copies_rulebook_text(self) -> None:
         rules = shingles(rulebook_text())
         self.assertTrue(rules, "no text read from the rulebook")
-        for name in EXPECTED:
-            with self.subTest(agent=name):
-                _, body = split(AGENTS_DIR / f"{name}.md")
+        # The plugin's agent copies are adapters too (PR 74 audits: the check covered only .claude/agents).
+        for path in [AGENTS_DIR / f"{n}.md" for n in EXPECTED] + [REPO / "plugins" / "weaver-it" / "agents" / f"{n}.md" for n in EXPECTED]:
+            with self.subTest(agent=str(path.relative_to(REPO))):
+                _, body = split(path)
                 copied = sorted(" ".join(run) for run in shingles(body) & rules)
                 self.assertEqual(copied, [], "rule text belongs in the package folder, not in the adapter")
 
@@ -236,6 +238,10 @@ class RulesStayInTheFolder(unittest.TestCase):
             with self.subTest(agent=name):
                 size = (AGENTS_DIR / f"{name}.md").stat().st_size
                 self.assertLessEqual(size, MAX_ADAPTER_BYTES, f"{name}.md is {size} bytes")
+                # The plugin's copies are adapters too (PR 74 review): the same cap applies.
+                plugin_copy = REPO / "plugins" / "weaver-it" / "agents" / f"{name}.md"
+                size = plugin_copy.stat().st_size
+                self.assertLessEqual(size, MAX_ADAPTER_BYTES, f"plugin {name}.md is {size} bytes")
 
 
 class WhatTheHostGrants(unittest.TestCase):
@@ -270,15 +276,29 @@ class WhatTheHostGrants(unittest.TestCase):
                 front, _ = split(AGENTS_DIR / f"{name}.md")
                 self.assertEqual(sorted(tool_names(front) & REACHES_AGENTS), [])
 
-    def test_no_agent_can_invoke_host_skills(self) -> None:
-        # With the Skill tool an agent can invoke any project, user or plugin skill the host has;
-        # Claude Code's subagent documentation gives leaving Skill out of `tools` as the way to stop
-        # that. Such a skill is instructions from outside the rulebook folder, and one marked
-        # `context: fork` runs in a new agent. The adapters read a skill's files by path instead.
-        for name in EXPECTED:
-            with self.subTest(agent=name):
-                front, _ = split(AGENTS_DIR / f"{name}.md")
-                self.assertNotIn("Skill", tool_names(front))
+    def test_only_the_lead_can_invoke_host_skills_and_the_rulebook_wins(self) -> None:
+        # With the Skill tool an agent can invoke any project, user or plugin skill the host has:
+        # instructions from outside the rulebook, and one marked `context: fork` runs in a new
+        # agent. The owner gave the lead that reach (decision 0025) on condition that the rulebook
+        # still governs. The reviewer stays without it, so the review lane loads only the rulebook.
+        front, _ = split(AGENTS_DIR / f"{REVIEWER}.md")
+        self.assertNotIn("Skill", tool_names(front))
+        front, body = split(AGENTS_DIR / f"{LEAD}.md")
+        self.assertIn("Skill", tool_names(front))
+        self.assertIn("never override the rulebook's Boundaries or approvals", body)
+        self.assertIn("not an independent reviewer", body)
+        # A skill that runs in its own agent counts as a worker dispatch (Codex, PR 74).
+        self.assertIn("counted toward the run's dispatch limit", body)
+        # A skill can act as it is invoked (fork, embedded commands, allowed-tools): read first (PR 74 review).
+        self.assertIn("read a skill's `SKILL.md` before invoking it", body)
+        self.assertIn("do not invoke one that declares `context: fork`", body)
+        # Skill hooks register on invocation and stay active for the session (Claude Code docs; PR 74 review).
+        self.assertIn("declares `context: fork`, `agent`, `hooks`, `allowed-tools` or `disallowed-tools`", body)
+        self.assertIn("contains `` !` `` command lines", body)
+        # Parity with the rulebook's screen (PR 74 audits: the agent files listed a narrower screen).
+        self.assertIn("one you cannot read counts as acting on its own", body)
+        self.assertIn("the one that will actually run", body)
+        self.assertIn("command lines or ```` ```! ```` blocks, ships its own agents, MCP servers or plugin manifest", body)
 
     def test_the_reviewer_has_no_file_editing_tools(self) -> None:
         front, _ = split(AGENTS_DIR / f"{REVIEWER}.md")

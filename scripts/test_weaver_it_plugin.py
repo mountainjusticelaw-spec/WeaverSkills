@@ -12,7 +12,7 @@ import build_weaver_it_plugin as build  # noqa: E402
 
 AGENTS = ('weaver-it', 'weaver-it-reviewer')
 EDIT_TOOLS = {'Edit', 'Write', 'NotebookEdit'}
-NEVER = {'Agent', 'Task', 'Skill', 'SendMessage'}
+NEVER = {'Agent', 'Task', 'SendMessage'}
 IGNORED_IN_PLUGIN_AGENTS = {'permissionMode', 'hooks', 'mcpServers', 'initialPrompt'}
 ROOT_REF = re.compile(r'\$\{CLAUDE_PLUGIN_ROOT\}/([^\s`)]+)')
 MD_LINK = re.compile(r'\]\(([^)#\s]+)(?:#[^)]*)?\)')
@@ -112,6 +112,23 @@ class Agents(unittest.TestCase):
     def test_reviewer_cannot_edit(self):
         fields, _ = frontmatter(PLUGIN / 'agents' / 'weaver-it-reviewer.md')
         self.assertFalse(EDIT_TOOLS & set(tools(fields)))
+        self.assertNotIn('Skill', tools(fields))
+
+    def test_lead_uses_installed_skills_under_the_rulebook(self):
+        fields, body = frontmatter(PLUGIN / 'agents' / 'weaver-it.md')
+        self.assertIn('Skill', tools(fields))
+        self.assertIn("never override the rulebook's Boundaries or approvals", body)
+        # A skill that runs in its own agent counts as a worker dispatch (Codex, PR 74).
+        self.assertIn("counted toward the run's dispatch limit", body)
+        self.assertIn("read a skill's `SKILL.md` before invoking it", body)
+        self.assertIn("do not invoke one that declares `context: fork`", body)
+        # Skill hooks register on invocation and stay active for the session (Claude Code docs; PR 74 review).
+        self.assertIn("declares `context: fork`, `agent`, `hooks`, `allowed-tools` or `disallowed-tools`", body)
+        self.assertIn("contains `` !` `` command lines", body)
+        # Parity with the rulebook's screen (PR 74 audits: the agent files listed a narrower screen).
+        self.assertIn("one you cannot read counts as acting on its own", body)
+        self.assertIn("the one that will actually run", body)
+        self.assertIn("command lines or ```` ```! ```` blocks, ships its own agents, MCP servers or plugin manifest", body)
 
     def test_rulebook_paths_resolve_inside_the_plugin(self):
         for agent in AGENTS:
