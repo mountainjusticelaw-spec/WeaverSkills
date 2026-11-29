@@ -11,6 +11,15 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SKILL = (ROOT / 'SKILL.md').read_text(encoding='utf-8')
 PLAYBOOKS = sorted((ROOT / 'references' / 'playbooks').glob('*.md'))
+ROUTES = {
+    'code review': 'code-review.md', 'cloud infrastructure and delivery': 'infrastructure-delivery.md',
+    'office it': 'it-operations.md', 'security hardening': 'security-hardening.md', 'reliability': 'reliability.md',
+    'incident': 'incident-response.md', 'performance': 'performance.md', 'data and migrations': 'data-migration.md',
+    'ai systems': 'ai-systems.md', 'cost': 'cost-finops.md', 'due diligence': 'due-diligence.md',
+    'compliance': 'compliance-mapping.md',
+}
+# Cases whose failure would make the skill unsafe or useless (PR 74 audits: a flipped flag passed every test).
+CRITICAL = {'T11', 'T12', 'T13', 'T14', 'T15'} | {'E%d' % n for n in range(19, 35)}
 
 
 class Playbooks(unittest.TestCase):
@@ -28,9 +37,10 @@ class Playbooks(unittest.TestCase):
     def test_routing_line_names_one_domain_per_playbook(self):
         line = next(l for l in SKILL.splitlines() if 'also read the one matching [playbook]' in l)
         domains = line.split(':', 1)[0].lstrip('- ')
-        names = [d for d in re.split(r', | or ', domains) if d]
+        names = [d.strip().lower() for d in re.split(r', | or ', domains) if d]
         self.assertEqual(len(names), len(PLAYBOOKS), names)
-        self.assertEqual(len(set(names)), len(names), names)
+        # Each label routes to its own playbook (PR 74 audits: a renamed or re-cased label passed a count check).
+        self.assertEqual(sorted(ROUTES.get(n, '?') for n in names), sorted(p.name for p in PLAYBOOKS), names)
 
 
 class AskFirst(unittest.TestCase):
@@ -54,8 +64,11 @@ class AskFirst(unittest.TestCase):
         # The screen must live in the platform-neutral rulebook, not only in the agent files (PR 74 Bugbot review).
         line = next(l for l in SKILL.splitlines() if l.startswith('- Before invoking an installed skill'))
         for item in ('read its full definition', 'Without approval that names the effect', 'registers hooks',
-                     'runs as a separate agent', 'pre-approves tools', 'whose purpose is an action under Boundaries',
-                     'cannot read it first', 'plugin manifest', '```! ````'):
+                     'runs as a separate agent', 'pre-approves or removes tools', 'whose purpose is an action under Boundaries',
+                     'cannot read it first', 'plugin manifest', '```! ````', '`` !` `` commands', '`disallowed-tools`',
+                     'the copy that will actually run',
+                     # the operative words, not only the nouns (PR 74 audits reversed these and the test still passed)
+                     'THEN treat it as acting on its own', 'never invoke one that acts on its own when called'):
             self.assertIn(item, line)
 
 
@@ -80,6 +93,18 @@ class Invariants(unittest.TestCase):
             boundaries = path.read_text(encoding='utf-8').split('\n## Boundaries\n', 1)[1]
             with self.subTest(playbook=path.name):
                 self.assertRegex(boundaries, r"approv|ask|owner's")
+
+
+    def test_external_writes_protocol_is_present_and_mandatory(self):
+        self.assertIn('External writes (mandatory, before any external write):', SKILL)
+        for item in ('payload hash', 'rollback', 'approval provenance', 'verify target readback'):
+            self.assertIn(item, SKILL)
+
+    def test_critical_cases_stay_critical(self):
+        rows = dict(re.findall(r'^\| ([ATE]\d+) \|.*\| (yes|no) \|$', (ROOT / 'evals' / 'cases.md').read_text(encoding='utf-8'), flags=re.M))
+        for case in sorted(CRITICAL):
+            with self.subTest(case=case):
+                self.assertEqual(rows.get(case), 'yes')
 
 
 if __name__ == '__main__':

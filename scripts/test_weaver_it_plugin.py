@@ -123,9 +123,12 @@ class Agents(unittest.TestCase):
         self.assertIn("read a skill's `SKILL.md` before invoking it", body)
         self.assertIn("do not invoke one that declares `context: fork`", body)
         # Skill hooks register on invocation and stay active for the session (Claude Code docs; PR 74 review).
-        self.assertIn("declares `context: fork`, `hooks` or `allowed-tools`", body)
+        self.assertIn("declares `context: fork`, `agent`, `hooks`, `allowed-tools` or `disallowed-tools`", body)
         self.assertIn("contains `` !` `` command lines", body)
-        self.assertIn("command lines or ```` ```! ```` blocks, or whose purpose", body)
+        # Parity with the rulebook's screen (PR 74 audits: the agent files listed a narrower screen).
+        self.assertIn("one you cannot read counts as acting on its own", body)
+        self.assertIn("the one that will actually run", body)
+        self.assertIn("command lines or ```` ```! ```` blocks, ships its own agents, MCP servers or plugin manifest", body)
 
     def test_rulebook_paths_resolve_inside_the_plugin(self):
         for agent in AGENTS:

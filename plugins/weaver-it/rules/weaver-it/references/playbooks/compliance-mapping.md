@@ -1,6 +1,6 @@
 # Playbook: compliance mapping
 
-Use when technical work must meet a framework or duty: SOC 2, ISO 27001, HIPAA, PCI DSS, privacy laws, or professional data-handling duties such as a law firm's confidentiality obligations. It maps requirements to technical controls and evidence; it is not legal advice.
+Use when technical work must meet a framework or duty: SOC 2, ISO 27001, HIPAA, PCI DSS, privacy laws, or professional data-handling duties such as professional confidentiality obligations. It maps requirements to technical controls and evidence; it is not legal advice.
 
 ## Method
 
@@ -21,4 +21,4 @@ Treating a policy document as proof that a control operates; mapping from memory
 
 ## Boundaries
 
-Client-privileged material stays out of scope: collect evidence about systems, not matter content. Statements to auditors, regulators or clients are the owner's to send.
+Client-privileged material stays out of scope: collect evidence about systems, not privileged content. Statements to auditors, regulators or clients are the owner's to send.

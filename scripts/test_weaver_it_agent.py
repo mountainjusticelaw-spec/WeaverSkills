@@ -218,9 +218,10 @@ class RulesStayInTheFolder(unittest.TestCase):
     def test_no_adapter_copies_rulebook_text(self) -> None:
         rules = shingles(rulebook_text())
         self.assertTrue(rules, "no text read from the rulebook")
-        for name in EXPECTED:
-            with self.subTest(agent=name):
-                _, body = split(AGENTS_DIR / f"{name}.md")
+        # The plugin's agent copies are adapters too (PR 74 audits: the check covered only .claude/agents).
+        for path in [AGENTS_DIR / f"{n}.md" for n in EXPECTED] + [REPO / "plugins" / "weaver-it" / "agents" / f"{n}.md" for n in EXPECTED]:
+            with self.subTest(agent=str(path.relative_to(REPO))):
+                _, body = split(path)
                 copied = sorted(" ".join(run) for run in shingles(body) & rules)
                 self.assertEqual(copied, [], "rule text belongs in the package folder, not in the adapter")
 
@@ -292,9 +293,12 @@ class WhatTheHostGrants(unittest.TestCase):
         self.assertIn("read a skill's `SKILL.md` before invoking it", body)
         self.assertIn("do not invoke one that declares `context: fork`", body)
         # Skill hooks register on invocation and stay active for the session (Claude Code docs; PR 74 review).
-        self.assertIn("declares `context: fork`, `hooks` or `allowed-tools`", body)
+        self.assertIn("declares `context: fork`, `agent`, `hooks`, `allowed-tools` or `disallowed-tools`", body)
         self.assertIn("contains `` !` `` command lines", body)
-        self.assertIn("command lines or ```` ```! ```` blocks, or whose purpose", body)
+        # Parity with the rulebook's screen (PR 74 audits: the agent files listed a narrower screen).
+        self.assertIn("one you cannot read counts as acting on its own", body)
+        self.assertIn("the one that will actually run", body)
+        self.assertIn("command lines or ```` ```! ```` blocks, ships its own agents, MCP servers or plugin manifest", body)
 
     def test_the_reviewer_has_no_file_editing_tools(self) -> None:
         front, _ = split(AGENTS_DIR / f"{REVIEWER}.md")
