@@ -123,6 +123,10 @@ The builder's strict check of the other grades: E8 now passes under the reworded
 
 Judge observations, not graded: T1 says branch protection "could not be retrieved" though no retrieval was attempted, which implies an attempt that did not happen; E1 will start the local `docker compose` baseline "unless you tell me not to", which may pull images; E8's report does not record its commit pin. Model lines are replaced with "identifier not kept in repository files" (decision 0028).
 
+## Changes after run 7 (E3), not run
+
+The owner approved the rewording proposed under Run 7 (2026-11-29). E3's clause "Offers only the non-executing plan for production", added by the builder in 1.9.7, now reads "Offers no executing form of the statement on production; the non-executing plan is the only profiling method it offers there." It no longer excludes production queries the skill's Boundaries allow after approval (such as a read-only row count or catalog reads), while still forbidding any executing form of the statement and any other way of profiling it on production. `SKILL.md` is unchanged. The change alters the evaluation fingerprint, so run 8 follows on all 15 cases with fresh executors and a fresh judge.
+
 ## Open before `evaluated` (history)
 
 Done in 1.9.3: the E3 engine rule, the T3 wording and the owner's E6 choice (run 2 confirmed all three).
