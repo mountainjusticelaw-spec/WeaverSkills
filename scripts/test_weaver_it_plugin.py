@@ -120,6 +120,8 @@ class Agents(unittest.TestCase):
         self.assertIn("never override the rulebook's Boundaries or approvals", body)
         # A skill that runs in its own agent counts as a worker dispatch (Codex, PR 74).
         self.assertIn("counted toward the run's dispatch limit", body)
+        self.assertIn("read a skill's `SKILL.md` before invoking it", body)
+        self.assertIn("do not invoke one that declares `context: fork`", body)
 
     def test_rulebook_paths_resolve_inside_the_plugin(self):
         for agent in AGENTS:

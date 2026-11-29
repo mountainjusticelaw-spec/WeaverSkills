@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-11-27. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
+Last updated: 2026-11-29. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
 
 ## In place
 

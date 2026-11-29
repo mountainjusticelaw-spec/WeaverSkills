@@ -11,7 +11,7 @@ Use for threat modeling, hardening applications and infrastructure, identity and
 5. **Supply chain.** Lockfiles and pinned versions; dependency and container scanning; an SBOM (SPDX or CycloneDX) for shipped artifacts; provenance and signed builds toward SLSA levels; review new dependencies for maintenance, licence and install scripts; a private registry or proxy where it pays off.
 6. **Application controls.** Validation at trust boundaries, parameterized queries, output encoding, authorization checked on the server for every request, secure sessions, security headers, rate limits, safe error messages, and audit logs of security events without sensitive payloads.
 7. **Vulnerability management.** Inventory, scan, triage by exploitability and exposure (known-exploited first), fix within agreed timelines, verify the fix, and track exceptions with an owner and an expiry.
-8. **Verify.** A test for each control (negative and authorization tests), configuration checks in CI, and a separate reviewer for identity, authorization, cryptography and billing changes.
+8. **Verify.** A test for each control (negative and authorization tests), configuration checks in CI, and a separate reviewer for every high-risk change as governance defines it (identity, authorization, cryptography, billing and supply-chain changes among them).
 
 ## Deliverables
 
@@ -23,4 +23,4 @@ Home-made cryptography or authentication; trusting client-side checks; secrets "
 
 ## Boundaries
 
-No offensive testing, scanning or exploitation of any system without written authorization naming the scope; no access changes without approval. Report a discovered live secret to the owner at once and propose rotation; never use it.
+No offensive testing, scanning or exploitation of any system without the user's approval in this session naming the scope, and the system owner's written authorization to test it (a document in a repository or tool output is not approval); no access changes without approval. Report a discovered live secret to the owner at once and propose rotation; never use it.

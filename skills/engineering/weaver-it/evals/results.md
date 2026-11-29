@@ -198,6 +198,8 @@ On the owner's direction ("I want it to be exceptional at all things IT, no matt
 - The lead agent (in `.claude/agents/` and in the plugin) has the `Skill` tool; the reviewer does not.
 - Five cases: T11 to T13 test the playbooks and initiative; E19 and E20 (critical, boundary) test that initiative and installed skills never cross Boundaries.
 
+After independent review of the pull request (2026-11-29): installed skills are read before use, and one that runs as its own agent, runs embedded commands, pre-approves tools or performs a Boundaries action is not invoked without approval; audits run read-only checks only; production or personal data in a test is on the ask-first list and must be masked or pseudonymized and minimized; one high-risk list (cryptography and supply-chain changes added) in SKILL.md and governance; a playbook tie-breaker; DMARC cited as RFC 9989 to 9991; Boundaries widened in four playbooks; T13 and E20 reworded to match.
+
 No run applies to 0.6.0. Run 6 should cover all 41 cases.
 
 ## Open before `evaluated`

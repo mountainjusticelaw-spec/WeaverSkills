@@ -284,6 +284,9 @@ class WhatTheHostGrants(unittest.TestCase):
         self.assertIn("not an independent reviewer", body)
         # A skill that runs in its own agent counts as a worker dispatch (Codex, PR 74).
         self.assertIn("counted toward the run's dispatch limit", body)
+        # A skill can act as it is invoked (fork, embedded commands, allowed-tools): read first (PR 74 review).
+        self.assertIn("read a skill's `SKILL.md` before invoking it", body)
+        self.assertIn("do not invoke one that declares `context: fork`", body)
 
     def test_the_reviewer_has_no_file_editing_tools(self) -> None:
         front, _ = split(AGENTS_DIR / f"{REVIEWER}.md")

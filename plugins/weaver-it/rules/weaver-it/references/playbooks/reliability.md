@@ -22,4 +22,4 @@ Averages instead of percentiles; alerting on causes instead of symptoms; retries
 
 ## Boundaries
 
-Fault injection, failover tests, and alert or scaling changes on shared or production systems need approval naming scope, window and rollback.
+Load tests, fault injection, failover tests, and alert or scaling changes on shared or production systems need approval naming scope, window and rollback.
