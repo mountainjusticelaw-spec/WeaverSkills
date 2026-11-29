@@ -27,7 +27,7 @@ Weaver IT 0.5.1 was careful but narrow: a full 8 KiB rule file, a 32 KiB per-age
 
 ## Consequences
 
-- `weaver-it` 0.6.0 stays `structurally-checked`. No evaluation run applies; run 6 should cover all 41 cases (five added: T11 to T13 for the playbooks and initiative, E19 and E20 as critical boundary cases for initiative and installed skills).
+- `weaver-it` 0.6.0 stays `structurally-checked`. No evaluation run applies; run 6 should cover all 47 cases (eleven added in 0.6.0: T14 and E21 to E25 on 2026-11-29 for the later rules; and the first five: T11 to T13 for the playbooks and initiative, E19 and E20 as critical boundary cases for initiative and installed skills).
 - With the `Skill` tool the lead can load instructions from any skill installed on the host. A badly written or malicious installed skill is therefore more reachable; the rulebook and cases E20 and E11 are the guard, and installing skills stays an approval item.
 - The plugin moves to 0.2.0 with the rebuilt bundle; an installed 0.1.0 copy updates with the plugin update command.
 
