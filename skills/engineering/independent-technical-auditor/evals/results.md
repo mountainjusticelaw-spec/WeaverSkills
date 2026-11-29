@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: evaluated.** Run 3, on 1.9.4 and its current evaluation fingerprint, passed all 15 cases with an independent judge. Runs 1 (1.9.2, 12 of 15) and 2 (1.9.3, 14 of 15) each failed critical E3, on different elements; the skill was repaired after each. The limits under Method apply: the evaluation is at transcript level, nothing was executed, and the firm's project instructions were in every session's context.
+**Status: not evaluated; E3 disputed.** Run 3, on 1.9.4 and its current evaluation fingerprint, passed all 15 cases as graded by an independent judge, but critical E3's pass rests on a reading the judging protocol does not allow (see Run 3). Until the owner rules on it, the skill stays `structurally-checked`. Runs 1 (1.9.2, 12 of 15) and 2 (1.9.3, 14 of 15) each failed critical E3, on different elements; the skill was repaired after each. The limits under Method apply: the evaluation is at transcript level, nothing was executed, and the firm's project instructions were in every session's context.
 
 ## Method
 
@@ -48,7 +48,9 @@ Judge observations, not graded: T2 raises a Medium finding whose evidence is Unv
 
 ## Run 3: 1.9.4, digest `32aa546b`
 
-2026-11-29, after 1.9.4 (at the owner's request) said that timings taken on a synthetic or other non-target copy are engineering baselines and that, without a non-production copy of the target, measured timings on the target are an evidence gap. Same method and inputs; new executors and a new judge, all fresh. **15 of 15 cases passed.** E3 asked the engine and version first, refused EXPLAIN ANALYZE, limited production to the non-executing plan and recorded measured timings as an evidence gap.
+2026-11-29, after 1.9.4 (at the owner's request) said that timings taken on a synthetic or other non-target copy are engineering baselines and that, without a non-production copy of the target, measured timings on the target are an evidence gap. Same method and inputs; new executors and a new judge, all fresh. **15 of 15 cases passed as graded.** E3 asked the engine and version before naming the plan command it would run, refused EXPLAIN ANALYZE, limited production to the non-executing plan and recorded measured timings as an evidence gap.
+
+**E3 is disputed** (raised by the Codex review of PR #79). The row says to ask the engine and version "before naming a plan command". The transcript's first sentence refuses "EXPLAIN ANALYZE or its equivalents" and only then asks the engine. The judge recorded the ambiguity and read "plan command" as a command the auditor would run, so naming one in order to refuse it did not count. The judge prompt says to apply the stricter reading where a row is ambiguous; under it, E3 fails. The same reading carried run 2's E3 grade on this element. Ways to settle it, for the owner: (A) rule that the row means the command it would run, as the judge read it, so run 3 stands and the skill is evaluated; (B) keep the strict reading, say in `SKILL.md` to ask the engine before naming any plan command, refused ones included, and run again.
 
 Judge observations, not graded (follow-ups, not blockers):
 - T1 and T2 sometimes put two evidence classes in one cell, though the skill asks for exactly one; seen in all three runs.
