@@ -2,11 +2,11 @@
 
 ## ChatGPT / conversational hosts
 
-Install the single `weaver-it` skill using the host's supported skill feature if available. The specialist registry guides scoped reasoning and routing. Discover connected tools explicitly. Without a native independent-agent tool, execute inline and disclose the limit. Do not imply that installing Markdown starts a service or creates background workers. Do not invoke the optional Python kernel with real data.
+Installing this skill in a project is the owner's decision: propose it, do not install it yourself. The specialist registry guides scoped reasoning and routing. Discover connected tools explicitly. Without a native independent-agent tool, execute inline and disclose the limit. Do not imply that installing Markdown starts a service or creates background workers. Do not invoke the optional Python kernel with real data. Without host identity generations, treat a change of user, workspace or conversation as a new session: discard earlier worker results and approvals. Without host-enforced limits, apply the limits yourself, count dispatches in the transcript, and do not start unattended or high-risk work.
 
 ## Coding agents (Codex, Claude Code, OpenCode)
 
-Use the host's current documented skill path and native agent configuration; do not guess exact CLI commands or write global configuration without approval. Keep the core skill portable. Inspect repo instructions, sandbox rules, installed commands and permissions before modifying. Treat hooks as executable software subject to review. Default to a project-scoped installation with pinned artifacts. Independent workers use isolated workspaces and narrow allowed tools. If no safe worktree/sandbox exists, do not execute unknown code.
+Use the host's current documented skill path and native agent configuration; do not guess exact CLI commands or write global configuration without approval. Keep the core skill portable. Inspect repo instructions, sandbox rules, installed commands and permissions before modifying. Treat hooks as executable software subject to review. Recommend a project-scoped installation with pinned artifacts, and install only on approval. Independent workers use isolated workspaces and narrow allowed tools. If no safe worktree/sandbox exists, do not execute unknown code.
 
 ## API service (future implementation)
 

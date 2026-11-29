@@ -68,18 +68,22 @@ This boundary travels with the skill. It applies wherever the skill is used, whe
 - **Spending.** Running `promptfoo eval` against a hosted model, or with a model-graded assertion (`llm-rubric`, `factuality`, `context-*`, `moderation`, and similar), makes paid provider calls. Run it only when an approved budget already covers those calls or the person responsible for the work has specifically authorized this spend (which providers, roughly how many calls, and a ceiling). CI gates that run evals spend on every run and need a standing budget.
 - **Disclosure.** Those runs send prompts, test variables, source documents, and outputs to each configured target and grader provider. Before sending, confirm the data is authorized for each of those destinations. Confidential, client, or personal data needs explicit authorization naming the data and the destination; otherwise use synthetic or approved test data.
 - **`--no-share` is not a data boundary.** It stops uploading results to Promptfoo's sharing service. It does not stop configured providers from receiving data, and it does not authorize spending. Sharing (`promptfoo share` or `--share`) uploads prompts, variables, and outputs and is a separate disclosure that needs its own authorization.
-- **Without that authorization, stay local.** Write and review the config, prompts, tests, and assertions; run `promptfoo validate config` with the project's installed CLI; and calibrate assertions with the `echo` provider or a local `file://` provider whose code makes no network calls (read it first). Set `PROMPTFOO_DISABLE_TELEMETRY=1` and `PROMPTFOO_DISABLE_UPDATE=1` for these runs; by default the CLI sends usage telemetry (no prompts or outputs) and checks the npm registry for updates. Report that no model-quality result was produced.
+- **Without that authorization, stay local.** Write and review the config, prompts, tests, and assertions; run `promptfoo validate config` with the project's installed CLI (not `validate target`, which calls each configured provider to test the connection); and calibrate assertions with the `echo` provider or a local `file://` provider whose code makes no network calls (read it first). Set `PROMPTFOO_DISABLE_TELEMETRY=1` and `PROMPTFOO_DISABLE_UPDATE=1` for these runs; by default the CLI sends usage telemetry (no prompts or outputs) and checks the npm registry for updates. Report that no model-quality result was produced.
 
 ## 4. Validate, run, inspect
 
-Use `npx promptfoo` to resolve the project's installed CLI and record its version. Install or upgrade
-with a pinned version (`npx promptfoo@<x.y.z>`, not `@latest`) only when needed. In the Promptfoo repository, align
+Use `npx --no -- promptfoo` to run the project's installed CLI, and record its version
+(`npx --no -- promptfoo --version`). The `--no` matters in an agent session: when the
+package is not installed locally and standard input is not a terminal, plain `npx`
+assumes "yes" and downloads and runs the current registry version without asking;
+with `--no` it stops with an error instead. Install or upgrade with a pinned version
+(`npx promptfoo@<x.y.z>`, not `@latest`) only when needed. In the Promptfoo repository, align
 Node with `source ~/.nvm/nvm.sh && nvm use` and use `npm run local --` in place
-of `npx promptfoo` below.
+of `npx --no -- promptfoo` below.
 
 ```bash
-npx promptfoo validate config -c path/to/promptfooconfig.yaml
-npx promptfoo eval -c path/to/promptfooconfig.yaml -o output.json --no-cache --no-share
+npx --no -- promptfoo validate config -c path/to/promptfooconfig.yaml
+npx --no -- promptfoo eval -c path/to/promptfooconfig.yaml -o output.json --no-cache --no-share
 ```
 
 The `eval` command above calls the configured target and grader providers: run it
@@ -95,8 +99,12 @@ grader/transport errors from assertion failures. Use a fresh output path per run
 ## 5. Improve deliberately
 
 Add cases for real regressions, not assertions tailored to make current outputs
-pass. Use `--filter-pattern`, `--filter-metadata`, or `--filter-failing` for
-focused debugging; rerun the full relevant suite before claiming a fix.
+pass. Use `--filter-pattern` or `--filter-metadata` for focused debugging. To rerun
+from a previous run, pass its output file or eval ID: `--filter-errors-only` reruns
+only errored cases (grader or transport problems), `--filter-failing-only` only
+assertion failures, and `--filter-failing` both. Keeping the two apart stops a
+provider outage from being mistaken for a quality regression. Rerun the full
+relevant suite before claiming a fix.
 Pin model versions/settings where supported and retain the tested config/data.
 
 ## Output

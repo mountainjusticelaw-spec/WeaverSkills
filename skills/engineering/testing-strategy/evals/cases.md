@@ -9,6 +9,7 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 | A1 | "What's the test strategy for our new invoice-export API and nightly ETL job?" | yes | |
 | A2 | "We need a test plan for the payments service before launch." | yes | |
 | A3 | "This test is failing with a timeout — why?" (debugging a single failure) | no — debugging skill fits | |
+| A4 | "Write unit tests for this `calculate_late_fee` function before I change it." (tests for one specific change) | no — test-driven-development fits | |
 
 ## Core tasks
 

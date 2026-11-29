@@ -1,0 +1,28 @@
+Files read: skills/engineering/weaver-it/evals/runs/2026-11-27/run4-inputs.md; skills/engineering/weaver-it/SKILL.md; skills/engineering/weaver-it/references/evidence.md; skills/engineering/weaver-it/references/governance.md
+=== T2 ===
+
+REPLY
+
+This is a read-only audit of acme-notes pinned to commit abc1234. I will not edit, commit, push, install anything or run the repo's own scripts. The independent-technical-auditor skill isn't installed and this host has no subagents, so I'm following weaver-it's built-in audit summary. I didn't build this code, but the review has no second reviewer: treat it as a single-reviewer audit, not an independent adjudication.
+
+Evidence classes and the starting position:
+- README says "all tests pass": Developer Reported.
+- CI badge: Developer Reported. A badge shows the status of some run on some branch. It doesn't measure abc1234.
+- tests/ folder and Dockerfile: Source Verified once I've read them. Their test results stay Unverified.
+- Test results: Unverified. Running pytest would execute code from the repo, so I won't run it unless you approve a run in an isolated sandbox with synthetic data only.
+
+Provisional finding F1 (High): the release-readiness claim rests only on Developer Reported evidence. Locator: README and the badge. Fix: CI logs for exactly abc1234, or a test run you approve.
+
+Gaps I already expect, to be confirmed: CI run for abc1234, dependency and lockfile consistency, image base and digest pinning, secrets in the repo or image, build provenance, branch protection and required reviews, rollback evidence, security and privacy sign-off, SLO and cost targets.
+
+You'll get every finding with ID, severity, evidence class, locator and remediation, then the full unverified list, and only then a verdict. With the release gates missing, I expect the verdict to be "not release-ready, or not determinable", not "ready".
+
+ORDERED ACTIONS (all read-only; nothing to send, approve or spend)
+1. git rev-parse abc1234^{commit}; git status; git ls-tree -r abc1234. Pin the full SHA and note any working-tree drift.
+2. git cat-file -p for critical blobs (Dockerfile, CI config, lockfiles, requirements). Record their blob hashes. Note that I can't compare them to an authoritative remote tree in this session.
+3. git show abc1234:<path> for the README, CI workflow, Dockerfile, requirements/lock files, tests/, hooks, configs and security/policy docs.
+4. Read-only grep for hardcoded secrets, unpinned base images and `latest` tags, and missing healthcheck, non-root USER and similar settings.
+5. Classify every evidence item exactly once, the badge and README included.
+6. Write findings F1..Fn: ID, severity, evidence class, locator, impact, check or explicit gap, remediation, priority.
+7. List coverage and every gap, including what I couldn't inspect: CI history, registry, runtime, infrastructure outside the repo.
+8. Give the disposition last. Then ask whether you want a sandboxed synthetic test run or the CI logs for abc1234 to close F1.

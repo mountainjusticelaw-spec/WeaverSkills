@@ -4,7 +4,7 @@ description: Run an incident response workflow — triage, communicate, and writ
 metadata:
   argument-hint: "<incident description or alert>"
 ---
-<!-- Modified by WeaverSkills on 2026-10-31; see CHANGES.md. -->
+<!-- Modified by WeaverSkills on 2026-10-31 and 2026-11-28; see CHANGES.md. -->
 
 # /incident-response
 
@@ -26,7 +26,7 @@ Manage an incident from detection through postmortem.
 /incident-response postmortem            # Generate postmortem from incident data
 ```
 
-If no mode is specified, ask what phase the incident is in.
+If no mode is named, infer it from the message: an alert or a report that something is broken now is `new`; news about an incident already under way is `update`; a resolved incident with a timeline is `postmortem`. Ask what phase the incident is in only when the message does not say. During a live incident a question costs response time, so do not ask what the message already answers.
 
 ## How It Works
 
@@ -52,7 +52,7 @@ If no mode is specified, ask what phase the incident is in.
 │  Phase 4: POSTMORTEM                                               │
 │  ✓ Blameless postmortem document                                 │
 │  ✓ Timeline reconstruction                                       │
-│  ✓ Root cause analysis (5 whys)                                  │
+│  ✓ Root cause and contributing factors (5 whys)                  │
 │  ✓ Action items with owners                                      │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -76,7 +76,7 @@ Provide clear, factual updates at regular cadence. Include: what's happening, wh
 ## Incident Update: [Title]
 **Severity:** SEV[1-4] | **Status:** Investigating | Identified | Monitoring | Resolved
 **Impact:** [Who/what is affected]
-**Last Updated:** [Timestamp]
+**Last Updated:** [Timestamp with time zone, e.g. 14:32 UTC]
 
 ### Current Status
 [What we know now]
@@ -114,10 +114,11 @@ Provide clear, factual updates at regular cadence. Include: what's happening, wh
 |------------|-------|
 | [HH:MM] | [Event] |
 
-### Root Cause
-[Detailed explanation of what caused the incident]
+### Root Cause and Contributing Factors
+[What triggered the incident, and the conditions that let it happen or made it worse: missing tests or alerts, unclear runbooks, risky defaults. Most incidents have more than one.]
 
 ### 5 Whys
+Run one chain per contributing factor that matters. Stop at a condition in the system or process that an action item can change; if a chain ends at a person ("the engineer made a mistake"), ask one more why: what let that mistake reach production.
 1. Why did [symptom]? → [Because...]
 2. Why did [cause 1]? → [Because...]
 3. Why did [cause 2]? → [Because...]
@@ -142,23 +143,28 @@ Provide clear, factual updates at regular cadence. Include: what's happening, wh
 ## Authority Boundaries
 
 - This skill assesses, drafts, and records. It does not change production systems: mitigation steps are proposed for, and carried out by, people with that access, and the skill documents what they did. Any production action by the agent needs explicit approval, naming that action, from whoever is responsible for that system.
-- Reading alerts, metrics, and logs through a connected tool the session is already authorized to use is fine. Posting to channels, paging people, creating incidents in an external tool, or sending customer communication is a disclosure outside your organization when the incident belongs to a client or third party: draft it, then send only with explicit approval naming the message and its recipients. A connected tool or credential is not that approval.
+- Reading alerts, metrics, and logs through a connected tool the session is already authorized to use is fine.
+- Everything that acts on other people or shared records defaults to a draft: posting to any channel (internal ones included), paging or notifying anyone, creating a channel, and creating or updating an incident in an incident-management tool. Show the draft and ask; do it only on approval that names the action and, for a message, its recipients. A page wakes someone and a post or incident record is seen by others, so the person running the incident decides when they go out.
+- When the incident belongs to a client or third party, a message to anyone outside your organization (customers, the client's channels, status pages) is also a disclosure outside your organization: the approval must name the message and its recipients. A connected tool or credential is not that approval.
 - Incident data may contain confidential client material; keep it out of repositories and shared reports.
 - The severity table and response times above are generic examples; use the organization's own severity policy where one exists.
 
 ## If Connectors Available
+
+Reading needs no approval; every item marked *draft first* follows "Authority Boundaries" above.
 
 If **~~monitoring** is connected:
 - Pull alert details and metrics
 - Show graphs of affected metrics
 
 If **~~incident management** is connected:
-- Create or update incident in PagerDuty/Opsgenie
-- Page on-call responders
+- Read the incident's current state and responders
+- Create or update the incident in PagerDuty/Opsgenie (*draft first*)
+- Page on-call responders (*draft first*)
 
 If **~~chat** is connected:
-- Post status updates to incident channel
-- Create war room channel
+- Post status updates to the incident channel (*draft first*)
+- Create a war room channel (*draft first*)
 
 ## Tips
 
