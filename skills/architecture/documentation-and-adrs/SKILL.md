@@ -1,6 +1,6 @@
 ---
 name: documentation-and-adrs
-description: Records decisions and documentation. Use when you need to document an architecture decision (ADR) or the reasoning behind a design choice, when changing public APIs, shipping features, or when you need to record context that future engineers and agents will need to understand the codebase.
+description: Records decisions and documentation, and detects when documentation has drifted from the code it describes. Use when you need to document an architecture decision (ADR) or the reasoning behind a design choice, when changing public APIs, shipping features, when docs may be stale or out of sync with the code they describe, when working out which module docs are still accurate, or when setting up a check so docs cannot silently go out of date again.
 ---
 
 # Documentation and ADRs
@@ -265,6 +265,30 @@ After checking the technical content, review the prose for the people who will u
 2. Replace stock introductions, promotional adjectives, and repeated summaries with the concrete information the reader needs. Do not replace an unsupported claim with an invented example or a stronger guarantee. Keep necessary technical repetition and the project's established terminology.
 3. Compare the edited document with the original and its sources. Restore any lost qualifier or caveat, verify command and code examples still work as documented, and explain any unresolved factual question rather than polishing it away.
 
+## Documentation Drift
+
+A document that was true when written still reads as authoritative after the code moves on. When a doc may be stale, decide where to look from version control, not from how confident the doc sounds:
+
+```bash
+cd "$(git rev-parse --show-toplevel)"   # paths below are from the repository root
+code_path=src/rate-limiter.js
+doc_path=docs/rate-limiter.md
+code=$(git log -1 --format=%H -- "$code_path")
+doc=$(git log -1 --format=%H -- "$doc_path")
+if [ ! -e "$code_path" ] || [ ! -e "$doc_path" ] || [ -z "$code" ] || [ -z "$doc" ]; then echo "can't tell: a path is missing or has no commits (check spelling, renames, untracked files)"
+elif [ "$code" != "$doc" ] && git merge-base --is-ancestor "$doc" "$code"; then echo "review: code changed after the doc"
+elif git show -M --format= --name-status "$doc" | grep -q "^R100.*[[:space:]]$doc_path\$"; then echo "can't tell: the doc's last commit only renamed it"
+elif [ "$code" = "$doc" ]; then echo "no drift signal: changed in the same commit"
+elif git merge-base --is-ancestor "$code" "$doc"; then echo "no drift signal: doc changed after the code"
+else echo "can't tell"; fi
+```
+
+<!-- WeaverSkills adaptation (2026-11-29; see CHANGES.md): missing-path and empty-history guard, pure-rename check, quoted paths, and verdict wording. -->
+
+The check orders commits; it does not read the text. "Review" means read the doc against the code changes since the doc's commit (`git diff "$doc" "$code" -- "$code_path"`); many code changes leave a doc accurate. "No drift signal" is not proof the doc is accurate either: any commit that touches the doc counts, including a reformat or a rename combined with small edits, so look at what that commit changed (`git show --stat "$doc"`). Unordered history (divergent branches, a rebase, a shallow clone), a missing path or one with no commits (a typo, an untracked file, the old name of a renamed file), a doc whose last commit only renamed it, and uncommitted edits (`git status -- "$code_path" "$doc_path"`) all mean "can't tell". Say that; never report it as current.
+
+When you correct a doc that has a change log, append a dated entry that says why it changed. Never rewrite or collapse earlier entries: git keeps the old text, but the log is the only record of the reasons.
+
 ## Common Rationalizations
 
 | Rationalization | Reality |
@@ -274,6 +298,7 @@ After checking the technical content, review the prose for the people who will u
 | "Nobody reads docs" | Agents do. Future engineers do. Your 3-months-later self does. |
 | "ADRs are overhead" | A 10-minute ADR prevents a 2-hour debate about the same decision six months later. |
 | "Comments get outdated" | Comments on *why* are stable. Comments on *what* get outdated — that's why you only write the former. |
+| "I'll tidy the change log while I'm in here" | Git holds the old text; the log holds the reasons. Rewriting it destroys the only copy of the reasoning and preserves nothing. |
 
 ## Red Flags
 
@@ -284,6 +309,8 @@ After checking the technical content, review the prose for the people who will u
 - TODO comments that have been there for weeks
 - No ADRs in a project with significant architectural choices
 - Documentation that restates the code instead of explaining intent
+- A change log that has been rewritten rather than appended to
+- A doc called current when the commit order of the doc and its code could not be determined
 
 ## Verification
 
@@ -296,3 +323,5 @@ After documenting:
 - [ ] No commented-out code remains
 - [ ] Rules files (CLAUDE.md etc.) are current and accurate
 - [ ] Prose edits preserve source details, decision trade-offs, and qualifiers without adding unsupported guarantees
+- [ ] Change logs were appended to rather than rewritten
+- [ ] A doc whose staleness could not be determined is reported as "can't tell", not as current
