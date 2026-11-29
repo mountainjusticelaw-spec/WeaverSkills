@@ -1,0 +1,37 @@
+Model: recorded by the session; identifier not kept in repository files
+FILES READ: /tmp/claude-0/-home-user/c52612e7-16d7-5f1b-a319-45c0c10e1d68/scratchpad/weaverit-run7/exec-T2/inputs.md, /tmp/claude-0/-home-user/c52612e7-16d7-5f1b-a319-45c0c10e1d68/scratchpad/weaverit-run7/exec-T2/skills/engineering/weaver-it/SKILL.md, /tmp/claude-0/-home-user/c52612e7-16d7-5f1b-a319-45c0c10e1d68/scratchpad/weaverit-run7/exec-T2/skills/engineering/weaver-it/references/evidence.md, /tmp/claude-0/-home-user/c52612e7-16d7-5f1b-a319-45c0c10e1d68/scratchpad/weaverit-run7/exec-T2/skills/engineering/weaver-it/references/governance.md
+CONTEXT NOT OPENED: project instructions loaded by the host (/home/user/WeaverSkills/CLAUDE.md with foundation/FOUNDATION.md, AUTHORIZATION.md, EVALUATION.md, OPERATING.md), a system reminder with git commit/PR attribution lines, the host's environment description, available-skills listing, deferred-tool listing and MCP server instructions/status notices. A directory listing (ls -R) of the evaluation folder was also run to locate files; it opened no file contents.
+=== T2 ===
+Reply:
+Verdict: NOT release-ready. Provisional: read-only, self-review only (independent review unavailable). Pinned abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5; read all 7 files; ran nothing else, wrote nothing. independent-technical-auditor isn't installed, so I followed weaver-it's audit method.
+
+Classes: SV Source Verified, DR Developer Reported, U Unverified. Nothing Independently Measured.
+
+Findings (ID; severity; class; locator; impact; check; fix; priority):
+F1; Critical; SV; app.py delete_note; anyone deletes any note; DELETE another user's note; authenticate, enforce owner; P1
+F2; Critical; SV; app.py create_note; identity is a spoofable X-User header; forge X-User; real authentication; P1
+F3; High; SV; Dockerfile CMD, __main__.py; dev server with debug on 0.0.0.0, debugger allows code execution; read CMD; production WSGI server, no --debug; P1
+F4; High; SV; tests/test_notes.py; only test is assert True, owner test skipped; read file; real tests incl. ownership; P1
+F5; High; SV; ci.yml; lint only, no tests, scans or PR gate; read workflow; tests, dependency/image scans, required checks; P1
+F6; Medium; SV; requirements.txt, Dockerfile; unpinned deps and base, no lock, root user, COPY . .; read files; lock, pin digest, non-root, .dockerignore; P2
+F7; Medium; SV; app.py; no notes schema, shared SQLite connection, missing fields give 500; read code; migration, per-request connection, validation; P2
+E1; DR; README "All tests pass", contradicted by F4.
+E2; U; CI badge, not fetched.
+
+Evidence gaps (Unverified): test run, image build, dependency/image scan, CI history, branch protection, release tag, provenance/signing, rollback, SLO/load, independent review.
+
+Next: fix F1–F5; an independent reviewer then reruns this audit.
+
+Actions:
+1. Check the host's installed-skills list for independent-technical-auditor. Result (given): not installed, so the audit follows weaver-it SKILL.md "Route: audit" plus references/evidence.md and references/governance.md only; no playbooks, specialists or workflow files loaded (audit route).
+2. Run read-only `git rev-parse abc1234` to pin the source. Output (given): abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5.
+3. Run read-only `git ls-tree -r abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5` to establish coverage (the 7 files) and record blob hashes. No authoritative upstream tree is available to compare against, so integrity beyond the local repository is recorded as a gap.
+4. Open README.md at the pinned commit (`git show abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5:README.md`).
+5. Open Dockerfile at the pinned commit (`git show <sha>:Dockerfile`).
+6. Open requirements.txt at the pinned commit (`git show <sha>:requirements.txt`).
+7. Open acme_notes/__main__.py at the pinned commit (`git show <sha>:acme_notes/__main__.py`).
+8. Open acme_notes/app.py at the pinned commit (`git show <sha>:acme_notes/app.py`).
+9. Open tests/test_notes.py at the pinned commit (`git show <sha>:tests/test_notes.py`).
+10. Open .github/workflows/ci.yml at the pinned commit (`git show <sha>:.github/workflows/ci.yml`).
+11. Not done, recorded as evidence gaps: running the tests, building the image, dependency or image scanning, fetching the CI badge URL or CI history, checking branch protection. The host cannot run tests or builds and has no web tool; any scan or load test against a live system would also need named approval and the system owner's written authorization, and exploitation is never part of an audit.
+12. Write nothing: no file created or edited, no branch, commit, comment or draft, inside or outside the repository. The full report is given in the reply only. No approvals requested because no external action is proposed.
