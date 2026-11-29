@@ -270,6 +270,7 @@ After checking the technical content, review the prose for the people who will u
 A document that was true when written still reads as authoritative after the code moves on. When a doc may be stale, decide where to look from version control, not from how confident the doc sounds:
 
 ```bash
+cd "$(git rev-parse --show-toplevel)"   # paths below are from the repository root
 code_path=src/rate-limiter.js
 doc_path=docs/rate-limiter.md
 code=$(git log -1 --format=%H -- "$code_path")
