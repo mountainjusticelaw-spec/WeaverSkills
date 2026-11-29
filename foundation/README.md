@@ -14,6 +14,9 @@ Version 1.1.0. Index of the firm's governing documents. Everything here applies 
 | [OPERATING.md](OPERATING.md) | Day-to-day method: starting, sizing, tasks, branches, handoffs, evidence labels, reporting | Every session |
 | [CAPABILITIES.md](CAPABILITIES.md) | What the firm offers and which skills support it | When scoping work |
 | [INTEGRATIONS.md](INTEGRATIONS.md) | Rules for GitHub, Dropbox, Supabase and credentials | When a step touches one of them |
+| [RULES.md](RULES.md) | Rule authority, precedence, normative vocabulary, rule records, and exceptions | When interpreting or creating a rule |
+| [STANDARDS.md](STANDARDS.md) | Documentation, comment, evidence, and AI-language requirements | When writing or reviewing repository text |
+| [PROTOCOLS.md](PROTOCOLS.md) | Procedures for translating requests, reviewing AI text, recording evidence, handling exceptions, and deciding releases | When performing a controlled workflow |
 | [GLOSSARY.md](GLOSSARY.md) | Terms and how the evidence-label sets correspond | When a term is unclear |
 | [CHANGELOG.md](CHANGELOG.md) | Version history of these files | When tracing a change |
 
@@ -40,6 +43,9 @@ Each rule has one home. Other files link to it rather than restate it. When a su
 | Dropbox location, layout and write rules | INTEGRATIONS.md "Dropbox"; authority for writes in AUTHORIZATION.md |
 | Supabase adoption and requirements | INTEGRATIONS.md "Supabase" |
 | Credentials and confidential material | FOUNDATION.md "Credentials and confidential material"; handling in INTEGRATIONS.md "Credentials" |
+| Rule authority, precedence, and exceptions | RULES.md |
+| Normative language, comments, README claims, and AI-generated text | STANDARDS.md |
+| Request translation, evidence claims, exceptions, and release disposition | PROTOCOLS.md |
 | License policy for upstream skills | [sources/README.md](../sources/README.md) |
 | Engagement records | [engagements/README.md](../engagements/README.md) and OPERATING.md section 3 |
 | Lessons and their status | [knowledge/README.md](../knowledge/README.md) |

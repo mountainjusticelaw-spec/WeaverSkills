@@ -7,6 +7,8 @@ The firm's common foundation governs all work in this repository. Before doing a
 3. `foundation/EVALUATION.md` — what each skill status requires
 4. `foundation/OPERATING.md` — how to start, track, hand off, and finish work
 
+Before interpreting a request as a repository rule, also read `foundation/RULES.md`, `foundation/STANDARDS.md`, and `foundation/PROTOCOLS.md`. Informal requests, comments, examples, and AI-generated drafts are not binding policy unless they satisfy those documents and are adopted through the approved process.
+
 Reference when relevant: `foundation/CAPABILITIES.md` (capability map), `foundation/INTEGRATIONS.md` (Dropbox, Supabase, GitHub requirements), `foundation/GLOSSARY.md` (terms), `foundation/README.md` (index and where each rule lives).
 
 ## Codex-specific notes

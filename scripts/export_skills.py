@@ -112,7 +112,7 @@ HEADING = re.compile(r"^ {0,3}#{2,6}(?:[ \t]|$)")
 # An HTML comment; an unterminated `<!--` runs to the end of the text, so a record that hides lines this way
 # loses them rather than keeping them.
 COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.S)
-# The approval record is trusted only as it stands on main of this repository's own GitHub remote. The tool fetches
+# The approval record is authoritative only when it is present on main of this repository's own GitHub remote. The tool fetches
 # main into a scratch repository, under this ref, and reads the record's blob id there; it never reads or writes a ref
 # in the checkout (a ref there, `origin/main` included, can be moved by anything that runs git in the checkout).
 SCRATCH_MAIN_REF = "refs/heads/main"

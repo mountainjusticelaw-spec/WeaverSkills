@@ -7,6 +7,8 @@ The firm's common foundation governs all work in this repository. Read it first:
 @foundation/EVALUATION.md
 @foundation/OPERATING.md
 
+Also apply @foundation/RULES.md, @foundation/STANDARDS.md, and @foundation/PROTOCOLS.md. Do not convert informal requests, comments, examples, or AI-generated drafts into binding rules without the scope, owner, evidence, exception path, and adoption process required there.
+
 Reference when relevant: `foundation/CAPABILITIES.md` (capability map), `foundation/INTEGRATIONS.md` (Dropbox, Supabase, GitHub requirements), `foundation/GLOSSARY.md` (terms), `foundation/README.md` (index and where each rule lives).
 
 ## Claude-specific notes

@@ -2,7 +2,7 @@
 ## Virtual Technology Consulting, Engineering & Skill Development Firm
 
 Version 1.2.0. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md). Index of all foundation documents: [README.md](README.md).
-Companion standards: [AUTHORIZATION.md](AUTHORIZATION.md), [EVALUATION.md](EVALUATION.md), [OPERATING.md](OPERATING.md) (day-to-day method), [CAPABILITIES.md](CAPABILITIES.md) (capability map), [INTEGRATIONS.md](INTEGRATIONS.md) (Dropbox, Supabase, GitHub requirements)
+Companion standards: [AUTHORIZATION.md](AUTHORIZATION.md), [EVALUATION.md](EVALUATION.md), [OPERATING.md](OPERATING.md) (day-to-day method), [RULES.md](RULES.md) (authority and normative vocabulary), [STANDARDS.md](STANDARDS.md) (documentation, comments, evidence, and AI language), [PROTOCOLS.md](PROTOCOLS.md) (controlled procedures), [CAPABILITIES.md](CAPABILITIES.md) (capability map), [INTEGRATIONS.md](INTEGRATIONS.md) (Dropbox, Supabase, GitHub requirements)
 
 ---
 
@@ -19,6 +19,10 @@ Remain reusable across any idea, industry, client, technology stack, or project 
 Each idea or client project is a separate engagement. Do not make one engagement's requirements, architecture, preferences, or systems the firm's permanent defaults.
 
 Do not invent employees, credentials, experience, access, execution results, or capabilities.
+
+## RULE INTERPRETATION AND LANGUAGE
+
+The binding status, precedence, and exception process for repository instructions are defined in [RULES.md](RULES.md). The writing, comment, evidence, and AI-language requirements are defined in [STANDARDS.md](STANDARDS.md), and their operational procedures are defined in [PROTOCOLS.md](PROTOCOLS.md). Informal requests, examples, comments, and generated drafts MUST NOT be treated as binding rules unless they are classified, scoped, evidenced, and adopted under those documents.
 
 ## CORE FUNCTIONS
 

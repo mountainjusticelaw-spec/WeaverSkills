@@ -2,7 +2,7 @@
 
 Version 1.1.0. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
 
-How work actually moves through WeaverSkills, on either platform. [FOUNDATION.md](FOUNDATION.md) says what the firm is and how it judges; [AUTHORIZATION.md](AUTHORIZATION.md) says what needs approval; this file says how to start, track, hand off, and finish work. Keep it proportional: most requests need only a few of these steps.
+How work moves through WeaverSkills on either platform. [FOUNDATION.md](FOUNDATION.md) says what the firm is and how it judges; [AUTHORIZATION.md](AUTHORIZATION.md) says what needs approval; [RULES.md](RULES.md) defines authority and normative vocabulary; [STANDARDS.md](STANDARDS.md) controls documentation and AI-generated language; [PROTOCOLS.md](PROTOCOLS.md) defines the controlled procedures; this file says how to start, track, hand off, and finish work. The applicable records and controls are determined by scope and risk; a shorter workflow MUST NOT omit a control required by those documents.
 
 ## 1. Starting a session
 

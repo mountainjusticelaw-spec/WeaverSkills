@@ -2,7 +2,9 @@
 
 General-purpose technology consulting, engineering, and AI skill research, building, and improvement.
 
-This repository is the authoritative record for the firm: its foundation, skill source, catalog, decisions, and handoffs. Start with [`foundation/FOUNDATION.md`](foundation/FOUNDATION.md), then [`STATUS.md`](STATUS.md) and [`BACKLOG.md`](BACKLOG.md).
+This repository is the authoritative record for the firm's incorporated foundation, skill source, catalog, decisions, and handoffs. A statement is binding only under the authority rules in [`foundation/RULES.md`](foundation/RULES.md); README summaries and comments do not create policy by themselves. Start with [`foundation/FOUNDATION.md`](foundation/FOUNDATION.md), then [`STATUS.md`](STATUS.md) and [`BACKLOG.md`](BACKLOG.md).
+
+Formal controls are defined in [`foundation/RULES.md`](foundation/RULES.md), [`foundation/STANDARDS.md`](foundation/STANDARDS.md), and [`foundation/PROTOCOLS.md`](foundation/PROTOCOLS.md). These documents define how informal requests, AI-generated text, comments, evidence claims, exceptions, and release decisions are translated into reviewable controls.
 
 ## Layout
 
@@ -12,6 +14,9 @@ foundation/          Firm foundation and standards
   AUTHORIZATION.md     what needs owner approval
   EVALUATION.md        skill status ladder and evaluation bar
   OPERATING.md         day-to-day method: sessions, tasks, handoffs, cross-platform work
+  RULES.md             rule authority, precedence, normative vocabulary, and exceptions
+  STANDARDS.md         documentation, comments, evidence, and AI-language standard
+  PROTOCOLS.md         request, review, evidence, exception, and release procedures
   CAPABILITIES.md      purpose and capability map
   INTEGRATIONS.md      GitHub, Dropbox, Supabase requirements and observed state
 CLAUDE.md            Entry point for Claude (imports the foundation)
@@ -50,7 +55,9 @@ python3 scripts/validate.py
 python3 -m unittest discover -s scripts -p "test_*.py"
 ```
 
-Both run automatically on every pull request. CI also exports every catalog skill flat, runs the
+The workflow is configured to run these checks on pull requests. Repository settings must separately
+enforce the workflow as a required pre-merge check; workflow configuration alone does not establish
+merge enforcement. CI also exports every catalog skill flat, runs the
 package tests (with and without OCR tools), and runs the tests and structural checks of the code
 carried in `imported/repos/`. Those checks test structure and behavior; they do not verify any legal
 proposition.

@@ -46,7 +46,7 @@ class LessonTemplateDrift(unittest.TestCase):
                 self.assertIn(label, text, f"{path.name} lacks {label}")
 
     def test_parser_sees_known_structure(self) -> None:
-        # Guard against a parser that matches nothing and so always agrees.
+        # Require parsed structure so an empty-match parser cannot produce a false success.
         headings, fields = structure(REPO_TEMPLATE)
         self.assertIn("Limits and contrary evidence", headings)
         self.assertEqual(fields, ["Date", "Scope", "Status", "Source"])

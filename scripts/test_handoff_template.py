@@ -42,7 +42,7 @@ class HandoffTemplateDrift(unittest.TestCase):
         self.assertEqual(repo_fields, portable_fields)
 
     def test_structure_parser_sees_a_difference(self) -> None:
-        # Guard against a parser that matches nothing and so always agrees.
+        # Require parsed structure so an empty-match parser cannot produce a false success.
         headings, fields = structure(REPO_TEMPLATE)
         self.assertIn("Applicable authorization", headings)
         self.assertIn("Revision (commit SHA)", fields)

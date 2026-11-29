@@ -100,7 +100,7 @@ class ExportTests(unittest.TestCase):
         self.assertIsNone(marker["project"])
 
     def test_working_copy_is_outside_the_output_folder(self):
-        # A host must never see half a skill, so the copy is built beside the output folder, not in it.
+        # The host must not observe a partially copied skill; this test verifies that staging occurs beside the output folder.
         seen = []
         real = shutil.copytree
 

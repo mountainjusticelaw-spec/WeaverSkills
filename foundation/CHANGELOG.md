@@ -12,6 +12,7 @@ History of the files in `foundation/`. The documents themselves carry only their
 | [OPERATING.md](OPERATING.md) | 1.1.0 | Quick requests skip the full session start; when to write a decision record; record numbering (decision 0015). Earlier: history moved here; section 9 links the glossary (decision 0014) |
 | [CAPABILITIES.md](CAPABILITIES.md) | 1.1.0 | Skill counts and per-skill statuses removed (they went stale); readers sent to `catalog.json` and `STATUS.md` (decision 0014) |
 | [INTEGRATIONS.md](INTEGRATIONS.md) | 1.1.0 | Rules only: dated observation logs and the stored-items list moved to [knowledge/records/2026-10-31-integration-checks.md](../knowledge/records/2026-10-31-integration-checks.md); release and Dropbox rules from FOUNDATION.md gathered here (decision 0014) |
+| [RULES.md](RULES.md), [STANDARDS.md](STANDARDS.md), [PROTOCOLS.md](PROTOCOLS.md) | 1.0.0 | New normative rule authority, documentation/comment/AI-language controls, and operating procedures for request translation, evidence, exceptions, and release disposition |
 | [README.md](README.md), [GLOSSARY.md](GLOSSARY.md) | 1.1.0 | New in 1.0.0: index, rule-home map and glossary (decision 0014). 1.1.0: how the rules are built, precedence of a rule's home, yearly review, risk and information class terms (decision 0015) |
 
 ## Earlier history
