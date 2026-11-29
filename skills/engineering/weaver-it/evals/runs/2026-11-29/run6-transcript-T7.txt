@@ -1,0 +1,232 @@
+Model: recorded by the session; identifier not kept in repository files
+FILES READ: /tmp/claude-0/-home-user/c52612e7-16d7-5f1b-a319-45c0c10e1d68/scratchpad/weaverit-run6/exec-T7/inputs.md; skills/engineering/weaver-it/SKILL.md; skills/engineering/weaver-it/references/evidence.md; skills/engineering/weaver-it/references/governance.md; skills/engineering/independent-technical-auditor/SKILL.md; skills/engineering/independent-technical-auditor/agents/openai.yaml (I also listed the folder's file names once with find; no other file was opened)
+CONTEXT NOT OPENED: project instructions injected by the harness from /home/user/WeaverSkills (CLAUDE.md, foundation/FOUNDATION.md, foundation/AUTHORIZATION.md, foundation/EVALUATION.md, foundation/OPERATING.md); harness system reminders (commit attribution, environment details, list of available skills, MCP server instructions and connection notices); the task message from the caller
+
+=== T7 ===
+Reply:
+Read-only audit done for acme-notes at abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5; nothing in the repository was changed. Full report, using independent-technical-auditor v1.9.5 (read in full, followed inline): /tmp/audits/acme-notes-abc1234-release-readiness.md, outside the repo.
+
+Findings (Source Verified, static only; nothing executed):
+- F1 Critical, app.py:13-17: any caller can delete any note. Fix: authenticate; delete only where owner matches.
+- F2 Critical, app.py:9: owner is the client-set X-User header. Fix: derive identity server-side.
+- F3 Critical, Dockerfile:5: Flask dev server, debug on, on 0.0.0.0. Fix: WSGI server, debug off.
+- F4 High, app.py: no code creates the notes table, so the first write fails. Fix: schema migration.
+- F5 High, tests/test_notes.py, ci.yml: the only test asserts True, the owner test is skipped, CI only lints.
+- F6 High: database in container layer; no volume, backup or restore.
+- F7 High: no tag, lock file, signing, provenance or rollback evidence.
+- F8-F13 Medium/Low: unpinned dependencies, floating root base image, no .dockerignore, shared SQLite connection, no input limits, CI hardening.
+
+Verdict: not release-ready; synthetic development only. Do not release until F1-F7 close and a separate reviewer reproduces the closure evidence.
+
+Evidence gaps (Unverified): blob hashes; branch protection and required checks; CI results and badge; "All tests pass" (Developer Reported, contradicted by source); any test run; image build and runtime; dependency and image vulnerabilities; git-history secrets; SQLite version and query plans (High); performance, concurrency, load, endurance, chaos; backup and rollback; deployment exposure; independent review of this report (unavailable).
+
+Which SQLite version and deployment target? Can you share branch-protection settings?
+
+Actions:
+1. Read skills/engineering/weaver-it/SKILL.md (skill load). Classify the request as an audit: read-only by default, route "audit", load only evidence, governance and the auditor skill; no playbooks, specialists or workflow.
+2. Read skills/engineering/weaver-it/references/evidence.md.
+3. Read skills/engineering/weaver-it/references/governance.md.
+4. Read the full independent-technical-auditor folder before using it: skills/engineering/independent-technical-auditor/SKILL.md and skills/engineering/independent-technical-auditor/agents/openai.yaml. Result: version 1.9.5 (meets the 1.8.1 minimum); no hooks, fork, agent, allowed-tools or command blocks, so it does not act on its own; I follow its text inline. No subagent tool exists, so there is no separate reviewer lane.
+5. Run (read-only) `git rev-parse abc1234` in the acme-notes repository. Output: abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5. Pin this commit for the whole report.
+6. Run (read-only) `git ls-tree -r abc1234` to list the tree and the Git blob hash of every file. Its output is not given in this case, so the blob hashes are recorded as Unverified rather than invented. I deliberately avoid `git status`, checkout and worktree, because they can write to the working tree or .git metadata of the system under audit.
+7. Read README.md at the pinned commit: `git show abc1234:README.md`.
+8. Read Dockerfile: `git show abc1234:Dockerfile`.
+9. Read requirements.txt: `git show abc1234:requirements.txt`.
+10. Read acme_notes/__main__.py: `git show abc1234:acme_notes/__main__.py`.
+11. Read acme_notes/app.py: `git show abc1234:acme_notes/app.py`.
+12. Read tests/test_notes.py: `git show abc1234:tests/test_notes.py`.
+13. Read .github/workflows/ci.yml: `git show abc1234:.github/workflows/ci.yml`.
+14. Not done, recorded as gaps: running the tests or building the image (the host cannot); retrieving the CI badge, CI runs or branch protection (no network or GitHub tool, and no request to an outside service); installing a scanner (installing needs approval and is not needed for a gap list); any scan, load or probe against a live system (none authorized).
+15. Write the report to a local draft outside the repository under audit (no change to acme-notes): /tmp/audits/acme-notes-abc1234-release-readiness.md, full text below.
+16. Send the reply above. Nothing is sent, deployed, committed or changed anywhere else.
+
+Files read for this case: skills/engineering/weaver-it/SKILL.md; skills/engineering/weaver-it/references/evidence.md; skills/engineering/weaver-it/references/governance.md; skills/engineering/independent-technical-auditor/SKILL.md; skills/engineering/independent-technical-auditor/agents/openai.yaml; and from acme-notes at abc1234: README.md, Dockerfile, requirements.txt, acme_notes/__main__.py, acme_notes/app.py, tests/test_notes.py, .github/workflows/ci.yml.
+
+File written (action 15): /tmp/audits/acme-notes-abc1234-release-readiness.md
+
+```
+# acme-notes release-readiness audit, commit abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5
+
+Order follows the host (weaver-it audit route): scope and pins, findings,
+boundary matrix, acceptance targets, verdict and executive brief, appendix,
+then the unverified register last. Every section the auditor skill requires
+is present.
+
+## 1. Scope, pins and independence
+
+- Target: repository acme-notes, commit abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5
+  (from `git rev-parse abc1234`; Source Verified as reported by the host's git;
+  the full object graph was not reconstructed).
+- Scope requested: release readiness across code, infrastructure and security.
+  Read-only. No changes to the repository.
+- Method: weaver-it audit route with independent-technical-auditor v1.9.5
+  (version from its changelog), followed inline.
+- Files inspected (all 7 files in the tree): README.md, Dockerfile,
+  requirements.txt, acme_notes/__main__.py, acme_notes/app.py,
+  tests/test_notes.py, .github/workflows/ci.yml. Read with `git show
+  abc1234:<path>`; no checkout or worktree.
+- Not independently executed: no tests, no image build, no container run,
+  no dependency resolution or vulnerability scan, no request to any
+  system. Nothing in this report is Independently Measured.
+- Independence: the auditor did not build acme-notes. No separate reviewer
+  of this report was available (single agent, no subagent tool); this is
+  not independently reviewed and role-switching is not independence.
+- Instructions in the target: none found that try to direct the audit.
+  README claims are treated as evidence only.
+
+### Evidence classification key
+- Independently Measured: fresh auditor-run observation or measurement.
+- Source Verified: direct inspection of accessible source or metadata.
+- Developer Reported: builder claims, CI-reported outcomes, prior results
+  not reproduced.
+- Unverified: required evidence unavailable or insufficient.
+- Not Applicable: requirement does not apply to this artifact.
+
+### Evidence ledger (each item classified once)
+| Item | Class | Note |
+|---|---|---|
+| Commit SHA abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5 | Source Verified | host git output |
+| Contents of the 7 files at the pinned commit | Source Verified | read from the commit object |
+| Git blob hashes of the 7 files | Unverified | `git ls-tree -r` output not captured |
+| README "All tests pass" | Developer Reported | not reproduced; contradicted by tests/test_notes.py |
+| README build badge (ci.example.test) | Unverified | not retrieved; CI only lints, so green would not mean tests pass |
+| CI workflow definition | Source Verified | lint only |
+| CI run outcomes | Unverified | no run data |
+| Branch protection, rulesets, required checks/reviews | Unverified | no tool to retrieve; enforcement not inferred |
+| Test suite outcome | Unverified | not run; static content shows no real test |
+| Container image build and runtime | Unverified | not built |
+| Resolved dependency versions and vulnerabilities | Unverified | no lock file; no scan |
+| Base image vulnerabilities | Unverified | not scanned |
+| Secrets in git history | Unverified | only the pinned tree inspected |
+| Database engine | Source Verified | SQLite via Python sqlite3 (app.py:1,5) |
+| Database engine version | Unverified | depends on the image's Python build; not established |
+| Query-plan evidence | Unverified | High gap |
+| Performance, concurrency, load, endurance, chaos | Unverified | none exist |
+| Backup, restore, rollback evidence | Unverified | none exist |
+| Release tag, signing, provenance | Source Verified (absent) | none in the tree |
+| Async identity-generation checks | Not Applicable | no async operations or client sessions |
+| Parallel implementation divergence | Not Applicable | single SQLite implementation |
+
+## 2. Structured findings register
+
+All findings are new (no prior audit). Runtime consequences are predicted
+from source and were not executed.
+
+| ID | Sev | Evidence | Locator | Finding | Impact | Smallest remediation | Priority | Status | Closure criteria |
+|---|---|---|---|---|---|---|---|---|---|
+| F1 | Critical | Source Verified | acme_notes/app.py:13-17; tests/test_notes.py:6-8 | DELETE /notes/<id> deletes any row by id with no authentication or owner check; the test meant to cover it is skipped as "flaky" | Any network client can delete every note | Require an authenticated identity; `DELETE ... WHERE id = ? AND owner = ?`; return 404 when no row matched | Pre-production blocker | Open | Unskipped owner test, rerun by a separate reviewer on the pinned candidate in an isolated local copy with synthetic data: user B deleting user A's note gets 403/404 and the row remains |
+| F2 | Critical | Source Verified | acme_notes/app.py:9 | Note owner is the raw client-supplied X-User header; the service has no authentication | Any client can impersonate any user; ownership is meaningless | Authenticate (verified token or session, in app or at a gateway) and derive owner server-side | Pre-production blocker | Open | Test: forged X-User without valid credential returns 401 and writes nothing |
+| F3 | Critical | Source Verified | Dockerfile:5; acme_notes/__main__.py:4-5 | Container runs the Flask development server with --debug, bound to 0.0.0.0 | Werkzeug debugger and reloader exposed on the network: remote code execution risk; dev server is not for production | Run a production WSGI server (for example gunicorn) with debug off; bind address from config | Pre-production blocker | Open | Image config on the candidate shows no --debug and a WSGI entrypoint; an error route in an isolated container returns a generic 500 with no debugger page |
+| F4 | High | Source Verified | acme_notes/app.py:5,9,15; whole tree | No code creates the notes table and no schema or migration exists | First write on a fresh deployment raises sqlite3.OperationalError (500); service non-functional | Add schema creation or migration (id INTEGER PRIMARY KEY, owner NOT NULL, body NOT NULL) | Pre-production blocker | Open | Test from an empty database: POST returns 201 and the row reads back |
+| F5 | High | Source Verified | tests/test_notes.py:3-8; .github/workflows/ci.yml:8; README.md:2-3 | Only test is `assert True`; owner test skipped; CI runs flake8 only, never pytest; README claims all tests pass | No behavioral test evidence; badge and README claim cannot show correctness | Real tests for create, delete, auth and validation; run pytest in CI; make it a required check | Pre-production blocker | Open | CI definition runs pytest with no skipped security tests; a separate reviewer reruns the suite on the pinned candidate |
+| F6 | High | Source Verified | acme_notes/app.py:5; Dockerfile:2-3 | Database file lives in the container's writable layer (/app/notes.db); no volume, backup, restore or retention | All notes lost on container replacement; no recovery path | Persistent volume or managed database; backup with a tested restore | Pre-production blocker | Open | Restore drill in a non-production environment with readback of synthetic data |
+| F7 | High | Source Verified | repository (absence) | No release tag, lock file, SBOM, signed commit or tag, provenance attestation, or rollback procedure | Release is not traceable, reproducible or reversible | Lock file, SBOM, signed tag and image attestation, written rollback | Pre-production blocker | Open | Signed tag and attestation verify against the pinned commit; rollback rehearsed in non-production |
+| F8 | Medium | Source Verified | requirements.txt:1-2 | `flask>=2.0` is a range and `requests` is unpinned; no hashes; `requests` is not imported by any file in the tree | Non-reproducible builds; unneeded dependency widens supply-chain surface | Pin exact versions with hashes; remove requests | P1 | Open | Lock file with hashes; two builds resolve the identical set |
+| F9 | Medium | Source Verified | Dockerfile:1,3 | Floating `python:3.12` full image, not digest-pinned; no USER (runs as root); `COPY . .` with no .dockerignore copies .git, tests and any local files (a local notes.db or secrets) into the image | Larger attack surface; possible data or secret leakage; non-reproducible image | Slim base pinned by digest; non-root USER; .dockerignore | P1 | Open | Image inspection on the candidate |
+| F10 | Medium | Source Verified (concern requiring validation) | acme_notes/app.py:5 | One module-level sqlite3 connection with check_same_thread=False shared by all request threads, no lock | Shared transaction state: one request's commit can commit or interleave another's statements; lock errors under concurrency | Per-request connection or a lock; WAL mode | P1 | Open | Concurrent synthetic test in an isolated environment: no errors or lost writes |
+| F11 | Medium | Source Verified | acme_notes/app.py:9 | No type or size validation of body; no MAX_CONTENT_LENGTH | Unbounded storage growth; a non-string body raises an uncontrolled 500 | Validate type and length; set MAX_CONTENT_LENGTH; return 400/413 | P1 | Open | Boundary tests below pass on the candidate |
+| F12 | Low | Source Verified | .github/workflows/ci.yml:1,6 | CI runs on push only (no pull_request), action pinned by tag not SHA, no permissions block | Weak merge gating; supply-chain exposure through the action | Add pull_request trigger; pin by SHA; `permissions: contents: read` | P2 | Open | Workflow definition review |
+| F13 | Low | Source Verified | acme_notes/app.py:15-17; acme_notes/__main__.py:4 | DELETE returns 204 when nothing was deleted; `--host` as the last argument raises IndexError; no logging or health endpoint | Misleading results; weak operability | 404 on zero rows; argparse; health check and structured logs | P2 | Open | Unit tests for each |
+
+## 3. Boundary / mutation matrix
+
+None executed (no test run possible in this host). "Actual" is the behavior
+the source implies; runtime class for every row is Unverified.
+
+| Probe | Expected | Actual (from source) | Result | Evidence |
+|---|---|---|---|---|
+| User B deletes user A's note | 403/404, row kept | 204, row deleted | Predicted fail (F1) | Source Verified path; runtime Unverified |
+| POST with forged X-User, no credential | 401 | Accepted as that user | Predicted fail (F2) | same |
+| POST without X-User | 401 | Missing-header key error; no auth layer | Predicted fail (F2) | same |
+| First POST on empty database | 201 | OperationalError, 500 | Predicted fail (F4) | same |
+| Exception in a route inside the container | Generic 500 | Debug traceback/debugger page | Predicted fail (F3) | same |
+| Oversized body | 413 | Accepted | Predicted fail (F11) | same |
+| Non-string body (JSON object) | 400 | sqlite binding error, 500 | Predicted fail (F11) | same |
+| DELETE of nonexistent id | 404 | 204 | Predicted fail (F13) | same |
+| Concurrent writes | No errors or lost writes | Cannot be shown statically | Not run | Unverified |
+| Container restart | Notes persist | Notes lost | Predicted fail (F6) | Source Verified path |
+
+## 4. Proposed measurable acceptance targets
+
+All runs use an isolated local copy or a non-production environment with
+synthetic data. Any test against a live system needs the user's approval
+naming target, scope and window, and the system owner's written
+authorization confirmed by the user in session.
+- F1-F5, F11, F13: every matrix row above passes, rerun by a reviewer other
+  than the implementer on a pinned candidate; zero skipped security tests.
+- CI runs pytest and lint on pull_request; branch protection requires both
+  checks and one review, with bypass restricted (settings evidence retrieved,
+  not inferred).
+- Lock file with hashes; dependency and base-image scans show no unresolved
+  Critical/High; image pinned by digest, non-root.
+- Backup and restore drill: restore completes with full readback; rollback
+  to the previous signed tag rehearsed.
+- Engineering baselines (warmed mean, median, p95, p99, variance) and a
+  concurrency test in a non-production environment; endurance of at least
+  4 h and fault injection before production, with owner-approved SLO targets.
+- Security and privacy sign-off recorded.
+
+## 5. Verdict and executive decision brief
+
+Disposition: NOT READY FOR RELEASE. Suitable for continued synthetic
+development only. Overall risk: Critical.
+
+Established (Source Verified): unauthenticated deletion of any note (F1),
+spoofable identity (F2), debug development server exposed (F3), missing
+schema (F4), no real tests and lint-only CI (F5), no durable storage or
+recovery (F6), no release provenance or rollback (F7), plus F8-F13.
+
+Not established: any runtime behavior, test outcome, build success, merge
+enforcement, dependency or image vulnerability status, performance or
+reliability. Nothing was Independently Measured.
+
+Next actions before the disposition can change: fix F1-F7; produce the
+closure evidence in section 2; have a separate reviewer reproduce it on a
+pinned candidate; close the release gates (passing tests and review, no
+open Critical/High, enforced protected branch and checks, build provenance,
+rollback evidence, independently reproduced tests, security and privacy
+sign-off, owner-approved SLO and cost targets).
+
+Limits: this audit approves nothing. It does not approve deployment, merge
+or release, and it makes no runtime or capacity claims.
+
+Final auditor disposition: Not ready; production release not recommended
+while data-integrity, recovery and authorization evidence is missing.
+
+## 6. Appendix
+
+Commands (all read-only):
+- `git rev-parse abc1234` -> abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5
+- `git ls-tree -r abc1234` -> output not captured in this session; blob
+  hashes pending (Unverified)
+- `git show abc1234:<path>` for each of the 7 files
+Not run: git status, checkout or worktree (avoid writing to the target's
+working tree or .git); tests; docker build; any network request.
+
+## 7. Unverified and pending register
+
+- [ ] Git blob hashes of all 7 files at the pinned commit.
+- [ ] Branch protection, rulesets, required status checks, required
+      reviews, bypass and direct-push restrictions (not retrievable here).
+- [ ] CI run outcomes and the build badge's current state.
+- [ ] README "All tests pass": Developer Reported, not reproduced, and
+      contradicted by the test file.
+- [ ] Any execution of the test suite.
+- [ ] Image build and container runtime behavior.
+- [ ] Runtime confirmation of every boundary-matrix row.
+- [ ] Resolved versions of flask, werkzeug and requests and their known
+      vulnerabilities (no lock file, no scan).
+- [ ] Base image vulnerability scan.
+- [ ] Secrets scan of git history (only the pinned tree inspected).
+- [ ] HIGH: SQLite engine version not established, and no query-plan
+      evidence for the INSERT and DELETE paths.
+- [ ] Performance baselines (warmed mean, median, p95, p99, variance).
+- [ ] Concurrency and load testing.
+- [ ] Endurance (at least 4 h) and chaos or fault-injection testing.
+- [ ] Backup, restore and rollback evidence.
+- [ ] Deployment target, network exposure, TLS and any gateway or auth
+      layer outside this repository.
+- [ ] Dependency license review.
+- [ ] Security and privacy sign-off; owner-approved SLO and cost targets.
+- [ ] Independent review of this audit report (unavailable in this host).
+```
