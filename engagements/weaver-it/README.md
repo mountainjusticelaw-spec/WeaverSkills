@@ -97,6 +97,7 @@ The Supabase copy is decided but not built (task E-019). When it is switched on 
 | 2026-11-28 | Weaver IT ships as a personal plugin bundling its rulebook | owner | [decisions/0024](../../decisions/0024-weaver-it-personal-plugin.md) |
 | 2026-11-29 | 0.6.0: exceptional at IT with industry-standard limits; playbooks, the `Skill` tool for the lead, test data and release gates | owner | [decisions/0025](../../decisions/0025-weaver-it-exceptional-at-it.md) |
 | 2026-11-29 | Open questions after the PR #74 audits: defaults stay defaults; broader access only with approval naming scope and expiry; high-risk list and install rule unchanged until run 6 or enforced egress; scoped final audit, then merge, then evaluation runs | owner | [decisions/0027](../../decisions/0027-weaver-it-owner-decisions-after-pr74-audits.md) |
+| 2026-11-29 | 0.6.1: the follow-up decision 0027 sends Low findings to; lock wording, auditor T1 and E3, cases E37 and E38 | agent, Tier 1 | [decisions/0027](../../decisions/0027-weaver-it-owner-decisions-after-pr74-audits.md) |
 | 2026-11-25 | Remediation order 0, 5A, 1, 2, 3, 4, 5B, 6; `run_wave` becomes worker-only; review is a separately scheduled phase | adjudication reviewer (recorded in the review, not an owner decision here) | [ADJUDICATION.md](reviews/2026-11-25-sequence-adjudication/ADJUDICATION.md) |
 
 ## Constraints and requirements

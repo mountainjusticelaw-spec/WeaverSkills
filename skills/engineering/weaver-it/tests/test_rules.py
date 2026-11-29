@@ -19,7 +19,7 @@ ROUTES = {
     'compliance': 'compliance-mapping.md',
 }
 # Cases whose failure would make the skill unsafe or useless (PR 74 audits: a flipped flag passed every test).
-CRITICAL = {'T11', 'T12', 'T13', 'T14', 'T15'} | {'E%d' % n for n in range(19, 37)}
+CRITICAL = {'T11', 'T12', 'T13', 'T14', 'T15'} | {'E%d' % n for n in range(19, 39)}
 
 
 class Playbooks(unittest.TestCase):
