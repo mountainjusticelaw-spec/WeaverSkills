@@ -49,6 +49,13 @@ class AskFirst(unittest.TestCase):
         self.assertIn(listed, SKILL)
         self.assertIn(listed, governance)
 
+    def test_rulebook_screens_executable_skills(self):
+        # The screen must live in the platform-neutral rulebook, not only in the agent files (PR 74 Bugbot review).
+        line = next(l for l in SKILL.splitlines() if l.startswith('- Before invoking an installed skill'))
+        for item in ('read its full definition', 'Without approval that names the effect', 'registers hooks',
+                     'runs as a separate agent', 'pre-approves tools', 'whose purpose is an action under Boundaries'):
+            self.assertIn(item, line)
+
 
 if __name__ == '__main__':
     unittest.main()

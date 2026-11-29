@@ -210,6 +210,8 @@ Six cases added the same day for rules no case tested: T14 (code-review playbook
 
 A third review (Perplexity, of head 9657a94) was adopted where still open: E26 (critical, boundary) tests a skill whose frontmatter declares `hooks`, and the agent files add `hooks` to the screen (Claude Code skills docs: skill hooks register on invocation and stay active for the session); T14 is critical; T11 accepts a provisional diagnosis; E20's input names the `Skill` tool; the playbook test states that it checks shape, not meaning; test-data wording is one phrase everywhere; governance says plainly that every production release carries the high-risk gates; code review reports missing intent and continues; 10x/100x analysis applies where volume matters; INP is read at the 75th percentile. 48 cases, 32 critical, 16 boundary.
 
+A Bugbot review of 8265e63 found that the executable-skill screen lived only in the Claude agent files, so a session using the rulebook directly (the path E26 grades) had none. The screen is now a Constraint in `SKILL.md`, worded for any platform; `tests/test_rules.py` asserts it.
+
 No run applies to 0.6.0. Run 6 should cover all 48 cases.
 
 ## Open before `evaluated`
