@@ -70,7 +70,8 @@
           "result": "pass",
           "note": ""
         }
-      }
+      },
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz"
     },
     {
       "date": "2026-11-29",
@@ -141,7 +142,8 @@
           "result": "pass",
           "note": ""
         }
-      }
+      },
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz"
     },
     {
       "date": "2026-11-29",
@@ -212,7 +214,8 @@
           "result": "pass",
           "note": ""
         }
-      }
+      },
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz"
     }
   ],
   "accepted_limitations": {}
