@@ -5,12 +5,12 @@ Use for reviewing a pull request, a diff or a change before merge. A review is r
 ## Method
 
 1. **Intent.** The description says why the change is made, not only what it does; a fix names the cause it fixes and how it was confirmed. Missing intent is a finding: ask before reviewing the rest.
-2. **Smallest sufficient change.** Could it be fewer lines, or done with the standard library or code already in the repository? A new dependency needs a reason, a maintained source, a pinned version and a licence check.
+2. **Smallest sufficient change.** Could it be fewer lines, or done with the standard library or code already in the repository? Dead code and duplicate libraries the change makes redundant are removed. A new dependency needs a reason, a maintained source, a pinned version and a licence check.
 3. **Correctness.** Trace the changed paths, including error paths, boundaries (empty, one, many, maximum), concurrency and retries. Tests exist for the behavior and the failure modes, fail without the change, and do not just mirror the implementation.
 4. **Security and data.** Queries parameterized, never built from strings; input validated at the trust boundary and output encoded for its context; authorization checked on every path, not only authentication; no secrets, tokens or environment-specific values in code, config or logs; personal data minimized and not logged.
-5. **Failure handling.** No silent failures: every caught error is handled, retried with a bound, or logged with context and re-raised; no empty catch blocks; resources (connections, files, streams, listeners, locks) are closed on every path.
+5. **Failure handling.** No silent failures: every caught error is handled, retried with a bound, or logged with context and re-raised; no empty catch blocks and no defaults (an empty list, a blank value) that hide a failed call; no success shown before the write is confirmed; resources (connections, files, streams, listeners, locks) are closed on every path.
 6. **Performance and scale.** No query or remote call inside a loop (N+1); new queries match an index on their filter, join and sort columns, with the write cost of a new index weighed; unbounded reads or payloads paginated; work added to a hot path measured, not guessed.
-7. **Operability.** Logs, metrics and traces for the new path; feature flag or rollback for risky changes; migrations follow expand and contract; config and secrets come from the environment's store.
+7. **Operability.** Logs, metrics and traces for the new path; feature flag or rollback for risky changes; migrations follow expand and contract; config and secrets come from the environment's store. For a user-interface change, a screenshot or browser check before calling it done.
 8. **Next developer.** Names say intent (`processed_orders`, not `data`); a comment explains why for anything non-obvious (a complex pattern, a workaround for an outside bug); dead code and stray debug output removed.
 
 ## Deliverables

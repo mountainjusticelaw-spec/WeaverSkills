@@ -17,7 +17,7 @@ Decision memo with a comparison table (each option's cost, failure modes, securi
 
 ## Pitfalls
 
-Comparing features alone; ignoring integration and exit cost; trusting marketing claims or expired certifications; choosing by popularity; leaving out the option of keeping things as they are.
+Comparing features alone; ignoring integration and exit cost; trusting marketing claims or expired certifications; choosing by popularity or novelty instead of the simplest option that survives the projected volume; leaving out the option of keeping things as they are.
 
 ## Boundaries
 

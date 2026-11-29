@@ -2,6 +2,6 @@
   "note": "Content digest of the plugin for each version (scripts/build_weaver_it_plugin.py --digest). An installed copy only updates when the version changes, so a content change needs a new version and a new line here.",
   "versions": {
     "0.1.0": "ffa57603f19f0f725d32bc8a8f5b5c73a2c5a041fbf9b8d2165afa83cd2ba89c",
-    "0.2.0": "3dc5319132625cd534a2796f472b477a817fc16b73dcd249872184e60d697286"
+    "0.2.0": "53c1d943a44106dfc370cb9037eeb12cbdee6216ed99be3c3a48642cb446b3fe"
   }
 }
