@@ -1,6 +1,6 @@
 # Foundation
 
-Version 1.1.0. Index of the firm's governing documents. Everything here applies to every engagement and both platforms (Claude and ChatGPT/Codex).
+Version 1.2.0. Index of the firm's governing documents. Everything here applies to every engagement and both platforms (Claude and ChatGPT/Codex).
 
 **How the rules are built:** one baseline applies to every agent and skill, modeled on common industry practice. Extra controls attach only to the individual skills whose function needs them, through risk classes in [AUTHORIZATION.md](AUTHORIZATION.md); the firm as a whole does not carry the controls of its riskiest skill.
 
@@ -12,6 +12,9 @@ Version 1.1.0. Index of the firm's governing documents. Everything here applies 
 | [AUTHORIZATION.md](AUTHORIZATION.md) | What proceeds on standing authority (Tier 1) and what needs the owner's explicit approval (Tier 2) | Every session |
 | [EVALUATION.md](EVALUATION.md) | Skill statuses and the evidence each one requires | Every session |
 | [OPERATING.md](OPERATING.md) | Day-to-day method: starting, sizing, tasks, branches, handoffs, evidence labels, reporting | Every session |
+| [RULES.md](RULES.md) | What makes a statement binding; precedence between conflicting instructions; normative vocabulary; rule record fields; rule changes and exceptions | Before treating a request, comment, example or draft as a rule |
+| [STANDARDS.md](STANDARDS.md) | How rule-bearing documents, READMEs, comments, evidence statements and AI-generated text are written | When writing or reviewing governing text, comments or skill instructions |
+| [PROTOCOLS.md](PROTOCOLS.md) | Procedures P-01 to P-06: request to rule, comment and README review, AI-generated change review, evidence claims, exceptions, release disposition | When one of their triggers occurs |
 | [CAPABILITIES.md](CAPABILITIES.md) | What the firm offers and which skills support it | When scoping work |
 | [INTEGRATIONS.md](INTEGRATIONS.md) | Rules for GitHub, Dropbox, Supabase and credentials | When a step touches one of them |
 | [GLOSSARY.md](GLOSSARY.md) | Terms and how the evidence-label sets correspond | When a term is unclear |
@@ -25,6 +28,15 @@ Each rule has one home. Other files link to it rather than restate it. When a su
 
 | Rule | Home |
 |---|---|
+| What makes a statement binding; precedence between conflicting instructions | RULES.md sections 1 and 2 |
+| Meaning of MUST, SHOULD, MAY, UNVERIFIED, OWNER | RULES.md section 3 |
+| Fields every new or changed rule records | RULES.md section 4 |
+| Classifying a plain-language request before acting on it | RULES.md section 5; procedure PROTOCOLS.md P-01 |
+| How a rule changes; exceptions | RULES.md sections 6 and 7; procedure PROTOCOLS.md P-05 |
+| Structure of rule-bearing documents; prohibited ambiguous wording; comments; TODO format | STANDARDS.md section 4; review procedure PROTOCOLS.md P-02 |
+| Wording of results and completion claims | STANDARDS.md section 4.5; PROTOCOLS.md P-04 |
+| Review of AI-generated rule text | STANDARDS.md section 4.6; PROTOCOLS.md P-03 |
+| Release and production disposition | PROTOCOLS.md P-06; approval in AUTHORIZATION.md |
 | What needs owner approval; unlisted actions | AUTHORIZATION.md |
 | Risk classes and the extra controls each skill carries | AUTHORIZATION.md "Risk classes"; checked by `scripts/validate.py` |
 | Information classes and where each may be stored | AUTHORIZATION.md "Information classes" |

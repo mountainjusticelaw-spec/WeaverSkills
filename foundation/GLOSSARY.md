@@ -1,6 +1,6 @@
 # Glossary
 
-Version 1.1.0. Definitions only; the rules are in the documents each entry points to ([index](README.md)).
+Version 1.2.0. Definitions only; the rules are in the documents each entry points to ([index](README.md)).
 
 ## Authority and records
 
@@ -20,6 +20,15 @@ Version 1.1.0. Definitions only; the rules are in the documents each entry point
 | Baseline | The rules every agent and skill follows (Tier 1, Tier 2, unlisted actions, information classes) | AUTHORIZATION.md |
 | Risk class | `low`, `moderate` or `high`, set per skill by what it can do; adds controls to that skill only | AUTHORIZATION.md "Risk classes" |
 | Information class | Public, Internal, Confidential, Client-privileged; decides where material may be stored | AUTHORIZATION.md "Information classes" |
+| Binding statement | A rule in a governing document, a named owner decision, a scoped engagement rule, or a documented executable control; nothing else binds by itself | RULES.md section 1 |
+| Precedence | The order that settles conflicting statements, from law and professional obligation down to examples and conversation | RULES.md section 2 |
+| MUST, SHOULD, MAY | Normative vocabulary with fixed meanings; ordinary words such as "usually" or "safe" do not create a requirement | RULES.md section 3 |
+| UNVERIFIED | Required evidence is absent or insufficient; never presented as a verified result | RULES.md section 3 |
+| Rule ID | Stable identifier for a new or changed rule, such as `DOC-RULE-001` | RULES.md section 4 |
+| Effective | In force as the repository's current record; not the same as adopted by the owner | RULES.md section 6; decisions/0004 |
+| Exception | A named, time-limited, approved departure from a rule, with compensating controls; never standing authority | RULES.md section 7; PROTOCOLS.md P-05 |
+| Release disposition | The owner's recorded approve, reject or conditional decision on an installation, release or production use | PROTOCOLS.md P-06 |
+| Protocol P-01 to P-06 | The firm's procedures for request to rule, comment and README review, AI change review, evidence claims, exceptions, and release disposition | PROTOCOLS.md |
 
 ## Two different "stages"
 
