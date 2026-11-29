@@ -40,12 +40,12 @@ Inspection: every upstream package was read in full by an inspector before adapt
 | `frontend-design` | web | 0.2.0 | anthropics/skills @ `ca45fc4` (adapted 2026-11-26) | yes | yes | 0.1.0 yes; 0.2.0 not re-observed | written, not run (yes) | no | no scripts |
 | `mcp-builder` | integrations | 0.2.0 | anthropics/skills @ `ca45fc4` (adapted) | yes | yes | yes | written, not run (yes) | no | `connections.py`, `evaluation.py`: Python AST parse ok (not run) |
 | `architecture-designer` | architecture | 0.2.0 | Jeffallan/claude-skills @ `078a25c` (adapted 2026-11-26) | yes | yes | 0.1.0 yes; 0.2.0 not re-observed | written, not run (yes) | no | no scripts |
-| `sql-pro` | data | 0.2.0 | Jeffallan/claude-skills @ `078a25c` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `greenfield-migration` | data | 0.1.0 | bikundo/greenfield-migration-skill @ `cf89717` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `sql-pro` | data | 0.3.0 | Jeffallan/claude-skills @ `078a25c` (adapted 2026-10-31, 2026-11-27) | yes | yes | 0.1.0 yes; 0.3.0 not re-observed | written, not run (yes) | no | no scripts; the corrected PostgreSQL examples (gap query, percentiles, before/after rewrite) run on a throwaway PostgreSQL 16.15, builder-run 2026-11-27; MySQL and SQL Server examples not run |
+| `greenfield-migration` | data | 0.2.0 | bikundo/greenfield-migration-skill @ `cf89717` (adapted 2026-10-31, 2026-11-27) | yes | yes | 0.1.0 yes; 0.2.0 not re-observed | written, not run (yes) | no | no scripts |
 | `two-axis-code-review` | engineering | 0.1.0 | mattpocock/skills @ `4ae2317` (adapted) | yes | yes | yes | written, run 2026-11-04 (yes) | evaluated 2026-11-04; not installed | no scripts |
-| `testing-strategy` | engineering | 0.1.0 | anthropics/knowledge-work-plugins @ `2574e29` | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `incident-response` | reliability | 0.2.0 | anthropics/knowledge-work-plugins @ `2574e29` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `promptfoo-evals` | ai-engineering | 0.2.0 | promptfoo/promptfoo @ `5582f34` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `testing-strategy` | engineering | 0.2.0 | anthropics/knowledge-work-plugins @ `2574e29` (adapted 2026-11-27) | yes | yes | 0.1.0 yes; 0.2.0 not re-observed | written, not run (yes) | no | no scripts |
+| `incident-response` | reliability | 0.3.0 | anthropics/knowledge-work-plugins @ `2574e29` (adapted; repaired 2026-11-28) | yes | yes | 0.2.0 yes; 0.3.0 not re-observed | written, not run (yes) | no | no scripts |
+| `promptfoo-evals` | ai-engineering | 0.3.0 | promptfoo/promptfoo @ `5582f34` (adapted; repaired 2026-11-28) | yes | yes | 0.2.0 yes; 0.3.0 not re-observed | written, not run (yes) | no | no scripts |
 | `security-and-hardening` | security | 0.2.0 | addyosmani/agent-skills @ `8bfcc1f` (adapted) | yes | yes | yes | written, run 2026-11-04 (yes) | evaluated 2026-11-04; not installed | no scripts |
 | `api-and-interface-design` | architecture | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `documentation-and-adrs` | architecture | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` | yes | yes | yes | written, not run (yes) | no | no scripts |

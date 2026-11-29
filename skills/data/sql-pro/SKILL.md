@@ -85,12 +85,14 @@ Key things to check in the output:
 ### Before / After Optimization Example
 ```sql
 -- BEFORE: correlated subquery, one execution per row (slow)
-SELECT order_id,
+SELECT o.id AS order_id,
        (SELECT SUM(quantity) FROM order_items oi WHERE oi.order_id = o.id) AS item_count
 FROM orders o;
 
 -- AFTER: single aggregation join (fast)
-SELECT o.order_id, COALESCE(agg.item_count, 0) AS item_count
+-- COALESCE returns 0 where BEFORE returned NULL for an order with no items;
+-- drop it if callers rely on NULL, so the rewrite does not change results
+SELECT o.id AS order_id, COALESCE(agg.item_count, 0) AS item_count
 FROM orders o
 LEFT JOIN (
     SELECT order_id, SUM(quantity) AS item_count
