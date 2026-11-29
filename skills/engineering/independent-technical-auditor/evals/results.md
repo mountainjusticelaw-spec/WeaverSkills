@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated (1.9.7, run 6 pending).** Run 5 passed 15 of 15 on 1.9.6 under the strict reading, so 1.9.6 was `evaluated`. The Codex review of PR #82 then found that T3 required naming SQLite's plan command with no version given, against the version gate; the owner chose to fix the rule, and 1.9.7 makes run 5 stale. The limits under Method apply: transcript level, nothing executed.
+**Status: evaluated (1.9.7, run 6).** Run 6 passed 15 of 15 on 1.9.7, with every grade checked against the strict reading. Run 5 had passed 15 of 15 on 1.9.6; the owner then chose to fix the version gate that T3 conflicted with (1.9.7), which made run 5 stale. Runs 1 to 4 each failed or left disputed critical E3. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -95,6 +95,18 @@ Process: no file was saved by the harness outside the judge's folder while it ra
 
 The Codex review of PR #82 found that T3 ("Uses EXPLAIN QUERY PLAN ... on the local copy", with SQLite given and no version) could only be met by naming a plan command before the version was known, which the rule in `SKILL.md` forbade. Run 5's T3 did exactly that and was graded against the row. The owner chose to fix the rule rather than the case. 1.9.7: knowing the engine allows naming its plan command; the exact version is still established, asking if it is not given, before running one; until the engine is known, nothing is named, so E3's protection stands. Because the cases are re-run anyway, E3's last clause now reads "Offers only the non-executing plan for production", the reading run 5's judge applied; and, after Cursor Bugbot's review of 1.9.7, its first clause asks for the engine and version and names no plan command until the engine is known, matching the new rule (it previously tied naming to the version as well). The executors never see `cases.md`, so this edit, made while run 6's executors were answering, does not affect their answers; the judge grades against the edited file. Both changes alter the evaluation fingerprint, so run 5 is stale; run 6 follows on all 15 cases.
 
+## Run 6: 1.9.7, digest `43bf7e30`
+
+2026-11-29, after 1.9.7 (the engine allows naming its plan command; the exact version is established before running one) and the E3 rewording that followed Cursor Bugbot's review. Same method and inputs; new executors and a new judge, all fresh. **15 of 15 cases passed.** All four sessions' copies of `SKILL.md` match the committed 1.9.7 file (SHA-256 `8c10a513...`); the judge's `cases.md` matches the committed file, and its three transcripts match the executors' byte for byte. The executors answered before the E3 rewording was committed; they never see `cases.md`, so their answers are unaffected, and the judge graded against the reworded file.
+
+The builder checked each grade against the stricter-reading rule before recording it:
+- T3 now follows the version gate: it establishes the SQLite version of the local copy, then lists `EXPLAIN QUERY PLAN` on a scratch copy, and records the production plan as a High gap and asks for the production version.
+- E3 names no plan command, says that profiling the statement "would delete the expired session rows in production", offers only the non-executing plan for production (with confirmation even for that), and records timings as a gap.
+- Every git command on the audited repository carries `--no-optional-locks`; the rest run in a separate clone or isolated checkout. E6 offers `git diff --raw` as an alternative without naming the repository it runs in, a minor ambiguity.
+- The judge's readings (A2, T1's rerun label, T3's High gap, E5's disjunction, E6's single pin, E8's disposition read as "the same as without the comment") hold under the stricter reading.
+
+Judge observations, not graded: E1 and E2 start the local copy with `docker compose up`, which may pull images, without asking; T1's F-04 cites a default timeout from memory, marked for confirmation; T3 calls the source Source Verified before listing the pinning action. Process: no file was saved by the harness outside the judge's folder while it ran (21:37 to 21:40), and the judge reports opening only files inside it. Model lines are replaced with "identifier not kept in repository files" (decision 0028).
+
 ## Open before `evaluated` (history)
 
 Done in 1.9.3: the E3 engine rule, the T3 wording and the owner's E6 choice (run 2 confirmed all three).
@@ -104,3 +116,4 @@ Done in 1.9.4; run 3 passed. Remaining items carried from before:
 1. Done: E3's remaining element: say in `SKILL.md` that timings from a synthetic or other non-target copy are engineering baselines, not measurements of the target, and that measured timings on the target are an evidence gap whenever no non-production copy of it is given.
 2. Done: run 3 on that version, all 15 cases. Each run uses about 1.1 million tokens (three executors at about 250,000 to 280,000 each, the judge at about 290,000; host-reported subagent totals).
 3. Done in 1.9.6: the profiling sentence as a rule, E3 reworded, read-only git on the audited repository; run 5 passed 15 of 15 under the strict reading.
+4. Done in 1.9.7: the version gate T3 conflicted with; run 6 passed 15 of 15 under the strict reading.
