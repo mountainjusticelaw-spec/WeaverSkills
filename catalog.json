@@ -1129,7 +1129,10 @@
         "engagements/weaver-it/audits/2026-11-26-weaver-it-audit/README.md",
         "decisions/0020-weaver-it-agent-rules-in-its-folder.md",
         "decisions/0022-weaver-it-learns-through-the-repository.md",
-        "decisions/0023-weaver-it-repair-after-run-5.md"
+        "decisions/0023-weaver-it-repair-after-run-5.md",
+        "decisions/0019-weaver-it-urgent-containment-confirmation.md",
+        "decisions/0024-weaver-it-personal-plugin.md",
+        "decisions/0025-weaver-it-exceptional-at-it.md"
       ],
       "limitations": [
         "Provenance: the owner's Weaver IT v0.1.0 package (upload WeaverIT-v0.1.0.zip, SHA-256 599f9981966cbe7aea87435a3289cd773bdacafd7c09c71163dafbefa7016a30), built for the owner by an AI builder on 2026-11-25; source.type stays original. agents/ and scripts/ are byte-identical to the release; the three release tests differ only in the import-path line; SKILL.md (0.2.0 to 0.6.0) and references/ (0.3.0 to 0.6.0) changed after the 2026-11-26 audit and are no longer the release text; tests/test_budget.py was added in 0.3.0 and tests/test_inputs.py in 0.5.1",

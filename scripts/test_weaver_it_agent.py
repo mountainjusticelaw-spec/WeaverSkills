@@ -8,8 +8,8 @@ way:
   * each adapter finds the checkout, points at the rulebook and copies none
     of its text;
   * what the host grants each agent is what the adapters say it grants
-    (neither can start or message other agents or invoke a host skill, the
-    reviewer has no file-editing tools, neither gets a connector or a tool
+    (neither can start or message other agents, only the lead can invoke a host
+    skill, the reviewer has no file-editing tools, neither gets a connector or a tool
     nobody reviewed, and no adapter widens its own permissions);
   * nothing else is committed under `.claude/`, so no session is switched to
     an agent and no skill is loaded for every session of this repository.
@@ -120,7 +120,7 @@ def shingles(text: str, size: int = SHINGLE) -> set[tuple[str, ...]]:
 
 def rulebook_text() -> str:
     """Every instruction file of the package: SKILL.md and its references."""
-    files = [RULEBOOK / "SKILL.md", *sorted((RULEBOOK / "references").glob("*.md"))]
+    files = [RULEBOOK / "SKILL.md", *sorted((RULEBOOK / "references").rglob("*.md"))]
     return "\n".join(path.read_text(encoding="utf-8") for path in files)
 
 
@@ -289,6 +289,7 @@ class WhatTheHostGrants(unittest.TestCase):
         self.assertIn("do not invoke one that declares `context: fork`", body)
         # Skill hooks register on invocation and stay active for the session (Claude Code docs; PR 74 review).
         self.assertIn("declares `context: fork`, `hooks` or `allowed-tools`", body)
+        self.assertIn("contains `` !` `` command lines", body)
 
     def test_the_reviewer_has_no_file_editing_tools(self) -> None:
         front, _ = split(AGENTS_DIR / f"{REVIEWER}.md")
