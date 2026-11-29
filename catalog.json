@@ -590,7 +590,7 @@
         "Several Python and v1 TypeScript API details appear outdated (found by reading, not running)",
         "evaluation.py handles only the first tool call per turn and defaults to an older model"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-29"
     },
     {
       "name": "architecture-designer",
