@@ -451,6 +451,45 @@ class CheckTests(unittest.TestCase):
             "both clocks" in item for item in propose.check_proposal(proposal(kept))
         ))
 
+    def test_malformed_dates_stay_structured_failures(self):
+        bad = self._e_filing("ocga-9-11-6")
+        bad["alternate_computed_date"] = []
+        problems = propose.check_proposal(proposal(bad))
+        self.assertTrue(any("ISO" in item for item in problems))
+
+        def run(*args):
+            completed = subprocess.run(
+                [sys.executable, str(SCRIPTS / "propose.py"), *args],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(completed.stderr, "")
+            return completed.returncode, json.loads(completed.stdout)
+
+        path = Path(__file__).parent / "_bad_alternate.json"
+        path.write_text(json.dumps(proposal(bad)), encoding="utf-8")
+        self.addCleanup(path.unlink)
+        code, payload = run("check", str(path))
+        self.assertEqual(code, 1)
+        self.assertFalse(payload["ok"])
+
+        code, payload = run("count", "--trigger", "9999-12-31", "--days", "1")
+        self.assertEqual(code, 2)
+        self.assertFalse(payload["ok"])
+        code, payload = run("count", "--trigger", "0001-01-01", "--days", "1", "--backward")
+        self.assertEqual(code, 2)
+        self.assertFalse(payload["ok"])
+
+        code, payload = run("count", "--trigger", "2026-11-02", "--days", "30")
+        self.assertEqual(code, 0)
+        self.assertEqual(payload["legal_status"], "UNVERIFIED-LAW")
+        self.assertEqual(len(payload["results"]), 1)
+        good = Path(__file__).parent / "_good_clocks.json"
+        good.write_text(json.dumps(proposal(self._e_filing("ocga-9-11-6"))), encoding="utf-8")
+        self.addCleanup(good.unlink)
+        code, payload = run("check", str(good))
+        self.assertEqual(code, 0)
+        self.assertTrue(payload["ok"])
+
     def test_check_command_exits_nonzero_on_a_bad_draft(self):
         path = Path(__file__).parent / "_bad.json"
         path.write_text(json.dumps(proposal(row(status="verified"))), encoding="utf-8")

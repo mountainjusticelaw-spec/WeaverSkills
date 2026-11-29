@@ -171,6 +171,21 @@ def service_periods(days: int, service: str, trigger_kind: str, authority: str =
 
 def count_period(trigger: date, days: int, holidays: set[date], backward: bool,
                  service: str, trigger_kind: str, authority: str = "other") -> dict:
+    try:
+        variants = _variants(trigger, days, holidays, backward, service, trigger_kind, authority)
+    except OverflowError as exc:
+        raise ValueError("date is outside 0001-01-01 through 9999-12-31") from exc
+    return {
+        "legal_status": "UNVERIFIED-LAW",
+        "chosen": None,
+        "authority": AUTHORITY,
+        "results": [_result_fields(variant) for variant in variants],
+        "variants": variants,
+    }
+
+
+def _variants(trigger: date, days: int, holidays: set[date], backward: bool,
+              service: str, trigger_kind: str, authority: str) -> list[dict]:
     variants = []
     for period in service_periods(days, service, trigger_kind, authority):
         raw = raw_last(trigger, period["days"], holidays, backward)
@@ -185,13 +200,7 @@ def count_period(trigger: date, days: int, holidays: set[date], backward: bool,
             "earliest_business_day": earliest_business_day(raw, holidays).isoformat(),
             "direction": "backward" if backward else "forward",
         })
-    return {
-        "legal_status": "UNVERIFIED-LAW",
-        "chosen": None,
-        "authority": AUTHORITY,
-        "results": [_result_fields(variant) for variant in variants],
-        "variants": variants,
-    }
+    return variants
 
 
 def _result_fields(variant: dict) -> dict:
@@ -302,7 +311,7 @@ def _check_computation(label: str, row: dict, problems: list[str], floors: list[
             problems.append(f"{label}.computed_date must be the counter's statute_roll")
         if alternate:
             problems.append(f"{label}.alternate_computed_date is only for two clocks")
-    elif {computed, alternate} != set(rolls):
+    elif isinstance(computed, str) and isinstance(alternate, str) and {computed, alternate} != set(rolls):
         problems.append(f"{label} must carry the counter's two statute_roll dates and choose neither")
 
 
