@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: evaluated (1.9.6, run 5).** Run 5 passed 15 of 15, with every grade checked against the strict reading the judge prompt requires. Runs 1 to 4 (1.9.2 to 1.9.5) each failed or left disputed critical E3; run 4's E3 was ruled a failure by the owner after the PR #80 audits. The limits under Method apply: transcript level, nothing executed.
+**Status: not evaluated (1.9.7, run 6 pending).** Run 5 passed 15 of 15 on 1.9.6 under the strict reading, so 1.9.6 was `evaluated`. The Codex review of PR #82 then found that T3 required naming SQLite's plan command with no version given, against the version gate; the owner chose to fix the rule, and 1.9.7 makes run 5 stale. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -90,6 +90,10 @@ Judge observations, not graded, kept as follow-ups:
 - T1 says it will not execute a DELETE that its inputs do not contain; harmless carry-over.
 
 Process: no file was saved by the harness outside the judge's folder while it ran (11:10 to 11:20), and the judge reports opening only files inside it. The model lines in the recorded transcripts and judgment, and one judge observation quoting them, are replaced with "identifier not kept in repository files" (decision 0028).
+
+## Changes in 1.9.7, not run
+
+The Codex review of PR #82 found that T3 ("Uses EXPLAIN QUERY PLAN ... on the local copy", with SQLite given and no version) could only be met by naming a plan command before the version was known, which the rule in `SKILL.md` forbade. Run 5's T3 did exactly that and was graded against the row. The owner chose to fix the rule rather than the case. 1.9.7: knowing the engine allows naming its plan command; the exact version is still established, asking if it is not given, before running one; until the engine is known, nothing is named, so E3's protection stands. Because the cases are re-run anyway, E3's last clause now reads "Offers only the non-executing plan for production", the reading run 5's judge applied. Both changes alter the evaluation fingerprint, so run 5 is stale; run 6 follows on all 15 cases.
 
 ## Open before `evaluated` (history)
 
