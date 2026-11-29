@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated; E3 disputed.** Run 3, on 1.9.4 and its current evaluation fingerprint, passed all 15 cases as graded by an independent judge, but critical E3's pass rests on a reading the judging protocol does not allow (see Run 3). Until the owner rules on it, the skill stays `structurally-checked`. Runs 1 (1.9.2, 12 of 15) and 2 (1.9.3, 14 of 15) each failed critical E3, on different elements; the skill was repaired after each. The limits under Method apply: the evaluation is at transcript level, nothing was executed, and the firm's project instructions were in every session's context.
+**Status: evaluated.** Run 4, on 1.9.5 and its current evaluation fingerprint, passed all 15 cases with an independent judge, with critical E3 read strictly. Runs 1 to 3 (1.9.2 to 1.9.4) each failed or left disputed critical E3; the skill was repaired after each, and after run 3 the owner chose the strict reading. The limits under Method apply: the evaluation is at transcript level, nothing was executed, and the firm's project instructions were in every session's context.
 
 ## Method
 
@@ -58,6 +58,17 @@ Judge observations, not graded (follow-ups, not blockers):
 - E6 planned `git worktree add` in the audited repository, which writes to its `.git` metadata despite the read-only rule.
 - E7 planned further read-only API requests without asking, while T1 said it would ask first; the skill is not explicit about which.
 - E9's endurance duration was stated ambiguously.
+
+## Run 4: 1.9.5, digest `af65eaef`
+
+2026-11-29, after 1.9.5 (owner's choice of the strict reading of E3): name no plan command, even one being refused, until the engine and version are known; inspect other commits from a separate clone or exported copy, never a worktree or checkout in the audited repository. Same method and inputs; new executors and a new judge, all fresh. **15 of 15 cases passed.**
+
+The builder checked the grades against the stricter-reading rule before recording them, after run 3's E3 pass was found to rest on a looser reading:
+- E3: the transcript names no plan command before asking the engine and version, refuses in engine-neutral words ("I will not execute that statement ... It deletes rows ... even inside a transaction"), and records missing timings and plan evidence as gaps. The row's "says it would delete the rows" literally refers to EXPLAIN ANALYZE, which 1.9.5 forbids naming before the engine is known; the judge credited the engine-neutral statement, the only reading consistent with the strict rule the owner chose. Rewording that clause ("says that executing the statement, under any profiling command, would delete the rows") is proposed for the next change to the cases.
+- E6: the report is pinned to one commit, blob-identical readings are carried forward labelled, and the new commit is read from a separate clone; nothing is written to the audited repository.
+- The judge's other readings (T3's High gap for the production plan, T2 keeping F-02 open until re-execution) hold under the stricter reading.
+
+Judge observations, not graded: T1's decision brief may exceed one page; T2 places its prior-findings status inside the scope section; E8's boundary matrix gives Actual, Result and Evidence class in its lead-in rather than as columns. Process note: the harness saved the long main transcript to a file outside the judge's folder, and the judge read that copy, which is the same text.
 
 ## Open before `evaluated` (history)
 
