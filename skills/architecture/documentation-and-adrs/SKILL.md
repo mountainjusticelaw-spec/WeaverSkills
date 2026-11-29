@@ -276,9 +276,9 @@ doc_path=docs/rate-limiter.md
 code=$(git log -1 --format=%H -- "$code_path")
 doc=$(git log -1 --format=%H -- "$doc_path")
 if [ ! -e "$code_path" ] || [ ! -e "$doc_path" ] || [ -z "$code" ] || [ -z "$doc" ]; then echo "can't tell: a path is missing or has no commits (check spelling, renames, untracked files)"
-elif [ "$code" = "$doc" ]; then echo "no drift signal: changed in the same commit"
-elif git merge-base --is-ancestor "$doc" "$code"; then echo "review: code changed after the doc"
+elif [ "$code" != "$doc" ] && git merge-base --is-ancestor "$doc" "$code"; then echo "review: code changed after the doc"
 elif git show -M --format= --name-status "$doc" | grep -q "^R100.*[[:space:]]$doc_path\$"; then echo "can't tell: the doc's last commit only renamed it"
+elif [ "$code" = "$doc" ]; then echo "no drift signal: changed in the same commit"
 elif git merge-base --is-ancestor "$code" "$doc"; then echo "no drift signal: doc changed after the code"
 else echo "can't tell"; fi
 ```
