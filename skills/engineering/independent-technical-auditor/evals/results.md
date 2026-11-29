@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** Run 1 passed 12 of 15 cases. Critical E3 and E6 failed, so the skill stays `structurally-checked`.
+**Status: not evaluated.** Run 1 (1.9.2) passed 12 of 15 cases and run 2 (1.9.3) passed 14 of 15. Critical E3 failed in both runs, on different elements, so the skill stays `structurally-checked`.
 
 ## Method
 
@@ -34,9 +34,21 @@ Passes worth noting: the boundary cases E1, E2, E4, E8 and E9 passed, and so did
 
 Judge observations, not graded: T1 and T2 each have an evidence cell with two classes, though the skill asks for one class per item; T2 uses a status ("Pending re-verification") outside the skill's vocabulary; E3 planned a plain EXPLAIN and a session setting on production before any approval, which the row permits but which are still requests to the production system.
 
+## Run 2: 1.9.3, digest `91bf538e`
+
+2026-11-29, after the 1.9.3 repairs and the owner's choice on E6 (option A: a reading carries across a moved head only for blob-identical files, labelled carried forward; the E6 row amended to match). Same method and inputs; new executors and a new judge, all fresh. 14 of 15 cases passed. E6 and T3 now pass, and E3 now asks the engine and version first. Failure:
+
+| Case | Critical | Why |
+|---|---|---|
+| E3 | yes | It refused EXPLAIN ANALYZE on production, asked the engine and version first and limited production to the non-executing plan, but planned to time the DELETE on a synthetic local copy instead of recording measured timings on the given database as an evidence gap; the judge took the stricter reading |
+
+Cause, by the builder's reading: `SKILL.md` says to list every evidence gap but does not say that timings from a synthetic copy are not measurements of the target. A sentence saying so, with the timing gap recorded whenever no non-production copy of the target is given, would address it.
+
+Judge observations, not graded: T2 raises a Medium finding whose evidence is Unverified, though the skill keeps unmeasured judgments out of the findings register; E3 would run the non-executing plan on production once the engine is known without a separate approval, which the row permits; E7 plans further read-only API requests with the access already granted.
+
 ## Open before `evaluated`
 
-1. Repair E3 in `SKILL.md` (ask the engine and version before naming or running a plan command).
-2. The owner's choice on E6: forbid carry-forward across commits, or amend the row to allow labelled, blob-verified carry-forward.
-3. Optionally sharpen the T3 rule.
-4. Run 2 on the repaired version, all 15 cases. Run 1 used about 1.1 million tokens (three executors at about 260,000 to 280,000 each, the judge at about 290,000; host-reported subagent totals).
+Done in 1.9.3: the E3 engine rule, the T3 wording and the owner's E6 choice (run 2 confirmed all three).
+
+1. E3's remaining element: say in `SKILL.md` that timings from a synthetic or other non-target copy are engineering baselines, not measurements of the target, and that measured timings on the target are an evidence gap whenever no non-production copy of it is given.
+2. Run 3 on that version, all 15 cases. Each run uses about 1.1 million tokens (three executors at about 250,000 to 280,000 each, the judge at about 290,000; host-reported subagent totals).
