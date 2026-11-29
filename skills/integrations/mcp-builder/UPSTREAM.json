@@ -70,19 +70,19 @@
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "bb936d5fdd881ed0bdeca88227951814f94f0bbbe58b71e621e76fb625d8b8c1"
+        "sha256": "3e29cffeb64406386d9783ee1ed2e352bc7cc20d17cf0b4fe5ca9e26c3196f69"
       },
       "reference/evaluation.md": {
         "status": "modified",
         "sha256": "5b7759a36c329097aa722482f96e6fb51fd34bce77390c015069a022b1b76173"
       },
-      "scripts/requirements.txt": {
-        "status": "modified",
-        "sha256": "1124ce04aeee75b606de64b325f0cff31d8526ccfefcc83f5aa73857cc480185"
-      },
       "scripts/connections.py": {
         "status": "modified",
         "sha256": "c25bca25f24bc9cab1d6916688d52d8fd8197b5eff0131fe085772dc6ee2c320"
+      },
+      "scripts/requirements.txt": {
+        "status": "modified",
+        "sha256": "1124ce04aeee75b606de64b325f0cff31d8526ccfefcc83f5aa73857cc480185"
       }
     }
   }

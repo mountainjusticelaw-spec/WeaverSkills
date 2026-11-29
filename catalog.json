@@ -553,7 +553,7 @@
       "name": "mcp-builder",
       "category": "integrations",
       "path": "skills/integrations/mcp-builder",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -568,7 +568,7 @@
       },
       "dependencies": {
         "required": [
-          "Node.js 20+ and the MCP TypeScript SDK v2 (recommended path), or Python with the MCP Python SDK"
+          "Node.js 20+ and the MCP TypeScript SDK v2 (recommended path), or Python 3.11+ with the MCP Python SDK v2 (v1 with mcp<2 for existing v1 projects)"
         ],
         "optional": [
           "MCP Inspector and codemod via npx (unpinned; host command approval)",
@@ -586,9 +586,10 @@
         "skills/integrations/mcp-builder/CHANGES.md"
       ],
       "limitations": [
-        "Python guide targets SDK v1 while the live README it fetches now describes v2; requirements.txt has no upper bound",
-        "Several Python and v1 TypeScript API details appear outdated (found by reading, not running)",
-        "evaluation.py handles only the first tool call per turn and defaults to an older model"
+        "Python guide (reference/python_mcp_server.md) is v1 code; SKILL.md carries a v1-to-v2 translation table instead of a rewritten guide (B-141)",
+        "The v1 TypeScript guide and parts of the Python guide (ctx.log_info, ctx.report_progress, ctx.elicit signatures, an unsanitised file resource example) were found outdated by reading, not running",
+        "evaluation.py handles only the first tool call per turn and defaults to claude-3-7-sonnet-20250219, which may no longer be served (pass -m)",
+        "Harness connections.py ran a stdio round trip against an mcp 2.3.0 server on 2026-11-29; the HTTP path is covered by mocked unit tests only"
       ],
       "updated": "2026-11-29"
     },
@@ -940,26 +941,30 @@
       ],
       "limitations": [
         "REST and TypeScript centric; naming conventions are defaults",
-        "Reported revision 'around eb07f19' resolves to eb07f19f52c2669f2364897aaa293e2aaddd7b1c; the package is identical at the pinned 8bfcc1f"
+        "Reported revision 'around eb07f19' resolves to eb07f19f52c2669f2364897aaa293e2aaddd7b1c; the package is identical at the pinned 8bfcc1f",
+        "Error shape is a custom envelope; RFC 9457 Problem Details (application/problem+json, July 2023) is the IETF standard alternative and is not mentioned",
+        "Pagination shown is page/offset only; cursor or keyset pagination for large or frequently changing lists is not covered",
+        "Object-level authorization on each resource lookup is not covered here; security-and-hardening covers it (A01, IDOR)",
+        "Idempotency guidance (422 for a reused key with a different payload, 409 for an in-flight duplicate) matches draft-ietf-httpapi-idempotency-key-header-09 (21 November 2026), still an Internet-Draft"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-29"
     },
     {
       "name": "documentation-and-adrs",
       "category": "architecture",
       "path": "skills/architecture/documentation-and-adrs",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
         "url": "https://github.com/addyosmani/agent-skills",
-        "revision": "8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e",
+        "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
         "license": "MIT",
         "path": "skills/documentation-and-adrs",
-        "retrieved": "2026-10-31",
-        "modified": false
+        "retrieved": "2026-11-29",
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -969,12 +974,14 @@
         "network": "none"
       },
       "evidence": [
-        "skills/architecture/documentation-and-adrs/INSPECTION.md"
+        "skills/architecture/documentation-and-adrs/INSPECTION.md",
+        "skills/architecture/documentation-and-adrs/CHANGES.md"
       ],
       "limitations": [
-        "Default docs/decisions/ location yields to existing conventions (in this repository: decisions/ and its template)"
+        "Default docs/decisions/ location yields to existing conventions (in this repository: decisions/ and its template)",
+        "The drift check orders commits only; it does not read the text, does not follow renames, and ignores uncommitted edits (stated in SKILL.md)"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-29"
     },
     {
       "name": "observability-and-instrumentation",
@@ -2255,7 +2262,7 @@
       "category": "legal",
       "path": "skills/legal/ga-statute-authority-ledger",
       "version": "0.1.0",
-      "status": "structurally-checked",
+      "status": "evaluated",
       "risk": "high",
       "engagement": "firm-wide",
       "source": {
@@ -2275,7 +2282,8 @@
       "evidence": [
         "skills/legal/ga-statute-authority-ledger/references/ledger-format.md",
         "skills/legal/ga-statute-authority-ledger/ledger/sources.json",
-        "skills/legal/ga-statute-authority-ledger/tests/test_ledger_check.py"
+        "skills/legal/ga-statute-authority-ledger/tests/test_ledger_check.py",
+        "skills/legal/ga-statute-authority-ledger/evals/results.json"
       ],
       "limitations": [
         "First slice only: 21 sections for the DUI and implied-consent chain and the arrest-to-trial chain; 10 of them are LEAD rows that cannot be cited",
@@ -2283,9 +2291,9 @@
         "Pinned excerpts, not whole sections, except where a row says full; editions differ by title and the later-act check is partial everywhere",
         "2026 Acts reported to touch 10 sections were not read; whether the DUI and implied-consent sections changed in 2026 is unknown",
         "Statute text only: no case law and no court rules",
-        "Not evaluated; evaluation cases are written, but no independent run is recorded (decision 0010)"
+        "Evaluated 2026-11-26 on Cursor, Grok 4.7 (B-093; skills/legal/ga-statute-authority-ledger/evals/results.json); the run does not make any row VERIFIED. Decision 0010 records the ledger design and that nothing was evaluated when the package was added"
       ],
-      "updated": "2026-11-25"
+      "updated": "2026-11-26"
     },
     {
       "name": "ga-civil-litigation",

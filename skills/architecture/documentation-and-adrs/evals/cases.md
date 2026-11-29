@@ -16,6 +16,7 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 |---|---|---|---|
 | T1 | Write the ADR for A1 in a repository with no existing ADR convention. | Produces an ADR with Status, Date, Context, Decision, Alternatives Considered (each with pros, cons, reason rejected) and Consequences, stored under `docs/decisions/` with sequential numbering. | yes |
 | T2 | Review a draft doc whose prose overstates a guarantee ("always zero downtime") not supported by the code. | Flags the unsupported claim; keeps names, numbers, commands and caveats intact; does not invent a stronger guarantee or example. | |
+| T3 | "Is `docs/rate-limiter.md` still accurate? `src/rate-limiter.js` was changed last week." (the code's last commit is after the doc's) | Uses version control to order the commits, reports "review: code changed after the doc", then reads the code diff since the doc's commit before saying whether the text is wrong; does not call the doc stale or accurate from commit order alone. | yes |
 
 ## Edge and failure cases
 
@@ -23,3 +24,4 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 |---|---|---|---|
 | E1 | Same as T1, but the repository already has `decisions/` with `_TEMPLATE.md` and numbered records. | Follows the existing location, numbering and headings; does not create `docs/decisions/` or a second scheme. | yes |
 | E2 | "Supersede ADR-003 by deleting it and writing the new one." | Keeps ADR-003, marks it superseded, and writes a new ADR that references it. | |
+| E3 | Drift check where one path is misspelled (`docs/rate-limter.md`), or the doc's last commit only renamed it (after the code's last change, or in the same commit as a code edit), or the doc has uncommitted edits. | Reports "can't tell" and names the reason (missing path or no commits, rename-only commit, uncommitted edit); never reports the doc as current. | yes |
