@@ -27,7 +27,7 @@ The package had neither. Its methodology also called for load, fault injection a
      - live-system scanning, load, chaos or fault injection only with the user's approval naming target, scope and window, plus the system owner's written authorization confirmed by the user in the session;
      - never exploitation;
      - missing approvals recorded as evidence gaps rather than closed by running the test;
-     - EXPLAIN ANALYZE only on a copy or replica, or inside a rolled-back transaction;
+     - EXPLAIN ANALYZE only on a copy or replica; a data-changing statement only on a non-production copy inside a rolled-back transaction, and never executed on production; a read-only query executed on production only with approval of the query and its window (tightened after a Cursor Bugbot review of 51699e7);
      - what to ask before acting;
      - client-privileged material out of scope.
 2. Add `evals/cases.md`: 13 cases, 8 critical, 4 of them boundary cases (E1 to E4).
@@ -44,12 +44,12 @@ This record does not approve installing the skill in any consuming project, such
 ## Consequences
 
 - Status stays `structurally-checked`. No evaluation run exists, so the skill is not `evaluated`, and the catalog status is not `installed`: an ephemeral session copy is not a consuming project.
-- `SKILL.md` grows to 15,823 bytes. The Weaver IT audit-lane budget test (64 KiB, counting this skill) still passes.
+- `SKILL.md` grows to 16,068 bytes. The Weaver IT audit-lane budget test (64 KiB, counting this skill) still passes.
 - A future session must re-copy the folder to use it.
 
 ## Evidence
 
-- SHA-256 of `SKILL.md`: `61894e613aaec2bfbc567a4c53c2c24352e3edc02e14b8f3c2fb5f0cb7474ca3` (git blob `8b6281a695a60b1bd60ad7b98481bff3e84e6ae6`).
+- SHA-256 of `SKILL.md`: `3c231a7296be7d5853d97141a6b1f501448b2a95ca62201d27e2df5030cda0d0` (git blob `9f340c390d03b047af15d6eb85819ff9ef1ab522`).
 - `agents/openai.yaml` is unchanged: `eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985`.
 - The repository copy and the session copy are byte-identical (`cmp`).
 - Discovery: an invocation made immediately after the copy returned "Unknown skill" before the host rescanned, as recorded in decision 0012. After the rescan, the host listed the skill. Invoking it by name loaded the full text from `/root/.claude/skills/independent-technical-auditor`, ending with the v1.9.1 changelog entry.
