@@ -169,7 +169,7 @@ CREATE TABLE products (
     product_id SERIAL PRIMARY KEY,
     name VARCHAR(200) NOT NULL,
     description TEXT,
-    price DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+    price DECIMAL(10,2) NOT NULL,          -- no default: an unknown price must not become 0.00
     is_active BOOLEAN NOT NULL DEFAULT true,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -392,7 +392,7 @@ FOR EACH ROW EXECUTE FUNCTION audit_trigger_func();
 
 1. **Choose appropriate data types**: Use smallest type that fits (INT vs BIGINT, VARCHAR(50) vs TEXT)
 2. **Index foreign keys**: Always index FK columns for JOIN performance
-3. **Avoid NULLs when possible**: Use NOT NULL with defaults
+3. **Use NOT NULL where a value is always known**: add a default only when it is the true value (`created_at`, `is_active`), never to hide a missing one (a 0.00 price looks real)
 4. **Use constraints**: Enforce data integrity at database level
 5. **Normalize to 3NF**: Then denormalize strategically for performance
 6. **Consider soft deletes**: For auditing and data recovery

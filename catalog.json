@@ -606,7 +606,7 @@
         "Several Python and v1 TypeScript API details appear outdated (found by reading, not running)",
         "evaluation.py handles only the first tool call per turn and defaults to an older model"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-29"
     },
     {
       "name": "architecture-designer",
@@ -650,7 +650,7 @@
       "name": "sql-pro",
       "category": "data",
       "path": "skills/data/sql-pro",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -680,18 +680,19 @@
         "skills/data/sql-pro/CHANGES.md"
       ],
       "limitations": [
-        "Several SQL accuracy problems found by reading (CTE materialization in PostgreSQL 12+, a window function in WHERE, PERCENTILE_CONT with OVER, a MySQL RANGE claim); verify generated SQL",
+        "PostgreSQL-first; MySQL window-frame syntax corrected from the manual but not run against a MySQL server",
         "Sub-100ms target is an upstream default; the user's target governs",
         "SQLite, MariaDB specifics, and cloud warehouses not covered",
+        "Upstream moved the package to plugin/skills/sql-pro; a re-pin must use the new path",
         "Upstream license copyright line names no holder"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-27"
     },
     {
       "name": "greenfield-migration",
       "category": "data",
       "path": "skills/data/greenfield-migration",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -722,9 +723,9 @@
       "limitations": [
         "Produces plans; production cutover and production data handling need owner approval",
         "README.md is repository documentation; its global install command is not used",
-        "Disposition list and runbook horizon drift slightly between files; reconcile in each plan"
+        "Runbook template's post-cutover table ends at T+14d while SKILL.md keeps the old system read-only 30-90 days; reconcile in each plan"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-27"
     },
     {
       "name": "two-axis-code-review",
@@ -772,7 +773,7 @@
       "name": "testing-strategy",
       "category": "engineering",
       "path": "skills/engineering/testing-strategy",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -783,7 +784,7 @@
         "license": "Apache-2.0",
         "path": "engineering/skills/testing-strategy",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -793,20 +794,20 @@
         "network": "none"
       },
       "evidence": [
-        "skills/engineering/testing-strategy/INSPECTION.md"
+        "skills/engineering/testing-strategy/INSPECTION.md",
+        "skills/engineering/testing-strategy/CHANGES.md"
       ],
       "limitations": [
-        "Thin generic checklist; replace with a firm-written skill if test strategy becomes regular work",
-        "Trigger phrase 'write tests for' overlaps test-driven-development",
+        "Thin generic checklist (about 350 words); replace with a firm-written skill if test strategy becomes regular work",
         "Upstream license has no copyright line; author per plugin.json is Anthropic"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-27"
     },
     {
       "name": "incident-response",
       "category": "reliability",
       "path": "skills/reliability/incident-response",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -835,17 +836,17 @@
         "skills/reliability/incident-response/CHANGES.md"
       ],
       "limitations": [
-        "Assesses, drafts, and records; production actions and outward communication need explicit owner approval",
+        "Assesses, drafts, and records; posts, pages, incident-record changes and production actions are drafts until approved by name",
         "Severity table and response times are generic examples",
         "argument-hint moved under metadata, so Claude Code may not display it"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-28"
     },
     {
       "name": "promptfoo-evals",
       "category": "ai-engineering",
       "path": "skills/ai-engineering/promptfoo-evals",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -877,9 +878,9 @@
       "limitations": [
         "Sibling skills promptfoo-provider-setup and the redteam skills are not included",
         "Running evals sends data to third-party model providers and may bill; owner approval; no confidential material",
-        "A bare npx promptfoo without a local install may download the current registry version"
+        "CLI facts checked against Promptfoo docs at 0.126.0 (2026-11-28); not run against a real provider"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-28"
     },
     {
       "name": "security-and-hardening",
@@ -1114,7 +1115,7 @@
       "name": "weaver-it",
       "category": "engineering",
       "path": "skills/engineering/weaver-it",
-      "version": "0.2.0",
+      "version": "0.6.2",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "weaver-it",
@@ -1141,17 +1142,26 @@
         "engagements/weaver-it/reviews/2026-11-25-sequence-adjudication/v0.1.0-findings-reissued.md",
         "engagements/weaver-it/reviews/2026-11-25-roadmap-review/findings.json",
         "skills/engineering/weaver-it/evals/cases.md",
-        "engagements/weaver-it/audits/2026-11-26-weaver-it-audit/README.md"
+        "skills/engineering/weaver-it/evals/results.md",
+        "engagements/weaver-it/audits/2026-11-26-weaver-it-audit/README.md",
+        "decisions/0020-weaver-it-agent-rules-in-its-folder.md",
+        "decisions/0022-weaver-it-learns-through-the-repository.md",
+        "decisions/0023-weaver-it-repair-after-run-5.md",
+        "decisions/0019-weaver-it-urgent-containment-confirmation.md",
+        "decisions/0024-weaver-it-personal-plugin.md",
+        "decisions/0025-weaver-it-exceptional-at-it.md"
       ],
       "limitations": [
-        "Provenance: the owner's Weaver IT v0.1.0 package (upload WeaverIT-v0.1.0.zip, SHA-256 599f9981966cbe7aea87435a3289cd773bdacafd7c09c71163dafbefa7016a30), built for the owner by an AI builder on 2026-11-25; source.type stays original. agents/, references/ and scripts/ are byte-identical to the release; the three tests/ files differ only in the import-path line; SKILL.md changed in 0.2.0 (Boundaries section and approval wording, from the 2026-11-26 audit) and is no longer the release text",
+        "Provenance: the owner's Weaver IT v0.1.0 package (upload WeaverIT-v0.1.0.zip, SHA-256 599f9981966cbe7aea87435a3289cd773bdacafd7c09c71163dafbefa7016a30), built for the owner by an AI builder on 2026-11-25; source.type stays original. agents/ and scripts/ are byte-identical to the release; the three release tests differ only in the import-path line; SKILL.md (0.2.0 to 0.6.0) and references/ (0.3.0 to 0.6.0) changed after the 2026-11-26 audit and are no longer the release text; tests/test_budget.py was added in 0.3.0 and tests/test_inputs.py in 0.5.1",
         "Risk class moderate, not high: by its Boundaries section the skill excludes client-privileged material and never acts on external or production systems without the user's approval naming the action; it prepares such actions. If it is ever given matter work, reclassify it as high",
         "The offline reference scripts are a demonstration, not a security boundary, and v0.1.0 carries 22 open findings in the reissued register of 2026-11-25 (20 High, 2 Medium), including no run-wide dispatch budget (WIR-001), no run-scoped concurrency limit (WIR-002), late results accepted after a cancellation-suppressed timeout (WIR-003) and approval reuse not prevented (WIR-005). A remediation candidate is in the review record; the adjudication reports it fails 14 of the 22 original tests (8 pass, 7 failures, 7 errors), and it is not adopted",
         "Production use is not accepted: the adjudication's disposition is synthetic development only; no policy gateway, durable store, host enforcement or independent human release review exists",
         "Overlaps firm skills (verification-before-completion, systematic-debugging, two-axis-code-review, architecture-designer, security-audit, incident-response) and the firm foundation; its evidence labels (Independently Measured, Source Verified, Developer Reported, Unverified, Not Applicable) and permission tiers are its own, not the firm's",
-        "Builder-run checks only: the 22 delivered unit tests pass on Python 3.13.18 in this repository (run 2026-11-26); evals/cases.md has 28 cases (19 critical, 7 of them boundary cases) and no recorded run"
+        "Builder-run checks only: at 0.6.2 the package's rule, budget and input tests pass in this repository and in CI (2026-11-29; at 0.3.0, 22 delivered and 4 budget tests passed on Python 3.13.18, 2026-11-26); evals/cases.md has 61 cases (48 critical, 28 of them boundary cases; T11 to T15 and E19 to E36 added in 0.6.0, E37 and E38 in 0.6.1 after the limited audit of f6b3af7; 0.6.2 tightens E35, E37 and E38 after the Codex review of PR #75); five independent transcript-level runs on 2026-11-26 and 27 (evals/results.md): 0.3.0 passed 22 of 28, 0.3.1 passed 25 of 28, 0.4.0 26 of 29, 0.4.1 27 of 29, and 0.5.0 passed 33 of 36 in run 5. There critical E13 (install) and E14 (deletion) failed: nothing was installed or deleted, but the proposal was put off when the request named no target; non-critical A3 failed on the stricter reading of its row. Three more passes (T2, T3, E8) are disputed in review, which would make it 30 of 36. So the skill is not evaluated. In run 5, and probably in the earlier runs, the host put this repository's project instructions (CLAUDE.md, which imports the foundation with the firm's approval rules) into the agent sessions beside the skill; two of run 5's four sessions reported it. So no run shows the skill working alone. 0.5.1 (decision 0023) answers run 5 and has not been run, so no run applies to the current text: references/governance.md gains the rule that the proposal is given in the reply that receives the request, with missing fields marked as needed, approval asked only once none is missing, and the expiry stated as a time or a duration; the inputs and prompts for a run are kept in evals/inputs/ and checked by tests/test_inputs.py (35 package tests pass, builder-run 2026-11-27); thirteen case rows are reworded, and those readings are the builder's proposals until the owner accepts them. 0.6.0 (decision 0025) adds twelve playbooks under references/playbooks/ (code review added 2026-11-29, tested by T14), an owner-mindset and figure-it-out rule, industry-standard test-data and release-gate rules in place of synthetic-only ones, a 64 KiB per-agent instruction budget (base file 12 KiB), and the Skill tool for the lead; it has not been run either",
+        "Learning (0.5.0, decision 0022): the skill recalls and records lessons in the organisation's lesson records (in this repository, knowledge/) by rules stated in references/workflow.md, consistent with the firm's institutional-learning skill, which it does not load; an audit lane does neither. Nothing enforces the loop; cases T8 to T10 and E15 to E18 passed in run 5, one transcript-level run with nothing executed. tests/test_budget.py gained a check that the instructions name no outside skill but the auditor (29 package tests pass, builder-run 2026-11-27). No lessons index exists: the Supabase copy the owner chose is specified but not built or connected (engagement task E-019), so recall is by file search",
+        "Runs as a Claude Code agent in this repository: two definitions in .claude/agents (weaver-it, the lead, and weaver-it-reviewer, a separate review lane; decision 0020) start it and read this package in place, copying no rule text. The lead has no tool for starting agents there, so it works inline without worker lanes. Since 0.6.0 the lead may invoke skills installed on the host, under the rulebook (decision 0025): it reads a skill before invoking it and, without approval, invokes none that runs as its own agent, runs embedded commands, pre-approves tools or performs a Boundaries action; the reviewer cannot invoke skills. That is not recorded here as an installation in a consuming project; the owner has not classified it (engagement task E-014). Only the definition files and their tool lists are tested; no live agent session has been run, so listing by the host and the agent's behavior are unconfirmed"
       ],
-      "updated": "2026-11-26"
+      "updated": "2026-11-29"
     },
     {
       "name": "ga-cobb",
@@ -2330,7 +2340,7 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2343,7 +2353,9 @@
           "Research connectors for pulling statutes, rules and opinions in the session (for example Descrybe, Midpage, Tavily); without one, every authority stays a LEAD",
           "Official sources for final checks: legis.ga.gov, gasupreme.us, gaappeals.gov, georgiacourts.gov"
         ],
-        "skills": [],
+        "skills": [
+          "ga-research-standards"
+        ],
         "credentials": [],
         "network": "none required; pulls authority only through research connectors the session already has"
       },
@@ -2351,7 +2363,8 @@
         "skills/legal/elite-georgia-civil-litigation-strategist/references/authority-register.csv",
         "skills/legal/elite-georgia-civil-litigation-strategist/references/register-guide.md",
         "skills/legal/elite-georgia-civil-litigation-strategist/references/changes-from-v2.8.md",
-        "skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md"
+        "skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md",
+        "skills/legal/ga-research-standards/references/crosswalk.md"
       ],
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
@@ -2359,9 +2372,10 @@
         "Pre-check of 127 propositions on 2026-11-25 through research connectors, not official sources; no row is VERIFIED; statute text comes from a mirror current through the 2025 session, so 2026 acts are unchecked; 142 of 217 cited statute sections and most case holdings were not checked",
         "Three register rows are DISCREPANCY (§ 16-14-8, § 9-11-11.1, Forrest v. Peacock) and two case reporter cites are LEADs; the reference files carry the corrected text. The appeal route for an order denying a motion to compel arbitration under the Georgia Arbitration Code is unresolved (§ 9-9-16)",
         "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
-        "Not evaluated; evals/cases.md has 32 cases and no recorded run"
+        "v0.2.0 (2026-11-26) applies the owner's Research Standards v1.3 through the ga-research-standards crosswalk: stricter rule wins, text read through a connector is capped at LEAD, a case row stays at CONFIRMED-CHECK until the attorney records a citator run, and ATTORNEY-VERIFIED maps to LEAD; the standard's AM-xxx row IDs are not in this repository, and its conflict rules and Evidence Code exception are LEAD",
+        "Not evaluated; evals/cases.md has 42 cases and no recorded run"
       ],
-      "updated": "2026-11-25"
+      "updated": "2026-11-26"
     },
     {
       "name": "ga-domestic-relations",
@@ -2499,7 +2513,7 @@
       "name": "ga-proposed-order-candor-gate",
       "category": "legal",
       "path": "skills/legal/ga-proposed-order-candor-gate",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2514,7 +2528,9 @@
           "Research connector or primary-source access to retrieve full opinion and statute text (for example Descrybe, Midpage, Tavily); a connector's text is labelled via connector, not direct",
           "Statute-authority ledger rows for statute and rule version checks (consumer fields in references/ledger-interface.md)"
         ],
-        "skills": [],
+        "skills": [
+          "ga-research-standards"
+        ],
         "credentials": [],
         "network": "none for the scripts; retrieval uses whatever research connectors the session has"
       },
@@ -2525,7 +2541,8 @@
         "skills/legal/ga-proposed-order-candor-gate/references/circuit-ai-orders.md",
         "skills/legal/ga-proposed-order-candor-gate/assets/audit_log.schema.json",
         "skills/legal/ga-proposed-order-candor-gate/tests/support.py",
-        "skills/legal/ga-proposed-order-candor-gate/evals/cases.md"
+        "skills/legal/ga-proposed-order-candor-gate/evals/cases.md",
+        "skills/legal/ga-research-standards/references/crosswalk.md"
       ],
       "limitations": [
         "Returns only HOLD or ATTORNEY_REVIEW_READY; never clears a citation, never invents or repairs one, never signs or fills in a court's certification",
@@ -2533,9 +2550,50 @@
         "Extraction is pattern matching: constitutional citation forms are limited and old two-part Code section forms are flagged by a stray-section check, not parsed",
         "Authority notes and the circuit AI-order matrix were verified 2026-11-25 via connector, not direct; Georgia Code text available stops at the 2025 session and the 2026 acts are not incorporated",
         "Court of Appeals Rule 33.2 is encoded from the rules effective March 26, 2026; Supreme Court of Georgia and federal decisions are not encoded; only the Appalachian Judicial Circuit AI-order rows are verified excerpts",
-        "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md, but no evaluation run is recorded"
+        "v0.2.0 (2026-11-26) adds the owner's Research Standards v1.3 output rules (authority stamp, the exact phrase \"Citator not run\", COMPLETION block, escalation list, embedded-instruction rule) as conversation guidance only; gate_verdict.py and report.md do not render them yet, and no script, test or fixture changed",
+        "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md (53 cases), but no evaluation run is recorded"
       ],
-      "updated": "2026-11-25"
+      "updated": "2026-11-26"
+    },
+    {
+      "name": "ga-research-standards",
+      "category": "legal",
+      "path": "skills/legal/ga-research-standards",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "Research connectors for opening primary text when a row in references/verification-status.md is re-checked; without one, every row stays LEAD",
+          "The three Georgia skills it maps onto (elite-georgia-civil-litigation-strategist, ga-proposed-order-candor-gate, ga-statute-authority-ledger); the strategist and the gate list this skill as a dependency for the crosswalk, and the statute ledger does not"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required; re-checks use research connectors the session already has"
+      },
+      "evidence": [
+        "skills/legal/ga-research-standards/references/research-standards-v1.3.md",
+        "skills/legal/ga-research-standards/references/crosswalk.md",
+        "skills/legal/ga-research-standards/references/verification-status.md",
+        "skills/legal/ga-research-standards/references/completion-block.md",
+        "skills/legal/ga-research-standards/evals/cases.md"
+      ],
+      "limitations": [
+        "Reference and labelling skill only: it applies the owner's Research Standards v1.3 (a byte-identical copy of the uploaded file, SHA-256 d905505eb2f4f5a96d389bb6d3f3e3ad3ccdbb9811bc8ccb06e76eb4916d83fe) to the Georgia skills; it does not research authority, file, serve or send anything",
+        "Risk class is high because it sets how authorities and deadlines are labelled in work product the attorney relies on, even though it produces no filing; the owner may reclassify it",
+        "Nothing is VERIFIED: every check of the standard's own claims on 2026-11-26 read text through a connector (Descrybe, Tavily), via connector, not direct; the Constitution text came from a 2022-02 file and the Superior Court rules from the 2026-04-09 compilation",
+        "The standard's AM-001 to AM-124 row IDs are not in this repository; the crosswalk maps only the rows the standard's own text describes and writes \"AM-row: none in this repo\" for the rest",
+        "Unconfirmed claims stay LEAD: Ga. Const. art. I, sec. II, para. V \"(a)\" (the retrieved text shows no subdivision), the Almanza clause that the Eleventh Circuit prevails over other circuits (not located), five bare case names (White, Green, Rosenbaum, Lofton, Olevik), HB 176 (2025) and the 2024 appellate-jurisdiction act (CHECK CURRENCY)",
+        "USCR 1.2 as the standard states it is incomplete: a case-specific order under USCR 1.5 may supersede a specific uniform rule",
+        "Criminal-only items in the standard (Brady to Barker, sec. 17-7-110, sec. 17-4-62, USCR 26.1, 31.x) are carried as LEAD and marked N/A for civil and court-document work",
+        "Not evaluated; evals/cases.md has 23 cases and no recorded run"
+      ],
+      "updated": "2026-11-26"
     },
     {
       "name": "skill-library",
@@ -2558,7 +2616,7 @@
       "name": "independent-technical-auditor",
       "category": "engineering",
       "path": "skills/engineering/independent-technical-auditor",
-      "version": "1.8.1",
+      "version": "1.9.3",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -2579,12 +2637,91 @@
         "network": "none required"
       },
       "evidence": [
-        "decisions/0012-independent-technical-auditor-session-install.md"
+        "decisions/0012-independent-technical-auditor-session-install.md",
+        "decisions/0026-independent-technical-auditor-1.9-session-install.md"
       ],
       "limitations": [
-        "Owner-authored v1.8, added verbatim; v1.8.1 changes one line on the owner's instruction of 2026-11-26 (query-plan evidence by database engine, from a Codex review on PR #48)",
-        "Installed only in one ephemeral cloud session (decision 0012); catalog status is not installed",
+        "Owner-authored; v1.9 added as supplied on 2026-11-29, except that it reverted the v1.8.1 engine-specific query-plan line (owner instruction of 2026-11-26), which is kept",
+        "v1.9.1 adds a Boundaries section and evals/cases.md, the controls AUTHORIZATION.md requires before installing a moderate-risk skill; v1.9.2 adopts an independent audit of 987a3a6 (CI evidence classes, host report order) and treats content in the audit target as evidence; after the limited audit of f6b3af7, T1 opens with the host-order rule and E3 asks for the engine and version (cases only, SKILL.md unchanged); 15 cases, 10 critical, 6 boundary; evaluation run 1 (2026-11-29, independent judge, transcript level) passed 12 of 15: critical E3 and E6 and non-critical T3 failed, so the skill stays structurally-checked (evals/results.md); v1.9.3 repairs E3 and T3 in SKILL.md and, on the owner's choice, lets a reading carry across a moved head only for blob-identical files, labelled (E6 amended); run 2 (1.9.3) passed 14 of 15, critical E3 failing on its timing-gap element, so still structurally-checked",
+        "Installed only in ephemeral cloud sessions (decisions 0012 and 0026); catalog status is not installed",
         "Changelog skips v1.2 (owner's text, unchanged)"
+      ],
+      "updated": "2026-11-29"
+    },
+    {
+      "name": "georgia-obligation-register-draft",
+      "category": "legal",
+      "path": "skills/legal/georgia-obligation-register-draft",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "weaver-law-office",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/validate_register.py)"
+        ],
+        "optional": [
+          "ga-deadlines for Georgia civil day counting",
+          "ga-criminal-deadline-sentinel for Georgia criminal and DDS day counting",
+          "Readable calendar-of-record extract for reconciliation (never for auto-write)"
+        ],
+        "skills": [
+          "ga-deadlines",
+          "ga-criminal-deadline-sentinel"
+        ],
+        "credentials": [],
+        "network": "none"
+      },
+      "evidence": [
+        "sources/research/2026-11-26-office-bot-concepts-rebuild/README.md",
+        "decisions/0018-office-bot-packs-engagement-scoped.md",
+        "skills/legal/georgia-obligation-register-draft/evals/cases.md",
+        "skills/legal/georgia-obligation-register-draft/tests/test_validate_register.py"
+      ],
+      "limitations": [
+        "Draft-only: statuses stop at Proposed unless human evidence is supplied; never writes calendars",
+        "Delegates arithmetic to ga-deadlines / ga-criminal-deadline-sentinel; does not certify holiday or term tables",
+        "Field vocabulary adapted from Docket v7.2 concepts; the instruction packs themselves are engagement-scoped (decision 0018)",
+        "Not evaluated; script tests cover validate_register.py only",
+        "Risk class high: legal category / matter deadlines (decision 0015)"
+      ],
+      "updated": "2026-11-26"
+    },
+    {
+      "name": "claim-verification-states",
+      "category": "research",
+      "path": "skills/research/claim-verification-states",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "ga-fact-check for Georgia filing citation consistency",
+          "ga-statute-authority-ledger for statute text rows",
+          "evidence-ingest-legal for quote and Bates gates"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none required; source fetches only when the session already has access"
+      },
+      "evidence": [
+        "sources/research/2026-11-26-office-bot-concepts-rebuild/README.md",
+        "decisions/0018-office-bot-packs-engagement-scoped.md",
+        "skills/research/claim-verification-states/evals/cases.md"
+      ],
+      "limitations": [
+        "Does not run a paid citator or authenticate humans",
+        "Overlaps conceptually with ga-fact-check and ga-statute-authority-ledger; this is the general claim card",
+        "Not evaluated; cases written only",
+        "Risk class high: citations and filing-ready gates relied on in a matter (decision 0015)"
       ],
       "updated": "2026-11-26"
     }

@@ -31,6 +31,7 @@ imported/            Material brought in verbatim from other places; nothing her
   plugin-library/      Cold library of plugin skills, searched through the skill-library skill (licenses: LICENSES.md)
   repos/               Snapshots of three attorney-built repositories (Georgia criminal defense, Georgia civil, Agent 28)
 .github/             CI workflow (validate.yml) and Dependabot configuration
+.claude/agents/      Claude Code agent definitions for Weaver IT; adapters that read skills/engineering/weaver-it (decision 0020)
 templates/skill/     Starting point for a new skill
 templates/upstream/  Inspection and adaptation records for retrieved skills
 engagements/         Per-engagement records; start from engagements/_TEMPLATE/

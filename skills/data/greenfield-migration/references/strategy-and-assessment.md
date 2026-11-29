@@ -62,7 +62,7 @@ Define how you'll know the migration worked, in three groups, each with a measur
 
 - **Technical:** error rate, latency, availability, crash-free rate no worse than baseline (or a stated improvement), sustained at peak load.
 - **Business:** conversion, payment success, retention, support tickets per thousand users not worse; the specific improvements the rewrite was meant to unlock.
-- **Project:** date, budget, scope agreed in the inventory (`keep`/`change`/`drop`), old system decommissioned and its costs stopped.
+- **Project:** date, budget, scope agreed in the inventory (`keep`/`change`/`improve`/`add`/`drop`, nothing left at `?`), old system decommissioned and its costs stopped.
 
 Put the thresholds in the brief. Phase 5's rollout gates and Phase 6's go/no-go use the same numbers.
 

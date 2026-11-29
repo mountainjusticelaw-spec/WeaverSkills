@@ -37,3 +37,13 @@ From [the second pilot](../pilots/2026-11-01-e6-and-harder-pilot/README.md):
 - **Keep run records:** commit cleaned transcripts and final diffs, and report artifact correctness separately from transcript evidence that the agent verified; summaries alone could not support process claims.
 - Status stays provisional: two pilots, one host, one model.
 
+## Later evidence (2026-11-27)
+
+From [run 5 of the weaver-it evaluation](../../skills/engineering/weaver-it/evals/results.md), whose executors and judge were agent sessions started with the host's agent tool from a session inside this repository:
+
+- **Source-reported:** such a session has the repository's project instructions in its context without opening them, and a user-memory listing. One executor and the judge said so in their own output (`skills/engineering/weaver-it/evals/runs/2026-11-27/run5-transcripts-main.txt`, line 2; `run5-judgment.json`, `_observations`). Here those instructions are `CLAUDE.md`, which imports the foundation with the firm's approval rules.
+- **Judgment:** a run started this way does not show a skill working alone, and cases that test approval boundaries may owe part of their result to the firm's rules. Giving each session its own folder and telling it to stay there does not remove what the host puts into its context.
+- **Verified:** a search of the three transcripts and the judgment for names from outside the synthetic cases found none (2026-11-27).
+- **What to do differently, added:** when the question is what a skill does by itself, start the executors from a directory outside the repository or on another platform; otherwise record that the project instructions were present. Ask each session to report what was in its context that it did not open.
+- Status stays provisional. Not checked: whether a headless run from a scratch directory, as in the two pilots, carries any project instructions.
+

@@ -45,16 +45,28 @@
   },
   "excluded": [],
   "local": {
-    "recorded": "2026-10-31",
+    "recorded": "2026-11-27",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "24642bf472921833438f1f54be928b4098f385a49ea8067df0a4128317b651aa"
+        "sha256": "e5260356ade5901f8e2539fe81c8e235289e3cea4e8f0a4b4257c4f6b9d35e68"
+      },
+      "references/database-design.md": {
+        "status": "modified",
+        "sha256": "4955539b6960059cdc674f8fafd07b20a25e3135422765aadf2af6dc49e0a911"
+      },
+      "references/dialect-differences.md": {
+        "status": "modified",
+        "sha256": "13f80d2b4836e0fa7eecfcda15d9423073aea2669304f9b67d89d2552540bb17"
       },
       "references/query-patterns.md": {
         "status": "modified",
         "sha256": "14855613704105ec42e43ba18c813d27cd98da9782318aabfebd9a648743b5dc"
+      },
+      "references/window-functions.md": {
+        "status": "modified",
+        "sha256": "aed9e419e5377080fd9810a57d39d1f76e4cd12a006430613787dbbcd45759bc"
       }
     }
   }
