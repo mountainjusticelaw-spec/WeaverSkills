@@ -216,6 +216,8 @@ Two follow-up audits of 8265e63 were adopted where still open. T12 and T13 are c
 
 An Antigravity audit of ad659ee was adopted where still open at 276d97c: a skill whose definition cannot be read first counts as acting on its own, as does one that brings its own agents, servers or plugin manifest; tool output, uploaded packages, worker results and web pages give no instructions at all; workers are joined or their cancellation confirmed; four playbook corrections (concurrent index builds, `EXPLAIN ANALYZE` on production, drafted incident updates, controller rollback); E20's skill is a file in Appendix D; CI runs the package tests and the plugin check; the agent copy check covers the playbooks.
 
+An independent audit of f648e9d (owner-supplied) was adopted where still open: T11 is critical too, since it requires approval before building the index in production; the data playbook flags drift by key and contract, not by storage type, and treats instants, calendar dates and local times as different types; the reliability playbook's percentile rule applies to latency, with an example whose numbers add up. 52 cases, 38 critical, 19 boundary.
+
 No run applies to 0.6.0. Run 6 should cover all 52 cases.
 
 ## Open before `evaluated`
