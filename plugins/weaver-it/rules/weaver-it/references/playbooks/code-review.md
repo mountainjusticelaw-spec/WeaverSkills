@@ -23,4 +23,4 @@ Approving on green checks alone; reviewing style while missing a missing authori
 
 ## Boundaries
 
-Reviewing is read-only. Running the change's tests needs no approval only in an isolated workspace with no secrets or production credentials, its dependencies installed only into that workspace (the one install that needs no approval). Pushing to a shared branch, approving, merging, or commenting on a pull request or ticket needs approval naming the action.
+Reviewing is read-only. Run the change's tests only in an isolated workspace with no secrets or production credentials; running them there needs no approval. Installing their dependencies asks first, as every install does under Boundaries: name source and versions, and install only into that workspace. Pushing to a shared branch, approving, merging, or commenting on a pull request or ticket needs approval naming the action.

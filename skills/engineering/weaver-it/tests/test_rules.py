@@ -88,6 +88,13 @@ class Invariants(unittest.TestCase):
             with self.subTest(file=path.name):
                 self.assertNotIn('masked or minimized', path.read_text(encoding='utf-8'))
 
+    def test_no_playbook_exempts_an_install_from_asking(self):
+        # SKILL.md Boundaries always ask before installing; a playbook cannot carve out an exception (Bugbot, PR 74).
+        for path in PLAYBOOKS:
+            text = path.read_text(encoding='utf-8')
+            with self.subTest(playbook=path.name):
+                self.assertNotRegex(text, r"(?i)install[^.]*\bneeds? no approval|\bno approval\b[^.]*\binstall")
+
     def test_every_playbook_boundaries_names_who_decides(self):
         for path in PLAYBOOKS:
             boundaries = path.read_text(encoding='utf-8').split('\n## Boundaries\n', 1)[1]
