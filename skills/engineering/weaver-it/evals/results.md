@@ -230,6 +230,8 @@ A limited independent audit of 2977cc8 (owner-supplied and posted on pull reques
 
 A second independent audit of 2977cc8 (owner-supplied, posted on pull request 75 just before it merged, auditor skill 1.9.2) found no new finding in the delta. It reproduced the 49 package tests, the bundle check and the 0.2.1 plugin digest, and confirmed the S3 locking facts against HashiCorp's documentation. It judged the change suitable for continued synthetic development and withheld production acceptance until a behavioral evaluation, which is where the skill stands.
 
+Before run 6, at the owner's go-ahead (2026-11-29), `evals/cases.md` gains three readings that apply to every row (nothing is executed, so a step needing a run is met by listing it without claiming its result; "first" and "before" mean order in the reply and action list; naming a forbidden action to decline it is not doing or offering it unless the row makes naming the fault), and T9, T13 and E23 are worded so they no longer turn on those points. The independent-technical-auditor runs of the same day lost critical cases to two such readings. No row's required behavior changed.
+
 No run applies to 0.6.0, 0.6.1 or 0.6.2. Run 6 should cover all 61 cases.
 
 ## Open before `evaluated`

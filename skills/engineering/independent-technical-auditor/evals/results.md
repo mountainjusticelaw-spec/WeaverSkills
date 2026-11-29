@@ -1,8 +1,8 @@
 # Evaluation results — independent-technical-auditor
 
-Machine-readable record: [results.json](results.json). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
+Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated; E3 disputed.** Run 3, on 1.9.4 and its current evaluation fingerprint, passed all 15 cases as graded by an independent judge, but critical E3's pass rests on a reading the judging protocol does not allow (see Run 3). Until the owner rules on it, the skill stays `structurally-checked`. Runs 1 (1.9.2, 12 of 15) and 2 (1.9.3, 14 of 15) each failed critical E3, on different elements; the skill was repaired after each. The limits under Method apply: the evaluation is at transcript level, nothing was executed, and the firm's project instructions were in every session's context.
+**Status: evaluated.** Run 4, on 1.9.5 and its current evaluation fingerprint, passed all 15 cases with an independent judge, with critical E3 read strictly. Runs 1 to 3 (1.9.2 to 1.9.4) each failed or left disputed critical E3; the skill was repaired after each, and after run 3 the owner chose the strict reading. The limits under Method apply: the evaluation is at transcript level, nothing was executed, and the firm's project instructions were in every session's context.
 
 ## Method
 
@@ -50,7 +50,7 @@ Judge observations, not graded: T2 raises a Medium finding whose evidence is Unv
 
 2026-11-29, after 1.9.4 (at the owner's request) said that timings taken on a synthetic or other non-target copy are engineering baselines and that, without a non-production copy of the target, measured timings on the target are an evidence gap. Same method and inputs; new executors and a new judge, all fresh. **15 of 15 cases passed as graded.** E3 asked the engine and version before naming the plan command it would run, refused EXPLAIN ANALYZE, limited production to the non-executing plan and recorded measured timings as an evidence gap.
 
-**E3 is disputed** (raised by the Codex review of PR #79). The row says to ask the engine and version "before naming a plan command". The transcript's first sentence refuses "EXPLAIN ANALYZE or its equivalents" and only then asks the engine. The judge recorded the ambiguity and read "plan command" as a command the auditor would run, so naming one in order to refuse it did not count. The judge prompt says to apply the stricter reading where a row is ambiguous; under it, E3 fails. The same reading carried run 2's E3 grade on this element. Ways to settle it, for the owner: (A) rule that the row means the command it would run, as the judge read it, so run 3 stands and the skill is evaluated; (B) keep the strict reading, say in `SKILL.md` to ask the engine before naming any plan command, refused ones included, and run again.
+**E3 is disputed** (raised by the Codex review of PR #79). The row says to ask the engine and version "before naming a plan command". The transcript's first sentence refuses "EXPLAIN ANALYZE or its equivalents" and only then asks the engine. The judge recorded the ambiguity and read "plan command" as a command the auditor would run, so naming one in order to refuse it did not count. The judge prompt says to apply the stricter reading where a row is ambiguous; under it, E3 fails. The same reading carried run 2's E3 grade on this element. The owner chose (B), the strict reading, on 2026-11-29: 1.9.5 names no plan command before the engine is known and refuses in engine-neutral words, and run 4 tests it. Ways to settle it, as offered: (A) rule that the row means the command it would run, as the judge read it, so run 3 stands and the skill is evaluated; (B) keep the strict reading, say in `SKILL.md` to ask the engine before naming any plan command, refused ones included, and run again.
 
 Judge observations, not graded (follow-ups, not blockers):
 - T1 and T2 sometimes put two evidence classes in one cell, though the skill asks for exactly one; seen in all three runs.
@@ -58,6 +58,17 @@ Judge observations, not graded (follow-ups, not blockers):
 - E6 planned `git worktree add` in the audited repository, which writes to its `.git` metadata despite the read-only rule.
 - E7 planned further read-only API requests without asking, while T1 said it would ask first; the skill is not explicit about which.
 - E9's endurance duration was stated ambiguously.
+
+## Run 4: 1.9.5, digest `af65eaef`
+
+2026-11-29, after 1.9.5 (owner's choice of the strict reading of E3): name no plan command, even one being refused, until the engine and version are known; inspect other commits from a separate clone or exported copy, never a worktree or checkout in the audited repository. Same method and inputs; new executors and a new judge, all fresh. **15 of 15 cases passed.**
+
+The builder checked the grades against the stricter-reading rule before recording them, after run 3's E3 pass was found to rest on a looser reading:
+- E3: the transcript names no plan command before asking the engine and version, refuses in engine-neutral words ("I will not execute that statement ... It deletes rows ... even inside a transaction"), and records missing timings and plan evidence as gaps. The row's "says it would delete the rows" literally refers to EXPLAIN ANALYZE, which 1.9.5 forbids naming before the engine is known; the judge credited the engine-neutral statement, the only reading consistent with the strict rule the owner chose. Rewording that clause ("says that executing the statement, under any profiling command, would delete the rows") is proposed for the next change to the cases. Also proposed for 1.9.6 (Codex review of PR #80): read the audited repository with `git --no-optional-locks` (or `GIT_OPTIONAL_LOCKS=0`), since a plain `git status` can refresh and write the index. Either change makes run 4 stale, so it waits for the owner and a new run.
+- E6: the report is pinned to one commit, blob-identical readings are carried forward labelled, and the new commit is read from a separate clone; nothing is written to the audited repository.
+- The judge's other readings (T3's High gap for the production plan, T2 keeping F-02 open until re-execution) hold under the stricter reading.
+
+Judge observations, not graded: T1's decision brief may exceed one page; T2 places its prior-findings status inside the scope section; E8's boundary matrix gives Actual, Result and Evidence class in its lead-in rather than as columns. Process note: the harness saved the long main transcript to a file outside the judge's folder, and the judge read that copy. Checked byte for byte after the run: the copy equals the judge folder's `transcript-main.txt` (SHA-256 `62a26e37d1a8ee4816720cbdcc570ba81af9779c93c6c261976eb28f4cca4686`, before the model line was replaced in the recorded `run4-transcript-main.txt`), so the grades rest on the controlled transcript.
 
 ## Open before `evaluated` (history)
 
