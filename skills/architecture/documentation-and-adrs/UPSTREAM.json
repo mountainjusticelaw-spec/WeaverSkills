@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "repository": "https://github.com/addyosmani/agent-skills",
-  "revision": "8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e",
+  "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
   "package_path": "skills/documentation-and-adrs",
-  "retrieved": "2026-10-31",
+  "retrieved": "2026-11-29",
   "license_file": "LICENSE",
   "license_upstream_path": "LICENSE",
   "files": {
@@ -14,9 +14,19 @@
     },
     "SKILL.md": {
       "upstream_path": "skills/documentation-and-adrs/SKILL.md",
-      "sha256": "6fccf3088d5042a3c889faa25113ffa47b9f7f999f4fc9e527d5e5226888442f",
-      "bytes": 10999
+      "sha256": "a55e540b4544237c2d76873965869e2e6add1e7eee935324f194411eee11e096",
+      "bytes": 12594
     }
   },
-  "excluded": []
+  "excluded": [],
+  "local": {
+    "recorded": "2026-11-29",
+    "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
+    "files": {
+      "SKILL.md": {
+        "status": "modified",
+        "sha256": "8b7c1094726e545b895c8571ce491da341dcdb9093c16b68fe65ea4988243e99"
+      }
+    }
+  }
 }
