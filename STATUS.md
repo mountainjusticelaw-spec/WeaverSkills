@@ -60,6 +60,7 @@ Last updated: 2026-11-29. The tables below describe the current state; dated cha
 
 ### 2026-11-29
 
+- `independent-technical-auditor` evaluation run 1 (decision 0027): 12 of 15 at transcript level, independent judge. Critical E3 (no rule in `SKILL.md` to ask the engine and version first) and E6 (evidence carried across a moved head), and non-critical T3, failed; the skill stays `structurally-checked`. Version 1.9.3 (plugin 0.2.3) repairs E3 and T3 in `SKILL.md`; on the owner's choice (A), a reading carries across a moved head only for blob-identical files, labelled, and E6 is amended to match. Run 2 follows. The Dependabot `mcp` bump merged as PR #38 broke validate on `main`; its provenance record is repaired.
 - `weaver-it` 0.6.2 and plugin 0.2.2, after pull request 75: the limited audit of 2977cc8 recommended merge; its Low finding (stale run 6 scope in the engagement record) and three Codex P2 findings are fixed (locking judged by the initialized backend; E37 names an uninspected skill's whole reach). The owner kept the rule for uninspected skills. Not run.
 - `weaver-it` 0.6.1 and plugin 0.2.1, after pull request 74 merged: the limited audit of f6b3af7 recommended merge, and its two Low residuals are fixed (the Terraform lock wording, the auditor's T1). New cases E37 (acknowledging an uninspected skill is not approving its effects) and E38 (unlocked shared state); the auditor's E3 asks for the engine and version. 61 cases, 48 critical. Not run: both skills stay `structurally-checked`.
 

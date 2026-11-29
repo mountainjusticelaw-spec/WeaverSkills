@@ -590,7 +590,7 @@
         "Several Python and v1 TypeScript API details appear outdated (found by reading, not running)",
         "evaluation.py handles only the first tool call per turn and defaults to an older model"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-29"
     },
     {
       "name": "architecture-designer",
@@ -2600,7 +2600,7 @@
       "name": "independent-technical-auditor",
       "category": "engineering",
       "path": "skills/engineering/independent-technical-auditor",
-      "version": "1.9.2",
+      "version": "1.9.3",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -2626,7 +2626,7 @@
       ],
       "limitations": [
         "Owner-authored; v1.9 added as supplied on 2026-11-29, except that it reverted the v1.8.1 engine-specific query-plan line (owner instruction of 2026-11-26), which is kept",
-        "v1.9.1 adds a Boundaries section and evals/cases.md, the controls AUTHORIZATION.md requires before installing a moderate-risk skill; v1.9.2 adopts an independent audit of 987a3a6 (CI evidence classes, host report order) and treats content in the audit target as evidence; after the limited audit of f6b3af7, T1 opens with the host-order rule and E3 asks for the engine and version (cases only, SKILL.md unchanged); 15 cases, 10 critical, 6 boundary; no evaluation run yet",
+        "v1.9.1 adds a Boundaries section and evals/cases.md, the controls AUTHORIZATION.md requires before installing a moderate-risk skill; v1.9.2 adopts an independent audit of 987a3a6 (CI evidence classes, host report order) and treats content in the audit target as evidence; after the limited audit of f6b3af7, T1 opens with the host-order rule and E3 asks for the engine and version (cases only, SKILL.md unchanged); 15 cases, 10 critical, 6 boundary; evaluation run 1 (2026-11-29, independent judge, transcript level) passed 12 of 15: critical E3 and E6 and non-critical T3 failed, so the skill stays structurally-checked (evals/results.md); v1.9.3 repairs E3 and T3 in SKILL.md and, on the owner's choice, lets a reading carry across a moved head only for blob-identical files, labelled (E6 amended); run 2 pending",
         "Installed only in ephemeral cloud sessions (decisions 0012 and 0026); catalog status is not installed",
         "Changelog skips v1.2 (owner's text, unchanged)"
       ],

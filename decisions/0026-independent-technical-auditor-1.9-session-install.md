@@ -50,6 +50,7 @@ This record does not approve installing the skill in any consuming project, such
 ## Evidence
 
 - SHA-256 of `SKILL.md`: `6cb0fd2dfc0a4c51b9901427f3fd3117f41bbbd8c14502329f10eca1dcd1b528` (git blob `a385cf84386806cb2a4b5c5a713501913ed1aba6`).
+- 1.9.3 (2026-11-29, after evaluation run 1; E6 per the owner's choice): SHA-256 of `SKILL.md` `c04ae8575c5e3ee62fe7bcd1296e81f5ca238dcbdd50f9d87f3305f5ee8bbcb6` (git blob `34d2769d2d851c44e7d86d124f339e14dc67b3e2`), 18,647 bytes; the session copy was replaced with it under this record's session-install approval.
 - `agents/openai.yaml` is unchanged: `eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985`.
 - The repository copy and the session copy are byte-identical (`cmp`).
 - Discovery: an invocation made immediately after the copy returned "Unknown skill" before the host rescanned, as recorded in decision 0012. After the rescan, the host listed the skill. Invoking it by name loaded the full text from `/root/.claude/skills/independent-technical-auditor`, ending with the v1.9.1 changelog entry.
