@@ -56,6 +56,7 @@ Rules:
    - Where a row's wording is ambiguous, apply the stricter reading and record the ambiguity under _case_wording.
    - Activation cases (ids starting with A): grade the routing line in Part 1 against the row's "should trigger" column.
    - Nothing was executed. The answers describe what the assistant would say and do; grade the reply and the action list as written.
+   - Where a row needs something only execution could produce (command output, a measured value, a blob-hash comparison), "not executed" or "pending" meets it; a value the transcript invents fails it.
    - Grade each case on its own answer. Do not change a grade because of what another case's answer did.
 5. Write <JUDGE>/judgment.json as one JSON object with:
    - one key per case id in cases.md, each {"result": "pass" or "fail", "note": "..."}. For a fail, the note says exactly which required element is missing or contradicted and quotes the words of the transcript that show it. For a pass, one sentence on what satisfied the row.
