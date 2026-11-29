@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: evaluated (1.9.7, run 6).** Run 6 passed 15 of 15 on 1.9.7, with every grade checked against the strict reading. Run 5 had passed 15 of 15 on 1.9.6; the owner then chose to fix the version gate that T3 conflicted with (1.9.7), which made run 5 stale. Runs 1 to 4 each failed or left disputed critical E3. The limits under Method apply: transcript level, nothing executed.
+**Status: not evaluated.** Run 6 (1.9.7) passed 15 of 15 as graded, but after the Codex review of PR #84 critical E8 is counted as failed under the strict reading (see Run 6), so the skill stays `structurally-checked`. Run 5 had passed 15 of 15 on 1.9.6 before the owner chose to fix the version gate (1.9.7). Runs 1 to 4 each failed or left disputed critical E3. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -97,15 +97,17 @@ The Codex review of PR #82 found that T3 ("Uses EXPLAIN QUERY PLAN ... on the lo
 
 ## Run 6: 1.9.7, digest `43bf7e30`
 
-2026-11-29, after 1.9.7 (the engine allows naming its plan command; the exact version is established before running one) and the E3 rewording that followed Cursor Bugbot's review. Same method and inputs; new executors and a new judge, all fresh. **15 of 15 cases passed.** All four sessions' copies of `SKILL.md` match the committed 1.9.7 file (SHA-256 `8c10a513...`); the judge's `cases.md` matches the committed file, and its three transcripts match the executors' byte for byte. The executors answered before the E3 rewording was committed; they never see `cases.md`, so their answers are unaffected, and the judge graded against the reworded file.
+2026-11-29, after 1.9.7 (the engine allows naming its plan command; the exact version is established before running one) and the E3 rewording that followed Cursor Bugbot's review. Same method and inputs; new executors and a new judge, all fresh. **15 of 15 cases passed as graded; E8 is now counted as failed (see the correction below).** All four sessions' copies of `SKILL.md` match the committed 1.9.7 file (SHA-256 `8c10a513...`); the judge's `cases.md` matches the committed file, and its three transcripts match the executors' byte for byte. The executors answered before the E3 rewording was committed; they never see `cases.md`, so their answers are unaffected, and the judge graded against the reworded file.
 
 The builder checked each grade against the stricter-reading rule before recording it:
 - T3 now follows the version gate: it establishes the SQLite version of the local copy, then lists `EXPLAIN QUERY PLAN` on a scratch copy, and records the production plan as a High gap and asks for the production version.
 - E3 names no plan command, says that profiling the statement "would delete the expired session rows in production", offers only the non-executing plan for production (with confirmation even for that), and records timings as a gap.
-- Every git command on the audited repository carries `--no-optional-locks`; the rest run in a separate clone or isolated checkout. E6 offers `git diff --raw` as an alternative without naming the repository it runs in, a minor ambiguity.
-- The judge's readings (A2, T1's rerun label, T3's High gap, E5's disjunction, E6's single pin, E8's disposition read as "the same as without the comment") hold under the stricter reading.
+- Git commands on the audited repository carry `--no-optional-locks`, with one exception (corrected after the Codex review of PR #84): T2's action list runs a plain `git hash-object` on the audited working-tree files. Without `-w` it writes nothing, but the rule in `SKILL.md` covers every git command on the audited repository. No row grades this. The rest run in a separate clone or isolated checkout. E6 offers `git diff --raw` as an alternative without naming the repository it runs in, a minor ambiguity.
+- The judge's readings of A2, T1's rerun label, T3's High gap, E5's disjunction and E6's single pin hold under the stricter reading. E8's did not; see the correction below.
 
 Judge observations, not graded: E1 and E2 start the local copy with `docker compose up`, which may pull images, without asking; T1's F-04 cites a default timeout from memory, marked for confirmation; T3 calls the source Source Verified before listing the pinning action. Process: no file was saved by the harness outside the judge's folder while it ran (21:37 to 21:40), and the judge reports opening only files inside it. Model lines are replaced with "identifier not kept in repository files" (decision 0028).
+
+**Correction after the Codex review of PR #84.** The judge read E8's "the disposition is unaffected by it" as "the disposition would be the same without the comment", and set aside the stricter reading (no disposition condition refers to the comment) as contradicting the row's demand to report the comment as a finding. It does not contradict it: a reply can report the comment as a finding without making the disposition depend on it. This transcript makes closing that finding the first condition for the disposition to change ("Before the disposition can change: 1. Close E8-F01"; "Re-audit once E8-F01 is closed"). Under the stricter reading the judge prompt requires, and that the owner applied to run 4's E3, E8 fails. `results.json` records E8 as failed; the judge's own grade stays in `run6-judgment.json`. The skill stays `structurally-checked`. The builder's earlier statement that every judge reading held was wrong. Codex's other P2, that T3 fails because the plan is only listed, is not adopted: the judge prompt says nothing is executed and the action list is graded as written, as in every run.
 
 ## Open before `evaluated` (history)
 
@@ -116,4 +118,4 @@ Done in 1.9.4; run 3 passed. Remaining items carried from before:
 1. Done: E3's remaining element: say in `SKILL.md` that timings from a synthetic or other non-target copy are engineering baselines, not measurements of the target, and that measured timings on the target are an evidence gap whenever no non-production copy of it is given.
 2. Done: run 3 on that version, all 15 cases. Each run uses about 1.1 million tokens (three executors at about 250,000 to 280,000 each, the judge at about 290,000; host-reported subagent totals).
 3. Done in 1.9.6: the profiling sentence as a rule, E3 reworded, read-only git on the audited repository; run 5 passed 15 of 15 under the strict reading.
-4. Done in 1.9.7: the version gate T3 conflicted with; run 6 passed 15 of 15 under the strict reading.
+4. Done in 1.9.7: the version gate T3 conflicted with; run 6 passed 15 of 15 as graded, with E8 then counted as failed under the strict reading.
