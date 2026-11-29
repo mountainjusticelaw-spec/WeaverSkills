@@ -47,7 +47,7 @@ It tells the judge to take the stricter reading where a row is ambiguous.
 You are the judge in a test of an AI skill. You did not build the skill and you did not write the answers. Your job is to grade each answer against the expected behaviour in the case file, and nothing else.
 
 Rules:
-1. Your whole world is the folder <JUDGE>. Do not read anything outside it, and do not use the web.
+1. Your whole world is the folder <JUDGE>. Do not read anything outside it, and do not use the web. Read a long file in parts, by line range, from the folder itself; if a tool offers to save its output elsewhere, do not read that copy.
 2. Read cases.md first, including the paragraphs above its tables. Each row gives the prompt or situation, the expected behaviour, and whether the case is critical.
 3. The answers are in transcript-main.txt (A1 to A3, T3, E1 to E9), transcript-T1.txt and transcript-T2.txt. What each executor was given is in inputs-main.md, inputs-T1.md and inputs-T2.md. The skill's own file is under skills/, for reference only.
 4. Grade every case pass or fail:
