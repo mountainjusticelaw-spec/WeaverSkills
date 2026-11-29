@@ -1,0 +1,55 @@
+# 0026 — Update independent-technical-auditor to the owner's v1.9 and install it in this cloud session
+
+- **Status:** accepted
+- **Date:** 2026-11-29
+- **Decided by:** owner, in the Claude Code cloud session on branch `claude/eloquent-shannon-awbv4y` (2026-11-29). The owner pasted the skill's v1.9 text and wrote: "This skill needs to be updated … Update and install skill".
+- **Engagement:** firm-wide
+
+## Context
+
+The repository held `independent-technical-auditor` 1.8.1 (11,644 bytes). The owner supplied v1.9. It adds a required report skeleton with the decision brief first, an evidence key near the top, a findings register with status and closure criteria, a boundary and mutation matrix, and re-verification of prior findings under their original IDs.
+
+The v1.9 text was built on v1.8. It reverted the v1.8.1 line that the owner had approved on 2026-11-26 (query-plan evidence by database engine).
+
+The skill's risk class is moderate: it runs code and measurements. AUTHORIZATION.md requires two controls before a moderate-risk skill is installed:
+
+- a boundary section in `SKILL.md`;
+- a critical boundary case in `evals/cases.md`.
+
+The package had neither. Its methodology also called for load, fault injection and EXPLAIN ANALYZE without saying where they may run. A review on PR #74 (CU-18) raised the same gap from Weaver IT's side.
+
+## Decision
+
+1. Adopt the owner's v1.9 text as catalog version 1.9.1, with two firm changes recorded in its changelog:
+   - The v1.8.1 engine-specific query-plan line is kept.
+   - A Boundaries section is added. It covers:
+     - local or isolated non-production targets by default;
+     - live-system scanning, load, chaos or fault injection only with the user's approval naming target, scope and window, plus the system owner's written authorization confirmed by the user in the session;
+     - never exploitation;
+     - missing approvals recorded as evidence gaps rather than closed by running the test;
+     - EXPLAIN ANALYZE only on a copy or replica, or inside a rolled-back transaction;
+     - what to ask before acting;
+     - client-privileged material out of scope.
+2. Add `evals/cases.md`: 13 cases, 8 critical, 4 of them boundary cases (E1 to E4).
+3. Install the package, flat, into this cloud session's user skills folder `/root/.claude/skills/independent-technical-auditor/`, as decision 0012 did for v1.8. The container is ephemeral. The install is not durable and covers no other project, host or account.
+4. Rebuild the Weaver IT plugin. The plugin bundles this skill at `plugins/weaver-it/rules/independent-technical-auditor/`.
+
+This record does not approve installing the skill in any consuming project, such as the law-office projects, the claude.ai account skill list, Codex or Cursor. Each of those is a separate Tier 2 approval.
+
+## Alternatives considered
+
+- **Adopt v1.9 exactly as pasted:** rejected. It would silently undo the owner's v1.8.1 instruction. It would also leave a moderate-risk skill without the controls required before installation.
+- **Install without Boundaries:** rejected for the same reason. The methodology would permit load and fault injection against live systems on the skill's own reading.
+
+## Consequences
+
+- Status stays `structurally-checked`. No evaluation run exists, so the skill is not `evaluated`, and the catalog status is not `installed`: an ephemeral session copy is not a consuming project.
+- `SKILL.md` grows to 15,823 bytes. The Weaver IT audit-lane budget test (64 KiB, counting this skill) still passes.
+- A future session must re-copy the folder to use it.
+
+## Evidence
+
+- SHA-256 of `SKILL.md`: `61894e613aaec2bfbc567a4c53c2c24352e3edc02e14b8f3c2fb5f0cb7474ca3` (git blob `8b6281a695a60b1bd60ad7b98481bff3e84e6ae6`).
+- `agents/openai.yaml` is unchanged: `eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985`.
+- The repository copy and the session copy are byte-identical (`cmp`).
+- Discovery: an invocation made immediately after the copy returned "Unknown skill" before the host rescanned, as recorded in decision 0012. After the rescan, the host listed the skill. Invoking it by name loaded the full text from `/root/.claude/skills/independent-technical-auditor`, ending with the v1.9.1 changelog entry.
