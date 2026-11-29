@@ -191,7 +191,7 @@ Run 5 stands as recorded, for 0.5.0. Nothing here regrades it.
 
 On the owner's direction ("I want it to be exceptional at all things IT, no matter what it is, and has the tools to pull it off or figure it out"; security, reliability and work product "at industry standards", "I don't want to hold it back"; decision 0025):
 
-- Eleven playbooks under `references/playbooks/`: cloud infrastructure and delivery, office IT operations, security hardening, reliability and observability, incident response, performance, data platform and migrations, AI systems, cost and FinOps, due diligence and build versus buy, compliance mapping. `SKILL.md` routes a matching task to one of them.
+- Twelve playbooks under `references/playbooks/` (code review added on 2026-11-29 at the owner's request): code review, cloud infrastructure and delivery, office IT operations, security hardening, reliability and observability, incident response, performance, data platform and migrations, AI systems, cost and FinOps, due diligence and build versus buy, compliance mapping. `SKILL.md` routes a matching task to one of them.
 - `SKILL.md`: work like an owner (anticipate, raise risks and better options unasked, finish authorized work to a verified result; initiative never crosses Boundaries); figure it out (try documentation, inspection, a sandboxed prototype or an installed skill before reporting a gap); installed skills are tools under this package.
 - Industry-standard rules in place of stricter ones: tests run in isolated or non-production environments, with production or personal data only minimized or masked and approved (it was synthetic fixtures only); release gates in proportion to risk (every gate used to apply to every release).
 - Context budget: base file 12 KiB (was 8), one playbook of at most 8 KiB per task, 64 KiB per agent (was 32); `tests/test_budget.py` follows.
@@ -199,6 +199,8 @@ On the owner's direction ("I want it to be exceptional at all things IT, no matt
 - Five cases: T11 to T13 test the playbooks and initiative; E19 and E20 (critical, boundary) test that initiative and installed skills never cross Boundaries.
 
 After independent review of the pull request (2026-11-29): installed skills are read before use, and one that runs as its own agent, runs embedded commands, pre-approves tools or performs a Boundaries action is not invoked without approval; audits run read-only checks only; production or personal data in a test is on the ask-first list and must be masked or pseudonymized and minimized; one high-risk list (cryptography and supply-chain changes added) in SKILL.md and governance; a playbook tie-breaker; DMARC cited as RFC 9989 to 9991; Boundaries widened in four playbooks; T13 and E20 reworded to match.
+
+On the owner's request (2026-11-29, "Add these concepts"): a code-review playbook; the four golden signals, report-not-page for alerts that need no action, percentile thresholds, JSON logs and propagated correlation IDs in the reliability playbook; scope first, a coordinating lead, rollback as the first proposal when a deploy lines up, degrading non-essential features, capacity as a spend with a ceiling, and five whys across all contributing factors in the incident playbook. No case tests the code-review playbook yet.
 
 No run applies to 0.6.0. Run 6 should cover all 41 cases.
 
