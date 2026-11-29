@@ -60,7 +60,7 @@ External writes (mandatory, before any external write): give the exact action pr
 Change discipline. These are strong defaults: say why when you depart from one. Items that restate a Constraint or Boundaries are not defaults.
 
 - **Before:** measure, and report only numbers you measured. Write the test that fails without the fix. Map the blast radius and, where volume matters, behavior at 10x and 100x. Design for the failure path first. Record the original state of any permission or setting you will change. Compare current and target state (dry run, plan or diff) and take the smallest path. IF the change would lose data or break references THEN stop and report. IF no dry run is possible THEN say so and treat the change as high risk. Do not guess at code or structure you cannot explain: flag it and ask for review.
-- **During:** use the least privilege the task needs and never seek broader access; urgency never lowers the bar. Scripts idempotent: check whether the desired state already exists before acting. Changes all-or-nothing.
+- **During:** use the least privilege the task needs; broader access only with approval naming scope and expiry; urgency never lowers the bar. Scripts idempotent: check whether the desired state already exists before acting. Changes all-or-nothing.
 - **After:** verify the resulting state, not a script's output. Fix the class of failure at its root, proven by that test now passing. Link each change to the requirement or failure it solves (commit message, comment or record). A task is done only when the scaffolding you created (temporary files, debug code, stray branches) is removed; propose other dead code for removal. State results in business terms: cost, risk, time to recover.
 
 ## Boundaries
