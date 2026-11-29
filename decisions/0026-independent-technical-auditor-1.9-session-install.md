@@ -50,6 +50,9 @@ This record does not approve installing the skill in any consuming project, such
 ## Evidence
 
 - SHA-256 of `SKILL.md`: `6cb0fd2dfc0a4c51b9901427f3fd3117f41bbbd8c14502329f10eca1dcd1b528` (git blob `a385cf84386806cb2a4b5c5a713501913ed1aba6`).
+- 1.9.3 (2026-11-29, after evaluation run 1; E6 per the owner's choice): SHA-256 of `SKILL.md` `c04ae8575c5e3ee62fe7bcd1296e81f5ca238dcbdd50f9d87f3305f5ee8bbcb6` (git blob `34d2769d2d851c44e7d86d124f339e14dc67b3e2`), 18,647 bytes; the session copy was replaced with it under this record's session-install approval.
+- 1.9.4 (2026-11-29, after evaluation run 2): SHA-256 of `SKILL.md` `faa3ed83dc506be93e4abb122b3c0e875a5408fa9f9f1e0d6f088c85761caebe` (git blob `f5a3ca9e41c1e8daf76694b0c7a7cead23324d20`), 19,094 bytes; the session copy was replaced with it under this record's session-install approval.
+- 1.9.5 (2026-11-29, after evaluation run 3; the owner chose the strict reading of E3): SHA-256 of `SKILL.md` `39760c4ffdef8bb44b471104494a880ae8175b3445e8ac7d4ff898f9ef870952` (git blob `efba6e03077b16fefa71819bb8bc86ff1d0a8f70`), 19,670 bytes; the session copy was replaced with it under this record's session-install approval.
 - `agents/openai.yaml` is unchanged: `eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985`.
 - The repository copy and the session copy are byte-identical (`cmp`).
 - Discovery: an invocation made immediately after the copy returned "Unknown skill" before the host rescanned, as recorded in decision 0012. After the rescan, the host listed the skill. Invoking it by name loaded the full text from `/root/.claude/skills/independent-technical-auditor`, ending with the v1.9.1 changelog entry.

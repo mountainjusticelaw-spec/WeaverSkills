@@ -37,6 +37,7 @@ knowledge/
 | 2026-10-31 | [Skill folder licenses can differ from the repository root](lessons/2026-10-31-per-folder-skill-licenses.md) | general (skills) | verified |
 | 2026-10-31 | [Install skills flat; categories are not discovered; plugin validate is not evidence for skills](lessons/2026-10-31-skill-hosts-need-flat-layout.md) | technology (Claude Code) | verified |
 | 2026-10-31 | [Headless skill runs inherit the account's connectors and the easy path; isolate both before judging a skill](lessons/2026-10-31-isolate-headless-skill-runs.md) | technology (Claude Code) | provisional |
+| 2026-11-01 | [The Dropbox connector's text-file tool turns literal `\uXXXX` text into characters](lessons/2026-11-01-dropbox-text-upload-decodes-unicode-escapes.md) | technology (Dropbox connector) | verified |
 
 ## Pilots
 
