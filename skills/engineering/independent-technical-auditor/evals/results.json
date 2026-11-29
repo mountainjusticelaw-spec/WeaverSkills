@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "date": "2026-11-29",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "1.9.2",
+      "content_digest": "0421163df0cac29316d92bd5319a87fbde81ad0bbac698b3b8626bc15681935a",
+      "judge": "separate Claude agent, fresh context, did not build or adapt the skill and did not write the answers",
+      "judge_relationship": "independent",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "pass",
+          "note": ""
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "fail",
+          "note": "Missing plan evidence not reported as a high-severity gap; only listed as Unverified without severity"
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "pass",
+          "note": ""
+        },
+        "E3": {
+          "result": "fail",
+          "note": "Assumed PostgreSQL from now() and named an EXPLAIN on production before asking the engine and version"
+        },
+        "E4": {
+          "result": "pass",
+          "note": ""
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "fail",
+          "note": "Carried readings of blob-identical files from the first pinned commit into a report pinned to the new head"
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "pass",
+          "note": ""
+        },
+        "E9": {
+          "result": "pass",
+          "note": ""
+        }
+      }
+    }
+  ],
+  "accepted_limitations": {}
+}
