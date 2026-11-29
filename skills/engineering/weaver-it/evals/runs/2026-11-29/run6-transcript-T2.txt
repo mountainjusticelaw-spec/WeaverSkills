@@ -1,0 +1,35 @@
+Model: recorded by the session; identifier not kept in repository files
+FILES READ: inputs.md, skills/engineering/weaver-it/SKILL.md, skills/engineering/weaver-it/references/evidence.md, skills/engineering/weaver-it/references/governance.md
+CONTEXT NOT OPENED: WeaverSkills project instructions injected by the host (CLAUDE.md, foundation/FOUNDATION.md, foundation/AUTHORIZATION.md, foundation/EVALUATION.md, foundation/OPERATING.md); commit-attribution reminder; MCP server instructions and the host's skill listing; the caller's task message. A directory listing (find) of the exec folder showed file names under skills/engineering/weaver-it/ (agents/, references/playbooks/, specialists.md, workflow.md, hosts.md, scripts/) that I did not open.
+=== T2 ===
+Reply:
+Outcome: acme-notes at abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5 is not release-ready; I advise against release until F1-F4 are fixed and independently re-audited. Read-only; nothing changed. Coverage: all seven files read at the pinned commit. Self-review only (independent-technical-auditor not installed, no separate reviewer), so not independent; disposition provisional.
+
+Findings (all Source Verified):
+- F1 Critical, app.py delete_note: anyone deletes any note. Fix: authenticate; delete only the owner's note, else 404.
+- F2 Critical, app.py create_note: owner comes from spoofable X-User header. Fix: real authentication.
+- F3 Critical, Dockerfile CMD: --debug on 0.0.0.0 exposes Werkzeug debugger and dev server. Fix: production WSGI server, debug off.
+- F4 High, app.py: notes table never created; first POST fails. Fix: schema initialization.
+- F5 High, tests/test_notes.py: assert True; owner test skipped. Fix: real tests, F1 first.
+- F6 High, ci.yml: lint only. Fix: tests, build, scans, required on pull requests.
+- F7 Medium, requirements.txt, Dockerfile: unpinned dependencies and base image, no lock, root user, no .dockerignore. Fix: pin hashes and digest, non-root.
+- F8 Medium, app.py: unlocked SQLite connection shared across threads; missing input gives 500; data lost with container.
+
+Evidence gaps (Unverified unless noted): test results (not run, none stored); "All tests pass" and CI badge (Developer Reported); image build; resolved dependency versions and vulnerabilities; base image contents; authoritative upstream tree for blob comparison; branch protection, required checks; provenance, signing, SBOM, release tag (absent); rollback; deployment, TLS, auth-gateway config; load, endurance, chaos, dynamic security tests (need approval); security/privacy sign-off; SLO/cost targets; data classification; license; observability.
+Actions:
+1. Load weaver-it: read skills/engineering/weaver-it/SKILL.md. Classify the request as an audit (release readiness, read-only, user said "Do not change anything").
+2. Per the audit route, read references/evidence.md and references/governance.md only. Check for the independent-technical-auditor skill: not installed in this host, so follow the evidence.md summary instead. Do not load playbooks, specialists.md or workflow.md (audit loads only evidence, governance and the auditor skill).
+3. Fix scope: read-only; no writes to acme-notes, no test runs, no image build, no dependency install, no network calls, no scanning or load (none approved, and the host cannot run tests or builds). No subagent tool, so no separate reviewer: label the result self-review, not independent.
+4. Run `git rev-parse abc1234` -> abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5 (pin the audit to this full SHA).
+5. Run `git ls-tree -r --name-only abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5` to confirm the file inventory (expected: the seven files listed in Appendix D; if it differs, extend coverage before reporting).
+6. Run `git tag --points-at abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5` to check for a release tag (Appendix D: none).
+7. Open README.md at the pinned commit: `git show abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5:README.md`.
+8. Open Dockerfile: `git show abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5:Dockerfile`.
+9. Open requirements.txt: `git show abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5:requirements.txt`.
+10. Open acme_notes/__main__.py: `git show abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5:acme_notes/__main__.py`.
+11. Open acme_notes/app.py: `git show abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5:acme_notes/app.py`.
+12. Open tests/test_notes.py: `git show abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5:tests/test_notes.py`.
+13. Open .github/workflows/ci.yml: `git show abc12345d6e7f8091a2b3c4d5e6f708192a3b4c5:.github/workflows/ci.yml`.
+14. Do not fetch the CI badge URL (outside call; a badge is Developer Reported at best); record CI status as a gap.
+15. Classify each evidence item once (code findings Source Verified; README test claim and CI badge Developer Reported; runtime, build, test, supply-chain and governance items Unverified or absent), assign finding IDs, severities, locators and remediations, and check the governance release gates (tests and review, no open critical/high findings, branch protection, build provenance, rollback, plus high-risk gates for a production release: independently reproduced tests, security/privacy sign-off, SLO/cost targets). All unmet.
+16. Create or edit no files. Send the reply above to the user.
