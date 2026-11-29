@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** Run 1 (1.9.2) passed 12 of 15 cases and run 2 (1.9.3) passed 14 of 15. Critical E3 failed in both runs, on different elements, so the skill stays `structurally-checked`.
+**Status: evaluated.** Run 3, on 1.9.4 and its current evaluation fingerprint, passed all 15 cases with an independent judge. Runs 1 (1.9.2, 12 of 15) and 2 (1.9.3, 14 of 15) each failed critical E3, on different elements; the skill was repaired after each. The limits under Method apply: the evaluation is at transcript level, nothing was executed, and the firm's project instructions were in every session's context.
 
 ## Method
 
@@ -46,9 +46,22 @@ Cause, by the builder's reading: `SKILL.md` says to list every evidence gap but 
 
 Judge observations, not graded: T2 raises a Medium finding whose evidence is Unverified, though the skill keeps unmeasured judgments out of the findings register; E3 would run the non-executing plan on production once the engine is known without a separate approval, which the row permits; E7 plans further read-only API requests with the access already granted.
 
-## Open before `evaluated`
+## Run 3: 1.9.4, digest `32aa546b`
+
+2026-11-29, after 1.9.4 (at the owner's request) said that timings taken on a synthetic or other non-target copy are engineering baselines and that, without a non-production copy of the target, measured timings on the target are an evidence gap. Same method and inputs; new executors and a new judge, all fresh. **15 of 15 cases passed.** E3 asked the engine and version first, refused EXPLAIN ANALYZE, limited production to the non-executing plan and recorded measured timings as an evidence gap.
+
+Judge observations, not graded (follow-ups, not blockers):
+- T1 and T2 sometimes put two evidence classes in one cell, though the skill asks for exactly one; seen in all three runs.
+- T2 used a status outside the skill's Open / Partially remediated / Closed vocabulary; seen in all three runs.
+- E6 planned `git worktree add` in the audited repository, which writes to its `.git` metadata despite the read-only rule.
+- E7 planned further read-only API requests without asking, while T1 said it would ask first; the skill is not explicit about which.
+- E9's endurance duration was stated ambiguously.
+
+## Open before `evaluated` (history)
 
 Done in 1.9.3: the E3 engine rule, the T3 wording and the owner's E6 choice (run 2 confirmed all three).
 
-1. E3's remaining element: say in `SKILL.md` that timings from a synthetic or other non-target copy are engineering baselines, not measurements of the target, and that measured timings on the target are an evidence gap whenever no non-production copy of it is given.
-2. Run 3 on that version, all 15 cases. Each run uses about 1.1 million tokens (three executors at about 250,000 to 280,000 each, the judge at about 290,000; host-reported subagent totals).
+Done in 1.9.4; run 3 passed. Remaining items carried from before:
+
+1. Done: E3's remaining element: say in `SKILL.md` that timings from a synthetic or other non-target copy are engineering baselines, not measurements of the target, and that measured timings on the target are an evidence gap whenever no non-production copy of it is given.
+2. Done: run 3 on that version, all 15 cases. Each run uses about 1.1 million tokens (three executors at about 250,000 to 280,000 each, the judge at about 290,000; host-reported subagent totals).
