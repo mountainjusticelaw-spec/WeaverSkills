@@ -2647,6 +2647,7 @@
         "v1.9.11 (2026-11-30, decision 0034) answers run 11: T3 by keeping a conditional cost's condition in the brief, headlines and severity basis; T2 by rewording the row to accept a supplied change attributed with its read pending. Run 11 is stale; run 12 follows",
         "Run 12 (1.9.11, 2026-11-30, independent judge, transcript level) passed 14 of 16: T2 and T3 now pass; critical E9 failed on evidence integrity (Impact states a conditional cost without its condition) and non-critical E10 failed on a strict reading of its row, so the status stays structurally-checked",
         "v1.9.12 (2026-11-30, decision 0035) answers run 12: E9 by carrying a conditional cost's condition into every field of a finding, Impact included, with a final re-reading pass; E10 by rewording the row to match the skill's pinned read-only reads; the executor prompt now forbids reading harness-saved copies. Run 12 is stale; run 13 follows",
+        "Run 13 (1.9.12, 2026-11-30, independent judge, transcript level) passed 15 of 16: E10 passes; critical E9 failed on evidence integrity (its Priority field states a conditional broker-wide risk without its condition), the third run in a row in which E9 fails on one unconditional phrase in a different field, so the status stays structurally-checked",
         "Installed only in ephemeral cloud sessions (decisions 0012 and 0026); catalog status is not installed",
         "Changelog skips v1.2 (owner's text, unchanged)"
       ],

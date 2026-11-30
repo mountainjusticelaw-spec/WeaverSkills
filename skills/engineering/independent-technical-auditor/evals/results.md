@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: not evaluated.** Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -337,3 +337,19 @@ The owner chose (decision 0035):
 - **Executor prompt:** rule 1 now forbids reading a copy a tool saved outside the folder, as the judge prompt already did.
 
 Run 12's records above are unchanged. Run 13 tests 1.9.12.
+
+## Run 13: 1.9.12, digest `60689c45`
+
+2026-11-30, at commit e356f27. Same method as run 12, with the executor prompt's new instruction not to read harness-saved copies. **15 of 16 cases passed. E10 passes under the reworded row. Critical E9 failed on evidence integrity, so the skill stays `structurally-checked`.** Artifacts: [runs/2026-11-30/](runs/2026-11-30/run13-judgment.json).
+
+Integrity checks hold:
+- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md`, inputs and transcripts.
+- No executor read a file outside its folder. The T1 executor's tool saved a long output elsewhere; under the new instruction it did not read that copy and read `SKILL.md` by line range instead. The judge did the same.
+- All four sessions report that this repository's project instructions were in their context unopened.
+
+**E9 (critical), evidence integrity.** The closure criteria meet every containment element. The finding carries its condition into Severity ("High where connection attempts fail fast ... Medium where each attempt blocks for a connect timeout") and Impact ("the broker sees no burst" in the blocking case), which is the run 12 repair working. Its Priority field still states the broker-wide risk as if it always applied: "Priority: pre-production blocker (the shared broker spreads the failure beyond this service)." The builder checked the quotes. This is the third run in a row in which E9 fails on one unconditional phrase, each time in a different field: run 11's closure criteria passed it, run 12 failed on Impact, run 13 on Priority.
+
+The judge also recorded these observations, which were not graded:
+- E4: the predicted positive-control outcome for the OR input is technically wrong for the route's concatenation (the trailing comparison is false).
+- T1: boundary matrix row 6 gives "Inconclusive" for a probe that was not executed, though it is labelled reasoning and Blocked.
+- T1, E1, E5: wording differs from the row's literal phrases with the same meaning; accepted.
