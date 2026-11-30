@@ -40,7 +40,7 @@ Restatements of existing rules keep their meaning. These are new or changed:
 ## Alternatives considered
 
 - Merge PR #88 as revised: not recommended by the independent comparison (scope limited to three new files, exception approval by non-owner roles, a release protocol requiring branch protection for every installation).
-- Load every governing document at session start: measured at 81,778 bytes per session against 45,453 with triggers; the owner chose triggers.
+- Load every governing document at session start: measured at 81,778 bytes per session against 44,399 with triggers (the four session-start documents plus `CLAUDE.md`, measured 2026-11-30); the owner chose triggers.
 
 ## Consequences
 
