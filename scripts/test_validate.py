@@ -656,8 +656,12 @@ class ValidatorTests(unittest.TestCase):
         line = "- **Supervised install:** skills=demo-skill; version=0.1.0; projects=office\n"
         header_only = ACCEPTED_DECISION.replace(line, "")
         for record in (header_only + "\n## Context\n\n" + line,
+                       header_only + "\n   ## Indented heading\n\n" + line,
+                       header_only + "\n##\n\n" + line,
+                       header_only + "\n### Context\n\n" + line,
                        header_only + "\n```\n" + line + "```\n",
-                       header_only + "<!-- " + line + " -->\n"):
+                       header_only + "<!-- " + line + " -->\n",
+                       header_only + "<!-- unclosed comment\n" + line):
             with self.subTest(record=record[-80:]):
                 self.write_supervised_install("decisions/0099-supervised.md", record)
                 self.assert_error("must carry a '- **Supervised install:**")

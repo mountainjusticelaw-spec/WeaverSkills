@@ -76,8 +76,11 @@ DECISION_DECIDED_BY = re.compile(r"^- \*\*Decided by:\*\*(.*)$", re.MULTILINE)
 # consuming projects. Read from the record's header only (decision_header).
 SUPERVISED_GRANT = re.compile(
     r"^- \*\*Supervised install:\*\*[ \t]*skills=([^;\n]+);[ \t]*version=([^;\n]+);[ \t]*projects=([^;\n]+?)[ \t]*$")
+# Same rules as scripts/export_skills.py header_lines: a CommonMark heading of level 2 or more ends
+# the header (up to three leading spaces, text optional), and an unclosed comment runs to the end.
 DECISION_FENCE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
-DECISION_HEADING = re.compile(r"^##\s")
+DECISION_HEADING = re.compile(r"^ {0,3}#{2,6}(?:[ \t]|$)")
+DECISION_COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.S)
 # Values the Critical column of evals/cases.md may hold; empty means not critical.
 CRITICAL_VALUES = {"yes": True, "critical": True, "no": False, "": False}
 DECISION_RECORD = re.compile(r"^(\d{4})-.+\.md$")
@@ -464,7 +467,7 @@ def decision_header(text: str) -> str:
     comments and fenced code, so an example or a line further down cannot stand in for it."""
     lines: list[str] = []
     fence: str | None = None
-    for line in HTML_COMMENT.sub("", text).splitlines():
+    for line in DECISION_COMMENT.sub("", text).splitlines():
         opener = DECISION_FENCE.match(line)
         if fence is not None:
             if opener and opener.group(1)[0] == fence[0] and len(opener.group(1)) >= len(fence) \
