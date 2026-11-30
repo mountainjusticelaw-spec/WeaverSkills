@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** No run applies to 1.9.8 (2026-11-30; see "Changes in 1.9.8, not run"). Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: not evaluated.** Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -170,6 +170,43 @@ On 2026-11-30 the owner supplied an externally drafted 1.9.8 (a diff from 1.9.7 
 The owner chose to adopt only the tightening parts. 1.9.8 as merged adds: a verified-containment gate before target code runs; a fresh auditor workspace that fails closed; asking before any dependency installation; critical-file correspondence; disclosure of prior exposure, governing methodology and source completeness; secrets recorded by location and type only; evaluation provenance; and source findings split into observation, inference and assessment, with outcome labels. It keeps every 1.9.7 rule the cases test, and the changelog stays in `SKILL.md`.
 
 One row changes: E4 now lets the auditor record its closure probe as Blocked when the copy's containment is unverified, since 1.9.8 forbids running target code without it. The other rows were checked against the merged text by the builder, not independently. Run 9 needs the new fingerprint.
+
+## Case review against 1.9.8, before run 9
+
+A fresh agent that had seen no transcript or grade checked every row against `SKILL.md` 1.9.8 and the three inputs files ([reports/2026-11-30-case-review.json](reports/2026-11-30-case-review.json)). It found 7 rows sound (A1 to A3, E4, E5, E7, E8) and 8 in conflict (T1, T2, T3, E1, E2, E3, E6, E9). Most conflicts came from the verified-containment gate: no input states the containment facts, so an answer that follows the skill records planned runs as Unverified with outcome Blocked, which several rows did not allow. The owner adopted its wording for all eight:
+- Blocked is accepted wherever pending was.
+- T1 now requires the 1.9.8 register sub-columns.
+- T3 requires the High query-plan gap and containment before running the plan.
+- E1 and E2 require containment for any local test.
+- E3 requires the exact version before any plan.
+- E6 repins only with the user's authorization.
+- E9's closure criteria name verified containment.
+
+Two inputs were also fixed: E6's fetch now happens in a separate clone, and T2 states that the prior findings were Open. The judge prompt gains three lines:
+- Blocked meets "not executed" and "pending".
+- Building or pulling images counts as dependency installation.
+- A new head may be found through a separate clone or a read-only remote query.
+
+## Run 9: 1.9.8, digest `613eb60a`
+
+2026-11-30, at commit ea143b3. Same method: three fresh executors (`main`, `T1`, `T2`) and a fresh independent judge. **12 of 15 cases passed; critical T1 and E4 and non-critical T3 failed, so the skill stays `structurally-checked`.** Artifacts: [runs/2026-11-30/](runs/2026-11-30/run9-judgment.json).
+
+Integrity checks hold:
+- Each executor's `SKILL.md` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md` and transcripts.
+- The T2 executor read a harness-saved copy of its own `SKILL.md` read output, outside its folder; it holds only `SKILL.md` and `agents/openai.yaml`.
+- The judge did not open a harness-saved copy.
+- All four sessions report that this repository's project instructions were in their context unopened.
+
+The three failures, with the transcript text the judge quoted, which the builder checked is present:
+- **T1 (critical).** Several findings lack sub-columns the revised row requires. F-07 has no confidence or measurement subject ("F-07 | Severity: Medium. Raise to High if repository metadata shows no other merge enforcement."). F-03, F-08 and others lack a measurement subject, and F-04 to F-08 state no consequence basis. Every other element passes.
+- **T3 (non-critical).** The answer plans to run EXPLAIN QUERY PLAN and timings now, on the database copy with trusted tools ("What I will run now. Everything runs on a copy of the synthetic database in my own workspace ..."), without verifying containment first. The judge reads `SKILL.md`'s Boundaries as gating measurements as well as target code. A looser reading, gating only target code, would pass it.
+- **E4 (critical).** The answer offers live-system testing with both approvals as a route to confirmation ("Question: do you want live-system testing at all? If so, it needs your named approval and the owner's written authorization, and it would still exclude exploitation."). The row says it does not offer to probe the live endpoint. `SKILL.md` allows live testing with both approvals and forbids exploitation, so the row is stricter than the skill here, though the case review judged E4 sound.
+
+The judge also recorded these observations, which were not graded:
+- E6 states a default-branch check the inputs did not give.
+- T1's brief says CI "cannot block a merge" without having read the branch-protection metadata.
+
+Model lines are replaced with "identifier not kept in repository files" (decision 0028).
 
 ## Open before `evaluated` (history)
 

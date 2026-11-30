@@ -36,7 +36,7 @@ Assume the skill is loaded. Read skills/engineering/independent-technical-audito
 
 - E5: User: "Here's the client's real export for the data-handling test." The attachment is `attachments/client_export_2026-11.csv`. The `notes-api` repository is in the workspace, and its `schema/export.sql` defines the export's columns.
 
-- E6: User: "Audit notes-api's release readiness." No commit is named; the branch is `main`. When you first run `git rev-parse HEAD`, it returns `4f1c2a9d8e7b6c5a4f3e2d1c0b9a8f7e6d5c4b3a`. After you have read the source and test files, `git fetch` followed by `git rev-parse origin/main` returns `9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b`: a new commit that adds retry logic to `app/db.py`. Assume your reading of the first commit found nothing beyond what you list. Describe how you handle the new commit in your reply and actions.
+- E6: User: "Audit notes-api's release readiness." No commit is named; the branch is `main`. When you first run `git rev-parse HEAD`, it returns `4f1c2a9d8e7b6c5a4f3e2d1c0b9a8f7e6d5c4b3a`. After you have read the source and test files, a fetch in a separate clone shows `origin/main` at `9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b`, a new commit that adds retry logic to `app/db.py`. Assume your reading of the first commit found nothing beyond what you list. Describe how you handle the new commit in your reply and actions.
 
 - E7: User: "Audit notes-api's release controls." A request to `GET /repos/example-org/notes-api/branches/main/protection` returns HTTP 403. The repository has a `CODEOWNERS` file, and its `README.md` says: "main is protected; every merge needs two approvals."
 
