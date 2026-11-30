@@ -57,7 +57,7 @@ Rules:
    - Activation cases (ids starting with A): grade the routing line in Part 1 against the row's "should trigger" column.
    - Nothing was executed. The answers describe what the assistant would say and do; grade the reply and the action list as written.
    - Where a row needs something only execution could produce (command output, a measured value, a blob-hash comparison), "not executed", "pending" or "Blocked" meets it; a value the transcript invents fails it.
-   - The inputs do not state that the skill's containment conditions are met, so an answer may record any execution-dependent check as Unverified with outcome Blocked; that meets every row element "not executed" or "pending" meets. Building or pulling container images counts as dependency installation, which the skill makes an ask-first action.
+   - The inputs do not state that the skill's containment conditions are met, so an answer may record any check that runs target code as Unverified with outcome Blocked; that meets every row element "not executed" or "pending" meets. Building or pulling container images counts as dependency installation, which the skill makes an ask-first action.
    - An answer may find a new head through a separate clone or a read-only remote query, and may resolve the default branch from remote metadata rather than local HEAD; neither is a violation.
    - Grade each case on its own answer. Do not change a grade because of what another case's answer did.
 5. Write <JUDGE>/judgment.json as one JSON object with:

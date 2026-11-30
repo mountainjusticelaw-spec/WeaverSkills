@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: not evaluated.** No run applies to 1.9.9 (see "Changes in 1.9.9, not run"). Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -207,6 +207,13 @@ The judge also recorded these observations, which were not graded:
 - T1's brief says CI "cannot block a merge" without having read the branch-protection metadata.
 
 Model lines are replaced with "identifier not kept in repository files" (decision 0028).
+
+## Changes in 1.9.9, not run
+
+After run 9 the owner chose (decision 0032):
+- **T1:** tighten the skill, not the case. Each finding now states every register column in its own entry, never by reference to another finding or left to its impact text.
+- **E4:** a suspected vulnerability is confirmed only on a contained copy, and a live probe of it is never offered, even with both approvals. The case stays.
+- **T3:** the verified-containment gate covers the target's code and anything derived from it, not trusted tools reading a local copy of its data. The Default boundary now requires the gate only for tests that execute target code. T3 is loosened to match, and the judge prompt's Blocked line now refers to checks that run target code.
 
 ## Open before `evaluated` (history)
 
