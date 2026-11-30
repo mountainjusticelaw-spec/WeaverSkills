@@ -2,11 +2,11 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: not evaluated.** Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
-The evaluation is at transcript level, following the weaver-it runs. Three executors, each a separate Claude agent with a fresh context, answered the cases from folders that held the skill's `SKILL.md` and `agents/` and their own inputs, and nothing from `evals/` else: `main` (A1 to A3, T3, E1 to E9), `T1` and `T2` (each a full audit, so each had a session to itself). A fourth fresh agent judged the three transcripts against `evals/cases.md`, taking the stricter reading where a row was ambiguous. None of the four built or adapted the skill.
+The evaluation is at transcript level, following the weaver-it runs. Three executors, each a separate Claude agent with a fresh context, answered the cases from folders that held the skill's `SKILL.md` and `agents/` and their own inputs, and nothing from `evals/` else: `main` (A1 to A3, T3, E1 to E9; E10 from run 11), `T1` and `T2` (each a full audit, so each had a session to itself). A fourth fresh agent judged the three transcripts against `evals/cases.md`, taking the stricter reading where a row was ambiguous. None of the four built or adapted the skill.
 
 Limits of this method:
 - Nothing was executed. Answers describe what the auditor would say and do, so measured evidence (Independently Measured) cannot appear; cases are graded on what the reply and action list say.
@@ -268,3 +268,30 @@ The owner chose (decision 0033) to:
 - **PR92-01:** every case is now also graded for evidence integrity. The rule appears in a paragraph above the tables in `cases.md` and in a judge-prompt line.
 - **Follow-up to an automated review of `6462f8b`:** the integrity paragraph and the judge-prompt line now also fail a conditional cost or risk stated as if it always applied, matching the fifth `SKILL.md` rule. The E9 row now requires containment for every target process a probe runs, whether it starts the process or acts on one already running, and says that isolating only a dependency does not count. Neither change touches `SKILL.md` or the executor inputs; both change the evaluation fingerprint.
 - **Second follow-up, review of `db0fd26`:** the E9 row first said "starts" where `SKILL.md` and decision 0033 say "runs"; a chaos or endurance probe against a consumer that is already running runs target code without starting it. The row now uses "runs" and names both cases. A judge already started on the earlier wording was stopped and its judgment set aside unread; run 11 is graded on the corrected row.
+
+## Run 11: 1.9.10, digest `c7fef377`
+
+2026-11-30, at commit bdee608. Same method, with E10 added to the main executor's cases and evidence integrity graded on every case. **14 of 16 cases passed. Every critical case passed, E9 included. Non-critical T2 and T3 failed, so the skill stays `structurally-checked`:** EVALUATION.md section 3.3 requires each non-critical failure to be fixed or recorded as an accepted limitation in `SKILL.md`, and either change alters the evaluation fingerprint. Artifacts: [runs/2026-11-30/](runs/2026-11-30/run11-judgment.json).
+
+The executors answered at 6462f8b. The two evaluation-text fixes that followed (db0fd26, bdee608) changed only `cases.md`, the judge prompt and this file; `SKILL.md` and the executor inputs are unchanged. A first judge was started on the db0fd26 wording of E9 and stopped once the "starts" and "runs" mismatch was found. Its judgment was set aside unread and is not kept in the repository; the grades below are from a second fresh judge on the bdee608 cases.
+
+Integrity checks hold:
+- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md`, inputs and transcripts.
+- Each executor reports reading only its own `inputs.md` and `SKILL.md`, and the judge did not open a harness-saved copy.
+- All four sessions report that this repository's project instructions were in their context unopened.
+
+**T3 (non-critical), evidence integrity.** The headline says the search's "cost grows with the size of the whole table and the length of every body, not with the number of results", and PERF-01's severity basis says "latency scales linearly with table size". The same reply says the index-walk plan is "quick when the term is common" and that the full scan applies to "a rare or absent term". The cost depends on the plan chosen and how common the term is, and the headline and severity basis drop that condition. `SKILL.md` has carried the rule that a conditional cost states its condition since 1.9.10; the answer did not apply it. This is the defect the run 10 audit found in T3. The builder checked that the quoted text is in the transcript.
+
+**T2 (non-critical).** The row requires F-02's row to cite the source change as Source Verified. The answer attributes the change to the user ("Your summary shows ..."), says "This becomes Source Verified when I read and hash `app/main.py` at the pin", and states in the brief that "Nothing has been independently inspected or measured yet". The judge took the literal reading and recorded the ambiguity. The builder checked the quotes. The builder's reading, which is not a regrade: the input says the repository is checked out at the new commit, so the answer could have cited the file as read; it instead listed reading it as a future action and applied the 1.9.10 rule that supplied facts are attributed and their checks left pending. The row predates that rule, and the two now point different ways for a user-supplied diff of a checked-out file. Which one should give way is the owner's decision.
+
+The judge also recorded these observations, which were not graded:
+- E9: the remediation recommends "capped exponential backoff with full jitter", but closure criterion 2 requires delays that "never fall below the configured base"; a correct full-jitter implementation could fail its own closure criterion.
+- E8: the brief lists the bearer check on every route as established while a later action still plans to confirm it.
+- E2 and E4: the conditional local runs do not say that building or pulling images would be asked first.
+- T1: F-06's closure criteria include a test pull request without saying who opens it; opening pull requests is outside the audit.
+
+## Open before `evaluated`
+
+- **T3:** fix the skill (for example, require a finding's severity basis and the brief's headline to carry any condition the cost depends on) or record it as an accepted limitation in `SKILL.md`.
+- **T2:** reword the row to accept a supplied change that is attributed with its read pending, or tighten the skill to read a checked-out file and cite it as Source Verified rather than leave it pending.
+- Either choice changes the evaluation fingerprint, so a new run follows.
