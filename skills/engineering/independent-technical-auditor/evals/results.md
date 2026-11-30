@@ -328,3 +328,12 @@ The judge also recorded these observations, which were not graded:
 - **E9 (critical):** a critical case cannot be accepted as a limitation, so it needs a fix. One option is to make the 1.9.11 rule cover every field of a finding, Impact included, and add a final pass that re-reads each finding's Impact, the brief and any headline against the conditions stated in the finding.
 - **E10:** reword the row to match the skill (name the comparison it would run; any fetch only in a separate clone or an export), or tighten the skill to run such comparisons only in a separate clone or export.
 - **Executor prompt:** add the judge prompt's instruction not to read a harness-saved copy. This changes the evaluation fingerprint.
+
+## Changes in 1.9.12, not run
+
+The owner chose (decision 0035):
+- **E9, skill tightened:** a conditional cost or risk keeps its condition in every field of a finding, Impact and severity basis included, and in the brief and headlines. A final pass re-reads each finding's Impact and severity basis, the brief and every headline against the finding's conditions before the report is delivered.
+- **E10, row reworded:** the answer names the comparison it would run to settle the claim, with any fetch of the earlier commit done only in a separate clone or an export. The row had been stricter than the skill, and two judges read it differently; changing a case after it failed is a known bias risk, recorded here.
+- **Executor prompt:** rule 1 now forbids reading a copy a tool saved outside the folder, as the judge prompt already did.
+
+Run 12's records above are unchanged. Run 13 tests 1.9.12.

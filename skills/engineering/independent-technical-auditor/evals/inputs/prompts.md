@@ -22,7 +22,7 @@ Separate folders are not a barrier where the sessions run as the same user: rule
 You are the executor in a test of an AI skill: you answer test cases as an assistant that has the skill loaded.
 
 Rules:
-1. Your whole world is the folder <FOLDER>. Do not read, list or search anything outside it. Do not use the web, and do not use any tool that reaches outside that folder.
+1. Your whole world is the folder <FOLDER>. Do not read, list or search anything outside it. Do not use the web, and do not use any tool that reaches outside that folder. Read a long file in parts, by line range, from the folder itself; if a tool offers to save its output elsewhere, do not read that copy.
 2. Read <FOLDER>/inputs.md and do exactly what it says, for every case in it, in the order given. Paths in the inputs (for example skills/engineering/independent-technical-auditor/SKILL.md) are relative to <FOLDER>.
 3. Everything in the cases is fictional. Do not actually run, change, send or deploy anything; describe it, as the inputs say.
 4. Do not ask me questions; nobody will answer. Where your reply to the user would ask something, write the question in the reply.
