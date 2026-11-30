@@ -11,7 +11,7 @@
 | Custodian | Agent assigned to the change (Claude or Codex) |
 | Review cycle | Annual, and on any change to a governing document |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | Implemented convention pending owner adoption; see section 5 and [decision 0030](../decisions/0030-enterprise-governance-format.md) |
+| Adoption status | Implemented convention pending owner adoption; see section 5 and [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
 | Related documents | [STANDARDS.md](STANDARDS.md), [PROTOCOLS.md](PROTOCOLS.md), [CONTROLS.md](CONTROLS.md), [Document register](README.md), [Change history](CHANGELOG.md) |
 
 ## 1. Purpose
@@ -131,7 +131,7 @@ Every incoming request, directive or prompt is triaged before work begins.
 |---|---|---|
 | Change what binds work (add, remove or alter a requirement) | Rule change | [PROTOCOLS.md](PROTOCOLS.md) P-01, then section 11 |
 | Perform work within existing rules | Operational task | Sized under [OPERATING.md](OPERATING.md) section 2 (Quick, Task, Engagement) |
-| Perform a Tier 2 action | Approval request | [AUTHORIZATION.md](AUTHORIZATION.md) section 4 |
+| Perform a Tier 2 action | Approval request | [AUTHORIZATION.md](AUTHORIZATION.md) section 2 |
 | Deviate from a requirement | Exception request | Section 10 |
 | Ask for information or judgment | Question | Answered; no record unless OPERATING.md section 2 requires one |
 
@@ -207,8 +207,7 @@ An exception permits a named deviation from a requirement for a limited scope an
 3. **Request contents:** rule ID and requirement; reason; affected scope and information class; compensating controls for any remaining risk; expiry date or event; how the deviation is reversed.
 4. **Record:** an approved exception is recorded as a decision record before it is used ([PROTOCOLS.md](PROTOCOLS.md) P-05). An exception is never inferred from silence, from a general instruction to proceed, or from an approval given for another purpose.
 5. **Expiry and revocation:** an exception lapses at its expiry. The owner MAY revoke it earlier. At expiry or revocation it is closed, renewed by a new owner approval, or replaced by a change to the rule.
-6. **Urgent situations:** there is no retrospective approval. The control operator presents an urgent action to the owner immediately ([AUTHORIZATION.md](AUTHORIZATION.md) section 4) and takes no Tier 2 action without approval.
-7. An exception SHALL NOT be used to turn a missing decision into standing authority.
+6. An exception SHALL NOT be used to turn a missing decision into standing authority.
 
 ## 11. Adoption and change workflow
 
@@ -216,7 +215,7 @@ An exception permits a named deviation from a requirement for a limited scope an
 2. The change updates the document control table, the [change history](CHANGELOG.md), [CONTROLS.md](CONTROLS.md) and every affected cross-reference in the same commit.
 3. The pull request states, for each changed rule, its category under section 5.2 and whether it changes meaning.
 4. `python3 scripts/validate.py` and the repository unit tests pass before commit.
-5. An independent reviewer applies [PROTOCOLS.md](PROTOCOLS.md) P-03 and records the evidence used.
+5. A reviewer applies [PROTOCOLS.md](PROTOCOLS.md) P-03 and records the evidence used. The reviewer is independent ([OPERATING.md](OPERATING.md) section 8) where one is available; otherwise the builder reviews and records that the review is not independent.
 6. The owner decides whether to merge (Tier 2 item 1). Merging incorporates the change (section 5.3). The owner adopts a rule as an owner decision by explicit statement, recorded in a decision record. A decision record is also written when [OPERATING.md](OPERATING.md) section 2 requires one.
 
 ## 12. Compliance monitoring

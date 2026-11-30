@@ -11,7 +11,7 @@
 | Implements | [FOUNDATION.md](FOUNDATION.md), [AUTHORIZATION.md](AUTHORIZATION.md), [EVALUATION.md](EVALUATION.md), [RULES.md](RULES.md) |
 | Review cycle | Annual, and on any change to a procedure |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | As recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md) and [decision 0015](../decisions/0015-baseline-and-risk-classes.md); format per [decision 0030](../decisions/0030-enterprise-governance-format.md) |
+| Adoption status | As recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md) and [decision 0015](../decisions/0015-baseline-and-risk-classes.md); format per [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
 | Controls | OPS-01 to OPS-09, CHG-01 to CHG-05, QA-01 to QA-03 in [CONTROLS.md](CONTROLS.md) |
 
 ## Purpose and scope

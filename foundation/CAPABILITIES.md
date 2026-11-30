@@ -9,7 +9,7 @@
 | Policy owner | Owner |
 | Approver | Owner |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | As recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md); format per [decision 0030](../decisions/0030-enterprise-governance-format.md) |
+| Adoption status | As recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md); format per [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
 
 This reference describes services; it creates no requirements. Requirements are in the documents listed in the [register](README.md).
 

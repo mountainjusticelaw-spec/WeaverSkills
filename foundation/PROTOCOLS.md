@@ -11,7 +11,7 @@
 | Implements | [RULES.md](RULES.md), [STANDARDS.md](STANDARDS.md), [AUTHORIZATION.md](AUTHORIZATION.md) |
 | Review cycle | Annual, and on any change to a protocol |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | Implemented convention pending owner adoption; see [decision 0030](../decisions/0030-enterprise-governance-format.md) |
+| Adoption status | Implemented convention pending owner adoption; see [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
 | Controls | GOV-02, GOV-04, GOV-05, DOC-01 to DOC-05, AUT-02, RSK-02, RSK-03, REL-03 in [CONTROLS.md](CONTROLS.md) |
 
 ## Purpose and use
@@ -30,7 +30,7 @@ A protocol is complete only when its exit criteria are met. A step that cannot b
 
 1. Record the request, quoted or faithfully summarized, in the pull-request description.
 2. Classify each material statement under [RULES.md](RULES.md) section 8.2.
-3. Identify the rule's home document, scope, affected systems, information class ([AUTHORIZATION.md](AUTHORIZATION.md) section 6) and any skill risk class (section 7).
+3. Identify the rule's home document, scope, affected systems, information class ([AUTHORIZATION.md](AUTHORIZATION.md) section 4) and any skill risk class (section 5).
 4. Draft the requirement in the home document using the keywords in [RULES.md](RULES.md) section 7.
 5. Define its trigger, evidence, enforcement method and any field that differs from the inherited values in [RULES.md](RULES.md) section 9.2.
 6. Assign the next unused rule ID and add the record to [CONTROLS.md](CONTROLS.md).
@@ -61,7 +61,7 @@ A protocol is complete only when its exit criteria are met. A step that cannot b
 
 | | |
 |---|---|
-| Performed by | Independent reviewer ([RULES.md](RULES.md) section 3) |
+| Performed by | An independent reviewer ([RULES.md](RULES.md) section 3) where one is available; otherwise the builder, recording that the review is not independent |
 | Entry criteria | An AI system authored or materially transformed code, instructions, rules or policy text proposed for merge |
 | Exit criteria | The reviewer has recorded a disposition (accept, revise, reject) with the evidence used; the owner decides on merge |
 
@@ -77,7 +77,7 @@ A protocol is complete only when its exit criteria are met. A step that cannot b
    - stale counts, dates, versions or results.
 4. Run the deterministic checks: `python3 scripts/validate.py`, the repository unit tests, and the package tests the change affects.
 5. Verify each cited reference by opening it.
-6. Record the disposition and evidence in the pull request or review record. A reviewer that built the change records that it is not independent ([OPERATING.md](OPERATING.md) section 8).
+6. Record the disposition and evidence in the pull request or review record, and whether the reviewer was independent ([OPERATING.md](OPERATING.md) section 8).
 
 ## P-04 — Evidence claim verification
 
@@ -118,11 +118,11 @@ A protocol is complete only when its exit criteria are met. A step that cannot b
 | Exit criteria | The owner has issued a disposition of APPROVED, CONDITIONAL or BLOCKED, recorded with its conditions and expiry |
 
 1. Identify the exact commit and the artifacts concerned, with their digests (the evaluation fingerprint for a skill).
-2. Confirm the controls required by the skill's risk class ([AUTHORIZATION.md](AUTHORIZATION.md) section 7) are present, and that `scripts/validate.py` passes at that commit.
+2. Confirm the controls required by the skill's risk class ([AUTHORIZATION.md](AUTHORIZATION.md) section 5) are present, and that `scripts/validate.py` passes at that commit.
 3. Collect the evaluation evidence the status and risk class require ([EVALUATION.md](EVALUATION.md)), including any `supervised_install` approval.
 4. Record the state of repository governance that bears on the decision: whether CI passed at the commit, and whether merge enforcement is active on `main` ([INTEGRATIONS.md](INTEGRATIONS.md) "GitHub").
 5. List each open evidence gap and its risk to the consuming project.
-6. Present the package (steps 1 to 5), the action, its effect and how to reverse it ([AUTHORIZATION.md](AUTHORIZATION.md) section 4).
+6. Present the package (steps 1 to 5), the action, its effect and how to reverse it ([AUTHORIZATION.md](AUTHORIZATION.md) section 2).
 7. The owner issues one disposition:
    - **APPROVED:** all controls required for the risk class are met; the action may proceed as stated.
    - **CONDITIONAL:** the action may proceed only under the stated conditions (for example supervised use) until the stated expiry.

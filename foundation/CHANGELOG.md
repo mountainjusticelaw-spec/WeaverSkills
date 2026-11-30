@@ -6,6 +6,46 @@ History of the files in `foundation/`. The documents themselves carry only their
 
 | Document | Version | Changed in this version |
 |---|---|---|
+| [FOUNDATION.md](FOUNDATION.md) | 2.0.0 | Charter format: document control, numbered sections keeping every cited section name; text otherwise unchanged except "This file is the common foundation" corrected to the documents in `foundation/` ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+| [RULES.md](RULES.md) | 1.0.0 | New: rule authority, roles, document hierarchy, adoption, precedence, keywords and breach severity, request classification, rule records, exceptions, change workflow, monitoring, framework alignment ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+| [AUTHORIZATION.md](AUTHORIZATION.md) | 2.0.1 | Document control table and section numbers only; the owner-adopted 2.0.0 text is unchanged ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+| [EVALUATION.md](EVALUATION.md) | 2.0.0 | Standard format with SHALL wording; requirements unchanged; read on trigger rather than at session start ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+| [STANDARDS.md](STANDARDS.md) | 1.0.0 | New: README, comment and test-comment, evidence, and artifact-language requirements ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+| [INTEGRATIONS.md](INTEGRATIONS.md) | 2.0.0 | Standard format; CI described as configured, not enforced; draft schema source corrected to `evals/results.json` ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+| [OPERATING.md](OPERATING.md) | 2.0.0 | Procedure format; section 1.1 session-start and trigger documents; read-only git forms in audits; exceptions need a decision record ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+| [PROTOCOLS.md](PROTOCOLS.md) | 1.0.0 | New: P-01 request-to-rule, P-02 documentation review, P-03 AI-drafted change review, P-04 evidence claims, P-05 exceptions, P-06 release disposition by risk class ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+| [CONTROLS.md](CONTROLS.md) | 1.0.0 | New: rule register for every firm-wide control ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+| [CAPABILITIES.md](CAPABILITIES.md) | 2.0.0 | Reference format; states it creates no requirement ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+| [GLOSSARY.md](GLOSSARY.md) | 2.0.0 | Governance terms: roles, governing document, control, keywords, nonconformity, exception, release disposition ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+| [QUICK-REFERENCE.md](QUICK-REFERENCE.md) | 1.0.0 | New: one-page summary loaded at session start; creates no requirement ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+| [README.md](README.md) | 2.0.0 | Governing document register with tiers, load timing and rule homes ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+
+`scripts/test_governance_documents.py` checks that each version above matches the version in that document's control table.
+
+## 2026-11-30 — Governing document hierarchy ([decision 0030](../decisions/0030-governance-document-hierarchy.md))
+
+### Added
+- `foundation/RULES.md`, `foundation/STANDARDS.md`, `foundation/PROTOCOLS.md`, `foundation/CONTROLS.md` and `foundation/QUICK-REFERENCE.md`.
+- Document control tables on every governing document.
+- `scripts/test_governance_documents.py`: document control, register completeness, matching session-start and trigger sets in `CLAUDE.md` and `AGENTS.md`, a 48,000-byte session-start budget, rule register integrity, cited section names and numbers, changelog version parity, excluded wording.
+- CI steps for four package suites: ga-statute-authority-ledger, georgia-obligation-register-draft, skill-discovery-assessment and security-audit (ported from PR #88).
+
+### Changed
+- `CLAUDE.md` and `AGENTS.md`: session start loads FOUNDATION, AUTHORIZATION, OPERATING and QUICK-REFERENCE; the other governing documents bind at all times and are read on the triggers in `OPERATING.md` section 1.1 (owner's choice).
+- `foundation/README.md` became the governing document register.
+- Root `README.md`: governance index and precedence; CI described as configured in the workflow file, with merge enforcement left to repository settings.
+- `scripts/validate.py` and `scripts/test_package_boundaries.py`: the portable-boundary check also flags reliance on RULES, STANDARDS, PROTOCOLS, CONTROLS and QUICK-REFERENCE, without matching names such as `CODING_STANDARDS.md`.
+
+### Fixed
+- Root `README.md` named `results.md` as required for `evaluated`; the validator requires `evals/results.json`.
+- Comments in `scripts/export_skills.py`, `scripts/test_export_skills.py`, `scripts/test_handoff_template.py` and `scripts/test_lesson_template.py` rewritten as invariants, mechanisms and detected defects; the export swap docstring now states that process termination between renames is not covered and how the earlier copy is recovered.
+
+## Earlier history
+
+### Versions before decision 0030
+
+| Document | Version | Changed in this version |
+|---|---|---|
 | [FOUNDATION.md](FOUNDATION.md) | 1.2.0 | Version history moved here; Releases and Dropbox details moved to INTEGRATIONS.md, leaving the rule and a pointer (decision 0014); credentials section links the information classes (decision 0015) |
 | [AUTHORIZATION.md](AUTHORIZATION.md) | 2.0.0 | Baseline plus per-skill risk classes; information classes; item 9 granted per matter and per skill instead of per action; temporary files the agent created may be deleted (decision 0015). Earlier, 1.0.1: version history moved here (decision 0014) |
 | [EVALUATION.md](EVALUATION.md) | 1.2.0 | `installed` evidence depends on the risk class: low-risk skills no longer need evaluation evidence to be installed, high-risk skills do (decision 0015). Earlier: history moved here; status table aligned with the evaluation bar on `evals/results.json` (decision 0014) |
@@ -13,8 +53,6 @@ History of the files in `foundation/`. The documents themselves carry only their
 | [CAPABILITIES.md](CAPABILITIES.md) | 1.1.0 | Skill counts and per-skill statuses removed (they went stale); readers sent to `catalog.json` and `STATUS.md` (decision 0014) |
 | [INTEGRATIONS.md](INTEGRATIONS.md) | 1.1.0 | Rules only: dated observation logs and the stored-items list moved to [knowledge/records/2026-10-31-integration-checks.md](../knowledge/records/2026-10-31-integration-checks.md); release and Dropbox rules from FOUNDATION.md gathered here (decision 0014) |
 | [README.md](README.md), [GLOSSARY.md](GLOSSARY.md) | 1.1.0 | New in 1.0.0: index, rule-home map and glossary (decision 0014). 1.1.0: how the rules are built, precedence of a rule's home, yearly review, risk and information class terms (decision 0015) |
-
-## Earlier history
 
 Version notes as they stood in each document's header before 2026-11-26, kept word for word:
 

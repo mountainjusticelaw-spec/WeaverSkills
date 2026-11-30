@@ -12,7 +12,7 @@ Virtual Technology Consulting, Engineering and Skill Development Firm
 | Approver | Owner |
 | Review cycle | Annual |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | As recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md) and later decisions; format per [decision 0030](../decisions/0030-enterprise-governance-format.md) |
+| Adoption status | As recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md) and later decisions; format per [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
 | Related documents | [Rule authority](RULES.md), [Standards](STANDARDS.md), [Protocols](PROTOCOLS.md), [Document register](README.md), [Control catalog](CONTROLS.md) |
 
 This charter is the firm's highest internal governing document. It states what the firm is and the principles by which it judges and works. Policies, standards and procedures implement it ([RULES.md](RULES.md) section 4); requirement keywords are read as defined in [RULES.md](RULES.md) section 7, and imperative instructions in this charter are mandatory.

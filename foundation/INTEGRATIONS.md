@@ -11,7 +11,7 @@
 | Implements | [FOUNDATION.md](FOUNDATION.md) "Repositories, Storage, and Connections"; [AUTHORIZATION.md](AUTHORIZATION.md) |
 | Review cycle | Annual, and when a system is connected, disconnected or changes role |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | As recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md) and [decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md); format per [decision 0030](../decisions/0030-enterprise-governance-format.md) |
+| Adoption status | As recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md) and [decision 0005](../decisions/0005-dropbox-ai-skills-folder-is-storage.md); format per [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
 | Controls | INT-01 to INT-06, REL-01 to REL-02, INF-02 in [CONTROLS.md](CONTROLS.md) |
 
 ## 1. Purpose and scope

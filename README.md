@@ -2,20 +2,30 @@
 
 General-purpose technology consulting, engineering, and AI skill research, building, and improvement.
 
-This repository is the authoritative record for the firm: its foundation, skill source, catalog, decisions, and handoffs. Start with [`foundation/FOUNDATION.md`](foundation/FOUNDATION.md), then [`STATUS.md`](STATUS.md) and [`BACKLOG.md`](BACKLOG.md).
+This repository is the authoritative record for the firm: its governing documents, skill source, catalog, decisions, and handoffs. Which statements bind work is set by [`foundation/RULES.md`](foundation/RULES.md); this README summarizes and does not create requirements. Start with [`foundation/FOUNDATION.md`](foundation/FOUNDATION.md), then [`STATUS.md`](STATUS.md) and [`BACKLOG.md`](BACKLOG.md).
+
+## Governance
+
+The governing documents are in `foundation/`, in tiers; a lower tier implements a higher one and does not weaken it. Applicable law and the owner's recorded decisions rank above all of them ([`foundation/RULES.md`](foundation/RULES.md) section 6).
+
+| Tier | Document | Governs |
+|---|---|---|
+| 1 Charter | [FOUNDATION.md](foundation/FOUNDATION.md) | What the firm is and how it judges |
+| 2 Framework | [RULES.md](foundation/RULES.md) | Rule authority, precedence, requirement keywords, request classification, rule records, exceptions |
+| 3 Policy | [AUTHORIZATION.md](foundation/AUTHORIZATION.md) | Standing authority (Tier 1), owner approval (Tier 2), information and risk classes |
+| 4 Standards | [EVALUATION.md](foundation/EVALUATION.md), [STANDARDS.md](foundation/STANDARDS.md), [INTEGRATIONS.md](foundation/INTEGRATIONS.md) | Skill evidence; documentation, comments and evidence; GitHub, Dropbox, Supabase and secrets |
+| 5 Procedures | [OPERATING.md](foundation/OPERATING.md), [PROTOCOLS.md](foundation/PROTOCOLS.md) | Day-to-day work; review gates for rule changes, documentation, AI-drafted changes, evidence, exceptions and releases |
+| 6 Rule register | [CONTROLS.md](foundation/CONTROLS.md) | Every firm-wide control, its home, operator, evidence and enforcement |
+| 7 Reference | [QUICK-REFERENCE.md](foundation/QUICK-REFERENCE.md), [GLOSSARY.md](foundation/GLOSSARY.md), [CAPABILITIES.md](foundation/CAPABILITIES.md), [register](foundation/README.md), [CHANGELOG.md](foundation/CHANGELOG.md) | Summaries, terms, services, rule homes, version history; no requirements |
+
+Every governing document binds at all times. Agents load the charter, the policy, the operating procedures and the quick reference at session start, and read the others before the work that triggers them ([`foundation/OPERATING.md`](foundation/OPERATING.md) section 1.1).
 
 ## Layout
 
 ```
-foundation/          Firm foundation and standards
-  FOUNDATION.md        identity, approach, repository rules
-  AUTHORIZATION.md     what needs owner approval
-  EVALUATION.md        skill status ladder and evaluation bar
-  OPERATING.md         day-to-day method: sessions, tasks, handoffs, cross-platform work
-  CAPABILITIES.md      purpose and capability map
-  INTEGRATIONS.md      GitHub, Dropbox, Supabase requirements and observed state
-CLAUDE.md            Entry point for Claude (imports the foundation)
-AGENTS.md            Entry point for ChatGPT/Codex (points to the foundation)
+foundation/          Governing documents (see Governance above; index: foundation/README.md)
+CLAUDE.md            Entry point for Claude (imports the session-start documents, names the trigger documents)
+AGENTS.md            Entry point for ChatGPT/Codex (same documents and triggers as CLAUDE.md)
 STATUS.md            Concise implementation status
 BACKLOG.md           Prioritized firm task list
 catalog.json         Skill catalog — one entry per skill package in skills/
@@ -23,7 +33,7 @@ skills/<category>/<skill>/
   SKILL.md           The skill
   references/        Supporting reference material (optional)
   scripts/           Executable helpers (optional)
-  evals/             cases.md and results.md (required for "evaluated")
+  evals/             cases.md and results.json (required for "evaluated"; results.md is an optional narrative)
 skills/LOADING.md    How to install selected skills into Claude Code or Codex (flat, per project)
 skills/VERIFICATION.md  Per-package status evidence
 sources/             Candidate register, tools register, upstream records, research inputs, license policy
@@ -50,10 +60,17 @@ python3 scripts/validate.py
 python3 -m unittest discover -s scripts -p "test_*.py"
 ```
 
-Both run automatically on every pull request. CI also exports every catalog skill flat, runs the
-package tests (with and without OCR tools), and runs the tests and structural checks of the code
-carried in `imported/repos/`. Those checks test structure and behavior; they do not verify any legal
-proposition.
+Run both before every commit ([`foundation/OPERATING.md`](foundation/OPERATING.md) section 5).
+
+**What the repository configures.** [`.github/workflows/validate.yml`](.github/workflows/validate.yml) defines CI
+jobs that run on every pull request and on pushes to `main`: the two checks above, a flat export of every catalog
+skill, the package test suites the workflow lists (some with and without OCR tools), and the tests and structural
+checks of the code carried in `imported/repos/`. The workflow file is the authority for which suites run. These checks
+test structure and behavior; they do not verify any legal proposition.
+
+**What it does not enforce.** A workflow file does not block a merge. Blocking merges that fail CI, requiring review,
+and preventing direct or force pushes to `main` are repository settings administered on GitHub, outside the source
+tree; whether they are enabled is recorded in [`STATUS.md`](STATUS.md), not assumed from this file.
 
 ## Use skills in a project
 

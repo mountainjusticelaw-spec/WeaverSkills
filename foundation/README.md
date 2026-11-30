@@ -10,7 +10,7 @@
 | Approver | Owner |
 | Review cycle | With each change to a governing document |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | Index of documents whose adoption status is stated in each; format per [decision 0030](../decisions/0030-enterprise-governance-format.md) |
+| Adoption status | Index of documents whose adoption status is stated in each; format per [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
 
 This register lists the firm's governing documents, their precedence, and the home of each rule. Everything here applies to every engagement and both platforms (Claude and ChatGPT/Codex).
 

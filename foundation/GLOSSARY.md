@@ -9,7 +9,7 @@
 | Policy owner | Owner |
 | Approver | Owner |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | Definitions only; format per [decision 0030](../decisions/0030-enterprise-governance-format.md) |
+| Adoption status | Definitions only; format per [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
 
 Definitions only; the rules are in the documents each entry points to ([register](README.md)). Definitions do not create requirements.
 

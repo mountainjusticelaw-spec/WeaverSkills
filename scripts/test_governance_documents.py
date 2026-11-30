@@ -6,6 +6,7 @@ Each test names the defect it detects:
 - the session-start load growing past its byte budget;
 - a rule register entry that is duplicated or points to a missing home document;
 - a section name or number cited elsewhere in the repository disappearing from its home;
+- a document version that CHANGELOG.md does not record;
 - wording the owner excluded from the repository appearing in a governing document.
 """
 
@@ -78,6 +79,17 @@ class DocumentControl(unittest.TestCase):
         register = (FOUNDATION / "README.md").read_text(encoding="utf-8")
         for name in GOVERNING + REFERENCE + ["CHANGELOG.md"]:
             self.assertIn(name, register, f"the register does not list {name}")
+
+
+class ChangeHistory(unittest.TestCase):
+    def test_changelog_current_versions_match_documents(self) -> None:
+        changelog = (FOUNDATION / "CHANGELOG.md").read_text(encoding="utf-8")
+        table = changelog.split("## Current versions")[1].split("\n## ")[0]
+        listed = dict(re.findall(r"^\| \[([A-Z][A-Z-]*\.md)\]\([^)]*\) \| (\d+\.\d+\.\d+) \|", table, flags=re.MULTILINE))
+        for name in GOVERNING + REFERENCE:
+            version = control_table((FOUNDATION / name).read_text(encoding="utf-8"))["Version"]
+            self.assertIn(name, listed, f"CHANGELOG.md has no current version for {name}")
+            self.assertEqual(listed[name], version, f"{name} is {version} but CHANGELOG.md says {listed[name]}")
 
 
 class EntryFiles(unittest.TestCase):

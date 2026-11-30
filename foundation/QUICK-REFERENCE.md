@@ -9,7 +9,7 @@
 | Policy owner | Owner |
 | Approver | Owner |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | Summary only; creates no requirement. Format per [decision 0030](../decisions/0030-enterprise-governance-format.md) |
+| Adoption status | Summary only; creates no requirement. Format per [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
 
 This page summarizes the rules most often needed during work. It is loaded at every session start so that the documents it points to can be read on trigger ([OPERATING.md](OPERATING.md) section 1.1). **It creates no requirement and the home governs:** before acting under a rule summarized here, read its home document.
 
@@ -31,12 +31,12 @@ This page summarizes the rules most often needed during work. It is loaded at ev
 - **Evidence statements:** name revision or source, command or observation, date, result and limitations, with an evidence label ([OPERATING.md](OPERATING.md) section 9). List skipped or unrun checks; never report them as passed. Configuration is not enforcement. Home: [STANDARDS.md](STANDARDS.md) section 5.
 - **READMEs and comments:** describe what the code or setting actually does, link to the rule home, and state what a reliability or preservation claim does not cover. Home: [STANDARDS.md](STANDARDS.md) sections 3 and 4.
 - **Repository text:** declarative and specific; uncertainty stated by evidence label, not hedging; commit messages say what changed, why, and any check not run. Home: [STANDARDS.md](STANDARDS.md) section 6.
-- **AI-drafted changes:** independent review before merge. Procedure: [PROTOCOLS.md](PROTOCOLS.md) P-03.
+- **AI-drafted changes:** reviewed before merge, by an independent reviewer where one is available. Procedure: [PROTOCOLS.md](PROTOCOLS.md) P-03.
 
 ## Skills
 
 - A skill's status needs the evidence its status requires; `evaluated` needs a current run with every critical case passing. Home: [EVALUATION.md](EVALUATION.md).
-- Every catalog entry records a risk class, which adds controls before installation. Home: [AUTHORIZATION.md](AUTHORIZATION.md) section 7.
+- Every catalog entry records a risk class, which adds controls before installation. Home: [AUTHORIZATION.md](AUTHORIZATION.md) section 5.
 
 ## Where to look
 

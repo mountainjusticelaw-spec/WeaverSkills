@@ -11,7 +11,7 @@
 | Implements | [FOUNDATION.md](FOUNDATION.md) "Engineering and Verification" and "Professional Approach"; [RULES.md](RULES.md) |
 | Review cycle | Annual, and on any change to a requirement below |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | Implemented convention pending owner adoption; see [decision 0030](../decisions/0030-enterprise-governance-format.md) |
+| Adoption status | Implemented convention pending owner adoption; see [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
 | Controls | DOC-01 to DOC-06 in [CONTROLS.md](CONTROLS.md) |
 
 ## 1. Purpose

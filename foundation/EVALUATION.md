@@ -8,10 +8,10 @@
 | Classification | Internal |
 | Policy owner | Owner |
 | Approver | Owner |
-| Implements | [AUTHORIZATION.md](AUTHORIZATION.md) section 7 (risk classes); [FOUNDATION.md](FOUNDATION.md) "Skill Research, Engineering & Improvement Division" |
+| Implements | [AUTHORIZATION.md](AUTHORIZATION.md) section 5 (risk classes); [FOUNDATION.md](FOUNDATION.md) "Skill Research, Engineering & Improvement Division" |
 | Review cycle | Annual, and on any change to the status ladder or evaluation bar |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | As recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md) (the owner explicitly required machine-checkable evaluation evidence); format per [decision 0030](../decisions/0030-enterprise-governance-format.md) |
+| Adoption status | As recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md) (the owner explicitly required machine-checkable evaluation evidence); format per [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
 | Controls | EVL-01 to EVL-06 in [CONTROLS.md](CONTROLS.md) |
 
 ## 1. Purpose and scope

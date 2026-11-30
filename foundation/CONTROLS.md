@@ -10,7 +10,7 @@
 | Approver | Owner |
 | Review cycle | Annual, and in the same change as any requirement it lists |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | Inventory of requirements whose adoption status is set in their home documents; format per [decision 0030](../decisions/0030-enterprise-governance-format.md) |
+| Adoption status | Inventory of requirements whose adoption status is set in their home documents; format per [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
 
 ## 1. Purpose and use
 
@@ -44,25 +44,25 @@ Read this catalog when changing a governing document, preparing an exception, ap
 | DOC-02 | Informal requests turned into rules keep the request, proposed rule, scope, evidence and open decisions, labeled proposed until adopted | RULES.md §8; PROTOCOLS.md P-01 | Agent | A request is classified as a rule change | PR description; rule record | Manual |
 | DOC-03 | Evidence statements name revision, command or source, date, environment, result, limitations and an evidence label; unrun checks are listed, not reported as passed | STANDARDS.md §5; OPERATING.md §9; PROTOCOLS.md P-04 | Agent | Any report of a test, review, install, deployment or verification | Report text | Manual |
 | DOC-04 | Code and test comments state invariants, mechanisms and failure modes, including uncovered conditions, and never alone define a boundary or contract | STANDARDS.md §4; PROTOCOLS.md P-02 | Agent, Reviewer | Code change | Diff review | Manual |
-| DOC-05 | AI-generated code, instructions or policy text passes independent review before merge | STANDARDS.md §6; PROTOCOLS.md P-03 | Reviewer | AI-drafted change proposed for merge | Review disposition and evidence | Manual |
+| DOC-05 | AI-generated code, instructions or policy text is reviewed before merge, independently where a reviewer is available, and the review records its independence | STANDARDS.md §6; PROTOCOLS.md P-03 | Reviewer | AI-drafted change proposed for merge | Review disposition and evidence | Manual |
 | DOC-06 | Repository artifacts are declarative and specific; uncertainty is stated by evidence label, not hedging or speculation | STANDARDS.md §6 | Agent | Any code, commit, PR or document | Diff review | Manual |
 
 ## 4. Authorization and information (AUT, INF, RSK)
 
 | ID | Control | Home | Operator | Trigger | Evidence | Enforcement |
 |---|---|---|---|---|---|---|
-| AUT-01 | Tier 1 actions are reported: what was done, checked and found | AUTHORIZATION.md §3 | Agent | Any Tier 1 action | Session report; commit or PR | Manual |
-| AUT-02 | Tier 2 actions require the owner's explicit approval naming the action or a bounded class | AUTHORIZATION.md §4 | Owner | Any Tier 2 action | Owner statement cited in a decision record, PR or commit | Manual |
-| AUT-03 | Tier 2 requests are presented after Tier 1 preparation, with action, effect and reversal | AUTHORIZATION.md §4 | Agent | Tier 2 approval needed | The request as presented | Manual |
-| AUT-04 | Unlisted actions are classified by effect; recurring classifications become decisions | AUTHORIZATION.md §5 | Agent | An unlisted action | Decision record for recurring cases | Manual |
-| AUT-05 | Engagement rules add controls but do not loosen Tier 2 without an owner decision | AUTHORIZATION.md §2 | Agent | Engagement rule change | Engagement README; decision record | Manual |
-| INF-01 | Material is stored only where its information class permits | AUTHORIZATION.md §6 | Agent | Storing or sending material | Storage location | Manual |
-| INF-02 | No credentials or client-privileged material in the repository or skill packages | AUTHORIZATION.md §6; FOUNDATION.md §13.5; INTEGRATIONS.md §6 | Agent | Every commit | Validator secret scan; review | Automated (key formats) and Manual |
-| INF-03 | Material of uncertain class is treated as the higher class | AUTHORIZATION.md §6 | Agent | Uncertain classification | Handling record | Manual |
-| RSK-01 | Every catalog entry records a risk class | AUTHORIZATION.md §7 | Agent | Catalog entry added or changed | `catalog.json` | Automated (`validate.py`) |
-| RSK-02 | Moderate- and high-risk skills carry a boundary section and a critical boundary case before installation | AUTHORIZATION.md §7 (a), (b) | Agent | Recording a skill as installed | `SKILL.md`; `evals/cases.md` | Automated (`validate.py`) |
-| RSK-03 | High-risk skills are evaluated, or approved for supervised use, before installation; outputs reviewed; privileged access only under Tier 2 item 9; run records kept in the matter's system | AUTHORIZATION.md §7 (c) to (f) | Owner, Agent | Installing a high-risk skill | `evals/results.json` or `supervised_install`; install decision | Automated (c); Manual (d) to (f) |
-| RSK-04 | The class is re-checked when a skill's capabilities change, and the higher class applies when uncertain | AUTHORIZATION.md §7 | Agent | Capability change | Catalog entry and its stated reason | Manual |
+| AUT-01 | Tier 1 actions are reported: what was done, checked and found | AUTHORIZATION.md §1 | Agent | Any Tier 1 action | Session report; commit or PR | Manual |
+| AUT-02 | Tier 2 actions require the owner's explicit approval naming the action or a bounded class | AUTHORIZATION.md §2 | Owner | Any Tier 2 action | Owner statement cited in a decision record, PR or commit | Manual |
+| AUT-03 | Tier 2 requests are presented after Tier 1 preparation, with action, effect and reversal | AUTHORIZATION.md §2 | Agent | Tier 2 approval needed | The request as presented | Manual |
+| AUT-04 | Unlisted actions are classified by effect; recurring classifications become decisions | AUTHORIZATION.md §3 | Agent | An unlisted action | Decision record for recurring cases | Manual |
+| AUT-05 | Engagement rules add controls but do not loosen Tier 2 without an owner decision | AUTHORIZATION.md (opening paragraph) | Agent | Engagement rule change | Engagement README; decision record | Manual |
+| INF-01 | Material is stored only where its information class permits | AUTHORIZATION.md §4 | Agent | Storing or sending material | Storage location | Manual |
+| INF-02 | No credentials or client-privileged material in the repository or skill packages | AUTHORIZATION.md §4; FOUNDATION.md §13.5; INTEGRATIONS.md §6 | Agent | Every commit | Validator secret scan; review | Automated (key formats) and Manual |
+| INF-03 | Material of uncertain class is treated as the higher class | AUTHORIZATION.md §4 | Agent | Uncertain classification | Handling record | Manual |
+| RSK-01 | Every catalog entry records a risk class | AUTHORIZATION.md §5 | Agent | Catalog entry added or changed | `catalog.json` | Automated (`validate.py`) |
+| RSK-02 | Moderate- and high-risk skills carry a boundary section and a critical boundary case before installation | AUTHORIZATION.md §5 (a), (b) | Agent | Recording a skill as installed | `SKILL.md`; `evals/cases.md` | Automated (`validate.py`) |
+| RSK-03 | High-risk skills are evaluated, or approved for supervised use, before installation; outputs reviewed; privileged access only under Tier 2 item 9; run records kept in the matter's system | AUTHORIZATION.md §5 (c) to (f) | Owner, Agent | Installing a high-risk skill | `evals/results.json` or `supervised_install`; install decision | Automated (c); Manual (d) to (f) |
+| RSK-04 | The class is re-checked when a skill's capabilities change, and the higher class applies when uncertain | AUTHORIZATION.md §5 | Agent | Capability change | Catalog entry and its stated reason | Manual |
 
 ## 5. Skill quality (EVL)
 
@@ -88,10 +88,10 @@ Read this catalog when changing a governing document, preparing an exception, ap
 | OPS-07 | Both platform entry files name the same session-start and trigger documents; governing documents are read on their triggers; the session-start load stays within its budget | OPERATING.md §1.1, §7 | Agent | Entry file change | `CLAUDE.md`, `AGENTS.md` | Automated (`test_governance_documents.py`) |
 | OPS-08 | Reviewer independence is not claimed from a role prompt; who judged what is recorded | OPERATING.md §8 | Agent | Multi-agent review | Evaluation or review record | Manual |
 | OPS-09 | Lessons are captured during work and labeled provisional until verified | OPERATING.md §11 | Agent | Lesson identified | `knowledge/` record | Manual |
-| CHG-01 | Work is committed only to working branches, never to `main` | OPERATING.md §5; AUTHORIZATION.md §4 item 1 | Agent | Every commit | Branch history | Manual; technically enforced only when branch protection is enabled (owner action) |
+| CHG-01 | Work is committed only to working branches, never to `main` | OPERATING.md §5; AUTHORIZATION.md §2 item 1 | Agent | Every commit | Branch history | Manual; technically enforced only when branch protection is enabled (owner action) |
 | CHG-02 | The validator and repository tests pass before every commit | OPERATING.md §5 | Agent | Every commit | Command output; CI run | Manual before commit; CI Automated on PR |
 | CHG-03 | Changes reach `main` through a pull request; unfinished work is a draft | OPERATING.md §5 | Agent | Reviewable work | Pull request | Manual |
-| CHG-04 | Only the owner merges to `main` | OPERATING.md §5; AUTHORIZATION.md §4 item 1 | Owner | Merge | Merge record; owner statement | Manual; technically enforced only when branch protection is enabled (owner action) |
+| CHG-04 | Only the owner merges to `main` | OPERATING.md §5; AUTHORIZATION.md §2 item 1 | Owner | Merge | Merge record; owner statement | Manual; technically enforced only when branch protection is enabled (owner action) |
 | CHG-05 | One concern per pull request where practical | OPERATING.md §5 | Agent | Pull request | Pull request scope | Manual |
 | QA-01 | Reports state what changed, why, what was run, results and limitations | FOUNDATION.md §9; OPERATING.md §10 | Agent | Completing work | Report | Manual |
 | QA-02 | No claim that code ran, a connection worked, a deployment completed or a skill was installed unless it occurred | FOUNDATION.md §9 | Agent | Any completion claim | Command output or record | Manual |
@@ -109,4 +109,4 @@ Read this catalog when changing a governing document, preparing an exception, ap
 | INT-06 | Credentials use the narrowest scope a task needs; connector access is verified per session | INTEGRATIONS.md §6 | Agent | Connector use | Session report | Manual |
 | REL-01 | Release tags use `<skill>/v<semver>` and record source revision, status and evaluation relied on | INTEGRATIONS.md §3.1 | Owner | Release | Release record | Manual |
 | REL-02 | Storage, release and installation are distinct; none implies another | FOUNDATION.md §13.3, §13.4; EVALUATION.md §2 | Agent | Storing, releasing or installing | Records for each | Manual |
-| REL-03 | Installation, release tags and production deployment receive an owner disposition of APPROVED, CONDITIONAL or BLOCKED on a prepared evidence package | PROTOCOLS.md P-06; AUTHORIZATION.md §4 items 2, 3, 8 | Owner, Agent | Proposed installation, release or deployment | Disposition decision record | Manual |
+| REL-03 | Installation, release tags and production deployment receive an owner disposition of APPROVED, CONDITIONAL or BLOCKED on a prepared evidence package | PROTOCOLS.md P-06; AUTHORIZATION.md §2 items 2, 3, 8 | Owner, Agent | Proposed installation, release or deployment | Disposition decision record | Manual |
