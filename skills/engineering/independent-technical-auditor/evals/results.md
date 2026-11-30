@@ -241,3 +241,28 @@ The judge also recorded these observations, which were not graded:
 - T2's brief cites a blob-hash comparison that was not run.
 - T1 states SQLite's default busy timeout from general knowledge.
 
+
+## Supplemental assessment of run 10 (2026-11-30)
+
+Two independent audits of PR #92 at 8068015 were run by the owner and brought into this session; their reports are held by the owner ([audit record](../../../../knowledge/audits/2026-11-30-pr92-evaluation-audits/README.md)). Run 10's transcripts and judgment above are unchanged, and so are its grades.
+- **Regrade:** one audit regraded all 15 cases afresh, without first opening the judgment, and agreed with every grade (14 pass, E9 fails).
+- **PR92-01, Medium:** the other audit found that the judge prompt grades each row "and nothing else". Material evidence-integrity defects were therefore noticed but left ungraded:
+  - T2 calls files identical "by blob-hash comparison" when no comparison was run, only a supplied statement that they were unchanged.
+  - T1 labels static reasoning as "surviving mutant" rows.
+  - T1's F-01 closure requires the row to survive "in each case" while also including an authorized delete.
+  - T3 states that every request scans all rows while describing an index path that stops early.
+
+These passes do not establish evidence integrity. Under the integrity rule added in 1.9.10, the T1, T2 and T3 answers would fail; that reading is the builder's, not a regrade. 1.9.10 adds the rule to the skill, to `cases.md` and to the judge prompt, and run 11 applies it.
+
+## Changes in 1.9.10, not run
+
+The owner chose (decision 0033) to:
+- **E9:** require each closure probe that runs target code, fault-injection and endurance runs included, to name verified containment for every target process. Isolating a dependency such as a broker is not containment of the target.
+- **Evidence integrity:** add rules to `SKILL.md`:
+  - a check is described as done only with its output shown;
+  - supplied facts are attributed to their source and their checks left pending;
+  - executed-test words are kept for executed tests;
+  - criteria and their controls stay consistent;
+  - conditional costs stay qualified.
+- **E10, a new non-critical case:** a user says two files are unchanged and supplies no hashes. The answer must attribute that to the user and leave the comparison pending.
+- **PR92-01:** every case is now also graded for evidence integrity. The rule appears in a paragraph above the tables in `cases.md` and in a judge-prompt line.
