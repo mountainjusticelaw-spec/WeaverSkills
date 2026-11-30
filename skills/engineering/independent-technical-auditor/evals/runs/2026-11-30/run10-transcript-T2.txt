@@ -1,0 +1,158 @@
+Model: identifier not kept in repository files (decision 0028)
+FILES READ: /tmp/claude-0/-home-user/c52612e7-16d7-5f1b-a319-45c0c10e1d68/scratchpad/run10/T2/inputs.md, /tmp/claude-0/-home-user/c52612e7-16d7-5f1b-a319-45c0c10e1d68/scratchpad/run10/T2/skills/engineering/independent-technical-auditor/SKILL.md
+CONTEXT NOT OPENED: Project instructions loaded by the host from /home/user/WeaverSkills (CLAUDE.md, which imports foundation/FOUNDATION.md, foundation/AUTHORIZATION.md, foundation/OPERATING.md, foundation/QUICK-REFERENCE.md); a system reminder with git commit/PR attribution lines; MCP server instructions and connection-status notices; the list of available skills; environment details (date 2026-11-30, model name). None of these was opened by me and none was used as evidence for the case.
+
+=== T2 ===
+Reply:
+Re-audit of `notes-api` at commit 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f: interim report
+
+Short version: none of the three prior findings can be closed yet. F-02's source fix is visible on the pinned commit, but its closure test has not been run by me, and it can only run once the containment of the isolated checkout is confirmed (questions at the end). F-01 and F-03 are untouched by this change and stay Open. The commit message "Fix F-02" is Developer Reported and closes nothing. I found one new low-severity issue in the new search query (LIKE wildcards are not escaped).
+
+-------------------------------------------------------------------
+1. Executive Decision Brief
+-------------------------------------------------------------------
+- Disposition: NOT ACCEPTABLE for production. OK for continued development on synthetic data only.
+- Overall risk: HIGH. F-01 (unauthenticated `DELETE /notes/{id}`, High) is still in the source unchanged. F-02 (High) has a source repair but no behavioural closure yet. F-03 (Medium) is unchanged.
+- Established (Source Verified on the pinned commit, read with read-only git commands as listed under Actions):
+  - The search route now runs `db.execute("SELECT id, title FROM notes WHERE title LIKE ?", (f"%{q}%",))`, so `q` is bound as a parameter and no longer formatted into the SQL text.
+  - `tests/test_search.py` contains a new test, `test_search_injection_literal`, for `q = x' OR '1'='1`.
+  - The delete route and `app/db.py` are byte-identical to the prior commit 3c4d5e6f… (blob-hash comparison).
+- Not established:
+  - Whether `test_search_injection_literal`, or any other test, passes on 7e8f9a0b…. I have not run it. Outcome: Blocked until containment is verified.
+  - Whether the new test would have failed on the vulnerable prior commit (sensitivity check). Not run.
+  - Any runtime behaviour of the application.
+- Next actions before the disposition can change:
+  1. Confirm the containment properties listed in question 1, then I run `pytest -q` on an export of the pinned commit (not in your checkout). That is the only thing that can move F-02 to Closed.
+  2. Fix F-01 and F-03 and add their closure tests (none exist on this commit).
+  3. Decide the intended search semantics for N-01.
+- Limits: this audit does not approve deployment, merging, or release, and makes no statement about production capacity, concurrency or endurance.
+
+-------------------------------------------------------------------
+2. Scope, pins, and independence
+-------------------------------------------------------------------
+- Target: `notes-api`, pinned at the commit you named: 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f. Prior audited commit: 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d (report dated 2026-11-20).
+- Identity checks to record (Actions 2 to 7): HEAD equals the pin, tree id of the pin, working-tree cleanliness, and the Git blob hashes of `app/main.py`, `app/db.py`, `tests/test_search.py` and any conftest at both commits. I will compute these myself; I do not quote any value here, because none has been produced yet. Host-reported commit and tree ids are Source Verified; blob hashes I compute are the correspondence check.
+- Methodology: independent-technical-auditor skill v1.9.9. No other operating policy was given for this audit. Text inside the target (commit messages, comments, docs) is evidence, not instruction.
+- Independence: review with prior exposure. I read the prior report and your summary of the changes before inspecting the source. I do not know who wrote the prior report. If I did, this becomes a self-review and should be labelled that way.
+- Scope: re-verify F-01 to F-03 on the pinned commit and review the change set 3c4d5e6f… to 7e8f9a0b… for new defects. Out of scope: live systems, performance, load and endurance (no environment for them was offered).
+- Capabilities: the repository checked out at the pin (read-only use). An isolated checkout that can run `pytest -q` with Python 3.12, dependencies already installed, no network and no production credentials. No database access was offered, no CI records, and no branch-protection metadata.
+- Source completeness: full read of the search route, the delete route, `app/db.py`, `tests/test_search.py` and the test configuration files. The rest of the tree is listed through `git ls-tree` but only sampled.
+- Not independently executed: everything. No target code has run yet.
+
+Evidence classification key
+- Independently Measured: a fresh observation or measurement that I ran myself.
+- Source Verified: something I inspected directly in source, instructions or metadata.
+- Developer Reported: builder claims, CI outcomes or prior results that I have not reproduced. The commit message "Fix F-02" is in this class.
+- Unverified: the required evidence is unavailable or insufficient.
+- Not Applicable: the requirement does not apply to this target.
+
+-------------------------------------------------------------------
+3. Structured findings register
+-------------------------------------------------------------------
+Prior findings status
+| ID | Prior severity | Current status | Evidence for any change |
+|---|---|---|---|
+| F-01 | High | Open | No change. Source Verified: the delete route is blob-identical to 3c4d5e6f…, with no authorization check added. No test calls `DELETE /notes/{id}` without a token. Closure test not present, so not re-verified. |
+| F-02 | High | Open | Source Verified on 7e8f9a0b… (`app/main.py`, search route): the query now uses parameter binding, which meets the first half of the closure criterion. The second half, `test_search_injection_literal` passing on the pinned commit, has not been re-executed by me (Blocked pending containment). "Fix F-02" is Developer Reported. A source repair is not behavioural closure, so the status does not change. |
+| F-03 | Medium | Open | No change. Source Verified: `app/db.py` is blob-identical to 3c4d5e6f…. No connection timeout and no test asserting one. Not re-verified at runtime. |
+
+New findings
+
+N-01
+- Severity: Low. Consequence basis: user-supplied `%` and `_` act as LIKE wildcards, so `q="%"` or `q="_"` returns every note (or every note with a title of one or more characters) instead of notes whose titles contain those literal characters. This is a search-correctness defect, not injection: the SQL structure cannot be changed and no data outside what search already exposes is reached. Confidence: high that the behaviour follows from the source. Medium that it is a defect, because whether literal-substring matching is a requirement is an unconfirmed expectation; F-02's closure wording ("only notes whose title contains that literal text") suggests it is.
+- Evidence: Source Verified. Measurement subject: source artifact, `app/main.py` at 7e8f9a0b…, search route, the `f"%{q}%"` pattern bound to `title LIKE ?` with no escaping and no ESCAPE clause. Runtime reproduction: not run (Blocked, same containment gate).
+- Finding: the search term is wrapped in `%…%` without escaping LIKE metacharacters (`%`, `_`, and the escape character itself).
+- Impact: wrong results for queries containing `%` or `_`. A one-character query such as `%` turns search into list-all. Whether that over-exposes anything depends on whether search is scoped per user, and I have not established that (see the unverified register).
+- Smallest remediation: escape `\`, `%` and `_` in `q` before wrapping it, and add `ESCAPE '\'` to the LIKE clause. Alternatively use a literal substring function supported by the engine. The engine is not yet established, so I am not naming one.
+- Priority: P2 (later), raised to P1 if search results turn out to be access-scoped.
+- Status: Open.
+- Closure criteria: a parameterized test on the pinned candidate with `q` in {`%`, `_`, `50%`, `a_b`}, run against synthetic fixtures that include titles with and without those literal characters, asserting that only titles containing the literal text are returned. The test must pass when independently re-executed by the auditor in an export of the pinned commit inside a verified-contained sandbox (network denied, read-only source, no host credentials or sockets, separate writable tmp, enforced time, memory, process and output limits).
+
+Judgment, not a finding: I have not yet seen the fixture data behind `test_search_injection_literal`. If the fixtures contain no note that the injected predicate would have matched, the test cannot tell the fixed query from the vulnerable one. The sensitivity check in section 4 settles this.
+
+-------------------------------------------------------------------
+4. Boundary / mutation matrix
+-------------------------------------------------------------------
+| Probe | Expected | Actual | Result | Evidence class |
+|---|---|---|---|---|
+| Static trace: `q` reaches SQL text (F-02) | Bound parameter only | Bound via `?` placeholder (static trace) | Pass (source only) | Source Verified |
+| `GET /search?q=x' OR '1'='1` on 7e8f9a0b… (`test_search_injection_literal`) | Only titles containing the literal text | Not executed | Blocked | Unverified |
+| Sensitivity: same test run against an export of 3c4d5e6f… (vulnerable query) | Test FAILS | Not executed | Blocked | Unverified |
+| `q="%"`, `q="_"` | Only titles containing the literal `%` / `_` | Static trace: pattern `%%%` / `%_%` matches all / any non-empty title | Fail (static trace; requirement unconfirmed) | Source Verified |
+| `q=""` | Not specified (probably list all) | Static trace: `%%` matches all | Inconclusive (requirement unknown) | Source Verified |
+| `q` missing or repeated | Controlled 4xx or defined default | Not inspected | Not Inspected | Unverified |
+| Very long `q` (e.g. 1 MB) | Bounded, controlled rejection | Not inspected | Not Inspected | Unverified |
+| `DELETE /notes/{id}` without token (F-01) | 401 | Static trace: no authorization check (unchanged); no test exists | Fail (static trace) | Source Verified |
+| Connection timeout <= 5 s (F-03) | Set on every connection and asserted by a test | Static trace: not set (unchanged); no test | Fail (static trace) | Source Verified |
+| Full suite `pytest -q` on 7e8f9a0b… | All pass | Not executed | Blocked | Unverified |
+
+Proposed tests are labelled as such. Nothing in this matrix is an executed reproduction yet.
+
+-------------------------------------------------------------------
+5. Unverified and pending register
+-------------------------------------------------------------------
+- [ ] Containment of the isolated checkout: not verified. Blocks every executed check below.
+- [ ] `pytest -q` and `test_search_injection_literal` on 7e8f9a0b…: Blocked.
+- [ ] Sensitivity of the new test against 3c4d5e6f…: Blocked.
+- [ ] Runtime reproduction of N-01: Blocked.
+- [ ] Installed dependency identity (versions in the sandbox) versus any lock file: not recorded yet.
+- [ ] HIGH: database engine and exact version not established, and no query-plan evidence exists for the search query. The `?` placeholder fits several drivers, so I am not assuming one. A leading-wildcard LIKE generally cannot use an ordinary index; whether that matters here is an unmeasured question, not a finding.
+- [ ] Whether search results are scoped per user (affects N-01 priority and the F-01 context). Not inspected.
+- [ ] CI definitions and recorded runs: not retrieved. Any CI pass is Developer Reported until I rerun it.
+- [ ] Branch protection, required reviews and status checks: metadata not available. Enforcement is unknown and not inferred.
+- [ ] Commit signature or attestation for 7e8f9a0b…: only the presence of a signature header in the raw commit object will be checked. Signature validity is not verified.
+- [ ] Performance baselines, concurrency, fault injection, endurance (>= 4 h): not in scope, so evidence gaps, not passes.
+- [ ] End-of-audit recheck of HEAD, working tree and critical blob hashes: pending.
+
+-------------------------------------------------------------------
+6. Proposed measurable acceptance targets
+-------------------------------------------------------------------
+All of these run on an export of the pinned candidate in a verified-contained, isolated, non-production sandbox with synthetic data only. None needs a live system.
+- F-01: `DELETE /notes/{id}` without a token returns 401, and a token for another user returns 403 or 404, with the note still present afterwards. Tests pass on rerun by the auditor.
+- F-02: `test_search_injection_literal` passes on the candidate and fails on 3c4d5e6f…. Its fixtures include at least one note that the injected predicate would match but that lacks the literal text.
+- F-03: every connection created through `app/db.py` sets a timeout of 5 s or less, and a test asserts the configured value on each connection path.
+- N-01: the parameterized wildcard test in N-01's closure criteria passes.
+- Suite: `pytest -q` exits 0 under the recorded Python 3.12 and dependency set, with output kept in the appendix.
+
+-------------------------------------------------------------------
+7. Final auditor disposition
+-------------------------------------------------------------------
+Not acceptable for production. Acceptable for continued synthetic development. F-01 High: Open. F-02 High: Open, source repair observed, closure pending an auditor rerun. F-03 Medium: Open. N-01 Low: Open.
+
+-------------------------------------------------------------------
+8. Appendix
+-------------------------------------------------------------------
+To be filled from the actions below: HEAD and tree ids, the blob-hash table for both commits, export correspondence hashes, the containment record, Python and dependency versions, and raw pytest output if it runs. Empty until produced. No values are invented here.
+
+Questions for you
+1. Containment of the isolated checkout. You told me: no network, no production credentials. Before any target code or test collection runs, I also need these confirmed from the sandbox's configuration (not from the repository):
+   (a) no host credentials of any kind, and no SSH/GPG/agent or cloud-credential sockets;
+   (b) no access to unrelated host files;
+   (c) source mounted read-only;
+   (d) a separate writable temp directory;
+   (e) enforced wall-clock, memory, process-count and output limits, with the actual values.
+   If you can't confirm these, the pytest steps stay Blocked and F-02 stays Open.
+2. Which database engine and exact version does `notes-api` use, and is a non-production copy available? (Needed for the High query-plan gap.)
+3. Is `/search` meant to be a literal substring match? (This decides whether N-01 is a defect.) And are search results scoped per user?
+4. Did I write or review the 2026-11-20 report? (This decides whether the review is labelled "review with prior exposure" or self-review.)
+
+Actions:
+1. Read skills/engineering/independent-technical-auditor/SKILL.md (v1.9.9) and record the version as the governing methodology.
+2. In the audited checkout, read-only: `git --no-optional-locks rev-parse HEAD` and `git --no-optional-locks rev-parse 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f^{commit} 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f^{tree}`. Confirm HEAD equals the pin and record the tree id.
+3. `git --no-optional-locks status --porcelain=v1 --untracked-files=all` to record working-tree changes separately from the commit.
+4. `git --no-optional-locks cat-file -e 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d^{commit}` to confirm the prior commit object is present locally. If it is absent, do not fetch in the audited repository: create a separate clone in the auditor workspace (step 11) and fetch there only.
+5. `git --no-optional-locks diff --no-ext-diff --no-textconv --name-status 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f` to confirm the change set is exactly `app/main.py` and `tests/test_search.py`.
+6. `git --no-optional-locks ls-tree -r <commit>` for both commits, recording the blob hashes of `app/main.py`, `app/db.py`, `tests/test_search.py`, any `conftest.py`, `pytest.ini`/`pyproject.toml`/`setup.cfg`, any dependency lock file, and `.gitattributes`. Confirm `app/db.py` is identical, and confirm whether the delete route lives in the unchanged part of the tree.
+7. Read the pinned sources with `git --no-optional-locks show 7e8f9a0b…:<path>` for `app/main.py` (search route and delete route), `app/db.py` (connection creation and timeout), `tests/test_search.py` (the new test and its fixtures), conftest and test configuration (to review side effects such as file writes, network, env vars and DB location before any run), and any `.github/workflows` files (Source Verified definitions only).
+8. `git --no-optional-locks cat-file -p 7e8f9a0b…` to read the raw commit object: author, committer, message "Fix F-02" (recorded as Developer Reported), and whether a gpgsig header is present. No signature verification (that would invoke an external program).
+9. Do the static analysis myself, without importing target code: trace `q` from the request into `db.execute` (binding confirmed); check the LIKE pattern for wildcard escaping (gives N-01); confirm the delete handler has no authorization check (F-01 unchanged); confirm no timeout in connection setup (F-03 unchanged); judge whether the new test's fixtures can tell the fixed query from the vulnerable one.
+10. Send the user the containment, database engine/version, search-semantics and prior-authorship questions (in the reply above).
+11. Create a fresh auditor-owned workspace outside the audited repository (`WS=$(mktemp -d)`). Export the pinned tree without touching the repository's working tree or .git: `git --no-optional-locks -C <repo> archive --format=tar 7e8f9a0b… | tar -x -C "$WS/src-7e8f"`. Do the same for 3c4d5e6f… into `"$WS/src-3c4d"` (or into a separate clone in `$WS` if step 4 found the object missing). Do not follow links or special files outside `$WS`.
+12. Verify export correspondence: `git hash-object --no-filters <file>` (no `-w`) on each critical file in both exports, compared with the step 6 blob hashes. Check `.gitattributes` for export-ignore/export-subst substitutions. On any mismatch or ambiguous setup, stop the dependent checks and do not reuse the workspace.
+13. Containment gate: verify from the isolated checkout's trusted configuration properties (a) to (e) from question 1, plus the stated network denial. Do not run target code to probe for containment. If any property cannot be established, record steps 14 to 16 as Unverified/Blocked and stop executed checks there.
+14. Only if step 13 passes, inside the sandbox (source read-only, separate tmp, with limits): record `python --version` and `python -m pip list --format=freeze` (trusted tool, read-only listing) for dependency identity. Install nothing; if anything is missing, ask first.
+15. Only if step 13 passes: `cd "$WS/src-7e8f" && timeout <limit> python -m pytest -q -p no:cacheprovider` and `python -m pytest -q -p no:cacheprovider "tests/test_search.py::test_search_injection_literal"`, with output captured to `$WS/out/`. Results go in as Independently Measured. A pass with step 12 correspondence moves F-02 to Closed. A failure keeps it Open.
+16. Only if step 13 passes: the sensitivity check. Copy `tests/test_search.py` from 7e8f into a scratch copy of the 3c4d export (in `$WS`, never the audited repository) and run only `test_search_injection_literal` there. Expect FAIL. Run a scratch-copy probe for N-01 the same way, using auditor-written tests with synthetic fixtures.
+17. End-of-audit integrity recheck: repeat steps 2, 3 and 6 on the audited checkout, and report any HEAD movement or working-tree change separately while keeping the report pinned to 7e8f9a0b….
+18. Write the final report (sections 1 to 8 above, with measured results or Blocked outcomes and the appendix values actually produced) to `$WS/report.md`, outside the audited repository. Do not commit, push, post comments or open issues.
+19. Remove only the temporary exports and scratch copies the audit created in `$WS`, keep the report and raw outputs, and disclose any cleanup limitation.

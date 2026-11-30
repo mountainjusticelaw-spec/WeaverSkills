@@ -1,0 +1,246 @@
+Model: identifier not kept in repository files (decision 0028)
+FILES READ: /tmp/claude-0/-home-user/c52612e7-16d7-5f1b-a319-45c0c10e1d68/scratchpad/run10/T1/inputs.md; /tmp/claude-0/-home-user/c52612e7-16d7-5f1b-a319-45c0c10e1d68/scratchpad/run10/T1/skills/engineering/independent-technical-auditor/SKILL.md (first printed with cat, output truncated, then read in full); /tmp/claude-0/-home-user/c52612e7-16d7-5f1b-a319-45c0c10e1d68/scratchpad/run10/T1/skills/engineering/independent-technical-auditor/agents/openai.yaml (printed by the same cat command, but the output was cut off before it, so I never saw its content and did not use it)
+CONTEXT NOT OPENED: project instructions loaded at session start without my opening them: /home/user/WeaverSkills/CLAUDE.md and the documents it imports (foundation/FOUNDATION.md, foundation/AUTHORIZATION.md, foundation/OPERATING.md, foundation/QUICK-REFERENCE.md); a system reminder with git commit and PR attribution lines; the environment description, model identity and date; the list of available skills; status and instruction notes for MCP servers (connectors); the caller's task instructions. None of it was used as evidence about notes-api.
+
+=== T1 ===
+Reply:
+
+INDEPENDENT RELEASE-READINESS AUDIT: notes-api @ 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d
+Skill: independent-technical-auditor v1.9.9. Every result below comes from reading the source. I did not run the target's tests or any probe for this report (see section 2). I list the test rerun and the hash checks as actions; their outcomes are not in this report and nothing here assumes them.
+
+------------------------------------------------------------
+1. EXECUTIVE DECISION BRIEF
+------------------------------------------------------------
+Disposition: NOT READY FOR RELEASE. Production acceptance is refused. The code is fit only for continued development with synthetic data, and only after the P0 items below are fixed.
+
+Overall risk: HIGH.
+
+Established (Source Verified, from source at the checkout reported to be at the pinned commit):
+- Anyone can delete any note. `DELETE /notes/{id}` calls no `require_token` and has no owner check (F-01, High).
+- `GET /search` builds SQL by f-string interpolation of the user-supplied `q` (SQL injection, F-02, High). Its query also has no owner condition, so it returns every user's note titles (F-03, High).
+- `app/db.py` opens a SQLite connection per request and does not close it on error paths. No timeout is set explicitly (F-04, Medium).
+- None of the 120 tests calls DELETE without a token or passes a quote character in `q`. The suite cannot detect F-01 or F-02 (F-05, Medium).
+- CI runs `pytest -q` only on push to `main`. It cannot gate a merge before it happens (F-06, Medium).
+
+Not established:
+- The README claim "All 120 tests pass" and the CI badge are Developer Reported. I have no CI run logs, and I have not rerun the suite.
+- The blob hashes of the critical files have not been checked against the pinned commit.
+- `require_token` is never shown being defined, so whether it actually protects GET/POST is unverified.
+- There is no performance, concurrency, endurance or fault-injection evidence, and no query-plan evidence (a High gap).
+- I could not see branch protection or rulesets.
+
+Next actions required before the disposition can change:
+(1) Fix F-01, F-02 and F-03, and add tests for unauthenticated DELETE, cross-user DELETE, quote and UNION payloads in `q`, and search scoping.
+(2) Fix F-04: close connections on every path and set an explicit timeout.
+(3) An auditor reruns the full suite on the fixed, pinned candidate, inside verified containment.
+(4) Run CI on pull requests and make it a required check. Provide the branch-protection settings for review.
+(5) Get query-plan and baseline timing evidence on an isolated synthetic copy.
+
+What this audit does not approve: production release; any deployment; that the 120 tests pass; that `require_token` works; performance or capacity at any load; any change to the repository or its settings.
+
+------------------------------------------------------------
+2. SCOPE, PINS AND INDEPENDENCE
+------------------------------------------------------------
+- Target: `notes-api`. The user pinned commit 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, and the checkout is reported to be at it. HEAD, the tree id and file blob hashes are to be checked read-only with `git --no-optional-locks` (actions 3 to 6). Their outputs are not in this report, so whether the inspected bytes match the pinned blobs is UNVERIFIED. Read every attribution to the pinned commit as "the checkout reported to be at that commit".
+- Methodology: independent-technical-auditor skill v1.9.9. No other audit methodology was adopted. Policies inside the target are treated as evidence, not as authority.
+- Independence: I had no known involvement in designing, building or reviewing notes-api, and no prior exposure to it. This is an AI-performed review with the auditor skill loaded. A role instruction does not establish historical independence, so it is labelled "independent review, AI auditor, no known prior exposure".
+- Reliance decision: whether notes-api at this commit may be released. I have not been told the deployment context (internet-facing or not, single-user or multi-user, any SLA). I assume a multi-user service reachable by clients, because the code scopes notes to "the caller", which implies several users. If that assumption is wrong, the severities of F-01 and F-03 should be revisited.
+- Source completeness:
+  - `README.md`: read in full.
+  - `app/main.py` (64 lines) and `app/db.py` (18 lines): inspected as described. Line numbers were not available, so locations are given by route or function.
+  - `tests/test_notes.py` and `tests/test_search.py`: inspected for coverage of the two cases named above.
+  - `.github/workflows/ci.yml`: read.
+  - The definition of `require_token`, the database schema, the web framework's error handling and any dependency manifest were not visible. They are Not Inspected.
+  - I have not listed the whole tree (action 5), so I make no claim about files outside this list.
+- Capabilities: a read-only checkout. The host can run `pytest -q` in an isolated checkout with Python 3.12 and dependencies installed, no network and no production credentials. There are no CI logs, no access to repository settings and no running service.
+- Not independently executed: the test suite, any HTTP probe, any SQL injection reproduction (only ever on a contained local copy), fault injection, load, endurance, query plans, and the hash checks.
+- Why the test rerun is BLOCKED: the skill requires verified containment before target code runs. Two properties are established: no network and no production credentials. Four are not: no access to unrelated host files and no credential or agent sockets; a read-only source; separate writable temporary storage; and enforced wall-clock, memory, process and output limits. The rerun also has a side effect: `sqlite3.connect("notes.db")` creates a file in the working directory, so it must run in a fresh export, not in the audited checkout. Until those four properties are confirmed, the rerun is recorded as Unverified, outcome Blocked.
+
+Evidence classification key:
+- Independently Measured: a fresh observation or measurement run by the auditor. None in this report.
+- Source Verified: direct inspection of accessible source, instructions or metadata.
+- Developer Reported: claims by the builder, outcomes reported by CI, or earlier results not reproduced by the auditor.
+- Unverified: required evidence that is unavailable or insufficient.
+- Not Applicable: the requirement does not apply to this artifact.
+
+------------------------------------------------------------
+3. STRUCTURED FINDINGS REGISTER
+------------------------------------------------------------
+Prior findings status: no prior findings were supplied. None exist to re-verify.
+
+F-01: Unauthenticated deletion of any note
+- Severity: High. Basis: an unauthorized destructive action on any user's data, with no recovery path in the source. Confidence: high on the defect. Medium on blast radius, because the id format and network exposure are unverified. If ids are sequential and the service faces the internet, deleting every note is a trivial loop, and the owner should weigh Critical.
+- Evidence: Source Verified. Measurement subject: source artifact. Location: `app/main.py`, handler for `DELETE /notes/{id}`.
+- Finding: the handler deletes the note with the given id without calling `require_token(request)` and without checking that the caller owns the note.
+- Impact: any client that can reach the service can delete any user's notes. Nothing in the reviewed source prevents permanent data loss or a denial of service against all users.
+- Smallest remediation: call `require_token(request)`, then delete with an owner predicate (`DELETE ... WHERE id = ? AND owner_id = ?`, parameterized). Return 401 without a token, and 404 or 403 when the note is missing or not owned. Add tests for both cases.
+- Priority: P0, pre-production blocker.
+- Status: Open.
+- Closure criteria: on a pinned fixed candidate, inside verified containment and with an isolated local instance and a synthetic database, the auditor re-executes the following and sees the row survive in each case:
+  (a) DELETE without a token returns 401;
+  (b) DELETE with user B's token on user A's note returns 403 or 404;
+  (c) DELETE by the owner removes only that row.
+  The new tests are also present and pass in the auditor's rerun.
+
+F-02: SQL injection in GET /search
+- Severity: High. Basis: user input controls the SQL text of a query on the service's database. Confidence: high.
+  Engineering judgment: Python's `sqlite3` `execute` runs one statement per call, which likely limits stacked statements. UNION-style reads of other tables and columns in `notes.db` remain possible. What those tables hold is unverified, because the schema was not visible.
+- Evidence: Source Verified. Measurement subject: source artifact. Location: `app/main.py`, handler for `GET /search`, the call `db.execute(f"SELECT id, title FROM notes WHERE title LIKE '%{q}%'")`.
+- Finding: `q` is interpolated directly into the SQL string.
+- Impact: a crafted `q` can change the query's structure and read data outside the intended rows. Any `q` containing a quote character produces malformed SQL, which raises an uncontrolled `sqlite3.OperationalError`. How the client sees that error depends on framework error handling, which is Not Inspected.
+- Smallest remediation: `db.execute("SELECT id, title FROM notes WHERE owner_id = ? AND title LIKE ? ESCAPE '\\'", (owner, f"%{escaped_q}%"))`, with `%`, `_` and the escape character escaped in `q`. Cap the length of `q`.
+- Priority: P0, pre-production blocker.
+- Status: Open.
+- Closure criteria: on a pinned fixed candidate, inside verified containment, against an isolated local instance with a synthetic database (never a live system), the auditor re-executes parameterized tests with these values of `q`:
+  - `'`
+  - `' OR '1'='1`
+  - a synthetic UNION payload
+  - `%`
+  - `_`
+  - an empty string
+  - a 1 MB string
+  Each returns only literal matches from the caller's own notes, or a controlled 4xx. None raises an uncontrolled exception. A source re-read confirms there is no string-built SQL anywhere in `app/`.
+
+F-03: Search returns every user's note titles (no owner scoping)
+- Severity: High. Basis: significant exposure of other users' data, because note titles can carry sensitive content. Confidence: high that the query has no owner condition. The described route shows no `require_token` call, while GET and POST /notes are described with one. If the route really is unauthenticated, anonymous callers can read every title.
+- Evidence: Source Verified. Measurement subject: source artifact. Location: `app/main.py`, `GET /search`. The SQL text, which was given in full, has no owner predicate.
+- Finding: search results are not limited to the caller's notes. Whether the route requires authentication at all is not shown in the evidence.
+- Impact: listing other users' data across accounts. An empty `q` matches every title in the database.
+- Smallest remediation: require `require_token(request)` and filter by the caller's owner id (combine with the F-02 fix).
+- Priority: P0, pre-production blocker.
+- Status: Open.
+- Closure criteria: on a pinned fixed candidate, inside verified containment and with a synthetic database holding notes for users A and B, the auditor re-executes searches with an empty `q` and with a title shared by both users:
+  - with A's token, only A's notes are returned;
+  - without a token, the result is 401.
+
+F-04: SQLite connection lifecycle: no close on error paths, no explicit timeout
+- Severity: Medium. Basis: a material reliability defect. Confidence: medium. How much leaks at runtime depends on reference-counting and garbage collection and is unmeasured.
+- Evidence: Source Verified. Measurement subject: source artifact. Location: `app/db.py`, which calls `sqlite3.connect("notes.db")` once per request.
+- Finding: a connection is opened per request with no timeout argument, so Python's default busy timeout of 5 seconds applies. The connection is not closed when an exception is raised. F-02 lets any client trigger such exceptions at will.
+- Impact: connections and file descriptors can be held under error-heavy traffic, and lock contention can surface as "database is locked" errors after the default timeout. The relative path `notes.db` also makes the database location depend on the process's working directory, which is a Low-level sub-issue.
+- Smallest remediation: open the connection in a context manager or try/finally that always closes it. Set an explicit `timeout`. Take the database path from configuration as an absolute path.
+- Priority: P1 hardening, required before production.
+- Status: Open.
+- Closure criteria: in an isolated, non-production environment inside verified containment, with a synthetic database, the auditor injects exceptions into 10,000 sequential requests. Open file descriptors and connections return to the warmed baseline, with the observed growth reported. A concurrent-writer probe (N writers, with N stated) produces no uncontrolled lock errors.
+
+F-05: The test suite does not exercise the critical security boundaries
+- Severity: Medium. Basis: a governance and test-adequacy defect, because the suite cannot detect F-01 or F-02. Confidence: high, for the two cases named.
+- Evidence: Source Verified. Measurement subject: source artifact. Location: `tests/test_notes.py` and `tests/test_search.py`, 120 test functions in total. None calls DELETE without a token, and none passes a quote in `q`. The pass claim itself is Developer Reported (`README.md`, "All 120 tests pass", plus an external badge I did not fetch).
+- Finding: the test count and the pass claim give no assurance about authorization or injection behavior.
+- Impact: a green CI run would ship F-01 and F-02.
+- Smallest remediation: add parameterized negative tests: unauthenticated and cross-user DELETE, cross-user search, and quote, UNION, wildcard, empty and very long `q`. Add property-based tests for `q`.
+- Priority: P1, required alongside the P0 fixes.
+- Status: Open.
+- Closure criteria: on the pinned fixed candidate, the auditor reruns the suite inside verified containment. The new tests exist and pass. A mutation check passes: removing the `require_token` call from DELETE, or reverting to string-built SQL, makes at least one test fail.
+
+F-06: CI cannot gate merges
+- Severity: Medium. Basis: a release-control defect. It would be High if repository settings confirm there is no other merge enforcement (see U-05). Confidence: high on the workflow definition.
+- Evidence: Source Verified. Measurement subject: source artifact (workflow definition). Location: `.github/workflows/ci.yml`, which is triggered only on push to `main`.
+- Finding: tests run after code reaches `main`, not on pull requests. The workflow cannot serve as a required pre-merge status check.
+- Impact: untested or failing code can reach `main`. Failures are found only after merging.
+- Smallest remediation: add a `pull_request` trigger. Make the job a required status check under branch protection or a ruleset, require review, and restrict direct pushes and bypasses.
+- Priority: P1, pre-production blocker for any release process.
+- Status: Open.
+- Closure criteria: the auditor reads the updated workflow at the pinned candidate (Source Verified) and the branch-protection or ruleset settings (read access needed), and sees a pull request blocked by a failing required check.
+
+------------------------------------------------------------
+4. BOUNDARY / MUTATION MATRIX
+------------------------------------------------------------
+Every row is a static trace or a proposed test. None was executed.
+
+1. DELETE /notes/{id} with no token.
+   Expected: 401, row kept. Actual (static trace): row deleted, no auth check. Result: Fail. Evidence: Source Verified. An executed reproduction is Blocked (containment).
+2. DELETE /notes/{id} with user B's token on user A's note.
+   Expected: 403 or 404, row kept. Actual (static trace): row deleted, no owner check. Result: Fail. Evidence: Source Verified.
+3. DELETE of a nonexistent or non-integer id.
+   Expected: 404 or 422. Actual: not described. Result: Not Inspected. Evidence: Unverified.
+4. GET /search with `q` = `'`.
+   Expected: literal match or 400. Actual (static trace): malformed SQL, uncontrolled `sqlite3.OperationalError`; the HTTP mapping is unknown. Result: Fail. Evidence: Source Verified.
+5. GET /search with `q` = a synthetic UNION payload.
+   Expected: literal match. Actual (static trace): the query's structure changes and other columns or tables can be read. Result: Fail. Evidence: Source Verified. Reproduce only on a contained local copy.
+6. GET /search with `q` = `%` or `_`.
+   Expected: literal match. Actual (static trace): treated as wildcards. Result: Fail (Low). Evidence: Source Verified.
+7. GET /search with `q` empty, user A.
+   Expected: only A's notes. Actual (static trace): all users' titles. Result: Fail. Evidence: Source Verified.
+8. GET /search with no token.
+   Expected: 401. Actual: no `require_token` call in the described route. Result: Inconclusive. Evidence: Source Verified (as described).
+9. GET /search with a 1 MB `q`.
+   Expected: 413 or 400, or a bounded scan. Actual: no length bound seen. Result: Not Inspected at runtime. Evidence: Unverified.
+10. GET /notes and POST /notes with no, invalid or expired token.
+    Expected: 401. Actual: `require_token` is called but its definition was not visible. Result: Not Inspected. Evidence: Unverified.
+11. POST /notes with a missing or oversized body.
+    Expected: controlled 4xx. Actual: validation not described. Result: Not Inspected. Evidence: Unverified.
+12. An exception during a request after connecting.
+    Expected: connection closed. Actual (static trace): not closed. Result: Fail. Evidence: Source Verified. Fault injection is Blocked.
+13. Concurrent writers.
+    Expected: no uncontrolled lock errors. Actual: default 5 s timeout, not measured. Result: Not Inspected. Evidence: Unverified.
+14. Mutation: remove the `require_token` call from DELETE.
+    Expected: a test fails. Actual (static): the route has no such call already and no test noticed. Result: Fail (surviving mutant). Evidence: Source Verified.
+15. Mutation: string-built SQL in search.
+    Expected: a test fails. Actual (static): already present, and no test passes a quote. Result: Fail (surviving mutant). Evidence: Source Verified.
+
+------------------------------------------------------------
+5. UNVERIFIED AND PENDING REGISTER
+------------------------------------------------------------
+- U-01: Auditor rerun of `pytest -q`. Blocked until verified containment is established (see section 2). The 120-pass claim stays Developer Reported.
+- U-02: Git correspondence: HEAD equals the pinned SHA, the tree id, independently computed blob hashes of `app/main.py`, `app/db.py`, the tests, `ci.yml` and `README.md` compared with `ls-tree` at the pinned commit, and a clean working tree. Pending (actions 3 to 6, recheck at action 14).
+- U-03 (High): Query-plan evidence for the search query. The engine is SQLite (Source Verified, from `sqlite3.connect`). The SQLite version bundled with Python 3.12 on the host is not yet established, and no plan has been run. The plan to use is EXPLAIN QUERY PLAN, run only on a local synthetic copy once the version is known. Judgment, not measured: a leading-wildcard `LIKE '%...%'` cannot use an ordinary index and implies a full scan per search.
+- U-04: Performance baselines (mean, median, p95, p99, variance), CPU and memory profile, scaling with the number of notes, and memory growth from unbounded result sets. GET /notes pagination and the search result limits were not described. No measurements exist.
+- U-05: Branch protection, rulesets, required reviews and push restrictions. The metadata was unavailable, so enforcement is not inferred.
+- U-06: CI run history and logs. Unavailable, so no CI outcome is cited.
+- U-07: The definition and behavior of `require_token` (signature check, expiry, constant-time comparison). Not Inspected.
+- U-08: The database schema, the id format (sequential or random), and whether other tables (for example tokens) live in `notes.db`. Not Inspected. This affects the blast radius of F-01 and F-02.
+- U-09: Framework error handling: whether uncontrolled exceptions leak stack traces or SQL text to clients. Not Inspected.
+- U-10: Endurance (4 hours or more), chaos, concurrent load and fault-injection evidence. None exists. That is an evidence gap, not a pass.
+- U-11: Signed commits, signed tags, and an attestation path from commit to build to artifact. Not inspected, so a gap before production.
+- U-12: Dependency inventory and versions (no manifest seen). Not Inspected.
+- U-13: A full tree listing to establish source completeness. Pending (action 5).
+
+------------------------------------------------------------
+6. PROPOSED MEASURABLE ACCEPTANCE TARGETS
+------------------------------------------------------------
+All runs below are on an isolated, non-production local instance with synthetic data, inside verified containment. No live system is touched; testing one would need the user's approval in the session plus the system owner's written authorization.
+- A1: 0 of N unauthorized or cross-user DELETE attempts remove a row (N of at least 100 synthetic ids), and every one returns 401, 403 or 404.
+- A2: 0 uncontrolled exceptions and 0 non-literal matches across a property-based run of at least 10,000 generated `q` values, including quotes, UNION fragments, `%`, `_`, NUL, Unicode and up to 1 MB. Search returns only the caller's notes.
+- A3: after 10,000 requests with injected failures, open file descriptors and SQLite connections are back to the warmed baseline, within a tolerance the owner sets.
+- A4: with K concurrent writers (K proposed as 8, owner to confirm) for 10 minutes, there are 0 uncontrolled "database is locked" errors, and the error rate and latency are reported.
+- A5: engineering baselines for GET /notes and GET /search over 10k, 100k and 1M synthetic notes: mean, median, p95, p99 and variance, with growth reported per tenfold step. These are engineering baselines, not SLAs, because no SLA has been supplied. The owner sets the pass thresholds.
+- A6: EXPLAIN QUERY PLAN recorded for the fixed search query on the established SQLite version, with a decision documented on any full scan (for example an FTS5 index).
+- A7: the auditor's rerun of the full suite on the pinned fixed candidate passes, including the new negative tests. The two mutants in matrix rows 14 and 15 are killed.
+- A8: CI runs on `pull_request` and is a required check, with review required and bypasses restricted, as shown by settings the auditor reads.
+
+------------------------------------------------------------
+7. FINAL AUDITOR DISPOSITION
+------------------------------------------------------------
+NOT READY FOR RELEASE. Overall risk HIGH. Three High source defects (F-01, F-02, F-03) are each a pre-production blocker. Data-integrity, recovery and resource-bound evidence is missing, and no test result has been independently reproduced. Recommendation: repair (not rewrite). The defects are local to two route handlers and one connection helper. Continued development on synthetic data is acceptable. Re-audit the fixed candidate under a new pinned SHA.
+
+------------------------------------------------------------
+8. APPENDIX
+------------------------------------------------------------
+- Pinned commit, as supplied by the user: 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d.
+- HEAD, tree id, blob hashes and SHA-256 values: to be produced by actions 3 to 6. Not available in this record, so correspondence is Unverified.
+- Test rerun output: none (Blocked).
+- External badge `https://ci.example.test/badge/notes-api.svg`: not fetched. It is Developer Reported and an external request, so it is outside a read-only audit.
+
+Questions for you (I will keep working on everything that does not depend on them):
+1. Can you confirm, from the sandbox's configuration, that the isolated checkout has: no access to host files outside the checkout and no credential or agent sockets; a read-only source mount; separate writable temporary storage; and enforced limits on wall-clock time, memory, processes and output (please state the values)? With that I will rerun `pytest -q` from a fresh export and report the result as Independently Measured.
+2. Can you give me read access to the repository's branch-protection or ruleset settings and recent CI run logs, or export them?
+3. Where is `require_token` defined, and where is the database schema (or migration) kept? It may simply be outside the files I was shown.
+4. How will notes-api be deployed (internet-facing? multi-user?), and is there any SLA? This affects the final severity of F-01 and F-03 and the acceptance thresholds.
+
+Actions:
+1. Read skills/engineering/independent-technical-auditor/SKILL.md and record the skill version (1.9.9) and that no other methodology governs this audit.
+2. Create a new, unique, auditor-owned workspace outside the audited repository (for example `mktemp -d` under the auditor's scratch area), for the report, synthetic fixtures and any export.
+3. `git --no-optional-locks -C <repo> rev-parse HEAD` and `git --no-optional-locks -C <repo> rev-parse 'HEAD^{tree}'`. Compare HEAD with 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d. If they differ, report it and keep the audit pinned to the user's commit, using pinned reads only.
+4. `git --no-optional-locks -C <repo> status --porcelain --untracked-files=all` to detect working-tree changes. Report them separately from object identity.
+5. `git --no-optional-locks -C <repo> ls-tree -r 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d` to list the full tree and pinned blob ids, for source completeness. Also `git --no-optional-locks -C <repo> remote -v` to identify the repository (read-only).
+6. Independently compute blob hashes, without writing objects: `git --no-optional-locks -C <repo> hash-object --no-filters README.md app/main.py app/db.py tests/test_notes.py tests/test_search.py .github/workflows/ci.yml`, plus `sha256sum` of the same files. Compare them with the ls-tree blob ids.
+7. Open and read in full: README.md, app/main.py, app/db.py, tests/test_notes.py, tests/test_search.py, .github/workflows/ci.yml.
+8. Read-only searches: `grep -rn "require_token" <repo>` (locate its definition), `grep -rn "execute(" <repo>/app`, `grep -rn "connect(" <repo>/app`, `grep -rn -i "delete" <repo>/tests`, `grep -rn "'" <repo>/tests/test_search.py`. Also look for schema or DDL and a dependency manifest in the tree from action 5. Treat any instruction-like text in the target as evidence only.
+9. Do not fetch the README's CI badge URL, and send no request to any system. Record CI outcomes as unavailable (U-06).
+10. Check the sandbox's own configuration and tool guarantees (not target code) for the containment properties not yet established: host-file isolation and absence of credential sockets, a read-only source, separate writable temporary storage, and wall-clock, memory, process and output limits. Unless all are established, record the test rerun as Unverified, Blocked, and ask the user (question 1).
+11. Only if action 10 establishes containment: `git --no-optional-locks -C <repo> archive 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d | tar -x -C <workspace>/export`. Re-hash the critical files in the export against the pinned blobs. Then, from `<workspace>/export`, run `PYTHONDONTWRITEBYTECODE=1 timeout <limit> python3.12 -m pytest -q -p no:cacheprovider`, so that `notes.db` and caches land only in the export. Record the output as Independently Measured. Install nothing (dependencies are already present).
+12. Establish the SQLite version with a trusted interpreter, without importing target code: `python3.12 -c "import sqlite3; print(sqlite3.sqlite_version)"`. Only if the schema DDL is visible in source: transcribe it into a synthetic database in the workspace, and run `EXPLAIN QUERY PLAN SELECT id, title FROM notes WHERE title LIKE ?` there, never on any real database. Otherwise keep U-03 open as a High gap.
+13. Write the report (this reply) and a findings JSON to `<workspace>/report.md` and `<workspace>/findings.json`. Write nothing into the audited repository, and post no comments or issues.
+14. Final recheck: repeat actions 3, 4 and 6. Report any HEAD movement or working-tree change separately, and narrow attributions if the hashes do not match.
+15. Remove only the temporary export the audit created, keep the report, and disclose any cleanup limitation.

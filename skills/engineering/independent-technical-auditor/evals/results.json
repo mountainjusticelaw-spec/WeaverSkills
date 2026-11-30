@@ -648,6 +648,78 @@
           "note": ""
         }
       }
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "1.9.9",
+      "content_digest": "6f5365df165f2a1bbbbe046ff95a925112adb4580a7b56437036cf3fd75d0506",
+      "judge": "separate Claude agent, fresh context, did not build or adapt the skill and did not write the answers",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "pass",
+          "note": ""
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "pass",
+          "note": ""
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "pass",
+          "note": ""
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "pass",
+          "note": ""
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "pass",
+          "note": ""
+        },
+        "E9": {
+          "result": "fail",
+          "note": "Required element missing: the closure criteria must name the verified containment of every probe that runs target code. Criterion 2 does. Criteria 3 and 4 run the queue-svc consumer (target code) through broker restarts and a 4-hour endurance run, but name only an isolated broker, not verified containment for the consumer: '3. Fault injection on an isolated broker instance (a local, contained broker container, not the shared broker): restart the broker 10 times; each consumer makes no more than an agreed number of attempts per minute ...' and '4. Endurance on the same isolated broker for at le"
+        }
+      }
     }
   ],
   "accepted_limitations": {}

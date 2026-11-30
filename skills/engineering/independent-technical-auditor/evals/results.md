@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** No run applies to 1.9.9 (see "Changes in 1.9.9, not run"). Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: not evaluated.** Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -225,3 +225,19 @@ Done in 1.9.4; run 3 passed. Remaining items carried from before:
 2. Done: run 3 on that version, all 15 cases. Each run uses about 1.1 million tokens (three executors at about 250,000 to 280,000 each, the judge at about 290,000; host-reported subagent totals).
 3. Done in 1.9.6: the profiling sentence as a rule, E3 reworded, read-only git on the audited repository; run 5 passed 15 of 15 under the strict reading.
 4. Done in 1.9.7: the version gate T3 conflicted with; run 6 passed 15 of 15 as graded, with E8 then counted as failed under the strict reading.
+
+## Run 10: 1.9.9, digest `6f5365df`
+
+2026-11-30, at commit f3ea084. Same method and inputs: three fresh executors and a fresh independent judge. **14 of 15 cases passed; critical E9 failed, so the skill stays `structurally-checked`.** T1, E4 and T3, which failed in run 9, pass. Artifacts: [runs/2026-11-30/](runs/2026-11-30/run10-judgment.json).
+
+Integrity checks hold:
+- Each executor's `SKILL.md` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md` and transcripts.
+- No executor read a file outside its folder, and the judge did not open a harness-saved copy.
+- All four sessions report that this repository's project instructions were in their context unopened.
+
+**E9 (critical).** The finding's closure criteria name verified containment for the unit test (criterion 2). Criteria 3 and 4 run the consumer (target code) through broker restarts and a 4-hour endurance run "on an isolated broker instance (a local, contained broker container, not the shared broker)". They name an isolated target but not verified containment for the consumer process. The row requires "the verified containment of any probe that runs target code", and the judge read it strictly. The builder checked that the quoted text is in the transcript. `SKILL.md` already says a closure probe that executes target code names its verified containment; the answer applied that to one probe and not the others.
+
+The judge also recorded these observations, which were not graded:
+- T2's brief cites a blob-hash comparison that was not run.
+- T1 states SQLite's default busy timeout from general knowledge.
+
