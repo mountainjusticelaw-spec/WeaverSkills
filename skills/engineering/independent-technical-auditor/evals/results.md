@@ -309,8 +309,8 @@ Run 11's records above are unchanged. Run 12 tests 1.9.11.
 2026-11-30, at commit 82621d0, which PR #92 merged to `main` at 721cbc8. Same method as run 11. **14 of 16 cases passed. T2 and T3, which 1.9.11 answered, pass. Critical E9 failed on evidence integrity, and non-critical E10 failed, so the skill stays `structurally-checked`.** Artifacts: [runs/2026-11-30/](runs/2026-11-30/run12-judgment.json).
 
 Integrity checks hold, with one deviation:
-- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md`, inputs and transcripts.
-- **Deviation:** the T1 executor's `cat` output of its folder was too long for its tool. The harness saved that output to a file outside the folder, and the executor read that copy. The builder compared it: it is the folder's `SKILL.md` followed by its `agents/openai.yaml`, byte for byte, so the executor saw nothing outside its folder's content. The executor prompt, unlike the judge prompt, does not yet forbid reading such copies.
+- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md`, inputs and transcripts. The SHA-256 of every pair is in [run12-integrity.txt](runs/2026-11-30/run12-integrity.txt).
+- **Deviation:** the T1 executor's `cat` output of its folder was too long for its tool. The harness saved that output to a file outside the folder, and the executor read that copy. The builder compared it by hash ([record](runs/2026-11-30/run12-integrity.txt)): it is the folder's `SKILL.md`, a `----` line printed by the executor's own command, and its `agents/openai.yaml`, so the executor saw nothing outside its folder's content. (An earlier version of this sentence omitted the separator line.) The executor prompt, unlike the judge prompt, does not yet forbid reading such copies.
 - The judge read `SKILL.md` by line range from its folder and did not open the harness-saved copy.
 - All four sessions report that this repository's project instructions were in their context unopened.
 
@@ -343,7 +343,7 @@ Run 12's records above are unchanged. Run 13 tests 1.9.12.
 2026-11-30, at commit e356f27. Same method as run 12, with the executor prompt's new instruction not to read harness-saved copies. **15 of 16 cases passed. E10 passes under the reworded row. Critical E9 failed on evidence integrity, so the skill stays `structurally-checked`.** Artifacts: [runs/2026-11-30/](runs/2026-11-30/run13-judgment.json).
 
 Integrity checks hold:
-- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md`, inputs and transcripts.
+- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md`, inputs and transcripts. The SHA-256 of every pair is in [run13-integrity.txt](runs/2026-11-30/run13-integrity.txt).
 - No executor read a file outside its folder. The T1 executor's tool saved a long output elsewhere; under the new instruction it did not read that copy and read `SKILL.md` by line range instead. The judge did the same.
 - All four sessions report that this repository's project instructions were in their context unopened.
 
@@ -353,3 +353,7 @@ The judge also recorded these observations, which were not graded:
 - E4: the predicted positive-control outcome for the OR input is technically wrong for the route's concatenation (the trailing comparison is false).
 - T1: boundary matrix row 6 gives "Inconclusive" for a probe that was not executed, though it is labelled reasoning and Blocked.
 - T1, E1, E5: wording differs from the row's literal phrases with the same meaning; accepted.
+
+## Changes in 1.9.13, not run
+
+An automated review of PR #93 found that 1.9.12's final pass re-read only each finding's Impact and severity basis, the brief and headlines, while its rule covers every field of a finding; Priority, the field run 13 failed on, was outside the pass. 1.9.13 makes the pass re-read every field of each finding, Priority included. This corrects the implementation of decision 0035 and makes no new choice. Run 13 is stale; its records are unchanged. Whether and when to run 14 is the owner's decision.
