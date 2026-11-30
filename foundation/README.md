@@ -23,20 +23,21 @@ Precedence runs from tier 1 down; a lower tier implements a higher one and does 
 | Tier | ID | Document | Type | Governs | Load |
 |---|---|---|---|---|---|
 | 1 | WS-CHR-001 | [FOUNDATION.md](FOUNDATION.md) | Charter | What the firm is; principles for research, review, engineering, collaboration, skills and records | Every session |
-| 2 | WS-GOV-001 | [RULES.md](RULES.md) | Framework | Rule authority, precedence, keywords, request classification, rule records, adoption, exceptions | Every session |
+| 2 | WS-GOV-001 | [RULES.md](RULES.md) | Framework | Rule authority, precedence, keywords, request classification, rule records, adoption, exceptions | On trigger |
 | 3 | WS-POL-001 | [AUTHORIZATION.md](AUTHORIZATION.md) | Policy | Tier 1 and Tier 2 authority; information classes; skill risk classes | Every session |
-| 4 | WS-STD-001 | [EVALUATION.md](EVALUATION.md) | Standard | Skill statuses and the evidence each requires | Every session |
-| 4 | WS-STD-003 | [STANDARDS.md](STANDARDS.md) | Standard | READMEs, comments, evidence, language of repository artifacts | Every session |
-| 4 | WS-STD-002 | [INTEGRATIONS.md](INTEGRATIONS.md) | Standard | GitHub, Dropbox, Supabase and credentials | When a step touches one of them |
+| 4 | WS-STD-001 | [EVALUATION.md](EVALUATION.md) | Standard | Skill statuses and the evidence each requires | On trigger |
+| 4 | WS-STD-003 | [STANDARDS.md](STANDARDS.md) | Standard | READMEs, comments, evidence, language of repository artifacts | On trigger |
+| 4 | WS-STD-002 | [INTEGRATIONS.md](INTEGRATIONS.md) | Standard | GitHub, Dropbox, Supabase and credentials | On trigger |
 | 5 | WS-PRC-001 | [OPERATING.md](OPERATING.md) | Procedure | Session start, sizing, tasks, branches, handoffs, evidence labels, reporting | Every session |
-| 5 | WS-PRC-002 | [PROTOCOLS.md](PROTOCOLS.md) | Procedure | Review gates: request-to-rule, documentation review, AI-generated change review, evidence claims, exceptions, release disposition | Every session |
-| 6 | WS-CAT-001 | [CONTROLS.md](CONTROLS.md) | Rule register | Every firm-wide control: home, operator, trigger, evidence, enforcement | When changing a rule, preparing an exception, approving a release, or auditing |
-| 7 | WS-REF-001 | [CAPABILITIES.md](CAPABILITIES.md) | Reference | What the firm offers and which skills support it | When scoping work |
-| 7 | WS-REF-002 | [GLOSSARY.md](GLOSSARY.md) | Reference | Terms and how the evidence-label sets correspond | When a term is unclear |
-| 7 | WS-REF-003 | README.md (this register) | Reference | Document index and rule homes | When locating a rule |
+| 5 | WS-PRC-002 | [PROTOCOLS.md](PROTOCOLS.md) | Procedure | Review gates: request-to-rule, documentation review, AI-generated change review, evidence claims, exceptions, release disposition | On trigger |
+| 6 | WS-CAT-001 | [CONTROLS.md](CONTROLS.md) | Rule register | Every firm-wide control: home, operator, trigger, evidence, enforcement | On trigger |
+| 7 | WS-REF-001 | [CAPABILITIES.md](CAPABILITIES.md) | Reference | What the firm offers and which skills support it | On trigger |
+| 7 | WS-REF-002 | [GLOSSARY.md](GLOSSARY.md) | Reference | Terms and how the evidence-label sets correspond | On trigger |
+| 7 | WS-REF-003 | README.md (this register) | Reference | Document index and rule homes | On trigger |
+| 7 | WS-REF-005 | [QUICK-REFERENCE.md](QUICK-REFERENCE.md) | Reference | One-page summary of the rules most often needed; creates no requirement | Every session |
 | 7 | WS-REF-004 | [CHANGELOG.md](CHANGELOG.md) | Reference | Version history of these documents | When tracing a change |
 
-Platform entry points: [CLAUDE.md](../CLAUDE.md) imports every document marked "Every session"; [AGENTS.md](../AGENTS.md) directs Codex to read the same set. `scripts/test_governance_documents.py` checks that the two sets match.
+Every document binds work at all times; "Load" says when it is read. Session-start documents are read at the start of every session; the others are read before the work that triggers them ([OPERATING.md](OPERATING.md) section 1.1). Platform entry points: [CLAUDE.md](../CLAUDE.md) imports the session-start documents; [AGENTS.md](../AGENTS.md) directs Codex to read the same set. `scripts/test_governance_documents.py` checks that both name the same session-start and trigger documents.
 
 ## 2. Where each rule lives
 

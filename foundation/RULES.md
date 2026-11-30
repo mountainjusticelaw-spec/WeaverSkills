@@ -60,7 +60,7 @@ Governing documents are organized in tiers. A lower tier implements a higher tie
 | 4 | Standard | [EVALUATION.md](EVALUATION.md), [INTEGRATIONS.md](INTEGRATIONS.md), [STANDARDS.md](STANDARDS.md) |
 | 5 | Procedure | [OPERATING.md](OPERATING.md), [PROTOCOLS.md](PROTOCOLS.md) |
 | 6 | Rule register | [CONTROLS.md](CONTROLS.md) |
-| 7 | Reference | [CAPABILITIES.md](CAPABILITIES.md), [GLOSSARY.md](GLOSSARY.md), [README.md](README.md), [CHANGELOG.md](CHANGELOG.md) |
+| 7 | Reference | [CAPABILITIES.md](CAPABILITIES.md), [GLOSSARY.md](GLOSSARY.md), [QUICK-REFERENCE.md](QUICK-REFERENCE.md), [README.md](README.md), [CHANGELOG.md](CHANGELOG.md) |
 
 Guidance, examples, rationale, templates, comments and README summaries outside `foundation/` do not bind work unless a governing document expressly incorporates them.
 

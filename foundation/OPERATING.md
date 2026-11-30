@@ -24,12 +24,34 @@ Procedure numbers 1 to 11 are stable references used throughout the repository.
 
 ## 1. Starting a session
 
-Every session SHALL read the platform entry file (`CLAUDE.md` or `AGENTS.md`) and the foundation documents it names. A Quick request (section 2) needs nothing more, because it changes nothing. Before Task or Engagement work, steps 2 to 4 SHALL also be performed; they take a few minutes and prevent most duplicated or conflicting work.
+Every session SHALL read the platform entry file (`CLAUDE.md` or `AGENTS.md`) and the session-start documents it names. A Quick request (section 2) needs nothing more, because it changes nothing. Before Task or Engagement work, steps 2 to 4 SHALL also be performed; they take a few minutes and prevent most duplicated or conflicting work.
 
-1. Read the platform entry file and the foundation.
+1. Read the platform entry file and the session-start documents.
 2. Establish the actual state: `git fetch`, current branch, full commit SHA, `git status`. Do not rely on memory of earlier sessions. In a read-only audit, use the read-only forms the audit requires (for example `git --no-optional-locks`).
 3. Read [`STATUS.md`](../STATUS.md), the top of [`BACKLOG.md`](../BACKLOG.md), and any handoff in [`handoffs/`](../handoffs/) marked **Status: open**.
 4. Note which tools and connections this session really has (GitHub, Dropbox, Supabase, web access, subagents). Never assume another session's access carries over.
+
+### 1.1 Session-start and trigger documents
+
+Every governing document binds work at all times. To keep the instructions loaded at every session start small, documents are loaded in two groups.
+
+**Session start (read in full at the start of every session):** [FOUNDATION.md](FOUNDATION.md), [AUTHORIZATION.md](AUTHORIZATION.md), this document, and [QUICK-REFERENCE.md](QUICK-REFERENCE.md).
+
+**On trigger (read in full before the triggering work begins, and before any statement about what the document requires):**
+
+| Document | Trigger |
+|---|---|
+| [RULES.md](RULES.md) | Changing a governing document, a rule or a platform entry file; a request that would change a rule; a conflict between rules; an exception; a question about which rule or authority governs |
+| [STANDARDS.md](STANDARDS.md) | Writing or changing a README, governing document, skill instruction, or code or test comment; reporting that a test, review, installation, deployment or verification occurred |
+| [PROTOCOLS.md](PROTOCOLS.md) | Any trigger listed for RULES.md or STANDARDS.md; reviewing a change drafted by an AI system for merge; preparing an exception; preparing an installation, release or production deployment |
+| [EVALUATION.md](EVALUATION.md) | Creating a skill; changing a skill package, its catalog entry or status; planning, running, judging or recording an evaluation |
+| [CONTROLS.md](CONTROLS.md) | Changing a rule; preparing an exception; preparing an installation, release or deployment; auditing the firm's controls |
+| [INTEGRATIONS.md](INTEGRATIONS.md) | A step that touches GitHub settings or releases, Dropbox, Supabase or secrets |
+| [CAPABILITIES.md](CAPABILITIES.md) | Scoping work or describing the firm's services |
+| [GLOSSARY.md](GLOSSARY.md) | A term whose defined meaning matters to the work |
+| [README.md](README.md) (register) | Locating a rule's home |
+
+When it is unclear whether a trigger applies, the document SHALL be read. Both platform entry files SHALL name the same session-start documents and the same trigger documents; `scripts/test_governance_documents.py` checks this and the session-start size budget.
 
 ## 2. Sizing the work
 
@@ -115,7 +137,7 @@ The `engagement-handoff` skill ([skills/operations/engagement-handoff](../skills
 
 **Platform differences to expect:**
 
-- Claude reads `CLAUDE.md`, which imports the mandatory foundation documents with `@` lines. Codex reads `AGENTS.md`, which tells it to open the same documents. Both entry files SHALL name the same mandatory set; `scripts/test_governance_documents.py` checks this. Keep platform-specific notes in those two files only.
+- Claude reads `CLAUDE.md`, which imports the session-start documents with `@` lines. Codex reads `AGENTS.md`, which tells it to open the same documents. Both entry files name the same session-start and trigger documents (section 1.1). Keep platform-specific notes in those two files only.
 - Both platforms support `SKILL.md` packages. Write skills platform-neutral: no platform-specific tool names in the method; put anything platform-specific in a short "Platform notes" section.
 - Connectors differ by platform and by session. Name the connector a step needs and say what to do if it is missing.
 

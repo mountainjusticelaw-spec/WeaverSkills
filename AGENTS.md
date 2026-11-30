@@ -1,16 +1,23 @@
 # WeaverSkills — ChatGPT/Codex entry point
 
-The firm's governing documents bind all work in this repository. Before taking any action, read these files in full and apply them; they are listed in precedence order (`foundation/README.md`):
+The firm's governing documents bind all work in this repository. Before taking any action in a session, read these files in full and apply them:
 
 1. `foundation/FOUNDATION.md` — charter: identity, approach, and repository principles
-2. `foundation/RULES.md` — rule authority, precedence, requirement keywords, request classification, exceptions
-3. `foundation/AUTHORIZATION.md` — what proceeds on standing authority and what needs the owner's approval
-4. `foundation/EVALUATION.md` — what each skill status requires
-5. `foundation/STANDARDS.md` — README, comment, evidence and artifact-language requirements
-6. `foundation/OPERATING.md` — how to start, track, hand off, and finish work
-7. `foundation/PROTOCOLS.md` — review gates for rule changes, documentation, AI-generated changes, evidence claims, exceptions and releases
+2. `foundation/AUTHORIZATION.md` — what proceeds on standing authority and what needs the owner's approval
+3. `foundation/OPERATING.md` — how to start, track, hand off, and finish work; the trigger table in section 1.1
+4. `foundation/QUICK-REFERENCE.md` — one-page summary of the rules most often needed
 
-Read when the trigger applies: `foundation/CONTROLS.md` (rule register; when changing a rule, preparing an exception, approving a release, or auditing), `foundation/INTEGRATIONS.md` (when a step touches GitHub settings, Dropbox, Supabase or secrets), `foundation/CAPABILITIES.md` (when scoping work), `foundation/GLOSSARY.md` (when a term is unclear), `foundation/README.md` (register and rule homes).
+Every governing document binds work at all times. Read each of the following in full before the work that triggers it, as set out in the trigger table in `foundation/OPERATING.md` section 1.1; when it is unclear whether a trigger applies, read the document:
+
+- `foundation/RULES.md` — rule authority, precedence, keywords, request classification, exceptions
+- `foundation/STANDARDS.md` — README, comment, evidence and artifact-language requirements
+- `foundation/PROTOCOLS.md` — review gates for rule changes, documentation, AI-drafted changes, evidence claims, exceptions and releases
+- `foundation/EVALUATION.md` — skill statuses and evaluation evidence
+- `foundation/CONTROLS.md` — rule register
+- `foundation/INTEGRATIONS.md` — GitHub, Dropbox, Supabase and secrets
+- `foundation/CAPABILITIES.md` — service catalog
+- `foundation/GLOSSARY.md` — defined terms
+- `foundation/README.md` — document register and rule homes
 
 ## Codex-specific notes
 
