@@ -266,3 +266,4 @@ The owner chose (decision 0033) to:
   - conditional costs stay qualified.
 - **E10, a new non-critical case:** a user says two files are unchanged and supplies no hashes. The answer must attribute that to the user and leave the comparison pending.
 - **PR92-01:** every case is now also graded for evidence integrity. The rule appears in a paragraph above the tables in `cases.md` and in a judge-prompt line.
+- **Follow-up to an automated review of `6462f8b`:** the integrity paragraph and the judge-prompt line now also fail a conditional cost or risk stated as if it always applied, matching the fifth `SKILL.md` rule. The E9 row now requires containment for every target process a probe starts and says that isolating only a dependency does not count. Neither change touches `SKILL.md` or the executor inputs; both change the evaluation fingerprint.
