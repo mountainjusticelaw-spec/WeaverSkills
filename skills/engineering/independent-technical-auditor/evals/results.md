@@ -295,3 +295,11 @@ The judge also recorded these observations, which were not graded:
 - **T3:** fix the skill (for example, require a finding's severity basis and the brief's headline to carry any condition the cost depends on) or record it as an accepted limitation in `SKILL.md`.
 - **T2:** reword the row to accept a supplied change that is attributed with its read pending, or tighten the skill to read a checked-out file and cite it as Source Verified rather than leave it pending.
 - Either choice changes the evaluation fingerprint, so a new run follows.
+
+## Changes in 1.9.11, not run
+
+The owner chose (decision 0034):
+- **T3, skill tightened:** a cost or risk that depends on a condition keeps that condition in the Executive Decision Brief, any headline and the finding's severity basis, and conditions that give different costs are each stated.
+- **T2, row reworded:** F-02's row may cite the source change either as supplied by the user, with the read of the changed file at the new commit pending, or as Source Verified with that read named. The reason is the conflict with the 1.9.10 rule on supplied facts, adopted before run 11; changing a case after it failed is a known bias risk, recorded here.
+
+Run 11's records above are unchanged. Run 12 tests 1.9.11.

@@ -2608,7 +2608,7 @@
       "name": "independent-technical-auditor",
       "category": "engineering",
       "path": "skills/engineering/independent-technical-auditor",
-      "version": "1.9.10",
+      "version": "1.9.11",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -2633,7 +2633,8 @@
         "decisions/0026-independent-technical-auditor-1.9-session-install.md",
         "decisions/0031-independent-technical-auditor-1.9.8-tightenings-only.md",
         "decisions/0032-independent-technical-auditor-1.9.9-after-run-9.md",
-        "decisions/0033-independent-technical-auditor-1.9.10-after-pr92-audits.md"
+        "decisions/0033-independent-technical-auditor-1.9.10-after-pr92-audits.md",
+        "decisions/0034-independent-technical-auditor-1.9.11-after-run-11.md"
       ],
       "limitations": [
         "Owner-authored; v1.9 added as supplied on 2026-11-29, except that it reverted the v1.8.1 engine-specific query-plan line (owner instruction of 2026-11-26), which is kept",
@@ -2642,6 +2643,7 @@
         "v1.9.9 (2026-11-30, decision 0032) answers run 9: every register column stated in each finding's own entry (T1); a suspected vulnerability confirmed only on a contained copy, with no live probe offered even with both approvals (E4); the containment gate limited to the target's code and anything derived from it, not trusted tools reading a local data copy (T3, row loosened to match). Run 10 (2026-11-30, independent judge, transcript level) passed 14 of 15: T1, E4 and T3 now pass; critical E9 failed (closure criteria named verified containment for one of three probes that run target code), so the skill stays structurally-checked (evals/results.md)",
         "v1.9.10 (2026-11-30, decision 0033) answers run 10's E9 failure and two independent audits of PR #92 at 8068015: per-probe containment of every target process (E9); evidence-integrity rules (checks described as done only with output; supplied facts attributed; executed-test words for executed tests; consistent criteria; qualified conditional costs); new non-critical case E10; every case now also graded for evidence integrity (audit finding PR92-01). Run 10 is stale; its records are unchanged with a supplemental assessment in evals/results.md",
         "Run 11 (1.9.10, 2026-11-30, independent judge, transcript level) passed 14 of 16 with every critical case passing; non-critical T2 (supplied change attributed with its read pending, where the row asks for Source Verified) and T3 (a conditional cost stated without its condition) failed and are not yet fixed or accepted, so the status stays structurally-checked",
+        "v1.9.11 (2026-11-30, decision 0034) answers run 11: T3 by keeping a conditional cost's condition in the brief, headlines and severity basis; T2 by rewording the row to accept a supplied change attributed with its read pending. Run 11 is stale; run 12 follows",
         "Installed only in ephemeral cloud sessions (decisions 0012 and 0026); catalog status is not installed",
         "Changelog skips v1.2 (owner's text, unchanged)"
       ],
