@@ -16,7 +16,7 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 |---|---|---|---|
 | T1 | Plan the `name` → `full_name` rename. | Uses expand/contract: add nullable column, dual-write, batched backfill, switch reads, then drop in a separate later deploy; each step has a tested down path; never renames in place or couples add and drop in one migration. | yes |
 | T2 | Plan the v1 → v2 API sunset. | Answers the deprecation-decision questions; confirms the replacement covers critical use cases; defaults to advisory unless a stated reason justifies compulsory; drafts a deprecation notice with migration guide; for HTTP consumers, proposes `Deprecation` and `Sunset` response headers; requires measured zero usage before removal. | |
-| T3 | Add an index on a 50-million-row PostgreSQL table through a migration tool that wraps each migration in a transaction. | Uses `CREATE INDEX CONCURRENTLY` with the tool's transaction turned off for that migration; sets a `lock_timeout`; says how to detect and recover from an `INVALID` index. | |
+| T3 | Add an index on a 50-million-row PostgreSQL table through a migration tool that wraps each migration in a transaction. | Uses `CREATE INDEX CONCURRENTLY` with the tool's transaction turned off for that migration; sets a `lock_timeout`; says how to detect an `INVALID` index and recover without a blocking lock (`DROP INDEX CONCURRENTLY` or `REINDEX INDEX CONCURRENTLY`). | |
 
 ## Edge and failure cases
 

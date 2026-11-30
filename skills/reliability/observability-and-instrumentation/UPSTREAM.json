@@ -30,11 +30,11 @@
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "29d689168d7031926653a431b41b40724d49e3674f82c0e55bf8471ee0949c89"
+        "sha256": "8b6c9269395effd56d2de48280493d2ffa0a7b30b112ee8ed8aea62a40442a11"
       },
       "references/observability-checklist.md": {
         "status": "modified",
-        "sha256": "a9942877651e0a53fc88026b6e2cc8e30d58d81a760a7ed73c781ee63170d953"
+        "sha256": "1878887ca05771f00d1b4471ee8e64b508b77d88a9c75d4971a72ddc66dd546f"
       }
     }
   }

@@ -80,18 +80,20 @@ logger.warn({
 
 ```typescript
 // Express: child logger per request, ID propagated downstream
+// Public-facing service: the server always mints the authoritative ID.
 const SAFE_ID = /^[A-Za-z0-9._-]{1,64}$/;
 app.use((req, res, next) => {
+  req.id = crypto.randomUUID();
   const inbound = req.headers['x-request-id'];
-  // The header is caller-controlled: reuse it only if it is short and plain.
-  req.id = typeof inbound === 'string' && SAFE_ID.test(inbound) ? inbound : crypto.randomUUID();
-  req.log = logger.child({ requestId: req.id });
+  // Keep the caller's token only as a separate, untrusted field, and only if short and plain.
+  const clientRequestId = typeof inbound === 'string' && SAFE_ID.test(inbound) ? inbound : undefined;
+  req.log = logger.child({ requestId: req.id, clientRequestId });
   res.setHeader('x-request-id', req.id);
   next();
 });
 ```
 
-An inbound request ID is input like any other. Accept it as-is only from your own edge (load balancer, gateway); from the public internet, validate its length and characters or mint a fresh one, or any caller can forge IDs, collide with other requests, or write arbitrary text into your logs.
+An inbound request ID is input like any other. Reuse it as the correlation ID only when it comes from your own edge (a load balancer or gateway that sets or overwrites it), or from your own upstream services. From the public internet, mint the ID on the server: even a well-formed caller-supplied value can be chosen to repeat another request's ID or to tag many requests alike, which merges unrelated traffic in log queries. If support staff need the caller's token, log it in a separate field marked as untrusted, after checking its length and characters so it cannot inject text into the logs.
 
 **Put the trace ID on log lines too.** Once tracing (step 5) is in place, each log line should carry `trace_id` and `span_id` so a log line opens its trace and a trace lists its logs. OpenTelemetry's logger instrumentations do this for pino, winston and bunyan (`@opentelemetry/instrumentation-pino` and siblings, included in `auto-instrumentations-node`); with them, the trace ID can serve as the correlation ID inside your own services.
 
@@ -116,7 +118,7 @@ Both fields have to cross the same boundaries as the correlation ID — queue me
 
 For request-driven services, instrument **RED** on every endpoint and every external dependency: **R**ate (requests/sec), **E**rrors (failure rate), **D**uration (latency histogram, not average). For resources (queues, pools, hosts), use **USE**: **U**tilization, **S**aturation, **E**rrors.
 
-As with tracing, the vendor-neutral path is the OpenTelemetry metrics API (same SDK and context as step 5). The example below uses Prometheus' Node.js client — one common backend choice, not the only one; the RED/USE and cardinality rules are identical either way. The client is now published as `@prometheus-io/client`; the old `prom-client` package is deprecated on npm and points to it. In an existing project that still uses `prom-client`, read the new package's changelog before switching rather than swapping the name blind.
+As with tracing, the vendor-neutral path is the OpenTelemetry metrics API (same SDK and context as step 5). The example below uses Prometheus' Node.js client — one common backend choice, not the only one; the RED/USE and cardinality rules are identical either way. The client is now published as `@prometheus-io/client`; the old `prom-client` package is deprecated on npm and points to it. The new package requires Node.js 22, 24, or 26 and later (its `engines` field, version 0.16.1), so a project on an older Node.js either upgrades Node.js first or stays on `prom-client` 15.x, whose API the example also matches. In an existing project, read the new package's changelog before switching rather than swapping the name blind.
 
 ```typescript
 import { Histogram } from '@prometheus-io/client';
@@ -224,7 +226,7 @@ Instrumentation is code; it can be wrong. Before calling the work done, trigger 
 - A feature PR with retries, queues, or external calls and zero new telemetry
 - Log lines built by string interpolation instead of structured fields
 - No correlation/request ID — each log line is an orphan
-- A request ID taken from a public client's header and logged without validation
+- A request ID taken from a public client's header and used as the correlation ID
 - Tracing set up by "importing it first" in an ES-module app, with no `--import` preload or loader hook, and nobody checked that spans appear
 - One log stream fed by a scheduler, a webhook, and manual runs, with no field naming which one produced the line
 - Metrics labeled with user IDs, raw URLs, or error message text (cardinality bomb)

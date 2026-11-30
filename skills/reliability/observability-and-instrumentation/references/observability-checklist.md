@@ -24,7 +24,7 @@ Telemetry without a question is noise. Before instrumenting anything:
 ## Structured Logging
 
 - [ ] Logs are structured (JSON) with stable event names — not free-form strings
-- [ ] Every log line carries a correlation/request ID, generated or accepted at the system boundary; an ID from a public client is validated (length, characters) or replaced
+- [ ] Every log line carries a correlation/request ID, generated at the system boundary, or accepted only from your own edge or upstream services; a public client's token, if kept, goes in a separate untrusted field after a length and character check
 - [ ] With tracing on, log lines also carry `trace_id` and `span_id`
 - [ ] Correlation ID is propagated on every outbound call and async boundary (HTTP headers, queue metadata)
 - [ ] Any log stream written by more than one entry point (scheduler, replay endpoint, manual run) carries an entry-point field, set where the run starts and propagated alongside the correlation ID
