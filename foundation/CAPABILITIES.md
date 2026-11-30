@@ -1,6 +1,17 @@
-# Purpose and Capability Map
+# Service Catalog and Capability Map
 
-Version 1.1.0. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
+| Document control | |
+|---|---|
+| Document ID | WS-REF-001 |
+| Document type | Reference |
+| Version | 2.0.0 |
+| Classification | Internal |
+| Policy owner | Owner |
+| Approver | Owner |
+| Next scheduled review | 2027-11-26 |
+| Adoption status | As recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md); format per [decision 0030](../decisions/0030-enterprise-governance-format.md) |
+
+This reference describes services; it creates no requirements. Requirements are in the documents listed in the [register](README.md).
 
 ## Purpose
 
@@ -44,7 +55,7 @@ This map names skills, not their status. Each skill's status is in [`catalog.jso
 | Security and privacy | Identity, access control, privacy, secrets handling | Threat notes, access reviews, audit reports | `security-and-hardening`, `security-audit` (source-only; sandboxed execution unavailable) | Auth verification proposal (B-024) |
 | Cloud and reliability | Infrastructure, deployment, monitoring | Deployment plans, runbooks, postmortems | `observability-and-instrumentation`, `incident-response` | IaC safety and disaster recovery proposals (B-025, B-026) |
 | AI applications | Retrieval, agents, orchestration, evaluation | Agent designs, MCP servers, eval suites | `mcp-builder`, `promptfoo-evals`, `skill-creation-improvement` | RAG proposal (B-027) |
-| Testing and review | Technical review, test strategy | Review findings classified per FOUNDATION | `two-axis-code-review`, `testing-strategy` | Sub-agent review is not independent verification |
+| Testing and review | Technical review, test strategy | Review findings classified per FOUNDATION.md "Assessment of Existing Work" | `two-axis-code-review`, `testing-strategy` | Sub-agent review is not independent verification |
 | Documentation and support | Docs, training, maintenance | Guides, runbooks, training material | none yet | Candidate research |
 | Engagement continuity | Handoffs, resumption, cross-platform work | Handoff records, status updates | `engagement-handoff` | none recorded |
 | Institutional knowledge | Capture and reuse lessons, decisions, outcomes | Lesson records, decision records | `institutional-learning` | none recorded |

@@ -1,13 +1,16 @@
 # WeaverSkills — ChatGPT/Codex entry point
 
-The firm's common foundation governs all work in this repository. Before doing anything else, read these files in full and follow them:
+The firm's governing documents bind all work in this repository. Before taking any action, read these files in full and apply them; they are listed in precedence order (`foundation/README.md`):
 
-1. `foundation/FOUNDATION.md` — identity, approach, and repository rules
-2. `foundation/AUTHORIZATION.md` — what proceeds automatically and what needs the owner's approval
-3. `foundation/EVALUATION.md` — what each skill status requires
-4. `foundation/OPERATING.md` — how to start, track, hand off, and finish work
+1. `foundation/FOUNDATION.md` — charter: identity, approach, and repository principles
+2. `foundation/RULES.md` — rule authority, precedence, requirement keywords, request classification, exceptions
+3. `foundation/AUTHORIZATION.md` — what proceeds on standing authority and what needs the owner's approval
+4. `foundation/EVALUATION.md` — what each skill status requires
+5. `foundation/STANDARDS.md` — README, comment, evidence and artifact-language requirements
+6. `foundation/OPERATING.md` — how to start, track, hand off, and finish work
+7. `foundation/PROTOCOLS.md` — review gates for rule changes, documentation, AI-generated changes, evidence claims, exceptions and releases
 
-Reference when relevant: `foundation/CAPABILITIES.md` (capability map), `foundation/INTEGRATIONS.md` (Dropbox, Supabase, GitHub requirements), `foundation/GLOSSARY.md` (terms), `foundation/README.md` (index and where each rule lives).
+Read when the trigger applies: `foundation/CONTROLS.md` (rule register; when changing a rule, preparing an exception, approving a release, or auditing), `foundation/INTEGRATIONS.md` (when a step touches GitHub settings, Dropbox, Supabase or secrets), `foundation/CAPABILITIES.md` (when scoping work), `foundation/GLOSSARY.md` (when a term is unclear), `foundation/README.md` (register and rule homes).
 
 ## Codex-specific notes
 

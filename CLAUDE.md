@@ -1,13 +1,16 @@
 # WeaverSkills — Claude entry point
 
-The firm's common foundation governs all work in this repository. Read it first:
+The firm's governing documents bind all work in this repository. The following documents are loaded at session start and SHALL be applied before any action is taken; they are listed in precedence order ([foundation/README.md](foundation/README.md)):
 
 @foundation/FOUNDATION.md
+@foundation/RULES.md
 @foundation/AUTHORIZATION.md
 @foundation/EVALUATION.md
+@foundation/STANDARDS.md
 @foundation/OPERATING.md
+@foundation/PROTOCOLS.md
 
-Reference when relevant: `foundation/CAPABILITIES.md` (capability map), `foundation/INTEGRATIONS.md` (Dropbox, Supabase, GitHub requirements), `foundation/GLOSSARY.md` (terms), `foundation/README.md` (index and where each rule lives).
+Read when the trigger applies: `foundation/CONTROLS.md` (rule register; when changing a rule, preparing an exception, approving a release, or auditing), `foundation/INTEGRATIONS.md` (when a step touches GitHub settings, Dropbox, Supabase or secrets), `foundation/CAPABILITIES.md` (when scoping work), `foundation/GLOSSARY.md` (when a term is unclear), `foundation/README.md` (register and rule homes).
 
 ## Claude-specific notes
 

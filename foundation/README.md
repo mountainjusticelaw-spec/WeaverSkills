@@ -1,34 +1,57 @@
-# Foundation
+# Governing Document Register
 
-Version 1.1.0. Index of the firm's governing documents. Everything here applies to every engagement and both platforms (Claude and ChatGPT/Codex).
+| Document control | |
+|---|---|
+| Document ID | WS-REF-003 |
+| Document type | Reference |
+| Version | 2.0.0 |
+| Classification | Internal |
+| Policy owner | Owner |
+| Approver | Owner |
+| Review cycle | With each change to a governing document |
+| Next scheduled review | 2027-11-26 |
+| Adoption status | Index of documents whose adoption status is stated in each; format per [decision 0030](../decisions/0030-enterprise-governance-format.md) |
 
-**How the rules are built:** one baseline applies to every agent and skill, modeled on common industry practice. Extra controls attach only to the individual skills whose function needs them, through risk classes in [AUTHORIZATION.md](AUTHORIZATION.md); the firm as a whole does not carry the controls of its riskiest skill.
+This register lists the firm's governing documents, their precedence, and the home of each rule. Everything here applies to every engagement and both platforms (Claude and ChatGPT/Codex).
 
-## Read in this order
+**How the rules are built:** one baseline applies to every agent and skill. Additional controls attach only to the individual skills whose function needs them, through risk classes in [AUTHORIZATION.md](AUTHORIZATION.md); the firm as a whole does not carry the controls of its riskiest skill.
 
-| Document | Governs | Read |
-|---|---|---|
-| [FOUNDATION.md](FOUNDATION.md) | What the firm is, how it judges, and its principles for research, review, engineering, collaboration, skills and records | Every session |
-| [AUTHORIZATION.md](AUTHORIZATION.md) | What proceeds on standing authority (Tier 1) and what needs the owner's explicit approval (Tier 2) | Every session |
-| [EVALUATION.md](EVALUATION.md) | Skill statuses and the evidence each one requires | Every session |
-| [OPERATING.md](OPERATING.md) | Day-to-day method: starting, sizing, tasks, branches, handoffs, evidence labels, reporting | Every session |
-| [CAPABILITIES.md](CAPABILITIES.md) | What the firm offers and which skills support it | When scoping work |
-| [INTEGRATIONS.md](INTEGRATIONS.md) | Rules for GitHub, Dropbox, Supabase and credentials | When a step touches one of them |
-| [GLOSSARY.md](GLOSSARY.md) | Terms and how the evidence-label sets correspond | When a term is unclear |
-| [CHANGELOG.md](CHANGELOG.md) | Version history of these files | When tracing a change |
+## 1. Register
 
-Platform entry points: [CLAUDE.md](../CLAUDE.md) (imports the first four documents) and [AGENTS.md](../AGENTS.md) (tells Codex to read them).
+Precedence runs from tier 1 down; a lower tier implements a higher one and does not weaken it ([RULES.md](RULES.md) sections 4 and 6). Law and owner decisions rank above every document.
 
-## Where each rule lives
+| Tier | ID | Document | Type | Governs | Load |
+|---|---|---|---|---|---|
+| 1 | WS-CHR-001 | [FOUNDATION.md](FOUNDATION.md) | Charter | What the firm is; principles for research, review, engineering, collaboration, skills and records | Every session |
+| 2 | WS-GOV-001 | [RULES.md](RULES.md) | Framework | Rule authority, precedence, keywords, request classification, rule records, adoption, exceptions | Every session |
+| 3 | WS-POL-001 | [AUTHORIZATION.md](AUTHORIZATION.md) | Policy | Tier 1 and Tier 2 authority; information classes; skill risk classes | Every session |
+| 4 | WS-STD-001 | [EVALUATION.md](EVALUATION.md) | Standard | Skill statuses and the evidence each requires | Every session |
+| 4 | WS-STD-003 | [STANDARDS.md](STANDARDS.md) | Standard | READMEs, comments, evidence, language of repository artifacts | Every session |
+| 4 | WS-STD-002 | [INTEGRATIONS.md](INTEGRATIONS.md) | Standard | GitHub, Dropbox, Supabase and credentials | When a step touches one of them |
+| 5 | WS-PRC-001 | [OPERATING.md](OPERATING.md) | Procedure | Session start, sizing, tasks, branches, handoffs, evidence labels, reporting | Every session |
+| 5 | WS-PRC-002 | [PROTOCOLS.md](PROTOCOLS.md) | Procedure | Review gates: request-to-rule, documentation review, AI-generated change review, evidence claims, exceptions, release disposition | Every session |
+| 6 | WS-CAT-001 | [CONTROLS.md](CONTROLS.md) | Rule register | Every firm-wide control: home, operator, trigger, evidence, enforcement | When changing a rule, preparing an exception, approving a release, or auditing |
+| 7 | WS-REF-001 | [CAPABILITIES.md](CAPABILITIES.md) | Reference | What the firm offers and which skills support it | When scoping work |
+| 7 | WS-REF-002 | [GLOSSARY.md](GLOSSARY.md) | Reference | Terms and how the evidence-label sets correspond | When a term is unclear |
+| 7 | WS-REF-003 | README.md (this register) | Reference | Document index and rule homes | When locating a rule |
+| 7 | WS-REF-004 | [CHANGELOG.md](CHANGELOG.md) | Reference | Version history of these documents | When tracing a change |
 
-Each rule has one home. Other files link to it rather than restate it. When a summary elsewhere disagrees with the home, the home governs and the summary is corrected.
+Platform entry points: [CLAUDE.md](../CLAUDE.md) imports every document marked "Every session"; [AGENTS.md](../AGENTS.md) directs Codex to read the same set. `scripts/test_governance_documents.py` checks that the two sets match.
+
+## 2. Where each rule lives
+
+Each rule has one home. Other files link to it rather than restate it. When a restatement elsewhere disagrees with the home, the home governs and the restatement is corrected ([RULES.md](RULES.md) section 6).
 
 | Rule | Home |
 |---|---|
+| Which documents bind work; precedence; keywords; request classification; rule records; adoption; exceptions | RULES.md |
 | What needs owner approval; unlisted actions | AUTHORIZATION.md |
-| Risk classes and the extra controls each skill carries | AUTHORIZATION.md "Risk classes"; checked by `scripts/validate.py` |
+| Risk classes and the additional controls each skill carries | AUTHORIZATION.md "Risk classes"; checked by `scripts/validate.py` |
 | Information classes and where each may be stored | AUTHORIZATION.md "Information classes" |
 | Skill statuses, evaluation bar, re-evaluation | EVALUATION.md |
+| README, comment, evidence and artifact-language requirements | STANDARDS.md |
+| Review gates for rule changes, documentation, AI-generated changes, evidence claims, exceptions and releases | PROTOCOLS.md |
+| Control inventory and rule records | CONTROLS.md |
 | Evidence labels for notes and reports | OPERATING.md section 9 (crosswalk in GLOSSARY.md) |
 | Finding classes for reviews of existing work | FOUNDATION.md "Assessment of Existing Work" |
 | Handoff contents | FOUNDATION.md "Handoff Contract"; procedure in OPERATING.md section 6 |
@@ -44,14 +67,14 @@ Each rule has one home. Other files link to it rather than restate it. When a su
 | Engagement records | [engagements/README.md](../engagements/README.md) and OPERATING.md section 3 |
 | Lessons and their status | [knowledge/README.md](../knowledge/README.md) |
 
-## Current state is not kept here
+## 3. Current state is not kept here
 
-These documents hold rules, not status. Current state lives in [STATUS.md](../STATUS.md), [BACKLOG.md](../BACKLOG.md), [catalog.json](../catalog.json) and the decision records. A count or status written into a rule document goes stale; link to the record instead.
+These documents hold requirements, not status. Current state lives in [STATUS.md](../STATUS.md), [BACKLOG.md](../BACKLOG.md), [catalog.json](../catalog.json) and the decision records ([RULES.md](RULES.md) section 9.3).
 
-## Changing a foundation document
+## 4. Changing a governing document
 
-Change it on a branch through a pull request; merging is Tier 2. Record the version change in the [changelog](CHANGELOG.md), and write a decision record when OPERATING.md section 2 calls for one. Which items in these documents the owner has adopted, as opposed to agent-written conventions incorporated by merge, is recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md) and later decisions.
+Changes follow [RULES.md](RULES.md) section 11 and [PROTOCOLS.md](PROTOCOLS.md) P-01 and P-03: a working branch and pull request; merging is Tier 2. Which items the owner has adopted, as opposed to agent-written conventions incorporated by merge, is recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md) and later decisions.
 
-## Review
+## 5. Review
 
-The owner reviews these documents once a year, or sooner when a decision changes a rule. Before each review the agent prepares a one-page summary of changes since the last one from the [changelog](CHANGELOG.md). Next review due: 2027-11-26.
+The owner reviews these documents at least annually, or sooner when a decision changes a rule ([RULES.md](RULES.md) section 13). Next review due: 2027-11-26.
