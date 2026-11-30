@@ -121,10 +121,10 @@ A protocol is complete only when its exit criteria are met. A step that cannot b
 2. For a skill: confirm the controls required by its risk class ([AUTHORIZATION.md](AUTHORIZATION.md) section 5) are present, and that `scripts/validate.py` passes at that commit. For any other change (an application, infrastructure or configuration change): record the tests and checks run at that commit and their results ([STANDARDS.md](STANDARDS.md) section 5).
 3. For a skill: collect the evaluation evidence its status and risk class require ([EVALUATION.md](EVALUATION.md)), including any `supervised_install` approval. For any other change: record how the change is reversed and the risks known to remain. Steps that apply only to skills do not hold the protocol open for other changes.
 4. Record the state of repository governance that bears on the decision: whether CI passed at the commit, and whether merge enforcement is active on `main` ([INTEGRATIONS.md](INTEGRATIONS.md) "GitHub").
-5. List each open evidence gap and its risk to the consuming project.
+5. List each open evidence gap and its risk to the consuming project or production system.
 6. Present the package (steps 1 to 5), the action, its effect and how to reverse it ([AUTHORIZATION.md](AUTHORIZATION.md) section 2).
 7. The owner issues one disposition:
-   - **APPROVED:** all controls required for the risk class are met; the action may proceed as stated.
+   - **APPROVED:** for a skill, all controls required for its risk class are met; for any other change, the recorded tests and checks passed and the owner accepts the reversal path and remaining risks. The action may proceed as stated.
    - **CONDITIONAL:** the action may proceed only under the stated conditions (for example supervised use) until the stated expiry.
    - **BLOCKED:** a required control is missing or a gap is unacceptable; the action does not proceed.
 8. Record the disposition in a decision record, with the conditions and expiry, and update `catalog.json` (`installed_in`, `supervised_install`) or the release record as applicable.

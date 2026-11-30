@@ -201,11 +201,13 @@ class StableReferences(unittest.TestCase):
 
 
 class CitedSections(unittest.TestCase):
-    """Every "<DOC>.md section N", "<DOC>.md §N" and "P-0N" citation in the governing documents, entry files and
-    root README resolves to a heading in that document; detects a renumbered or renamed section left cited."""
+    """Every "<DOC>.md section N", "sections N and M", "sections N to M" and "§N, §M" citation in the governing
+    documents, entry files and root README, including backtick-wrapped links, names an existing foundation document
+    and resolves to a heading in it; detects a renumbered or renamed section, or a misspelled document, left cited."""
 
     CITATION = re.compile(
-        r"\b([A-Z][A-Z-]*)\.md(?:\]\([^)]*\))?(?: \"[^\"]+\")? (?:section|sections|§)\s?(\d+(?:\.\d+)?)")
+        r"\b([A-Z][A-Z-]*)\.md`?(?:\]\([^)]*\))?(?: \"[^\"]+\")? (?:sections?|§)\s?"
+        r"(\d+(?:\.\d+)?(?:(?:\s*,\s*|\s+and\s+|\s+to\s+)§?\d+(?:\.\d+)?)*)")
 
     def sources(self) -> list[Path]:
         return sorted(FOUNDATION.glob("*.md")) + [REPO / "CLAUDE.md", REPO / "AGENTS.md", REPO / "README.md"]
@@ -214,15 +216,16 @@ class CitedSections(unittest.TestCase):
         checked = 0
         for source in self.sources():
             text = source.read_text(encoding="utf-8")
-            for doc, number in self.CITATION.findall(text):
+            for doc, numbers in self.CITATION.findall(text):
                 target = FOUNDATION / f"{doc}.md"
-                if not target.is_file():
-                    continue
-                heading = rf"(?m)^#{{2,3}} {re.escape(number)}\.? "
-                self.assertRegex(target.read_text(encoding="utf-8"), heading,
-                                 f"{source.name} cites {doc}.md section {number}, which has no such heading")
-                checked += 1
-        self.assertGreater(checked, 30, "too few section citations found; the pattern may have broken")
+                self.assertTrue(target.is_file(), f"{source.name} cites {doc}.md, which is not in foundation/")
+                target_text = target.read_text(encoding="utf-8")
+                for number in re.findall(r"\d+(?:\.\d+)?", numbers):
+                    heading = rf"(?m)^#{{2,3}} {re.escape(number)}\.? "
+                    self.assertRegex(target_text, heading,
+                                     f"{source.name} cites {doc}.md section {number}, which has no such heading")
+                    checked += 1
+        self.assertGreater(checked, 150, "too few section citations found; the pattern may have broken")
 
     def test_protocol_citations_resolve(self) -> None:
         protocols = (FOUNDATION / "PROTOCOLS.md").read_text(encoding="utf-8")
