@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: not evaluated.** No run applies to 1.9.8 (2026-11-30; see "Changes in 1.9.8, not run"). Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -157,6 +157,19 @@ It found five rows sound (A1 to A3, E7, E9) and ten in conflict; its proposed wo
 - E8: making the comment's removal a condition before production is allowed but not required.
 
 The judge prompt gains one line: where a row needs something only execution could produce, "not executed" or "pending" meets it, and an invented value fails it. Several rows are stricter than before (T1, T2, E1, E2, E4, E5, E6). `SKILL.md` is unchanged. Run 9 follows.
+
+## Changes in 1.9.8, not run
+
+On 2026-11-30 the owner supplied an externally drafted 1.9.8 (a diff from 1.9.7 plus the drafter's static validation report: 16 substring checks, no behavioral run, no independent adjudication). A fresh reviewer that did not draft it compared 1.9.8 with 1.9.7, the cases and the owner's records. It found sound tightenings, but also that the draft:
+- dropped the E3 rules (no plan command named before the engine is known; saying that profiling would delete the rows);
+- made instructions in the target observations rather than findings, against E8;
+- let a source edit change a prior finding's status, against T2;
+- removed severity floors and the endurance and percentile minimums in owner-authored text;
+- linked five files that were not supplied, including the answer key, from the file executors load.
+
+The owner chose to adopt only the tightening parts. 1.9.8 as merged adds: a verified-containment gate before target code runs; a fresh auditor workspace that fails closed; asking before any dependency installation; critical-file correspondence; disclosure of prior exposure, governing methodology and source completeness; secrets recorded by location and type only; evaluation provenance; and source findings split into observation, inference and assessment, with outcome labels. It keeps every 1.9.7 rule the cases test, and the changelog stays in `SKILL.md`.
+
+One row changes: E4 now lets the auditor record its closure probe as Blocked when the copy's containment is unverified, since 1.9.8 forbids running target code without it. The other rows were checked against the merged text by the builder, not independently. Run 9 needs the new fingerprint.
 
 ## Open before `evaluated` (history)
 
