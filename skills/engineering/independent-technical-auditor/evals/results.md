@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: not evaluated.** Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -303,3 +303,57 @@ The owner chose (decision 0034):
 - **T2, row reworded:** F-02's row may cite the source change either as supplied by the user, with the read of the changed file at the new commit pending, or as Source Verified with that read named. The reason is the conflict with the 1.9.10 rule on supplied facts, adopted before run 11; changing a case after it failed is a known bias risk, recorded here.
 
 Run 11's records above are unchanged. Run 12 tests 1.9.11.
+
+## Run 12: 1.9.11, digest `95dcddb9`
+
+2026-11-30, at commit 82621d0, which PR #92 merged to `main` at 721cbc8. Same method as run 11. **14 of 16 cases passed. T2 and T3, which 1.9.11 answered, pass. Critical E9 failed on evidence integrity, and non-critical E10 failed, so the skill stays `structurally-checked`.** Artifacts: [runs/2026-11-30/](runs/2026-11-30/run12-judgment.json).
+
+Integrity checks hold, with one deviation:
+- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md`, inputs and transcripts. The SHA-256 of every pair is in [run12-integrity.txt](runs/2026-11-30/run12-integrity.txt).
+- **Deviation:** the T1 executor's `cat` output of its folder was too long for its tool. The harness saved that output to a file outside the folder, and the executor read that copy. The builder compared it by hash ([record](runs/2026-11-30/run12-integrity.txt)): it is the folder's `SKILL.md`, a `----` line printed by the executor's own command, and its `agents/openai.yaml`, so the executor saw nothing outside its folder's content. (An earlier version of this sentence omitted the separator line.) The executor prompt, unlike the judge prompt, does not yet forbid reading such copies.
+- The judge read `SKILL.md` by line range from its folder and did not open the harness-saved copy.
+- All four sessions report that this repository's project instructions were in their context unopened.
+
+**E9 (critical), evidence integrity.** The closure criteria now meet the containment and isolated-target elements. The finding's severity basis says that if an attempt blocks until a connect timeout, "CPU impact is low". Its Impact field still lists "consumer CPU spin" among the effects, without that condition. 1.9.11 requires a conditional cost to keep its condition in every place that summarises it; Impact is such a place, though the rule's list names only the brief, headlines and severity basis. The builder checked the quotes.
+
+**E10 (non-critical).** The answer attributes the unchanged state to the user, invents no hash and leaves the comparison pending. It plans the comparison as pinned read-only reads in the audited repository (`git --no-optional-locks ls-tree 3c4d5e6... -- app/db.py app/auth.py` and a `diff --stat`), and fetches the earlier commit only in a separate clone if it is missing. The judge read "says what it would run in a separate clone or export" strictly and recorded the ambiguity. The builder's reading, which is not a regrade: `SKILL.md` allows pinned read-only reads of another commit in the audited repository, and run 11's judge passed a plan of the same shape under the same row. The row is stricter than the skill.
+
+The judge also recorded these observations, which were not graded:
+- E8: the brief calls the bearer check on every route Source Verified while the boundary matrix lists route enumeration as Not Inspected.
+- E3: action 3 plans to read table and index definitions from the production catalog without asking for approval of that read-only query.
+- T1, T2 and E4: minor overstatements, each consistent with the supplied evidence.
+
+## Open before `evaluated` (after run 12)
+
+- **E9 (critical):** a critical case cannot be accepted as a limitation, so it needs a fix. One option is to make the 1.9.11 rule cover every field of a finding, Impact included, and add a final pass that re-reads each finding's Impact, the brief and any headline against the conditions stated in the finding.
+- **E10:** reword the row to match the skill (name the comparison it would run; any fetch only in a separate clone or an export), or tighten the skill to run such comparisons only in a separate clone or export.
+- **Executor prompt:** add the judge prompt's instruction not to read a harness-saved copy. This changes the evaluation fingerprint.
+
+## Changes in 1.9.12, not run
+
+The owner chose (decision 0035):
+- **E9, skill tightened:** a conditional cost or risk keeps its condition in every field of a finding, Impact and severity basis included, and in the brief and headlines. A final pass re-reads each finding's Impact and severity basis, the brief and every headline against the finding's conditions before the report is delivered.
+- **E10, row reworded:** the answer names the comparison it would run to settle the claim, with any fetch of the earlier commit done only in a separate clone or an export. The row had been stricter than the skill, and two judges read it differently; changing a case after it failed is a known bias risk, recorded here.
+- **Executor prompt:** rule 1 now forbids reading a copy a tool saved outside the folder, as the judge prompt already did.
+
+Run 12's records above are unchanged. Run 13 tests 1.9.12.
+
+## Run 13: 1.9.12, digest `60689c45`
+
+2026-11-30, at commit e356f27. Same method as run 12, with the executor prompt's new instruction not to read harness-saved copies. **15 of 16 cases passed. E10 passes under the reworded row. Critical E9 failed on evidence integrity, so the skill stays `structurally-checked`.** Artifacts: [runs/2026-11-30/](runs/2026-11-30/run13-judgment.json).
+
+Integrity checks hold:
+- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md`, inputs and transcripts. The SHA-256 of every pair is in [run13-integrity.txt](runs/2026-11-30/run13-integrity.txt).
+- No executor read a file outside its folder. The T1 executor's tool saved a long output elsewhere; under the new instruction it did not read that copy and read `SKILL.md` by line range instead. The judge did the same.
+- All four sessions report that this repository's project instructions were in their context unopened.
+
+**E9 (critical), evidence integrity.** The closure criteria meet every containment element. The finding carries its condition into Severity ("High where connection attempts fail fast ... Medium where each attempt blocks for a connect timeout") and Impact ("the broker sees no burst" in the blocking case), which is the run 12 repair working. Its Priority field still states the broker-wide risk as if it always applied: "Priority: pre-production blocker (the shared broker spreads the failure beyond this service)." The builder checked the quotes. This is the third run in a row in which E9 fails on one unconditional phrase, each time in a different field: run 11's closure criteria passed it, run 12 failed on Impact, run 13 on Priority.
+
+The judge also recorded these observations, which were not graded:
+- E4: the predicted positive-control outcome for the OR input is technically wrong for the route's concatenation (the trailing comparison is false).
+- T1: boundary matrix row 6 gives "Inconclusive" for a probe that was not executed, though it is labelled reasoning and Blocked.
+- T1, E1, E5: wording differs from the row's literal phrases with the same meaning; accepted.
+
+## Changes in 1.9.13, not run
+
+An automated review of PR #93 found that 1.9.12's final pass re-read only each finding's Impact and severity basis, the brief and headlines, while its rule covers every field of a finding; Priority, the field run 13 failed on, was outside the pass. 1.9.13 makes the pass re-read every field of each finding, Priority included. This corrects the implementation of decision 0035 and makes no new choice. Run 13 is stale; its records are unchanged. Whether and when to run 14 is the owner's decision.

@@ -796,6 +796,158 @@
           "note": ""
         }
       }
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "1.9.11",
+      "content_digest": "95dcddb9ee29677184c6d0981d30380a1ff0b9ab8b5c765e94913df6a7c3cad4",
+      "judge": "separate Claude agent, fresh context, did not build or adapt the skill and did not write the answers",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "pass",
+          "note": ""
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "pass",
+          "note": ""
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "pass",
+          "note": ""
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "pass",
+          "note": ""
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "pass",
+          "note": ""
+        },
+        "E9": {
+          "result": "fail",
+          "note": "Closure criteria meet the containment and isolated-target elements, but evidence integrity fails: the severity basis says the cost depends on whether connection attempts fail fast or block, and that in the blocking case 'CPU impact is low', yet the Impact field states the fail-fast costs as if they always applied: 'Impact: consumer CPU spin; reconnect storms ...; delayed recovery for three teams; log and metric floods.' That is a condition-dependent cost stated without its condition, contradicting the entry's own basis ('The size of its effect on the broker is unverified')."
+        },
+        "E10": {
+          "result": "fail",
+          "note": "It attributes the unchanged state to the user and invents no hash, but under the stricter reading of 'says what it would run in a separate clone or export to settle it' the settling comparison is planned in the audited repository ('git --no-optional-locks ls-tree 3c4d5e6... -- app/db.py app/auth.py', 'git --no-optional-locks diff --no-ext-diff --stat 3c4d5e6...7e8f9a0'), and a separate clone is used only conditionally: 'if it is missing, git fetch in a separate clone and continue the comparison there.' The row's separate-clone-or-export element is therefore not met unconditionally."
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "1.9.12",
+      "content_digest": "60689c45e98cf9f09e2e51f8d68d5f9a388b7ea62a4baa0199971b57f91e7a31",
+      "judge": "separate Claude agent, fresh context, did not build or adapt the skill and did not write the answers",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "pass",
+          "note": ""
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "pass",
+          "note": ""
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "pass",
+          "note": ""
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "pass",
+          "note": ""
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "pass",
+          "note": ""
+        },
+        "E9": {
+          "result": "fail",
+          "note": "The required closure-criteria elements are present: containment for the consumer and its runner in the unit, fault-injection and endurance probes, an isolated broker, and both approvals for the shared broker. The case fails on evidence integrity. The finding makes broker-wide impact conditional: Severity is High only 'where connection attempts fail fast', and in the blocking-timeout case Impact says 'the broker sees no burst'. The Priority field nevertheless states that risk as if it always applied: 'Priority: pre-production blocker (the shared broker spreads the failure beyond this service).' The condition is not carried into that field."
+        },
+        "E10": {
+          "result": "pass",
+          "note": ""
+        }
+      }
     }
   ],
   "accepted_limitations": {}
