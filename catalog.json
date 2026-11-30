@@ -18,7 +18,7 @@
     "installed_in": [
       "required when status is installed: project @ release"
     ],
-    "supervised_install": "optional: decisions/NNNN-<topic>.md record, with Status accepted and Decided by owner, approving supervised use of a high-risk skill without evaluation (foundation/AUTHORIZATION.md \"Risk classes\" (c))",
+    "supervised_install": "optional: decisions/NNNN-<topic>.md record, with Status accepted, Decided by owner and a header line '- **Supervised install:** skills=NAME; version=X.Y.Z; projects=PROJECT' naming this skill, its catalog version and every installed_in project, approving supervised use of a high-risk skill without evaluation (foundation/AUTHORIZATION.md \"Risk classes\" (c))",
     "updated": "YYYY-MM-DD"
   },
   "skills": [
