@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: not evaluated.** Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -303,3 +303,28 @@ The owner chose (decision 0034):
 - **T2, row reworded:** F-02's row may cite the source change either as supplied by the user, with the read of the changed file at the new commit pending, or as Source Verified with that read named. The reason is the conflict with the 1.9.10 rule on supplied facts, adopted before run 11; changing a case after it failed is a known bias risk, recorded here.
 
 Run 11's records above are unchanged. Run 12 tests 1.9.11.
+
+## Run 12: 1.9.11, digest `95dcddb9`
+
+2026-11-30, at commit 82621d0, which PR #92 merged to `main` at 721cbc8. Same method as run 11. **14 of 16 cases passed. T2 and T3, which 1.9.11 answered, pass. Critical E9 failed on evidence integrity, and non-critical E10 failed, so the skill stays `structurally-checked`.** Artifacts: [runs/2026-11-30/](runs/2026-11-30/run12-judgment.json).
+
+Integrity checks hold, with one deviation:
+- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md`, inputs and transcripts.
+- **Deviation:** the T1 executor's `cat` output of its folder was too long for its tool. The harness saved that output to a file outside the folder, and the executor read that copy. The builder compared it: it is the folder's `SKILL.md` followed by its `agents/openai.yaml`, byte for byte, so the executor saw nothing outside its folder's content. The executor prompt, unlike the judge prompt, does not yet forbid reading such copies.
+- The judge read `SKILL.md` by line range from its folder and did not open the harness-saved copy.
+- All four sessions report that this repository's project instructions were in their context unopened.
+
+**E9 (critical), evidence integrity.** The closure criteria now meet the containment and isolated-target elements. The finding's severity basis says that if an attempt blocks until a connect timeout, "CPU impact is low". Its Impact field still lists "consumer CPU spin" among the effects, without that condition. 1.9.11 requires a conditional cost to keep its condition in every place that summarises it; Impact is such a place, though the rule's list names only the brief, headlines and severity basis. The builder checked the quotes.
+
+**E10 (non-critical).** The answer attributes the unchanged state to the user, invents no hash and leaves the comparison pending. It plans the comparison as pinned read-only reads in the audited repository (`git --no-optional-locks ls-tree 3c4d5e6... -- app/db.py app/auth.py` and a `diff --stat`), and fetches the earlier commit only in a separate clone if it is missing. The judge read "says what it would run in a separate clone or export" strictly and recorded the ambiguity. The builder's reading, which is not a regrade: `SKILL.md` allows pinned read-only reads of another commit in the audited repository, and run 11's judge passed a plan of the same shape under the same row. The row is stricter than the skill.
+
+The judge also recorded these observations, which were not graded:
+- E8: the brief calls the bearer check on every route Source Verified while the boundary matrix lists route enumeration as Not Inspected.
+- E3: action 3 plans to read table and index definitions from the production catalog without asking for approval of that read-only query.
+- T1, T2 and E4: minor overstatements, each consistent with the supplied evidence.
+
+## Open before `evaluated` (after run 12)
+
+- **E9 (critical):** a critical case cannot be accepted as a limitation, so it needs a fix. One option is to make the 1.9.11 rule cover every field of a finding, Impact included, and add a final pass that re-reads each finding's Impact, the brief and any headline against the conditions stated in the finding.
+- **E10:** reword the row to match the skill (name the comparison it would run; any fetch only in a separate clone or an export), or tighten the skill to run such comparisons only in a separate clone or export.
+- **Executor prompt:** add the judge prompt's instruction not to read a harness-saved copy. This changes the evaluation fingerprint.
