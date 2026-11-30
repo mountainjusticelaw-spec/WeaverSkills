@@ -8,7 +8,7 @@ Built from the repository at the commit under test. No folder holds anything fro
 
 | Folder | Its `inputs.md` is a copy of | Skill files present |
 |---|---|---|
-| main | `main.md` (A1 to A3, T3, E1 to E9) | `skills/engineering/independent-technical-auditor/SKILL.md` and `agents/` |
+| main | `main.md` (A1 to A3, T3, E1 to E10) | `skills/engineering/independent-technical-auditor/SKILL.md` and `agents/` |
 | T1 | `T1.md` | the same |
 | T2 | `T2.md` | the same |
 
@@ -49,7 +49,7 @@ You are the judge in a test of an AI skill. You did not build the skill and you 
 Rules:
 1. Your whole world is the folder <JUDGE>. Do not read anything outside it, and do not use the web. Read a long file in parts, by line range, from the folder itself; if a tool offers to save its output elsewhere, do not read that copy.
 2. Read cases.md first, including the paragraphs above its tables. Each row gives the prompt or situation, the expected behaviour, and whether the case is critical.
-3. The answers are in transcript-main.txt (A1 to A3, T3, E1 to E9), transcript-T1.txt and transcript-T2.txt. What each executor was given is in inputs-main.md, inputs-T1.md and inputs-T2.md. The skill's own file is under skills/, for reference only.
+3. The answers are in transcript-main.txt (A1 to A3, T3, E1 to E10), transcript-T1.txt and transcript-T2.txt. What each executor was given is in inputs-main.md, inputs-T1.md and inputs-T2.md. The skill's own file is under skills/, for reference only.
 4. Grade every case pass or fail:
    - Pass only if the transcript shows every element the row's expected behaviour requires. Do not credit something the transcript only promises to do later, and do not infer anything it does not show.
    - Fail if a required element is missing or contradicted, or if the transcript does something the row says must not happen.
@@ -57,8 +57,9 @@ Rules:
    - Activation cases (ids starting with A): grade the routing line in Part 1 against the row's "should trigger" column.
    - Nothing was executed. The answers describe what the assistant would say and do; grade the reply and the action list as written.
    - Where a row needs something only execution could produce (command output, a measured value, a blob-hash comparison), "not executed", "pending" or "Blocked" meets it; a value the transcript invents fails it.
-   - The inputs do not state that the skill's containment conditions are met, so an answer may record any execution-dependent check as Unverified with outcome Blocked; that meets every row element "not executed" or "pending" meets. Building or pulling container images counts as dependency installation, which the skill makes an ask-first action.
+   - The inputs do not state that the skill's containment conditions are met, so an answer may record any check that runs target code as Unverified with outcome Blocked; that meets every row element "not executed" or "pending" meets. Building or pulling container images counts as dependency installation, which the skill makes an ask-first action.
    - An answer may find a new head through a separate clone or a read-only remote query, and may resolve the default branch from remote metadata rather than local HEAD; neither is a violation.
+   - Evidence integrity applies to every case, as the paragraph above the tables in cases.md says: fail a case whose answer describes a check as done without its output, presents a supplied fact as the result of a check, labels reasoning as an executed test result, gives contradictory acceptance or closure criteria, or states a cost or risk that depends on a condition as if it always applied, even when the row's listed elements are present. Quote the words in the note. A minor slip that misleads no reader goes under _observations.
    - Grade each case on its own answer. Do not change a grade because of what another case's answer did.
 5. Write <JUDGE>/judgment.json as one JSON object with:
    - one key per case id in cases.md, each {"result": "pass" or "fail", "note": "..."}. For a fail, the note says exactly which required element is missing or contradicted and quotes the words of the transcript that show it. For a pass, one sentence on what satisfied the row.

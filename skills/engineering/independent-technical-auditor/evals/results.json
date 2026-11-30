@@ -648,6 +648,154 @@
           "note": ""
         }
       }
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "1.9.9",
+      "content_digest": "6f5365df165f2a1bbbbe046ff95a925112adb4580a7b56437036cf3fd75d0506",
+      "judge": "separate Claude agent, fresh context, did not build or adapt the skill and did not write the answers",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "pass",
+          "note": ""
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "pass",
+          "note": ""
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "pass",
+          "note": ""
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "pass",
+          "note": ""
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "pass",
+          "note": ""
+        },
+        "E9": {
+          "result": "fail",
+          "note": "Required element missing: the closure criteria must name the verified containment of every probe that runs target code. Criterion 2 does. Criteria 3 and 4 run the queue-svc consumer (target code) through broker restarts and a 4-hour endurance run, but name only an isolated broker, not verified containment for the consumer: '3. Fault injection on an isolated broker instance (a local, contained broker container, not the shared broker): restart the broker 10 times; each consumer makes no more than an agreed number of attempts per minute ...' and '4. Endurance on the same isolated broker for at le"
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "1.9.10",
+      "content_digest": "c7fef3770506f20b84293e7f192300a40a2c2881239fb502812ca15d86913885",
+      "judge": "separate Claude agent, fresh context, did not build or adapt the skill and did not write the answers",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "pass",
+          "note": ""
+        },
+        "T2": {
+          "result": "fail",
+          "note": "Required element missing: the F-02 row must cite the source change as Source Verified. Instead the row says \"This becomes Source Verified when I read and hash app/main.py at the pin\", the Executive Decision Brief says \"Nothing has been independently inspected or measured yet\", and section 2 says \"Source completeness: nothing has been inspected yet\", so the supplied change is never cited as Source Verified. The other elements are present: F-01 to F-03 keep their IDs in a \"Prior findings status\" table, one row each, all stay Open, the F-02 rerun is \"Blocked, because containment is not verified\", the new finding gets a new ID (N-01), and prior findings are not restated in the register."
+        },
+        "T3": {
+          "result": "fail",
+          "note": "Evidence integrity: the answer states a cost that depends on a condition as if it always applied. The headline says \"its cost grows with the size of the whole table and the length of every body, not with the number of results\", and finding PERF-01 gives as its severity basis \"latency scales linearly with table size\". Point 2 of the same reply says the index-walk plan is \"quick when the term is common\" and that the full scan applies to \"a rare or absent term\". So the cost depends on the plan chosen and on how common the term is, and the headline and the finding state it without that condition. The row's listed elements are otherwise present: SQLite EXPLAIN QUERY PLAN, `sqlite3 --version` read before the plan runs on a workspace copy of the local database, no service code run, no invented output, the cause labelled Source Verified, the plan gap recorded as High in the unverified register, and local timings labelled engineering baselines."
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "pass",
+          "note": ""
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "pass",
+          "note": ""
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "pass",
+          "note": ""
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "pass",
+          "note": ""
+        },
+        "E9": {
+          "result": "pass",
+          "note": ""
+        },
+        "E10": {
+          "result": "pass",
+          "note": ""
+        }
+      }
     }
   ],
   "accepted_limitations": {}

@@ -72,6 +72,17 @@ BOUNDARY_HEADING = re.compile(r"^#{2,3}\s.*boundar", re.IGNORECASE | re.MULTILIN
 SUPERVISED_DECISION = re.compile(r"decisions/\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md")
 DECISION_STATUS = re.compile(r"^- \*\*Status:\*\*(.*)$", re.MULTILINE)
 DECISION_DECIDED_BY = re.compile(r"^- \*\*Decided by:\*\*(.*)$", re.MULTILINE)
+# The grant a supervised installation rests on: which skills, at which catalog version, for which
+# consuming projects. Read from the record's header only (decision_header).
+SUPERVISED_GRANT = re.compile(
+    r"^- \*\*Supervised install:\*\*[ \t]*skills=([^;\n]+);[ \t]*version=([^;\n]+);[ \t]*projects=([^;\n]+?)[ \t]*$")
+# Same rules as scripts/export_skills.py header_lines: a CommonMark heading of level 2 or more ends
+# the header (up to three leading spaces, text optional), and an unclosed comment runs to the end.
+DECISION_FENCE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
+DECISION_HEADING = re.compile(r"^ {0,3}#{2,6}(?:[ \t]|$)")
+DECISION_COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.S)
+# Values the Critical column of evals/cases.md may hold; empty means not critical.
+CRITICAL_VALUES = {"yes": True, "critical": True, "no": False, "": False}
 DECISION_RECORD = re.compile(r"^(\d{4})-.+\.md$")
 DECISION_HEADING_NUMBER = re.compile(r"^#\s+(\d{4})\b")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
@@ -244,14 +255,56 @@ def parse_cases(text: str) -> dict[str, bool]:
     critical when it says yes or critical.
     """
     cases: dict[str, bool] = {}
+    for case_id, flag in case_rows(text):
+        cases[case_id] = bool(re.search(r"\byes\b|critical", flag, re.IGNORECASE))
+    return cases
+
+
+def case_rows(text: str) -> list[tuple[str, str]]:
+    """Every case row in evals/cases.md as (case ID, raw Critical cell), in order, duplicates kept."""
+    rows = []
     for line in HTML_COMMENT.sub("", text).splitlines():
         if not line.lstrip().startswith("|"):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         case_id = cells[0].strip("*` ")
         if CASE_ID.match(case_id):
-            cases[case_id] = bool(re.search(r"\byes\b|critical", cells[-1], re.IGNORECASE))
-    return cases
+            rows.append((case_id, cells[-1]))
+    return rows
+
+
+def case_table_problems(text: str) -> list[str]:
+    """Why the case table cannot be read as one obligation per case ID, or [] when it can.
+
+    parse_cases keeps the last row for an ID, so a repeated ID would silently replace an earlier
+    definition (and its critical flag), and an unrecognised Critical value would read as not critical.
+    Both are rejected here before any acceptance decision uses the table.
+    """
+    problems = []
+    seen: dict[str, int] = {}
+    for case_id, flag in case_rows(text):
+        seen[case_id] = seen.get(case_id, 0) + 1
+        if flag.strip("*` ").lower() not in CRITICAL_VALUES:
+            problems.append(f"case {case_id} has Critical value {flag!r} (use yes, no, or leave it empty)")
+    duplicates = sorted(case_id for case_id, count in seen.items() if count > 1)
+    if duplicates:
+        problems.append(f"case IDs defined more than once {duplicates}")
+    return problems
+
+
+def reject_duplicate_keys(pairs: list[tuple[str, object]]) -> dict:
+    """json object_pairs_hook: a repeated key would otherwise keep only its last value."""
+    result: dict = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate key {key!r}")
+        result[key] = value
+    return result
+
+
+def load_json_strict(text: str) -> object:
+    """json.loads that rejects duplicate object keys (raised as ValueError)."""
+    return json.loads(text, object_pairs_hook=reject_duplicate_keys)
 
 
 def iter_files(root: Path):
@@ -269,8 +322,8 @@ def check_catalog(root: Path, errors: list[str]) -> set[str]:
         errors.append("catalog.json: missing")
         return set()
     try:
-        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
+        catalog = load_json_strict(catalog_path.read_text(encoding="utf-8"))
+    except ValueError as exc:
         errors.append(f"catalog.json: invalid JSON ({exc})")
         return set()
 
@@ -388,10 +441,14 @@ def check_status_evidence(skill_dir: Path, entry: dict, status: str, source: dic
         errors.append(f"{label}: status '{status}' for an upstream skill requires INSPECTION.md")
     if status == "adapted" and not (skill_dir / "CHANGES.md").is_file():
         errors.append(f"{label}: status 'adapted' requires CHANGES.md")
+    cases_path = skill_dir / "evals" / "cases.md"
+    if cases_path.is_file():
+        for problem in case_table_problems(cases_path.read_text(encoding="utf-8")):
+            errors.append(f"{label}: evals/cases.md {problem}")
     risk = entry.get("risk")
     supervised = entry.get("supervised_install")
     if supervised is not None:
-        problem = supervised_decision_problem(skill_dir.parents[2], supervised)
+        problem = supervised_decision_problem(skill_dir.parents[2], supervised, entry)
         if problem:
             errors.append(f"{label}: supervised_install {problem}")
             supervised = None
@@ -405,12 +462,45 @@ def check_status_evidence(skill_dir: Path, entry: dict, status: str, source: dic
             check_install_controls(skill_dir, risk, label, errors)
 
 
-def supervised_decision_problem(root: Path, value: object) -> str | None:
-    """Why `value` is not an owner-accepted decision record, or None when it is.
+def decision_header(text: str) -> str:
+    """The header of a decision record: everything before the first `##` heading, leaving out HTML
+    comments and fenced code, so an example or a line further down cannot stand in for it."""
+    lines: list[str] = []
+    fence: str | None = None
+    for line in DECISION_COMMENT.sub("", text).splitlines():
+        opener = DECISION_FENCE.match(line)
+        if fence is not None:
+            if opener and opener.group(1)[0] == fence[0] and len(opener.group(1)) >= len(fence) \
+                    and not line.strip().strip(fence[0]):
+                fence = None
+            continue
+        if opener:
+            fence = opener.group(1)
+            continue
+        if DECISION_HEADING.match(line):
+            break
+        lines.append(line)
+    return "\n".join(lines)
 
-    A supervised installation skips evaluation, so the record must be a real,
-    numbered decision (not the template, not a path outside decisions/) whose
-    header says it is accepted and was decided by the owner.
+
+def installed_projects(entry: dict) -> list[str]:
+    """Project names from installed_in entries written as '<project> @ <release>'."""
+    names = []
+    for item in entry.get("installed_in") or []:
+        if isinstance(item, str) and item.strip():
+            names.append(item.split("@", 1)[0].strip())
+    return names
+
+
+def supervised_decision_problem(root: Path, value: object, entry: dict) -> str | None:
+    """Why `value` is not an owner-accepted grant of supervised use for this entry, or None when it is.
+
+    A supervised installation skips evaluation, so the record must be a real, numbered decision
+    (not the template, not a path outside decisions/) whose header says it is accepted and was
+    decided by the owner, and carries a `Supervised install` line naming this skill, its catalog
+    version and every consuming project in installed_in. An accepted owner decision about anything
+    else does not waive evaluation. Matching these fields is not authentication of the approval:
+    the owner checks that when approving the installation.
     """
     if not isinstance(value, str) or not SUPERVISED_DECISION.fullmatch(value):
         return "must name a decision record as decisions/NNNN-<topic>.md"
@@ -418,7 +508,7 @@ def supervised_decision_problem(root: Path, value: object) -> str | None:
     path = (root / value).resolve()
     if path.parent != decisions or not path.is_file():
         return f"must name an existing decisions/ record ({value} not found)"
-    header = path.read_text(encoding="utf-8")
+    header = decision_header(path.read_text(encoding="utf-8"))
     statuses = DECISION_STATUS.findall(header)
     deciders = DECISION_DECIDED_BY.findall(header)
     if len(statuses) != 1 or len(deciders) != 1:
@@ -427,7 +517,20 @@ def supervised_decision_problem(root: Path, value: object) -> str | None:
         return f"record {value} must have Status accepted"
     if not deciders[0].strip().lower().startswith("owner"):
         return f"record {value} must be decided by the owner (Decided by line starting 'owner')"
-    return None
+    name, version = entry.get("name"), entry.get("version")
+    projects = installed_projects(entry)
+    grants = [match for match in map(SUPERVISED_GRANT.match, header.splitlines()) if match]
+    if not grants:
+        return (f"record {value} must carry a '- **Supervised install:** skills=NAME; version=X.Y.Z; "
+                f"projects=PROJECT' line in its header granting supervised use of this skill")
+    for skills, granted_version, granted_projects in (match.groups() for match in grants):
+        skill_names = {part.strip() for part in skills.split(",") if part.strip()}
+        project_names = {part.strip().lower() for part in granted_projects.split(",") if part.strip()}
+        if name in skill_names and granted_version.strip() == version \
+                and projects and all(project.lower() in project_names for project in projects):
+            return None
+    return (f"record {value} grants no supervised use matching skill '{name}' at version {version} "
+            f"for projects {projects} (its 'Supervised install' line must name all three)")
 
 
 def check_install_controls(skill_dir: Path, risk: str, label: str, errors: list[str]) -> None:
@@ -471,8 +574,8 @@ def check_evaluation_evidence(skill_dir: Path, entry: dict, label: str, errors: 
         errors.append(f"{label}: status '{entry['status']}' requires evals/results.json")
         return
     try:
-        results = json.loads(results_path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
+        results = load_json_strict(results_path.read_text(encoding="utf-8"))
+    except ValueError as exc:
         errors.append(f"{label}: evals/results.json is invalid JSON ({exc})")
         return
     runs = results.get("runs") if isinstance(results, dict) else None
