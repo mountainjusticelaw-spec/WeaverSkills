@@ -92,7 +92,7 @@ PROHIBITED_PACKAGE_PARTS = {".git", "__pycache__", ".venv", "venv", "node_module
                             ".mypy_cache", ".ruff_cache", ".tox", ".DS_Store", "Thumbs.db"}
 # Repository governance files a copied package would not carry. Imported packages'
 # working files must state their boundaries without relying on them.
-GOVERNANCE_REFERENCE = re.compile(r"AUTHORIZATION\.md|FOUNDATION\.md|OPERATING\.md|EVALUATION\.md|\bfoundation/(?![a-z])|decisions/\d|\bTier [12]\b")
+GOVERNANCE_REFERENCE = re.compile(r"AUTHORIZATION\.md|FOUNDATION\.md|OPERATING\.md|EVALUATION\.md|(?<![\w-])(?:RULES|STANDARDS|PROTOCOLS|CONTROLS|QUICK-REFERENCE)\.md|\bfoundation/(?![a-z])|decisions/\d|\bTier [12]\b")
 # Evaluation result artifacts: generated records of runs, excluded from the
 # evaluation fingerprint so it does not depend on itself. Everything else under
 # evals/ (cases.md, fixtures, prompts, graders) defines the cases and is included.

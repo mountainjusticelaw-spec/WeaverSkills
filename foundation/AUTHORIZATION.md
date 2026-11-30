@@ -1,10 +1,21 @@
-# Authorization Standard
+# Authorization and Access Control Policy
 
-Version 2.0.0. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md) and [decision 0015](../decisions/0015-baseline-and-risk-classes.md).
+| Document control | |
+|---|---|
+| Document ID | WS-POL-001 |
+| Document type | Policy |
+| Version | 2.0.1 |
+| Classification | Internal |
+| Policy owner | Owner |
+| Approver | Owner |
+| Review cycle | Annual, and on any change to an authority, tier or class |
+| Next scheduled review | 2027-11-26 |
+| Adoption status | Owner decision: adopted as written by the owner ([decision 0015](../decisions/0015-baseline-and-risk-classes.md), "Adoption"); earlier items per [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md). Version 2.0.1 adds only this table and section numbers ([decision 0030](../decisions/0030-governance-document-hierarchy.md)); the text below is unchanged |
+| Controls | AUT-01 to AUT-05, INF-01 to INF-03, RSK-01 to RSK-04 in [CONTROLS.md](CONTROLS.md) |
 
 One baseline applies to every agent and skill. Extra controls attach only to the skills whose function needs them, by risk class (below), not to the whole firm. An engagement may add controls for its own work in `engagements/<name>/README.md`; it may not loosen Tier 2 without a recorded decision.
 
-## Tier 1 — Standing authorization (proceed, then report)
+## 1. Tier 1 — Standing authorization (proceed, then report)
 
 - Research, reading, and inspection of sources, repositories, and connected systems the session already has access to.
 - Drafting documents, designs, skills, code, tests, and records.
@@ -18,7 +29,7 @@ One baseline applies to every agent and skill. Extra controls attach only to the
 
 Report what was done, what was checked, and the results, per FOUNDATION.md "Engineering and Verification."
 
-## Tier 2 — Explicit owner approval required
+## 2. Tier 2 — Explicit owner approval required
 
 Approval must name the action (or a clearly bounded class of actions) and is not implied by a general instruction to proceed.
 
@@ -34,11 +45,11 @@ Approval must name the action (or a clearly bounded class of actions) and is not
 
 When Tier 2 approval is needed, complete all Tier 1 preparation first, then present the specific action, its effect, and how to reverse it.
 
-## Unlisted actions
+## 3. Unlisted actions
 
 Classify by effect: if the action is reversible, internal, and touches no Confidential or Client-privileged material (see "Information classes"), treat it as Tier 1. Otherwise treat it as Tier 2 and ask. Record any recurring classification as a decision so the list stays current.
 
-## Information classes
+## 4. Information classes
 
 | Class | Examples | Where it may be stored |
 |---|---|---|
@@ -49,7 +60,7 @@ Classify by effect: if the action is reversible, internal, and touches no Confid
 
 When unsure, treat material as the higher class.
 
-## Risk classes
+## 5. Risk classes
 
 Every skill's catalog entry records a risk class (`risk` in `catalog.json`), set by what the skill can do, not by its topic. The class decides which controls the skill carries in addition to the baseline above. A class adds controls; it never removes a baseline rule.
 
@@ -63,6 +74,6 @@ Every skill's catalog entry records a risk class (`risk` in `catalog.json`), set
 - Changing what a skill can do means re-checking its class.
 - `scripts/validate.py` checks that every entry has a class and that controls (a), (b) and (c) are present before a skill is recorded as installed. The owner checks (d) to (f) when approving the installation.
 
-## Basis
+## 6. Basis
 
 These rules follow common practice rather than any single certification: a baseline applied everywhere with controls tightened by impact level (the approach of NIST SP 800-53B control baselines and FIPS 199 low, moderate, and high impact levels); least privilege and human approval for consequential agent actions (OWASP guidance on excessive agency in LLM applications); change control through reviewed pull requests on a protected main branch; and a four-level information classification of the kind most organizations use, with a separate class for client confidences as a lawyer's duty of confidentiality requires.
