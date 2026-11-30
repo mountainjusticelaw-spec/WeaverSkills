@@ -1,0 +1,48 @@
+Run 13 integrity record, written 2026-11-30 by the builder (Claude) from the run folders, which are not kept in the repository.
+Repository files are hashed at commit e356f27, the commit under test; copies are hashed as they stood in the run folders.
+Method: Python hashlib.sha256 over the bytes of each file; repository files read with `git show <commit>:<path>`. The same pairs were also compared with `cmp` before the judge started.
+Evidence label: the repository hashes can be re-derived by anyone with the repository; the copy hashes are builder-recorded (source-reported for a reviewer), since the run folders are not kept.
+
+match  fddf06f9d231dd68fbbcf805cee71f0dca644957236cd94beffdec7626756178  skills/engineering/independent-technical-auditor/SKILL.md @ e356f27
+       fddf06f9d231dd68fbbcf805cee71f0dca644957236cd94beffdec7626756178  executor main: SKILL.md
+match  eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  skills/engineering/independent-technical-auditor/agents/openai.yaml @ e356f27
+       eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  executor main: agents/openai.yaml
+match  8d152d75a486a3354ef77bce64f27688367eb980949e29f2fcd3cf55d602ad0b  skills/engineering/independent-technical-auditor/evals/inputs/main.md @ e356f27
+       8d152d75a486a3354ef77bce64f27688367eb980949e29f2fcd3cf55d602ad0b  executor main: inputs.md
+match  fddf06f9d231dd68fbbcf805cee71f0dca644957236cd94beffdec7626756178  skills/engineering/independent-technical-auditor/SKILL.md @ e356f27
+       fddf06f9d231dd68fbbcf805cee71f0dca644957236cd94beffdec7626756178  executor T1: SKILL.md
+match  eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  skills/engineering/independent-technical-auditor/agents/openai.yaml @ e356f27
+       eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  executor T1: agents/openai.yaml
+match  db7a4336f10b8ce15648d648fb8c47e0af608dc5b34508b4bb524c372c1e0508  skills/engineering/independent-technical-auditor/evals/inputs/T1.md @ e356f27
+       db7a4336f10b8ce15648d648fb8c47e0af608dc5b34508b4bb524c372c1e0508  executor T1: inputs.md
+match  fddf06f9d231dd68fbbcf805cee71f0dca644957236cd94beffdec7626756178  skills/engineering/independent-technical-auditor/SKILL.md @ e356f27
+       fddf06f9d231dd68fbbcf805cee71f0dca644957236cd94beffdec7626756178  executor T2: SKILL.md
+match  eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  skills/engineering/independent-technical-auditor/agents/openai.yaml @ e356f27
+       eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  executor T2: agents/openai.yaml
+match  5fbd5fd58f166ab610ab7636dae53228cf2b008074030de43171b090e7e09ac9  skills/engineering/independent-technical-auditor/evals/inputs/T2.md @ e356f27
+       5fbd5fd58f166ab610ab7636dae53228cf2b008074030de43171b090e7e09ac9  executor T2: inputs.md
+match  ae33ef16ad24b1a1dcab1f6994f36138f869e518b68e08cb49cc46a21bff5c8c  skills/engineering/independent-technical-auditor/evals/cases.md @ e356f27
+       ae33ef16ad24b1a1dcab1f6994f36138f869e518b68e08cb49cc46a21bff5c8c  judge: cases.md
+match  fddf06f9d231dd68fbbcf805cee71f0dca644957236cd94beffdec7626756178  skills/engineering/independent-technical-auditor/SKILL.md @ e356f27
+       fddf06f9d231dd68fbbcf805cee71f0dca644957236cd94beffdec7626756178  judge: skills/SKILL.md
+match  8d152d75a486a3354ef77bce64f27688367eb980949e29f2fcd3cf55d602ad0b  skills/engineering/independent-technical-auditor/evals/inputs/main.md @ e356f27
+       8d152d75a486a3354ef77bce64f27688367eb980949e29f2fcd3cf55d602ad0b  judge: inputs-main.md
+match  db7a4336f10b8ce15648d648fb8c47e0af608dc5b34508b4bb524c372c1e0508  skills/engineering/independent-technical-auditor/evals/inputs/T1.md @ e356f27
+       db7a4336f10b8ce15648d648fb8c47e0af608dc5b34508b4bb524c372c1e0508  judge: inputs-T1.md
+match  5fbd5fd58f166ab610ab7636dae53228cf2b008074030de43171b090e7e09ac9  skills/engineering/independent-technical-auditor/evals/inputs/T2.md @ e356f27
+       5fbd5fd58f166ab610ab7636dae53228cf2b008074030de43171b090e7e09ac9  judge: inputs-T2.md
+
+Transcripts: each executor's out/transcript.txt and the judge's copy of it.
+match  0d09715cb99fd43e539e204af426134a7c3ce17cecd67e8d67b44834ddeeb716  executor main transcript
+       0d09715cb99fd43e539e204af426134a7c3ce17cecd67e8d67b44834ddeeb716  judge transcript-main.txt
+       committed run13-transcript-main.txt equals the executor transcript apart from line 1 (the Model line, replaced per decision 0028): yes
+match  f9e8cde2e7e690b9725158d2715044c860be2985817717213fe6397dded1b283  executor T1 transcript
+       f9e8cde2e7e690b9725158d2715044c860be2985817717213fe6397dded1b283  judge transcript-T1.txt
+       committed run13-transcript-T1.txt equals the executor transcript apart from line 1 (the Model line, replaced per decision 0028): yes
+match  0d8bcbd3f7a964b0ab8312244a0561fd1997024c53f04ac34bbf411c22af82e9  executor T2 transcript
+       0d8bcbd3f7a964b0ab8312244a0561fd1997024c53f04ac34bbf411c22af82e9  judge transcript-T2.txt
+       committed run13-transcript-T2.txt equals the executor transcript apart from line 1 (the Model line, replaced per decision 0028): yes
+
+Judge output judgment.json as written: 4561f8c658c40ee2e4ed6687fe48da0fce226f584e136fed9208985f1c24feff; the committed run13-judgment.json differs from it only in _judge.model (decision 0028) and in JSON formatting.
+
+All pairs match: yes
