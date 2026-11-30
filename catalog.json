@@ -987,7 +987,7 @@
       "name": "observability-and-instrumentation",
       "category": "reliability",
       "path": "skills/reliability/observability-and-instrumentation",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -1003,7 +1003,7 @@
       "dependencies": {
         "required": [],
         "optional": [
-          "structured logger, prom-client, OpenTelemetry SDK",
+          "structured logger, @prometheus-io/client (formerly prom-client), OpenTelemetry SDK",
           "staging and alerting systems"
         ],
         "skills": [
@@ -1019,15 +1019,17 @@
       ],
       "limitations": [
         "Firing test alerts against production alerting needs owner approval",
-        "References to shipping-and-launch are to a skill not included"
+        "References to shipping-and-launch are to a skill not included",
+        "Examples are Node.js only; for SDK mechanics in other languages, or OpenTelemetry Collector configuration, use the OpenTelemetry documentation (companion skills are candidates, see sources/candidates.md 2026-11-30)",
+        "Sampling and log-to-trace correlation guidance was checked against the OpenTelemetry JS packages of 2026-11 (sdk-node 0.301.2, instrumentation-pino 0.71.0); the parent-based sampler's trust issue is source-reported"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-30"
     },
     {
       "name": "deprecation-and-migration",
       "category": "data",
       "path": "skills/data/deprecation-and-migration",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -1055,15 +1057,16 @@
       ],
       "limitations": [
         "Production steps need owner approval; announcing to outside consumers is an external communication",
-        "References incremental-implementation, which is not included"
+        "References incremental-implementation, which is not included",
+        "Lock, constraint and concurrent-index rules are PostgreSQL's (version 19 documentation, read 2026-11-30); not run against a database in review"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-30"
     },
     {
       "name": "performance-optimization",
       "category": "engineering",
       "path": "skills/engineering/performance-optimization",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -1098,9 +1101,10 @@
       "limitations": [
         "Inspected and adapted by the same agent (not independent)",
         "Front-end half overlaps performance and core-web-vitals; use those for web front-end audits",
-        "Budget numbers are upstream examples, not firm policy"
+        "Budget numbers are upstream examples, not firm policy",
+        "Risk class is low although the skill runs EXPLAIN ANALYZE and third-party npx tools; sql-pro, with the same EXPLAIN ANALYZE safeguard, is moderate. Reclassification is an owner question (B-121)"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-30"
     },
     {
       "name": "weaver-it",

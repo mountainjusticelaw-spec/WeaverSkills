@@ -198,20 +198,22 @@ CSS: < 50KB gzipped
 Images: < 200KB per image (above the fold)
 Fonts: < 100KB total
 API response time: < 200ms (p95)
-Time to Interactive: < 3.5s on 4G
+LCP: ≤ 2.5s and INP: ≤ 200ms at the 75th percentile (field data)
 Lighthouse Performance score: ≥ 90
 ```
 
-_WeaverSkills note:_ these numbers are upstream's example starting budgets, not firm policy. Use the budgets in the project's requirements; where none exist, propose budgets based on the measured baseline and record them.
+_WeaverSkills note:_ these numbers are upstream's example starting budgets, not firm policy. Use the budgets in the project's requirements; where none exist, propose budgets based on the measured baseline and record them. Upstream's list also had "Time to Interactive: < 3.5s on 4G"; Lighthouse dropped Time to Interactive as a metric in version 10, so it was replaced by the Core Web Vitals "good" thresholds above.
 
 **Enforce in CI:**
 ```bash
-# Bundle size check
+# Bundle size check (see the note below on choosing the tool)
 npx bundlesize --config bundlesize.config.json
 
 # Lighthouse CI. The CLI package is @lhci/cli; unscoped `lhci` on npm is not it.
 npx --package=@lhci/cli lhci autorun
 ```
+
+_WeaverSkills note:_ `bundlesize` has published one release since January 2021 (0.18.2, March 2024; npm registry, checked 2026-11-30). For a new project, `size-limit` is an actively released alternative. Whichever tool is used, pin its version in the project's dev dependencies rather than running an unpinned `npx` in CI.
 
 ## See Also
 

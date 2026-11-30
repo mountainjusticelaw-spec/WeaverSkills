@@ -24,7 +24,8 @@ Telemetry without a question is noise. Before instrumenting anything:
 ## Structured Logging
 
 - [ ] Logs are structured (JSON) with stable event names — not free-form strings
-- [ ] Every log line carries a correlation/request ID, generated or accepted at the system boundary
+- [ ] Every log line carries a correlation/request ID, generated or accepted at the system boundary; an ID from a public client is validated (length, characters) or replaced
+- [ ] With tracing on, log lines also carry `trace_id` and `span_id`
 - [ ] Correlation ID is propagated on every outbound call and async boundary (HTTP headers, queue metadata)
 - [ ] Any log stream written by more than one entry point (scheduler, replay endpoint, manual run) carries an entry-point field, set where the run starts and propagated alongside the correlation ID
 - [ ] Log levels are consistent: `error` = invariant broken, someone may act; `warn` = degraded but handled; `info` = significant business event; `debug` = off in production
@@ -45,13 +46,13 @@ Telemetry without a question is noise. Before instrumenting anything:
 
 ## Distributed Tracing
 
-- [ ] OpenTelemetry (or equivalent) initialized at service startup, before other imports
+- [ ] OpenTelemetry (or equivalent) preloaded before application code (`--require` for CommonJS, `--import` for ES modules, plus the `@opentelemetry/instrumentation/hook.mjs` loader for ES modules), and spans confirmed to appear
 - [ ] Auto-instrumentation enabled for HTTP, gRPC, and DB clients
 - [ ] Trace context propagated on every outbound call (W3C `traceparent`/`tracestate`) and extracted from every inbound request
 - [ ] Context survives async boundaries — queue messages carry trace metadata
 - [ ] Manual spans only around meaningful internal units of work, with the attributes on-call will filter by
 - [ ] No secrets or PII as span attributes
-- [ ] Head-based sampling at a low default rate; 100% of errors kept if tail sampling is available
+- [ ] Sampling chosen deliberately: a public caller's `traceparent` flag does not decide whether you trace; errors and slow requests kept through Collector tail sampling where available
 
 ## Alerting
 

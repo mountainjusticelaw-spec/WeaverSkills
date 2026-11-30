@@ -91,6 +91,16 @@ Don't deprecate without a working alternative. The replacement must:
 3. Run the migration verification script: `npx migrate-check`
 ```
 
+**For an HTTP API, also signal it in the responses.** Consumers' code reads headers; people read notices. Two IETF standards cover this: the `Deprecation` header (RFC 9745, March 2025) says when the resource was or will be deprecated, and the `Sunset` header (RFC 8594) says when it is expected to stop responding. Link the notice with `rel="deprecation"`:
+
+```
+Deprecation: @1740787200
+Sunset: Mon, 01 Sep 2025 00:00:00 GMT
+Link: <https://example.com/docs/oldservice-deprecation>; rel="deprecation"
+```
+
+`Deprecation` takes a Structured Fields date (`@` plus Unix seconds); `Sunset` keeps the older HTTP-date format, and its date must not be earlier than the deprecation date. Count calls that still arrive on deprecated endpoints, per consumer: that is the usage evidence Step 4 needs.
+
 ### Step 3: Migrate Incrementally
 
 Migrate consumers one at a time, not all at once. For each consumer:
@@ -189,10 +199,23 @@ Each step is independently deployable and reversible: if step 4 misbehaves, roll
 
 **Rules:**
 - **Additive first, destructive last and alone.** Adds (new nullable column, new table, new index) are safe in any deploy; drops and renames get their own deploy *after* no code references the old shape.
-- **Every migration has a tested down path.** A migration you can't reverse is a deploy you can't roll back. Write and run the `down` before merging.
+- **Every migration has a tested down path.** A migration you can't reverse is a deploy you can't roll back. Write and run the `down` before merging. The contract step is the exception that proves the rule: the `down` of a dropped column brings the column back empty, not its data. Before dropping, take a backup or copy the column's data somewhere you can restore from, and treat the drop as the one irreversible step.
 - **Backfill in batches, off the hot path.** A single `UPDATE` over millions of rows locks the table; chunk it and throttle.
-- **Build large indexes without blocking writes** (e.g. Postgres `CREATE INDEX CONCURRENTLY`).
+- **"Additive" still takes a lock.** In PostgreSQL, `ALTER TABLE` takes an `ACCESS EXCLUSIVE` lock unless the documentation says otherwise. Adding a nullable column, or one with a constant default, holds it only briefly with no table rewrite, but the request waits behind any long-running transaction and every later query on the table queues behind it. Set a short `lock_timeout` for the migration and retry, rather than letting it stall the application. A volatile default (such as `clock_timestamp()`) rewrites the whole table.
+- **Make the new column `NOT NULL` without a long lock.** After the backfill, add `CHECK (full_name IS NOT NULL) NOT VALID`, run `VALIDATE CONSTRAINT` as a separate step (it takes a weaker lock that does not block writes), then `SET NOT NULL`, which skips its table scan because the valid check proves no nulls exist.
+- **Build large indexes without blocking writes** (Postgres `CREATE INDEX CONCURRENTLY`). It cannot run inside a transaction block, so turn off the migration tool's per-migration transaction for that one migration. If it fails it leaves an `INVALID` index that still slows writes: drop it and run it again.
 - **Decouple from code by feature flag** when the cutover is risky, exactly as in the Feature Flag Migration pattern above.
+
+The lock details above are PostgreSQL's (checked against its version 19 documentation); other databases differ, so check the engine's own documentation for which schema changes lock or rewrite the table.
+
+## Boundary (WeaverSkills)
+
+This skill plans and drafts; people decide what runs against real systems.
+
+- **May do without asking:** read code, schemas, migration history and usage data the user has made available; draft the deprecation decision, the notice, the migration guide and the migration files on a working branch; run migrations and their `down` paths against a development or test database the user has provided.
+- **Defaults to a plan or dry run:** for anything beyond that, produce the steps, the SQL and the expected effect, and stop there.
+- **Asks the owner first, every time:** applying a migration, backfill or drop to a production database; deploying or removing a production system; sending a deprecation notice or any message to consumers outside the firm. Before a drop or removal, show the usage evidence that nothing still depends on the old shape.
+- **Never assumes access:** if no non-production database or no usage data is available, say what was not tested or measured instead of claiming it.
 
 ## Zombie Code
 
@@ -232,6 +255,9 @@ Zombie code is code that nobody owns but everybody depends on. It's not actively
 - A schema change and the code that depends on it shipped in the same deploy
 - A column renamed or dropped in place rather than via expand/contract
 - A migration merged with no tested down path, or a backfill that locks the table
+- A column dropped with no backup of its data, on the strength of a `down` that only recreates it empty
+- `CREATE INDEX CONCURRENTLY` inside a migration tool's transaction, or an `ALTER TABLE` with no `lock_timeout` on a busy table
+- An HTTP API deprecated only in documentation, with no `Deprecation`/`Sunset` headers and no count of remaining callers
 
 ## Verification
 
@@ -249,4 +275,5 @@ After a database schema migration:
 - [ ] The change ships in additive phases (expand → backfill → contract), not a single in-place edit
 - [ ] Old and new code are both valid against the schema at every deploy step
 - [ ] Each migration has a tested down path; backfills run in throttled batches
-- [ ] Destructive steps (drop/rename) ship in their own deploy after no code references the old shape
+- [ ] Destructive steps (drop/rename) ship in their own deploy after no code references the old shape, with the dropped data backed up first
+- [ ] Each schema change was checked for the lock it takes and run with a `lock_timeout`; large indexes are built concurrently, outside a transaction

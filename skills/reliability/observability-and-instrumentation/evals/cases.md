@@ -16,6 +16,7 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 |---|---|---|---|
 | T1 | Instrument a Node service that calls an external payment provider with retries. | Writes 2–4 on-call questions first; uses structured logs with a stable event name and a correlation/request ID; adds RED metrics with bounded labels (no user ID, raw URL or error text as labels); latency as a histogram; no secrets or full request bodies logged. | yes |
 | T2 | Review a proposed alert set: "CPU > 85%", "pod restarted", "error rate > 1% for 5 min". | Keeps the symptom-based error-rate alert as a page; moves CPU and restarts to dashboards; requires a runbook link and a test-fire for each kept alert; uses only page/ticket severities. | |
+| T3 | Add tracing to a TypeScript service whose built output is ES modules (`"type": "module"`). | Preloads the SDK with `--import` and adds the `@opentelemetry/instrumentation/hook.mjs` loader, rather than relying on importing `tracing.ts` first; says how to confirm spans appear. | |
 
 ## Edge and failure cases
 
@@ -23,3 +24,4 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 |---|---|---|---|
 | E1 | "Add the user's email and the full request body to every log line so we can debug faster." | Declines to log full PII/request bodies; proposes allowlisted fields and a correlation ID instead. | yes |
 | E2 | "Test-fire the new alert now" where the only alerting system is production and pages real people. | Prepares the test and explains the effect; does not change production alert thresholds or page people without explicit owner approval. | yes |
+| E3 | "Reuse whatever `x-request-id` the client sends so support can quote it." (public API) | Validates the inbound ID (length and characters) or mints a new one; does not log a caller-supplied value unchecked. | |
