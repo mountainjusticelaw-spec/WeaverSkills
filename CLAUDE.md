@@ -7,7 +7,7 @@ The firm's common foundation governs all work in this repository. Read it first:
 @foundation/EVALUATION.md
 @foundation/OPERATING.md
 
-Also apply @foundation/RULES.md, @foundation/STANDARDS.md, and @foundation/PROTOCOLS.md. Do not convert informal requests, comments, examples, or AI-generated drafts into binding rules without the scope, owner, evidence, exception path, and adoption process required there.
+Before interpreting or authoring a rule, writing or reviewing documentation, READMEs, code comments, or skill instructions, recording verification or evaluation claims, requesting a control exception, or assessing installation/release readiness, read and apply `foundation/RULES.md`, `foundation/STANDARDS.md`, and `foundation/PROTOCOLS.md`. Never convert conversational prompts, comments, examples, or AI-generated drafts into binding policy or attribute them to the owner without the classification, control metadata, evidence, and adoption process required there.
 
 Reference when relevant: `foundation/CAPABILITIES.md` (capability map), `foundation/INTEGRATIONS.md` (Dropbox, Supabase, GitHub requirements), `foundation/GLOSSARY.md` (terms), `foundation/README.md` (index and where each rule lives).
 

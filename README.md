@@ -2,9 +2,9 @@
 
 General-purpose technology consulting, engineering, and AI skill research, building, and improvement.
 
-This repository is the authoritative record for the firm's incorporated foundation, skill source, catalog, decisions, and handoffs. A statement is binding only under the authority rules in [`foundation/RULES.md`](foundation/RULES.md); README summaries and comments do not create policy by themselves. Start with [`foundation/FOUNDATION.md`](foundation/FOUNDATION.md), then [`STATUS.md`](STATUS.md) and [`BACKLOG.md`](BACKLOG.md).
+This repository is the authoritative system of record for the firm's incorporated foundation, skill packages, catalog, decision records, and handoffs. Policy authority, designated Rule Home precedence, and incorporation-versus-adoption boundaries are governed by [`foundation/RULES.md`](foundation/RULES.md); README overviews, examples, and code comments do not establish policy independently. Start with [`foundation/FOUNDATION.md`](foundation/FOUNDATION.md), then [`STATUS.md`](STATUS.md) and [`BACKLOG.md`](BACKLOG.md).
 
-Formal controls are defined in [`foundation/RULES.md`](foundation/RULES.md), [`foundation/STANDARDS.md`](foundation/STANDARDS.md), and [`foundation/PROTOCOLS.md`](foundation/PROTOCOLS.md). These documents define how informal requests, AI-generated text, comments, evidence claims, exceptions, and release decisions are translated into reviewable controls.
+Normative governance controls, documentation and comment invariants, and standard operating protocols live in [`foundation/RULES.md`](foundation/RULES.md), [`foundation/STANDARDS.md`](foundation/STANDARDS.md), and [`foundation/PROTOCOLS.md`](foundation/PROTOCOLS.md). Those documents govern how stakeholder requests, AI-authored text, code comments, verification claims, Tier 1 exceptions, and release dispositions are translated into auditable controls.
 
 ## Layout
 
@@ -14,13 +14,13 @@ foundation/          Firm foundation and standards
   AUTHORIZATION.md     what needs owner approval
   EVALUATION.md        skill status ladder and evaluation bar
   OPERATING.md         day-to-day method: sessions, tasks, handoffs, cross-platform work
-  RULES.md             rule authority, precedence, normative vocabulary, and exceptions
-  STANDARDS.md         documentation, comments, evidence, and AI-language standard
-  PROTOCOLS.md         request, review, evidence, exception, and release procedures
+  RULES.md             policy authority, Rule Home precedence, control schema, and exceptions
+  STANDARDS.md         documentation, comment invariants, evidentiary hygiene, and AI output
+  PROTOCOLS.md         request, review, evidence, exception, and release protocols
   CAPABILITIES.md      purpose and capability map
   INTEGRATIONS.md      GitHub, Dropbox, Supabase requirements and observed state
-CLAUDE.md            Entry point for Claude (imports the foundation)
-AGENTS.md            Entry point for ChatGPT/Codex (points to the foundation)
+CLAUDE.md            Entry point for Claude (imports the core foundation and triggers control standards)
+AGENTS.md            Entry point for ChatGPT/Codex (points to the same foundation and control standards)
 STATUS.md            Concise implementation status
 BACKLOG.md           Prioritized firm task list
 catalog.json         Skill catalog — one entry per skill package in skills/
@@ -28,7 +28,7 @@ skills/<category>/<skill>/
   SKILL.md           The skill
   references/        Supporting reference material (optional)
   scripts/           Executable helpers (optional)
-  evals/             cases.md and results.md (required for "evaluated")
+  evals/             cases.md and results.json (required for "evaluated"; results.md optional)
 skills/LOADING.md    How to install selected skills into Claude Code or Codex (flat, per project)
 skills/VERIFICATION.md  Per-package status evidence
 sources/             Candidate register, tools register, upstream records, research inputs, license policy
@@ -55,12 +55,7 @@ python3 scripts/validate.py
 python3 -m unittest discover -s scripts -p "test_*.py"
 ```
 
-The workflow is configured to run these checks on pull requests. Repository settings must separately
-enforce the workflow as a required pre-merge check; workflow configuration alone does not establish
-merge enforcement. CI also exports every catalog skill flat, runs the
-package tests (with and without OCR tools), and runs the tests and structural checks of the code
-carried in `imported/repos/`. Those checks test structure and behavior; they do not verify any legal
-proposition.
+`.github/workflows/validate.yml` is configured to run on pull requests and pushes to `main`. Workflow configuration alone does not establish merge enforcement; GitHub branch protection or rulesets must separately enforce required status checks and reviews (`foundation/INTEGRATIONS.md`). In CI, the workflow runs repository validation and tooling tests, exports every catalog skill flat into a temporary staging folder, executes the wired skill and kernel-remediation test suites (including `evidence-ingest` with and without OCR tools), and runs the structural and unit checks for `imported/repos/`. Those checks verify package structure and deterministic script behavior; they do not verify legal propositions or model behavior.
 
 ## Use skills in a project
 

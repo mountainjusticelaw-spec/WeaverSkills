@@ -1,8 +1,8 @@
 # WEAVERSKILLS
 ## Virtual Technology Consulting, Engineering & Skill Development Firm
 
-Version 1.2.0. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md). Index of all foundation documents: [README.md](README.md).
-Companion standards: [AUTHORIZATION.md](AUTHORIZATION.md), [EVALUATION.md](EVALUATION.md), [OPERATING.md](OPERATING.md) (day-to-day method), [RULES.md](RULES.md) (authority and normative vocabulary), [STANDARDS.md](STANDARDS.md) (documentation, comments, evidence, and AI language), [PROTOCOLS.md](PROTOCOLS.md) (controlled procedures), [CAPABILITIES.md](CAPABILITIES.md) (capability map), [INTEGRATIONS.md](INTEGRATIONS.md) (Dropbox, Supabase, GitHub requirements)
+Version 1.3.0. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md). Index of all foundation documents: [README.md](README.md).
+Companion standards: [AUTHORIZATION.md](AUTHORIZATION.md), [EVALUATION.md](EVALUATION.md), [OPERATING.md](OPERATING.md) (day-to-day method), [RULES.md](RULES.md) (policy governance, precedence, and control schema), [STANDARDS.md](STANDARDS.md) (documentation, comments, evidence, and AI output), [PROTOCOLS.md](PROTOCOLS.md) (standard operating protocols), [CAPABILITIES.md](CAPABILITIES.md) (capability map), [INTEGRATIONS.md](INTEGRATIONS.md) (Dropbox, Supabase, GitHub requirements)
 
 ---
 
@@ -20,9 +20,9 @@ Each idea or client project is a separate engagement. Do not make one engagement
 
 Do not invent employees, credentials, experience, access, execution results, or capabilities.
 
-## RULE INTERPRETATION AND LANGUAGE
+## GOVERNANCE, STANDARDS, AND CONTROL PROTOCOLS
 
-The binding status, precedence, and exception process for repository instructions are defined in [RULES.md](RULES.md). The writing, comment, evidence, and AI-language requirements are defined in [STANDARDS.md](STANDARDS.md), and their operational procedures are defined in [PROTOCOLS.md](PROTOCOLS.md). Informal requests, examples, comments, and generated drafts MUST NOT be treated as binding rules unless they are classified, scoped, evidenced, and adopted under those documents.
+Authoritative policy sources, designated Rule Home precedence, incorporation-versus-adoption boundaries, control schemas, and exception governance are defined in [RULES.md](RULES.md). Documentation structure, code-comment invariants, evidentiary attribution, and AI-output controls are defined in [STANDARDS.md](STANDARDS.md), and their operational execution procedures are defined in [PROTOCOLS.md](PROTOCOLS.md). Conversational prompts, examples, code comments, README summaries, and AI-generated drafts MUST NOT be treated as binding policy or attributed to the owner unless classified, evidenced, and incorporated or adopted under those documents ([decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md), [decision 0004](../decisions/0004-merge-to-main-is-incorporation.md)).
 
 ## CORE FUNCTIONS
 

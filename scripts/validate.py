@@ -32,6 +32,10 @@ repository rules in foundation/FOUNDATION.md:
   7. No credential-shaped strings in files git would commit.
   8. No two decision records share a number, and each record's first line is a heading that
      starts with the number of its file (foundation/OPERATING.md section 4, "Numbering").
+  9. Normative control standards (foundation/RULES.md, STANDARDS.md, PROTOCOLS.md) keep their
+     canonical nine-section structure and complete nine-attribute GOV/STD/PRO control records,
+     every foundation/*.md header version matches foundation/CHANGELOG.md, and CLAUDE.md and
+     AGENTS.md keep symmetric governance triggers within bounded startup/corpus byte budgets.
 
 Requires PyYAML (pip install -r scripts/requirements.txt).
 
@@ -92,7 +96,10 @@ PROHIBITED_PACKAGE_PARTS = {".git", "__pycache__", ".venv", "venv", "node_module
                             ".mypy_cache", ".ruff_cache", ".tox", ".DS_Store", "Thumbs.db"}
 # Repository governance files a copied package would not carry. Imported packages'
 # working files must state their boundaries without relying on them.
-GOVERNANCE_REFERENCE = re.compile(r"AUTHORIZATION\.md|FOUNDATION\.md|OPERATING\.md|EVALUATION\.md|\bfoundation/(?![a-z])|decisions/\d|\bTier [12]\b")
+GOVERNANCE_REFERENCE = re.compile(
+    r"(?<![\w-])(?:AUTHORIZATION|FOUNDATION|OPERATING|EVALUATION|RULES|STANDARDS|PROTOCOLS)\.md\b"
+    r"|\bfoundation/(?![a-z])|decisions/\d|\bTier [12]\b"
+)
 # Evaluation result artifacts: generated records of runs, excluded from the
 # evaluation fingerprint so it does not depend on itself. Everything else under
 # evals/ (cases.md, fixtures, prompts, graders) defines the cases and is included.
@@ -721,11 +728,176 @@ def check_secrets(root: Path, errors: list[str]) -> None:
                     errors.append(f"{rel}:{line_no}: possible {label} committed")
 
 
+NORMATIVE_CONTROL_DOCS = {
+    "RULES.md": ("GOV", "4. Normative Controls"),
+    "STANDARDS.md": ("STD", "4. Normative Controls"),
+    "PROTOCOLS.md": ("PRO", "4. Control Protocols"),
+}
+CANONICAL_SECTIONS_TEMPLATE = (
+    "1. Purpose",
+    "2. Scope",
+    "3. Definitions",
+    "{sec4}",
+    "5. Operational Procedure",
+    "6. Verification Evidence and Acceptance",
+    "7. Exceptions and Escalation",
+    "8. Ownership and Review Cadence",
+    "9. Limitations",
+)
+CONTROL_ATTRIBUTES = (
+    "Control ID",
+    "Owner",
+    "Scope",
+    "Trigger",
+    "Required Action",
+    "Prohibited Action",
+    "Verification Evidence",
+    "Exception Path",
+    "Review Cadence",
+)
+CONTROL_ID_RE = re.compile(r"^([A-Z]{3}-[A-Z]{2,6}-\d{3})\s+—\s+\S")
+CONTROL_ATTR_LINE = re.compile(r"^- \*\*([^*]+):\*\*[ \t]*(.+?)[ \t]*$")
+FOUNDATION_VERSION_LINE = re.compile(r"^Version\s+(\d+\.\d+\.\d+)\.", re.MULTILINE)
+CHANGELOG_DOC_LINK = re.compile(r"\[([A-Za-z0-9_.-]+\.md)\]\(\1\)")
+AGENTS_STARTUP_ITEM = re.compile(r"^\d+\.\s+`(foundation/[A-Za-z0-9_.-]+\.md)`", re.MULTILINE)
+MAX_EVERY_SESSION_CONTEXT_BYTES = 48 * 1024
+MAX_GOVERNANCE_CORPUS_BYTES = 96 * 1024
+
+
+def check_governance_controls(root: Path, errors: list[str]) -> None:
+    """Enforce schema, version parity, and entry-point alignment on foundation governance files."""
+    foundation = root / "foundation"
+    if not foundation.is_dir():
+        return
+
+    present_normative = [name for name in NORMATIVE_CONTROL_DOCS if (foundation / name).is_file()]
+    if present_normative:
+        for name in NORMATIVE_CONTROL_DOCS:
+            if not (foundation / name).is_file():
+                errors.append(f"foundation/{name}: missing normative control standard")
+
+        seen_ids: dict[str, str] = {}
+        for doc_name, (prefix, sec4_title) in NORMATIVE_CONTROL_DOCS.items():
+            doc_path = foundation / doc_name
+            if not doc_path.is_file():
+                continue
+            rel = f"foundation/{doc_name}"
+            un_fenced = FENCE.sub("", HTML_COMMENT.sub("", doc_path.read_text(encoding="utf-8")))
+            expected_sections = [s.format(sec4=sec4_title) for s in CANONICAL_SECTIONS_TEMPLATE]
+            actual_sections = [m.group(1).strip() for m in re.finditer(r"^##\s+(.+?)\s*$", un_fenced, re.MULTILINE)]
+            if actual_sections != expected_sections:
+                errors.append(f"{rel}: canonical '##' sections must be {expected_sections}, found {actual_sections}")
+                continue
+
+            sec4_match = re.search(
+                rf"^##\s+{re.escape(sec4_title)}\s*$(.*?)^##\s+5\.\s+Operational Procedure\s*$",
+                un_fenced,
+                re.MULTILINE | re.DOTALL,
+            )
+            sec4_body = sec4_match.group(1) if sec4_match else ""
+            raw_blocks = re.split(r"(?m)^###\s+", sec4_body)
+            blocks = [b for b in raw_blocks[1:] if b.strip()]
+            if not blocks:
+                errors.append(f"{rel}: section '{sec4_title}' must define at least one {prefix}-* control")
+            for block in blocks:
+                lines = block.splitlines()
+                heading = lines[0].strip()
+                id_match = CONTROL_ID_RE.match(heading)
+                if not id_match:
+                    errors.append(f"{rel}: control heading '### {heading}' must match '<ID> — <Title>'")
+                    continue
+                cid = id_match.group(1)
+                if not cid.startswith(prefix + "-"):
+                    errors.append(f"{rel}: control '{cid}' must start with '{prefix}-'")
+                if cid in seen_ids:
+                    errors.append(f"{rel}: duplicate Control ID '{cid}' (already in {seen_ids[cid]})")
+                else:
+                    seen_ids[cid] = rel
+
+                attrs: list[tuple[str, str]] = []
+                for line in lines[1:]:
+                    attr_match = CONTROL_ATTR_LINE.match(line)
+                    if attr_match:
+                        attrs.append((attr_match.group(1), attr_match.group(2)))
+                attr_names = [k for k, _ in attrs]
+                if tuple(attr_names) != CONTROL_ATTRIBUTES:
+                    errors.append(f"{rel} ({cid}): attributes must be {list(CONTROL_ATTRIBUTES)}, found {attr_names}")
+                    continue
+                declared_id = dict(attrs)["Control ID"]
+                if declared_id != f"`{cid}`":
+                    errors.append(f"{rel} ({cid}): Control ID attribute must equal '`{cid}`', found '{declared_id}'")
+
+    changelog_path = foundation / "CHANGELOG.md"
+    if changelog_path.is_file():
+        cl_text = FENCE.sub("", HTML_COMMENT.sub("", changelog_path.read_text(encoding="utf-8")))
+        current_sec = re.search(r"^##\s+Current versions\s*$(.*?)(?:^##\s+|\Z)", cl_text, re.MULTILINE | re.DOTALL)
+        recorded_versions: dict[str, str] = {}
+        if current_sec:
+            for line in current_sec.group(1).splitlines():
+                if not line.lstrip().startswith("|"):
+                    continue
+                cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                if len(cells) >= 2 and SEMVER.match(cells[1]):
+                    for doc in CHANGELOG_DOC_LINK.findall(cells[0]):
+                        if doc in recorded_versions:
+                            errors.append(f"foundation/CHANGELOG.md: duplicate Current versions entry for '{doc}'")
+                        recorded_versions[doc] = cells[1]
+        for md_path in sorted(foundation.glob("*.md")):
+            if md_path.name == "CHANGELOG.md":
+                continue
+            head = "\n".join(md_path.read_text(encoding="utf-8").splitlines()[:10])
+            ver_match = FOUNDATION_VERSION_LINE.search(head)
+            if not ver_match:
+                errors.append(f"foundation/{md_path.name}: missing 'Version X.Y.Z.' header line")
+                continue
+            doc_ver = ver_match.group(1)
+            if recorded_versions.get(md_path.name) != doc_ver:
+                errors.append(
+                    f"foundation/{md_path.name}: header says {doc_ver}, "
+                    f"foundation/CHANGELOG.md Current versions has {recorded_versions.get(md_path.name)!r}"
+                )
+
+    claude_path = root / "CLAUDE.md"
+    agents_path = root / "AGENTS.md"
+    if present_normative and claude_path.is_file() and agents_path.is_file():
+        claude_raw = claude_path.read_text(encoding="utf-8")
+        agents_raw = agents_path.read_text(encoding="utf-8")
+        claude_imports = CLAUDE_IMPORT.findall(strip_non_prose(claude_raw))
+        agents_imports = AGENTS_STARTUP_ITEM.findall(FENCE.sub("", HTML_COMMENT.sub("", agents_raw)))
+        if claude_imports != agents_imports:
+            errors.append(
+                f"CLAUDE.md and AGENTS.md must list the same ordered every-session foundation files: "
+                f"CLAUDE.md has {claude_imports}, AGENTS.md has {agents_imports}"
+            )
+        normative_rels = [f"foundation/{name}" for name in NORMATIVE_CONTROL_DOCS]
+        for entry_name, entry_text in (("CLAUDE.md", claude_raw), ("AGENTS.md", agents_raw)):
+            for norm_rel in normative_rels:
+                if norm_rel not in entry_text:
+                    errors.append(f"{entry_name}: must reference '{norm_rel}' for applicable governance triggers")
+        for entry_path, startup_list in ((claude_path, claude_imports), (agents_path, agents_imports)):
+            if all((root / rel).is_file() for rel in startup_list):
+                startup_bytes = entry_path.stat().st_size + sum((root / rel).stat().st_size for rel in startup_list)
+                if startup_bytes > MAX_EVERY_SESSION_CONTEXT_BYTES:
+                    errors.append(
+                        f"{entry_path.name}: every-session context is {startup_bytes} bytes "
+                        f"(max {MAX_EVERY_SESSION_CONTEXT_BYTES})"
+                    )
+                full_list = list(dict.fromkeys([*startup_list, *normative_rels]))
+                if all((root / rel).is_file() for rel in full_list):
+                    full_bytes = entry_path.stat().st_size + sum((root / rel).stat().st_size for rel in full_list)
+                    if full_bytes > MAX_GOVERNANCE_CORPUS_BYTES:
+                        errors.append(
+                            f"{entry_path.name}: full governance context is {full_bytes} bytes "
+                            f"(max {MAX_GOVERNANCE_CORPUS_BYTES})"
+                        )
+
+
 def validate(root: Path) -> list[str]:
     errors: list[str] = []
     catalogued = check_catalog(root, errors)
     check_orphans(root, catalogued, errors)
     check_decision_numbers(root, errors)
+    check_governance_controls(root, errors)
     check_links(root, errors)
     check_secrets(root, errors)
     return errors

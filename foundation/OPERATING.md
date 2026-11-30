@@ -1,8 +1,8 @@
 # Operating Method
 
-Version 1.1.0. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
+Version 1.2.0. History: [CHANGELOG.md](CHANGELOG.md). Which items the owner has adopted: [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md).
 
-How work moves through WeaverSkills on either platform. [FOUNDATION.md](FOUNDATION.md) says what the firm is and how it judges; [AUTHORIZATION.md](AUTHORIZATION.md) says what needs approval; [RULES.md](RULES.md) defines authority and normative vocabulary; [STANDARDS.md](STANDARDS.md) controls documentation and AI-generated language; [PROTOCOLS.md](PROTOCOLS.md) defines the controlled procedures; this file says how to start, track, hand off, and finish work. The applicable records and controls are determined by scope and risk; a shorter workflow MUST NOT omit a control required by those documents.
+How work moves through WeaverSkills on either platform. [FOUNDATION.md](FOUNDATION.md) defines firm identity and judgment principles; [AUTHORIZATION.md](AUTHORIZATION.md) defines Tier 1/Tier 2 authority, information classes, and skill risk classes; [RULES.md](RULES.md) defines policy precedence, incorporation-versus-adoption rules, and exception governance; [STANDARDS.md](STANDARDS.md) governs documentation, comments, evidentiary hygiene, and AI-authored text; [PROTOCOLS.md](PROTOCOLS.md) defines standard operating procedures; this file governs session startup, work sizing, task tracking, branches, handoffs, and reporting. Record-keeping scales to task scope and risk, provided no applicable authorization, attribution, or evidentiary control is bypassed.
 
 ## 1. Starting a session
 

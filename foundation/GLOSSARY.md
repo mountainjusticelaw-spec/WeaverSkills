@@ -1,6 +1,6 @@
 # Glossary
 
-Version 1.1.0. Definitions only; the rules are in the documents each entry points to ([index](README.md)).
+Version 1.2.0. Definitions only; the rules are in the documents each entry points to ([index](README.md)).
 
 ## Authority and records
 
@@ -9,11 +9,16 @@ Version 1.1.0. Definitions only; the rules are in the documents each entry point
 | Owner | The person who owns WeaverSkills and gives approvals | AUTHORIZATION.md |
 | Tier 1 | Action that proceeds on standing authorization and is reported afterward | AUTHORIZATION.md |
 | Tier 2 | Action that needs the owner's explicit approval naming that action or a clearly bounded class of actions | AUTHORIZATION.md |
-| Owner decision | Something the owner stated explicitly; records cite the statement | decisions/0003 |
-| Implemented convention | Agent-written practice in use; binds work here until changed, but is not an owner decision | decisions/0003 |
-| Unadopted proposal | Written down, not in force | decisions/0003 |
-| Open question | Needs the owner | decisions/0003 |
-| Incorporation | Text merged into `main`; it becomes the current record but is not thereby adopted | decisions/0004 |
+| Rule home | The single authoritative foundation document designated as the system of record for a control domain | foundation/README.md; RULES.md |
+| Normative control | A verifiable `GOV-*` or `STD-*` requirement defined in its designated Rule Home with complete control metadata | RULES.md; STANDARDS.md |
+| Control protocol | A sequenced `PRO-*` standard operating procedure binding a trigger event to required actions and verification evidence | PROTOCOLS.md |
+| Shadow claim | An assertion in prose or comments claiming retries, isolation, durability, security enforcement, or readiness without traced code/test evidence | STANDARDS.md |
+| Compensating control | An alternate technical or procedural safeguard bounding residual risk during an approved, time-limited Tier 1 exception | PROTOCOLS.md (`PRO-EXC-005`) |
+| Owner decision | Something the owner stated explicitly; records cite the statement | decisions/0003; RULES.md |
+| Implemented convention | Agent-written practice in use; binds work here until changed, but is not an owner decision | decisions/0003; RULES.md |
+| Unadopted proposal | Written down, not in force | decisions/0003; RULES.md |
+| Open question | Needs the owner | decisions/0003; RULES.md |
+| Incorporation | Text merged into `main`; it becomes the current record (`Implemented convention`) but is not thereby adopted | decisions/0004; RULES.md |
 | Decision record | A file in `decisions/`; "accepted" requires a cited owner statement | decisions/_TEMPLATE.md |
 | Engagement | Work with its own objective, kept in `engagements/<name>/`; its choices bind only that engagement | OPERATING.md section 3 |
 | Consuming project | A project that uses a skill, such as a law-office project; installing into one is Tier 2 | AUTHORIZATION.md |

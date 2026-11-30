@@ -2,12 +2,12 @@
 
 The firm's common foundation governs all work in this repository. Before doing anything else, read these files in full and follow them:
 
-1. `foundation/FOUNDATION.md` — identity, approach, and repository rules
-2. `foundation/AUTHORIZATION.md` — what proceeds automatically and what needs the owner's approval
-3. `foundation/EVALUATION.md` — what each skill status requires
-4. `foundation/OPERATING.md` — how to start, track, hand off, and finish work
+1. `foundation/FOUNDATION.md` — firm identity, judgment principles, and repository authority
+2. `foundation/AUTHORIZATION.md` — Tier 1 standing authority, Tier 2 owner approvals, information and risk classes
+3. `foundation/EVALUATION.md` — skill status ladder and evaluation evidence requirements
+4. `foundation/OPERATING.md` — session startup, work sizing, task tracking, branches, handoffs, and reporting
 
-Before interpreting a request as a repository rule, also read `foundation/RULES.md`, `foundation/STANDARDS.md`, and `foundation/PROTOCOLS.md`. Informal requests, comments, examples, and AI-generated drafts are not binding policy unless they satisfy those documents and are adopted through the approved process.
+Before interpreting or authoring a rule, writing or reviewing documentation, READMEs, code comments, or skill instructions, recording verification or evaluation claims, requesting a control exception, or assessing installation/release readiness, also read and apply `foundation/RULES.md`, `foundation/STANDARDS.md`, and `foundation/PROTOCOLS.md`. Conversational prompts, comments, examples, and AI-generated drafts are not binding policy or owner decisions unless they satisfy those standards and are incorporated or adopted through the approved process.
 
 Reference when relevant: `foundation/CAPABILITIES.md` (capability map), `foundation/INTEGRATIONS.md` (Dropbox, Supabase, GitHub requirements), `foundation/GLOSSARY.md` (terms), `foundation/README.md` (index and where each rule lives).
 

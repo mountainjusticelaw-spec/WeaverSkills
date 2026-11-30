@@ -1,6 +1,6 @@
 # Foundation
 
-Version 1.1.0. Index of the firm's governing documents. Everything here applies to every engagement and both platforms (Claude and ChatGPT/Codex).
+Version 1.2.0. Index of the firm's governing documents. Everything here applies to every engagement and both platforms (Claude and ChatGPT/Codex).
 
 **How the rules are built:** one baseline applies to every agent and skill, modeled on common industry practice. Extra controls attach only to the individual skills whose function needs them, through risk classes in [AUTHORIZATION.md](AUTHORIZATION.md); the firm as a whole does not carry the controls of its riskiest skill.
 
@@ -12,15 +12,15 @@ Version 1.1.0. Index of the firm's governing documents. Everything here applies 
 | [AUTHORIZATION.md](AUTHORIZATION.md) | What proceeds on standing authority (Tier 1) and what needs the owner's explicit approval (Tier 2) | Every session |
 | [EVALUATION.md](EVALUATION.md) | Skill statuses and the evidence each one requires | Every session |
 | [OPERATING.md](OPERATING.md) | Day-to-day method: starting, sizing, tasks, branches, handoffs, evidence labels, reporting | Every session |
+| [RULES.md](RULES.md) | Policy authority, Rule Home precedence, incorporation vs. adoption, control schema, and exception governance | Before interpreting/authoring rules, requesting exceptions, or resolving conflicts |
+| [STANDARDS.md](STANDARDS.md) | Documentation structure, code-comment invariants, evidentiary hygiene, and AI-output attribution | Before writing or reviewing docs, READMEs, comments, skills, or evidence claims |
+| [PROTOCOLS.md](PROTOCOLS.md) | Standard operating protocols for request translation, hygiene review, AI review, evidence recording, exceptions, and release disposition | Before executing request translation, review, evidence, exception, or release workflows |
 | [CAPABILITIES.md](CAPABILITIES.md) | What the firm offers and which skills support it | When scoping work |
 | [INTEGRATIONS.md](INTEGRATIONS.md) | Rules for GitHub, Dropbox, Supabase and credentials | When a step touches one of them |
-| [RULES.md](RULES.md) | Rule authority, precedence, normative vocabulary, rule records, and exceptions | When interpreting or creating a rule |
-| [STANDARDS.md](STANDARDS.md) | Documentation, comment, evidence, and AI-language requirements | When writing or reviewing repository text |
-| [PROTOCOLS.md](PROTOCOLS.md) | Procedures for translating requests, reviewing AI text, recording evidence, handling exceptions, and deciding releases | When performing a controlled workflow |
 | [GLOSSARY.md](GLOSSARY.md) | Terms and how the evidence-label sets correspond | When a term is unclear |
 | [CHANGELOG.md](CHANGELOG.md) | Version history of these files | When tracing a change |
 
-Platform entry points: [CLAUDE.md](../CLAUDE.md) (imports the first four documents) and [AGENTS.md](../AGENTS.md) (tells Codex to read them).
+Platform entry points: [CLAUDE.md](../CLAUDE.md) (imports the first four documents every session and triggers `RULES.md`, `STANDARDS.md`, and `PROTOCOLS.md` on applicable work) and [AGENTS.md](../AGENTS.md) (directs Codex to read the same files under the same triggers).
 
 ## Where each rule lives
 
@@ -43,9 +43,9 @@ Each rule has one home. Other files link to it rather than restate it. When a su
 | Dropbox location, layout and write rules | INTEGRATIONS.md "Dropbox"; authority for writes in AUTHORIZATION.md |
 | Supabase adoption and requirements | INTEGRATIONS.md "Supabase" |
 | Credentials and confidential material | FOUNDATION.md "Credentials and confidential material"; handling in INTEGRATIONS.md "Credentials" |
-| Rule authority, precedence, and exceptions | RULES.md |
-| Normative language, comments, README claims, and AI-generated text | STANDARDS.md |
-| Request translation, evidence claims, exceptions, and release disposition | PROTOCOLS.md |
+| Policy authority, Rule Home precedence, incorporation vs. adoption, control schema, and exceptions | RULES.md; checked by `scripts/validate.py` |
+| Documentation structure, comment invariants, README/status claims, and AI-output attribution | STANDARDS.md; checked by `scripts/validate.py` |
+| Request translation, doc/comment review, AI change review, evidence recording, exceptions, and release disposition | PROTOCOLS.md; checked by `scripts/validate.py` |
 | License policy for upstream skills | [sources/README.md](../sources/README.md) |
 | Engagement records | [engagements/README.md](../engagements/README.md) and OPERATING.md section 3 |
 | Lessons and their status | [knowledge/README.md](../knowledge/README.md) |
