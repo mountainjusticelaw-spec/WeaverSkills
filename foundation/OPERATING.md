@@ -50,6 +50,7 @@ Every governing document binds work at all times. To keep the instructions loade
 | [CAPABILITIES.md](CAPABILITIES.md) | Scoping work or describing the firm's services |
 | [GLOSSARY.md](GLOSSARY.md) | A term whose defined meaning matters to the work |
 | [README.md](README.md) (register) | Locating a rule's home |
+| [CHANGELOG.md](CHANGELOG.md) | Tracing a change to a governing document; recording a version change |
 
 When it is unclear whether a trigger applies, the document SHALL be read. Both platform entry files SHALL name the same session-start documents and the same trigger documents; `scripts/test_governance_documents.py` checks this and the session-start size budget.
 

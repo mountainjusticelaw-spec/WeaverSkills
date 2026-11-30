@@ -35,7 +35,7 @@ Precedence runs from tier 1 down; a lower tier implements a higher one and does 
 | 7 | WS-REF-002 | [GLOSSARY.md](GLOSSARY.md) | Reference | Terms and how the evidence-label sets correspond | On trigger |
 | 7 | WS-REF-003 | README.md (this register) | Reference | Document index and rule homes | On trigger |
 | 7 | WS-REF-005 | [QUICK-REFERENCE.md](QUICK-REFERENCE.md) | Reference | One-page summary of the rules most often needed; creates no requirement | Every session |
-| 7 | WS-REF-004 | [CHANGELOG.md](CHANGELOG.md) | Reference | Version history of these documents | When tracing a change |
+| 7 | WS-REF-004 | [CHANGELOG.md](CHANGELOG.md) | Reference | Version history of these documents | On trigger |
 
 Every document binds work at all times; "Load" says when it is read. Session-start documents are read at the start of every session; the others are read before the work that triggers them ([OPERATING.md](OPERATING.md) section 1.1). Platform entry points: [CLAUDE.md](../CLAUDE.md) imports the session-start documents; [AGENTS.md](../AGENTS.md) directs Codex to read the same set. `scripts/test_governance_documents.py` checks that both name the same session-start and trigger documents.
 

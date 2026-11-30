@@ -44,7 +44,7 @@ R = responsible, A = accountable, C = consulted, I = informed.
 | Approve a Tier 2 action | A/R | C | I | I |
 | Perform Tier 1 work and record evidence | I | A/R | I | I |
 | Approve an exception | A/R | C | C | I |
-| Evaluate a skill | I | C | I | A/R |
+| Evaluate a skill | A | R (records the run; judges only when no independent judge is available, recorded as `builder`) | I | R (judges, where available) |
 | Merge to `main` | A/R | I | I | C |
 | Issue a release disposition ([PROTOCOLS.md](PROTOCOLS.md) P-06) | A/R | C | I | C |
 
@@ -194,7 +194,7 @@ To keep the register maintainable, the following fields are resolved once here a
 
 - **Control table:** each governing document SHALL carry document ID, document type, version, classification, policy owner, approver, review cycle, next scheduled review and adoption status. Reference documents MAY omit the review cycle.
 - **Identifiers:** `WS-<TYPE>-<NNN>`, where TYPE is CHR (charter), GOV (framework), POL (policy), STD (standard), PRC (procedure), CAT (register) or REF (reference). Identifiers are never reused.
-- **Versions:** semantic versioning. Major for a change of meaning, structure or authority; minor for an added requirement or section; patch for a correction that changes no requirement. Every version change is recorded in [CHANGELOG.md](CHANGELOG.md).
+- **Versions:** semantic versioning. Major for a change of meaning or authority, or a reorganization that moves requirements between sections or documents; minor for an added requirement or section; patch for a change that alters no requirement (corrections, wording, document control, titles, section numbering). A version moves by at least the level its largest change requires. Every version change is recorded in [CHANGELOG.md](CHANGELOG.md).
 - **Stable references:** section names and numbers cited elsewhere in the repository (for example "Tier 2 item 3", "Risk classes", "OPERATING.md section 4") SHALL be preserved across revisions or redirected in the same change. `scripts/test_governance_documents.py` checks them.
 - **No current state:** governing documents hold requirements, not status. Counts, statuses and dated observations belong in [STATUS.md](../STATUS.md), [BACKLOG.md](../BACKLOG.md), [catalog.json](../catalog.json) or `knowledge/records/`.
 

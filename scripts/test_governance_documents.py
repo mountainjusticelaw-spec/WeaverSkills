@@ -23,7 +23,7 @@ GOVERNING = [
     "FOUNDATION.md", "RULES.md", "AUTHORIZATION.md", "EVALUATION.md", "STANDARDS.md",
     "INTEGRATIONS.md", "OPERATING.md", "PROTOCOLS.md", "CONTROLS.md",
 ]
-REFERENCE = ["CAPABILITIES.md", "GLOSSARY.md", "README.md", "QUICK-REFERENCE.md"]
+REFERENCE = ["CAPABILITIES.md", "GLOSSARY.md", "README.md", "QUICK-REFERENCE.md", "CHANGELOG.md"]
 REQUIRED_FIELDS = [
     "Document ID", "Document type", "Version", "Classification", "Policy owner", "Approver",
     "Next scheduled review", "Adoption status",
@@ -77,7 +77,7 @@ class DocumentControl(unittest.TestCase):
 
     def test_register_lists_every_document(self) -> None:
         register = (FOUNDATION / "README.md").read_text(encoding="utf-8")
-        for name in GOVERNING + REFERENCE + ["CHANGELOG.md"]:
+        for name in GOVERNING + REFERENCE:
             self.assertIn(name, register, f"the register does not list {name}")
 
 
@@ -198,6 +198,39 @@ class StableReferences(unittest.TestCase):
         evaluation = self.text("EVALUATION.md")
         for name in ["Status ladder", "The evaluation bar", "Re-evaluation"]:
             self.assertRegex(evaluation, rf"(?m)^## \d+\. {name}$", name)
+
+
+class CitedSections(unittest.TestCase):
+    """Every "<DOC>.md section N", "<DOC>.md §N" and "P-0N" citation in the governing documents, entry files and
+    root README resolves to a heading in that document; detects a renumbered or renamed section left cited."""
+
+    CITATION = re.compile(
+        r"\b([A-Z][A-Z-]*)\.md(?:\]\([^)]*\))?(?: \"[^\"]+\")? (?:section|sections|§)\s?(\d+(?:\.\d+)?)")
+
+    def sources(self) -> list[Path]:
+        return sorted(FOUNDATION.glob("*.md")) + [REPO / "CLAUDE.md", REPO / "AGENTS.md", REPO / "README.md"]
+
+    def test_section_citations_resolve(self) -> None:
+        checked = 0
+        for source in self.sources():
+            text = source.read_text(encoding="utf-8")
+            for doc, number in self.CITATION.findall(text):
+                target = FOUNDATION / f"{doc}.md"
+                if not target.is_file():
+                    continue
+                heading = rf"(?m)^#{{2,3}} {re.escape(number)}\.? "
+                self.assertRegex(target.read_text(encoding="utf-8"), heading,
+                                 f"{source.name} cites {doc}.md section {number}, which has no such heading")
+                checked += 1
+        self.assertGreater(checked, 30, "too few section citations found; the pattern may have broken")
+
+    def test_protocol_citations_resolve(self) -> None:
+        protocols = (FOUNDATION / "PROTOCOLS.md").read_text(encoding="utf-8")
+        defined = set(re.findall(r"(?m)^## (P-\d{2}) ", protocols))
+        self.assertEqual(defined, {f"P-0{n}" for n in range(1, 7)})
+        for source in self.sources():
+            for cited in re.findall(r"\bP-\d{2}\b", source.read_text(encoding="utf-8")):
+                self.assertIn(cited, defined, f"{source.name} cites {cited}, which PROTOCOLS.md does not define")
 
 
 class ExcludedWording(unittest.TestCase):

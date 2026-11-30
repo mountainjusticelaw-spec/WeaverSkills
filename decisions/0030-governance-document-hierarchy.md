@@ -33,6 +33,8 @@ Restatements of existing rules keep their meaning. These are new or changed:
   - a decision record is required when the owner approves an exception;
   - read-only audits use read-only git forms;
   - both entry files name the same documents.
+- **Version rule** (`RULES.md` section 9.3): major for a change of meaning or authority or a reorganization that moves requirements; patch for changes that alter no requirement, including document control and numbering; a version moves by at least the level its largest change requires.
+- **Release disposition for changes that are not skills** records the tests run, the reversal path and the remaining risks (`PROTOCOLS.md` P-06).
 - **Not adopted:** a firm-wide rule that urgency never permits action without approval. Decision 0019 keeps that rule for `weaver-it` only.
 
 ## Alternatives considered

@@ -18,6 +18,7 @@ Every governing document binds work at all times. Read each of the following in 
 - `foundation/CAPABILITIES.md` — service catalog
 - `foundation/GLOSSARY.md` — defined terms
 - `foundation/README.md` — document register and rule homes
+- `foundation/CHANGELOG.md` — version history
 
 ## Claude-specific notes
 

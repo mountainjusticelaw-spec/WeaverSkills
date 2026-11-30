@@ -14,9 +14,9 @@
 
 ## 1. Purpose and use
 
-This catalog lists every firm-wide control: what it requires, where the requirement lives, who operates it, what triggers it, what evidence shows it operated, and whether it is enforced automatically or performed manually. It is the rule register required by [RULES.md](RULES.md) section 9; each row, with the fields inherited under section 9.2, is that rule's record.
+This catalog lists every firm-wide control in the framework, policy, standards and procedures, and the charter rules that operate as controls: what it requires, where the requirement lives, who operates it, what triggers it, what evidence shows it operated, and whether it is enforced automatically or performed manually. It is the rule register required by [RULES.md](RULES.md) section 9; each row, with the fields inherited under section 9.2, is that rule's record.
 
-The catalog summarizes; it does not restate requirements in full. **The home governs.** When a summary here and its home disagree, the home controls and this catalog is corrected.
+Charter principles not listed here (for example FOUNDATION.md sections 1 to 5 and 14 to 17) are governed by the charter directly; an exception request or report cites them by charter section in place of a rule ID. The catalog summarizes; it does not restate requirements in full. **The home governs.** When a summary here and its home disagree, the home controls and this catalog is corrected.
 
 Read this catalog when changing a governing document, preparing an exception, approving an installation or release, or auditing the firm's controls.
 
@@ -71,7 +71,7 @@ Read this catalog when changing a governing document, preparing an exception, ap
 | EVL-01 | A skill's status is supported by the evidence its status requires | EVALUATION.md §2 | Agent | Status change | Package files; catalog | Automated (`validate.py`) |
 | EVL-02 | Cases cover activation, core tasks and edge cases, with critical markers and A/T/E IDs | EVALUATION.md §3.1 | Agent | Case file change | `evals/cases.md` | Automated (`validate.py`) |
 | EVL-03 | Each evaluation run records date, platform, model, version, fingerprint, judge and a result for every case | EVALUATION.md §3.2 | Agent, Reviewer | Evaluation run | `evals/results.json` | Automated (`validate.py`) |
-| EVL-04 | `evaluated` requires a current run with every critical case passing and accepted limitations recorded in `SKILL.md` | EVALUATION.md §3.3 | Reviewer | Claim of `evaluated` | `evals/results.json`; `SKILL.md` | Automated (`validate.py`) |
+| EVL-04 | `evaluated` requires a current run with every critical case passing and accepted limitations recorded in `SKILL.md` | EVALUATION.md §3.3 | Reviewer, or Agent recorded as `builder` | Claim of `evaluated` | `evals/results.json`; `SKILL.md` | Automated (`validate.py`) |
 | EVL-05 | Independence of the judge is recorded; pass-rate percentages are not the bar | EVALUATION.md §3.3; OPERATING.md §8 | Reviewer | Evaluation run | `judge_relationship` | Manual; field Automated |
 | EVL-06 | A change to package content or cases makes earlier runs stale; material changes trigger re-evaluation | EVALUATION.md §4 | Agent | Package or case change | Evaluation fingerprint | Automated (`validate.py`) |
 
@@ -96,13 +96,16 @@ Read this catalog when changing a governing document, preparing an exception, ap
 | QA-01 | Reports state what changed, why, what was run, results and limitations | FOUNDATION.md §9; OPERATING.md §10 | Agent | Completing work | Report | Manual |
 | QA-02 | No claim that code ran, a connection worked, a deployment completed or a skill was installed unless it occurred | FOUNDATION.md §9 | Agent | Any completion claim | Command output or record | Manual |
 | QA-03 | Notes and assessments carry evidence labels | OPERATING.md §9 | Agent | Research, assessment, inspection or lesson | Labels in the record | Manual |
+| QA-04 | Primary sources are preferred, and changing technical information is verified with its version and applicability | FOUNDATION.md §7 | Agent | Research or a technical claim | Sources cited in the record | Manual |
+| QA-05 | Source material is inspected before it is claimed as reviewed; availability is not inspection and inspection is not execution | FOUNDATION.md §7 | Agent | Any claim of review | Paths or commands in the record | Manual |
+| QA-06 | Review findings carry one finding class, evidence, practical impact and acceptance criteria | FOUNDATION.md §8 | Agent, Reviewer | Review of existing work | Findings record | Manual |
 
 ## 7. Integrations and releases (INT, REL)
 
 | ID | Control | Home | Operator | Trigger | Evidence | Enforcement |
 |---|---|---|---|---|---|---|
 | INT-01 | GitHub `main` is authoritative; agents hold only read/write access to this repository | INTEGRATIONS.md §3; FOUNDATION.md §13.1 | Owner, Agent | Access request; record conflict | Access configuration | Manual |
-| INT-02 | CI runs the validator and tests on pull requests and pushes to `main` | INTEGRATIONS.md §3 | Agent | Pull request; push to `main` | Workflow run | Automated (configured); merge enforcement depends on repository settings |
+| INT-02 | The CI workflow is configured to run the validator and tests on pull requests and pushes to `main`; execution for a commit is claimed only from that commit's workflow run record | INTEGRATIONS.md §3; STANDARDS.md §5 | Agent | Pull request; push to `main`; any claim that CI passed | Workflow file; workflow run record for the commit | Configured in the workflow file; merge enforcement depends on repository settings |
 | INT-03 | Dropbox writes go only to the AI skills folder, never overwrite a stored version, and are verified by name, size and hash | INTEGRATIONS.md §4 | Agent | Dropbox write | Verification comparison | Manual |
 | INT-04 | Edits made in Dropbox are not recognized until brought back through a PR | INTEGRATIONS.md §4; FOUNDATION.md §13.1 | Agent | Edit found in Dropbox | Pull request | Manual |
 | INT-05 | Supabase is not connected until a recorded trigger; it is derived only, with row-level security and keys in a secret store | INTEGRATIONS.md §5 | Owner, Agent | Stage 3 adoption | Adoption decision; sync log | Manual |

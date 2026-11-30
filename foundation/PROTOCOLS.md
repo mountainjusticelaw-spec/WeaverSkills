@@ -118,8 +118,8 @@ A protocol is complete only when its exit criteria are met. A step that cannot b
 | Exit criteria | The owner has issued a disposition of APPROVED, CONDITIONAL or BLOCKED, recorded with its conditions and expiry |
 
 1. Identify the exact commit and the artifacts concerned, with their digests (the evaluation fingerprint for a skill).
-2. Confirm the controls required by the skill's risk class ([AUTHORIZATION.md](AUTHORIZATION.md) section 5) are present, and that `scripts/validate.py` passes at that commit.
-3. Collect the evaluation evidence the status and risk class require ([EVALUATION.md](EVALUATION.md)), including any `supervised_install` approval.
+2. For a skill: confirm the controls required by its risk class ([AUTHORIZATION.md](AUTHORIZATION.md) section 5) are present, and that `scripts/validate.py` passes at that commit. For any other change (an application, infrastructure or configuration change): record the tests and checks run at that commit and their results ([STANDARDS.md](STANDARDS.md) section 5).
+3. For a skill: collect the evaluation evidence its status and risk class require ([EVALUATION.md](EVALUATION.md)), including any `supervised_install` approval. For any other change: record how the change is reversed and the risks known to remain. Steps that apply only to skills do not hold the protocol open for other changes.
 4. Record the state of repository governance that bears on the decision: whether CI passed at the commit, and whether merge enforcement is active on `main` ([INTEGRATIONS.md](INTEGRATIONS.md) "GitHub").
 5. List each open evidence gap and its risk to the consuming project.
 6. Present the package (steps 1 to 5), the action, its effect and how to reverse it ([AUTHORIZATION.md](AUTHORIZATION.md) section 2).

@@ -20,7 +20,7 @@ This standard sets verifiable requirements for repository text that can influenc
 
 ## 2. Scope
 
-The standard applies to text written or changed in this repository after its adoption. Historical records (decision records, evaluation transcripts, lesson records, quoted material) are not rewritten to meet it; quoted informal language is permitted when labeled as a quotation.
+The standard applies to text written or changed in this repository after the standard is incorporated on `main` ([RULES.md](RULES.md) section 5.3). Historical records (decision records, evaluation transcripts, lesson records, quoted material) are not rewritten to meet it; quoted informal language is permitted when labeled as a quotation.
 
 ## 3. README standards
 

@@ -1,5 +1,16 @@
 # Foundation changelog
 
+| Document control | |
+|---|---|
+| Document ID | WS-REF-004 |
+| Document type | Reference |
+| Version | 1.0.0 |
+| Classification | Internal |
+| Policy owner | Owner |
+| Approver | Owner |
+| Next scheduled review | 2027-11-26 |
+| Adoption status | Record only; creates no requirement. Format per [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
+
 History of the files in `foundation/`. The documents themselves carry only their current version. Owner adoption of what they contain is recorded in [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md); a merge to `main` incorporates text but does not adopt it ([decision 0004](../decisions/0004-merge-to-main-is-incorporation.md)).
 
 ## Current versions
@@ -19,6 +30,7 @@ History of the files in `foundation/`. The documents themselves carry only their
 | [GLOSSARY.md](GLOSSARY.md) | 2.0.0 | Governance terms: roles, governing document, control, keywords, nonconformity, exception, release disposition ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
 | [QUICK-REFERENCE.md](QUICK-REFERENCE.md) | 1.0.0 | New: one-page summary loaded at session start; creates no requirement ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
 | [README.md](README.md) | 2.0.0 | Governing document register with tiers, load timing and rule homes ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
+| [CHANGELOG.md](CHANGELOG.md) | 1.0.0 | Document control table; read on trigger ([decision 0030](../decisions/0030-governance-document-hierarchy.md)) |
 
 `scripts/test_governance_documents.py` checks that each version above matches the version in that document's control table.
 
@@ -38,6 +50,7 @@ History of the files in `foundation/`. The documents themselves carry only their
 
 ### Fixed
 - Root `README.md` named `results.md` as required for `evaluated`; the validator requires `evals/results.json`.
+- After review of PR #89 (Codex, Cursor Bugbot): P-06 gives changes other than skills their own evidence path; STANDARDS applies from incorporation; the RACI lets the control operator record builder-judged evaluations; the version rule defines structure precisely and sets a minimum bump; CONTROLS adds charter rules QA-04 to QA-06 and states how other charter principles are cited; INT-02 is stated as configuration, with execution claimed from a workflow run record; CHANGELOG.md has document control and is read on trigger; `test_governance_documents.py` checks every section and protocol citation.
 - Comments in `scripts/export_skills.py`, `scripts/test_export_skills.py`, `scripts/test_handoff_template.py` and `scripts/test_lesson_template.py` rewritten as invariants, mechanisms and detected defects; the export swap docstring now states that process termination between renames is not covered and how the earlier copy is recovered.
 
 ## Earlier history
