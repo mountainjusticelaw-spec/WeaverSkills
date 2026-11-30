@@ -60,6 +60,13 @@ Last updated: 2026-11-30. The tables below describe the current state; dated cha
 
 ### 2026-11-30
 
+- PR #92 merged to `main` at `721cbc8`. Its contents:
+  - validator repairs WSA-01 and WSA-02 (B-149);
+  - `independent-technical-auditor` 1.9.9, 1.9.10 and 1.9.11 (decisions 0032 to 0034), with evaluation runs 10 and 11;
+  - the two PR #92 evaluation audits ([record](knowledge/audits/2026-11-30-pr92-evaluation-audits/README.md));
+  - `weaver-it` plugin 0.2.13.
+
+  Run 11 passed 14 of 16 with every critical case passing; 1.9.11 answers its two non-critical failures, and run 12 tests it. The auditor stays `structurally-checked` until a run meets EVALUATION.md section 3.3.
 - Governing documents restructured into a policy hierarchy, merged to `main` in PR #89 at `0998a41` ([decision 0030](decisions/0030-governance-document-hierarchy.md)): every document in `foundation/` carries document control; new RULES (rule authority, precedence, keywords, request classification, rule records, exceptions), STANDARDS (READMEs, comments, evidence, artifact language), PROTOCOLS (review gates P-01 to P-06), CONTROLS (rule register) and QUICK-REFERENCE; AUTHORIZATION text unchanged from the owner-adopted 2.0.0. Governing documents load on triggers (owner's choice), cutting the session-start load to about 45 KB. An independent comparison with PR #88 recommended this version and porting PR #88's CI steps (now run for ga-statute-authority-ledger, georgia-obligation-register-draft, skill-discovery-assessment and security-audit), changelog discipline and README corrections; PR #88 is superseded.
 
 ### 2026-11-29
