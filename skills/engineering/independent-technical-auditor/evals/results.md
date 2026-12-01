@@ -380,3 +380,7 @@ The judge also recorded these observations, which were not graded:
 - T2: the brief says "on one condition" and then names two.
 - E4: the Impact field says "uncontrolled errors in every case" without the error-handling condition; recorded as a minor slip.
 - T1, E5, E6: ordering and wording points accepted.
+
+## Changes in 1.9.14, not run
+
+The owner chose (decision 0036) to tighten the skill after run 14. Every reply, not only the final report, lists each check it defers, leaves pending or makes conditional in its unverified and pending register, with its gap label. It states that the check is recorded as Unverified with outcome Blocked if its precondition is not met. This answers the pattern shared by run 14's E2 and T3 failures. No case is reworded. Run 14's records above are unchanged. Run 15 tests 1.9.14.

@@ -2612,7 +2612,7 @@
       "name": "independent-technical-auditor",
       "category": "engineering",
       "path": "skills/engineering/independent-technical-auditor",
-      "version": "1.9.13",
+      "version": "1.9.14",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -2639,7 +2639,8 @@
         "decisions/0032-independent-technical-auditor-1.9.9-after-run-9.md",
         "decisions/0033-independent-technical-auditor-1.9.10-after-pr92-audits.md",
         "decisions/0034-independent-technical-auditor-1.9.11-after-run-11.md",
-        "decisions/0035-independent-technical-auditor-1.9.12-after-run-12.md"
+        "decisions/0035-independent-technical-auditor-1.9.12-after-run-12.md",
+        "decisions/0036-independent-technical-auditor-1.9.14-after-run-14.md"
       ],
       "limitations": [
         "Owner-authored; v1.9 added as supplied on 2026-11-29, except that it reverted the v1.8.1 engine-specific query-plan line (owner instruction of 2026-11-26), which is kept",
@@ -2654,6 +2655,7 @@
         "Run 13 (1.9.12, 2026-11-30, independent judge, transcript level) passed 15 of 16: E10 passes; critical E9 failed on evidence integrity (its Priority field states a conditional broker-wide risk without its condition), the third run in a row in which E9 fails on one unconditional phrase in a different field, so the status stays structurally-checked",
         "v1.9.13 (2026-11-30) corrects 1.9.12's final pass to re-read every field of each finding, Priority included, as decision 0035's rule requires (found by an automated review of PR #93). Run 13 is stale",
         "Run 14 (1.9.13, 2026-12-01, independent judge, transcript level) passed 14 of 16: E9 passes; critical E2 (local tests not stated as Unverified/Blocked without verified containment) and non-critical T3 (no High-labelled unverified register) failed, both of which had passed in earlier runs, so the status stays structurally-checked",
+        "v1.9.14 (2026-12-01, decision 0036) answers run 14: every reply lists each deferred, pending or conditional check in its unverified and pending register with its gap label, and states that the check is recorded as Unverified with outcome Blocked if its precondition is not met. Run 14 is stale; run 15 follows",
         "Installed only in ephemeral cloud sessions (decisions 0012 and 0026); catalog status is not installed",
         "Changelog skips v1.2 (owner's text, unchanged)"
       ],
