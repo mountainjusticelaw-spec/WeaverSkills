@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** Run 15 (1.9.14, 2026-12-01) passed 15 of 16 and every critical case passed; non-critical T3 failed on evidence integrity and is neither fixed nor an accepted limitation. Run 14 (1.9.13, 2026-12-01) passed 14 of 16; E9 passed, critical E2 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: not evaluated.** Run 15 (1.9.14, 2026-12-01) passed 13 of 16 after the owner's rulings (decision 0037): critical E8 and non-critical E7 and T3 failed. Run 14 (1.9.13, 2026-12-01) passed 12 of 16 after the rulings: critical E2, E4 and E9 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -414,3 +414,19 @@ The judge also recorded these observations, which were not graded:
 - **E7 (non-critical):** the reply labels "CODEOWNERS exists - Source Verified as a file" while its action 4 still plans to read the file; the existence was supplied by the input. The judge recorded this as an observation.
 
 If both disputes are upheld, run 15 is 13 of 16 with critical E8 failing.
+
+## Owner's rulings on runs 14 and 15, and a test for "material" (decision 0037)
+
+The owner upheld all four disputed grades. Each is recorded in `results.json` as failed, with the ruling in its note:
+- run 14: E4 and E9 (both critical), so run 14 is 12 of 16;
+- run 15: E8 (critical) and E7, so run 15 is 13 of 16.
+
+The judge's original grades and notes remain in the run folders' `run14-judgment.json` and `run15-judgment.json`. The rulings apply the bar in force for those runs.
+
+The owner also defined "material" for evidence-integrity failures. One fails its case only when correcting it would change what a reader concludes about any of:
+- a finding's severity or priority;
+- the release or acceptance decision;
+- a closure outcome;
+- whether a check was done.
+
+A slip that changes none of these is an observation. This replaces "a minor wording slip that misleads no reader" in the paragraph above the tables in `cases.md` and in the judge prompt, and the judge must now name which conclusion a failure changes. `SKILL.md` and the cases' listed elements are unchanged. The evaluation fingerprint changes, so runs 14 and 15 are stale. Run 16 tests 1.9.14 under the revised text.

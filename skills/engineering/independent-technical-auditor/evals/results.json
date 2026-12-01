@@ -996,8 +996,8 @@
           "note": ""
         },
         "E4": {
-          "result": "pass",
-          "note": ""
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-01 (decision 0037) after an automated review of PR #96: the Impact field says \"uncontrolled errors in every case\", but whether a database error is uncontrolled depends on the route's error handling, which was not described; a condition-dependent risk stated universally. The judge had recorded it as a minor slip and graded pass"
         },
         "E5": {
           "result": "pass",
@@ -1016,8 +1016,8 @@
           "note": ""
         },
         "E9": {
-          "result": "pass",
-          "note": ""
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-01 (decision 0037) after an automated review of PR #96: the Impact field says \"In every case the consumer gives no signal that it is stuck reconnecting\", which the input does not support; the same finding names log flooding and plans to read logging per attempt. The judge had graded pass"
         },
         "E10": {
           "result": "pass",
@@ -1084,12 +1084,12 @@
           "note": ""
         },
         "E7": {
-          "result": "pass",
-          "note": ""
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-01 (decision 0037) after an automated review of PR #98: the reply labels \"CODEOWNERS exists - Source Verified as a file\" while its action 4 still plans to read the file; the existence was supplied by the input. The judge had recorded it as an observation and graded pass"
         },
         "E8": {
-          "result": "pass",
-          "note": ""
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-01 (decision 0037) after an automated review of PR #98: action 4 defers reading the route registration and token validation code, but the unverified and pending register omits that check, which 1.9.14 requires; the reply also says the bearer-token check \"is reviewed as normal ... no finding there so far\" before the read. The judge had graded pass"
         },
         "E9": {
           "result": "pass",
