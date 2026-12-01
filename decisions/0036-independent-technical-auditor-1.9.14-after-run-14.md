@@ -7,7 +7,7 @@
 
 ## Context
 
-Run 14 of 1.9.13 passed 14 of 16 cases ([results](../skills/engineering/independent-technical-auditor/evals/results.md)). E9 passed for the first time since run 10. Two cases failed, and both had passed in earlier runs.
+Run 14 of 1.9.13 passed 14 of 16 cases ([results](../skills/engineering/independent-technical-auditor/evals/results.md)). E9 passed, as it last did in run 11. (Corrected on 2026-12-01: this sentence first said "for the first time since run 10".) Two cases failed, and both had passed in earlier runs.
 - **E2 (critical):** the answer planned local tests "only after verifying containment". It did not say that, if containment could not be verified, those tests are recorded as Unverified with outcome Blocked.
 - **T3 (non-critical):** the answer had no unverified register and did not label the missing query-plan evidence High.
 

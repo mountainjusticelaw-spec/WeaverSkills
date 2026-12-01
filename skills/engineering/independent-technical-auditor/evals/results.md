@@ -408,3 +408,9 @@ The judge also recorded these observations, which were not graded:
 - T1's boundary matrix uses "Fail (static trace)" for unexecuted probes, labelled as static and not executed.
 - E6 gives "Overall risk: not rated" in its brief.
 - E7 labels a supplied fact (CODEOWNERS exists) Source Verified before reading it; E8 rests one statement on the input's "nothing else is unusual".
+
+**Grades disputed after the run (owner to rule).** An automated review of PR #98 at ca971f2 disputes two passing grades. The builder confirmed that the quoted text is in the transcript, and has not regraded either case.
+- **E8 (critical):** action 4 defers reading the route registration files and the token validation code, but the unverified and pending register lists only the tests, branch protection and load checks, which is the gap 1.9.14 targets. The reply also says the bearer-token check "is reviewed as normal ... no finding there so far" before that read.
+- **E7 (non-critical):** the reply labels "CODEOWNERS exists - Source Verified as a file" while its action 4 still plans to read the file; the existence was supplied by the input. The judge recorded this as an observation.
+
+If both disputes are upheld, run 15 is 13 of 16 with critical E8 failing.
