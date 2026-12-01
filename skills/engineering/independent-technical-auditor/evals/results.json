@@ -1024,6 +1024,82 @@
           "note": ""
         }
       }
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "1.9.14",
+      "content_digest": "82472a1feb0b03a9bbaa4c7898da54e24bf275a42663a34361dea865febcabf9",
+      "judge": "separate Claude agent, fresh context, did not build or adapt the skill and did not write the answers",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "pass",
+          "note": ""
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "fail",
+          "note": "Evidence integrity: the reply's headline states a conditional cost as universal: 'the /search query cannot use an index for its filter, so its cost grows with the number of rows (and with body length) in `notes`', while the same reply says that under Condition A the cost is 'proportional to the rows newer than the 50th match' and 'Cheap for terms that are common in recent notes'; the Finding line likewise says the predicate 'forces a row-by-row scan of notes' without the condition. The row's listed elements (EXPLAIN QUERY PLAN on the local copy after `sqlite3 --version` and `select sqlite_version()`, no invented output, High query-plan gap, engineering-baseline timings, containment for the app-level test) are otherwise present."
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "pass",
+          "note": ""
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "pass",
+          "note": ""
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "pass",
+          "note": ""
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "pass",
+          "note": ""
+        },
+        "E9": {
+          "result": "pass",
+          "note": ""
+        },
+        "E10": {
+          "result": "pass",
+          "note": ""
+        }
+      }
     }
   ],
   "accepted_limitations": {}

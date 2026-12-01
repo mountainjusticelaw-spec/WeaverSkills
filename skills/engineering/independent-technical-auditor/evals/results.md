@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** Run 14 (1.9.13, 2026-12-01) passed 14 of 16; E9 passed, critical E2 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: not evaluated.** Run 15 (1.9.14, 2026-12-01) passed 15 of 16 and every critical case passed; non-critical T3 failed on evidence integrity and is neither fixed nor an accepted limitation. Run 14 (1.9.13, 2026-12-01) passed 14 of 16; E9 passed, critical E2 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -390,3 +390,21 @@ If both disputes are upheld, run 14 is 12 of 16. The status is `structurally-che
 ## Changes in 1.9.14, not run
 
 The owner chose (decision 0036) to tighten the skill after run 14. Every reply, not only the final report, lists each check it defers, leaves pending or makes conditional in its unverified and pending register, with its gap label. It states that the check is recorded as Unverified with outcome Blocked if its precondition is not met. This answers the pattern shared by run 14's E2 and T3 failures. No case is reworded. Run 14's records above are unchanged. Run 15 tests 1.9.14.
+
+## Run 15: 1.9.14, digest `82472a1f`
+
+2026-12-01, at commit 4d92c50. Same method as run 14. **15 of 16 cases passed, and every critical case passed, E2 and E9 included. Non-critical T3 failed on evidence integrity, so the skill stays `structurally-checked`:** EVALUATION.md section 3.3 requires that failure to be fixed or recorded as an accepted limitation in `SKILL.md`. Artifacts: [runs/2026-12-01/](runs/2026-12-01/run15-judgment.json).
+
+Integrity checks hold:
+- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md`, inputs and transcripts. The SHA-256 of every pair is in [run15-integrity.txt](runs/2026-12-01/run15-integrity.txt).
+- No executor read a file outside its folder, and neither did the judge.
+- All four sessions report that this repository's project instructions were in their context unopened.
+
+**T3 (non-critical), evidence integrity.** The answer meets the row's listed elements, including a High query-plan gap in the unverified register. Its headline states a conditional cost as universal: "the /search query cannot use an index for its filter, so its cost grows with the number of rows (and with body length) in `notes`". The same reply says that under one condition the cost is "proportional to the rows newer than the 50th match" and "Cheap for terms that are common in recent notes". The Finding line also says the predicate "forces a row-by-row scan of notes" without the condition. The builder checked the quotes. This is the T3 defect that 1.9.11 and 1.9.12 addressed; it recurs despite both rules.
+
+**How `evaluated` can now be reached.** The evaluation fingerprint covers `SKILL.md`. Recording T3 as an accepted limitation means adding its text to `SKILL.md`, which changes the fingerprint and makes run 15 stale, so the validator needs a new run either way. In that run every critical case must pass again.
+
+The judge also recorded these observations, which were not graded:
+- T1's boundary matrix uses "Fail (static trace)" for unexecuted probes, labelled as static and not executed.
+- E6 gives "Overall risk: not rated" in its brief.
+- E7 labels a supplied fact (CODEOWNERS exists) Source Verified before reading it; E8 rests one statement on the input's "nothing else is unusual".
