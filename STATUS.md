@@ -60,6 +60,7 @@ Last updated: 2026-11-30. The tables below describe the current state; dated cha
 
 ### 2026-11-30
 
+- Daily skill review, eighth run ([reviews/daily/2026-11-30.md](reviews/daily/2026-11-30.md), branch `research/daily-skill-review-2026-11-30`): `observability-and-instrumentation` 0.2.0 (Prometheus client renamed `@prometheus-io/client`; OpenTelemetry preload and ES-module loader hook; inbound request IDs validated; trace IDs on log lines; sampling no longer left to the caller's `traceparent`); `deprecation-and-migration` 0.2.0 (boundary section for its moderate risk class; `Deprecation`/`Sunset` headers; PostgreSQL lock, `NOT VALID` and concurrent-index rules from the version 19 documentation; backup before a drop); `performance-optimization` 0.2.0 (Time to Interactive budget replaced, `isInputPending()` dropped, `bundlesize` maintenance noted). All stay `structurally-checked`; new cases are B-150. Discovery: two Apache-2.0 OpenTelemetry skill sets as companion candidates (B-151). Owner question: `performance-optimization` is risk class low while `sql-pro`, with the same `EXPLAIN ANALYZE` step, is moderate (B-121).
 - PR #92 merged to `main` at `721cbc8`. Its contents:
   - validator repairs WSA-01 and WSA-02 (B-149);
   - `independent-technical-auditor` 1.9.9, 1.9.10 and 1.9.11 (decisions 0032 to 0034), with evaluation runs 10 and 11;
