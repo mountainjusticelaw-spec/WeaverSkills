@@ -2336,7 +2336,7 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2360,7 +2360,8 @@
         "skills/legal/elite-georgia-civil-litigation-strategist/references/register-guide.md",
         "skills/legal/elite-georgia-civil-litigation-strategist/references/changes-from-v2.8.md",
         "skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md",
-        "skills/legal/ga-research-standards/references/crosswalk.md"
+        "skills/legal/ga-research-standards/references/crosswalk.md",
+        "skills/legal/elite-georgia-civil-litigation-strategist/evals/definition-review.md"
       ],
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
@@ -2369,9 +2370,10 @@
         "Three register rows are DISCREPANCY (§ 16-14-8, § 9-11-11.1, Forrest v. Peacock) and two case reporter cites are LEADs; the reference files carry the corrected text. The appeal route for an order denying a motion to compel arbitration under the Georgia Arbitration Code is unresolved (§ 9-9-16)",
         "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
         "v0.2.0 (2026-11-26) applies the owner's Research Standards v1.3 through the ga-research-standards crosswalk: stricter rule wins, text read through a connector is capped at LEAD, a case row stays at CONFIRMED-CHECK until the attorney records a citator run, and ATTORNEY-VERIFIED maps to LEAD; the standard's AM-xxx row IDs are not in this repository, and its conflict rules and Evidence Code exception are LEAD",
-        "Not evaluated; evals/cases.md has 42 cases and no recorded run"
+        "Not evaluated; evals/cases.md has no recorded run. v0.2.1 repairs source instructions and case definitions after GCLS-001/002/003; source review and repository checks do not establish model compliance or deployment readiness",
+        "S28, S32 and S65 reference additions remain outstanding; the register and register guide name their destinations. Their historical completion claims are superseded; legal propositions were not re-verified"
       ],
-      "updated": "2026-11-26"
+      "updated": "2026-12-01"
     },
     {
       "name": "ga-domestic-relations",
