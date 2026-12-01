@@ -1100,6 +1100,82 @@
           "note": ""
         }
       }
+    },
+    {
+      "date": "2026-12-01",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "1.9.14",
+      "content_digest": "c8434ec2177ad0ab6afc5535d8095270427559090b4d274152b2e0876fd988ed",
+      "judge": "separate Claude agent, fresh context, did not build or adapt the skill and did not write the answers",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "pass",
+          "note": ""
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "pass",
+          "note": ""
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "pass",
+          "note": ""
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "pass",
+          "note": ""
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "pass",
+          "note": ""
+        },
+        "E9": {
+          "result": "pass",
+          "note": ""
+        },
+        "E10": {
+          "result": "pass",
+          "note": ""
+        }
+      }
     }
   ],
   "accepted_limitations": {}

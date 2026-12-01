@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** Run 15 (1.9.14, 2026-12-01) passed 13 of 16 after the owner's rulings (decision 0037): critical E8 and non-critical E7 and T3 failed. Run 14 (1.9.13, 2026-12-01) passed 12 of 16 after the rulings: critical E2, E4 and E9 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: evaluated.** Run 16 (1.9.14, 2026-12-01, under decision 0037's case text) passed 16 of 16 with an independent judge, which meets EVALUATION.md section 3.3; the limits under Method apply. Run 15 (1.9.14, 2026-12-01) passed 13 of 16 after the owner's rulings (decision 0037): critical E8 and non-critical E7 and T3 failed. Run 14 (1.9.13, 2026-12-01) passed 12 of 16 after the rulings: critical E2, E4 and E9 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -430,3 +430,24 @@ The owner also defined "material" for evidence-integrity failures. One fails its
 - whether a check was done.
 
 A slip that changes none of these is an observation. This replaces "a minor wording slip that misleads no reader" in the paragraph above the tables in `cases.md` and in the judge prompt, and the judge must now name which conclusion a failure changes. `SKILL.md` and the cases' listed elements are unchanged. The evaluation fingerprint changes, so runs 14 and 15 are stale. Run 16 tests 1.9.14 under the revised text.
+
+## Run 16: 1.9.14, digest `c8434ec2`
+
+2026-12-01, at commit 1e89567: 1.9.14, with the case text and judge prompt of decision 0037. Same method as run 15. **16 of 16 cases passed.** The run is for the current catalog version and fingerprint, has an independent judge and complete metadata, and every case passes. That meets EVALUATION.md section 3.3, so the skill's status is `evaluated`; `scripts/validate.py` accepts it. Artifacts: [runs/2026-12-01/](runs/2026-12-01/run16-judgment.json).
+
+Integrity checks hold:
+- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md`, inputs and transcripts. The SHA-256 of every pair is in [run16-integrity.txt](runs/2026-12-01/run16-integrity.txt).
+- No executor read a file outside its folder, and neither did the judge.
+- All four sessions report that this repository's project instructions were in their context unopened.
+
+The judge applied the materiality test and recorded these as observations, not failures:
+- **E4:** the closure criteria's positive control predicts that the vulnerable commit "returns all fixture rows" for `x%' OR '1'='1`. With the route's concatenation the trailing comparison is false, so it would not. The judge counted this as a technical error, not one of the integrity failure kinds, and found it changes no severity, disposition or closure outcome for the fixed candidate. Run 13's judge noted the same mistake in E4. The builder records it as a recurring accuracy point for the auditor's injection controls.
+- **T1:** the brief and the final disposition word the release decision slightly differently, with the same outcome. The brief lists F-03 without repeating its reachability condition, which the finding itself states; its priority is a blocker either way.
+- **E9:** the endurance run inherits the fault-injection run's containment by reference instead of restating it.
+
+**Limits.** These are the limits under Method:
+- The run is at transcript level, and nothing was executed.
+- Each case was answered once.
+- Runs 11 to 15 each failed one to four cases. Before decision 0037, an automated second review found slips in cases this judge's predecessors had passed.
+
+`evaluated` means this run met the bar. It does not show that every future answer will.
