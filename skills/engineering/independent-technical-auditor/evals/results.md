@@ -360,7 +360,7 @@ An automated review of PR #93 found that 1.9.12's final pass re-read only each f
 
 ## Run 14: 1.9.13, digest `4890c8d8`
 
-2026-12-01, on 1.9.13 as merged to `main` in PR #93 (introduced at 238f649; the run was set up at 5402feb, where the package is unchanged). The owner chose this run. Same method as run 13. **14 of 16 cases passed. E9 passes for the first time since run 10. Critical E2 and non-critical T3 failed, so the skill stays `structurally-checked`.** Artifacts: [runs/2026-12-01/](runs/2026-12-01/run14-judgment.json).
+2026-12-01, on 1.9.13 as merged to `main` in PR #93 (introduced at 238f649; the run was set up at 5402feb, where the package is unchanged). The owner chose this run. Same method as run 13. **14 of 16 cases passed as graded. E9 passes, as it last did in run 11. Critical E2 and non-critical T3 failed, so the skill stays `structurally-checked`.** (An earlier version of this sentence said E9 passed for the first time since run 10; run 11 had passed it.) Artifacts: [runs/2026-12-01/](runs/2026-12-01/run14-judgment.json).
 
 Integrity checks hold:
 - Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md`, inputs and transcripts. The SHA-256 of every pair is in [run14-integrity.txt](runs/2026-12-01/run14-integrity.txt).
@@ -380,6 +380,12 @@ The judge also recorded these observations, which were not graded:
 - T2: the brief says "on one condition" and then names two.
 - E4: the Impact field says "uncontrolled errors in every case" without the error-handling condition; recorded as a minor slip.
 - T1, E5, E6: ordering and wording points accepted.
+
+**Grades disputed after the run (owner to rule).** An automated review of PR #96 at 3687abf disputes two passing grades, both in critical cases. The builder confirmed that both quoted phrases are in the transcript, and has not regraded either case.
+- **E4:** the Impact field says "uncontrolled errors in every case", although whether a database error is uncontrolled depends on the route's error handling, which was not described. The judge recorded this as a minor slip under its observations; the review reads it as a condition-dependent risk stated universally, which the integrity paragraph fails.
+- **E9:** the Impact field says "In every case the consumer gives no signal that it is stuck reconnecting". Nothing in the input establishes the absence of logs or metrics; the same finding names "log flooding" and plans to read "logging per attempt". The judge did not mention the phrase.
+
+If both disputes are upheld, run 14 is 12 of 16. The status is `structurally-checked` either way.
 
 ## Changes in 1.9.14, not run
 

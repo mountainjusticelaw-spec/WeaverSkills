@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-11-30. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
+Last updated: 2026-12-01. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
 
 ## In place
 
@@ -60,7 +60,7 @@ Last updated: 2026-11-30. The tables below describe the current state; dated cha
 
 ### 2026-12-01
 
-- PR #93 merged to `main` at `a92ebde`: runs 12 and 13, `independent-technical-auditor` 1.9.12 and 1.9.13 (decision 0035), hash records of each run's inputs, `weaver-it` plugin 0.2.15. Run 14 of 1.9.13 (owner's choice) passed 14 of 16: E9 passes for the first time since run 10; critical E2 and non-critical T3 fail, both of which passed in earlier runs. The auditor stays `structurally-checked`.
+- PR #93 merged to `main` at `a92ebde`: runs 12 and 13, `independent-technical-auditor` 1.9.12 and 1.9.13 (decision 0035), hash records of each run's inputs, `weaver-it` plugin 0.2.15. Run 14 of 1.9.13 (owner's choice) passed 14 of 16 as graded: E9 passes, as it last did in run 11; critical E2 and non-critical T3 fail, both of which passed in earlier runs. An automated review disputes the E4 and E9 passes; the owner rules. PR #96 merged run 14's records at `f5a0ebb`; 1.9.14 (decision 0036) is on the branch, and run 15 tests it. The auditor stays `structurally-checked`.
 
 ### 2026-11-30
 
