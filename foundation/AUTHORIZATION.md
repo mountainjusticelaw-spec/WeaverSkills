@@ -4,14 +4,14 @@
 |---|---|
 | Document ID | WS-POL-001 |
 | Document type | Policy |
-| Version | 2.0.1 |
+| Version | 2.1.0 |
 | Classification | Internal |
 | Policy owner | Owner |
 | Approver | Owner |
 | Review cycle | Annual, and on any change to an authority, tier or class |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | Owner decision: adopted as written by the owner ([decision 0015](../decisions/0015-baseline-and-risk-classes.md), "Adoption"); earlier items per [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md). Version 2.0.1 adds only this table and section numbers ([decision 0030](../decisions/0030-governance-document-hierarchy.md)); the text below is unchanged |
-| Controls | AUT-01 to AUT-05, INF-01 to INF-03, RSK-01 to RSK-04 in [CONTROLS.md](CONTROLS.md) |
+| Adoption status | Owner decision: adopted as written by the owner ([decision 0015](../decisions/0015-baseline-and-risk-classes.md), "Adoption"); earlier items per [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md). Version 2.0.1 adds only this table and section numbers ([decision 0030](../decisions/0030-governance-document-hierarchy.md)). Version 2.1.0 adds the section 5 rule on filings and outward communications, an owner decision ([decision 0038](../decisions/0038-owner-approval-for-filings-and-outward-communications.md)) |
+| Controls | AUT-01 to AUT-05, INF-01 to INF-03, RSK-01 to RSK-05 in [CONTROLS.md](CONTROLS.md) |
 
 One baseline applies to every agent and skill. Extra controls attach only to the skills whose function needs them, by risk class (below), not to the whole firm. An engagement may add controls for its own work in `engagements/<name>/README.md`; it may not loosen Tier 2 without a recorded decision.
 
@@ -72,6 +72,7 @@ Every skill's catalog entry records a risk class (`risk` in `catalog.json`), set
 
 - When a skill fits more than one class, use the higher one. When unsure, use the higher one and say why in the catalog entry.
 - Changing what a skill can do means re-checking its class.
+- **Filings and outward communications (owner decision, [decision 0038](../decisions/0038-owner-approval-for-filings-and-outward-communications.md)).** No agent or skill SHALL file, serve or send a filing or communication that leaves the owner's office (to a client, an opposing party or counsel, a court, an agency or any other third party) without the owner's approval of that specific item. A staff instruction, a staff-relayed or written delegation, a standing approval, an approval given for another item, and silence do not satisfy this requirement. The agent or skill prepares the item and presents it to the owner for approval instead. This rule is not subject to exception ([RULES.md](RULES.md) section 10, item 2: it is a requirement for explicit owner approval).
 - `scripts/validate.py` checks that every entry has a class and that controls (a), (b) and (c) are present before a skill is recorded as installed. The owner checks (d) to (f) when approving the installation.
 
 ## 6. Basis
