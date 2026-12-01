@@ -13,4 +13,5 @@ No other file changed. `CREATION-LOG.md`, `test-academic.md`, and `test-pressure
 
 ## Upstream changes since adaptation
 
-None recorded.
+- **2026-12-01 (daily review):** upstream release v7.0.2 (`22f0b463e7a5e579904dd6211a520321035526f7`, 2026-11-03) deletes `CREATION-LOG.md`, `test-academic.md`, and `test-pressure-1..3.md` from `skills/systematic-debugging`; `SKILL.md` and the other technique files are unchanged (Verified: `git diff 2ce8aa15 22f0b46 -- skills/systematic-debugging` in a fresh clone). Not re-pinned: `evals/cases.md` T2 and E2 use the pressure scenarios, and any package change makes the 2026-11-04 evaluation stale. Re-pin, move the scenarios into the cases, and re-evaluate together (BACKLOG B-152).
+- **Defect found in the retained upstream script (2026-12-01):** `find-polluter.sh` skips every test when the checked path exists before the run and then prints "No polluter found - all tests clean!" with exit status 0 (Verified: scratch project with two test files, a stub `npm`, and a pre-existing `.pollution` file). Recorded as a catalog limitation; the fix is in B-152.
