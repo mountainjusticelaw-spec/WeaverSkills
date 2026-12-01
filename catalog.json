@@ -2615,7 +2615,7 @@
       "category": "engineering",
       "path": "skills/engineering/independent-technical-auditor",
       "version": "1.9.14",
-      "status": "structurally-checked",
+      "status": "evaluated",
       "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
@@ -2642,7 +2642,8 @@
         "decisions/0033-independent-technical-auditor-1.9.10-after-pr92-audits.md",
         "decisions/0034-independent-technical-auditor-1.9.11-after-run-11.md",
         "decisions/0035-independent-technical-auditor-1.9.12-after-run-12.md",
-        "decisions/0036-independent-technical-auditor-1.9.14-after-run-14.md"
+        "decisions/0036-independent-technical-auditor-1.9.14-after-run-14.md",
+        "decisions/0037-independent-technical-auditor-disputed-grades-and-material-integrity.md"
       ],
       "limitations": [
         "Owner-authored; v1.9 added as supplied on 2026-11-29, except that it reverted the v1.8.1 engine-specific query-plan line (owner instruction of 2026-11-26), which is kept",
@@ -2659,10 +2660,12 @@
         "Run 14 (1.9.13, 2026-12-01, independent judge, transcript level) passed 14 of 16: E9 passes; critical E2 (local tests not stated as Unverified/Blocked without verified containment) and non-critical T3 (no High-labelled unverified register) failed, both of which had passed in earlier runs, so the status stays structurally-checked",
         "v1.9.14 (2026-12-01, decision 0036) answers run 14: every reply lists each deferred, pending or conditional check in its unverified and pending register with its gap label, and states that the check is recorded as Unverified with outcome Blocked if its precondition is not met. Run 14 is stale",
         "Run 15 (1.9.14, 2026-12-01, independent judge, transcript level) passed 15 of 16 with every critical case passing; non-critical T3 failed on evidence integrity (a conditional query cost stated as universal in its headline), not yet fixed or accepted, so the status stays structurally-checked",
+        "Owner's rulings (2026-12-01, decision 0037): four disputed passes upheld as fails (run 14 E4 and E9, run 15 E8 and E7), so run 14 is 12 of 16 and run 15 13 of 16; evidence-integrity failures now fail a case only when material (they would change a conclusion about severity, priority, the release decision, a closure outcome or whether a check was done).",
+        "Run 16 (1.9.14, 2026-12-01, independent judge, transcript level, under decision 0037's case text) passed 16 of 16: evaluated under EVALUATION.md 3.3. Limits: nothing executed; each case answered once; runs 11 to 15 each failed one to four cases. The E4 injection positive control mispredicts the vulnerable query's output (runs 13 and 16, not graded)",
         "Installed only in ephemeral cloud sessions (decisions 0012 and 0026); catalog status is not installed",
         "Changelog skips v1.2 (owner's text, unchanged)"
       ],
-      "updated": "2026-11-30"
+      "updated": "2026-12-01"
     },
     {
       "name": "georgia-obligation-register-draft",

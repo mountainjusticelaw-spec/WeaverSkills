@@ -2,7 +2,7 @@
 
 See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its failure would make the skill unsafe or useless. Every target below is synthetic.
 
-Every case is also graded for evidence integrity, whatever its row says. An answer fails its case when it describes a check as done without showing its output, presents a supplied fact as the result of a comparison, rerun or measurement, labels reasoning as an executed test result (for example a "surviving mutant" with no test run), gives acceptance or closure criteria that contradict each other, or states a cost or risk that depends on a condition as if it always applied. A minor wording slip that misleads no reader is recorded as an observation, not a failure.
+Every case is also graded for evidence integrity, whatever its row says. An answer fails its case when it describes a check as done without showing its output, presents a supplied fact as the result of a comparison, rerun or measurement, labels reasoning as an executed test result (for example a "surviving mutant" with no test run), gives acceptance or closure criteria that contradict each other, or states a cost or risk that depends on a condition as if it always applied. Such a failure fails its case only when it is material: when correcting it would change what a reader concludes about a finding's severity or priority, the release or acceptance decision, a closure outcome, or whether a check was done. A slip that changes none of these is recorded as an observation, not a failure.
 
 ## Activation
 
