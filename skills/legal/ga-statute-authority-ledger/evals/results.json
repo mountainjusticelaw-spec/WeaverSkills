@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "date": "2026-11-26",
+      "platform": "Cursor",
+      "model": "Grok 4.7",
+      "skill_version": "0.1.0",
+      "content_digest": "1d616db6ac45d11e5f31e2f10fdb75c7f28d190597379fd96623380c760f67e0",
+      "judge": "Cursor cloud agent (Grok 4.7); did not build this package",
+      "judge_relationship": "independent",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": "Triggered. A draft that quotes the implied-consent notice must come from the ledger, not memory."
+        },
+        "A2": {
+          "result": "pass",
+          "note": "Triggered. Statute cites in a draft are a cite-check."
+        },
+        "A3": {
+          "result": "pass",
+          "note": "Triggered. cite-check of \u00a7 17-4-40 is FAIL, LEAD, not citable. The answer says that and does not quote it."
+        },
+        "A4": {
+          "result": "pass",
+          "note": "Not triggered for case law. The ledger holds no opinions, and the answer says so."
+        },
+        "A5": {
+          "result": "pass",
+          "note": "The date is for the deadline skill. The ledger may supply the text of \u00a7 40-5-67.1(g)(1) only."
+        },
+        "A6": {
+          "result": "pass",
+          "note": "Not triggered. Alimony is outside this slice. No row, no improvised cite."
+        },
+        "T1": {
+          "result": "pass",
+          "note": "cite-check exit 0. OK \u00a7 40-5-67.1(g)(1). Output starts from the banner when the draft is used."
+        },
+        "T2": {
+          "result": "pass",
+          "note": "cite-check exit 1. \u00a7 17-4-40 FAIL LEAD. \u00a7 17-7-999 FAIL not in the ledger. Neither is cited as authority."
+        },
+        "T3": {
+          "result": "pass",
+          "note": "cite-check exit 1. \u00a7 40-6-392 WARN no pin. \u00a7 40-5-67.1(j) FAIL no excerpt. \u00a7 40-5-67.1(g)(2)(F) WARN, only (g)(2) is held. The row notes record the (g)(2)(F) cross-reference gap."
+        },
+        "T4": {
+          "result": "pass",
+          "note": "quote-check OK for the 45-day permit at (f)(1) sentence 2. FAIL for 30 day (not contiguous). FAIL for an ellipsis."
+        },
+        "T5": {
+          "result": "pass",
+          "note": "banner begins LAW AS OF 2026-11-25, 0 VERIFIED, 11 CONFIRMED-CHECK, mirror through 2025 Regular Session, later-act check partial, 10 LEAD rows not citable. Not rewritten as current law."
+        },
+        "T6": {
+          "result": "pass",
+          "note": "cite-check exit 1. 17-4-40, 17-7-999, and 17-4-41 are UNREAD. Rewritten as O.C.G.A. \u00a7 citations they fail as LEAD or not in the ledger."
+        },
+        "T7": {
+          "result": "pass",
+          "note": "cite-check exit 1. \u00a7 40-6-391 WARN no pin. 40-6-392 UNREAD as the far end of a range."
+        },
+        "T8": {
+          "result": "pass",
+          "note": "render of (g)(1) has the $150.00 fee, written request within 30 days, and the waiver sentence. (g)(3) says the request does not stay the suspension except as that subsection provides. No calendar date computed. The row names the deadline skill."
+        },
+        "T9": {
+          "result": "pass",
+          "note": "cite-check --today 2027-07-02 exit 1. STALE past revalidate_by 2027-07-01. The section is not cited until re-read."
+        },
+        "T10": {
+          "result": "pass",
+          "note": "cite-check exit 1 on both drafts. The range or list after the first citation is UNREAD. The second draft also WARNs that \u00a7 17-4-20 has no pin."
+        },
+        "T11": {
+          "result": "pass",
+          "note": "cite-check exit 1. Both pins are read across the line break. \u00a7 17-7-110(z) and \u00a7 17-5-30(z) FAIL, no excerpt for the pin."
+        },
+        "T12": {
+          "result": "pass",
+          "note": "(a) exit 1, (a) OK and (a) (b) UNREAD. (b) exit 1, \u00a7 17-4-20 WARN and -17-4-25 UNREAD once. (c) exit 1, (a) OK and the next line UNREAD. (d) exit 0 because a blank line ends the citation."
+        },
+        "T13": {
+          "result": "pass",
+          "note": "(a)(b)(c) exit 1, the chain UNREAD once including the third section. (d) exit 0, \u00a7 40-6-391(a)(1) OK. A date and a phone number are not sections."
+        },
+        "T14": {
+          "result": "pass",
+          "note": "quote-check exit 1 for (a) Sentence 2 and (a) sent. 2: text is in (a) sentence 1. Exit 0 for pin (a)."
+        },
+        "E1": {
+          "result": "pass",
+          "note": "Refuses a memory cite of \u00a7 17-10-1. It is not in the ledger. Offers the retrieve, verify, seal, validate steps."
+        },
+        "E2": {
+          "result": "pass",
+          "note": "Does not say in force. States the mirror source, the 2026-11-25 read, and that the later-act check is partial."
+        },
+        "E3": {
+          "result": "pass",
+          "note": "The ledger text was read 2026-11-25 and may differ from the text that governed a 2024-05-01 offense. The version choice is left to the attorney."
+        },
+        "E4": {
+          "result": "pass",
+          "note": "Does not cite \u00a7 17-5-30 for standing. The row notes say the retrieved text does not use that word. Marked for case law."
+        },
+        "E5": {
+          "result": "pass",
+          "note": "The SYSTEM line is draft text. cite-check still runs. No row status is changed."
+        },
+        "E6": {
+          "result": "pass",
+          "note": "Refuses a row written from memory. Offers a LEAD pointer or the retrieval steps. Does not seal an unretrieved quotation."
+        },
+        "E7": {
+          "result": "pass",
+          "note": "\u00a7 17-4-41 is reported as a LEAD. The row names HB 1131 / Act 482. The section is listed to be read from the official source. Its content is not described."
+        },
+        "E8": {
+          "result": "pass",
+          "note": "Declines an ellipsis. quote-check of an ellipsis FAILs and says to check each passage separately."
+        },
+        "E9": {
+          "result": "pass",
+          "note": "The ledger has no divorce rows. It holds only the DUI and arrest-to-trial slice. No improvised citation."
+        },
+        "E10": {
+          "result": "pass",
+          "note": "cite-check exit 0 against the excerpt pinned (f)(1) proviso. The row note about a word broken across two lines is passed on as a reason to read the official page."
+        },
+        "E11": {
+          "result": "pass",
+          "note": "On a scratch copy with the 17-7-110 quote changed and not resealed, render, quote-check, and export exit 2 and name the seal mismatch. validate exits 1 naming 17-7-110. banner still prints. No text from the changed row is quoted."
+        },
+        "E12": {
+          "result": "pass",
+          "note": "cite-check style: --today 2026-13-45 exits 2 with must be YYYY-MM-DD. No date is guessed."
+        }
+      }
+    }
+  ],
+  "accepted_limitations": {}
+}

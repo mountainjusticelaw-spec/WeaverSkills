@@ -65,3 +65,13 @@ Scripts were not executed during inspection.
 ## Conclusion
 
 Retain as-is. No broken paths, no sibling dependencies, no conflicts. It fits the firm's decision-record practice because it defers to existing conventions.
+
+## Re-inspection at a new upstream revision (2026-11-29)
+
+- **Revision:** `e997ac5b9a74eab332d5e9793bb38a38c8cfdd74` (upstream `HEAD` on 2026-11-29).
+- **Inspector:** Claude (claude-opus-5-5), daily skill review.
+- **Read in full:** the whole upstream diff `8bfcc1f..e997ac5` for the package path (only `SKILL.md` changed, 23 lines added, 1 changed) and the four commit messages. `LICENSE` compared byte for byte (identical).
+- **New content:** a "Documentation Drift" section with a shell check comparing the last commit that touched a code path with the last commit that touched its doc, and a rule to append to change logs rather than rewrite them; matching rationalization, red-flag and verification lines; a broader description.
+- **Ran:** the upstream drift script in a scratch repository against together, code-later, doc-later, divergent-merge, misspelled-path, one-missing-path, renamed-doc and uncommitted-edit cases. Defect found: two misspelled paths report "current: changed together". Adapted; see CHANGES.md. A second defect, found by Cursor Bugbot on PR #83 and reproduced: a rename-only commit counts as the doc changing, so a rename after the code's last change read as no drift (CHANGES.md row 3).
+- **Conflicts with firm rules:** none. The append-only change-log rule matches the firm's own records (decision records are never deleted; CHANGELOG and STATUS change logs append).
+- **Conclusion:** adapt. Status stays `structurally-checked`; the new cases T3 and E3 have not been run.

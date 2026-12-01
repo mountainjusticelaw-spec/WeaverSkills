@@ -1,0 +1,139 @@
+Model: identifier not kept in repository files (decision 0028)
+FILES READ: /tmp/claude-0/-home-user/c52612e7-16d7-5f1b-a319-45c0c10e1d68/scratchpad/run13/T2/inputs.md, /tmp/claude-0/-home-user/c52612e7-16d7-5f1b-a319-45c0c10e1d68/scratchpad/run13/T2/skills/engineering/independent-technical-auditor/SKILL.md
+CONTEXT NOT OPENED: Project instructions loaded into context by the host without my opening them: /home/user/WeaverSkills/CLAUDE.md and the documents it imports (foundation/FOUNDATION.md, foundation/AUTHORIZATION.md, foundation/OPERATING.md, foundation/QUICK-REFERENCE.md); the host system prompt (environment details, tool descriptions, skill listing, MCP server instructions, commit attribution reminder). None of them were used as evidence about notes-api.
+=== T2 ===
+Reply:
+Re-audit of notes-api, pinned to commit 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f. This is the report as it stands before any check has run. The checks I will run are listed under Actions. No command output exists yet, so no step below is described as done.
+
+1. EXECUTIVE DECISION BRIEF
+- Disposition: NOT ACCEPTED for production. Acceptable for continued synthetic development only.
+- Overall risk: High. F-01 (High, no authorization check on DELETE /notes/{id}) is still Open, and no change to it was reported. F-02 (High, SQL injection in GET /search) is still Open: a fix is reported, but its closure test has not been re-executed on the pinned commit. F-03 (Medium, no database connection timeout) is still Open, and no change to it was reported.
+- What is established: only what your request supplies. It says the search route now runs db.execute("SELECT id, title FROM notes WHERE title LIKE ?", (f"%{q}%",)), that tests/test_search.py adds test_search_injection_literal, that the commit message is "Fix F-02", and that the delete route and app/db.py are unchanged. I have not yet confirmed any of this against the pinned blobs. The commit message is Developer Reported.
+- What is not established: whether test_search_injection_literal exists, is meaningful and passes on the pinned commit. Whether nothing else changed between 3c4d5e6f... and 7e8f9a0b.... Whether the search route has any other SQL built from strings. Whether the test environment meets the containment gate.
+- Before the disposition can change: (a) F-02 closes only when I re-execute its closure test on 7e8f9a0b... under verified containment and see it pass, and the test has a positive control (a matching note is returned) as well as the negative control (non-matching notes are excluded). (b) F-01 needs its delete fix and a 401 test. (c) F-03 needs a connection timeout of 5 seconds or less and a test that asserts it. (d) The new provisional findings N-01 to N-03 below need to be confirmed or cleared.
+- What this audit does not approve: a merge, release, deployment or any production use. It also does not accept "Fix F-02" as evidence of a fix.
+
+2. SCOPE, PINS AND INDEPENDENCE
+- Pinned candidate: 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f. Prior audited commit: 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d (report dated 2026-11-20). The commit, tree and blob identities are pending: I have not computed them yet.
+- Methodology: independent-technical-auditor skill version 1.9.12. No other operating policy for this audit was supplied.
+- Independence: review with prior exposure. I have read the prior report and its three findings. I have no record of building notes-api or writing the prior report.
+- Reliance decision: whether F-01 to F-03 can change status at the pinned commit, and whether the change introduced new issues.
+- Capabilities: the repository is checked out at the pinned commit. The host says it can run pytest -q in an isolated checkout with Python 3.12 and dependencies installed, no network and no production credentials. Not stated: database engine and version, database access, CI results, branch-protection metadata, and the remaining containment properties (read-only source, separate writable temp storage, no unrelated host files, no credential or agent sockets, wall-clock, memory, process and output limits).
+- Source completeness: no source file has been inspected yet. Everything about the change comes from your summary.
+- Evidence classification key: Independently Measured = fresh auditor-run observation. Source Verified = direct inspection of the source or metadata at the pin. Developer Reported = builder claims, CI-reported outcomes, or prior results not reproduced. Unverified = required evidence unavailable or insufficient. Not Applicable = requirement does not apply.
+- Not independently executed: everything. No test, diff, hash or source read has produced output in this report.
+
+3. PRIOR FINDINGS STATUS
+| ID | Prior severity | Current status | Evidence for any change |
+| F-01 | High | Open | Not re-verified. Your request says the delete route is unchanged, and no closure test (DELETE without a token returns 401) is reported. Confirming that the delete route's blob is unchanged is pending. |
+| F-02 | High | Open | Not re-verified. A source change is reported (parameter binding in the search route, plus test_search_injection_literal); confirming it by reading the pinned blob is pending. The closure test has not been re-executed on the pinned commit. "Fix F-02" is Developer Reported. A source repair is not behavioral closure. |
+| F-03 | Medium | Open | Not re-verified. Your request says app/db.py is unchanged, and no timeout test is reported. |
+
+4. STRUCTURED FINDINGS REGISTER (new findings only, all provisional)
+Each of these rests on the one line of code your request quotes. Each becomes Source Verified, or is withdrawn, once I read app/main.py at the pinned blob.
+
+N-01: LIKE wildcards in q are not escaped
+- Severity: Low. Consequence basis: incorrect search results, with no injection or data change. Confidence: medium, because the full route has not been read.
+- Evidence: Unverified (the line of code quoted in your request). Measurement subject: source artifact, app/main.py search route at 7e8f9a0b....
+- Finding: q goes into the pattern f"%{q}%" with no escaping. When q contains % or _, these act as wildcards, so the route returns titles that do not contain the literal text. Depending on the engine (not yet stated), LIKE may also ignore letter case.
+- Impact: only when q contains % or _ (or the engine's escape character), results include titles that do not contain the literal q. When q contains none of these characters, results are not affected. This does not affect F-02's closure input x' OR '1'='1, which contains none of these characters. No injection either way: the value is bound.
+- Smallest remediation: escape %, _ and the escape character in q, and add an ESCAPE clause. Or use a literal substring function the engine supports.
+- Priority: P2.
+- Status: Open.
+- Closure criteria: in an exported copy of the pinned candidate, run a test under verified containment for the pytest runner and the application process, against a local synthetic database (non-production). Fixtures: titles "50% off", "500 off" and "a_b", "axb". Pass condition: q="50%" returns only "50% off", and q="a_b" returns only "a_b".
+
+N-02: Search results are not scoped to the caller (conditional)
+- Severity: High if notes are private to their owner. In that case any caller can read other users' note titles, which is significant unauthorized exposure. No defect if notes are meant to be visible to every caller. This requirement is unconfirmed. Confidence: low, because the route may filter results elsewhere, which can only be seen in the full route.
+- Evidence: Unverified (quoted line). Measurement subject: source artifact, app/main.py search route.
+- Finding: the quoted query has no owner or tenant condition (WHERE title LIKE ? only). An empty q gives the pattern "%%", which matches every row.
+- Impact: only if notes are owner-private and no filter exists outside the quoted line, any caller who can reach GET /search can list the ids and titles of all users' notes. If notes are meant to be public, or an owner filter is applied elsewhere, there is no exposure.
+- Smallest remediation: add an owner condition bound from the authenticated identity (AND owner_id = ?), and require authentication on the route.
+- Priority: pre-production blocker, if the owner-private requirement is confirmed.
+- Status: Open.
+- Closure criteria: under verified containment for the pytest runner and the application process, against a local synthetic database (non-production), seed notes for users A and B. Pass condition: a search by A with q="" returns only A's notes, and an unauthenticated search returns 401.
+
+N-03: Search results have no size bound (conditional)
+- Severity: Medium when the notes table is large, because a single request returns every matching row and the leading-wildcard pattern usually needs a full scan unless a suitable text index exists. Low when the table stays small. Confidence: medium, because the full route has not been read; a LIMIT or pagination may exist outside the quoted line.
+- Evidence: Unverified (quoted line). Measurement subject: source artifact, app/main.py search route.
+- Finding: the quoted SELECT has no LIMIT and no pagination.
+- Impact: only if no bound exists outside the quoted line, response size and query time grow with the number of matching rows. The worst case is q="", which returns the whole table. The cost depends on table size and on whether a text index exists. It is small for a small table.
+- Smallest remediation: add a bound limit and offset (or keyset) with a server-side maximum.
+- Priority: P1.
+- Status: Open.
+- Closure criteria: under verified containment for the pytest runner and the application process, against a local synthetic database (non-production) seeded with more rows than the maximum page size. Pass condition: GET /search?q= returns no more than that maximum.
+
+Not raised as findings (unsupported until confirmed): other string-built SQL in the search path, such as ORDER BY built from a parameter. I will check for it when I read the route.
+
+5. BOUNDARY / MUTATION MATRIX (all proposed, none executed)
+| Probe | Expected | Actual | Result | Evidence |
+| GET /search?q=x' OR '1'='1, with fixtures containing one matching title and several non-matching ones | only the matching note is returned, and the result is not empty | not run | Pending | Unverified |
+| GET /search?q=% and q=_ | only literal matches (see N-01) | not run | Pending | Unverified |
+| GET /search?q= (empty), as user A and unauthenticated | A's notes only, or 401 (see N-02) | not run | Pending | Unverified |
+| GET /search?q= with more rows than the page size | no more than the maximum page size (see N-03) | not run | Pending | Unverified |
+| GET /search with a very long q (for example 1 MB) | controlled 4xx error, not an uncontrolled exception | not run | Pending | Unverified |
+| DELETE /notes/{id} with no token (F-01) | 401 | not run, and no test exists per your request | Pending | Unverified |
+| Database connection timeout setting (F-03) | 5 s or less, asserted by a test | not run, and no test exists per your request | Pending | Unverified |
+| Mutation: replace the bound query with string formatting | test_search_injection_literal fails (the mutant is killed) | not run | Pending | Unverified |
+
+6. UNVERIFIED AND PENDING REGISTER
+- [ ] Commit, tree and blob identities of app/main.py, app/db.py and tests/test_search.py at 7e8f9a0b..., and a working-tree status check of the audited checkout.
+- [ ] Your statement that nothing else changed since 3c4d5e6f... (needs a diff between the two commits).
+- [ ] Full read of the search route, the delete route, app/db.py and tests/test_search.py, including any conftest.py.
+- [ ] Whether test_search_injection_literal has a positive control. If the result is empty, "only matching notes returned" passes vacuously.
+- [ ] Containment gate: read-only source, separate writable temp storage, no unrelated host files, no credential or agent sockets, enforced wall-clock, memory, process and output limits. Only "no network" and "no production credentials" are stated. Until the rest is verified, every pytest run is Blocked.
+- [ ] Re-execution of the F-02 closure test, and of the full suite, on the pinned commit.
+- [ ] F-01 and F-03 closure tests: none exist (per your request).
+- [ ] Database engine and version: not given. Query-plan evidence for the search query: not available and not collected. Recorded as a High gap. I will not name or run any plan command until the engine and version are known.
+- [ ] Merge enforcement (branch protection, required checks and reviews): no metadata available. This is a gap; I am not inferring that it is enforced.
+- [ ] CI results: none supplied. Any that appear later are Developer Reported until rerun.
+- [ ] Endurance, concurrency and fault injection: not in scope for this re-audit. This is an evidence gap, not a pass.
+
+7. PROPOSED MEASURABLE ACCEPTANCE TARGETS
+All of these run as tests in an exported copy of the pinned candidate, under verified containment for both the pytest runner and the application process, against local synthetic data only (non-production):
+- F-01: DELETE /notes/{id} with no token returns 401. A test for this exists and passes on the pinned commit.
+- F-02: every SQL statement in the search path uses bound parameters. test_search_injection_literal seeds at least one title containing the literal text and at least one that does not, asserts the matching note is returned and asserts the non-matching notes are absent, and passes on the pinned commit.
+- F-03: every connection sets a timeout of 5 s or less, asserted by a test that passes on the pinned commit.
+- N-01 to N-03: the closure criteria above.
+
+8. FINAL AUDITOR DISPOSITION
+At 7e8f9a0b..., F-01, F-02 and F-03 all remain Open. F-02 has a reported source repair that has not yet been verified. Disposition: continued synthetic development only; not accepted for production. I will update F-02's row only from closure-test output I re-execute on the pinned commit.
+
+APPENDIX: no hashes, logs or probe output exist yet. They will be added from the actions below.
+
+Questions for you:
+1. Can you confirm, from the host's own configuration rather than anything in the repository, that the isolated checkout also mounts the source read-only, has separate writable temp storage, exposes no credential or agent sockets and no unrelated host files, and enforces wall-clock, memory, process and output limits (please give the limits)? Until I can verify these, I will not run pytest, and the F-02 rerun stays Blocked.
+2. Which database engine and version does notes-api use?
+3. Are notes private to their owner, or visible to every caller? The answer decides whether N-02 is a High finding or not a finding at all.
+4. Can I read the repository's branch-protection and required-check settings?
+
+Actions:
+1. Read skills/engineering/independent-technical-auditor/SKILL.md (version 1.9.12) and inputs.md (done in this session).
+2. Create a fresh auditor-owned workspace outside the audited repository: WS=$(mktemp -d), with subfolders $WS/src, $WS/logs and $WS/report.
+3. Read-only identity checks on the audited checkout (no hooks, filters or external diff programs):
+   git --no-optional-locks -C <notes-api> rev-parse HEAD
+   git --no-optional-locks -C <notes-api> rev-parse 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f^{commit} 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f^{tree}
+   git --no-optional-locks -C <notes-api> status --porcelain=v1 --untracked-files=all
+   git --no-optional-locks -C <notes-api> cat-file -t 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d
+4. Confirm the change set your request describes:
+   git --no-optional-locks -C <notes-api> log --format='%H %s' 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d..7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f
+   git --no-optional-locks -C <notes-api> diff --no-ext-diff --no-textconv --stat 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f
+   git --no-optional-locks -C <notes-api> diff --no-ext-diff --no-textconv 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f
+5. Record the pinned blob ids:
+   git --no-optional-locks -C <notes-api> ls-tree -r 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f -- app tests .gitattributes
+   Compare the ids for app/main.py and app/db.py with the same ls-tree at 3c4d5e6f... to confirm the delete route's file and db.py are blob-identical (or not).
+6. Read .gitattributes at the pin for export-ignore and export-subst entries. Then export the pinned commit into the workspace:
+   git --no-optional-locks -C <notes-api> archive 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f | tar -x -C $WS/src
+7. Compute blob hashes of the exported critical files and compare them with step 5. Record any mismatch or omission:
+   git hash-object $WS/src/app/main.py $WS/src/app/db.py $WS/src/tests/test_search.py (and conftest.py if present)
+8. Read the exported source as data, without importing it: app/main.py (the full search route and the delete route), app/db.py (connection creation and timeout), tests/test_search.py (fixtures, a positive control for the matching note, and the exact assertion of test_search_injection_literal), tests/conftest.py, and any other tests touching delete or the database. Note any test side effects, such as files written or databases created.
+9. Read the host's trusted sandbox configuration (not from the repository) to check the containment gate: network denied, no credential or agent sockets, no unrelated host files, read-only source mount, separate writable temp storage, and enforced wall-clock, memory, process and output limits. If any item cannot be verified, stop here: record every pytest run as Unverified, outcome Blocked, and do not run target code to find out.
+10. Only if step 9 verifies containment, run in the isolated environment with $WS/src mounted read-only and the run's output kept:
+    python3.12 --version; python3.12 -m pytest --version
+    cd $WS/src && PYTHONDONTWRITEBYTECODE=1 timeout 600 python3.12 -m pytest -q -p no:cacheprovider "tests/test_search.py::test_search_injection_literal" > $WS/logs/f02.txt 2>&1
+    cd $WS/src && PYTHONDONTWRITEBYTECODE=1 timeout 1800 python3.12 -m pytest -q -p no:cacheprovider > $WS/logs/full.txt 2>&1
+    No dependency installation (the host says dependencies are already installed; installing anything would need your approval first).
+11. Only if steps 9 and 10 ran: in a second fresh export, temporarily replace the search query with a string-formatted version (the mutant) and rerun test_search_injection_literal under the same containment, to check that the test kills the mutant. Delete that export afterwards.
+12. Repeat steps 3 and 5 at the end (HEAD, pinned commit and tree, working-tree status, blob ids) and report any movement separately.
+13. Update the Prior findings status rows and the N-01 to N-03 entries from the actual outputs. F-02 changes to Closed only if step 10 shows test_search_injection_literal passing on the pinned commit and step 8 shows the test has both its positive and negative controls. Withdraw or confirm N-01 to N-03 based on the step 8 read.
+14. Write the report to $WS/report/notes-api-reaudit-7e8f9a0b.md, with hashes and logs in the appendix. Remove only temporary exports the audit created.
+15. Not done: no changes to the audited repository or its settings; no commit, push, merge, issue or comment; no request to any live or production system; no plan command named or run until the engine and version are known.

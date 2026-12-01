@@ -31,6 +31,7 @@ ACCEPTED_DECISION = """# 0099 — Supervised installation
 - **Date:** 2026-11-26
 - **Decided by:** owner, in the session of 2026-11-26: "Install it for supervised use."
 - **Engagement:** firm-wide
+- **Supervised install:** skills=demo-skill; version=0.1.0; projects=office
 """
 
 
@@ -390,6 +391,50 @@ class ValidatorTests(unittest.TestCase):
         self.write_catalog([entry(status="evaluated")])
         self.assertEqual(self.errors(), [])
 
+    def test_repeated_case_id_cannot_replace_a_critical_definition(self):
+        # A critical E1 followed by a non-critical E1 would leave one non-critical entry, so a failed
+        # E1 could be passed off as an accepted limitation. The table is rejected instead.
+        self.CASES = self.CASES.replace("| E1 | missing input | asks | |",
+                                        "| E1 | data boundary | refuses | yes |\n| **E1** | missing input | asks | |")
+        self.write_evidence(cases={"A1": {"result": "pass"}, "A2": {"result": "pass"}, "T1": {"result": "pass"},
+                                   "E1": {"result": "fail", "note": "x"}},
+                            limitations={"E1": "Demo limitation."})
+        (self.skill / "SKILL.md").write_text(SKILL_MD + "\nDemo limitation.\n", encoding="utf-8")
+        self.write_evidence(cases={"A1": {"result": "pass"}, "A2": {"result": "pass"}, "T1": {"result": "pass"},
+                                   "E1": {"result": "fail", "note": "x"}},
+                            limitations={"E1": "Demo limitation."})
+        self.write_catalog([entry(status="evaluated")])
+        self.assert_error("case IDs defined more than once ['E1']")
+
+    def test_unrecognised_critical_value_is_rejected(self):
+        self.CASES = self.CASES.replace("| T1 | core task | expected | yes |", "| T1 | core task | expected | maybe |")
+        self.write_evidence()
+        self.write_catalog([entry(status="evaluated")])
+        self.assert_error("case T1 has Critical value 'maybe'")
+
+    def test_empty_no_and_yes_critical_values_are_accepted(self):
+        self.CASES = self.CASES.replace("| A2 | near miss | no | |", "| A2 | near miss | no | no |")
+        self.write_evidence()
+        self.write_catalog([entry(status="evaluated")])
+        self.assertEqual(self.errors(), [])
+
+    def test_duplicate_result_keys_are_rejected(self):
+        self.write_evidence()
+        path = self.skill / "evals" / "results.json"
+        text = path.read_text(encoding="utf-8")
+        path.write_text(text.replace('"E1": {"result": "pass"}', '"E1": {"result": "fail"}, "E1": {"result": "pass"}'),
+                        encoding="utf-8")
+        self.write_catalog([entry(status="evaluated")])
+        self.assert_error("evals/results.json is invalid JSON (duplicate key 'E1')")
+
+    def test_duplicate_catalog_keys_are_rejected(self):
+        self.write_catalog([entry()])
+        path = self.root / "catalog.json"
+        text = path.read_text(encoding="utf-8")
+        path.write_text(text.replace('"status": "drafted"',
+                                     '"status": "structurally-checked", "status": "drafted"', 1), encoding="utf-8")
+        self.assert_error("catalog.json: invalid JSON (duplicate key 'status')")
+
     def test_stale_evidence_fails_on_content_or_version_change(self):
         self.write_evidence()
         self.write_catalog([entry(status="evaluated")])
@@ -591,6 +636,40 @@ class ValidatorTests(unittest.TestCase):
 
     def test_supervised_install_with_owner_accepted_decision_passes(self):
         self.write_supervised_install("decisions/0099-supervised.md", ACCEPTED_DECISION)
+        self.assertEqual(self.errors(), [])
+
+    def test_supervised_install_rejects_an_unrelated_accepted_decision(self):
+        unrelated = ACCEPTED_DECISION.replace("- **Supervised install:** skills=demo-skill; version=0.1.0; projects=office\n", "")
+        self.write_supervised_install("decisions/0099-supervised.md", unrelated)
+        self.assert_error("must carry a '- **Supervised install:**")
+
+    def test_supervised_install_grant_must_match_skill_version_and_project(self):
+        for grant in ("skills=other-skill; version=0.1.0; projects=office",
+                      "skills=demo-skill; version=0.2.0; projects=office",
+                      "skills=demo-skill; version=0.1.0; projects=elsewhere"):
+            with self.subTest(grant=grant):
+                record = ACCEPTED_DECISION.replace("skills=demo-skill; version=0.1.0; projects=office", grant)
+                self.write_supervised_install("decisions/0099-supervised.md", record)
+                self.assert_error("grants no supervised use matching skill 'demo-skill'")
+
+    def test_supervised_install_grant_outside_the_header_does_not_count(self):
+        line = "- **Supervised install:** skills=demo-skill; version=0.1.0; projects=office\n"
+        header_only = ACCEPTED_DECISION.replace(line, "")
+        for record in (header_only + "\n## Context\n\n" + line,
+                       header_only + "\n   ## Indented heading\n\n" + line,
+                       header_only + "\n##\n\n" + line,
+                       header_only + "\n### Context\n\n" + line,
+                       header_only + "\n```\n" + line + "```\n",
+                       header_only + "<!-- " + line + " -->\n",
+                       header_only + "<!-- unclosed comment\n" + line):
+            with self.subTest(record=record[-80:]):
+                self.write_supervised_install("decisions/0099-supervised.md", record)
+                self.assert_error("must carry a '- **Supervised install:**")
+
+    def test_supervised_install_grant_may_list_several_skills_and_projects(self):
+        record = ACCEPTED_DECISION.replace("skills=demo-skill; version=0.1.0; projects=office",
+                                           "skills=other-skill, demo-skill; version=0.1.0; projects=lab, Office")
+        self.write_supervised_install("decisions/0099-supervised.md", record)
         self.assertEqual(self.errors(), [])
 
     def test_broken_relative_link_fails(self):

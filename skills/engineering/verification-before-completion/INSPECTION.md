@@ -60,3 +60,7 @@ No mandatory subagents, no approval requirements, no destructive steps, no netwo
 ## Conclusion
 
 **Retain as-is.** The skill is short, self-contained, and directly reinforces the firm's verification standard. No file was modified.
+
+## Upstream check, 2026-12-01 (daily review)
+
+Upstream `main` is at release v7.0.2 (`22f0b463e7a5e579904dd6211a520321035526f7`, 2026-11-03), one commit after the pinned v7.0.1 revision. `skills/verification-before-completion/` is unchanged between the two (Verified: `git diff 2ce8aa15 22f0b46 -- skills/verification-before-completion` in a fresh clone prints nothing). No re-pin is needed.

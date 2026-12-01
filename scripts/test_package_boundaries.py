@@ -61,7 +61,8 @@ REQUIRED = {
         ],
     },
 }
-GOVERNANCE = re.compile(r"AUTHORIZATION\.md|FOUNDATION\.md|OPERATING\.md|EVALUATION\.md|\bfoundation/(?![a-z])|decisions/\d|"
+GOVERNANCE = re.compile(r"AUTHORIZATION\.md|FOUNDATION\.md|OPERATING\.md|EVALUATION\.md|"
+                        r"(?<![\w-])(?:RULES|STANDARDS|PROTOCOLS|CONTROLS|QUICK-REFERENCE)\.md|\bfoundation/(?![a-z])|decisions/\d|"
                         r"\bTier [12]\b|WeaverSkills (decision|record|rule|policy)|the firm's")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s#]+)")
 FIRM_RECORDS = {"UPSTREAM.json", "INSPECTION.md", "CHANGES.md"}

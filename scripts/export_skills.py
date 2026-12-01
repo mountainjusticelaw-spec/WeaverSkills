@@ -112,9 +112,10 @@ HEADING = re.compile(r"^ {0,3}#{2,6}(?:[ \t]|$)")
 # An HTML comment; an unterminated `<!--` runs to the end of the text, so a record that hides lines this way
 # loses them rather than keeping them.
 COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.S)
-# The approval record is trusted only as it stands on main of this repository's own GitHub remote. The tool fetches
-# main into a scratch repository, under this ref, and reads the record's blob id there; it never reads or writes a ref
-# in the checkout (a ref there, `origin/main` included, can be moved by anything that runs git in the checkout).
+# Invariant: an approval record is accepted only when its blob id equals the record's blob id on main of this
+# repository's own GitHub remote. Mechanism: the tool fetches main into a scratch repository under this ref and reads
+# the blob id there; it never reads or writes a ref in the checkout, because a ref there (`origin/main` included) can be
+# moved by anything that runs git in the checkout. Not covered: who merged the record.
 SCRATCH_MAIN_REF = "refs/heads/main"
 CANONICAL_REMOTE = re.compile(
     r"(?:https://github\.com/|ssh://git@github\.com/|git@github\.com:)mountainjusticelaw-spec/WeaverSkills(?:\.git)?/?"
@@ -652,10 +653,13 @@ def ignore_for(include_evals: bool, package: Path):
 def swap_in(package: Path, out: Path, target: Path, name: str, include_evals: bool, marker: dict) -> None:
     """Copy `package` next to `out`, write the marker, then swap it into `target`.
 
-    The working copy lives beside `out`, not inside it, so a host never sees half a skill. An existing
-    target is moved aside first. Whatever interrupts the swap (an error, or Ctrl-C), the earlier copy is
-    put back; if it cannot be, the working folder that holds it is kept and its path is reported, because
-    deleting that folder would delete the only copy.
+    The working copy is built in a holder folder beside `out`, not inside it, so a host scanning `out` never
+    loads a partly copied skill. An existing target is renamed into the holder before the new copy is renamed
+    into place. If an exception or KeyboardInterrupt interrupts the swap in this process, the earlier copy is
+    renamed back; if that rename also fails, the holder is kept and its path reported, because deleting it would
+    delete the only copy. Not covered: termination of the process between the two renames (for example a kill
+    signal or power loss). The earlier copy then remains in the `.weaverskills-export-*` holder beside `out`, and
+    is restored by moving it back by hand.
     """
     holder = Path(tempfile.mkdtemp(prefix=".weaverskills-export-", dir=out.parent))
     aside = holder / "previous"

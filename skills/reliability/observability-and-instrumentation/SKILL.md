@@ -80,13 +80,22 @@ logger.warn({
 
 ```typescript
 // Express: child logger per request, ID propagated downstream
+// Public-facing service: the server always mints the authoritative ID.
+const SAFE_ID = /^[A-Za-z0-9._-]{1,64}$/;
 app.use((req, res, next) => {
-  req.id = req.headers['x-request-id'] ?? crypto.randomUUID();
-  req.log = logger.child({ requestId: req.id });
+  req.id = crypto.randomUUID();
+  const inbound = req.headers['x-request-id'];
+  // Keep the caller's token only as a separate, untrusted field, and only if short and plain.
+  const clientRequestId = typeof inbound === 'string' && SAFE_ID.test(inbound) ? inbound : undefined;
+  req.log = logger.child({ requestId: req.id, clientRequestId });
   res.setHeader('x-request-id', req.id);
   next();
 });
 ```
+
+An inbound request ID is input like any other. Reuse it as the correlation ID only when it comes from your own edge (a load balancer or gateway that sets or overwrites it), or from your own upstream services. From the public internet, mint the ID on the server: even a well-formed caller-supplied value can be chosen to repeat another request's ID or to tag many requests alike, which merges unrelated traffic in log queries. If support staff need the caller's token, log it in a separate field marked as untrusted, after checking its length and characters so it cannot inject text into the logs.
+
+**Put the trace ID on log lines too.** Once tracing (step 5) is in place, each log line should carry `trace_id` and `span_id` so a log line opens its trace and a trace lists its logs. OpenTelemetry's logger instrumentations do this for pino, winston and bunyan (`@opentelemetry/instrumentation-pino` and siblings, included in `auto-instrumentations-node`); with them, the trace ID can serve as the correlation ID inside your own services.
 
 **When several entry points write to one log, name the entry point.** A correlation ID identifies a run; it does not say which code path started it. The same job reached by a scheduler, by a replay endpoint, and by a manual CLI run produces interchangeable lines in one sink, so attributing a line falls back to elimination — cross-reading the scheduler's history, the process table, a deploy log — and that argument holds only as long as those external records happen to still exist. Stamp the entry point where the run starts, next to the correlation ID, and propagate both the same way:
 
@@ -109,10 +118,10 @@ Both fields have to cross the same boundaries as the correlation ID — queue me
 
 For request-driven services, instrument **RED** on every endpoint and every external dependency: **R**ate (requests/sec), **E**rrors (failure rate), **D**uration (latency histogram, not average). For resources (queues, pools, hosts), use **USE**: **U**tilization, **S**aturation, **E**rrors.
 
-As with tracing, the vendor-neutral path is the OpenTelemetry metrics API (same SDK and context as step 5). The example below uses Prometheus' `prom-client` — one common backend choice, not the only one; the RED/USE and cardinality rules are identical either way.
+As with tracing, the vendor-neutral path is the OpenTelemetry metrics API (same SDK and context as step 5). The example below uses Prometheus' Node.js client — one common backend choice, not the only one; the RED/USE and cardinality rules are identical either way. The client is now published as `@prometheus-io/client`; the old `prom-client` package is deprecated on npm and points to it. The new package requires Node.js 22, 24, or 26 and later (its `engines` field, version 0.16.1), so a project on an older Node.js either upgrades Node.js first or stays on `prom-client` 15.x, whose API the example also matches. In an existing project, read the new package's changelog before switching rather than swapping the name blind.
 
 ```typescript
-import { Histogram } from 'prom-client';
+import { Histogram } from '@prometheus-io/client';
 
 const httpDuration = new Histogram({
   name: 'http_request_duration_seconds',
@@ -136,7 +145,7 @@ Track averages never, percentiles always: an average hides the 1% of users havin
 Use OpenTelemetry — it's the vendor-neutral standard, and auto-instrumentation covers HTTP, gRPC, and common DB clients with near-zero code:
 
 ```typescript
-// tracing.ts — must be imported before anything else
+// tracing.ts — must run before any application module loads (see below)
 import { NodeSDK } from '@opentelemetry/sdk-node';
 import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentations-node';
 
@@ -147,7 +156,11 @@ const sdk = new NodeSDK({
 sdk.start();
 ```
 
-Add manual spans only around meaningful internal units of work (e.g., `applyDiscounts`, `chargeProvider`) and attach the attributes on-call will filter by. Propagate context across every async boundary — HTTP headers, queue message metadata — or the trace dies at the gap. Sample head-based at a low rate by default; keep 100% of errors if your backend supports tail sampling.
+**Load it before the app, with the right flag.** Auto-instrumentation works by patching libraries as they load, so a library loaded before the SDK starts is never patched and produces no spans, with no error. Preload the file instead of relying on import order: `node --require ./tracing.js app.js` for CommonJS, `node --import ./tracing.js app.js` for ES modules. An ES-module app (or a CommonJS app whose ES-module dependencies import the instrumented library) also needs the loader hook: `node --experimental-loader=@opentelemetry/instrumentation/hook.mjs --import ./tracing.js app.js`. Check which module system the built code uses (`"type": "module"`, `.mjs`, or the compiler's output setting), not the syntax of the TypeScript source.
+
+Add manual spans only around meaningful internal units of work (e.g., `applyDiscounts`, `chargeProvider`) and attach the attributes on-call will filter by. Propagate context across every async boundary — HTTP headers, queue message metadata — or the trace dies at the gap.
+
+**Choose sampling deliberately.** The SDK samples every trace unless configured otherwise, and its default sampler follows the incoming `traceparent` header's sampled flag, so on a public endpoint the caller decides whether you trace its request. Set that decision at your own edge rather than trusting the caller. Ratio sampling in the SDK is cheap but decides before the outcome of the request is known; to keep every error and slow request, export everything to an OpenTelemetry Collector and sample there (tail sampling).
 
 ### 6. Alerting
 
@@ -213,6 +226,8 @@ Instrumentation is code; it can be wrong. Before calling the work done, trigger 
 - A feature PR with retries, queues, or external calls and zero new telemetry
 - Log lines built by string interpolation instead of structured fields
 - No correlation/request ID — each log line is an orphan
+- A request ID taken from a public client's header and used as the correlation ID
+- Tracing set up by "importing it first" in an ES-module app, with no `--import` preload or loader hook, and nobody checked that spans appear
 - One log stream fed by a scheduler, a webhook, and manual runs, with no field naming which one produced the line
 - Metrics labeled with user IDs, raw URLs, or error message text (cardinality bomb)
 - Latency tracked as an average with no percentiles
@@ -231,7 +246,7 @@ After instrumenting a feature, confirm:
 - [ ] No secrets, tokens, or unredacted PII in any log line (spot-check actual output)
 - [ ] RED metrics exist for every new endpoint and every external dependency, with bounded label sets
 - [ ] Latency is a histogram; p95/p99 are queryable
-- [ ] A single request can be followed end-to-end in the tracing UI without broken spans
+- [ ] A single request can be followed end-to-end in the tracing UI without broken spans, and its log lines carry its trace ID
 - [ ] Every new alert is symptom-based, has a runbook link, and was test-fired once
 - [ ] An induced failure in staging was located via telemetry alone, without reading the source
 

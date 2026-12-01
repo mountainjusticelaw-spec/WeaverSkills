@@ -45,6 +45,20 @@ No row is VERIFIED. Every lookup went through a research connector. Statute text
 - That the retrieval matched the official Code. A mirror can lag or differ.
 - That a case holds what the skill says. Only summary-level reads were done outside the three decisions noted above.
 
+## Reference repair accounting
+
+A historical lookup status does not establish that the corresponding reference was repaired. The `status`, `source`, and `checked_on` fields below remain records of the 2026-11-25 lookup; the `limits` field separately records outstanding reference edits.
+
+**Verified — repository text only, 2026-12-01:** local source comparison at commit `0dcd10fa1e8f137c69456bf959cb385a21c9ef75` found that the three claimed additions below were absent from their named destinations. The earlier “added in the reference” claims are superseded. This correction changes repair accounting only; current law, the underlying propositions, and model behavior were not rechecked.
+
+| Row | Claimed addition | Named destination | Repair state in this correction |
+|---|---|---|---|
+| S28 | Six-year cap associated with crime-victim tolling | [pleadings-and-limitations.md](pleadings-and-limitations.md), B3, Limitations / crime-victim tolling | OUTSTANDING; the destination names § 9-3-99 without the cap |
+| S32 | Product-liability repose exceptions | [pleadings-and-limitations.md](pleadings-and-limitations.md), B3, Limitations / product-liability repose | OUTSTANDING; the destination retains the short ten-year repose statement |
+| S65 | Exceptions to the magistrate-court CPA exclusion | [courts-and-service.md](courts-and-service.md), B2, Magistrate | OUTSTANDING; the destination states “CPA does not apply” without the exceptions |
+
+Completion of any of these additions requires attorney-verified wording and a repair record naming the destination section and exact revision containing the edit. A source edit does not establish behavioral verification.
+
 ## The author's earlier ledger
 
 `builder-ledger-2026-11-13.csv` is a copy of the ledger behind the `[V-P]` and `[V-S]` tags in the reference files (rows P01 to P19). The author who checked those rows also wrote the skill, so they are not independent checks. The primary copies (enrolled acts, the Court of Appeals Rule 30 text, unofficial Code extracts) and their checksums are in the author's separate repository, `elite-georgia-civil-litigation-strategist`, under `authority-ledger/`, at commit `aefda9a`. They are not copied here. One register row (§ 9-11-65) rests on that ledger copy.

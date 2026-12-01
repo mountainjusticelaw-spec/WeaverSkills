@@ -1,12 +1,30 @@
 # Glossary
 
-Version 1.1.0. Definitions only; the rules are in the documents each entry points to ([index](README.md)).
+| Document control | |
+|---|---|
+| Document ID | WS-REF-002 |
+| Document type | Reference |
+| Version | 2.0.0 |
+| Classification | Internal |
+| Policy owner | Owner |
+| Approver | Owner |
+| Next scheduled review | 2027-11-26 |
+| Adoption status | Definitions only; format per [decision 0030](../decisions/0030-governance-document-hierarchy.md) |
+
+Definitions only; the rules are in the documents each entry points to ([register](README.md)). Definitions do not create requirements.
 
 ## Authority and records
 
 | Term | Meaning | Rule home |
 |---|---|---|
-| Owner | The person who owns WeaverSkills and gives approvals | AUTHORIZATION.md |
+| Owner | The person who owns WeaverSkills and gives approvals | AUTHORIZATION.md; RULES.md section 3 |
+| Control operator, document custodian, independent reviewer | Roles performed in governance work; functions, not staff | RULES.md section 3 |
+| Governing document | A document listed in the register (`foundation/README.md`); tiers: charter, framework, policy, standard, procedure, rule register, reference | RULES.md section 4 |
+| Control, rule ID | A firm-wide requirement and its stable identifier (for example `AUT-02`) in the rule register | CONTROLS.md; RULES.md section 9 |
+| SHALL, MUST, SHOULD, MAY | Requirement keywords as in RFC 2119 and RFC 8174, with breach severities | RULES.md section 7 |
+| Nonconformity | A breach of a requirement; major for SHALL or MUST, minor for an unrecorded SHOULD deviation | RULES.md sections 7 and 12 |
+| Exception | An owner-approved, time-bound, recorded deviation from a requirement | RULES.md section 10; PROTOCOLS.md P-05 |
+| Release disposition | The owner's APPROVED, CONDITIONAL or BLOCKED decision on an installation, release or deployment | PROTOCOLS.md P-06 |
 | Tier 1 | Action that proceeds on standing authorization and is reported afterward | AUTHORIZATION.md |
 | Tier 2 | Action that needs the owner's explicit approval naming that action or a clearly bounded class of actions | AUTHORIZATION.md |
 | Owner decision | Something the owner stated explicitly; records cite the statement | decisions/0003 |

@@ -3,7 +3,7 @@ name: mcp-builder
 description: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).
 license: Complete terms in LICENSE.txt
 ---
-<!-- Modified by WeaverSkills on 2026-10-31; see CHANGES.md. -->
+<!-- Modified by WeaverSkills on 2026-10-31 and 2026-11-29; see CHANGES.md. -->
 
 # MCP Server Development Guide
 
@@ -73,8 +73,29 @@ Don't mix the two in one project: v1 code samples (imports from `@modelcontextpr
 - For v1 projects only: `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/v1.x/README.md` and the [TypeScript Guide (v1)](./reference/node_mcp_server.md)
 
 **For Python:**
-- **Python SDK**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`
-- [🐍 Python Guide](./reference/python_mcp_server.md) - Python patterns and examples
+
+> **WeaverSkills note (Python SDK v1 and v2; added 2026-11-29):** The Python SDK also has two major versions. `pip install mcp` now installs **v2** (Python 3.11+), where `FastMCP` is renamed `MCPServer`; importing `mcp.server.fastmcp` raises `ModuleNotFoundError`. The [Python Guide](./reference/python_mcp_server.md) below is written for **v1**. Pick one before writing code:
+> - **New servers:** use v2 (`mcp>=2` in the dependency file). Follow the guide's design advice, but translate its code with the table below and check anything else against the v2 README and the migration guide (`https://py.sdk.modelcontextprotocol.io/migration/`).
+> - **Existing v1 projects** (the project imports `mcp.server.fastmcp`): keep v1 and pin `mcp<2`, so a fresh install does not pull v2. Mention once that v2 is current; migrate only if the user asks.
+>
+> | Guide (v1) | v2 |
+> |---|---|
+> | `from mcp.server.fastmcp import FastMCP, Context` | `from mcp.server.mcpserver import MCPServer, Context` |
+> | `FastMCP("example_mcp", lifespan=app_lifespan)` | `MCPServer("example_mcp", lifespan=app_lifespan)`; keep the name positional and pass everything else by keyword (the positional order changed) |
+> | `ctx.fastmcp.name` | `ctx.mcp_server.name` |
+> | `async def app_lifespan():` | `async def app_lifespan(server):` (the server is passed in; also in v1) |
+> | `ctx.request_context.lifespan_state["db"]` | `ctx.request_context.lifespan_context["db"]` (also the v1 name) |
+> | `mcp.run(transport="streamable_http", port=8000)` | `mcp.run(transport="streamable-http", port=8000)`: hyphen, and host and port go to `run()`, not the constructor |
+> | `MCP_*` environment variables or `.env` configure the server | Not read in v2: read the environment yourself and pass values to `MCPServer(...)` |
+> | `McpError` | `MCPError` |
+> | Client-side type fields `inputSchema`, `readOnlyHint` | `input_schema`, `read_only_hint` (snake_case) |
+> | Pydantic `Field(..., max_items=10)` | `Field(..., max_length=10)` (Pydantic v2 name; applies to both SDK versions) |
+>
+> Checked 2026-11-29 against `mcp` 2.3.0: the import, the tool decorator with a dict of annotations, `ctx.mcp_server`, `lifespan_context` and the `"streamable-http"` literal were run; the constructor, environment and error rows come from the SDK's migration guide. `python your_server.py --help` (in the guide's checklist) starts a stdio server that waits on stdin; use `python -m py_compile your_server.py` and the MCP Inspector instead.
+
+- **Python SDK (v2)**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`; docs at `https://py.sdk.modelcontextprotocol.io/`
+- **Python SDK (v1, existing v1 projects only)**: `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v1.x/README.md`
+- [🐍 Python Guide](./reference/python_mcp_server.md) - Python patterns and examples (v1 code; translate with the table above for v2)
 
 #### 1.4 Plan Your Implementation
 

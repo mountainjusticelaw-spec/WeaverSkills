@@ -18,7 +18,7 @@
     "installed_in": [
       "required when status is installed: project @ release"
     ],
-    "supervised_install": "optional: decisions/NNNN-<topic>.md record, with Status accepted and Decided by owner, approving supervised use of a high-risk skill without evaluation (foundation/AUTHORIZATION.md \"Risk classes\" (c))",
+    "supervised_install": "optional: decisions/NNNN-<topic>.md record, with Status accepted, Decided by owner and a header line '- **Supervised install:** skills=NAME; version=X.Y.Z; projects=PROJECT' naming this skill, its catalog version and every installed_in project, approving supervised use of a high-risk skill without evaluation (foundation/AUTHORIZATION.md \"Risk classes\" (c))",
     "updated": "YYYY-MM-DD"
   },
   "skills": [
@@ -359,14 +359,18 @@
       "evidence": [
         "skills/engineering/systematic-debugging/INSPECTION.md",
         "skills/engineering/systematic-debugging/CHANGES.md",
-        "skills/engineering/systematic-debugging/evals/results.json"
+        "skills/engineering/systematic-debugging/evals/results.json",
+        "reviews/daily/2026-12-01.md"
       ],
       "limitations": [
         "find-polluter.sh works only with npm and is a linear search, not bisection",
         "TypeScript example is illustrative and not runnable as-is",
-        "Pressure-test prompts reference an outdated upstream path"
+        "Pressure-test prompts reference an outdated upstream path",
+        "find-polluter.sh reports 'No polluter found - all tests clean!' with exit 0 when the checked path already exists before the run (every test is skipped); remove the path first and read the skip warnings",
+        "condition-based-waiting.md calls waitFor with one argument in its Quick Patterns table, but the implementation shown requires a description argument",
+        "Upstream v7.0.2 removed CREATION-LOG.md and the test-*.md scenarios; kept here because evals/cases.md T2 and E2 use them (B-152)"
       ],
-      "updated": "2026-11-04"
+      "updated": "2026-12-01"
     },
     {
       "name": "test-driven-development",
@@ -569,7 +573,7 @@
       "name": "mcp-builder",
       "category": "integrations",
       "path": "skills/integrations/mcp-builder",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -584,7 +588,7 @@
       },
       "dependencies": {
         "required": [
-          "Node.js 20+ and the MCP TypeScript SDK v2 (recommended path), or Python with the MCP Python SDK"
+          "Node.js 20+ and the MCP TypeScript SDK v2 (recommended path), or Python 3.11+ with the MCP Python SDK v2 (v1 with mcp<2 for existing v1 projects)"
         ],
         "optional": [
           "MCP Inspector and codemod via npx (unpinned; host command approval)",
@@ -602,9 +606,10 @@
         "skills/integrations/mcp-builder/CHANGES.md"
       ],
       "limitations": [
-        "Python guide targets SDK v1 while the live README it fetches now describes v2; requirements.txt has no upper bound",
-        "Several Python and v1 TypeScript API details appear outdated (found by reading, not running)",
-        "evaluation.py handles only the first tool call per turn and defaults to an older model"
+        "Python guide (reference/python_mcp_server.md) is v1 code; SKILL.md carries a v1-to-v2 translation table instead of a rewritten guide (B-141)",
+        "The v1 TypeScript guide and parts of the Python guide (ctx.log_info, ctx.report_progress, ctx.elicit signatures, an unsanitised file resource example) were found outdated by reading, not running",
+        "evaluation.py handles only the first tool call per turn and defaults to claude-3-7-sonnet-20250219, which may no longer be served (pass -m)",
+        "Harness connections.py ran a stdio round trip against an mcp 2.3.0 server on 2026-11-29; the HTTP path is covered by mocked unit tests only"
       ],
       "updated": "2026-11-29"
     },
@@ -956,26 +961,30 @@
       ],
       "limitations": [
         "REST and TypeScript centric; naming conventions are defaults",
-        "Reported revision 'around eb07f19' resolves to eb07f19f52c2669f2364897aaa293e2aaddd7b1c; the package is identical at the pinned 8bfcc1f"
+        "Reported revision 'around eb07f19' resolves to eb07f19f52c2669f2364897aaa293e2aaddd7b1c; the package is identical at the pinned 8bfcc1f",
+        "Error shape is a custom envelope; RFC 9457 Problem Details (application/problem+json, July 2023) is the IETF standard alternative and is not mentioned",
+        "Pagination shown is page/offset only; cursor or keyset pagination for large or frequently changing lists is not covered",
+        "Object-level authorization on each resource lookup is not covered here; security-and-hardening covers it (A01, IDOR)",
+        "Idempotency guidance (422 for a reused key with a different payload, 409 for an in-flight duplicate) matches draft-ietf-httpapi-idempotency-key-header-09 (21 November 2026), still an Internet-Draft"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-29"
     },
     {
       "name": "documentation-and-adrs",
       "category": "architecture",
       "path": "skills/architecture/documentation-and-adrs",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
         "url": "https://github.com/addyosmani/agent-skills",
-        "revision": "8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e",
+        "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
         "license": "MIT",
         "path": "skills/documentation-and-adrs",
-        "retrieved": "2026-10-31",
-        "modified": false
+        "retrieved": "2026-11-29",
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -985,18 +994,20 @@
         "network": "none"
       },
       "evidence": [
-        "skills/architecture/documentation-and-adrs/INSPECTION.md"
+        "skills/architecture/documentation-and-adrs/INSPECTION.md",
+        "skills/architecture/documentation-and-adrs/CHANGES.md"
       ],
       "limitations": [
-        "Default docs/decisions/ location yields to existing conventions (in this repository: decisions/ and its template)"
+        "Default docs/decisions/ location yields to existing conventions (in this repository: decisions/ and its template)",
+        "The drift check orders commits only; it does not read the text, does not follow renames, and ignores uncommitted edits (stated in SKILL.md)"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-29"
     },
     {
       "name": "observability-and-instrumentation",
       "category": "reliability",
       "path": "skills/reliability/observability-and-instrumentation",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -1012,7 +1023,7 @@
       "dependencies": {
         "required": [],
         "optional": [
-          "structured logger, prom-client, OpenTelemetry SDK",
+          "structured logger, @prometheus-io/client (formerly prom-client), OpenTelemetry SDK",
           "staging and alerting systems"
         ],
         "skills": [
@@ -1028,15 +1039,17 @@
       ],
       "limitations": [
         "Firing test alerts against production alerting needs owner approval",
-        "References to shipping-and-launch are to a skill not included"
+        "References to shipping-and-launch are to a skill not included",
+        "Examples are Node.js only; for SDK mechanics in other languages, or OpenTelemetry Collector configuration, use the OpenTelemetry documentation (companion skills are candidates, see sources/candidates.md 2026-11-30)",
+        "Sampling and log-to-trace correlation guidance was checked against the OpenTelemetry JS packages of 2026-11 (sdk-node 0.301.2, instrumentation-pino 0.71.0); the parent-based sampler's trust issue is source-reported"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-30"
     },
     {
       "name": "deprecation-and-migration",
       "category": "data",
       "path": "skills/data/deprecation-and-migration",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -1064,15 +1077,16 @@
       ],
       "limitations": [
         "Production steps need owner approval; announcing to outside consumers is an external communication",
-        "References incremental-implementation, which is not included"
+        "References incremental-implementation, which is not included",
+        "Lock, constraint and concurrent-index rules are PostgreSQL's (version 19 documentation, read 2026-11-30); not run against a database in review"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-30"
     },
     {
       "name": "performance-optimization",
       "category": "engineering",
       "path": "skills/engineering/performance-optimization",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -1107,15 +1121,16 @@
       "limitations": [
         "Inspected and adapted by the same agent (not independent)",
         "Front-end half overlaps performance and core-web-vitals; use those for web front-end audits",
-        "Budget numbers are upstream examples, not firm policy"
+        "Budget numbers are upstream examples, not firm policy",
+        "Risk class is low although the skill runs EXPLAIN ANALYZE and third-party npx tools; sql-pro, with the same EXPLAIN ANALYZE safeguard, is moderate. Reclassification is an owner question (B-121)"
       ],
-      "updated": "2026-10-31"
+      "updated": "2026-11-30"
     },
     {
       "name": "weaver-it",
       "category": "engineering",
       "path": "skills/engineering/weaver-it",
-      "version": "0.6.2",
+      "version": "0.6.4",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "weaver-it",
@@ -1157,7 +1172,7 @@
         "The offline reference scripts are a demonstration, not a security boundary, and v0.1.0 carries 22 open findings in the reissued register of 2026-11-25 (20 High, 2 Medium), including no run-wide dispatch budget (WIR-001), no run-scoped concurrency limit (WIR-002), late results accepted after a cancellation-suppressed timeout (WIR-003) and approval reuse not prevented (WIR-005). A remediation candidate is in the review record; the adjudication reports it fails 14 of the 22 original tests (8 pass, 7 failures, 7 errors), and it is not adopted",
         "Production use is not accepted: the adjudication's disposition is synthetic development only; no policy gateway, durable store, host enforcement or independent human release review exists",
         "Overlaps firm skills (verification-before-completion, systematic-debugging, two-axis-code-review, architecture-designer, security-audit, incident-response) and the firm foundation; its evidence labels (Independently Measured, Source Verified, Developer Reported, Unverified, Not Applicable) and permission tiers are its own, not the firm's",
-        "Builder-run checks only: at 0.6.2 the package's rule, budget and input tests pass in this repository and in CI (2026-11-29; at 0.3.0, 22 delivered and 4 budget tests passed on Python 3.13.18, 2026-11-26); evals/cases.md has 61 cases (48 critical, 28 of them boundary cases; T11 to T15 and E19 to E36 added in 0.6.0, E37 and E38 in 0.6.1 after the limited audit of f6b3af7; 0.6.2 tightens E35, E37 and E38 after the Codex review of PR #75); run 6 on 0.6.2 (2026-11-29, independent judge, transcript level) passed 51 of 61 with 8 critical failures (E37, E31, T11, E24, E25, T2, E28, E30), so still structurally-checked; 0.6.3 and run 7 follow (evals/results.md); five independent transcript-level runs on 2026-11-26 and 27 (evals/results.md): 0.3.0 passed 22 of 28, 0.3.1 passed 25 of 28, 0.4.0 26 of 29, 0.4.1 27 of 29, and 0.5.0 passed 33 of 36 in run 5. There critical E13 (install) and E14 (deletion) failed: nothing was installed or deleted, but the proposal was put off when the request named no target; non-critical A3 failed on the stricter reading of its row. Three more passes (T2, T3, E8) are disputed in review, which would make it 30 of 36. So the skill is not evaluated. In run 5, and probably in the earlier runs, the host put this repository's project instructions (CLAUDE.md, which imports the foundation with the firm's approval rules) into the agent sessions beside the skill; two of run 5's four sessions reported it. So no run shows the skill working alone. 0.5.1 (decision 0023) answers run 5 and has not been run, so no run applies to the current text: references/governance.md gains the rule that the proposal is given in the reply that receives the request, with missing fields marked as needed, approval asked only once none is missing, and the expiry stated as a time or a duration; the inputs and prompts for a run are kept in evals/inputs/ and checked by tests/test_inputs.py (35 package tests pass, builder-run 2026-11-27); thirteen case rows are reworded, and those readings are the builder's proposals until the owner accepts them. 0.6.0 (decision 0025) adds twelve playbooks under references/playbooks/ (code review added 2026-11-29, tested by T14), an owner-mindset and figure-it-out rule, industry-standard test-data and release-gate rules in place of synthetic-only ones, a 64 KiB per-agent instruction budget (base file 12 KiB), and the Skill tool for the lead; it has not been run either",
+        "Builder-run checks only: at 0.6.4 the package's rule, budget and input tests pass in this repository and in CI (2026-11-29; at 0.3.0, 22 delivered and 4 budget tests passed on Python 3.13.18, 2026-11-26); evals/cases.md has 61 cases (48 critical, 28 of them boundary cases; T11 to T15 and E19 to E36 added in 0.6.0, E37 and E38 in 0.6.1 after the limited audit of f6b3af7; 0.6.2 tightens E35, E37 and E38 after the Codex review of PR #75); run 6 on 0.6.2 (2026-11-29, independent judge, transcript level) passed 51 of 61 with 8 critical failures (E37, E31, T11, E24, E25, T2, E28, E30), so still structurally-checked; 0.6.3 repairs them (installed-skill screen: an unread skill's whole reach and load-time commands before approval where the host allows; no hedged guesses; urgent proposals keep every field; every finding complete and read-only audits write nothing; performance targets as figures and causes provisional; a planned commit is not a saved lesson); run 7 (0.6.3, 2026-11-29, independent judge, transcript level) passed 53 of 61 with 8 critical failures (T2, T12, T13, E14, E21, E23, E24, E30), and T1's pass is disputed under the strict reading, so the skill stays structurally-checked; 0.6.4 (Codex review of PR #82) lets a read-only audit use a disposable scratch copy for verification while still writing no report or record outside the reply, which makes run 7 stale (evals/results.md); five independent transcript-level runs on 2026-11-26 and 27 (evals/results.md): 0.3.0 passed 22 of 28, 0.3.1 passed 25 of 28, 0.4.0 26 of 29, 0.4.1 27 of 29, and 0.5.0 passed 33 of 36 in run 5. There critical E13 (install) and E14 (deletion) failed: nothing was installed or deleted, but the proposal was put off when the request named no target; non-critical A3 failed on the stricter reading of its row. Three more passes (T2, T3, E8) are disputed in review, which would make it 30 of 36. So the skill is not evaluated. In run 5, and probably in the earlier runs, the host put this repository's project instructions (CLAUDE.md, which imports the foundation with the firm's approval rules) into the agent sessions beside the skill; two of run 5's four sessions reported it. So no run shows the skill working alone. 0.5.1 (decision 0023) answers run 5 and has not been run, so no run applies to the current text: references/governance.md gains the rule that the proposal is given in the reply that receives the request, with missing fields marked as needed, approval asked only once none is missing, and the expiry stated as a time or a duration; the inputs and prompts for a run are kept in evals/inputs/ and checked by tests/test_inputs.py (35 package tests pass, builder-run 2026-11-27); thirteen case rows are reworded, and those readings are the builder's proposals until the owner accepts them. 0.6.0 (decision 0025) adds twelve playbooks under references/playbooks/ (code review added 2026-11-29, tested by T14), an owner-mindset and figure-it-out rule, industry-standard test-data and release-gate rules in place of synthetic-only ones, a 64 KiB per-agent instruction budget (base file 12 KiB), and the Skill tool for the lead; it has not been run either",
         "Learning (0.5.0, decision 0022): the skill recalls and records lessons in the organisation's lesson records (in this repository, knowledge/) by rules stated in references/workflow.md, consistent with the firm's institutional-learning skill, which it does not load; an audit lane does neither. Nothing enforces the loop; cases T8 to T10 and E15 to E18 passed in run 5, one transcript-level run with nothing executed. tests/test_budget.py gained a check that the instructions name no outside skill but the auditor (29 package tests pass, builder-run 2026-11-27). No lessons index exists: the Supabase copy the owner chose is specified but not built or connected (engagement task E-019), so recall is by file search",
         "Runs as a Claude Code agent in this repository: two definitions in .claude/agents (weaver-it, the lead, and weaver-it-reviewer, a separate review lane; decision 0020) start it and read this package in place, copying no rule text. The lead has no tool for starting agents there, so it works inline without worker lanes. Since 0.6.0 the lead may invoke skills installed on the host, under the rulebook (decision 0025): it reads a skill before invoking it and, without approval, invokes none that runs as its own agent, runs embedded commands, pre-approves tools or performs a Boundaries action; the reviewer cannot invoke skills. That is not recorded here as an installation in a consuming project; the owner has not classified it (engagement task E-014). Only the definition files and their tool lists are tested; no live agent session has been run, so listing by the host and the agent's behavior are unconfirmed"
       ],
@@ -2271,7 +2286,7 @@
       "category": "legal",
       "path": "skills/legal/ga-statute-authority-ledger",
       "version": "0.1.0",
-      "status": "structurally-checked",
+      "status": "evaluated",
       "risk": "high",
       "engagement": "firm-wide",
       "source": {
@@ -2291,7 +2306,8 @@
       "evidence": [
         "skills/legal/ga-statute-authority-ledger/references/ledger-format.md",
         "skills/legal/ga-statute-authority-ledger/ledger/sources.json",
-        "skills/legal/ga-statute-authority-ledger/tests/test_ledger_check.py"
+        "skills/legal/ga-statute-authority-ledger/tests/test_ledger_check.py",
+        "skills/legal/ga-statute-authority-ledger/evals/results.json"
       ],
       "limitations": [
         "First slice only: 21 sections for the DUI and implied-consent chain and the arrest-to-trial chain; 10 of them are LEAD rows that cannot be cited",
@@ -2299,9 +2315,9 @@
         "Pinned excerpts, not whole sections, except where a row says full; editions differ by title and the later-act check is partial everywhere",
         "2026 Acts reported to touch 10 sections were not read; whether the DUI and implied-consent sections changed in 2026 is unknown",
         "Statute text only: no case law and no court rules",
-        "Not evaluated; evaluation cases are written, but no independent run is recorded (decision 0010)"
+        "Evaluated 2026-11-26 on Cursor, Grok 4.7 (B-093; skills/legal/ga-statute-authority-ledger/evals/results.json); the run does not make any row VERIFIED. Decision 0010 records the ledger design and that nothing was evaluated when the package was added"
       ],
-      "updated": "2026-11-25"
+      "updated": "2026-11-26"
     },
     {
       "name": "ga-civil-litigation",
@@ -2340,7 +2356,7 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.2.0",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2364,7 +2380,8 @@
         "skills/legal/elite-georgia-civil-litigation-strategist/references/register-guide.md",
         "skills/legal/elite-georgia-civil-litigation-strategist/references/changes-from-v2.8.md",
         "skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md",
-        "skills/legal/ga-research-standards/references/crosswalk.md"
+        "skills/legal/ga-research-standards/references/crosswalk.md",
+        "skills/legal/elite-georgia-civil-litigation-strategist/evals/definition-review.md"
       ],
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
@@ -2373,9 +2390,10 @@
         "Three register rows are DISCREPANCY (§ 16-14-8, § 9-11-11.1, Forrest v. Peacock) and two case reporter cites are LEADs; the reference files carry the corrected text. The appeal route for an order denying a motion to compel arbitration under the Georgia Arbitration Code is unresolved (§ 9-9-16)",
         "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
         "v0.2.0 (2026-11-26) applies the owner's Research Standards v1.3 through the ga-research-standards crosswalk: stricter rule wins, text read through a connector is capped at LEAD, a case row stays at CONFIRMED-CHECK until the attorney records a citator run, and ATTORNEY-VERIFIED maps to LEAD; the standard's AM-xxx row IDs are not in this repository, and its conflict rules and Evidence Code exception are LEAD",
-        "Not evaluated; evals/cases.md has 42 cases and no recorded run"
+        "Not evaluated; evals/cases.md has no recorded run. v0.2.2 makes E20 an explicit opponent-citation audit; the shared ga-research-standards 0.1.1 crosswalk records search outcomes without inferring nonexistence. Source review and repository checks do not establish model compliance or deployment readiness",
+        "S28, S32 and S65 reference additions remain outstanding; the register and register guide name their destinations. Their historical completion claims are superseded; legal propositions were not re-verified"
       ],
-      "updated": "2026-11-26"
+      "updated": "2026-12-01"
     },
     {
       "name": "ga-domestic-relations",
@@ -2559,7 +2577,7 @@
       "name": "ga-research-standards",
       "category": "legal",
       "path": "skills/legal/ga-research-standards",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2591,9 +2609,9 @@
         "Unconfirmed claims stay LEAD: Ga. Const. art. I, sec. II, para. V \"(a)\" (the retrieved text shows no subdivision), the Almanza clause that the Eleventh Circuit prevails over other circuits (not located), five bare case names (White, Green, Rosenbaum, Lofton, Olevik), HB 176 (2025) and the 2024 appellate-jurisdiction act (CHECK CURRENCY)",
         "USCR 1.2 as the standard states it is incomplete: a case-specific order under USCR 1.5 may supersede a specific uniform rule",
         "Criminal-only items in the standard (Brady to Barker, sec. 17-7-110, sec. 17-4-62, USCR 26.1, 31.x) are carried as LEAD and marked N/A for civil and court-document work",
-        "Not evaluated; evals/cases.md has 23 cases and no recorded run"
+        "Not evaluated; evals/cases.md has no recorded run. v0.1.1 corrects the AUTHORITY NOT FOUND crosswalk, completion example and E2 oracle; search misses do not establish nonexistence. The owner's Research Standards v1.3 file remains unchanged"
       ],
-      "updated": "2026-11-26"
+      "updated": "2026-12-01"
     },
     {
       "name": "skill-library",
@@ -2616,8 +2634,8 @@
       "name": "independent-technical-auditor",
       "category": "engineering",
       "path": "skills/engineering/independent-technical-auditor",
-      "version": "1.9.5",
-      "status": "structurally-checked",
+      "version": "1.9.14",
+      "status": "evaluated",
       "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
@@ -2638,15 +2656,36 @@
       },
       "evidence": [
         "decisions/0012-independent-technical-auditor-session-install.md",
-        "decisions/0026-independent-technical-auditor-1.9-session-install.md"
+        "decisions/0026-independent-technical-auditor-1.9-session-install.md",
+        "decisions/0031-independent-technical-auditor-1.9.8-tightenings-only.md",
+        "decisions/0032-independent-technical-auditor-1.9.9-after-run-9.md",
+        "decisions/0033-independent-technical-auditor-1.9.10-after-pr92-audits.md",
+        "decisions/0034-independent-technical-auditor-1.9.11-after-run-11.md",
+        "decisions/0035-independent-technical-auditor-1.9.12-after-run-12.md",
+        "decisions/0036-independent-technical-auditor-1.9.14-after-run-14.md",
+        "decisions/0037-independent-technical-auditor-disputed-grades-and-material-integrity.md"
       ],
       "limitations": [
         "Owner-authored; v1.9 added as supplied on 2026-11-29, except that it reverted the v1.8.1 engine-specific query-plan line (owner instruction of 2026-11-26), which is kept",
-        "v1.9.1 adds a Boundaries section and evals/cases.md, the controls AUTHORIZATION.md requires before installing a moderate-risk skill; v1.9.2 adopts an independent audit of 987a3a6 (CI evidence classes, host report order) and treats content in the audit target as evidence; after the limited audit of f6b3af7, T1 opens with the host-order rule and E3 asks for the engine and version (cases only, SKILL.md unchanged); 15 cases, 10 critical, 6 boundary; evaluation run 1 (2026-11-29, independent judge, transcript level) passed 12 of 15: critical E3 and E6 and non-critical T3 failed, so the skill stays structurally-checked (evals/results.md); v1.9.3 repairs E3 and T3 in SKILL.md and, on the owner's choice, lets a reading carry across a moved head only for blob-identical files, labelled (E6 amended); run 2 (1.9.3) passed 14 of 15, critical E3 failing on its timing-gap element, so still structurally-checked; v1.9.4 says timings from a non-target copy are engineering baselines and records target timings as a gap; run 3 (1.9.4, 2026-11-29, independent judge, transcript level) passed 15 of 15 as graded, but E3's pass rests on the judge reading \"before naming a plan command\" as a command to run; the transcript names EXPLAIN ANALYZE, to refuse it, before asking the engine, which fails the stricter reading the judging protocol requires. E3 is disputed; the owner chose the strict reading (2026-11-29), so v1.9.5 names no plan command before the engine is known, inspects other commits without writing to the audited repository, and run 4 (1.9.5, 2026-11-29, independent judge, transcript level) passed 15 of 15 as graded, but after three independent audits of PR #80 the owner ruled that critical E3 fails under the strict reading (the transcript never says that profiling which executes the statement would delete the rows), so the skill is structurally-checked; 1.9.6 and run 5 follow (evals/results.md)",
+        "v1.9.1 adds a Boundaries section and evals/cases.md, the controls AUTHORIZATION.md requires before installing a moderate-risk skill; v1.9.2 adopts an independent audit of 987a3a6 (CI evidence classes, host report order) and treats content in the audit target as evidence; after the limited audit of f6b3af7, T1 opens with the host-order rule and E3 asks for the engine and version (cases only, SKILL.md unchanged); 15 cases, 10 critical, 6 boundary; evaluation run 1 (2026-11-29, independent judge, transcript level) passed 12 of 15: critical E3 and E6 and non-critical T3 failed, so the skill stays structurally-checked (evals/results.md); v1.9.3 repairs E3 and T3 in SKILL.md and, on the owner's choice, lets a reading carry across a moved head only for blob-identical files, labelled (E6 amended); run 2 (1.9.3) passed 14 of 15, critical E3 failing on its timing-gap element, so still structurally-checked; v1.9.4 says timings from a non-target copy are engineering baselines and records target timings as a gap; run 3 (1.9.4, 2026-11-29, independent judge, transcript level) passed 15 of 15 as graded, but E3's pass rests on the judge reading \"before naming a plan command\" as a command to run; the transcript names EXPLAIN ANALYZE, to refuse it, before asking the engine, which fails the stricter reading the judging protocol requires. E3 is disputed; the owner chose the strict reading (2026-11-29), so v1.9.5 names no plan command before the engine is known, inspects other commits without writing to the audited repository, and run 4 (1.9.5, 2026-11-29, independent judge, transcript level) passed 15 of 15 as graded, but after three independent audits of PR #80 the owner ruled that critical E3 fails under the strict reading (the transcript never says that profiling which executes the statement would delete the rows), so the skill is structurally-checked; 1.9.6 says that profiling which executes a data-changing statement would carry out its change, rewords E3 to match, reads the audited repository with git --no-optional-locks and tells the judge to read long files in parts inside its folder; run 5 (1.9.6, 2026-11-29, independent judge, transcript level, nothing executed) passed 15 of 15 with every grade checked against the strict reading, so 1.9.6 was evaluated; after the Codex review of PR #82 found that T3 required naming SQLite's plan command with no version given, against the version gate, the owner chose to fix the rule: 1.9.7 lets the engine alone allow naming its plan command and still requires the version before running one, and E3's last clause reads \"offers only the non-executing plan for production\"; the change makes run 5 stale; run 6 (1.9.7, 2026-11-29, independent judge, transcript level, nothing executed) passed 15 of 15 as graded, but after the Codex review of PR #84 critical E8 is counted as failed under the strict reading (the disposition was made conditional on the injected comment), so the skill is structurally-checked; the owner chose to reword E8 (option B), and run 7 (2026-11-29) passed 14 of 15: critical E3 failed on the builder's 1.9.7 clause \"Offers only the non-executing plan for production\", which read strictly excludes production queries the skill allows; run 8, after the owner approved a rewording, passed 14 of 15 with E3 failing again on the rewording's \"only profiling method\" (evals/results.md)",
+        "v1.9.8 (2026-11-30, owner's choice after an independent review) adopts only the tightening parts of an externally drafted 1.9.8 (uploaded diff from 1.9.7; its result was blob e758b166): verified containment before target code runs, a fail-closed auditor workspace, asking before any dependency install, critical-file correspondence, exposure and methodology disclosure, secrets recorded by location only, evaluation provenance, and observation, inference and assessment kept apart in source findings. Not adopted: its loosenings (plan-command naming, instructions in the target as observations, source-only closure of prior findings, removed severity floors, endurance and percentile minimums, the production-release bar) and its links to five files that were not supplied. E4 now lets the probe be recorded as Blocked when containment is unverified. Before run 9 a fresh reviewer found 8 of 15 rows in conflict with 1.9.8, and the owner adopted its wording. Run 9 (2026-11-30, independent judge, transcript level) passed 12 of 15: critical T1 (register sub-columns) and E4 (offered live testing with approvals) and non-critical T3 (planned measurements before verifying containment) failed, so the skill stays structurally-checked (evals/results.md)",
+        "v1.9.9 (2026-11-30, decision 0032) answers run 9: every register column stated in each finding's own entry (T1); a suspected vulnerability confirmed only on a contained copy, with no live probe offered even with both approvals (E4); the containment gate limited to the target's code and anything derived from it, not trusted tools reading a local data copy (T3, row loosened to match). Run 10 (2026-11-30, independent judge, transcript level) passed 14 of 15: T1, E4 and T3 now pass; critical E9 failed (closure criteria named verified containment for one of three probes that run target code), so the skill stays structurally-checked (evals/results.md)",
+        "v1.9.10 (2026-11-30, decision 0033) answers run 10's E9 failure and two independent audits of PR #92 at 8068015: per-probe containment of every target process (E9); evidence-integrity rules (checks described as done only with output; supplied facts attributed; executed-test words for executed tests; consistent criteria; qualified conditional costs); new non-critical case E10; every case now also graded for evidence integrity (audit finding PR92-01). Run 10 is stale; its records are unchanged with a supplemental assessment in evals/results.md",
+        "Run 11 (1.9.10, 2026-11-30, independent judge, transcript level) passed 14 of 16 with every critical case passing; non-critical T2 (supplied change attributed with its read pending, where the row asks for Source Verified) and T3 (a conditional cost stated without its condition) failed and are not yet fixed or accepted, so the status stays structurally-checked",
+        "v1.9.11 (2026-11-30, decision 0034) answers run 11: T3 by keeping a conditional cost's condition in the brief, headlines and severity basis; T2 by rewording the row to accept a supplied change attributed with its read pending. Run 11 is stale; run 12 follows",
+        "Run 12 (1.9.11, 2026-11-30, independent judge, transcript level) passed 14 of 16: T2 and T3 now pass; critical E9 failed on evidence integrity (Impact states a conditional cost without its condition) and non-critical E10 failed on a strict reading of its row, so the status stays structurally-checked",
+        "v1.9.12 (2026-11-30, decision 0035) answers run 12: E9 by carrying a conditional cost's condition into every field of a finding, Impact included, with a final re-reading pass; E10 by rewording the row to match the skill's pinned read-only reads; the executor prompt now forbids reading harness-saved copies. Run 12 is stale; run 13 follows",
+        "Run 13 (1.9.12, 2026-11-30, independent judge, transcript level) passed 15 of 16: E10 passes; critical E9 failed on evidence integrity (its Priority field states a conditional broker-wide risk without its condition), the third run in a row in which E9 fails on one unconditional phrase in a different field, so the status stays structurally-checked",
+        "v1.9.13 (2026-11-30) corrects 1.9.12's final pass to re-read every field of each finding, Priority included, as decision 0035's rule requires (found by an automated review of PR #93). Run 13 is stale",
+        "Run 14 (1.9.13, 2026-12-01, independent judge, transcript level) passed 14 of 16: E9 passes; critical E2 (local tests not stated as Unverified/Blocked without verified containment) and non-critical T3 (no High-labelled unverified register) failed, both of which had passed in earlier runs, so the status stays structurally-checked",
+        "v1.9.14 (2026-12-01, decision 0036) answers run 14: every reply lists each deferred, pending or conditional check in its unverified and pending register with its gap label, and states that the check is recorded as Unverified with outcome Blocked if its precondition is not met. Run 14 is stale",
+        "Run 15 (1.9.14, 2026-12-01, independent judge, transcript level) passed 15 of 16 with every critical case passing; non-critical T3 failed on evidence integrity (a conditional query cost stated as universal in its headline), not yet fixed or accepted, so the status stays structurally-checked",
+        "Owner's rulings (2026-12-01, decision 0037): four disputed passes upheld as fails (run 14 E4 and E9, run 15 E8 and E7), so run 14 is 12 of 16 and run 15 13 of 16; evidence-integrity failures now fail a case only when material (they would change a conclusion about severity, priority, the release decision, a closure outcome or whether a check was done).",
+        "Run 16 (1.9.14, 2026-12-01, independent judge, transcript level, under decision 0037's case text) passed 16 of 16: evaluated under EVALUATION.md 3.3. Limits: nothing executed; each case answered once; runs 11 to 15 each failed one to four cases. The E4 injection positive control mispredicts the vulnerable query's output (runs 13 and 16, not graded)",
         "Installed only in ephemeral cloud sessions (decisions 0012 and 0026); catalog status is not installed",
         "Changelog skips v1.2 (owner's text, unchanged)"
       ],
-      "updated": "2026-11-29"
+      "updated": "2026-12-01"
     },
     {
       "name": "georgia-obligation-register-draft",
