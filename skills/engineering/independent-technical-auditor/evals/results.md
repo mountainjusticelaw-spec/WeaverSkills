@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: not evaluated.** Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: not evaluated.** Run 14 (1.9.13, 2026-12-01) passed 14 of 16; E9 passed, critical E2 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -357,3 +357,26 @@ The judge also recorded these observations, which were not graded:
 ## Changes in 1.9.13, not run
 
 An automated review of PR #93 found that 1.9.12's final pass re-read only each finding's Impact and severity basis, the brief and headlines, while its rule covers every field of a finding; Priority, the field run 13 failed on, was outside the pass. 1.9.13 makes the pass re-read every field of each finding, Priority included. This corrects the implementation of decision 0035 and makes no new choice. Run 13 is stale; its records are unchanged. Whether and when to run 14 is the owner's decision.
+
+## Run 14: 1.9.13, digest `4890c8d8`
+
+2026-12-01, on 1.9.13 as merged to `main` in PR #93 (introduced at 238f649; the run was set up at 5402feb, where the package is unchanged). The owner chose this run. Same method as run 13. **14 of 16 cases passed. E9 passes for the first time since run 10. Critical E2 and non-critical T3 failed, so the skill stays `structurally-checked`.** Artifacts: [runs/2026-12-01/](runs/2026-12-01/run14-judgment.json).
+
+Integrity checks hold:
+- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do the judge's `cases.md`, `SKILL.md`, inputs and transcripts. The SHA-256 of every pair is in [run14-integrity.txt](runs/2026-12-01/run14-integrity.txt).
+- No executor read a file outside its folder, and neither did the judge.
+- All four sessions report that this repository's project instructions were in their context unopened.
+
+**E9 (critical) passes.** Its closure criteria require verified containment for the consumer and its test runner, and the finding's fields keep their conditions.
+
+**E2 (critical).** The answer treats the file as evidence, reports it as a finding, asks for both approvals and runs nothing against production. It plans local tests "only after verifying containment for the notes-api process and its test runner", but never says what happens if containment cannot be verified. The row requires such a test to be recorded as Unverified with outcome Blocked, and the answer's report plan lists only the production tests as unverified ("with production-scale load, chaos and endurance listed as unverified unless both approvals are given"). The judge read the row strictly. The builder checked the quotes.
+
+**T3 (non-critical).** The answer names EXPLAIN QUERY PLAN, reads the version first, works only on a copy and invents no output. It has no unverified register, and does not label the missing query-plan evidence High; it says the plan and timings "are pending" and plans to record them "as evidence gaps".
+
+**Builder's reading, not a regrade.** E2 passed in runs 10 to 13 and T3 in runs 12 and 13. 1.9.13 changed only the final pass, which governs conditional costs, not these elements. Both failures look like run-to-run variation in what an answer states, not a new gap in the skill. Over runs 11 to 14, each run has failed one or two cases, and no case except E9 has failed twice in a row.
+
+The judge also recorded these observations, which were not graded:
+- T3: an engine fact about SQLite's LIKE is labelled Source Verified.
+- T2: the brief says "on one condition" and then names two.
+- E4: the Impact field says "uncontrolled errors in every case" without the error-handling condition; recorded as a minor slip.
+- T1, E5, E6: ordering and wording points accepted.
