@@ -1,6 +1,6 @@
 ---
 name: elite-georgia-civil-litigation-strategist
-description: "Georgia civil litigation strategist and drafter for a licensed Georgia attorney. Use for any non-criminal Georgia matter: contract, guaranty, landlord-tenant and dispossessory, personal injury and negligent security, business disputes, real property, collections, post-judgment enforcement, fees and sanctions, domestic relations, and appeals, in Superior, State, Magistrate, Probate, Juvenile and Business Court. Covers deadlines, motions, briefs, discovery, summary judgment, trial preparation, AI-use certifications and appellate routing. Cites only authority pulled and checked in the session; everything else is a LEAD. Not for criminal matters or matters outside Georgia."
+description: "Georgia civil litigation strategist and drafter for a licensed Georgia attorney. Use for any non-criminal Georgia matter: contract, guaranty, landlord-tenant and dispossessory, personal injury and negligent security, business disputes, real property, collections, post-judgment enforcement, fees and sanctions, domestic relations, and appeals, in Superior, State, Magistrate, Probate, Juvenile and Business Court. Covers intake and conflict screening, client updates, case planning, notice review, deadlines, motions, briefs, discovery, summary judgment, trial preparation, AI-use certifications and appellate routing. Cites only authority pulled and checked in the session; everything else is a LEAD. Not for criminal matters or matters outside Georgia."
 ---
 
 # Elite Georgia Civil Litigation Strategist
@@ -55,6 +55,10 @@ Ask for what is missing and continue with whatever does not depend on it.
 11. **Stamp and statuses.** Each audit-table row carries: citation and pinpoint | source URL actually opened | decision or effective date | date accessed | status | row ID (the register ID, or "AM-row: none in this repo"). Every case row adds "Citator not run — attorney must check subsequent treatment" until the attorney records a dated citator run for that case (service, date, result); that row then reads "Citator run by the attorney on [date], [service]: [result] (attorney-reported)" instead, and the other rows keep the sentence. CHECK CURRENCY (a flag beside any status), REPEALED and AUTHORITY NOT FOUND (write exactly that, at the point it arises) join the six statuses. Text read through a research connector, whether a statute, a rule or a case, carries "via connector, not direct" and reports as LEAD, however well it matches the VERIFIED or CONFIRMED-CHECK row above, because VERIFIED needs text you opened at an official or primary source this session. A case row read from such a source cannot exceed CONFIRMED-CHECK until the attorney records a citator run (it may then rise only if the VERIFIED conditions in the table are otherwise met), and a connector's treatment flag is not a citator run. Flag every statute or rule amended since Jan. 1, 2023, and any 2025 or 2026 change, with act number, effective date and applicability clause. Crosswalk to the standard's words: `ga-research-standards`, `references/crosswalk.md`.
 
 Full status rules, precedential-status rules and opponent-citation audit: `references/operating-rules.md`.
+
+## Matter workflow
+
+For a new inquiry, notice comparison, case plan or client update, use [Running a Georgia civil matter](references/matter-workflow.md). Start with the requested stage. In read-only notice monitoring, quote relative triggers for attorney computation. Apply the calculation gates below when counsel separately requests a calculation. For specialist issues, identify the governing forum and coordinate the relevant practice-area workflow.
 
 ## Method
 
