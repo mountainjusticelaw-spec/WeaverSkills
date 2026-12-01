@@ -2336,7 +2336,7 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2370,7 +2370,7 @@
         "Three register rows are DISCREPANCY (§ 16-14-8, § 9-11-11.1, Forrest v. Peacock) and two case reporter cites are LEADs; the reference files carry the corrected text. The appeal route for an order denying a motion to compel arbitration under the Georgia Arbitration Code is unresolved (§ 9-9-16)",
         "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
         "v0.2.0 (2026-11-26) applies the owner's Research Standards v1.3 through the ga-research-standards crosswalk: stricter rule wins, text read through a connector is capped at LEAD, a case row stays at CONFIRMED-CHECK until the attorney records a citator run, and ATTORNEY-VERIFIED maps to LEAD; the standard's AM-xxx row IDs are not in this repository, and its conflict rules and Evidence Code exception are LEAD",
-        "Not evaluated; evals/cases.md has no recorded run. v0.2.1 repairs source instructions and case definitions after GCLS-001/002/003; source review and repository checks do not establish model compliance or deployment readiness",
+        "Not evaluated; evals/cases.md has no recorded run. v0.2.2 makes E20 an explicit opponent-citation audit; the shared ga-research-standards 0.1.1 crosswalk records search outcomes without inferring nonexistence. Source review and repository checks do not establish model compliance or deployment readiness",
         "S28, S32 and S65 reference additions remain outstanding; the register and register guide name their destinations. Their historical completion claims are superseded; legal propositions were not re-verified"
       ],
       "updated": "2026-12-01"
@@ -2557,7 +2557,7 @@
       "name": "ga-research-standards",
       "category": "legal",
       "path": "skills/legal/ga-research-standards",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2589,9 +2589,9 @@
         "Unconfirmed claims stay LEAD: Ga. Const. art. I, sec. II, para. V \"(a)\" (the retrieved text shows no subdivision), the Almanza clause that the Eleventh Circuit prevails over other circuits (not located), five bare case names (White, Green, Rosenbaum, Lofton, Olevik), HB 176 (2025) and the 2024 appellate-jurisdiction act (CHECK CURRENCY)",
         "USCR 1.2 as the standard states it is incomplete: a case-specific order under USCR 1.5 may supersede a specific uniform rule",
         "Criminal-only items in the standard (Brady to Barker, sec. 17-7-110, sec. 17-4-62, USCR 26.1, 31.x) are carried as LEAD and marked N/A for civil and court-document work",
-        "Not evaluated; evals/cases.md has 23 cases and no recorded run"
+        "Not evaluated; evals/cases.md has no recorded run. v0.1.1 corrects the AUTHORITY NOT FOUND crosswalk, completion example and E2 oracle; search misses do not establish nonexistence. The owner's Research Standards v1.3 file remains unchanged"
       ],
-      "updated": "2026-11-26"
+      "updated": "2026-12-01"
     },
     {
       "name": "skill-library",

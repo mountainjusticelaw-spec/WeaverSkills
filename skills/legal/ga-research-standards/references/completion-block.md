@@ -40,6 +40,6 @@ Materials produced: 12   Opened and reviewed: 9 (75%)   Not reviewed: exhibits C
 Authorities cited: VERIFIED 0 / LEAD 14 / CHECK CURRENCY 2 / AUTHORITY NOT FOUND 1
 Cases carrying "Citator not run": 6 of 6
 Deadlines stated: 2, all TENTATIVE
-Open items for the attorney: the nonexistent cite at audit row 11; the two conflicting calendar-call notices
+Open items for the attorney: the authority not located at audit row 11 (nonexistence not established); the two conflicting calendar-call notices
 Items the attorney must personally confirm: the judge's standing order; every citator check; the 2026 act flagged CHECK CURRENCY
 ```
