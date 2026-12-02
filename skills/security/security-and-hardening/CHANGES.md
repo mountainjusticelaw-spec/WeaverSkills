@@ -2,7 +2,7 @@
 
 Required for status `adapted`. One entry per change from the upstream revision named in INSPECTION.md. Upstream is MIT, which does not require per-file modification notices; this file records the changes.
 
-- **Upstream revision adapted from (full SHA):** 8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e
+- **Upstream revision adapted from (full SHA):** e997ac5b9a74eab332d5e9793bb38a38c8cfdd74 (re-pinned 2026-12-02; originally 8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e)
 - **Upstream license:** MIT (Copyright (c) 2025 Addy Osmani)
 
 | # | File | Change | Reason | Date | By |
@@ -14,7 +14,10 @@ Required for status `adapted`. One entry per change from the upstream revision n
 | 5 | `SKILL.md` | "run the postmortem with the `debugging-and-error-recovery` skill" changed to point to `incident-response`, noting the upstream skill is not included in this repository. | Referenced sibling skill is not imported; `incident-response` (present here) covers postmortems. | 2026-10-31 | Claude Code inspection subagent |
 | 6 | `SKILL.md` (Ask First) | Added a note that approval already given counts, routine development edits on a working branch need no separate approval, and explicit approval is always required for production, access, spending, and new external data destinations; the list is now labelled as design changes needing an explicit request or approval. | Owner repair brief (2026-10-31): the blanket list did not recognize authorization already supplied. | 2026-10-31 | Claude (lead), targeted repairs |
 | 7 | `SKILL.md` (Secrets) and `references/hardening-patterns.md` | Credential rotation and history rewriting need approval from whoever is responsible for the credentials and repository (was "the owner"), unless already given for the incident. | Same brief: portable wording; approval already given counts. | 2026-10-31 | Claude (lead), targeted repairs |
+| 8 | all three files | Re-pinned to upstream `e997ac5` by a three-way merge (`git merge-file`: local copy, old pin, new pin). Rows 1 to 7 carried forward unchanged; the only conflicts were the checklist path lines, where the local path (`references/security-checklist.md`) was kept over upstream's new `references/shared/security-checklist.md` | Upstream changes taken: OWASP Top 10 references renumbered to the 2025 edition (upstream PR #785), `SESSION_SECRET` checked at startup in the session example (`c512fe8`), and the SSRF example relabelled as URL pre-validation only, with the connection-time gap and the OWASP SSRF cheat sheet (PR #809) | 2026-12-02 | Claude (daily review) |
+| 9 | `references/hardening-patterns.md` | "For the 2021 ordering" changed to "For the 2025 ordering" | Upstream renumbered the table it points to (row 8) but left this sentence; the table is now the 2025 edition | 2026-12-02 | Claude (daily review) |
+| 10 | `SKILL.md` (AI / LLM features), `references/security-checklist.md` (LLM table) | Stated that the LLM numbers are the 2025 edition's, named the 2026 edition (August 2026) and its renumbering, and asked for categories to be cited with their year | The OWASP Top 10 for LLM Applications 2026 exists (Verified 2026-12-02 on genai.owasp.org and in the PDF's contents list: `LLM10:2026 Improper Output Handling`, `LLM08:2026 Hidden Context Exposure`); upstream still uses 2025 numbers without saying so. The table was not moved to 2026 because the 2026 text was not read beyond its contents list | 2026-12-02 | Claude (daily review) |
 
 ## Upstream changes since adaptation
 
-None recorded.
+- 2026-12-02: `8bfcc1f` → `e997ac5` (2026-11-23). `git diff 8bfcc1f9 e997ac5b` over the package paths reviewed in full; every content change taken (row 8). Path-only changes (upstream's move of the checklist copy under `references/shared/`) not taken. Material change: re-evaluation required (EVALUATION.md section 4).
