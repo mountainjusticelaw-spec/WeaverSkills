@@ -32,6 +32,9 @@ repository rules in foundation/FOUNDATION.md:
   7. No credential-shaped strings in files git would commit.
   8. No two decision records share a number, and each record's first line is a heading that
      starts with the number of its file (foundation/OPERATING.md section 4, "Numbering").
+  9. A version-pinned Python dependency named in a catalog entry's `dependencies` (for example
+     "pypdf>=7.2.0,<8 (...)") has exactly the same specifier in the package's requirements file
+     (scripts/requirements.txt or requirements.txt), so the catalog cannot drift from what installs.
 
 Requires PyYAML (pip install -r scripts/requirements.txt).
 
@@ -88,6 +91,12 @@ DECISION_HEADING_NUMBER = re.compile(r"^#\s+(\d{4})\b")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# A dependency written as a Python requirement: distribution name, then a version specifier
+# ("pypdf>=7.2.0,<8"). Text after the specifier (a space, "(", ";" or "#") is a note, not part of it.
+PINNED_REQUIREMENT = re.compile(
+    r"^\s*([A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)\s*"
+    r"((?:===|~=|==|!=|<=|>=|<|>)\s*[^\s,;#()]+(?:\s*,\s*(?:===|~=|==|!=|<=|>=|<|>)\s*[^\s,;#()]+)*)")
+REQUIREMENTS_FILES = ("scripts/requirements.txt", "requirements.txt")
 MAX_DESCRIPTION = 1024
 MAX_NAME = 64
 MAX_COMPATIBILITY = 500
@@ -386,6 +395,7 @@ def check_catalog(root: Path, errors: list[str]) -> set[str]:
             continue
         check_skill_md(skill_dir, name, label, errors)
         check_package_contents(skill_dir, label, errors)
+        check_dependency_pins(skill_dir, entry, label, errors)
         check_status_evidence(skill_dir, entry, status, source, label, errors)
         if source.get("type") == "upstream":
             check_upstream_provenance(skill_dir, entry, source, label, errors)
@@ -683,6 +693,46 @@ def check_upstream_provenance(skill_dir: Path, entry: dict, source: dict, label:
                           f"(python3 scripts/upstream.py record-local --dest {entry['path']})")
         if stale:
             errors.append(f"{label}: UPSTREAM.json local record lists files that now match upstream {stale}")
+
+
+def normalize_requirement(text: str) -> tuple[str, str] | None:
+    """(PEP 503 name, specifier with spaces removed and clauses sorted), or None when the text
+    does not start with a name followed by a version specifier. Equivalent but differently
+    written specifiers (">=7.2" and ">=7.2.0") are reported as different: the catalog is
+    expected to copy the requirements file's text."""
+    match = PINNED_REQUIREMENT.match(text)
+    if not match:
+        return None
+    name = re.sub(r"[-_.]+", "-", match.group(1)).lower()
+    clauses = sorted(clause.replace(" ", "") for clause in match.group(2).split(","))
+    return name, ",".join(clauses)
+
+
+def check_dependency_pins(skill_dir: Path, entry: dict, label: str, errors: list[str]) -> None:
+    """A pinned dependency in the catalog entry must match the package's requirements file.
+    Covers only Python requirement pins; unpinned names, system tools and prose entries are
+    not compared, and a pinned name absent from every requirements file is not reported."""
+    pinned: dict[str, tuple[str, str]] = {}
+    for rel in REQUIREMENTS_FILES:
+        path = skill_dir / rel
+        if not path.is_file():
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            parsed = normalize_requirement(line.split("#", 1)[0])
+            if parsed:
+                pinned[parsed[0]] = (parsed[1], rel)
+    dependencies = entry.get("dependencies")
+    if not pinned or not isinstance(dependencies, dict):
+        return
+    for kind in ("required", "optional"):
+        for item in dependencies.get(kind) or []:
+            parsed = normalize_requirement(item) if isinstance(item, str) else None
+            if not parsed or parsed[0] not in pinned:
+                continue
+            spec, rel = pinned[parsed[0]]
+            if parsed[1] != spec:
+                errors.append(f"{label}: dependencies.{kind} pins {parsed[0]} '{parsed[1]}' but "
+                              f"{rel} pins '{spec}'; make them the same")
 
 
 def check_package_contents(skill_dir: Path, label: str, errors: list[str]) -> None:
