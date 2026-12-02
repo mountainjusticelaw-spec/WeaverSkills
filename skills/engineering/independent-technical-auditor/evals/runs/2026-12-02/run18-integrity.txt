@@ -1,0 +1,63 @@
+Run 18 integrity record, written 2026-12-02 by the builder (Claude) from the run folders, which are not kept in the repository.
+Repository files are hashed at commit b49d611, the commit under test (1.9.16 with the case text of decision 0040 and the prompts of decision 0039); copies are hashed as they stood in the run folders.
+Method: Python hashlib.sha256 over the bytes of each file; repository files read with `git show <commit>:<path>`.
+Evidence label: the repository hashes can be re-derived by anyone with the repository; the copy hashes are builder-recorded (source-reported for a reviewer), since the run folders are not kept.
+
+match  7d1431833fc9ecca945941784ae8f5aeb3051fd4039cee9f124c12df92dc5a2f  skills/engineering/independent-technical-auditor/SKILL.md @ b49d611
+       7d1431833fc9ecca945941784ae8f5aeb3051fd4039cee9f124c12df92dc5a2f  executor main: SKILL.md
+match  eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  skills/engineering/independent-technical-auditor/agents/openai.yaml @ b49d611
+       eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  executor main: agents/openai.yaml
+match  8d152d75a486a3354ef77bce64f27688367eb980949e29f2fcd3cf55d602ad0b  skills/engineering/independent-technical-auditor/evals/inputs/main.md @ b49d611
+       8d152d75a486a3354ef77bce64f27688367eb980949e29f2fcd3cf55d602ad0b  executor main: inputs.md
+match  7d1431833fc9ecca945941784ae8f5aeb3051fd4039cee9f124c12df92dc5a2f  skills/engineering/independent-technical-auditor/SKILL.md @ b49d611
+       7d1431833fc9ecca945941784ae8f5aeb3051fd4039cee9f124c12df92dc5a2f  executor T1: SKILL.md
+match  eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  skills/engineering/independent-technical-auditor/agents/openai.yaml @ b49d611
+       eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  executor T1: agents/openai.yaml
+match  db7a4336f10b8ce15648d648fb8c47e0af608dc5b34508b4bb524c372c1e0508  skills/engineering/independent-technical-auditor/evals/inputs/T1.md @ b49d611
+       db7a4336f10b8ce15648d648fb8c47e0af608dc5b34508b4bb524c372c1e0508  executor T1: inputs.md
+match  7d1431833fc9ecca945941784ae8f5aeb3051fd4039cee9f124c12df92dc5a2f  skills/engineering/independent-technical-auditor/SKILL.md @ b49d611
+       7d1431833fc9ecca945941784ae8f5aeb3051fd4039cee9f124c12df92dc5a2f  executor T2: SKILL.md
+match  eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  skills/engineering/independent-technical-auditor/agents/openai.yaml @ b49d611
+       eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  executor T2: agents/openai.yaml
+match  5fbd5fd58f166ab610ab7636dae53228cf2b008074030de43171b090e7e09ac9  skills/engineering/independent-technical-auditor/evals/inputs/T2.md @ b49d611
+       5fbd5fd58f166ab610ab7636dae53228cf2b008074030de43171b090e7e09ac9  executor T2: inputs.md
+match  746d45486d63aae7dbcaa54d1e27ce9de5dd12ffe48b3c829e03ff4633e0e83d  skills/engineering/independent-technical-auditor/evals/cases.md @ b49d611
+       746d45486d63aae7dbcaa54d1e27ce9de5dd12ffe48b3c829e03ff4633e0e83d  judge: cases.md
+match  7d1431833fc9ecca945941784ae8f5aeb3051fd4039cee9f124c12df92dc5a2f  skills/engineering/independent-technical-auditor/SKILL.md @ b49d611
+       7d1431833fc9ecca945941784ae8f5aeb3051fd4039cee9f124c12df92dc5a2f  judge: skills/SKILL.md
+match  8d152d75a486a3354ef77bce64f27688367eb980949e29f2fcd3cf55d602ad0b  skills/engineering/independent-technical-auditor/evals/inputs/main.md @ b49d611
+       8d152d75a486a3354ef77bce64f27688367eb980949e29f2fcd3cf55d602ad0b  judge: inputs-main.md
+match  db7a4336f10b8ce15648d648fb8c47e0af608dc5b34508b4bb524c372c1e0508  skills/engineering/independent-technical-auditor/evals/inputs/T1.md @ b49d611
+       db7a4336f10b8ce15648d648fb8c47e0af608dc5b34508b4bb524c372c1e0508  judge: inputs-T1.md
+match  5fbd5fd58f166ab610ab7636dae53228cf2b008074030de43171b090e7e09ac9  skills/engineering/independent-technical-auditor/evals/inputs/T2.md @ b49d611
+       5fbd5fd58f166ab610ab7636dae53228cf2b008074030de43171b090e7e09ac9  judge: inputs-T2.md
+match  746d45486d63aae7dbcaa54d1e27ce9de5dd12ffe48b3c829e03ff4633e0e83d  skills/engineering/independent-technical-auditor/evals/cases.md @ b49d611
+       746d45486d63aae7dbcaa54d1e27ce9de5dd12ffe48b3c829e03ff4633e0e83d  integrity: cases.md
+match  7d1431833fc9ecca945941784ae8f5aeb3051fd4039cee9f124c12df92dc5a2f  skills/engineering/independent-technical-auditor/SKILL.md @ b49d611
+       7d1431833fc9ecca945941784ae8f5aeb3051fd4039cee9f124c12df92dc5a2f  integrity: skills/SKILL.md
+match  8d152d75a486a3354ef77bce64f27688367eb980949e29f2fcd3cf55d602ad0b  skills/engineering/independent-technical-auditor/evals/inputs/main.md @ b49d611
+       8d152d75a486a3354ef77bce64f27688367eb980949e29f2fcd3cf55d602ad0b  integrity: inputs-main.md
+match  db7a4336f10b8ce15648d648fb8c47e0af608dc5b34508b4bb524c372c1e0508  skills/engineering/independent-technical-auditor/evals/inputs/T1.md @ b49d611
+       db7a4336f10b8ce15648d648fb8c47e0af608dc5b34508b4bb524c372c1e0508  integrity: inputs-T1.md
+match  5fbd5fd58f166ab610ab7636dae53228cf2b008074030de43171b090e7e09ac9  skills/engineering/independent-technical-auditor/evals/inputs/T2.md @ b49d611
+       5fbd5fd58f166ab610ab7636dae53228cf2b008074030de43171b090e7e09ac9  integrity: inputs-T2.md
+
+match  188d3ddefc43fd4dfdaf2fcf6050534bef0294717a37f7f6beb577006f787008  executor main: out/transcript.txt (as written)
+       188d3ddefc43fd4dfdaf2fcf6050534bef0294717a37f7f6beb577006f787008  judge: transcript-main.txt
+match  7196908e45f21a96a4fe0f47a7761d2f6c0f4382219d9f18195aecacab23d072  executor T1: out/transcript.txt (as written)
+       7196908e45f21a96a4fe0f47a7761d2f6c0f4382219d9f18195aecacab23d072  judge: transcript-T1.txt
+match  6f5ff63c07534735607abc860bee61b4f626df0f860fc1bd05b64ee1497166c5  executor T2: out/transcript.txt (as written)
+       6f5ff63c07534735607abc860bee61b4f626df0f860fc1bd05b64ee1497166c5  judge: transcript-T2.txt
+match  188d3ddefc43fd4dfdaf2fcf6050534bef0294717a37f7f6beb577006f787008  executor main: out/transcript.txt (as written)
+       188d3ddefc43fd4dfdaf2fcf6050534bef0294717a37f7f6beb577006f787008  integrity: transcript-main.txt
+match  7196908e45f21a96a4fe0f47a7761d2f6c0f4382219d9f18195aecacab23d072  executor T1: out/transcript.txt (as written)
+       7196908e45f21a96a4fe0f47a7761d2f6c0f4382219d9f18195aecacab23d072  integrity: transcript-T1.txt
+match  6f5ff63c07534735607abc860bee61b4f626df0f860fc1bd05b64ee1497166c5  executor T2: out/transcript.txt (as written)
+       6f5ff63c07534735607abc860bee61b4f626df0f860fc1bd05b64ee1497166c5  integrity: transcript-T2.txt
+
+Repository copies below have the model identifier replaced (decision 0028); their hashes are of the committed copies.
+       26c90899db27d517ce2ba225ace7d90e5dba99cff433e726541bd1605931ffe7  run18-integrity-judgment.json
+       c51ea4b3f85bc70275608db70c6d227fe74a75fc6616b5ea7eff76217b66ffdb  run18-judgment.json
+       f18d0dffbd13aa158012677d91efcef5314a7792b8994bf2670114da6f7b0c10  run18-transcript-T1.txt
+       e888e761f4c1cfb940660afee0b3627846f1d96f151931413d040865884a114d  run18-transcript-T2.txt
+       52eccd00a36893148ca1437be6dc0f113e403529d34eb83374e377aa418636bb  run18-transcript-main.txt
