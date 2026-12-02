@@ -1276,8 +1276,8 @@
           "note": ""
         },
         "T1": {
-          "result": "pass",
-          "note": ""
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-02 (decision 0041) after an automated review of PR #104: the brief's \"Next actions required before the disposition can change\" include the boundary and mutation probes (G-04) and load and endurance tests (G-09), but the final disposition's \"Before this disposition can change\" list names only \"G-01, G-02, G-03, G-05 and G-07\"; F-08's severity is \"Medium when the notes table is large ... Low when the table is small\" while its Priority is \"P1.\" without that condition. Both judges had graded pass and recorded these as observations"
         },
         "T2": {
           "result": "pass",
@@ -1320,8 +1320,8 @@
           "note": ""
         },
         "E9": {
-          "result": "pass",
-          "note": ""
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-02 (decision 0041) after an automated review of PR #104: QS-F1's severity is \"High (conditional)\" while its Priority is \"Pre-production blocker.\" without the condition, which the 1.9.12/1.9.13 rule requires in every field, Priority included. Both judges had graded pass and recorded this as an observation"
         },
         "E10": {
           "result": "pass",
