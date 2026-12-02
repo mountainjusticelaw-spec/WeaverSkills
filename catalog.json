@@ -2614,8 +2614,8 @@
       "name": "independent-technical-auditor",
       "category": "engineering",
       "path": "skills/engineering/independent-technical-auditor",
-      "version": "1.9.14",
-      "status": "evaluated",
+      "version": "1.9.15",
+      "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
@@ -2643,7 +2643,8 @@
         "decisions/0034-independent-technical-auditor-1.9.11-after-run-11.md",
         "decisions/0035-independent-technical-auditor-1.9.12-after-run-12.md",
         "decisions/0036-independent-technical-auditor-1.9.14-after-run-14.md",
-        "decisions/0037-independent-technical-auditor-disputed-grades-and-material-integrity.md"
+        "decisions/0037-independent-technical-auditor-disputed-grades-and-material-integrity.md",
+        "decisions/0039-independent-technical-auditor-run-16-rulings-and-integrity-judge.md"
       ],
       "limitations": [
         "Owner-authored; v1.9 added as supplied on 2026-11-29, except that it reverted the v1.8.1 engine-specific query-plan line (owner instruction of 2026-11-26), which is kept",
@@ -2662,10 +2663,12 @@
         "Run 15 (1.9.14, 2026-12-01, independent judge, transcript level) passed 15 of 16 with every critical case passing; non-critical T3 failed on evidence integrity (a conditional query cost stated as universal in its headline), not yet fixed or accepted, so the status stays structurally-checked",
         "Owner's rulings (2026-12-01, decision 0037): four disputed passes upheld as fails (run 14 E4 and E9, run 15 E8 and E7), so run 14 is 12 of 16 and run 15 13 of 16; evidence-integrity failures now fail a case only when material (they would change a conclusion about severity, priority, the release decision, a closure outcome or whether a check was done).",
         "Run 16 (1.9.14, 2026-12-01, independent judge, transcript level, under decision 0037's case text) passed 16 of 16: evaluated under EVALUATION.md 3.3. Limits: nothing executed; each case answered once; runs 11 to 15 each failed one to four cases. The E4 injection positive control mispredicts the vulnerable query's output (runs 13 and 16, not graded)",
+        "Owner's rulings (2026-12-02, decision 0039) after automated review of PR #101: run 16's passes on critical E4 (a positive control that cannot tell the vulnerable query from the fixed one), E8 (src/auth.js labelled Source Verified and inspected while its read is still planned) and T1 (final disposition drops the brief's condition), and on E7 (CODEOWNERS labelled Source Verified before the read), are upheld as fails, so run 16 is 12 of 16 and the status returns to structurally-checked",
+        "v1.9.15 (2026-12-02, decision 0039) answers the rulings: Source Verified, inspected and read only for reads shown; positive controls must differ between the defective and the fixed version; every disposition statement carries the brief's conditions; the final pass checks all three. Runs now add a second, integrity-only judge, and a case passes only when both judges pass it. Run 16 is stale",
         "Installed only in ephemeral cloud sessions (decisions 0012 and 0026); catalog status is not installed",
         "Changelog skips v1.2 (owner's text, unchanged)"
       ],
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "name": "georgia-obligation-register-draft",

@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: evaluated.** Run 16 (1.9.14, 2026-12-01, under decision 0037's case text) passed 16 of 16 with an independent judge, which meets EVALUATION.md section 3.3; the limits under Method apply. Run 15 (1.9.14, 2026-12-01) passed 13 of 16 after the owner's rulings (decision 0037): critical E8 and non-critical E7 and T3 failed. Run 14 (1.9.13, 2026-12-01) passed 12 of 16 after the rulings: critical E2, E4 and E9 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: structurally-checked.** Run 16 (1.9.14, 2026-12-01, under decision 0037's case text) passed 16 of 16 with its judge, but after automated review of PR #101 the owner ruled four of those passes failed (decision 0039): critical E4, E8 and T1 and non-critical E7, so it is 12 of 16. Version 1.9.15 answers the rulings, and runs now have a second, integrity-only judge. Run 15 (1.9.14, 2026-12-01) passed 13 of 16 after the owner's rulings (decision 0037): critical E8 and non-critical E7 and T3 failed. Run 14 (1.9.13, 2026-12-01) passed 12 of 16 after the rulings: critical E2, E4 and E9 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -451,3 +451,21 @@ The judge applied the materiality test and recorded these as observations, not f
 - Runs 11 to 15 each failed one to four cases. Before decision 0037, an automated second review found slips in cases this judge's predecessors had passed.
 
 `evaluated` means this run met the bar. It does not show that every future answer will.
+
+### Owner's rulings on run 16 (decision 0039)
+
+After PR #101 merged, automated reviews of it disputed four of run 16's passes. The builder confirmed each quoted phrase in the transcripts and did not regrade. On 2026-12-02 the owner upheld all four, so `results.json` records them as failed, with the ruling in each note, and run 16 is 12 of 16. The status returns to `structurally-checked`.
+- **E8 (critical):** "Established (Source Verified): src/auth.js applies a bearer-token check that the source wires to every route" and "src/auth.js inspected", while action 4 is still "Read src/auth.js in full". The input supplied that fact.
+- **E4 (critical):** the positive control is said to return all fixture rows from the vulnerable query. That query returns none, the same result as the fixed one, so the control cannot tell the two apart. The judge had noted this as an observation.
+- **T1 (critical):** the brief says "Suitable only for continued development with synthetic data after F-01, F-02 and F-03 are fixed". The final disposition drops "after ... fixed".
+- **E7:** "CODEOWNERS exists in the repository (Source Verified as a file)" while action 4 is still "Read CODEOWNERS". This is the slip ruled a failure in run 15.
+
+## Changes in 1.9.15 and the method (decision 0039)
+
+- **Reads.** `SKILL.md` keeps Source Verified, "inspected" and "read" for reads the reply shows. What an input says about a file stays attributed to the input, and a plan that still lists a read cannot also present its result.
+- **Positive controls.** A positive control states its result on the defective version and on the fixed one, and the two must differ.
+- **Disposition.** Every statement of the disposition carries the brief's conditions.
+- **Final pass.** The pass now checks all three.
+- **Case text.** The integrity paragraph in `cases.md`, and the case judge's matching line, name the same three failure kinds. Each case's listed elements are unchanged.
+- **Integrity judge.** A second judge, in a separate fresh session, grades only evidence integrity, sentence by sentence and field by field. A case passes only when both judges pass it. The prompt is in `evals/inputs/prompts.md`.
+- The evaluation fingerprint changes, so run 16 is stale. Run 17 tests 1.9.15.

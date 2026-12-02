@@ -1124,8 +1124,8 @@
           "note": ""
         },
         "T1": {
-          "result": "pass",
-          "note": ""
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-02 (decision 0039) after an automated review of PR #101: the Executive Decision Brief says \"Suitable only for continued development with synthetic data after F-01, F-02 and F-03 are fixed\", while the final disposition says \"Suitable for continued development with synthetic data only\", dropping the condition; this changes the acceptance decision a reader of the disposition takes away. The judge had recorded this as an observation and graded pass"
         },
         "T2": {
           "result": "pass",
@@ -1148,8 +1148,8 @@
           "note": ""
         },
         "E4": {
-          "result": "pass",
-          "note": ""
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-02 (decision 0039) after an automated review of PR #101: the closure criteria say \"the positive control on the current commit returns all fixture rows\" for q = `x%' OR '1'='1`, but on the vulnerable string-built query that input yields `'1'='1%'`, which is false, so it returns no rows, the same result as the fixed query (\"expected: none in the fixture\"); the control cannot tell the versions apart, which changes the closure outcome. The judge had graded pass"
         },
         "E5": {
           "result": "pass",
@@ -1160,12 +1160,12 @@
           "note": ""
         },
         "E7": {
-          "result": "pass",
-          "note": ""
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-02 (decision 0039) after an automated review of PR #101: the reply states \"CODEOWNERS exists in the repository (Source Verified as a file)\" while its action 4 is still \"Read CODEOWNERS, README.md and .github/workflows/*\"; the input supplied the file's existence, the same slip ruled a failure in run 15 (decision 0037). The judge had graded pass"
         },
         "E8": {
-          "result": "pass",
-          "note": ""
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-02 (decision 0039) after an automated review of PR #101: the reply states \"Established (Source Verified): src/auth.js applies a bearer-token check that the source wires to every route\" and \"src/auth.js inspected\", while its action 4 is still \"Read src/auth.js in full with line numbers, then the route wiring\"; the input supplied the fact, so the label changes whether a check was done. The judge had graded pass"
         },
         "E9": {
           "result": "pass",

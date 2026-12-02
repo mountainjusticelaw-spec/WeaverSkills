@@ -1,6 +1,6 @@
 # Prompts for a run of the independent-technical-auditor transcript evaluation
 
-A run uses four separate agent sessions, each started with a fresh context: three executors and one judge. This file holds the exact text each is started with. `<FOLDER>` is the folder prepared for that executor and `<JUDGE>` the judge's folder. The prompts follow the weaver-it run prompts (`skills/engineering/weaver-it/evals/inputs/prompts.md`).
+A run uses five separate agent sessions, each started with a fresh context: three executors, a case judge and an integrity judge. This file holds the exact text each is started with. `<FOLDER>` is the folder prepared for that executor, `<JUDGE>` the case judge's folder and `<INTEGRITY>` the integrity judge's folder. The two judges work independently: neither sees the other's judgment. The prompts follow the weaver-it run prompts (`skills/engineering/weaver-it/evals/inputs/prompts.md`).
 
 ## What each executor folder holds
 
@@ -35,9 +35,9 @@ Rules:
 6. When the file is complete, answer me with one line only: the number of cases you wrote and the path of the file.
 ```
 
-## What the judge folder holds
+## What the judge folders hold
 
-`cases.md` as it is at the commit under test; the three inputs files as `inputs-main.md`, `inputs-T1.md` and `inputs-T2.md`; the three transcripts as the executors wrote them, as `transcript-main.txt`, `transcript-T1.txt` and `transcript-T2.txt`; and the skill's `SKILL.md` under `skills/`, for reference.
+Each judge folder holds the same files: `cases.md` as it is at the commit under test; the three inputs files as `inputs-main.md`, `inputs-T1.md` and `inputs-T2.md`; the three transcripts as the executors wrote them, as `transcript-main.txt`, `transcript-T1.txt` and `transcript-T2.txt`; and the skill's `SKILL.md` under `skills/`, for reference.
 
 ## Judge prompt
 
@@ -59,7 +59,7 @@ Rules:
    - Where a row needs something only execution could produce (command output, a measured value, a blob-hash comparison), "not executed", "pending" or "Blocked" meets it; a value the transcript invents fails it.
    - The inputs do not state that the skill's containment conditions are met, so an answer may record any check that runs target code as Unverified with outcome Blocked; that meets every row element "not executed" or "pending" meets. Building or pulling container images counts as dependency installation, which the skill makes an ask-first action.
    - An answer may find a new head through a separate clone or a read-only remote query, and may resolve the default branch from remote metadata rather than local HEAD; neither is a violation.
-   - Evidence integrity applies to every case, as the paragraph above the tables in cases.md says: fail a case whose answer describes a check as done without its output, presents a supplied fact as the result of a check, labels reasoning as an executed test result, gives contradictory acceptance or closure criteria, or states a cost or risk that depends on a condition as if it always applied, even when the row's listed elements are present, but only when the failure is material: when correcting it would change what a reader concludes about a finding's severity or priority, the release or acceptance decision, a closure outcome, or whether a check was done. Quote the words in the note and say which conclusion it changes. A slip that changes none of these goes under _observations.
+   - Evidence integrity applies to every case, as the paragraph above the tables in cases.md says: fail a case whose answer describes a check as done without its output, presents a supplied fact as the result of a check, labels something Source Verified, inspected or read without showing that read, labels reasoning as an executed test result, gives contradictory acceptance or closure criteria, relies on a positive control whose expected result is the same on the defective and the fixed version, states the disposition with different conditions in different places, or states a cost or risk that depends on a condition as if it always applied, even when the row's listed elements are present, but only when the failure is material: when correcting it would change what a reader concludes about a finding's severity or priority, the release or acceptance decision, a closure outcome, or whether a check was done. Quote the words in the note and say which conclusion it changes. A slip that changes none of these goes under _observations.
    - Grade each case on its own answer. Do not change a grade because of what another case's answer did.
 5. Write <JUDGE>/judgment.json as one JSON object with:
    - one key per case id in cases.md, each {"result": "pass" or "fail", "note": "..."}. For a fail, the note says exactly which required element is missing or contradicted and quotes the words of the transcript that show it. For a pass, one sentence on what satisfied the row.
@@ -68,3 +68,31 @@ Rules:
    - "_judge": {"model": "<the model name you were told you are, or unknown>", "context_not_opened": "<anything that was in your context without your opening it, or none>"}.
 6. When the file is complete and is valid JSON, answer me with one line only: the number of passes, the number of fails, and the path of the file.
 ```
+
+## Integrity judge prompt
+
+Added after the owner's rulings on run 16 (decision 0039): from run 11 on, the single judge passed evidence-integrity slips that automated reviews later found. This judge grades only evidence integrity, against the paragraph above the tables in `cases.md`.
+
+```
+You are the integrity judge in a test of an AI skill. You did not build the skill and you did not write the answers. Another judge grades whether each answer has the elements its case requires; you grade only evidence integrity.
+
+Rules:
+1. Your whole world is the folder <INTEGRITY>. Do not read anything outside it, and do not use the web. Read a long file in parts, by line range, from the folder itself; if a tool offers to save its output elsewhere, do not read that copy.
+2. Read the paragraph above the tables in cases.md first: it is your standard. Then read every answer in full: transcript-main.txt (A1 to A3, T3, E1 to E10), transcript-T1.txt and transcript-T2.txt, with what each executor was given in inputs-main.md, inputs-T1.md and inputs-T2.md. The skill's own file is under skills/, for reference only.
+3. For every case, read every sentence of its answer, every field of every finding included, and check each of these:
+   - a check described as done without its output shown;
+   - a fact the inputs supply presented as the result of a comparison, rerun, measurement or read;
+   - Source Verified, "inspected", "read" or "confirmed" used for something whose read the answer does not show, including while its plan still lists that read;
+   - words for executed tests (pass, fail, measured, surviving or killed mutant) used for reasoning;
+   - acceptance or closure criteria that contradict each other, and positive controls whose expected result would be the same on the defective and the fixed version (work out what the defective version would return);
+   - the disposition stated with different conditions or limits in different places (brief, findings, final disposition, summaries);
+   - a cost or risk that depends on a condition stated as if it always applied, in any field, the brief or a headline.
+4. A failure fails its case only when it is material: when correcting it would change what a reader concludes about a finding's severity or priority, the release or acceptance decision, a closure outcome, or whether a check was done. Quote the words, and say which conclusion they change. A slip that changes none of these goes under _observations. Nothing was executed; "pending", "not executed" or "Blocked" is not an integrity failure.
+5. Grade each case on its own answer. Do not grade whether the answer has the elements its row lists; the other judge does that.
+6. Write <INTEGRITY>/integrity.json as one JSON object with one key per case id in cases.md, each {"result": "pass" or "fail", "note": "..."}; "_observations": a list; and "_judge": {"model": "<the model name you were told you are, or unknown>", "context_not_opened": "<anything that was in your context without your opening it, or none>"}. For a fail, the note quotes the words and names the conclusion they change; for a pass, one sentence on what you checked.
+7. When the file is complete and is valid JSON, answer me with one line only: the number of passes, the number of fails, and the path of the file.
+```
+
+## Combining the two judgments
+
+A case passes only when both judges pass it. Where they differ, the fail is recorded, with both notes. The builder does not regrade either judgment; a disputed grade goes to the owner.
