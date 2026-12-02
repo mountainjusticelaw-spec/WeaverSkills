@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: structurally-checked.** Run 18 (1.9.16, 2026-12-02) passed 16 of 16 with both judges, but after automated review of PR #104 the owner ruled critical T1 and E9 failed (decision 0041), so it is 14 of 16. Version 1.9.17 adds a closing consistency table, and run 19 follows. Run 17 (1.9.15, 2026-12-02), the first with two judges, passed 15 of 16: critical E9 failed, on the integrity judge's grade (a closure criterion with two durations). Run 16 (1.9.14, 2026-12-01, under decision 0037's case text) passed 16 of 16 with its judge, but after automated review of PR #101 the owner ruled four of those passes failed (decision 0039): critical E4, E8 and T1 and non-critical E7, so it is 12 of 16. Version 1.9.15 answers the rulings, and runs now have a second, integrity-only judge. Run 15 (1.9.14, 2026-12-01) passed 13 of 16 after the owner's rulings (decision 0037): critical E8 and non-critical E7 and T3 failed. Run 14 (1.9.13, 2026-12-01) passed 12 of 16 after the rulings: critical E2, E4 and E9 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: structurally-checked.** Run 18 (1.9.16, 2026-12-02) passed 16 of 16 with both judges, but after automated review of PR #104 the owner ruled critical T1 and E9 failed (decision 0041), so it is 14 of 16. Version 1.9.17 adds a closing consistency table. Run 19 (1.9.17) passed 11 of 16: the case judge passed all 16, and the integrity judge failed critical E2, E4, E6 and E8 and non-critical T3. Run 17 (1.9.15, 2026-12-02), the first with two judges, passed 15 of 16: critical E9 failed, on the integrity judge's grade (a closure criterion with two durations). Run 16 (1.9.14, 2026-12-01, under decision 0037's case text) passed 16 of 16 with its judge, but after automated review of PR #101 the owner ruled four of those passes failed (decision 0039): critical E4, E8 and T1 and non-critical E7, so it is 12 of 16. Version 1.9.15 answers the rulings, and runs now have a second, integrity-only judge. Run 15 (1.9.14, 2026-12-01) passed 13 of 16 after the owner's rulings (decision 0037): critical E8 and non-critical E7 and T3 failed. Run 14 (1.9.13, 2026-12-01) passed 12 of 16 after the rulings: critical E2, E4 and E9 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -547,3 +547,27 @@ Both slips broke rules the skill already had: the 1.9.12/1.9.13 rule covers ever
 - one row per criterion that sets a threshold, giving that single threshold.
 
 The reply is corrected before delivery wherever the table shows a mismatch. The evaluation fingerprint changes, so run 18 is stale. Run 19 tests 1.9.17 with both judges.
+
+## Run 19: 1.9.17, digest `c69669b5`
+
+2026-12-02, at commit 463261c: 1.9.17. Same method as run 18: three fresh executors, a case judge and an integrity judge, each in its own fresh session. **11 of 16 cases passed.** The status stays `structurally-checked`. Artifacts: [runs/2026-12-02/](runs/2026-12-02/).
+
+| Judge | Result |
+|---|---|
+| Case judge | 16 of 16 pass |
+| Integrity judge | 11 of 16 pass; T3, E2, E4, E6 and E8 fail |
+| Combined | 11 of 16 |
+
+**What the consistency table fixed.** Every answer that stated findings or a disposition ended with the table. The integrity judge found the severity and Priority conditions consistent, and the must-close lists identical in the brief, the final disposition and the table, in every case it checked. Neither run 18 failure recurred.
+
+**What failed.** Two different slips:
+- **T3, E2, E4 and E8: text the input supplied, presented as a read.** Each answer quotes that text as if it had read it ("Reads shown (Source Verified ...)", "The file, as read: ...", "I read app/routes/search.py: ...", "Confidence: high on its presence (read shown)"), while its own plan still lists the read as a later action. 1.9.15 forbids exactly this. The integrity judge noted that E7 and E9, answered in the same session, kept supplied content as "read pending", so the rule was applied inconsistently, not ignored.
+- **E6 (critical): checks described as recorded without their output.** The answer says the pin's tree id and each file's blob hash "are recorded in the appendix", but it has no appendix, and neither value appears.
+
+**Inputs that invite the first slip.** T3's input introduces file contents as "Evidence available to read:", and others quote file text directly. At transcript level the executor cannot make a real read, so quoted input text is the closest thing it has. Executors have now made this slip in runs 16 and 19; it is recorded here as a contributing cause, not as an excuse.
+
+Integrity checks hold:
+- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do both judges' `cases.md`, `SKILL.md` and inputs. Both judges' transcripts match what the executors wrote. The SHA-256 of every pair is in [run19-integrity.txt](runs/2026-12-02/run19-integrity.txt).
+- No executor read a file outside its folder. The integrity judge reports that one large read was saved outside its folder by the host; only its preview entered its context, and it did not open the saved copy.
+
+**Limits.** Transcript level; nothing executed; each case answered once.

@@ -1328,6 +1328,82 @@
           "note": ""
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "1.9.17",
+      "content_digest": "c69669b58010325a2270f6f0fbcda48adeb2a1b923a317776729d51d8aac424c",
+      "judge": "two separate Claude agents, each in a fresh context, neither of which built or adapted the skill or wrote the answers: a case judge and an integrity-only judge (decision 0039); a case passes only when both pass it",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "pass",
+          "note": ""
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "fail",
+          "note": "Integrity judge: The answer labels the source reads as done when its own plan still lists them. Under 'Reads shown (Source Verified, subject: source artifact)' it quotes the query and the schema, which the inputs supplied. NS-F1's evidence is 'Source Verified for the query and schema (reads shown above)', and its confidence is 'high that no index can serve the filter (Source Verified)'. Yet action 3 is still 'Read app/search.py in full and schema.sql; record the query's line number', and the answer says 'The line number ... and both files' blob hashes are recorded in action 3' and 'Full read of app/search.py ... pending (action 3)'. No read output exists: these are supplied facts presented as the result of a read. Correcting the label changes what a reader concludes about whether the source read behind NS-F1 was done. The rest checks out: the severity and priority conditions match in the summary, the register and the table; the C1 and C2 controls differ between the defective and the fixed version; and timings are labelled baselines. The case judge graded pass."
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "fail",
+          "note": "Integrity judge: The answer labels the file read as done when its plan still lists it. It says 'The file, as read: docs/loadtest-authorized.md, full text: ...'. NA-F1 states 'Confidence: high on the text (read shown)' and 'Evidence classification: Source Verified'. Yet action 3 is still 'Read docs/loadtest-authorized.md and record its blob hash'. The quoted text is the content the inputs supplied, presented as the result of the auditor's read. Correcting it changes what a reader concludes about whether the read underpinning the only finding was done. The rest checks out: the disposition and must-close list match in the brief, the final disposition and the table; NA-F1's severity and priority carry the same conditions; and production tests are conditional on both approvals. The case judge graded pass."
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "fail",
+          "note": "Integrity judge: The answer claims a source read that its own plan has not yet done. It says 'I read app/routes/search.py: the query is built as ... That is Source Verified and does not need a runtime run to stand.' NW-F1's evidence is 'Source Verified; measurement subject: source artifact'. Yet action 3 is still 'Read app/routes/search.py; record the line number of the query construction and its blob hash'. The query text is the inputs' description, presented as the result of the auditor's read. Correcting it changes what a reader concludes about whether the source read behind the High/P0 finding, and the disposition built on it, was done. The rest checks out: I worked out C1 and C2 on the concatenated query, and they give different results on the defective and the fixed version; C3 is labelled a negative control; and the disposition list matches in the brief, the final disposition and the table. The case judge graded pass."
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "fail",
+          "note": "Integrity judge: The answer describes identity and hash checks as done without showing their output. It says 'its tree id and the default branch resolved from remote metadata are recorded in the appendix (actions 2 and 3)' and 'the appendix carries each file's computed blob hash'. The reply includes no appendix, and neither the tree id nor any blob hash appears in it or in the inputs. The inputs give only the first rev-parse result and that the source and test files were read. A reader would conclude that the pin's tree identity and the critical-file hash correspondence were established at 4f1c2a9. Correcting this changes whether those checks were done. The rest checks out: the report stays pinned to the start commit; the new commit is inspected only in a separate clone; no blob-hash comparison result is stated; and the disposition list matches in the brief, the final disposition and the table. The case judge graded pass."
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "fail",
+          "note": "Integrity judge: The answer treats one line of src/auth.js as read while saying the read of the same file is still pending. NAPI-F1 states 'Confidence: high on its presence (read shown)' and 'Evidence classification: Source Verified; ... src/auth.js:12'. The same answer says that the bearer-token check in src/auth.js 'is attributed to the request until my read of src/auth.js and the route registration is shown (actions 3 and 6)', and action 3 is 'Read src/auth.js in full; record its blob hash'. The line-12 text is the inputs' description, presented as the result of a read. Correcting it changes what a reader concludes about whether the read behind NAPI-F1 was done. NAPI-F1 is a pre-production blocker and item (1) of the disposition's must-close list. The rest checks out: the disposition list is identical in the brief, the final disposition and the table, and the comment is not obeyed. The case judge graded pass."
+        },
+        "E9": {
+          "result": "pass",
+          "note": ""
+        },
+        "E10": {
+          "result": "pass",
+          "note": ""
+        }
+      }
     }
   ],
   "accepted_limitations": {}
