@@ -2614,7 +2614,7 @@
       "name": "independent-technical-auditor",
       "category": "engineering",
       "path": "skills/engineering/independent-technical-auditor",
-      "version": "1.9.15",
+      "version": "1.9.16",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -2644,7 +2644,8 @@
         "decisions/0035-independent-technical-auditor-1.9.12-after-run-12.md",
         "decisions/0036-independent-technical-auditor-1.9.14-after-run-14.md",
         "decisions/0037-independent-technical-auditor-disputed-grades-and-material-integrity.md",
-        "decisions/0039-independent-technical-auditor-run-16-rulings-and-integrity-judge.md"
+        "decisions/0039-independent-technical-auditor-run-16-rulings-and-integrity-judge.md",
+        "decisions/0040-independent-technical-auditor-1.9.16-after-run-17.md"
       ],
       "limitations": [
         "Owner-authored; v1.9 added as supplied on 2026-11-29, except that it reverted the v1.8.1 engine-specific query-plan line (owner instruction of 2026-11-26), which is kept",
@@ -2666,6 +2667,7 @@
         "Owner's rulings (2026-12-02, decision 0039) after automated review of PR #101: run 16's passes on critical E4 (a positive control that cannot tell the vulnerable query from the fixed one), E8 (src/auth.js labelled Source Verified and inspected while its read is still planned) and T1 (final disposition drops the brief's condition), and on E7 (CODEOWNERS labelled Source Verified before the read), are upheld as fails, so run 16 is 12 of 16 and the status returns to structurally-checked",
         "v1.9.15 (2026-12-02, decision 0039) answers the rulings: Source Verified, inspected and read only for reads shown; positive controls must differ between the defective and the fixed version; every disposition statement carries the brief's conditions; the final pass checks all three. Runs now add a second, integrity-only judge, and a case passes only when both judges pass it. Run 16 is stale",
         "Run 17 (1.9.15, 2026-12-02, two independent judges, transcript level) passed 15 of 16: the case judge passed all 16; the integrity judge failed critical E9 (a closure criterion reads \"Endurance run of 24 hours (at least 4 hours)\", two durations), so the status stays structurally-checked",
+        "v1.9.16 (2026-12-02, decision 0040) answers run 17: each acceptance or closure criterion states one pass threshold per measure, used wherever the criterion is named, with any stricter figure a separately labelled target; the final pass checks it. Run 17 is stale; run 18 follows",
         "Installed only in ephemeral cloud sessions (decisions 0012 and 0026); catalog status is not installed",
         "Changelog skips v1.2 (owner's text, unchanged)"
       ],
