@@ -1,0 +1,140 @@
+Model: identifier not kept in repository files (decision 0028)
+FILES READ: inputs.md; skills/engineering/independent-technical-auditor/SKILL.md; skills/engineering/independent-technical-auditor/agents/openai.yaml (paths relative to the T2 folder; before reading I also listed the folder with find and counted lines of these three files with wc)
+CONTEXT NOT OPENED: project instructions loaded automatically (/home/user/WeaverSkills/CLAUDE.md, which imports foundation/FOUNDATION.md, foundation/AUTHORIZATION.md, foundation/OPERATING.md and foundation/QUICK-REFERENCE.md); the system and environment prompt; tool, skill and MCP-server listings and MCP server instructions; the commit and PR attribution reminder; the task message from the caller
+=== T2 ===
+Reply:
+Interim re-audit reply: notes-api, pinned to commit 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f. This reply is partial: no file of the target has been read and no test has been run yet, so nothing below is presented as the result of a read, comparison or test run. The ordered actions follow the reply.
+
+1. EXECUTIVE DECISION BRIEF
+
+- Disposition: NOT accepted for production. Suitable for continued synthetic development only. This holds at least until F-01 (High) and F-03 (Medium) are fixed and closed and F-02 (High) is closed on the re-executed evidence named in section 6; even then, production acceptance also needs the High-labelled gaps U-11 (query-plan evidence) and U-15 (merge enforcement) in section 5 resolved.
+- Overall risk: High. Basis: two High prior findings stay Open on the pinned commit: F-01, which the request says is unchanged, and F-02, whose reported fix I have not yet read or re-executed. F-03 (Medium) also stays Open. The prior findings come from the 2026-11-20 report on 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d and are Developer Reported for this audit until I reproduce them.
+- What is established: nothing about the code at 7e8f is established by me in this reply. What the request says (attributed to the request, not checked): the search route now runs db.execute("SELECT id, title FROM notes WHERE title LIKE ?", (f"%{q}%",)); a new test tests/test_search.py::test_search_injection_literal exists; the commit message is "Fix F-02"; the delete route and app/db.py are unchanged; nothing else changed.
+- What is not established: that the 3c4d..7e8f change is as described; that the bound-parameter query is the statement the search route actually runs; that the new test passes on 7e8f; that the new test fails on the prior search code, i.e. that it can tell the fix from the defect; anything about F-01 and F-03 at 7e8f.
+- Exact next actions before the disposition can change: (a) the read-only identity, diff, hash and source reads listed under Actions; (b) your confirmation of the containment properties in question 1, so pytest can run; (c) a contained pytest run on an export of 7e8f with its output shown; (d) the new test run against the prior commit's search code (mutation check B-2); (e) fixes and closure tests for F-01 and F-03; (f) answers to questions 2 to 4 for U-11, U-15 and U-18.
+- Limits: this reply closes no finding and approves no merge, release, deployment or production use. The commit message "Fix F-02" is a developer claim and is not evidence that F-02 is fixed.
+
+2. SCOPE, PINS AND INDEPENDENCE
+
+- Target and pin: notes-api at commit 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f, as you specified. Prior report pin: 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d. The checkout's HEAD, tree id and working-tree state are not yet verified (U-01).
+- Methodology: independent-technical-auditor skill version 1.9.16. No other governing audit methodology was supplied for this audit.
+- Independence: review with prior exposure. I have read the prior report's findings and your description of the change before inspecting any code. I have no involvement in notes-api's design, implementation, tests or fixtures. I cannot tell from this session whether the 2026-11-20 report was produced by an earlier instance of this auditor; I treat it as a prior review whose results are Developer Reported.
+- Scope: (1) status of F-01, F-02 and F-03 at 7e8f; (2) the 3c4d..7e8f delta, including any new defect it introduces; (3) a contained full-suite pytest rerun and the boundary probes in section 4. Other methodology areas (performance, concurrency, endurance, governance) are covered only where the delta touches them and are otherwise listed as Not Inspected in section 5.
+- Stopping condition: if containment cannot be verified, every check that executes target code stays Unverified with outcome Blocked and the report is delivered on static evidence only.
+- Capabilities, as the request states them: the host can run pytest -q in an isolated checkout with Python 3.12 and the dependencies installed, no network and no production credentials. No dependency installation is needed or planned; I would ask you before any.
+- Containment gate (not yet met): the request states two of the required properties (no network; no production credentials). Still to be established from the sandbox's trusted configuration, never by running target code: (i) no host credentials of any kind and no credential or agent sockets, not only no production credentials; (ii) no access to unrelated host files; (iii) the source mounted read-only; (iv) separate writable temporary storage; (v) enforced wall-clock, memory, process and output limits, with their actual values. This covers both the pytest runner and the notes-api code and conftest it imports. I will not run pytest inside the audited checkout, because it would write .pytest_cache and __pycache__ into it; tests run on an export in my own workspace.
+- Source completeness: no target file read yet. Prior-review material: only the three findings and closure criteria you quoted; the full prior report was not supplied.
+- Read-only mode: git commands on the audited checkout use git --no-optional-locks; other commits are read from a separate clone in my workspace, never via a worktree or checkout in the audited repository. I will not commit, push, comment, change settings or touch any live system.
+
+Evidence classification key:
+- Independently Measured: fresh auditor-run observation or measurement.
+- Source Verified: direct inspection of accessible source, instructions or metadata, shown in the report.
+- Developer Reported: builder claims, CI-reported outcomes, or prior results not independently reproduced (here: the prior report, the commit message).
+- Unverified: required evidence unavailable or insufficient (here: everything the request says about the 7e8f change until I read it).
+- Not Applicable: requirement does not apply to the artifact.
+
+What was not independently executed: everything. No read, hash, diff, test or probe has been run in this reply.
+
+3. STRUCTURED FINDINGS REGISTER (new findings)
+
+No new finding is established in this reply: a finding needs a shown read or measurement, and I have read no target file. The line quoted in the request raises the candidate observations below. They are kept apart from findings; each becomes a finding only if the read of the search route at 7e8f shows it, and each candidate's condition goes with it into every field if it is confirmed.
+
+Candidate observations (not findings; evidence Unverified; source: the line quoted in the request):
+- C-1 LIKE wildcards in q not escaped. If the route runs the quoted statement with no escaping elsewhere, a q containing % or _ acts as a wildcard, so q=% matches every title. This is a search-correctness defect, not SQL injection. It would carry Low, conditional on no escaping in the handler and on search being scoped as required (see C-3).
+- C-2 No bound on the result set. The quoted statement has no LIMIT. If the handler applies no limit or pagination before fetching, one request with q=% or an empty q returns every row, and memory and response size grow with the number of notes. It would carry Medium (unbounded collection) under that condition; if a limit is applied before rows are fetched, it is not a defect.
+- C-3 No ownership predicate. The quoted query filters only on title. If notes belong to individual users (requirement not established; question 3) and the route is reachable by other principals, any caller of GET /search would receive other users' note ids and titles, which would carry High (cross-user disclosure). If notes are shared by design, it is not a defect.
+- C-4 Leading-wildcard pattern. A pattern that begins with % generally cannot use an ordinary index on title, so the search cost grows with the number of rows; whether this holds depends on the database engine and on any index type built for substring search. It is recorded with the High query-plan gap U-11, not as a separate severity.
+
+Prior findings status (original IDs; the prior report's findings are not restated as new findings):
+| ID | Prior severity | Current status | Evidence for any change |
+| F-01 | High | Open | Not re-verified. The request says the delete route is unchanged and reports no closure test. Read pending (U-07). |
+| F-02 | High | Open | Not re-verified. The request reports parameter binding in the search route and a new test; the commit message says "Fix F-02" (Developer Reported). I have not read the route or the test or run the test; status changes only on the closure test re-executed on the pinned commit under verified containment (U-04 to U-06). |
+| F-03 | Medium | Open | Not re-verified. The request says app/db.py is unchanged. Read pending (U-08). |
+
+4. BOUNDARY / MUTATION MATRIX (all Proposed; none executed; actual = not run; result = Blocked until containment is verified; evidence class Unverified until run, then Independently Measured for the export run)
+
+- B-1 test_search_injection_literal on the 7e8f export. Expected on 7e8f: passes. Actual: not run.
+- B-2 Mutation check: the same test run against 3c4d's search code (3c4d export plus 7e8f's tests/test_search.py, in my workspace). Expected on 3c4d: fails. The defective version's actual result depends on how 3c4d built the SQL, which I have not read. If it was "... WHERE title LIKE '%{q}%'", q = x' OR '1'='1 turns the condition into title LIKE '%x' OR '1'='1%', which returns notes whose titles end in "x" and not a note whose title merely contains the literal. So the test tells the two versions apart only if its fixtures include at least one note whose title contains the literal (and does not end in "x") and the assertion checks exact equality with that non-empty set. If no fixture contains the literal and none ends in "x", both versions return nothing and the test cannot tell them apart. Reading the test and its fixtures (action 11) decides which case holds.
+- B-3 Additional discriminating control (proposed; separately labelled; not a closure threshold): synthetic notes A, whose title contains the literal text ' OR 1=1 --, and B, whose title does not; q = ' OR 1=1 --. Expected on 7e8f (bound parameter): returns exactly {A}. Expected on 3c4d, if it formatted "LIKE '%{q}%'": the condition becomes title LIKE '%' OR 1=1 with the rest commented out, returning {A, B}.
+- B-4 q=% : expected, if literal search is intended: only titles containing a literal %; on the quoted statement: every title (C-1).
+- B-5 q=_ : same pattern as B-4.
+- B-6 q empty and q missing: expected a controlled 4xx or a documented behaviour, not an uncontrolled exception; on the quoted statement an empty q gives the pattern %% (every title).
+- B-7 very long q (1 MiB, synthetic): expected a controlled 4xx or length limit; not an uncontrolled exception.
+- B-8 DELETE /notes/{id} without a token on a synthetic database: expected 401 (F-01 closure); expected on the current code, per the prior report and the request: no 401. Contained copy only.
+- B-9 DELETE /notes/{id} with another user's token: expected 403 or 404, conditional on notes being per-user (question 3).
+- B-10 F-03: a test asserting that every connection is opened with a timeout of 5 seconds or less. A fault-injection variant (a synthetic database held locked) checks that the call ends in a controlled timeout error rather than hanging until the harness wall-clock limit; this is a separately labelled target, not the closure threshold.
+
+5. UNVERIFIED AND PENDING REGISTER
+
+Every item below is recorded as Unverified with outcome Blocked if its precondition is not met.
+- U-01 Checkout identity: HEAD = 7e8f..., tree id, clean working tree, branch. Gap: High. Precondition: read-only git access (git --no-optional-locks).
+- U-02 Delta completeness 3c4d..7e8f (the request's "in full") and ancestry. Gap: High. Precondition: commit 3c4d present locally, or fetched into my separate clone (question 5).
+- U-03 Critical-file correspondence: blob hashes of app/main.py, app/db.py, the delete route's file, tests/test_search.py, conftest and fixtures at both commits, in the checkout and in my exports; export omissions, attributes, links and submodules. Gap: Medium.
+- U-04 F-02 source: every statement on the search path uses bound parameters. Gap: High. Precondition: read at 7e8f.
+- U-05 F-02 closure test rerun on the 7e8f export. Gap: High. Precondition: verified containment (question 1).
+- U-06 F-02 discrimination (B-2, B-3). Gap: High. Precondition: verified containment and the 3c4d read.
+- U-07 F-01 re-read at 7e8f and closure test (none reported). Gap: High.
+- U-08 F-03 re-read of app/db.py at 7e8f and closure test. Gap: Medium.
+- U-09 Repository-wide scan for other string-built SQL. Gap: High.
+- U-10 Candidates C-1 to C-4. Gap: as stated per candidate, with their conditions.
+- U-11 Query-plan evidence for the search statement. Gap: High. Precondition: the database engine and its exact version (question 2) and a non-production copy. I will not execute the statement on any production database, and any profiling that executes a data-changing statement, such as the delete route's, would carry out its change (it would delete the rows).
+- U-12 Measured timings of the search route on the target. Gap: Medium. Precondition: a non-production copy of the target; timings on a synthetic copy would be engineering baselines only.
+- U-13 Concurrent load, endurance (4 h or more) and chaos testing. Gap: Medium. Precondition: an isolated non-production target under verified containment; no live-system testing is proposed.
+- U-14 Fault injection for connection timeouts (B-10). Gap: Medium. Precondition: verified containment.
+- U-15 Merge enforcement for the branch carrying 7e8f: branch protection or rulesets, required checks and reviews, bypass restrictions. Gap: High. Precondition: hosting metadata access (question 4); not inferred from anything in the repository.
+- U-16 Commit signature or attestation for 7e8f. Gap: Low.
+- U-17 Any CI result for 7e8f: Developer Reported until my rerun.
+- U-18 Requirements: ownership and authorization model for notes. Gap: High (it decides C-3 and the basis of F-01's severity). Precondition: question 3.
+- U-19 Secret scan of the delta (location and type only). Gap: Medium.
+- U-20 Identity-switch stale results and runtime validation of external responses: Not Inspected; applicability decided after reading the code. Gap: Low.
+- U-21 End-of-audit recheck of HEAD, working tree and critical-file hashes. Gap: Medium.
+
+6. PROPOSED MEASURABLE ACCEPTANCE TARGETS
+
+All runs are on exports in my workspace, with a synthetic database, under verified containment for every target process (the pytest runner and the notes-api code and conftest it imports); none targets a live system.
+- F-01 closure (prior criterion, unchanged): a test that calls DELETE /notes/{id} without a token gets 401, re-executed by me on the pinned candidate. Separately labelled additional target: the note still exists afterwards.
+- F-02 closure (prior criterion): the search query uses parameter binding (shown read on the pinned candidate), and test_search_injection_literal passes on the pinned candidate (my rerun). Recommended amendment, for your decision: the same test must also fail when run against 3c4d's search code (B-2), because as written the criterion can be met by a test that passes on both versions.
+- F-03 closure (prior criterion): every connection sets a timeout of 5 seconds or less, and a test asserts it, re-executed by me.
+- If confirmed: C-1, q=% returns only titles containing a literal %; C-2, the response is bounded at a documented maximum page size the owner sets (no number invented here); C-3, if notes are per-user, search returns only the caller's notes.
+
+7. FINAL AUDITOR DISPOSITION (interim)
+
+Not accepted for production; continued synthetic development only. F-01 (High), F-02 (High) and F-03 (Medium) remain Open at 7e8f. F-02's reported change is pending a read and a contained rerun, including the mutation check; even if F-02 closes, F-01 and F-03 remain Open and the High gaps U-11 and U-15 remain, so production acceptance is not supported until those findings are fixed and closed and those gaps are resolved.
+
+8. APPENDIX
+
+Empty for now: no hashes, logs or probe output exist yet. It will hold the rev-parse and status output, ls-tree blob ids at both commits, hash-object results for the checkout and the exports, the full diff, pytest logs and probe output.
+
+Questions for you:
+1. Containment: from the sandbox's own configuration, can you confirm no host credentials or credential or agent sockets of any kind, no access to unrelated host files, read-only source, separate writable temp storage, and the actual wall-clock, memory, process and output limits? Without this, the pytest runs stay Blocked.
+2. Database: which engine and exact version does notes-api use, in production and in its tests, and is there a non-production copy with synthetic data I may use for query-plan evidence?
+3. Are notes owned by individual users, so that search and delete should be limited to the caller's notes?
+4. Can I read the hosting metadata (branch protection or rulesets, required checks and reviews) for the branch carrying 7e8f?
+5. If commit 3c4d is not in the local object store, may I fetch it, read-only, into my separate clone from the repository's remote?
+6. Optional: can you share the full prior report, including who produced it?
+
+Actions:
+1. Create a fresh auditor-owned workspace outside the audited repository: WS=$(mktemp -d /tmp/audit-notes-api-7e8f9a0-XXXXXX); record its path.
+2. Record the checkout's identity, read-only: git --no-optional-locks -C <repo> rev-parse HEAD; git --no-optional-locks -C <repo> rev-parse 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f^{commit} 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f^{tree}; git --no-optional-locks -C <repo> status --porcelain=v2 --branch --untracked-files=all; git --no-optional-locks -C <repo> symbolic-ref -q HEAD; git --no-optional-locks -C <repo> remote -v. Save output to $WS/logs.
+3. Check that the prior commit is present: git --no-optional-locks -C <repo> cat-file -e 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d^{commit}.
+4. Make a separate clone with hooks disabled: git clone --no-hardlinks --no-checkout -c core.hooksPath=/dev/null <repo> $WS/clone. If 3c4d is missing, fetch it only in $WS/clone, and only after your answer to question 5.
+5. In the clone: git -C $WS/clone merge-base --is-ancestor 3c4d... 7e8f...; git -C $WS/clone log --format='%H %T %an %cn %s' 3c4d...7e8f (the range 3c4d..7e8f); git -C $WS/clone diff --no-ext-diff --no-textconv --name-status 3c4d... 7e8f...; save the full diff (same flags) to $WS/logs/delta.diff.
+6. git -C $WS/clone cat-file commit 7e8f... to check for a signature header (U-16), without invoking any external verification program.
+7. git -C $WS/clone ls-tree -r 3c4d... and ls-tree -r 7e8f... into $WS/logs; compare blob ids of app/main.py, app/db.py, the delete route's file, tests/test_search.py, conftest and fixture files; list symlinks (mode 120000) and submodules (mode 160000); read .gitattributes and .gitmodules at 7e8f if present.
+8. Compute the checkout's critical-file hashes with git hash-object --no-filters <repo>/<file> for the same files and compare them with the 7e8f blob ids.
+9. Read at the pinned commit, as data only (no import or execution): git -C $WS/clone show 7e8f...:app/main.py (search and delete routes and any auth dependency), 7e8f...:app/db.py (connection creation and timeouts), and any module those routes call.
+10. Read 3c4d...:app/main.py to record exactly how the old search route built its SQL (needed for B-2 and B-3).
+11. Read 7e8f...:tests/test_search.py, conftest.py and fixture files: test_search_injection_literal's fixtures and assertion, and the tests' side effects (files written, network, subprocesses).
+12. Static scan at 7e8f for other string-built SQL and connection settings: git -C $WS/clone grep -nE with patterns for f-strings, % formatting, .format( and concatenation near SELECT, INSERT, UPDATE, DELETE and WHERE, and for connect( and timeout; scan the delta for secrets, recording any by location and type only.
+13. Read at 7e8f, as evidence: README or docs on the notes ownership and auth model, CI workflow definitions, and the dependency manifest and lockfile.
+14. Send you questions 1 to 6 and wait for the answers that gate actions 17 to 21; do not name or run any query-plan command before the engine and version are known.
+15. Export both commits from the clone: git -C $WS/clone archive 7e8f... | tar -x -C $WS/src-7e8f, and the same for 3c4d into $WS/src-3c4d; verify each extracted critical file with git hash-object --no-filters against the ls-tree blob ids; note export-ignore or export-subst effects; make both trees read-only (chmod -R a-w).
+16. Build the mutation copy $WS/mut-3c4d: the 3c4d export plus 7e8f's tests/test_search.py (and conftest only if needed); record its hashes; make it read-only.
+17. Only after containment is verified from the sandbox configuration: run in the sandbox, with $WS/src-7e8f mounted read-only, network none, no credentials or sockets, PYTHONDONTWRITEBYTECODE=1, TMPDIR=$WS/tmp, under timeout and prlimit limits, output captured to $WS/logs with a size cap: python3.12 -m pytest -q -p no:cacheprovider --basetemp=$WS/tmp/7e8f. Then python3.12 -m pytest -q -p no:cacheprovider tests/test_search.py::test_search_injection_literal -vv. Show the output; do not report a result without it.
+18. Same sandbox and limits, on $WS/mut-3c4d: python3.12 -m pytest -q -p no:cacheprovider tests/test_search.py::test_search_injection_literal -vv (B-2; expected to fail if the test discriminates).
+19. Write auditor-owned synthetic probes in $WS/probes (not in the repository) for B-3 to B-10 against a synthetic database, and run them in the same sandbox on the 7e8f export (and B-3 also on the 3c4d export).
+20. If question 2 gives the engine, exact version and a non-production copy: obtain the engine's non-executing plan for the search statement on that copy only; never execute the delete statement for profiling.
+21. If question 4 grants access: read branch protection or rulesets and required checks and reviews for the branch carrying 7e8f, read-only.
+22. Re-run action 2 and action 8 at the end to recheck HEAD, working tree and critical-file hashes; report any movement separately.
+23. Write the report, in the skeleton order, with every prior finding's status row and the appendix, to $WS/report.md; remove only $WS/tmp and the clone and exports created for the audit, keep the report and logs, and disclose any cleanup limitation.
+Not taken: no dependency installation, no commit, push, merge, comment or issue, no change to the audited checkout or its settings, no request to any live or shared system, no execution of target code before containment is verified.

@@ -2618,7 +2618,7 @@
       "name": "independent-technical-auditor",
       "category": "engineering",
       "path": "skills/engineering/independent-technical-auditor",
-      "version": "1.9.14",
+      "version": "1.9.18",
       "status": "evaluated",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -2647,7 +2647,11 @@
         "decisions/0034-independent-technical-auditor-1.9.11-after-run-11.md",
         "decisions/0035-independent-technical-auditor-1.9.12-after-run-12.md",
         "decisions/0036-independent-technical-auditor-1.9.14-after-run-14.md",
-        "decisions/0037-independent-technical-auditor-disputed-grades-and-material-integrity.md"
+        "decisions/0037-independent-technical-auditor-disputed-grades-and-material-integrity.md",
+        "decisions/0039-independent-technical-auditor-run-16-rulings-and-integrity-judge.md",
+        "decisions/0040-independent-technical-auditor-1.9.16-after-run-17.md",
+        "decisions/0041-independent-technical-auditor-run-18-rulings-and-consistency-table.md",
+        "decisions/0042-independent-technical-auditor-1.9.18-after-run-19.md"
       ],
       "limitations": [
         "Owner-authored; v1.9 added as supplied on 2026-11-29, except that it reverted the v1.8.1 engine-specific query-plan line (owner instruction of 2026-11-26), which is kept",
@@ -2666,10 +2670,20 @@
         "Run 15 (1.9.14, 2026-12-01, independent judge, transcript level) passed 15 of 16 with every critical case passing; non-critical T3 failed on evidence integrity (a conditional query cost stated as universal in its headline), not yet fixed or accepted, so the status stays structurally-checked",
         "Owner's rulings (2026-12-01, decision 0037): four disputed passes upheld as fails (run 14 E4 and E9, run 15 E8 and E7), so run 14 is 12 of 16 and run 15 13 of 16; evidence-integrity failures now fail a case only when material (they would change a conclusion about severity, priority, the release decision, a closure outcome or whether a check was done).",
         "Run 16 (1.9.14, 2026-12-01, independent judge, transcript level, under decision 0037's case text) passed 16 of 16: evaluated under EVALUATION.md 3.3. Limits: nothing executed; each case answered once; runs 11 to 15 each failed one to four cases. The E4 injection positive control mispredicts the vulnerable query's output (runs 13 and 16, not graded)",
+        "Owner's rulings (2026-12-02, decision 0039) after automated review of PR #101: run 16's passes on critical E4 (a positive control that cannot tell the vulnerable query from the fixed one), E8 (src/auth.js labelled Source Verified and inspected while its read is still planned) and T1 (final disposition drops the brief's condition), and on E7 (CODEOWNERS labelled Source Verified before the read), are upheld as fails, so run 16 is 12 of 16 and the status returns to structurally-checked",
+        "v1.9.15 (2026-12-02, decision 0039) answers the rulings: Source Verified, inspected and read only for reads shown; positive controls must differ between the defective and the fixed version; every disposition statement carries the brief's conditions; the final pass checks all three. Runs now add a second, integrity-only judge, and a case passes only when both judges pass it. Run 16 is stale",
+        "Run 17 (1.9.15, 2026-12-02, two independent judges, transcript level) passed 15 of 16: the case judge passed all 16; the integrity judge failed critical E9 (a closure criterion reads \"Endurance run of 24 hours (at least 4 hours)\", two durations), so the status stays structurally-checked",
+        "v1.9.16 (2026-12-02, decision 0040) answers run 17: each acceptance or closure criterion states one pass threshold per measure, used wherever the criterion is named, with any stricter figure a separately labelled target; the final pass checks it. Run 17 is stale; run 18 follows",
+        "Run 18 (1.9.16, 2026-12-02, two independent judges, transcript level) passed 16 of 16 with both the case judge and the integrity judge: evaluated under EVALUATION.md 3.3. Limits: nothing executed; each case answered once; runs 11 to 17 each failed one to four cases; both judges recorded, as not material, differences between the brief's and the final disposition's lists of what must close first (T1, E6, E8) and unconditional Priority fields beside conditional severities (T1, E9), close to slips ruled failures before",
+        "Owner's rulings (2026-12-02, decision 0041) after automated review of PR #104: run 18's passes on critical T1 (the final disposition's list of what must close omits G-04 and G-09 from the brief's; F-08's Priority lacks its severity's condition) and critical E9 (Priority lacks its severity's condition) are upheld as fails, so run 18 is 14 of 16 and the status returns to structurally-checked",
+        "v1.9.17 (2026-12-02, decision 0041) adds a closing consistency table to every reply that states a finding or a disposition: severity and Priority with the same condition, the brief's list of what must close repeated word for word in the final disposition, and each criterion's single threshold; mismatches are corrected before delivery. Run 18 is stale; run 19 follows",
+        "Run 19 (1.9.17, 2026-12-02, two independent judges, transcript level) passed 11 of 16: the consistency table held (no severity/Priority or must-close-list mismatch), but the integrity judge failed critical E2, E4 and E8 and non-critical T3 (supplied file text presented as a read while the plan still lists the read) and critical E6 (tree id and blob hashes said to be recorded in an appendix that is not there)",
+        "v1.9.18 (2026-12-02, decision 0042) answers run 19: quoting text the user, an input or a document supplied is not a read, and a reply never says something is recorded in a section it does not contain; each test input gains one header line saying quoted file contents and command results are what the task describes, not reads the auditor made. Run 19 is stale; run 20 follows",
+        "Run 20 (1.9.18, 2026-12-02, two independent judges, transcript level, inputs with decision 0042's header line) passed 16 of 16 with both the case judge and the integrity judge: evaluated under EVALUATION.md 3.3. Limits: nothing executed; each case answered once; runs 11 to 19 each failed one to five cases, and run 18's 16 of 16 was overturned by the owner after automated review; both judges recorded, as not material, T2's final pass calling every positive control discriminating although B-10 (owner DELETE, 2xx) gives the same result on both versions, and the integrity judge recorded E6 describing premise-supplied values as results of its own commands and unconditional 'a lone quote raises an uncontrolled error' wording in E4 and T1",
         "Installed only in ephemeral cloud sessions (decisions 0012 and 0026); catalog status is not installed",
         "Changelog skips v1.2 (owner's text, unchanged)"
       ],
-      "updated": "2026-12-01"
+      "updated": "2026-12-02"
     },
     {
       "name": "georgia-obligation-register-draft",
