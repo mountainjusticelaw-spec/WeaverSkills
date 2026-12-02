@@ -109,6 +109,26 @@ class ValidatorTests(unittest.TestCase):
         self.write_catalog([entry(dependencies={"required": ["Python 3.10+", "anthropic", "mcp>=1,<2"]})])
         self.assertEqual(self.errors(), [])
 
+    def test_catalog_pin_with_extras_is_compared(self):
+        # Detects drift hidden by extras: "requests[socks]" must still be compared.
+        self.write_requirements("requests[socks]>=2.32,<3\n")
+        self.write_catalog([entry(dependencies={"required": ["requests[socks]>=2,<3"]})])
+        self.assert_error("pins requests '<3,>=2' but scripts/requirements.txt pins '<3,>=2.32'")
+
+    def test_dependency_list_written_as_string_fails(self):
+        # Detects a scalar in place of a list, which would otherwise be iterated by character.
+        self.write_requirements("pypdf>=7.2.0,<8\n")
+        self.write_catalog([entry(dependencies={"required": "pypdf>=6,<7"})])
+        self.assert_error("dependencies.required must be a list of strings")
+
+    def test_name_pinned_under_two_markers_matches_either(self):
+        # Asserts a marker-split pin is not overwritten: either line's specifier matches, a third fails.
+        self.write_requirements("foo<2; python_version<'3.10'\nfoo>=2; python_version>='3.10'\n")
+        self.write_catalog([entry(dependencies={"required": ["foo<2 (old Python)", "foo>=2"]})])
+        self.assertEqual(self.errors(), [])
+        self.write_catalog([entry(dependencies={"required": ["foo>=3"]})])
+        self.assert_error("pins foo '>=3'")
+
     def test_catalog_entry_without_folder_fails(self):
         self.write_catalog([entry(), entry(name="ghost-skill", path="skills/general/ghost-skill")])
         self.assert_error("ghost-skill/SKILL.md not found")

@@ -91,10 +91,11 @@ DECISION_HEADING_NUMBER = re.compile(r"^#\s+(\d{4})\b")
 SEMVER = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-# A dependency written as a Python requirement: distribution name, then a version specifier
-# ("pypdf>=7.2.0,<8"). Text after the specifier (a space, "(", ";" or "#") is a note, not part of it.
+# A dependency written as a Python requirement: distribution name, optional extras
+# ("requests[socks]"), then a version specifier ("pypdf>=7.2.0,<8"). Extras are not compared.
+# Text after the specifier (a space, "(", ";" or "#") is a note or marker, not part of it.
 PINNED_REQUIREMENT = re.compile(
-    r"^\s*([A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)\s*"
+    r"^\s*([A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?)\s*(?:\[[^\]]*\]\s*)?"
     r"((?:===|~=|==|!=|<=|>=|<|>)\s*[^\s,;#()]+(?:\s*,\s*(?:===|~=|==|!=|<=|>=|<|>)\s*[^\s,;#()]+)*)")
 REQUIREMENTS_FILES = ("scripts/requirements.txt", "requirements.txt")
 MAX_DESCRIPTION = 1024
@@ -711,8 +712,22 @@ def normalize_requirement(text: str) -> tuple[str, str] | None:
 def check_dependency_pins(skill_dir: Path, entry: dict, label: str, errors: list[str]) -> None:
     """A pinned dependency in the catalog entry must match the package's requirements file.
     Covers only Python requirement pins; unpinned names, system tools and prose entries are
-    not compared, and a pinned name absent from every requirements file is not reported."""
-    pinned: dict[str, tuple[str, str]] = {}
+    not compared, and a pinned name absent from every requirements file is not reported.
+    A name pinned on several lines (for example under different environment markers) matches
+    when the catalog's specifier equals any one of them; markers themselves are not compared.
+    dependencies.required and dependencies.optional must be lists, so a string written in their
+    place is reported instead of being read character by character."""
+    dependencies = entry.get("dependencies")
+    if dependencies is None:
+        return
+    if not isinstance(dependencies, dict):
+        errors.append(f"{label}: dependencies must be an object")
+        return
+    for kind in ("required", "optional"):
+        value = dependencies.get(kind)
+        if value is not None and not isinstance(value, list):
+            errors.append(f"{label}: dependencies.{kind} must be a list of strings")
+    pinned: dict[str, list[tuple[str, str]]] = {}
     for rel in REQUIREMENTS_FILES:
         path = skill_dir / rel
         if not path.is_file():
@@ -720,19 +735,18 @@ def check_dependency_pins(skill_dir: Path, entry: dict, label: str, errors: list
         for line in path.read_text(encoding="utf-8").splitlines():
             parsed = normalize_requirement(line.split("#", 1)[0])
             if parsed:
-                pinned[parsed[0]] = (parsed[1], rel)
-    dependencies = entry.get("dependencies")
-    if not pinned or not isinstance(dependencies, dict):
-        return
+                pinned.setdefault(parsed[0], []).append((parsed[1], rel))
     for kind in ("required", "optional"):
-        for item in dependencies.get(kind) or []:
+        value = dependencies.get(kind)
+        for item in value if isinstance(value, list) else []:
             parsed = normalize_requirement(item) if isinstance(item, str) else None
             if not parsed or parsed[0] not in pinned:
                 continue
-            spec, rel = pinned[parsed[0]]
-            if parsed[1] != spec:
+            specs = pinned[parsed[0]]
+            if all(parsed[1] != spec for spec, _ in specs):
+                found = "; ".join(f"{rel} pins '{spec}'" for spec, rel in specs)
                 errors.append(f"{label}: dependencies.{kind} pins {parsed[0]} '{parsed[1]}' but "
-                              f"{rel} pins '{spec}'; make them the same")
+                              f"{found}; make them the same")
 
 
 def check_package_contents(skill_dir: Path, label: str, errors: list[str]) -> None:
