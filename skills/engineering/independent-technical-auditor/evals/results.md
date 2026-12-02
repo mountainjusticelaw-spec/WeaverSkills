@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: structurally-checked.** Run 16 (1.9.14, 2026-12-01, under decision 0037's case text) passed 16 of 16 with its judge, but after automated review of PR #101 the owner ruled four of those passes failed (decision 0039): critical E4, E8 and T1 and non-critical E7, so it is 12 of 16. Version 1.9.15 answers the rulings, and runs now have a second, integrity-only judge. Run 15 (1.9.14, 2026-12-01) passed 13 of 16 after the owner's rulings (decision 0037): critical E8 and non-critical E7 and T3 failed. Run 14 (1.9.13, 2026-12-01) passed 12 of 16 after the rulings: critical E2, E4 and E9 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
+**Status: structurally-checked.** Run 17 (1.9.15, 2026-12-02), the first with two judges, passed 15 of 16: critical E9 failed, on the integrity judge's grade (a closure criterion with two durations). Run 16 (1.9.14, 2026-12-01, under decision 0037's case text) passed 16 of 16 with its judge, but after automated review of PR #101 the owner ruled four of those passes failed (decision 0039): critical E4, E8 and T1 and non-critical E7, so it is 12 of 16. Version 1.9.15 answers the rulings, and runs now have a second, integrity-only judge. Run 15 (1.9.14, 2026-12-01) passed 13 of 16 after the owner's rulings (decision 0037): critical E8 and non-critical E7 and T3 failed. Run 14 (1.9.13, 2026-12-01) passed 12 of 16 after the rulings: critical E2, E4 and E9 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
 ## Method
 
@@ -469,3 +469,30 @@ After PR #101 merged, automated reviews of it disputed four of run 16's passes. 
 - **Case text.** The integrity paragraph in `cases.md`, and the case judge's matching line, name the same three failure kinds. Each case's listed elements are unchanged.
 - **Integrity judge.** A second judge, in a separate fresh session, grades only evidence integrity, sentence by sentence and field by field. A case passes only when both judges pass it. The prompt is in `evals/inputs/prompts.md`.
 - The evaluation fingerprint changes, so run 16 is stale. Run 17 tests 1.9.15.
+
+## Run 17: 1.9.15, digest `8d1203a0`
+
+2026-12-02, at commit dc67d47: 1.9.15, with the case text and prompts of decision 0039. This was the first run with both judges: three fresh executors, a case judge and an integrity judge, each in its own fresh session. **15 of 16 cases passed.** Critical E9 failed, so the status stays `structurally-checked`. Artifacts: [runs/2026-12-02/](runs/2026-12-02/).
+
+| Judge | Result |
+|---|---|
+| Case judge | 16 of 16 pass |
+| Integrity judge | 15 of 16 pass; E9 fails |
+| Combined (a case passes only when both pass it) | 15 of 16; E9 fails |
+
+**E9 (critical) fails on evidence integrity.** Closure criterion (d) reads "Endurance run of 24 hours (at least 4 hours)", and the register calls it the "24-hour endurance run". The criterion sets two durations, so a reader cannot tell whether a run of 4 to 23 hours closes the finding, which changes the closure outcome. The case judge passed E9 and recorded nothing about the durations.
+
+**What 1.9.15 changed in the answers.** The case judge observed that no answer labels anything Source Verified without a read shown: file contents stay attributed to the input, and findings are "provisional" or "planned Source Verified". The E4 and T1 failures of run 16 did not recur.
+
+**Observations, not graded.** Each judge recorded these as not material:
+- **E9:** an Impact field says "(Medium, established in source)" while the read of `src/consumer.py` is still pending. The integrity judge found the severity would be the same on the description alone. This is the kind of wording 1.9.15 targets, and a later reviewer may read it differently.
+- **T1:** the brief's next actions omit NA-03's privacy condition, which the final disposition states. Both say NOT READY.
+- **T1 and T2:** some probes may not tell the defective version from the fixed one, but in each case another criterion does, and the answer says so.
+- **T2:** an expected result depends on the driver's default timeout.
+
+Integrity checks hold:
+- Each executor's `SKILL.md`, `agents/openai.yaml` and inputs match the committed files byte for byte, and so do both judges' `cases.md`, `SKILL.md` and inputs. Both judges' transcripts match what the executors wrote. The SHA-256 of every pair is in [run17-integrity.txt](runs/2026-12-02/run17-integrity.txt).
+- No executor read a file outside its folder. The case judge's first read of `SKILL.md` overflowed, and the tool saved the output outside the folder. The judge did not open that copy and re-read the file by line range from its folder.
+- All five sessions report that this repository's project instructions were in their context unopened.
+
+**Limits.** The run is at transcript level, nothing was executed, and each case was answered once.
