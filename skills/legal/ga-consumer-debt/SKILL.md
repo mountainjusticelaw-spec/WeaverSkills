@@ -229,15 +229,22 @@ A collection agency or buyer sues on a medical bill.
 
 The consumer was sued, often never properly served, and is in
 default, or a default judgment was entered — frequently discovered
-only when a garnishment lands. First establish which: § 9-11-55
-works only **before final judgment**; once a default judgment is
-entered, relief runs through § 9-11-60 instead.
+only when a garnishment lands. First establish whether a **final
+judgment** has been entered: § 9-11-55 works only before final
+judgment, and after it relief runs through § 9-11-60. A default
+judgment for a sum certain is normally final. A default that leaves
+damages still to be proved is not final until damages are decided:
+§ 9-11-55(a) requires evidence of damages when the action is ex
+delicto or involves unliquidated damages, and says an action on open
+account is not one for unliquidated damages. Read the docket and the
+order to see which you have.
 
 > **WeaverSkills note (2026-12-03).** Upstream applied § 9-11-55 to
-> a default judgment already entered. Section 9-11-55(b) opens a
-> default "at any time before final judgment" (text in
+> a default judgment already entered without asking whether it was
+> final. Section 9-11-55(b) opens a default "at any time before final
+> judgment" (text in
 > `../ga-law-references/references/ga-statutes-debt/title-9-ch-11-civil-practice-act.md`).
-> After judgment, the route is a motion to set aside under
+> After final judgment, the route is a motion to set aside under
 > § 9-11-60(d), with the timing in § 9-11-60(f); `ga-post-judgment`
 > summarizes the grounds (lack of jurisdiction, fraud, accident or
 > mistake, a nonamendable defect on the face of the record). The text
@@ -259,7 +266,7 @@ entered, relief runs through § 9-11-60 instead.
 - **Meritorious defense** — the chain-of-title, SOL, and
   foundation defenses below supply the meritorious-defense
   showing.
-- **Judgment already entered** — § 9-11-60(d) set-aside (for
+- **Final judgment already entered** — § 9-11-60(d) set-aside (for
   example, lack of personal jurisdiction where service was never
   valid). Coordinate with
   `ga-post-judgment` for the set-aside motion and any garnishment
