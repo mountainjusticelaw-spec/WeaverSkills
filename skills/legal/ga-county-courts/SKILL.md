@@ -97,9 +97,11 @@ Magistrate Courts can differ, and some courts accept more than one):
 > **WeaverSkills note (checked 2026-12-03).** Upstream described
 > PeachCourt as "the eFileGA front end on a Tyler Odyssey backbone."
 > The statewide chart at georgiacourts.gov lists Odyssey eFileGA,
-> PeachCourt and GreenFiling/InfoTrack as separate columns, so treat
-> them as separate systems with separate accounts. The chart does not
-> name each platform's operator; do not state one without a source.
+> PeachCourt and GreenFiling/InfoTrack as separate filing vendors.
+> Whether one vendor's sign-in works on another is not settled by the
+> chart; check the court's and the vendor's current sign-in
+> instructions before registering. The chart does not name each
+> platform's operator; do not state one without a source.
 > (`ga-file-packet` and `ga-fulton` still carry the upstream
 > "backbone" wording; B-160 tracks it.)
 

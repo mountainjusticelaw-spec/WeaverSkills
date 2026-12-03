@@ -217,9 +217,12 @@ It also requires, as part of the domestic case:
 
 ### 2. Co-Parenting Seminar Standing Order (program authorized by USCR 24.8)
 
-- The parties must **complete the co-parenting / divorcing-parents
-  seminar within 30 days of the final judgment**.
-- There is a **$50 fee**, which is **waivable**.
+- Upstream says the parties must **complete the co-parenting /
+  divorcing-parents seminar within 30 days of the final judgment**
+  (unverified; see the note above and B-158).
+- Upstream says there is a **$50 fee**, which is **waivable**
+  (unverified; USCR 24.8(D) allows a fee with a waiver procedure for
+  indigent parties but sets no amount).
 
 There is **no business court in Cobb** — Cobb operates accountability
 courts (e.g., drug/mental-health courts) but does not participate in a

@@ -60,7 +60,7 @@ Last updated: 2026-12-03. The tables below describe the current state; dated cha
 
 ### 2026-12-03
 
-- Daily skill review, eleventh run ([reviews/daily/2026-12-03.md](reviews/daily/2026-12-03.md), branch `research/daily-skill-review-2026-12-03`, stacked on the open 2026-12-02 branch): three imported Georgia civil skills repaired to 0.3.0, all still `structurally-checked` with no eval cases (B-078). `ga-cobb`: e-filing text made consistent with its own note and the clerk's page; Cobb standing-order deadlines no longer attributed to USCR 24.2. `ga-consumer-debt`: a default judgment already entered now routes to § 9-11-60 rather than § 9-11-55; FBPA Attorney General service and tender rules added; the vacated 2025 medical-debt rule no longer cited. `ga-county-courts`: PeachCourt no longer described as an eFileGA front end. New B-158 to B-160.
+- Daily skill review, eleventh run ([reviews/daily/2026-12-03.md](reviews/daily/2026-12-03.md), branch `research/daily-skill-review-2026-12-03`, stacked on the open 2026-12-02 branch): three imported Georgia civil skills repaired to 0.3.0, all still `structurally-checked` with no eval cases (B-078). `ga-cobb`: e-filing text made consistent with its own note and the clerk's page; Cobb standing-order deadlines no longer attributed to USCR 24.2. `ga-consumer-debt`: a final default judgment now routes to § 9-11-60 rather than § 9-11-55 (a default with unliquidated damages still to be proved is not yet final); FBPA Attorney General service and tender rules added; the vacated 2025 medical-debt rule no longer cited. `ga-county-courts`: PeachCourt no longer described as an eFileGA front end. New B-158 to B-160.
 
 ### 2026-12-02
 

@@ -75,6 +75,6 @@ Order for the daily skill review (scheduled task). Created 2026-11-19; rebuilt 2
 | 67 | test-driven-development | engineering | 0.3.0 | evaluated | 2026-11-04 | 2026-12-02 | [2026-12-02](2026-12-02.md) |
 | 68 | two-axis-code-review | engineering | 0.1.0 | evaluated | 2026-11-04 | 2026-12-02 | [2026-12-02](2026-12-02.md) |
 | 69 | security-and-hardening | security | 0.3.0 | structurally-checked | 2026-12-02 | 2026-12-02 | [2026-12-02](2026-12-02.md) |
-| 70 | ga-cobb | legal | 0.2.0 | structurally-checked | 2026-11-17 | 2026-12-03 | [2026-12-03](2026-12-03.md) |
-| 71 | ga-consumer-debt | legal | 0.2.0 | structurally-checked | 2026-11-17 | 2026-12-03 | [2026-12-03](2026-12-03.md) |
-| 72 | ga-county-courts | legal | 0.2.0 | structurally-checked | 2026-11-17 | 2026-12-03 | [2026-12-03](2026-12-03.md) |
+| 70 | ga-cobb | legal | 0.3.0 | structurally-checked | 2026-12-03 | 2026-12-03 | [2026-12-03](2026-12-03.md) |
+| 71 | ga-consumer-debt | legal | 0.3.0 | structurally-checked | 2026-12-03 | 2026-12-03 | [2026-12-03](2026-12-03.md) |
+| 72 | ga-county-courts | legal | 0.3.0 | structurally-checked | 2026-12-03 | 2026-12-03 | [2026-12-03](2026-12-03.md) |

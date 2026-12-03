@@ -216,10 +216,15 @@ A collection agency or buyer sues on a medical bill.
 - **Credit reporting** — FCRA furnisher accuracy obligations apply.
   Do not cite the CFPB's January 2025 Regulation V medical-debt rule:
   *Cornerstone Credit Union League v. CFPB*, No. 4:25-cv-00016
-  (E.D. Tex. July 11, 2025), vacated it. Any current limit on
-  reporting medical debt comes from the nationwide bureaus' own
-  policies; reporters say the same ruling treats the FCRA as
-  preempting state limits, so check before relying on a state-law
+  (E.D. Tex. July 11, 2025), vacated it. That removes only the
+  rule's blanket exclusion. The FCRA's own limits still apply,
+  including 15 U.S.C. § 1681c(a)(6) (medical-provider information)
+  and (a)(7)–(8) (veterans' medical debt), along with the general
+  seven-year limit on collection accounts in § 1681c(a)(4); read the
+  current text before relying on one. The nationwide bureaus also
+  have their own medical-debt policies. Reporters say the same ruling
+  treats the FCRA as preempting state limits, so check before relying
+  on a state-law
   limit.
 - **Foundation** — the same business-records and chain-of-title
   problems apply; medical providers' records used by a buyer are
