@@ -91,7 +91,7 @@
       "dependencies": {
         "required": [
           "Python 3.10+",
-          "pypdf>=6,<7 (isolated environment; scripts/requirements.txt)",
+          "pypdf>=7.2.0,<8 (isolated environment; scripts/requirements.txt; raised from >=6,<7 by dependabot PR #95)",
           "shell to run scripts"
         ],
         "optional": [
@@ -121,7 +121,8 @@
         "Process limits, not a sandbox (POSIX group kill; Windows descendant cleanup unverified); reviewer entries unauthenticated",
         "Reviews bind to the exact extraction and location, so reviews recorded under 0.2.0 or for an earlier extraction must be re-recorded",
         "Script regressions and one builder-run baseline only; no behavioral evaluation",
-        "0.3.1 extraction ids differ from 0.3.0 because the extractor version is part of the id"
+        "0.3.1 extraction ids differ from 0.3.0 because the extractor version is part of the id",
+        "The pypdf version is part of the extraction id (tools in _extraction_identity), so extractions made under pypdf 6 and pypdf 7 get different ids and reviews bound to a pypdf 6 extraction must be re-recorded"
       ],
       "updated": "2026-11-02"
     },

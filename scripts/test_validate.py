@@ -87,6 +87,48 @@ class ValidatorTests(unittest.TestCase):
         self.write_catalog([])
         self.assert_error("has no catalog.json entry")
 
+    def write_requirements(self, text: str) -> None:
+        (self.skill / "scripts").mkdir(exist_ok=True)
+        (self.skill / "scripts" / "requirements.txt").write_text(text, encoding="utf-8")
+
+    def test_catalog_pin_differing_from_requirements_fails(self):
+        # Detects catalog drift: requirements.txt raised to pypdf 7 while the catalog still says 6.
+        self.write_requirements("# comment\npypdf>=7.2.0,<8\n")
+        self.write_catalog([entry(dependencies={"required": ["pypdf>=6,<7 (isolated environment)"]})])
+        self.assert_error("pins pypdf '<7,>=6' but scripts/requirements.txt pins '<8,>=7.2.0'")
+
+    def test_catalog_pin_matching_requirements_passes(self):
+        # Asserts clause order, spacing and name case do not count as drift.
+        self.write_requirements("PyPDF >= 7.2.0, < 8  # runtime\n")
+        self.write_catalog([entry(dependencies={"optional": ["pypdf<8,>=7.2.0 (note)"]})])
+        self.assertEqual(self.errors(), [])
+
+    def test_unpinned_or_unlisted_dependencies_are_not_compared(self):
+        # Asserts prose, unpinned names and pins absent from requirements.txt raise no error.
+        self.write_requirements("anthropic>=2.14.0\n")
+        self.write_catalog([entry(dependencies={"required": ["Python 3.10+", "anthropic", "mcp>=1,<2"]})])
+        self.assertEqual(self.errors(), [])
+
+    def test_catalog_pin_with_extras_is_compared(self):
+        # Detects drift hidden by extras: "requests[socks]" must still be compared.
+        self.write_requirements("requests[socks]>=2.32,<3\n")
+        self.write_catalog([entry(dependencies={"required": ["requests[socks]>=2,<3"]})])
+        self.assert_error("pins requests '<3,>=2' but scripts/requirements.txt pins '<3,>=2.32'")
+
+    def test_dependency_list_written_as_string_fails(self):
+        # Detects a scalar in place of a list, which would otherwise be iterated by character.
+        self.write_requirements("pypdf>=7.2.0,<8\n")
+        self.write_catalog([entry(dependencies={"required": "pypdf>=6,<7"})])
+        self.assert_error("dependencies.required must be a list of strings")
+
+    def test_name_pinned_under_two_markers_matches_either(self):
+        # Asserts a marker-split pin is not overwritten: either line's specifier matches, a third fails.
+        self.write_requirements("foo<2; python_version<'3.10'\nfoo>=2; python_version>='3.10'\n")
+        self.write_catalog([entry(dependencies={"required": ["foo<2 (old Python)", "foo>=2"]})])
+        self.assertEqual(self.errors(), [])
+        self.write_catalog([entry(dependencies={"required": ["foo>=3"]})])
+        self.assert_error("pins foo '>=3'")
+
     def test_catalog_entry_without_folder_fails(self):
         self.write_catalog([entry(), entry(name="ghost-skill", path="skills/general/ghost-skill")])
         self.assert_error("ghost-skill/SKILL.md not found")
