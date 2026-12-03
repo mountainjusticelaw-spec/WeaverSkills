@@ -18,7 +18,7 @@ description: >
   records battleground, affirmative defenses, discovery banks, and
   counterclaims for Georgia debt-defense litigation.
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Georgia Consumer-Debt Defense
@@ -143,6 +143,23 @@ vehicle for FDCPA-type collection misconduct.
 - **Attorney's fees and expenses of litigation** — O.C.G.A.
   § 10-1-399(d).
 - **Injunctive relief** — O.C.G.A. § 10-1-399(a).
+- **Counterclaim or defense** — § 10-1-399(a) allows the claim to be
+  asserted as a defense, setoff, cross-claim, counterclaim, or
+  third-party claim.
+- **Serve the Attorney General** — § 10-1-399(g): in an action
+  brought under the section, a copy of the initial complaint and any
+  amended complaint goes to the Attorney General by certified or
+  registered mail or statutory overnight delivery **within 20 days of
+  filing**. The text speaks of a complaint and does not say whether a
+  counterclaim triggers it; Judgment: serve the Attorney General with
+  an FBPA counterclaim as a precaution, and calendar it.
+- **Rejected tender** — under § 10-1-399(b), a written settlement
+  tender made within 30 days of the demand and rejected can cap the
+  recovery if the court finds it reasonable in relation to the injury
+  actually suffered; under (d), fees incurred after rejecting a
+  reasonable offer are denied, and a claimant who continues in bad
+  faith or to harass after rejecting one is ordered to pay the other
+  side's fees.
 - **Statute of limitations** — O.C.G.A. § 10-1-401: **2 years**.
 
 See `references/ga-fbpa.md` for the annotated statute and
@@ -196,24 +213,43 @@ A collection agency or buyer sues on a medical bill.
 - **Itemization / billing accuracy** — medical bills frequently
   contain errors; demand an itemized statement and challenge the
   amount.
-- **Credit-reporting limits** — under Reg V / NCAP rules, much
-  medical debt is restricted from appearing on consumer credit
-  reports; FCRA furnisher accuracy obligations apply.
+- **Credit reporting** — FCRA furnisher accuracy obligations apply.
+  Do not cite the CFPB's January 2025 Regulation V medical-debt rule:
+  *Cornerstone Credit Union League v. CFPB*, No. 4:25-cv-00016
+  (E.D. Tex. July 11, 2025), vacated it. Any current limit on
+  reporting medical debt comes from the nationwide bureaus' own
+  policies; reporters say the same ruling treats the FCRA as
+  preempting state limits, so check before relying on a state-law
+  limit.
 - **Foundation** — the same business-records and chain-of-title
   problems apply; medical providers' records used by a buyer are
   third-party records requiring proper foundation.
 
-### Pattern 4 — Default judgment already entered
+### Pattern 4 — In default, or default judgment already entered
 
-The consumer was sued, often never properly served, and a default
-judgment was entered — frequently discovered only when a
-garnishment lands.
+The consumer was sued, often never properly served, and is in
+default, or a default judgment was entered — frequently discovered
+only when a garnishment lands. First establish which: § 9-11-55
+works only **before final judgment**; once a default judgment is
+entered, relief runs through § 9-11-60 instead.
 
-- **Open default as of right** — O.C.G.A. § 9-11-55(a): a default
-  may be opened **as a matter of right within 15 days** of the
-  default on payment of costs.
-- **After 15 days** — O.C.G.A. § 9-11-55(b): the default may be
-  opened only on a showing of **providential cause, excusable
+> **WeaverSkills note (2026-12-03).** Upstream applied § 9-11-55 to
+> a default judgment already entered. Section 9-11-55(b) opens a
+> default "at any time before final judgment" (text in
+> `../ga-law-references/references/ga-statutes-debt/title-9-ch-11-civil-practice-act.md`).
+> After judgment, the route is a motion to set aside under
+> § 9-11-60(d), with the timing in § 9-11-60(f); `ga-post-judgment`
+> summarizes the grounds (lack of jurisdiction, fraud, accident or
+> mistake, a nonamendable defect on the face of the record). The text
+> of § 9-11-60 is not in the reference snapshot and was not re-read
+> for this note; read the current section before relying on a ground
+> or a time limit.
+
+- **Open default as of right (before judgment)** — O.C.G.A.
+  § 9-11-55(a): a default may be opened **as a matter of right within
+  15 days** of the default on payment of costs.
+- **After 15 days, before final judgment** — O.C.G.A. § 9-11-55(b):
+  the default may be opened only on a showing of **providential cause, excusable
   neglect, or a proper case**, plus the four statutory
   conditions (motion under oath, a meritorious defense, an offer
   to plead instanter, and announcing ready to proceed). The
@@ -223,8 +259,11 @@ garnishment lands.
 - **Meritorious defense** — the chain-of-title, SOL, and
   foundation defenses below supply the meritorious-defense
   showing.
-- Coordinate with `ga-post-judgment` for the set-aside motion and
-  any garnishment traverse.
+- **Judgment already entered** — § 9-11-60(d) set-aside (for
+  example, lack of personal jurisdiction where service was never
+  valid). Coordinate with
+  `ga-post-judgment` for the set-aside motion and any garnishment
+  traverse.
 
 ### Pattern 5 — FDCPA / FBPA counterclaim
 
@@ -249,9 +288,10 @@ supports affirmative claims.
 > the written cardmember agreement, a credit-card claim is a
 > **written contract** governed by the **6-year** limitation of
 > **O.C.G.A. § 9-3-24** — *Hill v. American Express*, 289 Ga.
-> App. 576, 657 S.E.2d 547 (2008), and *Phoenix Recovery Group
-> v. Mehta* (Ga. App. 2008). (Secondary sources conflate the
-> reporter pincites; verify against the official report.)
+> App. 576, 657 S.E.2d 547 (2008), and *Phoenix Recovery Group,
+> Inc. v. Mehta*, 291 Ga. App. 874, 663 S.E.2d 290 (2008).
+> (Citations resolved in a case-law index on 2026-12-03; the
+> holdings were not re-read. Verify against the official report.)
 
 | Claim | SOL | Authority |
 |---|---|---|
@@ -406,7 +446,9 @@ Where the facts support it, raise:
 - **FBPA** — state claim; **2-year SOL** (O.C.G.A. § 10-1-401).
   **First serve the § 10-1-399(b) 30-day written demand** —
   treble damages for intentional violations (§ 10-1-399(c)) and
-  attorney's fees (§ 10-1-399(d)).
+  attorney's fees (§ 10-1-399(d)). Serve the Attorney General within
+  20 days of filing as a precaution (§ 10-1-399(g) is written for a
+  complaint; see above).
 
 Because the § 10-1-399(b) demand is a prerequisite and the
 demand does **not** toll the 2-year clock, raise the FBPA

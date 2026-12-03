@@ -1170,7 +1170,7 @@
       "name": "ga-cobb",
       "category": "legal",
       "path": "skills/legal/ga-cobb",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1202,15 +1202,16 @@
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Cobb standing-order deadlines and fee (15/10-day affidavit, 30-day seminar, $50) and pro se e-filing are upstream-asserted; not found in the sources read on 2026-12-03 (see the notes in SKILL.md)"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-03"
     },
     {
       "name": "ga-consumer-debt",
       "category": "legal",
       "path": "skills/legal/ga-consumer-debt",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1242,15 +1243,16 @@
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Case citations resolved on 2026-12-03 but holdings not re-read; § 9-11-60 and § 10-1-401 (FBPA limitations and tolling) not checked against statute text"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-03"
     },
     {
       "name": "ga-county-courts",
       "category": "legal",
       "path": "skills/legal/ga-county-courts",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1282,9 +1284,10 @@
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "No evals/cases.md; the per-county workflow depends on live georgiacourts.gov and clerk pages that change"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-03"
     },
     {
       "name": "ga-deadlines",

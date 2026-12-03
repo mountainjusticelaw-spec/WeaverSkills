@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-12-02. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
+Last updated: 2026-12-03. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
 
 ## In place
 
@@ -57,6 +57,10 @@ Last updated: 2026-12-02. The tables below describe the current state; dated cha
 **Evaluated skills are recorded (B-003).** Five of the six packages named above are `evaluated` (`security-and-hardening` returned to `structurally-checked` on 2026-12-02 when 0.3.0 failed critical T1 and T2, B-156); they were evaluated on Cursor, model Grok 4.7, judged by an agent that did not build or adapt them. Five packages passed every critical case on their single run. `idea-assessment`'s first run failed critical T1 and T2; a later run the same day passed them, and that later run is the one the status uses. They are not installed. `ga-statute-authority-ledger` 0.1.0 is `evaluated` as of 2026-11-26 (B-093) on the same platform and model; the run does not make any row VERIFIED. The next evaluation queue is B-050 (`evidence-ingest` and `evidence-ingest-legal`) and B-047.
 
 ## Change log (newest first)
+
+### 2026-12-03
+
+- Daily skill review, eleventh run ([reviews/daily/2026-12-03.md](reviews/daily/2026-12-03.md), branch `research/daily-skill-review-2026-12-03`, stacked on the open 2026-12-02 branch): three imported Georgia civil skills repaired to 0.3.0, all still `structurally-checked` with no eval cases (B-078). `ga-cobb`: e-filing text made consistent with its own note and the clerk's page; Cobb standing-order deadlines no longer attributed to USCR 24.2. `ga-consumer-debt`: a default judgment already entered now routes to § 9-11-60 rather than § 9-11-55; FBPA Attorney General service and tender rules added; the vacated 2025 medical-debt rule no longer cited. `ga-county-courts`: PeachCourt no longer described as an eFileGA front end. New B-158 to B-160.
 
 ### 2026-12-02
 
