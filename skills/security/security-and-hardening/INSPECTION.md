@@ -73,3 +73,10 @@ Scripts were not executed during inspection.
 ## Conclusion
 
 Adapt (see CHANGES.md). Content is high quality, current (OWASP 2021 + OWASP LLM 2025, recent package-manager install-script policies flagged as point-in-time) and self-contained once the root checklist sits inside the package. Changes are limited to broken paths, one missing sibling skill, and an approval note on credential rotation and history rewriting. The package-manager matrix carries its own "verify against current docs" warning, which should be honoured at use time.
+
+## Re-inspection 2026-12-02 (re-pin to `e997ac5`)
+
+- Read: `git diff 8bfcc1f9 e997ac5b` over `skills/security-and-hardening/` and `references/security-checklist.md` in full (four files, 281 insertions, 24 deletions, of which 250 lines are upstream's new `references/shared/security-checklist.md`, byte-identical to its root `references/security-checklist.md`; Verified with `diff`). `LICENSE` unchanged (Verified).
+- Content changes: OWASP Top 10 numbering moved to the 2025 edition, checked against https://owasp.org/Top10/2025/ on 2026-12-02 (Verified: A01 Broken Access Control to A10 Mishandling of Exceptional Conditions match the table); session-secret startup check; SSRF example relabelled "PARTIAL"/"INCOMPLETE" with the connection-time gap. No new scripts, dependencies, network calls or instructions to install anything.
+- Found: upstream left "For the 2021 ordering" in `hardening-patterns.md` after renumbering the table; the LLM table carries 2025 numbers although a 2026 edition exists (Verified, genai.owasp.org). Both answered locally (CHANGES.md rows 9 and 10).
+- License compatibility unchanged (MIT). Conclusion unchanged: adapt.

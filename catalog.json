@@ -390,7 +390,8 @@
       ],
       "limitations": [
         "Examples assume TypeScript and npm",
-        "Broad description may trigger on config or documentation edits, which are listed exceptions"
+        "Broad description may trigger on config or documentation edits, which are listed exceptions",
+        "The rationalization row \"Need to explore first\" says to throw exploration away, while When to Use allows a short spike as a stated departure verified another way; read the row as the default (B-157)"
       ],
       "updated": "2026-11-04"
     },
@@ -755,7 +756,8 @@
       "limitations": [
         "Renamed from upstream code-review to avoid colliding with Claude Code's built-in /code-review",
         "Sub-agent separation is not independent verification; the sequential fallback is labelled single-context",
-        "Reviews committed work only (fixed point to HEAD)"
+        "Reviews committed work only (fixed point to HEAD)",
+        "agents/openai.yaml still shows the upstream display name \"Code Review\", so a Codex skill list shows the old name (B-157)"
       ],
       "updated": "2026-11-04"
     },
@@ -876,17 +878,17 @@
       "name": "security-and-hardening",
       "category": "security",
       "path": "skills/security/security-and-hardening",
-      "version": "0.2.0",
-      "status": "evaluated",
+      "version": "0.3.0",
+      "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
         "url": "https://github.com/addyosmani/agent-skills",
-        "revision": "8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e",
+        "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
         "license": "MIT",
         "path": "skills/security-and-hardening",
-        "retrieved": "2026-10-31",
+        "retrieved": "2026-12-02",
         "modified": true
       },
       "dependencies": {
@@ -911,9 +913,11 @@
       "limitations": [
         "Credential rotation and history rewriting need the owner's explicit approval first",
         "Package-manager install-script table is a point-in-time snapshot",
-        "Overlaps security-audit triggers for 'auditing an input handler'"
+        "Overlaps security-audit triggers for 'auditing an input handler'",
+        "OWASP Top 10 numbering is the 2025 edition; LLM numbering is the 2025 edition although a 2026 edition exists (August 2026); categories should be cited with their year",
+        "0.3.0 (re-pin to upstream e997ac5, 2026-12-02): the 2026-11-04 evaluation is stale; the 2026-12-02 run passed 5 of 7 with critical T1 (404 instead of 403 for another owner's row) and T2 (no host allowlist for a customer-chosen callback) failing, so structurally-checked (B-156)"
       ],
-      "updated": "2026-11-04"
+      "updated": "2026-12-02"
     },
     {
       "name": "api-and-interface-design",
@@ -1167,7 +1171,7 @@
       "name": "ga-cobb",
       "category": "legal",
       "path": "skills/legal/ga-cobb",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1199,15 +1203,16 @@
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Cobb standing-order deadlines and fee (15/10-day affidavit, 30-day seminar, $50) and pro se e-filing are upstream-asserted; not found in the sources read on 2026-12-03 (see the notes in SKILL.md)"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-03"
     },
     {
       "name": "ga-consumer-debt",
       "category": "legal",
       "path": "skills/legal/ga-consumer-debt",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1239,15 +1244,16 @@
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Case citations resolved on 2026-12-03 but holdings not re-read; § 9-11-60 and § 10-1-401 (FBPA limitations and tolling) not checked against statute text"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-03"
     },
     {
       "name": "ga-county-courts",
       "category": "legal",
       "path": "skills/legal/ga-county-courts",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1279,9 +1285,10 @@
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "No evals/cases.md; the per-county workflow depends on live georgiacourts.gov and clerk pages that change"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-03"
     },
     {
       "name": "ga-deadlines",
