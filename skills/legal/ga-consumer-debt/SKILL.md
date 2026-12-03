@@ -238,8 +238,8 @@ The consumer was sued, often never properly served, and is in
 default, or a default judgment was entered — frequently discovered
 only when a garnishment lands. First establish whether a **final
 judgment** has been entered: § 9-11-55 works only before final
-judgment; after it, relief runs through a timely motion for new
-trial or appeal, or through § 9-11-60. A default
+judgment; after it, relief runs through whatever review the court
+allows (see the last bullet below) or through § 9-11-60. A default
 judgment for a sum certain is normally final. A default that leaves
 damages still to be proved is not final until damages are decided:
 § 9-11-55(a) requires evidence of damages when the action is ex
@@ -252,8 +252,8 @@ order to see which you have.
 > final. Section 9-11-55(b) opens a default "at any time before final
 > judgment" (text in
 > `../ga-law-references/references/ga-statutes-debt/title-9-ch-11-civil-practice-act.md`).
-> After final judgment, the routes are a timely motion for new trial or
-> appeal (30 days from entry) and a motion to set aside under
+> After final judgment, the routes are the review the court allows
+> (last bullet below) and a motion to set aside under
 > § 9-11-60(d), with the timing in § 9-11-60(f); `ga-post-judgment`
 > summarizes the grounds (lack of jurisdiction, fraud, accident or
 > mistake, a nonamendable defect on the face of the record). The text
@@ -275,15 +275,30 @@ order to see which you have.
 - **Meritorious defense** — the chain-of-title, SOL, and
   foundation defenses below supply the meritorious-defense
   showing.
-- **Final judgment already entered** — first check the date of
-  entry: a motion for new trial (§ 5-5-40) and a notice of appeal
-  (§ 5-6-38) each run **30 days from entry** (`ga-post-judgment`
-  times both), and where damages were proved at a hearing,
-  § 9-11-55(a) preserves either party's right to move for a new
-  trial on those damages. Otherwise, or as well, the route is a
-  § 9-11-60(d) set-aside (for example, lack of personal jurisdiction
-  where service was never valid). Coordinate with `ga-post-judgment`
-  for these motions and any garnishment traverse.
+- **Final judgment already entered** — calendar the review deadline
+  the day the judgment is found; which review exists depends on the
+  court and on whether anything was tried:
+  - **Magistrate court:** no appeal lies from a default judgment;
+    review, including of a denied motion to vacate, is by petition for
+    review to the state or superior court (§ 15-10-41(b)(2)). No
+    skill in this repository states the petition's deadline; find it
+    in the current statute and court rules before relying on a date.
+  - **State or superior court:** a notice of appeal is due 30 days
+    from entry (§ 5-6-38(a)), but a judgment of $10,000 or less, and an
+    order denying a § 9-11-60(d) motion, go by application for
+    discretionary appeal, also within 30 days (§ 5-6-35(a)(6), (a)(8),
+    (d)). A motion for new trial lies only after something was tried:
+    § 5-5-40(a) speaks of a judgment on a verdict or after a bench
+    trial, which for a default means damages proved at a hearing
+    (§ 9-11-55(a)). A timely motion of that kind moves the appeal
+    clock to the order deciding it (§ 5-6-38(a)). Judgment from the
+    statute text, case law not checked: a motion for new trial after
+    a default with no hearing does not lie and does not extend the
+    time to appeal.
+  - **Any court:** a § 9-11-60(d) set-aside (for example, lack of
+    personal jurisdiction where service was never valid), timed by
+    § 9-11-60(f). Coordinate with `ga-post-judgment` and
+    `ga-magistrate` for these motions and any garnishment traverse.
 
 ### Pattern 5 — FDCPA / FBPA counterclaim
 
