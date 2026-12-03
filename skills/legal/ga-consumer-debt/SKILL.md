@@ -156,10 +156,12 @@ vehicle for FDCPA-type collection misconduct.
 - **Rejected tender** — under § 10-1-399(b), a written settlement
   tender made within 30 days of the demand and rejected can cap the
   recovery if the court finds it reasonable in relation to the injury
-  actually suffered; under (d), fees incurred after rejecting a
-  reasonable offer are denied, and a claimant who continues in bad
-  faith or to harass after rejecting one is ordered to pay the other
-  side's fees.
+  actually suffered; under (d), only a reasonable written settlement
+  offer made within 30 days of the mailing or delivery of the written
+  demand counts: fees incurred after rejecting such an offer are
+  denied, and a claimant who continues in bad faith or to harass after
+  rejecting it is ordered to pay the other side's fees. A later offer
+  triggers neither.
 - **Statute of limitations** — O.C.G.A. § 10-1-401: **2 years**.
 
 See `references/ga-fbpa.md` for the annotated statute and
@@ -236,7 +238,8 @@ The consumer was sued, often never properly served, and is in
 default, or a default judgment was entered — frequently discovered
 only when a garnishment lands. First establish whether a **final
 judgment** has been entered: § 9-11-55 works only before final
-judgment, and after it relief runs through § 9-11-60. A default
+judgment; after it, relief runs through a timely motion for new
+trial or appeal, or through § 9-11-60. A default
 judgment for a sum certain is normally final. A default that leaves
 damages still to be proved is not final until damages are decided:
 § 9-11-55(a) requires evidence of damages when the action is ex
@@ -249,7 +252,8 @@ order to see which you have.
 > final. Section 9-11-55(b) opens a default "at any time before final
 > judgment" (text in
 > `../ga-law-references/references/ga-statutes-debt/title-9-ch-11-civil-practice-act.md`).
-> After final judgment, the route is a motion to set aside under
+> After final judgment, the routes are a timely motion for new trial or
+> appeal (30 days from entry) and a motion to set aside under
 > § 9-11-60(d), with the timing in § 9-11-60(f); `ga-post-judgment`
 > summarizes the grounds (lack of jurisdiction, fraud, accident or
 > mistake, a nonamendable defect on the face of the record). The text
@@ -271,11 +275,15 @@ order to see which you have.
 - **Meritorious defense** — the chain-of-title, SOL, and
   foundation defenses below supply the meritorious-defense
   showing.
-- **Final judgment already entered** — § 9-11-60(d) set-aside (for
-  example, lack of personal jurisdiction where service was never
-  valid). Coordinate with
-  `ga-post-judgment` for the set-aside motion and any garnishment
-  traverse.
+- **Final judgment already entered** — first check the date of
+  entry: a motion for new trial (§ 5-5-40) and a notice of appeal
+  (§ 5-6-38) each run **30 days from entry** (`ga-post-judgment`
+  times both), and where damages were proved at a hearing,
+  § 9-11-55(a) preserves either party's right to move for a new
+  trial on those damages. Otherwise, or as well, the route is a
+  § 9-11-60(d) set-aside (for example, lack of personal jurisdiction
+  where service was never valid). Coordinate with `ga-post-judgment`
+  for these motions and any garnishment traverse.
 
 ### Pattern 5 — FDCPA / FBPA counterclaim
 
