@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "repository": "https://github.com/addyosmani/agent-skills",
-  "revision": "8bfcc1f9916f2eea55494d8c1fa7f4bde867dd9e",
+  "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
   "package_path": "skills/security-and-hardening",
-  "retrieved": "2026-10-31",
+  "retrieved": "2026-12-02",
   "license_file": "LICENSE",
   "license_upstream_path": "LICENSE",
   "files": {
@@ -14,32 +14,38 @@
     },
     "SKILL.md": {
       "upstream_path": "skills/security-and-hardening/SKILL.md",
-      "sha256": "358566859a3d791c474eb9fa36939b45875c7480d7d4650eaa092dceae2c1c37",
-      "bytes": 17578
+      "sha256": "61eb8050566ffab5ab0f891c247cacae615f685b83f0d9e02283561761ea692b",
+      "bytes": 17595
     },
     "references/hardening-patterns.md": {
       "upstream_path": "skills/security-and-hardening/references/hardening-patterns.md",
-      "sha256": "18ff8d176eedaaa8ec1fba4cd7adacc8d81105b1b162b404b37c43b563a313c8",
-      "bytes": 13352
+      "sha256": "873ee9a5a7471c09e828923975acb5f2acde3ccabbe53f6d68380e3f8c7508a5",
+      "bytes": 14097
     },
     "references/security-checklist.md": {
       "upstream_path": "references/security-checklist.md",
-      "sha256": "84ed77cbba419c95390618f857eca2fadfeec12f2e5d39af4cc1833b94d82a39",
-      "bytes": 14503
+      "sha256": "594615c28ae13b90c53bf723aa5d43fd96dc2f0e707b3f56727dc91243a2815a",
+      "bytes": 14993
     }
   },
-  "excluded": [],
+  "excluded": [
+    "skills/security-and-hardening/references/shared/security-checklist.md"
+  ],
   "local": {
-    "recorded": "2026-10-31",
+    "recorded": "2026-12-02",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "510186fd21f29e61aabfc61664b2c7d48956e353fa2b7f2f7bc49a77c8d00256"
+        "sha256": "cc4364be9f99ccea0573d66b56ed4ba6b80289c0a491d701d73b8f318128dde7"
       },
       "references/hardening-patterns.md": {
         "status": "modified",
-        "sha256": "3d577c7305fb54c47d110a978dc90bdf8fd8135584fcfed84630275d4ffd2c44"
+        "sha256": "7c30fbe861c44ced231d9e347cca041bc57df6d1502e8f6ddb624483fc49fdbc"
+      },
+      "references/security-checklist.md": {
+        "status": "modified",
+        "sha256": "b423dd320738da6893e65bba6c5f061d93b37b09b5af6f925b85953cc944a067"
       }
     }
   }

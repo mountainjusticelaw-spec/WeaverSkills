@@ -48,3 +48,7 @@ The reviewer read the complete candidate diff, the definition review and this re
 ## Readiness
 
 The catalog remains `structurally-checked`, risk `high`, with no installation claim. Source repairs and repository tests do not establish citation accuracy, deadline accuracy, deployed behavior or readiness for attorney-supervised reliance. No merge, release, installation, paid evaluation, client-data access or external legal action is authorized or performed by this record.
+
+## Subsequent review correction
+
+**Verified — source inspection, 2026-12-01:** PR #99 merged at `75cdf76f7d230efd7a949ea5731f8bbc967648be`, retaining the reviewed tree. Its automated review identified two residual gaps the initial source review missed: the shared crosswalk's missing-authority wording and E20's missing opponent-audit trigger. The ACCEPT disposition above is a historical record of that initial review, not proof of complete dependency closure. See the [follow-up record](2026-12-01-civil-strategist-crosswalk-followup.md) for the corrections and new fingerprints. No behavioral acceptance is inferred from either source review.

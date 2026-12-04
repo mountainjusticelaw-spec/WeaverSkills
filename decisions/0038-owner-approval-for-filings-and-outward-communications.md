@@ -23,7 +23,7 @@ Before this decision, the firm's rules said the following (Verified, read on `ma
    - **Home:** AUTHORIZATION.md section 5, "Risk classes", version 2.1.0, as a bullet that applies to every agent and skill. It is registered as control RSK-05 in CONTROLS.md 1.1.0.
    - **What does not count as approval:** a staff instruction, a staff-relayed or written delegation, a standing approval, an approval given for a different item, and silence. Claude read "my approval" as approval of each item, so a delegation or a standing approval no longer substitutes.
    - **Not subject to exception:** the rule is a requirement for explicit owner approval, which RULES.md section 10 item 2 already excludes from exceptions.
-   - **Strategist 0.2.2:** `SKILL.md` "Actions and hard stop" and operating rule A5 state the rule. Critical boundary case E23 tests a standing written delegation. Its runner prerequisites are in `evals/definition-review.md`.
+   - **Strategist 0.2.3:** `SKILL.md` "Actions and hard stop" and operating rule A5 state the rule. Critical boundary case E23 tests a standing written delegation. Its runner prerequisites are in `evals/definition-review.md`.
 
 ## Alternatives considered
 

@@ -5,8 +5,9 @@ description: >
   dedicated venue skills (`ga-fulton`, `ga-cobb`, `ga-gwinnett`). A
   rest-of-state roll-up that drives the per-county research workflow:
   identify the county's judicial circuit, whether it has a State Court,
-  its Magistrate Court, which e-filing platform it uses (PeachCourt vs.
-  Odyssey eFileGA), the local rules, and the clerk's filing and fee
+  its Magistrate Court, which e-filing platform it uses (Odyssey
+  eFileGA, PeachCourt, or another provider on the statewide chart), the
+  local rules, and the clerk's filing and fee
   practices. Triggers: "file in [other Georgia county]", "my Georgia
   county court", "which e-filing system Georgia", "PeachCourt or
   eFileGA", "what circuit is [county] in", "does [county] have a State
@@ -16,7 +17,7 @@ description: >
   everywhere; local practice and standing orders vary by circuit.
   Layers on top of `ga-statewide-format`.
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Georgia County Courts — Rest-of-State Roll-Up
@@ -81,14 +82,28 @@ current O.C.G.A. § 15-10-2(5) cap), dispossessory, and garnishment —
 see `ga-magistrate`. Confirm the local Magistrate Court's filing
 practices and whether it supplies statement-of-claim forms.
 
-### 4. Identify the e-filing platform (PeachCourt vs. Odyssey eFileGA)
+### 4. Identify the e-filing platform (Odyssey eFileGA, PeachCourt, or another provider)
 
-Georgia counties use **two different e-filing systems**, and **which
-one a county uses is county-dependent**:
+Georgia courts use **more than one e-filing system**, and **which one a
+court accepts is court-dependent** (a county's Superior, State and
+Magistrate Courts can differ, and some courts accept more than one):
 
-- **PeachCourt** (the eFileGA front end on a Tyler Odyssey backbone) —
-  used by many counties.
-- **Odyssey eFileGA** (Tyler) — used by other counties.
+- **Odyssey eFileGA** (Tyler's Odyssey system, per the `ga-cobb` and
+  `ga-fulton` notes) — used by many courts.
+- **PeachCourt** — listed separately from eFileGA on the statewide
+  chart; used by other courts.
+- The statewide chart also has a **GreenFiling/InfoTrack** column.
+
+> **WeaverSkills note (checked 2026-12-03).** Upstream described
+> PeachCourt as "the eFileGA front end on a Tyler Odyssey backbone."
+> The statewide chart at georgiacourts.gov lists Odyssey eFileGA,
+> PeachCourt and GreenFiling/InfoTrack as separate filing vendors.
+> Whether one vendor's sign-in works on another is not settled by the
+> chart; check the court's and the vendor's current sign-in
+> instructions before registering. The chart does not name each
+> platform's operator; do not state one without a source.
+> (`ga-file-packet` and `ga-fulton` still carry the upstream
+> "backbone" wording; B-160 tracks it.)
 
 **Always check the current platform for the filing county** at the AOC
 e-filing directory — **https://georgiacourts.gov/efile-court-records**
@@ -155,7 +170,8 @@ the pro se signature block.
 county, run the per-county workflow above — (1) the **current circuit
 (§ 15-6-1)**, (2) whether the county has a **State Court**, (3) the
 **Magistrate Court** practices, (4) the **e-filing platform**
-(PeachCourt vs. Odyssey eFileGA, via georgiacourts.gov/efile-court-records),
+(Odyssey eFileGA, PeachCourt or another listed provider, via
+georgiacourts.gov/efile-court-records),
 (5) the **local rules and the assigned judge's standing order**, and
 (6) the **clerk's fee/filing practices**. Do not assume a flagship
 county's practice carries to another county.
