@@ -1310,7 +1310,7 @@
       "name": "ga-deadlines",
       "category": "legal",
       "path": "skills/legal/ga-deadlines",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1346,15 +1346,16 @@
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
-        "Year-based periods repaired on this branch (upstream counted fixed days and landed a day early); proclamation-driven state holidays are not computed"
+        "Year-based periods repaired on this branch (upstream counted fixed days and landed a day early); proclamation-driven state holidays are not computed; the caller supplies them with --holiday (0.3.0)",
+        "0.3.0 (2026-12-04): amended-pleading rule restated to the Georgia text and the 45-day defendant discovery rules clarified; holiday statements corrected against the 2026 schedule; not evaluated"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-04"
     },
     {
       "name": "ga-discovery",
       "category": "legal",
       "path": "skills/legal/ga-discovery",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1386,9 +1387,10 @@
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "0.3.0 (2026-12-04): 45-day defendant response rule stated as the statute gives it and non-party requests under § 9-11-34(c) added; not evaluated"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-04"
     },
     {
       "name": "ga-draft-declaration",

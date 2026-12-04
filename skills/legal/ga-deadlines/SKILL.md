@@ -17,7 +17,7 @@ description: >
   weekends and holidays, and maps named civil rules and statutes of
   limitation to days plus authority via the bundled calendar script.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Georgia Case Deadlines
@@ -69,17 +69,30 @@ limits to flag:
 
 `scripts/case-calendar.py --mail-service` applies the +3 days to a
 forward response period (e.g., a discovery response served by mail:
-`--rule rfp-response --mail-service`).
+`--rule rfp-response --mail-service`). With `--rule`, it is applied only
+to periods that run from service of a paper (`interrogatory-response`,
+`rfp-response`, `rfa-response`, `motion-response`,
+`amended-pleading-response`); for any other rule the output says it was
+not applied (WeaverSkills 0.3.0). With `--days` it is applied as asked,
+so pass it only when the period runs from service of a paper.
 
 ## Georgia legal holidays — O.C.G.A. § 1-4-1
 
-Georgia sets **exactly thirteen state-holiday days each year** by
-gubernatorial proclamation. O.C.G.A. § 1-4-1(a) adopts the federal
-public holidays as they existed on **January 1, 2022**, plus the days
-the Governor proclaims; the statute also requires the Governor to
-include one of **January 19 / April 26 / June 3** among the
-proclaimed days (the formerly named anchors, now published unlabeled
-as "State Holiday").
+O.C.G.A. § 1-4-1(a) recognizes the federal public holidays as
+designated on **January 1, 2022**, plus the days the Governor
+proclaims. Each year the Governor publishes the schedule of days state
+offices close (up to 13, per the firm's record of the statute text; 13
+in 2026), at georgia.gov.
+
+> **WeaverSkills note (0.3.0, 2026-12-04).** Upstream said the statute
+> fixes "exactly thirteen" days and requires one of January 19, April 26
+> or June 3 among the proclaimed days. The firm's reading of § 1-4-1 in
+> the General Assembly's 2025 supplement (recorded in
+> `skills/operations/docket-calendar/references/authority.md`) records no
+> such anchor dates, and the 2026 schedule put the spring "State
+> Holiday" on Good Friday, April 3 (georgia.gov "Georgia State Holidays
+> 2026", read 2026-12-04). Do not assume the spring holiday falls in late
+> April.
 
 ### Predictable-rule holidays (auto-computed by the script)
 
@@ -94,31 +107,41 @@ as "State Holiday").
 | Columbus Day | 2nd Monday in October (observed; not renamed) |
 | Veterans Day | November 11 |
 | Thanksgiving Day | 4th Thursday in November |
-| Day after Thanksgiving | Friday after Thanksgiving (published "State Holiday") |
+| Day after Thanksgiving | Friday after Thanksgiving (a holiday only because it is proclaimed each year, published "State Holiday") |
 | Christmas Day | December 25 |
 
 Fixed-date holidays follow federal observance: a Saturday holiday
 shifts to the preceding Friday; a Sunday holiday shifts to the
 following Monday.
 
-### Floating "State Holiday" days (NOT auto-computed — verify each year)
+### Floating "State Holiday" days (NOT auto-computed — supply them)
 
-These are proclamation-driven and vary year to year, so the script
+These are proclamation-driven and move from year to year, so the script
 does **not** include them:
 
-- **Washington's Birthday** — statutorily a February federal holiday,
-  but Georgia **defers** its observance to the **year-end cluster**
-  (often **December 24**).
-- **The spring "State Holiday"** — the date formerly published as
-  Confederate Memorial Day, statutorily anchored near **April 26**.
-- In some years a **second floating "State Holiday."**
+- **Washington's Birthday** — a February federal holiday whose Georgia
+  observance the schedule moves to late December (2026: Thursday,
+  December 24).
+- **The spring "State Holiday"** — no fixed date (2026: Good Friday,
+  April 3).
 
-> ⚠ **Verify late-April and late-December deadlines.** If a computed
-> deadline lands on or near late April or late December, confirm the
-> court's actual closure against the per-year schedule published at
-> **georgia.gov** / the **Administrative Office of the Courts (AOC)**,
-> because a floated holiday can push a rollover the script does not
-> capture.
+Pass each of these days for the year, and any local court closure
+(weather, standing order), with `--holiday YYYY-MM-DD` (repeatable):
+
+```
+$ python3 scripts/case-calendar.py --from 2026-03-04 --rule answer-due --holiday 2026-04-03 --holiday 2026-12-24
+```
+
+Every result prints which closed days were applied and reminds you that
+any floating day you did not pass was not applied. The script cannot
+reopen a built-in day (for example the day after Thanksgiving) if a
+year's schedule omits it; check the schedule.
+
+> ⚠ **Check every computed date against the year's schedule.** Before
+> relying on a date, read that year's state-holiday schedule at
+> **georgia.gov** and the court's own closure notices. A floating day
+> can fall in any month the Governor chooses, so a date the script
+> calls a court day may be a closed day.
 
 ## Named civil rules — quick reference
 
@@ -129,13 +152,13 @@ Most commonly invoked (the script holds the exact day counts):
 |---|---|---|
 | `answer-due` | Answer after service of summons & complaint | O.C.G.A. § 9-11-12(a) |
 | `open-default-as-of-right` | Open the default as of right (pay costs) | O.C.G.A. § 9-11-55(a) |
-| `amended-pleading-response` | Respond to an amended pleading | O.C.G.A. § 9-11-15(a) |
+| `amended-pleading-response` | Plead to an amended pleading when the court orders it | O.C.G.A. § 9-11-15(a) |
 | `interrogatory-response` | Interrogatory answers due | O.C.G.A. § 9-11-33(a) |
-| `interrogatory-response-with-summons` | Interrogatories served with summons | O.C.G.A. § 9-11-33(a) |
+| `interrogatory-response-with-summons` | Defendant: 45 days from service of summons and complaint | O.C.G.A. § 9-11-33(a) |
 | `rfp-response` | Response to Request for Production | O.C.G.A. § 9-11-34(b) |
-| `rfp-response-with-summons` | RFP served with summons | O.C.G.A. § 9-11-34(b) |
+| `rfp-response-with-summons` | Defendant: 45 days from service of summons and complaint | O.C.G.A. § 9-11-34(b) |
 | `rfa-response` | Response to Request for Admission (else **deemed admitted**) | O.C.G.A. § 9-11-36(a) |
-| `rfa-response-with-summons` | RFA served with summons (else **deemed admitted**) | O.C.G.A. § 9-11-36(a) |
+| `rfa-response-with-summons` | Defendant: not before 45 days from service of summons and complaint (else **deemed admitted**) | O.C.G.A. § 9-11-36(a) |
 | `sj-motion-before-hearing` | SJ motion must be served *before* hearing | O.C.G.A. § 9-11-56(c) |
 | `motion-response` | Response to a motion (typical) | USCR 6.2 |
 | `dispossessory-answer` | Answer a dispossessory (eviction) summons | O.C.G.A. § 44-7-51(b) |
@@ -151,13 +174,26 @@ Most commonly invoked (the script holds the exact day counts):
 Key qualitative points the day counts encode:
 
 - **Answer**: due 30 days after service (O.C.G.A. § 9-11-12(a)).
+- **Amended pleading**: a response is optional unless the court orders
+  one; when ordered, it is due within 15 days after service of the
+  amended pleading unless the order says otherwise (O.C.G.A.
+  § 9-11-15(a)). Upstream described the federal rule ("within the
+  original answer period, whichever is longer"); Georgia's text has no
+  such comparison (WeaverSkills 0.3.0).
 - **Default**: a case in default may be opened **as of right** (on
   payment of costs) within 15 days after default (O.C.G.A.
   § 9-11-55(a)); after that, only on the statutory showing.
-- **Discovery responses**: 30 days, but a defendant served *with the
-  summons* gets **45 days** after service of the summons
-  (O.C.G.A. §§ 9-11-33 / 9-11-34 / 9-11-36). **Unanswered requests
-  for admission are deemed admitted** (O.C.G.A. § 9-11-36(a)).
+- **Discovery responses**: 30 days after service of the requests, but
+  a defendant may take until **45 days after service of the summons and
+  complaint** on that defendant, whenever the requests were served
+  (O.C.G.A. §§ 9-11-33(a)(2), 9-11-34(b)(2), 9-11-36(a)(2); for
+  admissions, unless the court shortens the time). Compute both
+  (`--from` the request's service date for the 30-day rule, the
+  complaint's service date for the `-with-summons` rule) and use the
+  later date: § 9-11-36(a)(2) says so in terms; for §§ 9-11-33 and
+  9-11-34 that is the firm's reading of "except that a defendant may
+  serve … within 45 days" (Judgment). **Unanswered requests for admission are deemed admitted**
+  (O.C.G.A. § 9-11-36(a)).
 - **Summary judgment**: the motion must be served **at least 30 days
   before the hearing** (O.C.G.A. § 9-11-56(c)).
 - **Dispossessory**: the tenant has **7 days** from service to answer
@@ -269,6 +305,7 @@ The skill body above is the reference. The arithmetic lives in
   `ga_holidays(year)` for any year
 - Implements the § 1-3-1(d)(3) roll-forward and the sub-7-day
   exclusion of intermediate weekends and holidays
+- Treats each `--holiday` date as a closed day (`EXTRA_HOLIDAYS`)
 - Provides `is_court_day(d)`, `add_calendar_days`, `add_court_days`
 - Exposes a `RULES` dictionary mapping named keys to
   `(days, mode, description, authority)`

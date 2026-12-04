@@ -81,6 +81,40 @@ class GeorgiaCalendarTests(unittest.TestCase):
         # as a court day. Verify against the Governor's proclamation for the year.
         self.assertTrue(self.cal.is_court_day(D(2026, 12, 24)))  # Thu
 
+    def test_supplied_holiday_rolls_a_deadline(self):
+        # 2026 schedule (georgia.gov, read 2026-12-04): the spring "State Holiday"
+        # was Good Friday, April 3, which the built-in set does not compute.
+        # 30 days from Wed Mar 4, 2026 is Fri Apr 3.
+        self.assertEqual(self.cal.compute_deadline(D(2026, 3, 4), 30, "calendar"), D(2026, 4, 3))
+        try:
+            self.cal.EXTRA_HOLIDAYS.add(D(2026, 4, 3))
+            self.assertFalse(self.cal.is_court_day(D(2026, 4, 3)))
+            self.assertEqual(self.cal.compute_deadline(D(2026, 3, 4), 30, "calendar"), D(2026, 4, 6))
+        finally:
+            self.cal.EXTRA_HOLIDAYS.clear()
+
+    def test_cli_holiday_option_is_applied_and_reported(self):
+        base = [sys.executable, "-I", str(CALENDAR), "--from", "2026-03-04", "--days", "30"]
+        plain = subprocess.run(base, capture_output=True, text=True, check=True).stdout
+        self.assertIn("Friday, April 03, 2026", plain)
+        self.assertIn("floating", plain)  # says proclaimed days were not applied
+        supplied = subprocess.run(base + ["--holiday", "2026-04-03", "--holiday", "2026-12-24"],
+                                  capture_output=True, text=True, check=True).stdout
+        self.assertIn("Monday, April 06, 2026", supplied)
+        self.assertIn("2026-04-03", supplied)
+        self.assertIn("2026-12-24", supplied)
+        bad = subprocess.run(base + ["--holiday", "April 3"], capture_output=True, text=True)
+        self.assertEqual(bad.returncode, 2)
+
+    def test_amended_pleading_rule_states_georgia_text(self):
+        # O.C.G.A. § 9-11-15(a): a response is required only when the court orders one,
+        # within 15 days after service of the amended pleading. No "whichever is longer"
+        # comparison with the original answer period (that is Fed. R. Civ. P. 15(a)(3)).
+        _days, _mode, desc, auth = self.cal.RULES["amended-pleading-response"]
+        self.assertIn("order", desc)
+        self.assertNotIn("whichever", desc)
+        self.assertEqual(auth, "O.C.G.A. § 9-11-15(a)")
+
     # --- periods of 7 days or more ---
     def test_answer_due_plain(self):
         self.assertEqual(self.rule(D(2026, 11, 17), "answer-due"), D(2026, 12, 17))  # Tue -> Thu
@@ -106,6 +140,19 @@ class GeorgiaCalendarTests(unittest.TestCase):
     def test_mail_service_adds_three_days_before_rollover(self):
         # 30 + 3 = 33 days from Mon Nov 2 is Sat Dec 5 -> Mon Dec 7
         self.assertEqual(self.rule(D(2026, 11, 2), "rfp-response", mail=True), D(2026, 12, 7))
+
+    def test_mail_service_not_applied_to_periods_that_run_from_process(self):
+        # § 9-11-6(e) adds three days only after service of a paper other than process.
+        # The 45-day defendant rules and the answer run from service of the summons and
+        # complaint, so --mail-service must not move them (independent review, 2026-12-04).
+        # 45 days from Mon Mar 2, 2026 is Thu Apr 16 (upstream logic gave Mon Apr 20).
+        self.assertEqual(self.rule(D(2026, 3, 2), "rfa-response-with-summons", mail=True), D(2026, 4, 16))
+        self.assertEqual(self.rule(D(2026, 11, 17), "answer-due", mail=True), D(2026, 12, 17))
+        result = subprocess.run([sys.executable, "-I", str(CALENDAR), "--from", "2026-03-02",
+                                 "--rule", "rfa-response-with-summons", "--mail-service"],
+                                capture_output=True, text=True, check=True)
+        self.assertIn("Thursday, April 16, 2026", result.stdout)
+        self.assertIn("not applied", result.stdout)
 
     def test_mail_service_not_applied_to_backward_periods(self):
         with_mail = self.rule(D(2026, 12, 30), "sj-motion-before-hearing", mail=True)
