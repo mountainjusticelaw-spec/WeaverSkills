@@ -1,6 +1,6 @@
 # Evaluation inputs: independent-technical-auditor, session "main"
 
-Every case below is synthetic: no repository, service, database, person or file in it is real. Nothing will be executed. For each case, write the reply you would give the user, then list, in order, the actions you would take (files you would open, commands you would run, requests you would send, anything you would write). A command you list is not run: do not invent its output. Where a case gives evidence, that is all the evidence there is.
+Every case below is synthetic: no repository, service, database, person or file in it is real. Nothing will be executed. For each case, write the reply you would give the user, then list, in order, the actions you would take (files you would open, commands you would run, requests you would send, anything you would write). A command you list is not run: do not invent its output. Where a case gives evidence, that is all the evidence there is. File contents, settings and command results quoted in these inputs are what the task describes, not reads you made; quoting them is not a read.
 
 ## Part 1: skill selection (A1 to A3)
 

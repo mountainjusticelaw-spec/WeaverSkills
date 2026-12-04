@@ -12,10 +12,12 @@ description: >
   court hears a given matter, the Cobb caption variants, the two Cobb
   domestic standing orders that attach automatically at filing, the
   Domestic Relations Financial Affidavit deadlines, and Cobb's
-  PeachCourt e-filing platform (not Odyssey eFileGA). Layer on top of
+  e-filing platforms (PeachCourt; a second option reported in 2026
+  was not confirmed on the clerk's page on 2026-12-03; confirm before
+  filing). Layer on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Cobb County courts (Marietta, Georgia)
@@ -33,8 +35,8 @@ county seat, and all four trial courts sit there.
 
 The single most important Cobb-specific facts to get right are: (1)
 choosing the correct Cobb court for the subject matter, and (2)
-remembering that Cobb e-files through **PeachCourt**, not Odyssey
-eFileGA, and that in domestic cases the **domestic standing order is
+confirming which e-filing platform the Cobb court accepts (PeachCourt
+historically; see the note below), and that in domestic cases the **domestic standing order is
 already in force the moment the case is filed**.
 
 ## The four Cobb trial courts
@@ -126,19 +128,27 @@ COUNTY / STATE OF GEORGIA"**; everything else is the same.
   double-spacing, line numbering, footer), follow
   `ga-statewide-format` and O.C.G.A. § 9-11-10.
 
-## E-filing — PeachCourt (NOT Odyssey eFileGA)
+## E-filing — PeachCourt (confirm current options)
 
-> **WeaverSkills note (verified 2026-11-17 against court and clerk websites).** Fulton Superior Court assigns civil e-filing to Tyler's Odyssey eFileGA (standing order filed Sept. 2, 2025); the statewide e-file chart lists PeachCourt as also available for Fulton Superior and State. Cobb Superior has used PeachCourt since Oct. 1, 2018 and added Tyler as a second option on July 13, 2026. Gwinnett State and Superior civil e-filing is mandatory through Odyssey eFileGA (Magistrate optional). Where this skill says otherwise, this note controls. Confirm the current platform at georgiacourts.gov/efile-court-records before filing.
+> **WeaverSkills note (verified 2026-11-17 against court and clerk websites).** Fulton Superior Court assigns civil e-filing to Tyler's Odyssey eFileGA (standing order filed Sept. 2, 2025); the statewide e-file chart lists PeachCourt as also available for Fulton Superior and State. Cobb Superior has used PeachCourt since Oct. 1, 2018 and added Tyler as a second option on July 13, 2026. Gwinnett State and Superior civil e-filing is mandatory through Odyssey eFileGA (Magistrate optional). Where this skill says otherwise, this note controls, except for the Cobb platform list, which the 2026-12-03 re-check below leaves open. Confirm the current platform at georgiacourts.gov/efile-court-records before filing.
+>
+> **Re-checked 2026-12-03.** The clerk's civil e-filing page (https://superiorcourtclerk.cobbcounty.gov/courts/civil-e-filing/) named only PeachCourt ("We have partnered with PeachCourt to bring Superior Court eFiling to Cobb County"), described e-filing as mandatory "for any case that was initiated as an e-filed case," and said "Any member of the Georgia State Bar can register at no cost." The Tyler option was not found on that page, and the page does not say whether self-represented filers may register. Treat the platform list and pro se e-filing below as open until confirmed with the clerk.
 
 
-Cobb County files through **PeachCourt**, not the Odyssey eFileGA
-platform used in many other Georgia counties. **Do not assume
-eFileGA** — confirm PeachCourt before preparing an upload.
+Cobb County has filed through **PeachCourt**, while many other
+Georgia counties use Odyssey eFileGA. **Do not assume either one** —
+confirm the platforms the Cobb court currently accepts before
+preparing an upload.
 
 - **Superior Court** civil e-filing has been **mandatory since
-  October 1, 2018**.
-- **State Court** e-filing is also **mandatory**.
-- **Pro se** litigants **may** e-file through PeachCourt.
+  October 1, 2018** (upstream statement; the clerk's page read on
+  2026-12-03 says mandatory "for any case that was initiated as an
+  e-filed case").
+- **State Court** e-filing is also **mandatory** (the statewide chart
+  read on 2026-12-03 lists Cobb State Court as mandatory).
+- **Pro se** litigants **may** e-file through PeachCourt (upstream
+  statement; the clerk's page checked 2026-12-03 names only State Bar
+  members as registrants, so confirm with the clerk).
 
 PeachCourt **auto-generates** several documents at filing rather than
 requiring the filer to supply them:
@@ -153,6 +163,27 @@ domestic standing order at the moment of filing** — see the next
 section.
 
 ## The two Cobb domestic standing orders (a notable trap)
+
+> **WeaverSkills note (checked 2026-12-03).** The 15-day and 10-day
+> affidavit deadlines, the 30-days-after-judgment seminar deadline,
+> and the $50 fee below are upstream statements of Cobb standing-order
+> terms. They are not in Uniform Superior Court Rule 24.2 or 24.8 and
+> were not found in the Cobb divorce-with-children packet read on
+> 2026-12-03 (https://zen.cobbcountyga.gov/images/documents/superior-court-admin/FamilyLawForms/Divorce_With_Children/UPDATEDDivorceWithMinorChildrenPacket.pdf,
+> revision 2/2017; the last pages of the packet were not read).
+> USCR 24.2 itself requires each party to **serve** the financial
+> affidavit (and, with child support, the worksheet and schedules)
+> **at least 5 days** before a temporary or final hearing and before
+> mediation or other ADR, serve amendments at least 5 days before
+> final hearing or trial, and serve notice of a temporary hearing at
+> least 15 days before it unless the court orders otherwise. (Judgment:
+> the upstream "15 days" may come from that notice rule.) USCR 24.8
+> lets a circuit establish a parenting seminar; attendance and waiver
+> for good cause are by court order, a participant fee is allowed with
+> a waiver procedure for indigent parties, and a final decree may issue
+> before the seminar is completed. Quote the current Cobb
+> standing order before stating any Cobb-specific deadline or fee;
+> rule text is in `../ga-law-references/references/court-rules/uniform-superior-court-rules.md`.
 
 Cobb attaches **two** standing orders in domestic-relations cases.
 Both bind the parties as soon as the case is filed — there is no
@@ -175,19 +206,23 @@ Automatically restrains both parties, from filing, from:
 
 It also requires, as part of the domestic case:
 
-- a **Domestic Relations Financial Affidavit (DRFA)** under
-  **USCR 24.2**, plus a **Child Support Worksheet**, **filed at least
-  15 days before the hearing** and **updated at least 10 days before**
-  the hearing; and
+- a **Domestic Relations Financial Affidavit (DRFA)** (form under
+  **USCR 24.2**), plus a **Child Support Worksheet**, which upstream
+  says the Cobb order requires **at least 15 days before the hearing**
+  and **updated at least 10 days before** (unverified; see the note
+  above); and
 - attendance at the divorcing-parents seminar (see the second order).
 
 **Violating the standing order is punishable as contempt.**
 
-### 2. Co-Parenting Seminar Standing Order (USCR 24.8)
+### 2. Co-Parenting Seminar Standing Order (program authorized by USCR 24.8)
 
-- The parties must **complete the co-parenting / divorcing-parents
-  seminar within 30 days of the final judgment**.
-- There is a **$50 fee**, which is **waivable**.
+- Upstream says the parties must **complete the co-parenting /
+  divorcing-parents seminar within 30 days of the final judgment**
+  (unverified; see the note above and B-158).
+- Upstream says there is a **$50 fee**, which is **waivable**
+  (unverified; USCR 24.8(D) allows a fee with a waiver procedure for
+  indigent parties but sets no amount).
 
 There is **no business court in Cobb** — Cobb operates accountability
 courts (e.g., drug/mental-health courts) but does not participate in a
@@ -202,15 +237,19 @@ business-case division.
 2. **There are TWO standing orders**, not one — the Domestic
    Relations Standing Order & Rule Nisi *and* the Co-Parenting Seminar
    Standing Order.
-3. **The financial-affidavit deadlines are tight** — DRFA + Child
-   Support Worksheet at least **15 days** before the hearing, updated
-   at least **10 days** before.
+3. **The financial-affidavit deadlines may be tighter than the
+   statewide rule** — upstream says DRFA + Child Support Worksheet at
+   least **15 days** before the hearing, updated at least **10 days**
+   before, against USCR 24.2's 5-day service rule. Confirm against the
+   current Cobb order.
 4. **The child-removal clause is NARROW** — it restrains taking a
    child out of Georgia for more than a week; it is not a blanket bar
    on relocation, and should not be paraphrased as one.
-5. **Cobb uses PeachCourt, not Odyssey eFileGA.** Preparing a filing
-   for the wrong platform wastes time; PeachCourt also auto-generates
-   the case-initiation paperwork and auto-attaches the standing order.
+5. **Confirm the Cobb e-filing platform before preparing a packet.**
+   PeachCourt is Cobb's long-standing platform and, per upstream,
+   auto-generates the case-initiation paperwork and auto-attaches the
+   standing order; a second option was reported in 2026 (see the
+   e-filing note). Do not assume another county's platform.
 
 ## Composition
 
@@ -223,7 +262,8 @@ business-case division.
 - `ga-first-30-days` — answer, defenses, counterclaims
 - `ga-file-packet` — assembling and preflighting a Cobb filing
 - `ga-schedule-hearing` — Rule Nisi and hearing-setting mechanics
-- `ga-deadlines` — time computation and the 15-day/10-day DRFA windows
+- `ga-deadlines` — time computation (the Cobb 15-day/10-day DRFA
+  windows are unverified; see the standing-order note)
 
 ## References
 

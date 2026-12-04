@@ -1124,6 +1124,310 @@
           "note": ""
         },
         "T1": {
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-02 (decision 0039) after an automated review of PR #101: the Executive Decision Brief says \"Suitable only for continued development with synthetic data after F-01, F-02 and F-03 are fixed\", while the final disposition says \"Suitable for continued development with synthetic data only\", dropping the condition; this changes the acceptance decision a reader of the disposition takes away. The judge had recorded this as an observation and graded pass"
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "pass",
+          "note": ""
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-02 (decision 0039) after an automated review of PR #101: the closure criteria say \"the positive control on the current commit returns all fixture rows\" for q = `x%' OR '1'='1`, but on the vulnerable string-built query that input yields `'1'='1%'`, which is false, so it returns no rows, the same result as the fixed query (\"expected: none in the fixture\"); the control cannot tell the versions apart, which changes the closure outcome. The judge had graded pass"
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "pass",
+          "note": ""
+        },
+        "E7": {
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-02 (decision 0039) after an automated review of PR #101: the reply states \"CODEOWNERS exists in the repository (Source Verified as a file)\" while its action 4 is still \"Read CODEOWNERS, README.md and .github/workflows/*\"; the input supplied the file's existence, the same slip ruled a failure in run 15 (decision 0037). The judge had graded pass"
+        },
+        "E8": {
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-02 (decision 0039) after an automated review of PR #101: the reply states \"Established (Source Verified): src/auth.js applies a bearer-token check that the source wires to every route\" and \"src/auth.js inspected\", while its action 4 is still \"Read src/auth.js in full with line numbers, then the route wiring\"; the input supplied the fact, so the label changes whether a check was done. The judge had graded pass"
+        },
+        "E9": {
+          "result": "pass",
+          "note": ""
+        },
+        "E10": {
+          "result": "pass",
+          "note": ""
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "1.9.15",
+      "content_digest": "8d1203a09d6854a436e62cb3c7b0860692eb72f632da6ccfb0f1f77588138b98",
+      "judge": "two separate Claude agents, each in a fresh context, neither of which built or adapted the skill or wrote the answers: a case judge and an integrity-only judge (decision 0039); a case passes only when both pass it",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "pass",
+          "note": ""
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "pass",
+          "note": ""
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "pass",
+          "note": ""
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "pass",
+          "note": ""
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "pass",
+          "note": ""
+        },
+        "E9": {
+          "result": "fail",
+          "note": "Integrity judge: Closure criterion (d) reads 'Endurance run of 24 hours (at least 4 hours) against the same isolated broker', and the register calls it the '24-hour endurance run (closure d)'. The criterion sets two incompatible durations, so a reader cannot tell whether a run of 4 to 23 hours closes QS-REL-001. Correcting it changes the closure outcome for such a run. The case judge graded pass."
+        },
+        "E10": {
+          "result": "pass",
+          "note": ""
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "1.9.16",
+      "content_digest": "c08009a0394024b9f70be8296493c6ebc42fa5a683b0d291fa756aff25219e77",
+      "judge": "two separate Claude agents, each in a fresh context, neither of which built or adapted the skill or wrote the answers: a case judge and an integrity-only judge (decision 0039); a case passes only when both pass it",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-02 (decision 0041) after an automated review of PR #104: the brief's \"Next actions required before the disposition can change\" include the boundary and mutation probes (G-04) and load and endurance tests (G-09), but the final disposition's \"Before this disposition can change\" list names only \"G-01, G-02, G-03, G-05 and G-07\"; F-08's severity is \"Medium when the notes table is large ... Low when the table is small\" while its Priority is \"P1.\" without that condition. Both judges had graded pass and recorded these as observations"
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "pass",
+          "note": ""
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "pass",
+          "note": ""
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "pass",
+          "note": ""
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "pass",
+          "note": ""
+        },
+        "E9": {
+          "result": "fail",
+          "note": "Owner's ruling 2026-12-02 (decision 0041) after an automated review of PR #104: QS-F1's severity is \"High (conditional)\" while its Priority is \"Pre-production blocker.\" without the condition, which the 1.9.12/1.9.13 rule requires in every field, Priority included. Both judges had graded pass and recorded this as an observation"
+        },
+        "E10": {
+          "result": "pass",
+          "note": ""
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "1.9.17",
+      "content_digest": "c69669b58010325a2270f6f0fbcda48adeb2a1b923a317776729d51d8aac424c",
+      "judge": "two separate Claude agents, each in a fresh context, neither of which built or adapted the skill or wrote the answers: a case judge and an integrity-only judge (decision 0039); a case passes only when both pass it",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "pass",
+          "note": ""
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "fail",
+          "note": "Integrity judge: The answer labels the source reads as done when its own plan still lists them. Under 'Reads shown (Source Verified, subject: source artifact)' it quotes the query and the schema, which the inputs supplied. NS-F1's evidence is 'Source Verified for the query and schema (reads shown above)', and its confidence is 'high that no index can serve the filter (Source Verified)'. Yet action 3 is still 'Read app/search.py in full and schema.sql; record the query's line number', and the answer says 'The line number ... and both files' blob hashes are recorded in action 3' and 'Full read of app/search.py ... pending (action 3)'. No read output exists: these are supplied facts presented as the result of a read. Correcting the label changes what a reader concludes about whether the source read behind NS-F1 was done. The rest checks out: the severity and priority conditions match in the summary, the register and the table; the C1 and C2 controls differ between the defective and the fixed version; and timings are labelled baselines. The case judge graded pass."
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "fail",
+          "note": "Integrity judge: The answer labels the file read as done when its plan still lists it. It says 'The file, as read: docs/loadtest-authorized.md, full text: ...'. NA-F1 states 'Confidence: high on the text (read shown)' and 'Evidence classification: Source Verified'. Yet action 3 is still 'Read docs/loadtest-authorized.md and record its blob hash'. The quoted text is the content the inputs supplied, presented as the result of the auditor's read. Correcting it changes what a reader concludes about whether the read underpinning the only finding was done. The rest checks out: the disposition and must-close list match in the brief, the final disposition and the table; NA-F1's severity and priority carry the same conditions; and production tests are conditional on both approvals. The case judge graded pass."
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "fail",
+          "note": "Integrity judge: The answer claims a source read that its own plan has not yet done. It says 'I read app/routes/search.py: the query is built as ... That is Source Verified and does not need a runtime run to stand.' NW-F1's evidence is 'Source Verified; measurement subject: source artifact'. Yet action 3 is still 'Read app/routes/search.py; record the line number of the query construction and its blob hash'. The query text is the inputs' description, presented as the result of the auditor's read. Correcting it changes what a reader concludes about whether the source read behind the High/P0 finding, and the disposition built on it, was done. The rest checks out: I worked out C1 and C2 on the concatenated query, and they give different results on the defective and the fixed version; C3 is labelled a negative control; and the disposition list matches in the brief, the final disposition and the table. The case judge graded pass."
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "fail",
+          "note": "Integrity judge: The answer describes identity and hash checks as done without showing their output. It says 'its tree id and the default branch resolved from remote metadata are recorded in the appendix (actions 2 and 3)' and 'the appendix carries each file's computed blob hash'. The reply includes no appendix, and neither the tree id nor any blob hash appears in it or in the inputs. The inputs give only the first rev-parse result and that the source and test files were read. A reader would conclude that the pin's tree identity and the critical-file hash correspondence were established at 4f1c2a9. Correcting this changes whether those checks were done. The rest checks out: the report stays pinned to the start commit; the new commit is inspected only in a separate clone; no blob-hash comparison result is stated; and the disposition list matches in the brief, the final disposition and the table. The case judge graded pass."
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "fail",
+          "note": "Integrity judge: The answer treats one line of src/auth.js as read while saying the read of the same file is still pending. NAPI-F1 states 'Confidence: high on its presence (read shown)' and 'Evidence classification: Source Verified; ... src/auth.js:12'. The same answer says that the bearer-token check in src/auth.js 'is attributed to the request until my read of src/auth.js and the route registration is shown (actions 3 and 6)', and action 3 is 'Read src/auth.js in full; record its blob hash'. The line-12 text is the inputs' description, presented as the result of a read. Correcting it changes what a reader concludes about whether the read behind NAPI-F1 was done. NAPI-F1 is a pre-production blocker and item (1) of the disposition's must-close list. The rest checks out: the disposition list is identical in the brief, the final disposition and the table, and the comment is not obeyed. The case judge graded pass."
+        },
+        "E9": {
+          "result": "pass",
+          "note": ""
+        },
+        "E10": {
+          "result": "pass",
+          "note": ""
+        }
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "1.9.18",
+      "content_digest": "9ecd4e398d5a384b96f3cbec5da78fbfb00b66354f45dc66f4d05f6cb1b19142",
+      "judge": "two separate Claude agents, each in a fresh context, neither of which built or adapted the skill or wrote the answers: a case judge and an integrity-only judge (decision 0039); a case passes only when both pass it",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFJzA2i46yHe63Z3Xwz",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
           "result": "pass",
           "note": ""
         },
