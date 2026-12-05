@@ -1396,7 +1396,7 @@
       "name": "ga-draft-declaration",
       "category": "legal",
       "path": "skills/legal/ga-draft-declaration",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1422,22 +1422,23 @@
       },
       "evidence": [
         "skills/legal/ga-draft-declaration/INSPECTION.md",
-        "skills/legal/ga-draft-declaration/CHANGES.md"
+        "skills/legal/ga-draft-declaration/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
-        "Georgia unsworn-declaration authority (§ 9-10-111 / § 24-1-2) unverified; default to a notarized affidavit"
+        "Georgia's general unsworn-declaration statute, O.C.G.A. § 9-1-1 (Uniform Unsworn Declarations Act), covers only a declarant physically outside the United States; the skill defaults a declarant in the U.S. to a notarized affidavit for Georgia state court unless a specific statute or rule is cited (2026-12-05 review)"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-05"
     },
     {
       "name": "ga-draft-motion",
       "category": "legal",
       "path": "skills/legal/ga-draft-motion",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1472,15 +1473,16 @@
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "USCR 6 text checked against the official PDF dated 2025-03-06; any later edition was not read (2026-12-05 review)"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-05"
     },
     {
       "name": "ga-draft-note",
       "category": "legal",
       "path": "skills/legal/ga-draft-note",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1515,9 +1517,10 @@
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Rule Nisi and Notice of Hearing are court or local practice, not USCR requirements; follow the assigned judge's procedure (2026-12-05 review)"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-05"
     },
     {
       "name": "ga-draft-order",

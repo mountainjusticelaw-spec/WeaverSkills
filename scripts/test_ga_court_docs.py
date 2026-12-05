@@ -16,6 +16,7 @@ from __future__ import annotations
 import datetime as dt
 import importlib.util
 import io
+import re
 import subprocess
 import sys
 import tempfile
@@ -312,6 +313,45 @@ class GeorgiaFormatCheckTests(unittest.TestCase):
         copies = sorted(LEGAL.glob("*/scripts/format-check.py"))
         self.assertEqual(len(copies), 6)
         self.assertEqual({p.read_bytes() for p in copies}, {FORMAT_CHECK.read_bytes()})
+
+
+class GeorgiaDraftingTextTests(unittest.TestCase):
+    """Guards for statements repaired in the 2026-12-05 daily review.
+
+    These read the SKILL.md text, so they catch a repaired error coming back (for
+    example from a re-import of upstream), not whether an agent applies the rule.
+    """
+
+    def read(self, skill: str) -> str:
+        path = LEGAL / skill / "SKILL.md"
+        if not path.is_file():
+            self.skipTest(f"{skill} package not present")
+        return path.read_text(encoding="utf-8")
+
+    def test_declaration_cites_the_unsworn_declarations_act_and_its_limit(self):
+        text = self.read("ga-draft-declaration")
+        self.assertIn("§ 9-1-1", text)
+        self.assertIn("physically located", text)  # § 9-1-1(c) and (f): declarant outside the U.S.
+        self.assertIn("28 U.S.C. § 1746", text)
+        # § 9-10-111 (verified answer) and § 24-1-2 (Evidence Code scope) authorize no
+        # unsworn declaration; they may appear only in the sentence that says so.
+        # Earlier text: "permitted by the O.C.G.A. § 9-10-111 / § 24-1-2 framework" (any wrapping).
+        self.assertIsNone(re.search(r"permitted\s+by\s+the\s+O\.C\.G\.A\.\s+§\s*9-10-111", text))
+        self.assertIsNone(re.search(r"9-10-111\s*/\s*§\s*24-1-2\s+framework\s+\(state\)", text))
+
+    def test_motion_states_uscr_6_3_request_timing_and_6_5(self):
+        text = self.read("ga-draft-motion")
+        self.assertIn("Request for Oral Hearing", text)
+        self.assertIn("five days after the time for response", text)
+        self.assertIn("USCR 6.5", text)
+        self.assertIsNone(re.search(r"within\s+the\s+response\s+period", text, re.I))
+        self.assertIn("9-11-60", text)  # default judgment, distinct from § 9-11-55(b)
+
+    def test_note_no_longer_cites_uscr_6_4_for_hearings(self):
+        text = self.read("ga-draft-note")
+        self.assertIsNone(re.search(r"6\.3\s*/\s*6\.4", text))
+        self.assertIsNone(re.search(r"within\s+the\s+response\s+period", text, re.I))
+        self.assertIn("REQUEST FOR ORAL HEARING", text)
 
 
 if __name__ == "__main__":
