@@ -353,6 +353,45 @@ class GeorgiaDraftingTextTests(unittest.TestCase):
         self.assertIsNone(re.search(r"within\s+the\s+response\s+period", text, re.I))
         self.assertIn("REQUEST FOR ORAL HEARING", text)
 
+    # 2026-12-06 daily review.
+
+    def test_order_states_entry_rule_and_default_judgment_predicates(self):
+        text = self.read("ga-draft-order")
+        # § 9-11-58(b): entry needs the civil case disposition form.
+        self.assertIn("civil case disposition form", text)
+        # § 9-11-55(a) unliquidated damages and 50 U.S.C. § 3931 affidavit.
+        self.assertRegex(text, r"unliquidated")
+        self.assertIn("50 U.S.C. § 3931", text)
+        self.assertIn("either party may demand a jury", text)  # § 9-11-55(a)
+        self.assertIn("no genuine issue", text)  # § 9-11-56(c) summary-judgment form
+        # Earlier text: "effective only when it is **signed by the judge and filed
+        # with the clerk** (entry by filing, O.C.G.A. § 9-11-58)" — no form.
+        self.assertIsNone(re.search(r"entry\s+by\s+filing,\s+O\.C\.G\.A\.\s+§\s*9-11-58\)", text))
+
+    def test_fact_check_grades_misses_and_drops_anchor_and_copyright_claims(self):
+        text = self.read("ga-fact-check")
+        self.assertIn("NOT FOUND", text)
+        self.assertIn("Rule 24(d)", text)
+        self.assertIn("SB 255", text)
+        # Earlier text: "These citations are verified and may be relied on as anchors"
+        # and "paywalled/copyrighted"; and a CourtListener miss reported as
+        # "no such case found".
+        self.assertIsNone(re.search(r"verified\s+and\s+may\s+be\s+relied\s+on", text))
+        self.assertIsNone(re.search(r"paywalled\s*/\s*copyrighted", text))
+        self.assertIsNone(re.search(r"no\s+such\s+case\s+found", text))
+
+    def test_family_court_tpr_and_tpo_hearing_rules(self):
+        text = self.read("ga-family-court")
+        self.assertIn("§ 15-11-10", text)  # juvenile court: termination of parental rights
+        self.assertIn("ten days", text)  # § 19-13-3(c) hearing
+        self.assertIn("stands dismissed", text)
+        self.assertIn("USCR 24.2", text)
+        self.assertIn("§ 19-13-2(a)", text)  # subsection letters, not (1)/(2)
+        # Earlier text: "| Termination of parental rights | **Yes** |" and
+        # "mandatory hearing within ~30 days".
+        self.assertIsNone(re.search(r"Termination of parental rights\s*\|\s*\*\*Yes\*\*", text))
+        self.assertIsNone(re.search(r"within\s+~\s*30\s+days", text))
+
 
 if __name__ == "__main__":
     unittest.main()

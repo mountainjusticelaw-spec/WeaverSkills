@@ -1526,7 +1526,7 @@
       "name": "ga-draft-order",
       "category": "legal",
       "path": "skills/legal/ga-draft-order",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1561,15 +1561,16 @@
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Statutes checked against Justia/FindLaw editions dated 2021–2025 and 50 U.S.C. § 3931 (2023 U.S. Code); later amendments not checked (2026-12-06 review)"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-06"
     },
     {
       "name": "ga-fact-check",
       "category": "legal",
       "path": "skills/legal/ga-fact-check",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1595,21 +1596,23 @@
       },
       "evidence": [
         "skills/legal/ga-fact-check/INSPECTION.md",
-        "skills/legal/ga-fact-check/CHANGES.md"
+        "skills/legal/ga-fact-check/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Appellate citation rules checked against Supreme Court Rule 22 (firm snapshot) and Court of Appeals rules effective 2025-10-09; existence-checked case list does not verify holdings (2026-12-06 review)"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-06"
     },
     {
       "name": "ga-family-court",
       "category": "legal",
       "path": "skills/legal/ga-family-court",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1635,15 +1638,17 @@
       },
       "evidence": [
         "skills/legal/ga-family-court/INSPECTION.md",
-        "skills/legal/ga-family-court/CHANGES.md"
+        "skills/legal/ga-family-court/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Title 15, 19 and USCR 24 statements checked against Justia/FindLaw editions dated 2020–2025 and the firm USCR snapshot; county Family Division practice and the USCR 39.7 forms list not checked (2026-12-06 review)"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-06"
     },
     {
       "name": "ga-family-law",
