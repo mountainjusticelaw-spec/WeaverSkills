@@ -205,10 +205,11 @@ the signature block).
    (`ga-family-law`).
 2. **Check the circuit's Family Division / standing order** — determine
    whether the filing court has a Family Division or family
-   case-management track and whether an **automatic standing order**
-   (mutual restraining provisions, mandatory parenting seminar) takes
-   effect on filing; comply with and serve it as the local rule
-   requires.
+   case-management track, whether an **automatic standing order**
+   (mutual restraining provisions) takes effect on filing, and whether
+   the circuit runs a parenting seminar the court may order the parties
+   to attend (USCR 24.8; not more than four hours); comply with and
+   serve the standing order as the local rule requires.
 3. **Prepare the initiating documents** — the **Petition for Divorce**
    (or Petition for Legitimation / Petition to Establish Paternity /
    Petition for Modification / Petition for Contempt), pleading the
@@ -233,13 +234,16 @@ the signature block).
    service of the summons and petition); track the **answer/response**
    window under the Civil Practice Act (`ga-first-30-days`). For a TPO,
    the ex parte order and hearing notice are served on the respondent;
-   the hearing must be held within 30 days of filing or the petition
-   stands dismissed (§ 19-13-3(c)).
+   the hearing is due within ten days of filing or as soon as
+   practical, and not later than 30 days, or the petition stands
+   dismissed unless the parties agree otherwise; the court may delay
+   dismissal another 30 days if a party is avoiding service
+   (§ 19-13-3(c), (e)).
 7. **Track the waiting period and disclosures** — confirm the **divorce
    waiting period** (no final no-fault divorce until the statutory
    period runs after service) against `ga-family-law` and § 19-5-3, and
-   complete any mandatory parenting seminar (`ga-deadlines`,
-   `ga-schedule-hearing`).
+   complete any parenting seminar the court has ordered (USCR 24.8)
+   (`ga-deadlines`, `ga-schedule-hearing`).
 
 ## Self-represented (pro se) family intake
 
