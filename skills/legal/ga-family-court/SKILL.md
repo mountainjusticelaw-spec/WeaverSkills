@@ -75,7 +75,7 @@ and what it requires before filing.
 | Paternity | **Yes** (O.C.G.A. § 19-7-40 et seq.) |
 | Contempt and modification | **Yes** |
 | Adoption | **Yes** — the superior court has exclusive jurisdiction (O.C.G.A. § 19-8-2(a)) |
-| Termination of parental rights | **Generally no.** The juvenile court has exclusive original jurisdiction over termination of the parent-child relationship (O.C.G.A. § 15-11-10(3)(D)), except the superior court's exclusive jurisdiction under Chapters 6 through 9 of Title 19 (for example, within an adoption under Chapter 8 or a legitimation proceeding under § 19-7-22). Confirm which court before drafting |
+| Termination of parental rights | **Generally no.** The juvenile court has exclusive original jurisdiction over termination of the parent-child relationship (O.C.G.A. § 15-11-10(3)(D)), except the superior court's exclusive jurisdiction under Chapters 6 through 9 of Title 19 as those chapters provide, for example terminating parental rights in an adoption under Chapter 8). Confirm which court before drafting |
 | Dependency (deprivation) | **No** — juvenile court (O.C.G.A. § 15-11-10(1)(C)) |
 | **Family-violence protective orders (TPOs)** | **Yes** (O.C.G.A. § 19-13-1 et seq.) — distinct procedure (see below) |
 | UCCJEA / UIFSA jurisdiction | O.C.G.A. § 19-9-40 et seq. / § 19-11-100 et seq. |
@@ -95,7 +95,9 @@ and what it requires before filing.
   equitable division of property, modification of support or alimony,
   or attorney's fees, each party **serves** the sworn financial
   affidavit on the other party at least **5 days before any temporary
-  or final hearing** (and at least 5 days before mediation). The form
+  or final hearing** (and at least 5 days before mediation); in an
+  emergency action it may be served on or before the hearing date or
+  as the court orders. The form
   is the statewide one set out in USCR 24.2, not a circuit form. The
   affidavit is served, not filed: a **certificate of service** is filed
   with the clerk, and the original is handed up at the hearing or
@@ -170,9 +172,10 @@ advocate.
   Georgia resident for **six months** before filing (O.C.G.A. § 19-5-2).
   Divorce **venue** is the county where the respondent resides (Ga.
   Const. art. VI, § II, ¶ I). Under the same clause, a nonresident
-  respondent is sued in the petitioner's county, and a respondent who
-  left the county of the marital domicile within six months may be sued
-  there. § 19-5-2 is
+  respondent is sued in the petitioner's county; and the petitioner may
+  file in the petitioner's own county if the respondent moved out of
+  that same county within six months before filing and it was both
+  parties' residence when they separated. § 19-5-2 is
   the residency rule, not the general venue rule; it also lets a
   nonresident file in the respondent's county against a respondent who
   has lived in Georgia and in that county for six months.

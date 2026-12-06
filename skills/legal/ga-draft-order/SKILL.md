@@ -208,9 +208,10 @@ and against Defendant in the amount of $______.
   order in proposed form; the judge fills any remaining blanks, may
   strike portions the Court declines to grant, signs, and the clerk
   files it.
-- Unless the court otherwise directs, entry is the filing of the signed
-  judgment **with the fully completed civil case disposition form**;
-  the clerk will not enter the judgment until the form is filed, and the form is filed by the prevailing
+- Entry is the filing of the signed judgment **with the fully completed
+  civil case disposition form**, and, unless the court otherwise
+  directs, no judgment is effective for any purpose until entered; the
+  clerk will not enter the judgment until the form is filed, and the form is filed by the prevailing
   party (or by the plaintiff if the case is settled or dismissed)
   (O.C.G.A. § 9-11-58(b)). Have the form ready with the proposed final
   judgment. Deadlines that run from "entry of judgment" run from that
