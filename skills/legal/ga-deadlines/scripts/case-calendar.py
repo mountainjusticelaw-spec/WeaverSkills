@@ -24,6 +24,7 @@ Usage:
     case-calendar.py --from YYYY-MM-DD --days N --mode [calendar|court]
     case-calendar.py --from YYYY-MM-DD --rule RULE_KEY [--mail-service]
     case-calendar.py --rules
+    Any of the above: --holiday YYYY-MM-DD (repeatable) adds a closed day.
 
 Examples:
     # Answer due — 30 days from service 2025-04-15
@@ -35,18 +36,24 @@ Examples:
     # List known rules
     case-calendar.py --rules
 
-NOTE ON HOLIDAYS: Georgia sets exactly thirteen state-holiday days
-each year by gubernatorial proclamation (O.C.G.A. § 1-4-1(b)). Ten of
-them follow predictable federal-style rules and are computed here. The
-remaining few FLOAT year to year and are NOT auto-computed:
-  - Washington's Birthday is statutorily a February federal holiday but
-    Georgia defers its OBSERVANCE to the year-end cluster (often Dec. 24).
-  - The spring "State Holiday" (the date formerly published as
-    Confederate Memorial Day, statutorily anchored near April 26).
-  - In some years a second floating "State Holiday."
-For court deadlines that land near late December or late April, verify
-the court's actual closure against the per-year schedule at
-georgia.gov / the AOC, because a floated holiday can push a rollover.
+NOTE ON HOLIDAYS: O.C.G.A. § 1-4-1 recognizes the federal public
+holidays designated as of January 1, 2022, and the days the Governor
+proclaims; the Governor's yearly schedule (published at georgia.gov)
+names the days state offices close, up to 13. A built-in day cannot be
+reopened if a year's schedule omits it (for example the day after
+Thanksgiving); check the schedule. The predictable days are computed
+here, including the day after Thanksgiving, which is a holiday only
+because it is proclaimed each year. Days that move from year to year are
+NOT computed:
+  - Washington's Birthday, whose observance the schedule moves to late
+    December (2026: Thursday, December 24).
+  - The spring "State Holiday", which has no fixed date
+    (2026: Good Friday, April 3).
+Pass each such day, and any local court closure, with --holiday
+YYYY-MM-DD; check every computed date against that year's schedule.
+(WeaverSkills 0.3.0; the upstream note said the statute fixes exactly
+thirteen days and anchors the spring holiday near April 26; the firm's
+record of the statute text has no such anchor.)
 """
 
 import argparse
@@ -100,8 +107,9 @@ RULES = {
     ),
     "amended-pleading-response": (
         15, "calendar",
-        "Response to an amended pleading (or within the original answer "
-        "period, whichever is longer)",
+        "Plead to an amended pleading — required only when the court "
+        "orders it; then within 15 days after service of the amended "
+        "pleading unless the order says otherwise",
         "O.C.G.A. § 9-11-15(a)",
     ),
 
@@ -113,8 +121,9 @@ RULES = {
     ),
     "interrogatory-response-with-summons": (
         45, "calendar",
-        "Interrogatory answers due when served with the summons "
-        "(defendant gets 45 days after service of summons)",
+        "Defendant's interrogatory answers — 45 days after service of the "
+        "summons and complaint (use that date as --from); the later of this "
+        "and interrogatory-response governs",
         "O.C.G.A. § 9-11-33(a)",
     ),
     "rfp-response": (
@@ -124,7 +133,9 @@ RULES = {
     ),
     "rfp-response-with-summons": (
         45, "calendar",
-        "RFP response due when served with the summons (45 days)",
+        "Defendant's RFP response — 45 days after service of the summons "
+        "and complaint (use that date as --from); the later of this and "
+        "rfp-response governs",
         "O.C.G.A. § 9-11-34(b)",
     ),
     "rfa-response": (
@@ -135,8 +146,10 @@ RULES = {
     ),
     "rfa-response-with-summons": (
         45, "calendar",
-        "RFA response due when served with the summons (45 days); "
-        "unanswered matters are DEEMED ADMITTED",
+        "Defendant's RFA response — not due before 45 days after service "
+        "of the summons and complaint (use that date as --from); the later "
+        "of this and rfa-response governs; unanswered matters are DEEMED "
+        "ADMITTED",
         "O.C.G.A. § 9-11-36(a)",
     ),
     "discovery-period": (
@@ -345,6 +358,20 @@ def add_months(start: datetime.date, months: int) -> datetime.date:
     return end
 
 
+# Named rules whose period runs from service of a paper other than process, the
+# only periods O.C.G.A. § 9-11-6(e) extends by three days for mail or e-mail
+# service (WeaverSkills 0.3.0). Periods that run from service of the summons and
+# complaint (answer-due, the -with-summons rules, dispossessory-answer), from
+# entry of a judgment or order, from default, or from accrual are not extended.
+MAIL_SERVICE_RULES = {
+    "amended-pleading-response", "interrogatory-response", "rfp-response",
+    "rfa-response", "motion-response",
+}
+
+MAIL_NOT_APPLIED_NOTE = ("  --mail-service not applied: this period does not run from service of a "
+                         "paper other than process (O.C.G.A. § 9-11-6(e))")
+
+
 def compute_rule(start: datetime.date, key: str, mail: bool = False):
     """Deadline for a named rule. Returns (deadline, applied_mail_bool)."""
     days, mode, _desc, _auth = RULES[key]
@@ -352,7 +379,7 @@ def compute_rule(start: datetime.date, key: str, mail: bool = False):
         return add_years(start, YEAR_RULES[key]), False
     if key in MONTH_RULES:
         return add_months(start, MONTH_RULES[key]), False
-    return compute_with_service(start, days, mode, mail)
+    return compute_with_service(start, days, mode, mail and key in MAIL_SERVICE_RULES)
 
 
 def _nth_weekday(year: int, month: int, weekday: int, n: int) -> datetime.date:
@@ -398,9 +425,16 @@ def ga_holidays(year: int) -> set:
     return holidays
 
 
+# Closed days supplied by the caller (--holiday): proclaimed "State Holiday"
+# days, the moved Washington's Birthday, and local court closures.
+EXTRA_HOLIDAYS: set = set()
+
+
 def is_court_day(d: datetime.date) -> bool:
     """True if d is a court day (not a weekend or Georgia legal holiday)."""
     if d.weekday() >= 5:
+        return False
+    if d in EXTRA_HOLIDAYS:
         return False
     if d in ga_holidays(d.year):
         return False
@@ -543,7 +577,23 @@ def main():
         help="Add 3 days for service by mail/e-mail (O.C.G.A. § 9-11-6(e); "
         "response periods only, not process or SOLs)",
     )
+    parser.add_argument(
+        "--holiday",
+        action="append",
+        default=[],
+        metavar="YYYY-MM-DD",
+        help="A closed day the built-in set lacks (proclaimed State Holiday, "
+        "moved Washington's Birthday, local closure); repeatable",
+    )
     args = parser.parse_args()
+    EXTRA_HOLIDAYS.update(parse_date(h) for h in args.holiday)
+    if EXTRA_HOLIDAYS:
+        holiday_note = ("  Also closed (--holiday): " + ", ".join(
+            d.isoformat() for d in sorted(EXTRA_HOLIDAYS))
+            + "; any other floating State Holiday day was not applied")
+    else:
+        holiday_note = ("  Holidays: built-in predictable set only; floating State Holiday "
+                        "days not applied (check the year's schedule; pass --holiday)")
 
     if args.rules:
         list_rules()
@@ -569,8 +619,11 @@ def main():
             months = MONTH_RULES[args.rule]
             span = f"  {months} calendar month{'s' if months != 1 else ''} after"
         print(format_result(start, days, mode, deadline, desc, auth, span))
+        print(holiday_note)
         if applied:
             print(mail_note)
+        elif args.mail_service:
+            print(MAIL_NOT_APPLIED_NOTE)
         if (args.rule in YEAR_RULES and start.month == 2 and start.day == 29
                 and not calendar.isleap(start.year + YEAR_RULES[args.rule])):
             print(LEAP_DAY_NOTE)
@@ -581,6 +634,7 @@ def main():
 
     deadline, applied = compute_with_service(start, args.days, args.mode, args.mail_service)
     print(format_result(start, args.days, args.mode, deadline))
+    print(holiday_note)
     if applied:
         print(mail_note)
     return 0

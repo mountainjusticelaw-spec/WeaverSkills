@@ -11,12 +11,13 @@ description: >
   Georgia Civil Practice Act discovery framework (O.C.G.A. §§ 9-11-26
   to 9-11-37): the scope of discovery, the 50-interrogatory cap,
   requests for production, the requests-for-admission deemed-admitted
-  trap, depositions, the 30-day (45-day if served with the summons)
-  response window, the six-month USCR 5 discovery period, protective
-  orders, supplementation, motions to compel with expenses, and
-  subpoenas.
+  trap, depositions, the 30-day response window (a defendant may take
+  until 45 days after service of the summons and complaint), requests
+  to non-parties under § 9-11-34(c), the six-month USCR 5 discovery
+  period, protective orders, supplementation, motions to compel with
+  expenses, and subpoenas.
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Georgia Discovery
@@ -37,9 +38,20 @@ Court Rules.
 | Trigger | Deadline / event | Authority |
 |---|---|---|
 | Discovery period | **6 months** from the filing of the answer | USCR 5 |
-| Written-discovery responses (served after the answer) | **30 days** after service | O.C.G.A. §§ 9-11-33, 9-11-34, 9-11-36 |
-| Written-discovery responses (served **with the summons**) | **45 days** after service | O.C.G.A. §§ 9-11-33, 9-11-34, 9-11-36 |
+| Written-discovery responses | **30 days** after service of the requests | O.C.G.A. §§ 9-11-33(a)(2), 9-11-34(b)(2), 9-11-36(a)(2) |
+| Defendant's responses | may take until **45 days** after service of the **summons and complaint** on that defendant; the later of the two dates governs (in terms for admissions; the firm's reading for interrogatories and production) | same sections |
 | Extension / shortening of the discovery period | by stipulation or court order | USCR 5 |
+| Pre-answer motion to dismiss | stays discovery until the ruling (ends for a defendant who answers); deadlines extend by the stay | O.C.G.A. § 9-11-12(j) (SB 68, 2025), as recorded in `ga-personal-injury/references/deadlines.md` |
+
+> **WeaverSkills note (0.3.0, 2026-12-04).** Upstream said the 45 days
+> apply to requests "served with the summons" and run from service of
+> the requests. The statute text (`ga-law-references`, FindLaw snapshot
+> current as of 2024-03-28) gives a defendant until 45 days after
+> service of the summons and complaint, whenever the requests were
+> served, and does not tie the 45 days to service of the requests.
+> Example: complaint served March 2, requests served March 10 — the
+> defendant's responses are due on the later of 30 days after March 10
+> and 45 days after March 2, each rolled under § 1-3-1(d)(3).
 
 > Frame day counts and the period start with cites; defer the exact
 > calendar arithmetic (weekend / § 1-4-1 holiday roll-forward under
@@ -60,10 +72,13 @@ Georgia **DOES allow written interrogatories**.
 - **Cap: 50 interrogatories**, **including subparts** (O.C.G.A.
   § 9-11-33). Count each discrete subpart toward the limit; exceeding
   it requires leave of court.
-- Service: any time after commencement (subject to the response-window
-  rules above).
-- Response due: **30 days** after service — **45 days** if served
-  together with the summons (O.C.G.A. § 9-11-33).
+- Service without leave: on the plaintiff after commencement; on any
+  other party with or after service of the summons and complaint on
+  that party (O.C.G.A. § 9-11-33(a)(1)). More than 50 needs leave of
+  court on the showing that paragraph requires.
+- Response due: **30 days** after service; a defendant may take until
+  **45 days** after service of the summons and complaint
+  (O.C.G.A. § 9-11-33(a)(2)).
 - Form: each interrogatory answered separately and fully, under oath,
   with any objection stated in lieu of an answer.
 
@@ -88,8 +103,9 @@ INTERROGATORY NO. 2: [...]
 - Reach documents, electronically stored information, and tangible
   things within a party's possession, custody, or control, and entry
   on land for inspection (O.C.G.A. § 9-11-34).
-- Response due: **30 days** after service (**45 days** if served with
-  the summons).
+- Response due: **30 days** after service; a defendant may take until
+  **45 days** after service of the summons and complaint
+  (O.C.G.A. § 9-11-34(b)(2)).
 - Each request must be responded to specifically; production or a
   stated objection per item.
 
@@ -97,7 +113,9 @@ INTERROGATORY NO. 2: [...]
 
 > ⚠ **The deemed-admitted trap.** Under O.C.G.A. § 9-11-36, a matter
 > is **admitted** unless the party served answers or objects **within
-> the response period** (30 days, or 45 if served with the summons).
+> the response period** (30 days after service of the request; unless
+> the court shortens the time, a defendant is not required to respond
+> before 45 days after service of the summons and complaint).
 > Silence or a late response can conclusively establish the
 > requested facts for the case. This is the single most dangerous
 > discovery device for an unrepresented party — calendar RFA
@@ -107,6 +125,31 @@ INTERROGATORY NO. 2: [...]
   why the party cannot truthfully admit or deny.
 - A party may move to **withdraw or amend** an admission under the
   standard in O.C.G.A. § 9-11-36(b), but relief is not automatic.
+
+### Requests to non-parties — O.C.G.A. § 9-11-34(c)
+
+Georgia lets a party serve a request for production on a **non-party**
+without a subpoena (O.C.G.A. § 9-11-34(c)(1)):
+
+- Serve a copy of the request on **all parties of record**.
+- The non-party or any party may object as provided in § 9-11-34(b).
+- A motion to compel against the non-party under § 9-11-37(a) requires
+  a showing of **good cause**.
+- On request, the requesting party must make reasonable efforts to make
+  what is produced available to the other parties; a reasonable copying
+  charge may be required.
+- Medical providers and health care facilities: a copy of the request
+  must also go to the person whose records are sought (or, if known,
+  that person's counsel) by certified mail or statutory overnight
+  delivery, return receipt requested (§ 9-11-34(c)(2)). The non-party,
+  any party, or that person may object within 20 days of service of the
+  request; after an objection the provider must not furnish the records
+  until the court orders it. Read that paragraph in full before serving;
+  HIPAA authorization and any other notice the provider requires are
+  separate questions.
+
+(WeaverSkills 0.3.0: upstream did not mention this device. Text
+verified against the snapshot in `ga-law-references`.)
 
 ## Depositions — O.C.G.A. §§ 9-11-30, 9-11-31
 
