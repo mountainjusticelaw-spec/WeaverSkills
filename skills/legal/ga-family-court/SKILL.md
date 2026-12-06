@@ -4,8 +4,9 @@ description: >
   Use to choose venue and handle filing mechanics for a Georgia
   domestic-relations case — divorce, separate maintenance, annulment,
   custody and visitation, child support, legitimation and paternity,
-  contempt and modification, adoption, termination of parental rights,
-  and family-violence protective orders. CRITICAL: Georgia has NO
+  contempt and modification, adoption, and family-violence protective
+  orders; flags the matters that belong in juvenile court instead
+  (most termination of parental rights, dependency). CRITICAL: Georgia has NO
   separate statewide family-court trial court — these cases are heard
   in the SUPERIOR COURT (general-jurisdiction trial court), with
   divorce jurisdiction vested by O.C.G.A. § 19-5-1. Some high-volume
@@ -13,12 +14,11 @@ description: >
   local rule / standing order. Triggers: "where do I file for divorce
   in Georgia", "Fulton family division", "Superior Court family case",
   "custody filing Georgia", "Cobb County divorce", "Georgia legitimation
-  filing", "Georgia child support case", "Georgia parenting plan",
-  "Georgia TPO family violence", "Petitioner Respondent divorce
-  Georgia". Venue and procedural skill; defers substantive law to
+  filing", "Georgia child support case", "Georgia TPO family
+  violence". Venue and procedural skill; defers substantive law to
   `ga-family-law`.
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Georgia Family Court — Family Matters in the Superior Court
@@ -57,8 +57,9 @@ parenting plan, the financial-disclosure requirements). A circuit's
 **Family Division standing order** — common in family cases — may add
 **mutual restraining provisions** (preserving the status quo, barring
 dissipation of assets, restricting relocation of children) and
-**mandatory parenting seminars** that take effect on filing. These are
-**per-circuit**: confirm whether the filing court has a standing order
+**parenting seminars** (a circuit may establish a program and the court
+may order parties to attend a seminar of no more than four hours, USCR
+24.8). These are **per-circuit**: confirm whether the filing court has a standing order
 and what it requires before filing.
 
 ## What this venue handles
@@ -68,13 +69,14 @@ and what it requires before filing.
 | Divorce / separate maintenance / annulment | **Yes** (O.C.G.A. § 19-5-1) |
 | Equitable division of property | Yes — with the divorce |
 | Alimony | Yes — with the divorce (O.C.G.A. § 19-6-1 et seq.) |
-| Custody and visitation | **Yes** (O.C.G.A. § 19-9-3) |
+| Custody and visitation | **Yes** (O.C.G.A. § 19-9-3); the superior court may transfer custody or support questions to the juvenile court (O.C.G.A. § 15-11-15) |
 | Child support and modification | **Yes** (O.C.G.A. § 19-6-15) |
-| Legitimation | **Yes** (O.C.G.A. § 19-7-22) |
+| Legitimation | **Yes** (O.C.G.A. § 19-7-22); the juvenile court has concurrent jurisdiction over a legitimation petition concerning a child alleged to be dependent (O.C.G.A. § 15-11-11) |
 | Paternity | **Yes** (O.C.G.A. § 19-7-40 et seq.) |
 | Contempt and modification | **Yes** |
-| Adoption | **Yes** |
-| Termination of parental rights | **Yes** |
+| Adoption | **Yes** — the superior court has exclusive jurisdiction (O.C.G.A. § 19-8-2(a)) |
+| Termination of parental rights | **Generally no.** The juvenile court has exclusive original jurisdiction over termination of the parent-child relationship (O.C.G.A. § 15-11-10(3)(D)), except the superior court's exclusive jurisdiction under Chapters 6 through 9 of Title 19 as those chapters provide, for example terminating parental rights in an adoption under Chapter 8). Confirm which court before drafting |
+| Dependency (deprivation) | **No** — juvenile court (O.C.G.A. § 15-11-10(1)(C)) |
 | **Family-violence protective orders (TPOs)** | **Yes** (O.C.G.A. § 19-13-1 et seq.) — distinct procedure (see below) |
 | UCCJEA / UIFSA jurisdiction | O.C.G.A. § 19-9-40 et seq. / § 19-11-100 et seq. |
 
@@ -88,17 +90,32 @@ and what it requires before filing.
 
 ## Required filings unique to family cases
 
-- **Domestic Relations Financial Affidavit (DRFA).** A sworn statement
-  of income, expenses, assets, and debts is a **standard required
-  filing** in contested divorce, support, and modification matters.
-  Confirm the circuit's current form and exchange/filing deadline with
-  the local rule. Use `ga-draft-declaration` for the sworn form.
-- **Child Support Worksheet.** Where children are involved, the
-  **Georgia Child Support Worksheet** generated through the **Georgia
-  Child Support Commission calculator** (the official income-shares
-  worksheet) is a standard required filing. The substantive
-  income-shares calculation (BCSO table, add-ons, deviations) lives in
-  `ga-family-law` (O.C.G.A. § 19-6-15).
+- **Domestic Relations Financial Affidavit (DRFA) — USCR 24.2.** In
+  any action for temporary or permanent child support, alimony,
+  equitable division of property, modification of support or alimony,
+  or attorney's fees, each party **serves** the sworn financial
+  affidavit on the other party at least **5 days before any temporary
+  or final hearing** (and at least 5 days before mediation); in an
+  emergency action it may be served on or before the hearing date or
+  as the court orders. The form
+  is the statewide one set out in USCR 24.2, not a circuit form. The
+  affidavit is served, not filed: a **certificate of service** is filed
+  with the clerk, and the original is handed up at the hearing or
+  trial. Not required where a complete settlement agreement or consent
+  order resolves everything but the divorce itself, unless the court
+  orders it. Include only the last four digits of Social Security and
+  account numbers and the year of birth. A circuit standing order may
+  require an earlier exchange; check it. Use `ga-draft-declaration` for
+  the sworn form.
+- **Child Support Worksheet — USCR 24.2 and O.C.G.A. § 19-6-15.** Where
+  child support is at issue, the worksheet and schedules "only as
+  promulgated by the Georgia Child Support Commission" are served with
+  the financial affidavit; in a settled case they are attached to the
+  proposed final judgment. The income-shares calculation (BCSO table,
+  add-ons, deviations) lives in `ga-family-law`.
+- **Temporary hearings.** Notice of a temporary hearing is served at
+  least **15 days** before the hearing unless the court orders
+  otherwise (USCR 24.2).
 - **Parenting Plan — mandatory.** A **Parenting Plan is mandatory under
   O.C.G.A. § 19-9-1** in any case involving custody/visitation of a
   minor child (schedule, holidays, decision-making, transportation).
@@ -113,13 +130,32 @@ the same parties have a pending divorce or custody case. Coordinate the
 two cases but do not fold the TPO petition into the divorce/custody
 filing. Key framework features to verify against `ga-family-law`:
 
-- **Free to file** — no filing fee for a family-violence TPO petition;
-  use the standardized **GSCCCA** TPO forms.
-- **Venue** is the **respondent's county** (O.C.G.A. § 19-13-2).
-- The court may issue an **ex parte TPO** good for **up to 30 days**,
-  with a **mandatory hearing within ~30 days** (O.C.G.A. § 19-13-3);
-  after a hearing the court may enter a protective order up to one year
-  (extendable).
+- **No fee** — the clerk may not charge any fee or cost for filing,
+  issuing, registering or serving a family-violence protective order
+  (O.C.G.A. § 15-6-77). Protective orders use the **standardized
+  forms** promulgated under O.C.G.A. § 19-13-53 through the Uniform
+  Superior Court Rules and distributed by the Administrative Office of
+  the Courts; a court may modify the standardized form. Get the current
+  form from the court or clerk, not a copy on file.
+- **Court**: the superior court of the county where the **respondent
+  resides** (O.C.G.A. § 19-13-2(a), which calls this jurisdiction). For
+  a nonresident respondent, the petitioner's county or the county
+  where the act occurred, if the long-arm conditions of § 9-10-91(2) or
+  (3) are met (§ 19-13-2(b)).
+- **Ex parte order** — on a verified petition alleging specific facts,
+  the court may grant temporary relief ex parte; the order stays in
+  effect until the court dismisses it or the hearing occurs (O.C.G.A.
+  § 19-13-3(b)).
+- **Hearing** — within **ten days** of filing the petition or as soon
+  as practical, and **not later than 30 days**; if no hearing is held
+  within 30 days, the petition **stands dismissed** unless the parties
+  agree otherwise. The court may delay dismissal another 30 days if a
+  party is avoiding service (O.C.G.A. § 19-13-3(c), (e)). Calendar the
+  ten-day target and the 30-day outer limit with `ga-deadlines`.
+- **After the hearing** — a protective order lasts up to **one year**;
+  on the petitioner's motion, notice and a hearing, the court may
+  convert a temporary order to one lasting up to **three years** or to
+  a **permanent** order (O.C.G.A. § 19-13-4(c)).
 
 TPO matters are time-sensitive and often involve safety concerns;
 encourage prompt consultation with counsel or a local family-violence
@@ -131,13 +167,20 @@ advocate.
 
 ## Venue and jurisdiction
 
-- File in the **Superior Court of the county of proper venue.** For
-  divorce, venue is **generally the respondent's county** (**O.C.G.A.
-  § 19-5-2**); confirm the Georgia **residency** prerequisite (a bona
-  fide resident period before filing) against `ga-family-law` and
-  § 19-5-2.
-- For a family-violence TPO, venue is the **respondent's county**
-  (§ 19-13-2).
+- File in the **Superior Court of the county of proper venue.** Divorce
+  **residency**: no divorce for a person who has not been a bona fide
+  Georgia resident for **six months** before filing (O.C.G.A. § 19-5-2).
+  Divorce **venue** is the county where the respondent resides (Ga.
+  Const. art. VI, § II, ¶ I). Under the same clause, a nonresident
+  respondent is sued in the petitioner's county; and the petitioner may
+  file in the petitioner's own county if the respondent moved out of
+  that same county within six months before filing and it was both
+  parties' residence when they separated. § 19-5-2 is
+  the residency rule, not the general venue rule; it also lets a
+  nonresident file in the respondent's county against a respondent who
+  has lived in Georgia and in that county for six months.
+- For a family-violence TPO, the **respondent's county**, with the
+  nonresident exception (§ 19-13-2).
 - If there are minor children, confirm Georgia is the child's **home
   state** under the **UCCJEA (O.C.G.A. § 19-9-40 et seq.)** and plead
   the jurisdictional allegations (`ga-family-law`).
@@ -157,8 +200,8 @@ the signature block).
 ## Filing mechanics
 
 1. **Confirm jurisdiction and venue** — Superior Court of the proper
-   county; divorce residency and venue (**§ 19-5-2**); TPO venue
-   (**§ 19-13-2**); UCCJEA home-state allegations for children
+   county; divorce residency (**§ 19-5-2**) and venue (respondent's
+   county, Ga. Const. art. VI, § II, ¶ I); TPO court (**§ 19-13-2**); UCCJEA home-state allegations for children
    (`ga-family-law`).
 2. **Check the circuit's Family Division / standing order** — determine
    whether the filing court has a Family Division or family
@@ -184,11 +227,14 @@ the signature block).
    family-violence TPO petition is free to file). Confirm the county's
    filing fee and the e-filing path: Georgia counties file electronically
    through **PeachCourt** or **Odyssey eFileGA**, depending on the
-   county (`ga-file-packet`, and the venue skill).
+   county (`ga-file-packet`, and the venue skill). A family-violence
+   protective order petition carries no clerk fee (§ 15-6-77).
 6. **Serve** the petition under the applicable service rule (personal
    service of the summons and petition); track the **answer/response**
    window under the Civil Practice Act (`ga-first-30-days`). For a TPO,
-   the ex parte order and hearing notice are served on the respondent.
+   the ex parte order and hearing notice are served on the respondent;
+   the hearing must be held within 30 days of filing or the petition
+   stands dismissed (§ 19-13-3(c)).
 7. **Track the waiting period and disclosures** — confirm the **divorce
    waiting period** (no final no-fault divorce until the statutory
    period runs after service) against `ga-family-law` and § 19-5-3, and
@@ -200,11 +246,14 @@ the signature block).
 - Georgia courts publish self-help family-law **forms and packets**
   (uncontested divorce with/without minor children, legitimation,
   modification) through the Judicial Council / Administrative Office of
-  the Courts and the county clerks; **GSCCCA** publishes the standardized
-  **family-violence TPO** forms. Confirm the current packet and that the
+  the Courts and the county clerks. Family-violence protective orders
+  use the **standardized forms** promulgated under § 19-13-53 and
+  distributed by the Administrative Office of the Courts. Confirm the
+  current packet and that the
   county accepts it.
 - File with the **Clerk of Superior Court** of the county of proper
-  venue (generally the respondent's county, § 19-5-2). Designate the
+  venue (generally the respondent's county; six months' Georgia
+  residency for divorce, § 19-5-2). Designate the
   filer clearly as self-represented in the signature block (no State Bar
   of Georgia number) — see `ga-pro-se`.
 - Clerks and self-help-center staff explain **procedure**, not legal
@@ -251,8 +300,8 @@ the signature block).
   Financial Affidavit and Child Support Worksheet requirements and
   contents
 - `references/tpo-intake.md` — the family-violence TPO intake path
-  (free filing, GSCCCA forms, ex parte order, hearing within ~30 days,
-  § 19-13-1 et seq.)
+  (upstream's description; not shipped — the body above states the
+  rules as checked on 2026-12-06)
 - `../ga-law-references/references/court-rules/` — the Civil Practice
   Act, Uniform Superior Court Rules, and county local-rule / standing-
   order pointers for cross-reference
