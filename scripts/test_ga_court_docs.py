@@ -316,7 +316,7 @@ class GeorgiaFormatCheckTests(unittest.TestCase):
 
 
 class GeorgiaDraftingTextTests(unittest.TestCase):
-    """Guards for statements repaired in the 2026-12-05 daily review.
+    """Guards for statements repaired in the daily reviews from 2026-12-05 on.
 
     These read the SKILL.md text, so they catch a repaired error coming back (for
     example from a re-import of upstream), not whether an agent applies the rule.
@@ -391,6 +391,42 @@ class GeorgiaDraftingTextTests(unittest.TestCase):
         # "mandatory hearing within ~30 days".
         self.assertIsNone(re.search(r"Termination of parental rights\s*\|\s*\*\*Yes\*\*", text))
         self.assertIsNone(re.search(r"within\s+~\s*30\s+days", text))
+
+    def test_family_law_venue_tpo_and_support_rules(self):
+        text = self.read("ga-family-law")
+        self.assertIn("art. VI, § II, ¶ I", text)  # divorce venue is constitutional
+        self.assertIn("ten days", text)  # § 19-13-3(c) hearing
+        self.assertIn("§ 19-6-15(j)", text)  # involuntary loss of income
+        self.assertIn("July 1, 2024", text)  # SB 454 BCSO table date
+        # Earlier text: "(O.C.G.A. § 19-5-2; constitutional venue for divorce)",
+        # "lasting **up to 30 days**" and the "GSCCCA" "SC-15 / SC-16" forms.
+        self.assertNotIn("§ 19-5-2; constitutional venue", text)
+        self.assertIsNone(re.search(r"lasting\s+\*\*up to 30 days", text))
+        self.assertNotIn("SC-15", text)
+        self.assertNotIn("§ 19-5-13 governs", text)
+
+    def test_file_packet_service_and_efiling_rules(self):
+        text = self.read("ga-file-packet")
+        self.assertIn("§ 9-11-3(b)", text)  # civil case filing form
+        self.assertIn("§ 15-6-11", text)  # e-filing mandate is on attorneys
+        self.assertIn("certified process server", text)
+        # Earlier text: "acknowledgment/waiver under **§ 9-11-4.1**" and
+        # "(Tyler Odyssey backbone)" for PeachCourt.
+        self.assertIsNone(re.search(r"waiver under \*\*§ 9-11-4\.1", text))
+        self.assertNotIn("Tyler Odyssey backbone", text)
+
+    def test_first_30_days_answer_clock_exceptions(self):
+        text = self.read("ga-first-30-days")
+        self.assertIn("§ 9-11-12(a)(2)", text)  # SB 68 (2025): a motion alters the answer date
+        self.assertIn("§ 9-11-4(d)(5)", text)  # 60 days after a waiver request
+        self.assertIn("§ 15-10-43(c)", text)  # magistrate answer within 30 days
+        self.assertIn("§ 9-11-60", text)  # after final judgment
+        # Earlier text: "answer per court's order", "often oral on the return
+        # date" and "respond within remaining time".
+        self.assertNotIn("answer per court's order", text)
+        self.assertIsNone(re.search(r"oral(ly)?\s+(made\s+)?on\s+the\s+return\s+date", text))
+        self.assertIsNone(re.search(r"often\s+made\s+orally\s+on\s+the\s+return\s+date", text))
+        self.assertNotIn("respond within remaining time", text)
 
 
 if __name__ == "__main__":

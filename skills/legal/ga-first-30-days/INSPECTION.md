@@ -54,3 +54,7 @@ None in this package.
 ## Conclusion
 
 Adapt (see CHANGES.md). The package is a useful, well-structured Georgia civil drafting aid. Its legal content is upstream-asserted and only partly checked here (see findings); it is not evaluated, and it must not be relied on without attorney review of every rule, deadline, and citation.
+
+## Later review — 2026-12-07
+
+Daily review (Claude, same model family as the inspector; not independent). Findings and repairs are recorded in CHANGES.md rows dated 2026-12-07 and in `reviews/daily/2026-12-07.md`.

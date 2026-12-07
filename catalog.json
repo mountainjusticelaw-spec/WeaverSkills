@@ -1654,7 +1654,7 @@
       "name": "ga-family-law",
       "category": "legal",
       "path": "skills/legal/ga-family-law",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1680,22 +1680,24 @@
       },
       "evidence": [
         "skills/legal/ga-family-law/INSPECTION.md",
-        "skills/legal/ga-family-law/CHANGES.md"
+        "skills/legal/ga-family-law/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
-        "Bundled Title 19 snapshot predates the revised § 19-6-15 effective 2026-01-01; do not compute support from it"
+        "The firm Title 19 snapshot in ga-law-references (FindLaw, current as of 2024-03-28) predates SB 454's January 1, 2026 adjustments; do not compute support from it",
+        "Title 19, Ga. Const. venue and SB 454 statements checked against Justia 2025 Code pages, the signed SB 454 text and the firm Title 19 snapshot (2026-12-07 review, with an independent reviewer); HB 177 (2025) amendment to § 19-13-4 not read; county Family Division practice not checked"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-07"
     },
     {
       "name": "ga-file-packet",
       "category": "legal",
       "path": "skills/legal/ga-file-packet",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1730,15 +1732,16 @@
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "§§ 9-11-3, 9-11-4, 9-11-4.1 and 15-6-11 checked against Justia 2025 and the firm CPA snapshot (2026-12-07 review); county e-filing platforms rest on the 2026-11-17 check; domestic standing orders and portal-generated forms not checked"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-07"
     },
     {
       "name": "ga-first-30-days",
       "category": "legal",
       "path": "skills/legal/ga-first-30-days",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1764,15 +1767,17 @@
       },
       "evidence": [
         "skills/legal/ga-first-30-days/INSPECTION.md",
-        "skills/legal/ga-first-30-days/CHANGES.md"
+        "skills/legal/ga-first-30-days/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Answer timing checked against the 2025 Code text of § 9-11-12 (SB 68, effective 2025-04-21; (a)(2) and (j) read on Justia), the firm § 9-11-4, -15, -55 snapshots and § 15-10-43 (2026-12-07 review); SB 68's § 9(b) application to pending cases is Source-reported from the strategist's reference, not re-read"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-07"
     },
     {
       "name": "ga-fulton",

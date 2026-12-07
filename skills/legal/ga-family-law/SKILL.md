@@ -6,18 +6,18 @@ description: >
   alimony, family-violence protective orders, legitimation, and
   paternity. Covers the 13 grounds for divorce (O.C.G.A. § 19-5-3)
   including no-fault "irretrievably broken", the 6-month residency
-  rule (§ 19-5-2), equitable distribution (*Stokes*; § 19-5-13), the
-  income-shares child-support guidelines (§ 19-6-15), best-interests
-  custody with the mandatory parenting plan (§§ 19-9-3, 19-9-1) and the
+  rule (§ 19-5-2), constitutional divorce venue, equitable distribution
+  (*Stokes*), the income-shares child-support guidelines (§ 19-6-15,
+  as changed January 1, 2026), best-interests custody with the mandatory parenting plan (§§ 19-9-3, 19-9-1) and the
   age-14 child-election quirk, alimony with the adultery/desertion bar
   (§§ 19-6-1, 19-6-5), the Family Violence Act / TPO (§ 19-13-1 et
   seq.), the UCCJEA (§§ 19-9-40 to 19-9-104), UIFSA, common-law
   marriage abolition (§ 19-3-1.1), and legitimation vs. paternity
   (§§ 19-7-22, 19-7-40). Triggers: "file for divorce in Georgia",
   "Georgia child support calculator", "equitable division", "custody
-  best interests Georgia", "modify alimony", "TPO Georgia".
+  best interests Georgia", "modify alimony".
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Georgia Family Law — Divorce, Custody, Child Support, Alimony
@@ -54,19 +54,29 @@ Ch. 11) and the Uniform Superior Court Rules.
   (1974), construes "irretrievably broken." A no-fault petition under
   § 19-5-3(13) cannot result in a divorce **until at least 30 days
   after the date of service** on the respondent.
-- **Residency**: a party must have been a **bona fide resident of
-  Georgia for six months** before filing (O.C.G.A. § 19-5-2). A
-  person stationed on a Georgia military post for one year is treated
-  as a resident.
-- **Venue**: Superior Court of the **respondent's county** of
-  residence (O.C.G.A. § 19-5-2; constitutional venue for divorce).
+- **Residency**: no divorce may be granted to a person who has not
+  been a **bona fide Georgia resident for six months** before filing;
+  a nonresident may sue a spouse who has lived in Georgia and in the
+  filing county for six months (O.C.G.A. § 19-5-2). A person who has
+  been "a resident of any United States army post or military
+  reservation within this state for one year next preceding the filing
+  of the petition may bring an action for divorce in any county
+  adjacent to" the post (§ 19-5-2).
+- **Venue**: the county where the **respondent resides** (Ga. Const.
+  art. VI, § II, ¶ I). Under the same clause a nonresident respondent
+  is sued in the petitioner's county, and the petitioner may file in
+  the petitioner's own county if the respondent moved out of that
+  county within six months before filing and it was the parties'
+  residence when they separated. § 19-5-2 is the residency rule, not
+  the venue rule.
 - **Parties**: in a Georgia divorce the moving party is the
   **PETITIONER** and the other spouse is the **RESPONDENT**.
 - **Property — equitable distribution**: Georgia is an
   **equitable-distribution** state, **not** a community-property
   state. *Stokes v. Stokes*, 246 Ga. 765, 273 S.E.2d 169 (1980),
-  recognized equitable division of marital property; § 19-5-13
-  governs the award. **Separate property** (gifts, inheritance, and
+  recognized equitable division of marital property; the rule is
+  case law, and § 19-5-13 only directs the court to carry a jury's
+  property verdict into effect. **Separate property** (gifts, inheritance, and
   pre-marital assets) is generally **not** divided (O.C.G.A.
   § 19-3-9) unless it has been **commingled** into the marital
   estate.
@@ -94,10 +104,11 @@ Ch. 11) and the Uniform Superior Court Rules.
 
 Georgia divorce, custody, alimony, and equitable-division actions are
 filed in the **Superior Court** (O.C.G.A. § 19-5-1), normally in the
-county where the **respondent resides** (O.C.G.A. § 19-5-2). Some
-high-volume circuits operate a dedicated **Family Division** by local
-rule (Fulton and DeKalb have standing Family Divisions; Cobb and
-Gwinnett run family case-management tracks). Family-division
+county where the **respondent resides** (Ga. Const. art. VI, § II,
+¶ I; see Venue above). Some high-volume circuits operate a dedicated
+**Family Division** or family case-management track by local rule
+(upstream names Fulton and DeKalb for divisions and Cobb and Gwinnett
+for tracks; not checked by WeaverSkills). Family-division
 assignment and local domestic-relations forms are **venue-specific** —
 cross-reference `ga-family-court` and the relevant county venue skill.
 
@@ -125,10 +136,13 @@ cross-reference `ga-family-court` and the relevant county venue skill.
   proceed on the no-fault ground. *Harwell v. Harwell*, 233 Ga. 89
   (1974), is the controlling construction of "irretrievably broken."
 - **Residency (O.C.G.A. § 19-5-2)**: confirm six months of bona fide
-  Georgia residency before filing. The court will dismiss for lack of
-  jurisdiction if the residency requirement is not met.
+  Georgia residency before filing (or, for a nonresident petitioner,
+  that the respondent has lived six months in Georgia and in the
+  filing county). The court will dismiss for lack of jurisdiction if
+  the residency requirement is not met.
 - **Venue**: file in the Superior Court of the **respondent's
-  county**.
+  county**, unless one of the constitutional exceptions applies (see
+  Venue above).
 
 ### Step 2 — File the Petition for Divorce
 
@@ -161,9 +175,14 @@ divorce/alimony actions are authorized by § 19-6-2.
 ### Step 5 — Financial disclosure and discovery
 
 The parties exchange financial information needed to value the
-marital estate and run the child-support worksheet. Use
-`ga-discovery` for the mechanics; the child-support worksheet inputs
-are described below.
+marital estate and run the child-support worksheet. USCR 24.2
+requires each party in a support, alimony, property or fee case to
+**serve** the statewide domestic relations financial affidavit (and,
+where child support is at issue, the Commission's worksheet and
+schedules) at least **5 days before any temporary or final hearing**,
+filing only a certificate of service; `ga-family-court` has the
+details. Use `ga-discovery` for formal discovery; the child-support
+worksheet inputs are described below.
 
 ### Step 6 — Resolution: settlement agreement or trial
 
@@ -171,12 +190,13 @@ are described below.
   Agreement** (and a **Parenting Plan** if there are children); the
   court can enter the **Final Judgment and Decree of Divorce** after
   the 30-day minimum.
-- **Contested**: the court (judge, **not** a jury, decides custody)
-  resolves equitable division, alimony, custody, and child support at
-  a final hearing or bench trial. Either party may demand a jury on
-  the issues a jury may hear in Georgia divorce (e.g., certain
-  property/alimony questions), but **custody is decided by the
-  judge** (§ 19-9-3).
+- **Contested**: the issues are resolved at a final hearing or trial.
+  A jury may decide some issues in a Georgia divorce (for example,
+  property division: § 19-5-13 directs the court to carry "the
+  verdict of the jury disposing of the property" into effect), but
+  **custody is decided by the judge** — it "shall not be decided by a
+  jury" (§ 19-9-3(a)(2)). Confirm on demand which other issues a jury
+  may hear before relying on one.
 
 ### Step 7 — Final Judgment and Decree
 
@@ -185,12 +205,14 @@ marriage, divides marital property and debt equitably, sets alimony
 (if any), incorporates the Parenting Plan and a child-support order
 with the worksheet attached, and restores a former name if requested.
 
-## Equitable division of property — O.C.G.A. § 19-5-13
+## Equitable division of property
 
 Georgia divides **marital property equitably** — meaning **fairly**,
 which is **not necessarily equally**. *Stokes v. Stokes*, 246 Ga.
 765, 273 S.E.2d 169 (1980), established equitable division as
-Georgia's regime; § 19-5-13 governs the equitable award.
+Georgia's regime. The rule is case law; § 19-5-13 directs the court
+to carry a jury's property verdict into effect, which shows that
+property division may be tried to a jury.
 
 ### Marital vs. separate property
 
@@ -214,10 +236,22 @@ any asset claimed as separate.
 
 ## Child support — O.C.G.A. § 19-6-15 (income-shares)
 
-> ⚠ **A revised O.C.G.A. § 19-6-15 took effect January 1, 2026, and
-> is now the controlling statute.** Pull the **current** (post-Jan. 1,
-> 2026) text of § 19-6-15 and use the current worksheet and tables —
-> do not rely on figures or worksheet layouts from earlier versions.
+> ⚠ **SB 454 (2024) changed § 19-6-15 in two stages.** A new Basic
+> Child Support Obligation table took effect **July 1, 2024**. The
+> **parenting time adjustment** (subsection (g)) and the
+> **low-income adjustment** (subsection (i.1), with its table in
+> subsection (p)) took effect **January 1, 2026**, replacing the old
+> parenting-time and low-income *deviations*. Parenting time is now
+> counted in days averaged over two years, and where a child lives
+> equally with both parents the parent earning **less** gross income
+> is the custodial parent. Pull the current text of § 19-6-15 and use
+> the current calculator; do not rely on figures, worksheet layouts,
+> or the firm's 2024 snapshot in `ga-law-references`, which predates
+> these changes. Later Acts listed in Justia's history: HB 499
+> (2024) added § 19-6-15(q) (the guidelines do not apply to support
+> for a dependent adult child under § 19-6-15.1), and HB 1268 (2026,
+> effective July 1, 2026) only inserted a closing quotation mark in
+> (a)(17), per Justia's annotation (neither Act read directly).
 
 Georgia uses the **income-shares** model. The mechanics:
 
@@ -225,19 +259,23 @@ Georgia uses the **income-shares** model. The mechanics:
 2. **Combine** both parents' adjusted gross income.
 3. Apply the **Basic Child Support Obligation (BCSO) table** to the
    combined income and the number of children to find the presumptive
-   basic obligation. *(Verify current BCSO amounts against the
-   post-Jan. 1, 2026 § 19-6-15 schedule.)*
+   basic obligation. *(Verify against the BCSO table in
+   § 19-6-15(o), effective July 1, 2024.)*
 4. **Prorate** the basic obligation between the parents in proportion
    to each parent's share of the combined income.
-5. Apply **adjustments / add-ons**: the cost of the child's **health
-   insurance**, **work-related child care**, and a **parenting-time
-   adjustment**.
+5. Apply the **parenting time adjustment** (§ 19-6-15(g)) to the
+   noncustodial parent's share, add the child's **health insurance**
+   and **work-related child care**. If the result is negative, the
+   custodial parent is the payer.
 
 The result is the **rebuttable presumptive** amount. A court may
 **deviate** from the presumptive amount, but a deviation requires
 **written findings** explaining the basis and why the deviation
-serves the child's best interest. A **self-support reserve /
-low-income adjustment** protects a low-earning obligor.
+serves the child's best interest. After that, the **low-income
+adjustment** (§ 19-6-15(i.1)) applies to a qualifying parent: that
+parent pays "the lesser of such parent's presumptive amount of child
+support or the amount determined using the low-income adjustment
+table" (subsection (p)). The calculator performs this step.
 
 ### Use the official calculator
 
@@ -246,15 +284,27 @@ The **Georgia Child Support Commission** publishes the official
 (csconlinecalc.georgiacourts.gov). Courts expect the worksheet to be
 completed and submitted; run the numbers with the calculator and
 attach the worksheet to the order. *(Confirm the calculator reflects
-the post-Jan. 1, 2026 § 19-6-15 revisions before relying on output.)*
+the parenting time and low-income adjustments in effect since
+January 1, 2026 before relying on output.)*
 
-### Modification — O.C.G.A. § 19-6-15(k)
+### Modification — O.C.G.A. § 19-6-15(j), (k)
 
-A child-support order may be **modified** on a substantial change in
-circumstances. Section 19-6-15(k) recognizes modification where a
-parent has suffered an **involuntary loss of income of 25% or more**,
-among other triggers. Verify the current modification provisions in
-the post-Jan. 1, 2026 statute.
+- **Grounds (§ 19-6-15(k)(1)).** A parent may petition to modify only
+  on "a substantial change in either parent's income and financial
+  status or the needs of the child."
+- **Two-year limit (§ 19-6-15(k)(2)).** The same parent may not file
+  another petition within two years of the final order on that
+  parent's previous petition, except on the grounds the subsection
+  lists (including failure to exercise, or exercise of more,
+  court-ordered parenting time, and an involuntary loss of income).
+- **Involuntary loss of income (§ 19-6-15(j)).** Where a parent loses
+  25 percent or more of income through involuntary job loss, reduced
+  hours, a strike, loss of health, incarceration or similar adversity,
+  the support attributable to the lost income **stops accruing from
+  the date the petition for modification is served** on the other
+  parent. File and serve promptly: support keeps accruing until then.
+
+(Checked on Justia's 2025 Code page for § 19-6-15 on 2026-12-07.)
 
 ## Custody and parenting plans — O.C.G.A. §§ 19-9-1, 19-9-3
 
@@ -263,11 +313,14 @@ the post-Jan. 1, 2026 statute.
 Custody is decided by the **best interests of the child** (O.C.G.A.
 § 19-9-3). There is **no presumption** favoring either parent or any
 particular custody arrangement, and the **judge — not a jury —**
-decides custody. The court weighs the statutory factors at
+decides custody: the issue "shall not be decided by a jury"
+(§ 19-9-3(a)(2)). The court weighs the statutory factors at
 **§ 19-9-3(a)(3)** (the parent-child bond, each parent's capacity to
 provide for the child, home stability, the child's adjustment, and
-the like). Where family violence is present, the child's **safety is
-the primary consideration** (§ 19-9-3(a)(4)).
+the like). Where the judge has made a finding of family violence, the
+judge "shall consider as primary the safety and well-being of the
+child and of the parent who is the victim of family violence"
+(§ 19-9-3(a)(4)(A)).
 
 ### Mandatory parenting plan — O.C.G.A. § 19-9-1
 
@@ -335,11 +388,14 @@ party; and any other relevant equitable factors.
 authorized by O.C.G.A. § 19-6-3; **attorney's fees** in divorce and
 alimony actions are authorized by O.C.G.A. § 19-6-2.
 
-### Termination and modification — § 19-6-19
+### Termination and modification — §§ 19-6-5(b), 19-6-19
 
-Alimony **terminates upon the remarriage** of the recipient.
-Post-decree, alimony is **modifiable** on a change in circumstances
-under O.C.G.A. § 19-6-19, which also includes the Georgia
+Permanent alimony obligations not yet due **terminate on the
+remarriage** of the recipient "unless otherwise provided"
+(O.C.G.A. § 19-6-5(b)); check the decree or agreement for a contrary
+term. Post-decree, alimony is **modifiable** on a change in
+circumstances under O.C.G.A. § 19-6-19, which also includes the
+Georgia
 **cohabitation ("live-in lover") provision** — voluntary cohabitation
 of the recipient with a third party in a meretricious relationship
 can support modification or termination.
@@ -358,19 +414,35 @@ victims of family violence.
   parents and foster children, and others living or formerly living
   in the same household). **Reasonable parental discipline is
   excluded.**
-- **Venue (§ 19-13-2)**: the petition is generally filed where the
-  **respondent resides**.
-- **Ex parte TPO (§ 19-13-3)**: the court may issue an **ex parte
-  temporary protective order** lasting **up to 30 days**, with a
-  hearing required before the order can be extended.
+- **Court (§ 19-13-2)**: the superior court of the county where the
+  **respondent resides** (§ 19-13-2(a)); for a nonresident respondent,
+  the petitioner's county or the county where the act occurred, if the
+  long-arm conditions of § 9-10-91(2) or (3) are met (§ 19-13-2(b)).
+- **Ex parte order (§ 19-13-3(b))**: on a verified petition alleging
+  specific facts, the court may grant temporary relief ex parte; the
+  order stays in effect until the court dismisses it or the hearing
+  occurs.
+- **Hearing (§ 19-13-3(c), (e))**: within **ten days** of filing the
+  petition or as soon as practical, and **not later than 30 days**;
+  with no hearing in 30 days the petition **stands dismissed** unless
+  the parties agree otherwise, and the court may delay dismissal
+  another 30 days if a party is avoiding service.
 - **Protective order (§ 19-13-4)**: after a hearing, the court may
-  enter a protective order for **up to one year**, **extendable to
-  three years or made permanent**. Available relief includes
-  **no-contact** directives, **exclusive use of the residence**,
-  **temporary custody and visitation**, **temporary support**, and
-  **possession of property**.
-- **No filing fee**; the **GSCCCA** publishes the standard TPO forms
-  (the SC-15 / SC-16 series). Cross-reference `references/forms.md`.
+  enter a protective order for **up to one year**; on motion, notice
+  and hearing it may be converted to **three years or permanent**
+  (§ 19-13-4(c)). Available relief includes **no-contact**
+  directives, **exclusive use of the residence**, **temporary custody
+  and visitation**, **temporary support**, and **possession of
+  property**.
+- **No fee**: the clerk may not charge for filing, issuing,
+  registering or serving a family-violence protective order
+  (§ 15-6-77). Protective **orders** use the standardized forms
+  promulgated under § 19-13-53 through the Uniform Superior Court
+  Rules and distributed by the Administrative Office of the Courts;
+  ask the court or clerk for the current petition and order forms.
+  § 19-13-4 was amended by HB 177 (2025, effective July 1, 2025),
+  which WeaverSkills has not read; check the current relief list.
+  Procedure detail: `ga-family-court`.
 
 ## Jurisdiction over children and interstate support
 
@@ -422,18 +494,21 @@ These are **different** proceedings and are frequently confused.
 ## Common pro se mistakes
 
 1. **Filing before meeting the six-month residency** (§ 19-5-2) —
-   the court will dismiss for lack of jurisdiction.
+   the petitioner, or for a nonresident petitioner the respondent
+   (six months in Georgia and the county), must meet it, or the court
+   will dismiss for lack of jurisdiction.
 2. **Expecting an instant no-fault divorce** — § 19-5-3(13) bars a
    divorce until at least **30 days after service**.
 3. **Treating Georgia as a community-property (50/50) state** — it is
    **equitable distribution**; division is fair, not automatically
-   equal (*Stokes*; § 19-5-13).
+   equal (*Stokes*).
 4. **Losing separate property through commingling** — keep
    gift/inheritance/pre-marital assets segregated and traceable
    (§ 19-3-9).
-5. **Skipping the official child-support worksheet** — courts require
-   the Georgia Child Support Commission worksheet; run the current
-   (post-Jan. 1, 2026) § 19-6-15 calculator.
+5. **Skipping the official child-support worksheet** — USCR 24.2
+   requires the Georgia Child Support Commission worksheet; run the
+   current calculator, which applies the parenting time and
+   low-income adjustments in effect since January 1, 2026.
 6. **Omitting a parenting plan** — a parenting plan is **mandatory**
    in any custody case (§ 19-9-1).
 7. **Assuming a 14-year-old's choice always controls** — the
@@ -470,7 +545,7 @@ These are **different** proceedings and are frequently confused.
   (§ 19-5-2), venue, the 30-day post-service minimum, and the
   step-by-step procedure
 - `references/property-distribution.md` — equitable division
-  (*Stokes*; § 19-5-13), marital vs. separate property, and
+  (*Stokes*), marital vs. separate property, and
   commingling (§ 19-3-9)
 - `references/child-support.md` — income-shares mechanics, BCSO
   table, add-ons, deviations, and modification (§ 19-6-15; flag the
@@ -492,5 +567,5 @@ These are **different** proceedings and are frequently confused.
   pre-1997 carve-out (§ 19-3-1.1)
 - `references/forms.md` — annotated index of Georgia and venue
   domestic-relations forms (divorce petition, parenting plan,
-  child-support worksheet, GSCCCA TPO SC-15/SC-16 series)
+  child-support worksheet, standardized family-violence forms)
 - `references/examples/` — worked Georgia examples
