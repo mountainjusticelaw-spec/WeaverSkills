@@ -75,8 +75,8 @@ first day excluded, last day counted, roll forward off a weekend or
 | Summons & civil complaint | **30 days** to answer | O.C.G.A. § 9-11-12(a) |
 | Summons & complaint, waiver of service returned in time | **60 days** after the waiver request was sent | O.C.G.A. § 9-11-4(d)(5) |
 | Service by publication | **60 days** from the order for publication | O.C.G.A. § 9-11-4(f)(1)(C) |
-| § 9-11-12 motion denied or deferred to trial | **15 days** after notice of the court's action, unless the court sets a different time | O.C.G.A. § 9-11-12(a)(2)(A) (2025) |
-| Motion for more definite statement granted | **15 days** after the more definite statement is served | O.C.G.A. § 9-11-12(a)(2)(B) (2025) |
+| § 9-11-12 motion denied or deferred to trial (State and Superior Court only; see below) | **15 days** after notice of the court's action, unless the court sets a different time | O.C.G.A. § 9-11-12(a)(2)(A) (2025) |
+| Motion for more definite statement granted (State and Superior Court only) | **15 days** after the more definite statement is served | O.C.G.A. § 9-11-12(a)(2)(B) (2025) |
 | Amended complaint | response optional; if the court orders one, **15 days** after service of the amended pleading unless the order says otherwise | O.C.G.A. § 9-11-15(a) |
 | Dispossessory (eviction) affidavit | **7 days** to answer | O.C.G.A. § 44-7-51(b) |
 | Magistrate Court statement of claim | **30 days** after service; written, or oral to the judge or clerk, who writes it down | O.C.G.A. § 15-10-43(c) |
@@ -352,9 +352,10 @@ This is the heart of the "first 30 days" stakes:
 
 - **File** in the court named in the caption (State, Superior, or
   Magistrate) by the deadline, with the civil-action file number.
-- **E-file or file on paper** — attorneys must e-file civil papers in
+- **E-file or file in person** — attorneys must e-file civil papers in
   superior court (O.C.G.A. § 15-6-11(b)(1)); a self-represented party
-  may file on paper at the courthouse (§ 15-6-11(b)(3)(B)) or e-file
+  may file in person at the clerk's office (§ 15-6-11(b)(3)(B); ask
+  whether the clerk takes paper or uses a public terminal) or e-file
   through the county's platform. See `ga-file-packet` and the venue
   skill (`ga-fulton`, `ga-cobb`, `ga-gwinnett`, `ga-county-courts`).
 - **Pay the answer filing fee** or apply for a pauper's affidavit /

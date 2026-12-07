@@ -10,7 +10,7 @@ description: >
   the filing court and its e-filing platform (Odyssey eFileGA for
   Fulton and Gwinnett, PeachCourt or Tyler for Cobb; the county map at
   georgiacourts.gov/efile-court-records), who must e-file (O.C.G.A.
-  § 15-6-11; self-represented parties may file on paper), the
+  § 15-6-11; self-represented parties may file in person), the
   documents a new civil action needs (complaint, summons, civil case
   filing form under § 9-11-3(b), filing fee or § 9-15-2 pauper's
   affidavit, return of service), USCR 36.16 e-filing, service of
@@ -41,8 +41,13 @@ January 1, 2019, pleadings and papers "filed by an attorney" in a
 civil case in superior court shall be filed electronically. The
 mandate is on attorneys: a filing "made physically at the courthouse
 by … an individual who is not an attorney" is excepted
-(§ 15-6-11(b)(3)(B)), so a self-represented party may file on paper
-at the clerk's office even where lawyers must e-file. For State and
+(§ 15-6-11(b)(3)(B)), so a self-represented party may file at the
+clerk's office in person even where lawyers must e-file. The statute
+requires a public access terminal in the clerk's office only for an
+attorney or the attorney's designee filing in person; it is silent on
+how the clerk takes a non-attorney's filing, so ask the clerk whether
+it takes paper or directs filers to a terminal. A pauper's affidavit
+is also outside the mandate (§ 15-6-11(b)(3)(A)(i)). For State and
 Magistrate Court, check the clerk's e-filing rules. Electronic filing
 mechanics are in **USCR 36.16** ("Electronic Filing") and the court's
 own e-filing rules.
@@ -105,7 +110,7 @@ Signature and format conventions for e-filed papers (for example an
 "/s/ Name" signature) are set by USCR 36.16, the e-filing provider's
 terms and the court's own e-filing rules; this skill has not checked
 their text, so confirm the accepted signature form with the clerk.
-A self-represented party filing on paper signs by hand.
+A self-represented party filing paper at the counter signs by hand.
 
 ## Step 4 — Service of process (O.C.G.A. § 9-11-4)
 
