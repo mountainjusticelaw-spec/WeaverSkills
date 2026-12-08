@@ -131,8 +131,10 @@ Superior Court before filing.
   19.1 repeats the procedure for superior courts. Use them when, for
   example, a State Court case turns out to involve a
   superior-exclusive subject. **Costs trap:** after a transfer order
-  the plaintiff must pay the accrued costs within **20 days** of the
-  cost bill, or the case **automatically stands dismissed** without
+  the clerk sends the plaintiff (or counsel) a cost bill, and the
+  plaintiff must pay the accrued costs within **20 days of mailing or
+  delivery of the cost bill**, or the case **automatically stands
+  dismissed** without
   prejudice (Uniform Transfer Rules T-10(a) and T-11; USCR 19.1(F),
   (G); T-11 does not apply in magistrate courts).
 - **Standing orders by document number** — Gwinnett publishes its

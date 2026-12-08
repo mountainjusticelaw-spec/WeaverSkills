@@ -113,10 +113,14 @@ that attach automatically or by judge:
   court at the hearing. Notice of a temporary hearing must be served
   at least **15 days** before it unless the court orders otherwise.
   Failure to furnish the affidavit can lead to contempt, a
-  continuance or other sanctions. Exceptions: no affidavits are needed
-  in a case filed with a complete separation agreement or consent
-  order (unless the court orders them), and in emergency actions they
-  may be served on or before the hearing date.
+  continuance or other sanctions. Exceptions: in a case filed with a
+  complete separation agreement or consent order **resolving every
+  issue except the divorce itself**, financial affidavits are not
+  required unless the court orders them, but where child support is
+  involved a completed worksheet and schedules must still be attached
+  to the proposed final judgment; in emergency actions the affidavit,
+  worksheet and schedules may be served on or before the hearing date
+  or as the court orders.
 
 ## In-person hearings — etiquette
 
@@ -179,8 +183,8 @@ injunctions, contempt, post-judgment exams):
   tort suits are heard here.
 - **Magistrate Court is informal, but the evidence rules still
   apply.** The Civil Practice Act does not govern magistrate
-  proceedings except where the magistrate statutes say so (O.C.G.A.
-  § 15-10-42, pointing to §§ 15-10-43(g) and 15-10-50), and pretrial
+  proceedings except through subsection (g) of §§ 15-10-43 and
+  15-10-50 (O.C.G.A. § 15-10-42), and pretrial
   discovery needs the court's permission (Uniform Magistrate Court
   Rule 40). Do **not** tell a party the rules of evidence are relaxed:
   O.C.G.A. § 24-1-2(b) applies them to nonjury trials and fact-finding
@@ -209,7 +213,11 @@ injunctions, contempt, post-judgment exams):
   must pay the rent found due, and future rent, into the reviewing
   court's registry (§ 44-7-56(b)(3), (4)). **No appeal lies from a
   default judgment** or from a dismissal for the plaintiff's
-  nonappearance; review is by petition for review (§ 15-10-41(b)(2)).
+  nonappearance; review is by petition for review (§ 15-10-41(b)(2)),
+  and the same clocks apply to that petition: 30 days after the
+  judgment is filed or recorded (§ 5-3-7(b)), or, for a dispossessory
+  judgment, 7 days from entry, since § 44-7-56(b)(1) covers a
+  "petition for review" as well as a notice of appeal.
   So answer on time and appear at the magistrate hearing with
   documents and witnesses: a default leaves only the narrower petition
   route.
