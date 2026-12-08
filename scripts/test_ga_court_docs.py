@@ -428,6 +428,49 @@ class GeorgiaDraftingTextTests(unittest.TestCase):
         self.assertIsNone(re.search(r"often\s+made\s+orally\s+on\s+the\s+return\s+date", text))
         self.assertNotIn("respond within remaining time", text)
 
+    def test_fulton_efiling_and_business_division_rules(self):
+        text = self.read("ga-fulton")
+        self.assertIn("§ 15-6-11", text)  # the e-filing mandate binds attorneys
+        self.assertIn("§ 15-10-53", text)  # magistrate e-filing rests on the court's own rules
+        self.assertIn("Rule 1004", text)  # MABCD entry by committee transfer
+        self.assertIn("commercial real property", text)  # § 15-5A-3(a)(1)(B)(i)
+        # Earlier text: PeachCourt "built on the Tyler Odyssey backbone", a
+        # statutory e-file mandate for Magistrate cases, "no paper accepted"
+        # and "No fixed dollar threshold" for MABCD.
+        self.assertNotIn("Tyler Odyssey backbone", text)
+        self.assertNotIn("Superior, State, and Magistrate civil", text)
+        self.assertNotIn("no paper accepted", text)
+        self.assertNotIn("No fixed dollar threshold", text)
+
+    def test_gwinnett_post_judgment_discovery_and_transfer_rules(self):
+        text = self.read("ga-gwinnett")
+        self.assertIn("§ 15-10-50(g)", text)  # § 9-11-69 discovery in magistrate court
+        self.assertIn("Uniform Transfer Rules", text)
+        self.assertIn("January 2020", text)  # Fulton State joined MABCD
+        # Earlier text: a $5,000 trigger for post-judgment discovery, Gwinnett
+        # as the "only county" with both courts in MABCD, and Gwinnett-specific
+        # "Superior Court Transfer Rules".
+        self.assertNotIn("$5,000", text)
+        self.assertNotIn("only county to enroll", text)
+        self.assertNotIn("Superior Court Transfer Rules", text)
+
+    def test_hearings_uscr_6_3_default_and_magistrate_appeals(self):
+        text = self.read("ga-hearings")
+        self.assertIn("Request for Oral Hearing", text)
+        self.assertIn("decided without oral hearing", text)  # USCR 6.3 default
+        self.assertIn("USCR 7.1", text)  # pretrial conference
+        self.assertIn("§ 15-10-41(b)(2)", text)  # no appeal from a magistrate default
+        self.assertIn("§ 44-7-56", text)  # 7-day dispossessory appeal
+        self.assertIn("certificate of service", text)  # USCR 24.2
+        # Earlier text: USCR 6.4 as the hearing-setting rule, USCR 5 for status
+        # conferences, the affidavit "on file before the hearing" and relaxed
+        # rules of evidence in magistrate court.
+        self.assertIsNone(re.search(r"\|\s*USCR 6\.4\s*\|", text))
+        self.assertNotIn("Rule Nisi under USCR 6.4", text)
+        self.assertNotIn("Court-initiated; USCR 5", text)
+        self.assertNotIn("must be on file before the hearing", text)
+        self.assertIsNone(re.search(r"rules of evidence\s+are\s+\*\*relaxed", text))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1783,7 +1783,7 @@
       "name": "ga-fulton",
       "category": "legal",
       "path": "skills/legal/ga-fulton",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1809,21 +1809,23 @@
       },
       "evidence": [
         "skills/legal/ga-fulton/INSPECTION.md",
-        "skills/legal/ga-fulton/CHANGES.md"
+        "skills/legal/ga-fulton/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "E-filing systems (georgiacourts.gov chart and Fulton court pages), MABCD entry rules and the Fulton Magistrate pamphlets checked 2026-12-08 by a research agent; §§ 15-5A-3 and 15-6-11 checked against the 2025 Code on Justia; whether Fulton Magistrate takes paper from self-represented filers not confirmed; judge counts and the 1976 State Court act not checked"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-08"
     },
     {
       "name": "ga-gwinnett",
       "category": "legal",
       "path": "skills/legal/ga-gwinnett",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1849,21 +1851,23 @@
       },
       "evidence": [
         "skills/legal/ga-gwinnett/INSPECTION.md",
-        "skills/legal/ga-gwinnett/CHANGES.md"
+        "skills/legal/ga-gwinnett/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Magistrate post-judgment discovery (§§ 15-10-50, 9-11-69), the Uniform Transfer Rules page and Gwinnett's 2016 MABCD opt-in checked 2026-12-08 by a research agent; whether Gwinnett still participates in MABCD, the ADR program, standing-order numbers and judge counts not checked"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-08"
     },
     {
       "name": "ga-hearings",
       "category": "legal",
       "path": "skills/legal/ga-hearings",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1889,15 +1893,17 @@
       },
       "evidence": [
         "skills/legal/ga-hearings/INSPECTION.md",
-        "skills/legal/ga-hearings/CHANGES.md"
+        "skills/legal/ga-hearings/CHANGES.md",
+        "scripts/test_ga_court_docs.py"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "USCR 5, 6.1-6.4, 7.1, 24.2 and 24.8, magistrate procedure (§§ 15-10-41, -42, 24-1-2, UMCR 31, 40) and appeal times (§§ 5-3-7, 44-7-56) checked 2026-12-08 against the firm USCR snapshot, courtrules.net, the 2025 Code and firm snapshots (independent reviewer); the Uniform State Court Rules and etiquette guidance not checked"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-08"
     },
     {
       "name": "ga-law-references",
