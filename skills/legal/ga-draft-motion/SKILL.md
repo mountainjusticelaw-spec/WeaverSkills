@@ -14,7 +14,7 @@ description: >
   for sworn facts, `ga-draft-order` for the proposed order, and the
   relevant venue and subject-matter skills.
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Draft a Georgia Motion
@@ -32,18 +32,27 @@ format. Georgia motion practice is governed by the Civil Practice Act
 (e.g., O.C.G.A. § 9-11-12(b)(6), § 9-11-56, § 9-11-37(a),
 § 9-11-55(b)), and the Uniform Superior Court Rules (USCR 6 governs
 motion practice; the parallel Uniform State Court Rules apply in State
-Court).
+Court). Rule text below was checked against the official Uniform
+Superior Court Rules PDF dated 2025-03-06 and the firm's rule snapshot
+in `../ga-law-references/references/court-rules/`; confirm the current
+text and the assigned judge's standing orders before filing.
 
-## Motion timing under USCR 6
+## Motion practice under USCR 6
 
-| Event | Timing |
+| Rule | What it requires |
 |---|---|
-| Response to a motion | 30 days after service (USCR 6.2) |
-| Request for oral hearing | Within the response period; must be requested or it may be waived (USCR 6.3) |
-| Summary-judgment motion | Served at least 30 days before the hearing (O.C.G.A. § 9-11-56(c)) |
+| USCR 6.1 | Every pretrial motion (unless consented to by all parties) must include or be accompanied by **citations of supporting authorities** and, where unstipulated facts are relied on, **supporting affidavits or citations to the record**. A party who e-files a motion or response must **e-mail** the opposing parties and the assigned judge (or designee) contemporaneously, and no later than 24 hours after e-filing |
+| USCR 6.2 | Response due **30 days after service** of the motion, unless the judge orders otherwise or law provides otherwise. **State Court Rule 6.2:** 30 days or the hearing date, whichever is sooner |
+| USCR 6.3 | Motions are **decided without oral hearing** unless the court orders otherwise (motions for new trial and j.n.o.v. excepted). Oral argument on **summary judgment** is available on a separate pleading captioned in the case and titled **"Request for Oral Hearing,"** filed with the motion or **not later than five days after the time for response**. For other motions, a hearing is held only if the court orders one (a reading of "unless otherwise ordered by the court") |
+| USCR 6.4 | Motions to compel: quote verbatim or attach each request at issue, state the objection or response claimed insufficient and the grounds, and give the reasons; before filing, **confer in good faith** and file a statement certifying the conference and that it failed (also applies to motions to quash and for protective order) |
+| USCR 6.5 | Summary judgment: annex to the notice of motion a **separate, short and concise statement of each theory of recovery and of each material fact** as to which the movant contends there is no genuine issue. The response must include a separate statement of each material fact claimed to be genuinely disputed |
+| USCR 6.6 | File summary-judgment motions early enough not to delay trial |
+| USCR 6.7 | Emergency motions: on written notice and good cause the judge may shorten or waive time limits (not for summary judgment) or grant an immediate hearing on any matter requiring expedited procedure; the motion must explain in detail why |
+| O.C.G.A. § 9-11-56(c) | Summary-judgment motion served **at least 30 days before the hearing** |
 
-When a hearing is sought, prepare a **Rule Nisi / Notice of Hearing**
-under USCR 6.3 (see `ga-draft-note`) for the judge to set the date.
+A **Rule Nisi** or **Notice of Hearing** is a practice document, not a
+USCR 6 requirement; use one when the court or local practice calls for
+it (see `ga-draft-note`, `ga-schedule-hearing`).
 
 ## Standard motion structure
 
@@ -115,21 +124,25 @@ ga-statewide-format]
 - **Certificate of service** — subsequent papers are served and the
   service certified under O.C.G.A. § 9-11-5; place the certificate of
   service at the foot of the motion.
-- **Rule Nisi / Notice of Hearing** — when a hearing is sought, attach
-  or file the scheduling document under USCR 6.3 (see `ga-draft-note`).
+- **Request for Oral Hearing / Rule Nisi / Notice of Hearing** — on
+  summary judgment, argument requires a separate "Request for Oral
+  Hearing" (USCR 6.3). A Rule Nisi or Notice of Hearing is used where
+  the court or local practice calls for one (see `ga-draft-note`).
 - **Format defaults** — line numbering down the left margin and a
-  footer "Page X of Y" are marketplace format defaults applied through
-  `ga-statewide-format`.
+  footer "Page X of Y" are house defaults applied through
+  `ga-statewide-format`; the Civil Practice Act and the Uniform Rules
+  do not require line numbering.
 
 ## Common motion types
 
 | Motion | Authority | Notes |
 |---|---|---|
 | Motion to Dismiss | O.C.G.A. § 9-11-12(b)(6) | Failure to state a claim |
-| Motion for Summary Judgment | O.C.G.A. § 9-11-56 | Served at least 30 days before hearing; *Lau's Corp. v. Haskins*, 261 Ga. 491 (1991) (movant may point to absence of evidence) |
-| Motion to Compel | O.C.G.A. § 9-11-37(a) | Attach the deficient responses |
-| Motion to Set Aside Default | O.C.G.A. § 9-11-55(b) | Open as of right within 15 days plus costs under § 9-11-55(a); otherwise providential/excusable/proper case + four conditions |
-| Motion for Protective Order | O.C.G.A. § 9-11-26(c) | Discovery-shielding |
+| Motion for Summary Judgment | O.C.G.A. § 9-11-56; USCR 6.5 | Served at least 30 days before hearing; annex the USCR 6.5 statement of material facts; supporting affidavits must meet § 9-11-56(e) (`ga-draft-declaration`); *Lau's Corp. v. Haskins*, 261 Ga. 491 (1991) (movant may point to absence of evidence) |
+| Motion to Compel | O.C.G.A. § 9-11-37(a); USCR 6.4 | Quote or attach each request and response at issue; certify the good-faith conference (USCR 6.4(B)) |
+| Motion to Open Default (before final judgment) | O.C.G.A. § 9-11-55(b) | Open as of right within 15 days of default by filing defenses and paying costs (§ 9-11-55(a)); after that, the court's discretion for providential cause, excusable neglect, or a proper case, on a showing **made under oath** that sets up a meritorious defense, offers to plead instanter, and announces ready to proceed to trial. Draft the sworn showing with `ga-draft-declaration` |
+| Motion to Set Aside a Default **Judgment** | O.C.G.A. § 9-11-60 | Different rule from § 9-11-55(b), which applies only before final judgment. See `ga-consumer-debt` for the routes after a final default judgment |
+| Motion for Protective Order | O.C.G.A. § 9-11-26(c); USCR 6.4(B) | Discovery-shielding; the USCR 6.4(B) conference and certificate apply |
 | Motion to Amend | O.C.G.A. § 9-11-15 | As of right before entry of the pretrial order |
 
 ## Argument structure — the pro-se drafting framework
@@ -148,11 +161,15 @@ court will struggle to engage with.
 
 - [ ] Caption matches the assigned court and county (O.C.G.A. § 9-11-10(a))
 - [ ] Title in ALL CAPS centered between caption and body
+- [ ] Citations of authority and record support included (USCR 6.1)
+- [ ] Summary judgment: USCR 6.5 statement of material facts annexed; "Request for Oral Hearing" filed with the motion or within 5 days after the response time if argument is wanted (USCR 6.3)
+- [ ] Discovery motion: USCR 6.4(B) conference certificate attached
+- [ ] After e-filing: e-mail to opposing parties and the judge or designee within 24 hours (USCR 6.1)
 - [ ] All cited rules and statutes correct (run `ga-fact-check`)
 - [ ] Affirmative defenses and counter-arguments addressed
 - [ ] Signature block complete (Pro Se / Georgia Bar No.)
 - [ ] Certificate of Service complete (O.C.G.A. § 9-11-5)
-- [ ] Rule Nisi / Notice of Hearing prepared if a hearing is sought
+- [ ] Rule Nisi / Notice of Hearing prepared if the court or local practice calls for one
 - [ ] Proposed Order drafted as a **separate** document (`ga-draft-order`)
 - [ ] Supporting Affidavit(s) drafted (`ga-draft-declaration`)
 - [ ] Format check passes (`scripts/format-check.py`)

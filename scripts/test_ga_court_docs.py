@@ -16,6 +16,7 @@ from __future__ import annotations
 import datetime as dt
 import importlib.util
 import io
+import re
 import subprocess
 import sys
 import tempfile
@@ -312,6 +313,206 @@ class GeorgiaFormatCheckTests(unittest.TestCase):
         copies = sorted(LEGAL.glob("*/scripts/format-check.py"))
         self.assertEqual(len(copies), 6)
         self.assertEqual({p.read_bytes() for p in copies}, {FORMAT_CHECK.read_bytes()})
+
+
+class GeorgiaDraftingTextTests(unittest.TestCase):
+    """Guards for statements repaired in the daily reviews from 2026-12-05 on.
+
+    These read the SKILL.md text, so they catch a repaired error coming back (for
+    example from a re-import of upstream), not whether an agent applies the rule.
+    """
+
+    def read(self, skill: str) -> str:
+        path = LEGAL / skill / "SKILL.md"
+        if not path.is_file():
+            self.skipTest(f"{skill} package not present")
+        return path.read_text(encoding="utf-8")
+
+    def test_declaration_cites_the_unsworn_declarations_act_and_its_limit(self):
+        text = self.read("ga-draft-declaration")
+        self.assertIn("§ 9-1-1", text)
+        self.assertIn("physically located", text)  # § 9-1-1(c) and (f): declarant outside the U.S.
+        self.assertIn("28 U.S.C. § 1746", text)
+        # § 9-10-111 (verified answer) and § 24-1-2 (Evidence Code scope) authorize no
+        # unsworn declaration; they may appear only in the sentence that says so.
+        # Earlier text: "permitted by the O.C.G.A. § 9-10-111 / § 24-1-2 framework" (any wrapping).
+        self.assertIsNone(re.search(r"permitted\s+by\s+the\s+O\.C\.G\.A\.\s+§\s*9-10-111", text))
+        self.assertIsNone(re.search(r"9-10-111\s*/\s*§\s*24-1-2\s+framework\s+\(state\)", text))
+
+    def test_motion_states_uscr_6_3_request_timing_and_6_5(self):
+        text = self.read("ga-draft-motion")
+        self.assertIn("Request for Oral Hearing", text)
+        self.assertIn("five days after the time for response", text)
+        self.assertIn("USCR 6.5", text)
+        self.assertIsNone(re.search(r"within\s+the\s+response\s+period", text, re.I))
+        self.assertIn("9-11-60", text)  # default judgment, distinct from § 9-11-55(b)
+
+    def test_note_no_longer_cites_uscr_6_4_for_hearings(self):
+        text = self.read("ga-draft-note")
+        self.assertIsNone(re.search(r"6\.3\s*/\s*6\.4", text))
+        self.assertIsNone(re.search(r"within\s+the\s+response\s+period", text, re.I))
+        self.assertIn("REQUEST FOR ORAL HEARING", text)
+
+    # 2026-12-06 daily review.
+
+    def test_order_states_entry_rule_and_default_judgment_predicates(self):
+        text = self.read("ga-draft-order")
+        # § 9-11-58(b): entry needs the civil case disposition form.
+        self.assertIn("civil case disposition form", text)
+        # § 9-11-55(a) unliquidated damages and 50 U.S.C. § 3931 affidavit.
+        self.assertRegex(text, r"unliquidated")
+        self.assertIn("50 U.S.C. § 3931", text)
+        self.assertIn("either party may demand a jury", text)  # § 9-11-55(a)
+        self.assertIn("no genuine issue", text)  # § 9-11-56(c) summary-judgment form
+        # Earlier text: "effective only when it is **signed by the judge and filed
+        # with the clerk** (entry by filing, O.C.G.A. § 9-11-58)" — no form.
+        self.assertIsNone(re.search(r"entry\s+by\s+filing,\s+O\.C\.G\.A\.\s+§\s*9-11-58\)", text))
+
+    def test_fact_check_grades_misses_and_drops_anchor_and_copyright_claims(self):
+        text = self.read("ga-fact-check")
+        self.assertIn("NOT FOUND", text)
+        self.assertIn("Rule 24(d)", text)
+        self.assertIn("SB 255", text)
+        # Earlier text: "These citations are verified and may be relied on as anchors"
+        # and "paywalled/copyrighted"; and a CourtListener miss reported as
+        # "no such case found".
+        self.assertIsNone(re.search(r"verified\s+and\s+may\s+be\s+relied\s+on", text))
+        self.assertIsNone(re.search(r"paywalled\s*/\s*copyrighted", text))
+        self.assertIsNone(re.search(r"no\s+such\s+case\s+found", text))
+
+    def test_family_court_tpr_and_tpo_hearing_rules(self):
+        text = self.read("ga-family-court")
+        self.assertIn("§ 15-11-10", text)  # juvenile court: termination of parental rights
+        self.assertIn("ten days", text)  # § 19-13-3(c) hearing
+        self.assertIn("stands dismissed", text)
+        self.assertIn("USCR 24.2", text)
+        self.assertIn("§ 19-13-2(a)", text)  # subsection letters, not (1)/(2)
+        # Earlier text: "| Termination of parental rights | **Yes** |" and
+        # "mandatory hearing within ~30 days".
+        self.assertIsNone(re.search(r"Termination of parental rights\s*\|\s*\*\*Yes\*\*", text))
+        self.assertIsNone(re.search(r"within\s+~\s*30\s+days", text))
+
+    def test_family_law_venue_tpo_and_support_rules(self):
+        text = self.read("ga-family-law")
+        self.assertIn("art. VI, § II, ¶ I", text)  # divorce venue is constitutional
+        self.assertIn("ten days", text)  # § 19-13-3(c) hearing
+        self.assertIn("§ 19-6-15(j)", text)  # involuntary loss of income
+        self.assertIn("July 1, 2024", text)  # SB 454 BCSO table date
+        # Earlier text: "(O.C.G.A. § 19-5-2; constitutional venue for divorce)",
+        # "lasting **up to 30 days**" and the "GSCCCA" "SC-15 / SC-16" forms.
+        self.assertNotIn("§ 19-5-2; constitutional venue", text)
+        self.assertIsNone(re.search(r"lasting\s+\*\*up to 30 days", text))
+        self.assertNotIn("SC-15", text)
+        self.assertNotIn("§ 19-5-13 governs", text)
+
+    def test_file_packet_service_and_efiling_rules(self):
+        text = self.read("ga-file-packet")
+        self.assertIn("§ 9-11-3(b)", text)  # civil case filing form
+        self.assertIn("§ 15-6-11", text)  # e-filing mandate is on attorneys
+        self.assertIn("certified process server", text)
+        # Earlier text: "acknowledgment/waiver under **§ 9-11-4.1**" and
+        # "(Tyler Odyssey backbone)" for PeachCourt.
+        self.assertIsNone(re.search(r"waiver under \*\*§ 9-11-4\.1", text))
+        self.assertNotIn("Tyler Odyssey backbone", text)
+
+    def test_first_30_days_answer_clock_exceptions(self):
+        text = self.read("ga-first-30-days")
+        self.assertIn("§ 9-11-12(a)(2)", text)  # SB 68 (2025): a motion alters the answer date
+        self.assertIn("§ 9-11-4(d)(5)", text)  # 60 days after a waiver request
+        self.assertIn("§ 15-10-43(c)", text)  # magistrate answer within 30 days
+        self.assertIn("§ 9-11-60", text)  # after final judgment
+        # Earlier text: "answer per court's order", "often oral on the return
+        # date" and "respond within remaining time".
+        self.assertNotIn("answer per court's order", text)
+        self.assertIsNone(re.search(r"oral(ly)?\s+(made\s+)?on\s+the\s+return\s+date", text))
+        self.assertIsNone(re.search(r"often\s+made\s+orally\s+on\s+the\s+return\s+date", text))
+        self.assertNotIn("respond within remaining time", text)
+
+    def test_fulton_efiling_and_business_division_rules(self):
+        text = self.read("ga-fulton")
+        self.assertIn("§ 15-6-11", text)  # the e-filing mandate binds attorneys
+        self.assertIn("§ 15-10-53", text)  # magistrate e-filing rests on the court's own rules
+        self.assertIn("Rule 1004", text)  # MABCD entry by committee transfer
+        self.assertIn("commercial real property", text)  # § 15-5A-3(a)(1)(B)(i)
+        # Earlier text: PeachCourt "built on the Tyler Odyssey backbone", a
+        # statutory e-file mandate for Magistrate cases, "no paper accepted"
+        # and "No fixed dollar threshold" for MABCD.
+        self.assertNotIn("Tyler Odyssey backbone", text)
+        self.assertNotIn("Superior, State, and Magistrate civil", text)
+        self.assertNotIn("no paper accepted", text)
+        self.assertNotIn("No fixed dollar threshold", text)
+
+    def test_gwinnett_post_judgment_discovery_and_transfer_rules(self):
+        text = self.read("ga-gwinnett")
+        self.assertIn("§ 15-10-50(g)", text)  # § 9-11-69 discovery in magistrate court
+        self.assertIn("Uniform Transfer Rules", text)
+        self.assertIn("January 2020", text)  # Fulton State joined MABCD
+        # Earlier text: a $5,000 trigger for post-judgment discovery, Gwinnett
+        # as the "only county" with both courts in MABCD, and Gwinnett-specific
+        # "Superior Court Transfer Rules".
+        self.assertNotIn("$5,000", text)
+        self.assertNotIn("only county to enroll", text)
+        self.assertNotIn("Superior Court Transfer Rules", text)
+
+    def test_hearings_uscr_6_3_default_and_magistrate_appeals(self):
+        text = self.read("ga-hearings")
+        self.assertIn("Request for Oral Hearing", text)
+        self.assertIn("decided without oral hearing", text)  # USCR 6.3 default
+        self.assertIn("USCR 7.1", text)  # pretrial conference
+        self.assertIn("§ 15-10-41(b)(2)", text)  # no appeal from a magistrate default
+        self.assertIn("§ 44-7-56", text)  # 7-day dispossessory appeal
+        self.assertIn("certificate of service", text)  # USCR 24.2
+        # Earlier text: USCR 6.4 as the hearing-setting rule, USCR 5 for status
+        # conferences, the affidavit "on file before the hearing" and relaxed
+        # rules of evidence in magistrate court.
+        self.assertIsNone(re.search(r"\|\s*USCR 6\.4\s*\|", text))
+        self.assertNotIn("Rule Nisi under USCR 6.4", text)
+        self.assertNotIn("Court-initiated; USCR 5", text)
+        self.assertNotIn("must be on file before the hearing", text)
+        self.assertIsNone(re.search(r"rules of evidence\s+are\s+\*\*relaxed", text))
+
+    def test_law_references_service_exemption_and_garnishment_pointers(self):
+        text = self.read("ga-law-references")
+        self.assertIn("§ 9-11-4(d)", text)  # waiver of service
+        self.assertIn("certified process servers", text)  # what § 9-11-4.1 is
+        self.assertIn("§ 44-13-1", text)  # exemption outside bankruptcy
+        self.assertIn("bankruptcy-only", text)
+        self.assertIn("$217.50", text)  # § 18-4-5(a)(2)(B)
+        # Earlier text: "§ 9-11-4.1 service by mail / waiver", the 30x federal
+        # minimum wage formula, and Social Security listed in § 18-4-6.
+        self.assertNotIn("9-11-4.1 service by mail", text)
+        self.assertNotIn("30× the federal minimum wage", text)
+        self.assertNotIn("exempt funds (retirement, Social Security", text)
+
+    def test_magistrate_evidence_answer_and_appeal_rules(self):
+        text = self.read("ga-magistrate")
+        self.assertIn("§ 24-1-2", text)  # evidence rules apply
+        self.assertIn("§ 15-10-43", text)  # 30-day answer
+        self.assertIn("Uniform Magistrate Court Rule 31", text)  # entity agent
+        self.assertIn("§ 15-10-41(b)(2)", text)  # no appeal from default
+        self.assertIn("§ 5-3-7(b)", text)  # 30-day appeal clock
+        # Earlier text: relaxed evidence rules, "since 1999" cap history, and
+        # "confirm the current answer deadline" in place of the statute.
+        self.assertIsNone(re.search(r"evidence\s+rules\s+relaxed", text))
+        self.assertIsNone(re.search(r"rules of evidence are\s+relaxed", text))
+        self.assertNotIn("since 1999", text)
+        self.assertNotIn("Confirm the current\n  answer deadline", text)
+
+    def test_post_judgment_garnishment_and_exemption_rules(self):
+        text = self.read("ga-post-judgment")
+        self.assertIn("§ 18-4-10", text)  # garnishee answer
+        self.assertIn("§§ 18-4-40 to 18-4-43", text)  # continuing garnishment
+        self.assertIn("§ 18-4-20", text)  # 20-day payout
+        self.assertIn("31 C.F.R. Part 212", text)  # bank protection of benefits
+        self.assertIn("§ 44-13-1", text)  # exemption outside bankruptcy
+        self.assertIn("before final judgment", text)  # § 9-11-55(b)
+        # Earlier text: a nonexistent § 18-4-93 deadline, continuing garnishment
+        # at "§ 18-4-20 et seq.", Social Security listed in § 18-4-6, and the
+        # bankruptcy list presented as Georgia's general exemptions.
+        self.assertNotIn("Timing — O.C.G.A. § 18-4-93", text)
+        self.assertNotIn("§ 18-4-20 et seq.", text)
+        self.assertNotIn("Section 18-4-6 lists property", text)
+        self.assertNotIn("Georgia is an opt-out state.** Under", text)
 
 
 if __name__ == "__main__":
