@@ -12,11 +12,12 @@ description: >
   § 9-11-55, motions to set aside under § 9-11-60(d), post-trial
   motions (new trial § 5-5-40, JNOV § 9-11-50(b), appeal § 5-6-38),
   the post-2016 garnishment regime (O.C.G.A. §§ 18-4-1 to 18-4-90)
-  and the defendant's claim/traverse, property exemptions under
-  § 44-13-100, and judgment dormancy and revival under §§ 9-12-60
-  and 9-12-61.
+  and the defendant's claim (§ 18-4-15), exemptions from levy
+  (§ 44-13-1; the § 44-13-100 list applies only in bankruptcy),
+  federal-benefit protection in bank accounts, and judgment dormancy
+  and revival under §§ 9-12-60 and 9-12-61.
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Georgia Post-Judgment Procedure
@@ -38,8 +39,8 @@ against collection, or collecting on it.
    under § 5-6-38.
 2. **Defend collection or collect** — respond to and challenge
    garnishment under O.C.G.A. §§ 18-4-1 to 18-4-90, assert exemptions
-   under § 44-13-100, and track the dormancy and revival clock under
-   §§ 9-12-60 and 9-12-61.
+   (§ 18-4-6, § 44-13-1, federal benefit protections), and track the
+   dormancy and revival clock under §§ 9-12-60 and 9-12-61.
 
 ## Attacking the judgment
 
@@ -55,9 +56,16 @@ Georgia gives two distinct windows:
   window; paying the accrued costs is the price of entry. This is the
   single most important post-default deadline — calendar it the moment
   default is suspected.
-- **After 15 days — only on a showing under § 9-11-55(b)** — once the
-  15-day right has lapsed, the court may open the default **only** on
-  one of three statutory grounds:
+- **After 15 days, and only before final judgment — § 9-11-55(b)** —
+  "At any time before final judgment," the court in its discretion,
+  on payment of costs, may open the default on one of three statutory
+  grounds. Once a default **judgment** has been entered, § 9-11-55(b)
+  is no longer available; the route is § 9-11-60(d) (below). In
+  **magistrate court**, the as-of-right window is § 15-10-43(d)
+  (answer and costs within 15 days of default), § 15-10-43(f) mirrors
+  § 9-11-55(b), § 15-10-43(g) allows relief from a judgment as in state
+  court, and no appeal lies from a default judgment (see
+  `ga-magistrate`). The three grounds:
   1. **providential cause** preventing the answer,
   2. **excusable neglect**, or
   3. a **"proper case."**
@@ -89,11 +97,13 @@ include:
 - **fraud, accident, or mistake**, or the acts of the adverse party
   unmixed with the movant's own negligence (§ 9-11-60(d)(2)).
 
-**Timing**: under § 9-11-60(f), a motion to set aside generally must be
-brought **within three years** of entry of the judgment complained of.
-There is **no time limit for a void judgment** — a judgment void for
-lack of personal or subject-matter jurisdiction may be attacked at any
-time. Lack of service (a frequent issue in consumer debt-buyer default
+**Timing**: under § 9-11-60(f), "A judgment void because of lack of
+jurisdiction of the person or subject matter may be attacked at any
+time"; motions on the other grounds must be brought **within three
+years** of entry of the judgment complained of ("In all other
+instances ... within three years from entry of the judgment complained
+of"; § 9-11-60(f), 2022 Code on Justia, read by the independent
+reviewer on 2026-12-09). Lack of service (a frequent issue in consumer debt-buyer default
 cases) is the classic void-judgment basis. See `ga-consumer-debt` for
 the default-judgment attack template.
 
@@ -121,98 +131,166 @@ procedures. The old section numbers are gone; the current chapter
 spans **O.C.G.A. §§ 18-4-1 to 18-4-90**. Always work from the current
 chapter — older forms and citations are unreliable.
 
-### Process and garnishee answer — O.C.G.A. § 18-4-4
+### Garnishment period and garnishee answer — O.C.G.A. §§ 18-4-4, 18-4-10
 
 The garnishment summons is served on the garnishee (employer or bank).
-For a **bank/financial-institution garnishee**, the garnishee's answer
-is due in the window set by § 18-4-4 — generally **not sooner than 5
-nor later than 15 days** after service. The answer reports what funds
-or property the garnishee holds. (Verify the exact day-count against
-current § 18-4-4.)
+What it catches depends on the **garnishment period** in
+§ 18-4-4(c): for a garnishment served on a **financial institution**
+(other than a continuing garnishment), the day of service and "the
+next five days"; for a **continuing garnishment**, "the next 1,095
+days"; for **all other garnishments**, "the next 29 days."
 
-### Wage limit — O.C.G.A. § 18-4-5
+The **garnishee's answer** is governed by **§ 18-4-10**: generally
+**not sooner than 30 days and not later than 45 days** after service;
+a financial-institution garnishee in a non-continuing garnishment
+answers **not sooner than 5 and not later than 15 days** after
+service (Source-reported: FindLaw text current to March 2024, read by
+a research agent on 2026-12-09; read the current section before
+calendaring).
 
-Earnings subject to garnishment are capped at the **lesser of**:
+### Wage limit — O.C.G.A. § 18-4-5(a)
 
-- **25% of disposable earnings** for the week, or
-- the amount by which disposable earnings **exceed 30 times the
-  federal minimum wage** per week.
+The part of disposable earnings for a work week subject to
+garnishment may not exceed the **lesser of**:
 
-At a $7.25 federal minimum wage, the 30× floor protects roughly
-**$217.50 per week** — if disposable weekly earnings are **at or below**
-that floor, **nothing is garnishable**. This tracks the federal CCPA
-(15 U.S.C. § 1673). Treat the dollar figure as illustrative and
-**verify the current federal minimum wage and § 18-4-5 text** before
-relying on the number.
+- **25% of disposable earnings** for that week — or **15%** if the
+  judgment arose from a **private student loan** (§ 18-4-5(a)(1),
+  (a)(2)(A)); or
+- the amount by which disposable earnings for that week **exceed
+  $217.50** (§ 18-4-5(a)(2)(B); for other pay periods, the
+  proportionate multiple of 30 hours a week at $7.25 an hour,
+  (a)(3)).
 
-### Continuing garnishment — O.C.G.A. § 18-4-20 et seq.
+So if disposable weekly earnings are **$217.50 or less, nothing is
+garnishable**. The statute states the dollar figure itself (text
+current to March 2024 in the firm's snapshot); it parallels the
+federal limit in 15 U.S.C. § 1673. Verify the current text before
+relying on the number. A non-employer garnishee (a bank) may answer
+without applying the earnings limits until served with a court order
+or a filed modification form (§ 18-4-5(a)(4)), so a defendant whose
+wages sit in a bank account must raise the limit by claim.
 
-A **continuing garnishment** reaches future earnings over a fixed
-period — currently a **1,095-day** period — under § 18-4-20 et seq.,
-with the per-pay-period wage limit in **§ 18-4-53** mirroring the
-§ 18-4-5 cap. The garnishee files periodic answers over the life of
-the writ.
+### Continuing garnishment — O.C.G.A. §§ 18-4-40 to 18-4-43
 
-### Exemptions inside the garnishment — O.C.G.A. § 18-4-6
+A **continuing garnishment** (Article 2, §§ 18-4-40 to 18-4-43)
+reaches earnings over the **1,095-day** garnishment period of
+§ 18-4-4(c)(1), with the garnishee filing subsequent answers
+(§ 18-4-42). The § 18-4-5 limit applies. **Continuing garnishment for
+support** is a separate article (§§ 18-4-50 to 18-4-55) with a higher
+cap: up to 50 percent of disposable earnings (§ 18-4-53). A plaintiff
+and defendant may agree to a lower payment on the § 18-4-90 form,
+effective only when filed and served on the garnishee (§ 18-4-5(d)).
 
-Section 18-4-6 lists property **not subject to garnishment**,
-including funds in **IRAs, pensions, and other retirement accounts**,
-and funds that are **federally exempt** — **Social Security, SSI,
-Veterans' benefits, unemployment compensation, workers' compensation,
-and disability** payments. These remain exempt even after deposit;
-the burden is on the defendant to identify and trace them.
+### Exempt property — O.C.G.A. § 18-4-6 and federal law
 
-### The defendant's claim / traverse — O.C.G.A. § 18-4-15
+Section 18-4-6 does **not** list Social Security or other benefits.
+What it says:
 
-The defendant is not automatically a party to the garnishment. Under
-**§ 18-4-15**, the defendant **becomes a party by filing a claim**
-(the practical "traverse") that asserts the exemption basis or
-otherwise contests the garnishment — and must do so **before the
-funds are subject to judgment, disbursement, or distribution**. Once
-distributed, the money is gone.
+- Funds in an **IRA or a pension or retirement program** are exempt
+  "until paid or otherwise distributed"; once paid out, they are
+  exempt "only to the extent of the limitations provided in Code
+  Section 18-4-5 for other disposable earnings, unless a greater
+  exemption is otherwise provided by law" (§ 18-4-6(a)(2)).
+- The **Attorney General** keeps a list of exemptions a defendant may
+  claim; each clerk who issues garnishment summonses must post it and
+  hand it out on request; an exemption missing from the list may
+  still be claimed (§ 18-4-6(b), (c), (e)).
+- A defendant claims an exemption under § 18-4-15 (§ 18-4-6(d)).
 
-**Timing — O.C.G.A. § 18-4-93**: file the claim **promptly**. The
-practical window is short — generally **within about 20 days after the
-garnishee's answer** (verify the exact period against current
-§ 18-4-93). Do not wait: the controlling event is distribution of the
-funds, so a late claim can be worthless even if technically permitted.
+**Federal benefits in a bank account** are protected by federal law.
+Social Security benefits are not subject to "levy, attachment,
+garnishment, or other legal process" (42 U.S.C. § 407(a)); other
+federal benefits have their own anti-garnishment provisions. When a
+bank receives a garnishment order, Treasury's rule (31 C.F.R. Part 212)
+requires it to protect automatically the federal benefit payments
+directly deposited in the two-month **lookback period**, and the
+account holder need not claim that amount (§§ 212.3, 212.6). Money
+above that amount, or benefits not directly deposited, must be traced
+and claimed under § 18-4-15.
 
-## Property exemptions — O.C.G.A. § 44-13-100
+### The defendant's claim — O.C.G.A. § 18-4-15
 
-**Georgia is an opt-out state.** Under **§ 44-13-100(b)**, a Georgia
-debtor **may not use the federal bankruptcy exemptions** and must use
-the **state exemptions** set out in § 44-13-100(a). Key categories
-(amounts change — **verify current § 44-13-100 amounts** before
-relying on any figure):
+The garnishment is an action between plaintiff and garnishee; the
+defendant **becomes a party by filing a claim** (§ 18-4-15(a), (c)),
+which may use the § 18-4-82 form. The claim states why the money or
+property is exempt or not subject to garnishment: the § 18-4-5 and
+§ 18-4-53 limits, § 18-4-6 exemptions, no judgment against the
+defendant, an erroneous amount, a superior third-party claim, "or
+other legal or statutory defenses." The defendant serves the claim on
+the plaintiff and garnishee (§ 18-4-15(b)). (A **traverse** is the
+plaintiff's challenge to the **garnishee's answer**, filed within 20
+days after the plaintiff is served with it (§ 18-4-16); the
+defendant's filing is a **claim**.)
 
-- **Homestead** — § 44-13-100(a)(1): equity in the debtor's
-  residence.
-- **Motor vehicle** — § 44-13-100(a)(3).
-- **Household goods, furnishings, apparel, appliances** —
-  § 44-13-100(a)(4) (per-item and aggregate caps).
-- **Jewelry** — § 44-13-100(a)(5).
-- **Wildcard** — § 44-13-100(a)(6): a flat amount **plus any
-  unused-homestead spillover**, applicable to any property.
-- **Tools of the trade / implements / books** —
-  § 44-13-100(a)(7).
-- **Health aids, life insurance, personal-injury and wrongful-death
-  recoveries, support, and retirement funds** — § 44-13-100(a)(2)
-  and (a)(8)–(a)(11).
+**Timing.** The claim may be filed "at any time before a judgment is
+entered, an order to disburse funds is issued, or money or other
+property subject to garnishment is distributed by the court,
+whichever occurs first" (§ 18-4-15(a)). After that the court may
+decline to hear it, except in a continuing garnishment
+(§ 18-4-15(h)). In practice the window is short: **when no claim and
+no traverse has been filed within 20 days after the garnishee's
+answer**, the clerk pays the money to the plaintiff on application, or
+judgment is entered against a garnishee that did not pay in
+(§ 18-4-20; Source-reported, FindLaw text current to March 2024).
+File as soon as the summons arrives.
 
-The unused-homestead spillover into the wildcard is the most useful
-planning feature for a debtor with little or no home equity.
+**Hearing.** On a claim, the judge must order a hearing "not more
+than ten days from the date the claim is filed," and nothing paid into
+court is disbursed until it is held (§ 18-4-15(d)). The validity of
+the underlying judgment cannot be challenged in the garnishment case;
+attack it under the Civil Practice Act (§ 9-11-60), and the court may
+stay the garnishment meanwhile (§ 18-4-15(e)).
+
+## Exemptions from levy — O.C.G.A. § 44-13-1 (and § 44-13-100 in bankruptcy)
+
+**Outside bankruptcy**, the general exemption is **§ 44-13-1**:
+property of a debtor "in the amount of $5,000.00 or $21,500.00 for
+real or personal property that is the debtor's primary residence" is
+exempt "from levy and sale by virtue of any process whatever," with
+exceptions for taxes, purchase money, labor and materials on the
+property (text current to March 2024 in the firm's snapshot). The
+procedure for having property set apart is in the same chapter; read
+it before relying on the exemption.
+
+**In bankruptcy only**, **§ 44-13-100(a)** gives the longer list "in
+lieu of the exemption provided in Code Section 44-13-1 ... for
+purposes of bankruptcy," and § 44-13-100(b) opts Georgia out of the
+federal exemptions in 11 U.S.C. § 522(d). Do **not** assert the
+§ 44-13-100 list against a levy or garnishment outside a bankruptcy
+case. The bankruptcy list (amounts in the snapshot; verify current
+figures):
+
+- **Residence** — $21,500 ($43,000 where title is in one spouse who
+  is a debtor) — (a)(1).
+- **Benefits** — Social Security, unemployment, public assistance,
+  veterans', disability, and (as reasonably necessary) alimony,
+  support, pension and IRA payments — (a)(2); retirement funds not yet
+  distributed — (a)(2.1).
+- **Motor vehicles** — $5,000 — (a)(3).
+- **Household goods** — $300 per item, $5,000 total — (a)(4).
+- **Jewelry** — $500 — (a)(5).
+- **Wildcard** — $1,200 plus up to $10,000 of unused residence
+  exemption — (a)(6).
+- **Tools of the trade** — $1,500 — (a)(7).
+- **Life insurance, health aids, and certain injury, wrongful-death
+  and lost-earnings recoveries** — (a)(8)–(a)(11).
 
 ## Judgment lifespan — dormancy and revival
 
-- **Dormancy — O.C.G.A. § 9-12-60**: a Georgia judgment becomes
-  **dormant** if **seven years** pass without enforcement — i.e.,
-  unless a **writ of execution (fi. fa.)** is issued and entered/
-  recorded on the **General Execution Docket (GED)** of the county,
-  with that activity refreshing the clock. A dormant judgment cannot
-  be enforced until revived.
+- **Dormancy — O.C.G.A. § 9-12-60**: a judgment goes **dormant** when
+  seven years pass after rendition before execution issues and is
+  recorded, or seven years pass after issuance and recording without
+  an officer's entry on the execution, or seven years pass **without**
+  a **bona fide public effort** to enforce it in the courts, with
+  written notice filed and entered on the **General Execution
+  Docket**. Each such entry starts "a new
+  seven-year period" (§ 9-12-60(b)). Child- and spousal-support
+  judgments are excluded (§ 9-12-60(d)). (Source-reported: FindLaw
+  text current to March 2024; later amendments not checked.) A dormant
+  judgment cannot be enforced until revived.
 - **Revival — O.C.G.A. § 9-12-61**: a dormant judgment may be
   **revived within three years** of the date it became dormant
-  (by scire facias or by action). Miss that three-year revival window
+  ("by an action or by scire facias"). Miss that three-year revival window
   on top of dormancy and enforcement is barred.
 
 For a debtor, the dormancy/revival clock is a defense: an old judgment
@@ -222,18 +300,21 @@ that went dormant and was never timely revived is unenforceable.
 
 1. **Default just entered** — calendar the **15-day** § 9-11-55(a)
    right to open as of right on payment of costs; this is the
-   cheapest and surest path. After 15 days, pivot to § 9-11-55(b)
-   (ground + four mandatory conditions, all under oath).
+   cheapest and surest path. After 15 days and before final
+   judgment, pivot to § 9-11-55(b) (ground + four mandatory
+   conditions, all under oath); after a default judgment, § 9-11-60(d).
 2. **Default in a debt-buyer case with bad service** — attack as a
    **void judgment** under § 9-11-60(d)(1) for lack of personal
    jurisdiction (no time limit). See `ga-consumer-debt`.
-3. **Bank account garnished holding Social Security** — file the
-   § 18-4-15 claim/traverse **promptly** (watch the § 18-4-93 window),
-   asserting the § 18-4-6 federal exemption before the funds are
-   disbursed.
-4. **Wage garnishment, low earner** — check the § 18-4-5 floor; if
-   disposable weekly earnings are at or below ~30× the federal
-   minimum wage, nothing is garnishable.
+3. **Bank account garnished holding Social Security** — the bank must
+   already have protected two months of directly deposited benefits
+   (31 C.F.R. Part 212). For anything frozen beyond that, file the
+   § 18-4-15 claim **at once** (before the § 18-4-20 payout 20 days
+   after the garnishee's answer), asserting 42 U.S.C. § 407 and
+   tracing the deposits.
+4. **Wage garnishment, low earner** — check the § 18-4-5 limit; if
+   disposable weekly earnings are $217.50 or less, nothing is
+   garnishable (15% cap for private student loan judgments).
 5. **Old judgment surfaces** — check the § 9-12-60 seven-year dormancy
    clock and whether it was revived within the § 9-12-61 three-year
    window; if not, it is unenforceable.
@@ -266,11 +347,12 @@ that went dormant and was never timely revived is unenforceable.
   § 9-11-60(f) three-year limit, and the no-limit rule for void
   judgments
 - `references/garnishment-defense.md` — the post-2016 chapter
-  (§§ 18-4-1 to 18-4-90): process/answer § 18-4-4, wage limit
-  § 18-4-5, continuing garnishment § 18-4-20 et seq. / § 18-4-53,
-  the § 18-4-15 claim/traverse and § 18-4-93 timing, with the
-  *Strickland v. Alexander* background
-- `references/ga-exemptions.md` — § 44-13-100 opt-out exemption
-  schedule with the unused-homestead spillover into the wildcard
+  (§§ 18-4-1 to 18-4-90), with the *Strickland v. Alexander*
+  background (upstream's description; it cited § 18-4-20 for
+  continuing garnishment and a nonexistent § 18-4-93, both corrected
+  above)
+- `references/ga-exemptions.md` — § 44-13-100 bankruptcy exemption
+  schedule (upstream's description; § 44-13-1 governs outside
+  bankruptcy)
 - `references/judgment-dormancy-revival.md` — § 9-12-60 dormancy,
   the GED/fi. fa. refresh, and § 9-12-61 revival

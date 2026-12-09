@@ -94,20 +94,36 @@ open source for the operative text.
   civil actions of **any amount** except the superior-exclusive
   classes — most debt and tort suits sit here).
 - **O.C.G.A. § 15-10-2** — Magistrate Court (civil jurisdiction
-  capped at **$15,000**; dispossessory, garnishment within cap,
-  distress warrants; appeal de novo).
+  capped at **$15,000** in (a)(5), with no prejudgment attachment;
+  dispossessory and distress warrants in (a)(6)).
+- **O.C.G.A. § 15-10-41** — no jury trials in magistrate court; appeal
+  **de novo** to State or Superior Court under Title 5, Ch. 3; no
+  appeal from a default judgment (petition for review instead).
+- **O.C.G.A. § 15-10-43** — magistrate answer due **30 days** after
+  service, written or oral; default opened within 15 days on answer
+  and costs.
 
 ### Civil Practice Act (O.C.G.A. Title 9, Ch. 11)
 
-- **§ 9-11-4** — process; summons and service (incl. § 9-11-4(f)
-  methods and § 9-11-4.1 service by mail / waiver).
+- **§ 9-11-4** — process; summons and service (methods of personal
+  service in § 9-11-4(e); **waiver of service** on request in
+  § 9-11-4(d), with the answer then due 60 days after the request was
+  sent).
+- **§ 9-11-4.1** — **certified process servers**; it is **not** a
+  waiver or mail-service statute. Service by publication is
+  § 9-11-4(f)(1).
 - **§ 9-11-12** — defenses and objections; **answer due 30 days**
   (§ 9-11-12(a)); 12(b)(6) motion to dismiss.
 - **§ 9-11-33 / 9-11-34 / 9-11-36** — interrogatories (50-cap
   incl. subparts), requests for production, requests for admission
   (deemed admitted if no timely response).
 - **§ 9-11-55** — default judgment (open as of right within 15 days
-  on payment of costs; thereafter only on the (b) showing).
+  on payment of costs; thereafter, and only "before final judgment,"
+  on the (b) showing under oath with a meritorious defense).
+- **§ 9-11-60** — set aside a judgment: (d) lack of jurisdiction;
+  fraud, accident or mistake; nonamendable defect on the face of the
+  record. A judgment void for lack of jurisdiction may be attacked at
+  any time; other grounds within three years ((f)).
 - **§ 9-11-56** — summary judgment (motion served ≥ 30 days before
   hearing).
 
@@ -133,25 +149,43 @@ open source for the operative text.
 - **§ 10-1-399** — FBPA private remedy: actual damages, treble
   damages for intentional violation, attorney fees, and the
   **30-day pre-suit written demand** (§ 10-1-399(b)).
-- Title 7, Ch. 3 — Installment Loan Act (loans ≤ $3,000; the only
-  Georgia debt-side licensing regime).
+- Title 7, Ch. 3 — Installment Loan Act (loans of $3,000 or less;
+  read the chapter for licensing and rate limits).
 
 ### Garnishment (Title 18, Ch. 4)
 
-- **§ 18-4-4** — process and garnishment period; garnishee answer
-  window.
-- **§ 18-4-5** — wage-garnishment limit (lesser of 25% of disposable
-  earnings or the amount over 30× the federal minimum wage).
-- **§ 18-4-6** — exempt funds (retirement, Social Security, SSI, VA,
-  unemployment, workers' comp, disability).
-- **§ 18-4-15** — defendant's claim / challenge mechanism for
-  asserting an exemption.
+- **§ 18-4-4** — what is garnishable and the **garnishment period**
+  (financial institution: day of service plus 5 days; continuing:
+  1,095 days; others: 29 days).
+- **§ 18-4-5** — wage-garnishment limit: lesser of 25% of disposable
+  earnings (15% for private student loan judgments) or the amount over
+  $217.50 a week.
+- **§ 18-4-6** — exempt property: retirement funds until distributed
+  (then only to the § 18-4-5 extent), and the Attorney General's
+  posted exemption list. Federal benefits are protected by federal law
+  (42 U.S.C. § 407; 31 C.F.R. Part 212), not by a list in § 18-4-6.
+- **§ 18-4-10** — garnishee's answer (not in the snapshot; FindLaw
+  2024: 30 to 45 days after service, 5 to 15 days for a financial
+  institution in a non-continuing garnishment).
+- **§ 18-4-15** — defendant's claim: file before judgment, a
+  disbursement order or distribution; hearing within 10 days.
+- **§ 18-4-20** — no claim or traverse within 20 days after the
+  garnishee's answer: money paid to the plaintiff (not in the
+  snapshot).
+- Continuing garnishment: §§ 18-4-40 to 18-4-43; for support,
+  §§ 18-4-50 to 18-4-55 (50% cap, § 18-4-53).
 
 ### Exemptions (Title 44, Ch. 13)
 
-- **§ 44-13-100** — debtor's exemptions (homestead, vehicle,
-  wildcard, household goods, tools); Georgia has **opted out** of the
-  federal bankruptcy exemptions (§ 44-13-100(b)).
+- **§ 44-13-1** — the exemption from levy and sale **outside
+  bankruptcy**: $5,000 of any property, or $21,500 for the debtor's
+  primary residence.
+- **§ 44-13-100** — the **bankruptcy-only** exemption list (residence,
+  benefits, retirement, vehicle, household goods, jewelry, wildcard,
+  tools), "in lieu of" § 44-13-1 "for purposes of bankruptcy"; Georgia
+  has **opted out** of the federal bankruptcy exemptions
+  (§ 44-13-100(b)). Do not use this list against a levy or
+  garnishment outside bankruptcy.
 
 ### Family law (Title 19)
 
@@ -170,6 +204,9 @@ open source for the operative text.
 - **§ 44-7-51** — summons and service; **answer due 7 days** from
   actual service (§ 44-7-51(b)).
 - **§ 44-7-55** — judgment and writ of possession.
+- **§ 44-7-56** — appeal or petition for review: copy filed with the
+  trial court clerk **within 7 days** after the judgment was entered;
+  rent into the registry to stay in possession.
 
 ### Key cases (general civil + family)
 

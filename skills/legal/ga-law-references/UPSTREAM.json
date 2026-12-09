@@ -124,12 +124,12 @@
     "plugins/ga-court-docs/skills/ga-law-references/references/ucc-model"
   ],
   "local": {
-    "recorded": "2026-11-17",
+    "recorded": "2026-12-09",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "ebf00effac2c31db81af24293e63f0a62c2547f008a1746aa900b6f63029e111"
+        "sha256": "fb2f11e4728b43fe714624a8199ca807012d676298fcdd980bb2fe797ccff1db"
       }
     }
   }
