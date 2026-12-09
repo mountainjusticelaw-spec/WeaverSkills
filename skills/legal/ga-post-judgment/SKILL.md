@@ -138,7 +138,10 @@ What it catches depends on the **garnishment period** in
 § 18-4-4(c): for a garnishment served on a **financial institution**
 (other than a continuing garnishment), the day of service and "the
 next five days"; for a **continuing garnishment**, "the next 1,095
-days"; for **all other garnishments**, "the next 29 days."
+days"; for a **continuing garnishment for support**, for as long as
+the defendant is employed by the garnishee and until "the original
+arrearage is retired"; for **all other garnishments**, "the next 29
+days."
 
 The **garnishee's answer** is governed by **§ 18-4-10**: generally
 **not sooner than 30 days and not later than 45 days** after service;
@@ -206,7 +209,14 @@ requires it to protect automatically the federal benefit payments
 directly deposited in the two-month **lookback period**, and the
 account holder need not claim that amount (§§ 212.3, 212.6). Money
 above that amount, or benefits not directly deposited, must be traced
-and claimed under § 18-4-15.
+and claimed under § 18-4-15. **Exceptions:** federal law lets
+benefits be garnished for **child support and alimony** (42 U.S.C.
+§ 659), and Part 212's automatic protection works differently for an
+order from the United States or a state child-support agency that
+carries a "Notice of Right to Garnish Federal Benefits" (31 C.F.R.
+§ 212.4). (Source-reported: raised by automated review on 2026-12-09;
+§ 659 and § 212.4 were not read that day. Read both before telling a
+defendant facing a support order that benefits are protected.)
 
 ### The defendant's claim — O.C.G.A. § 18-4-15
 
@@ -226,8 +236,8 @@ defendant's filing is a **claim**.)
 entered, an order to disburse funds is issued, or money or other
 property subject to garnishment is distributed by the court,
 whichever occurs first" (§ 18-4-15(a)). After that the court may
-decline to hear it, except in a continuing garnishment
-(§ 18-4-15(h)). In practice the window is short: **when no claim and
+decline to hear it, except in a continuing garnishment or a continuing
+garnishment for support (§ 18-4-15(h)). In practice the window is short: **when no claim and
 no traverse has been filed within 20 days after the garnishee's
 answer**, the clerk pays the money to the plaintiff on application, or
 judgment is entered against a garnishee that did not pay in

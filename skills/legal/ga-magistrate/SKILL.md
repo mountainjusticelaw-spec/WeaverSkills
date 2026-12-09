@@ -79,12 +79,14 @@ Court Rules**:
 - **Parties often appear pro se**; the process is designed so they can.
 - **An entity may appear through a designated agent, not only a
   lawyer.** A corporation, sole proprietorship, partnership or
-  unincorporated association may designate a full-time officer or
+  unincorporated association may designate an officer or full-time
   employee as its agent; the agent shows that status by sworn
   affidavit or supporting documents (Uniform Magistrate Court Rule 31;
-  Source-reported, read by research agents on 2026-12-08 and
-  2026-12-09, whose copies differ slightly in wording; read the
-  current rule). A hired non-employee cannot appear for the entity.
+  Source-reported: unofficial copies read on 2026-12-09 differ, one
+  reading "Any officer or full-time employee", an older one "Any
+  full-time officer or employee"; read the current official rule
+  before relying on a part-time officer). A hired non-employee cannot
+  appear for the entity.
 
 Do **not** import a State-Court motion form, a § 9-11-56
 summary-judgment timeline, or formal CPA discovery into a Magistrate
@@ -128,7 +130,9 @@ A party who loses in Magistrate Court has a **de novo** appeal — a
   **de novo** to the **State Court** of the county or the **Superior
   Court**, under Chapter 3 of Title 5 (enacted in 2022, effective July
   1, 2023; Source-reported): file within **30 days after the judgment
-  is filed or recorded** (§ 5-3-7(b)) and serve the parties and the
+  is filed or recorded, whichever occurs first** (§ 5-3-7(b)(2); where
+  the court has no clerk, 30 days after it is signed and notice given
+  to all parties, (b)(1)) and serve the parties and the
   magistrate court within 5 days after filing (§ 5-3-7(g), (h); by
   their text these govern a petition for review, and a request for
   review titled a notice of appeal is treated as one, § 5-3-3(9),
@@ -145,8 +149,11 @@ A party who loses in Magistrate Court has a **de novo** appeal — a
   the petition for review or notice of appeal must also be filed with
   the magistrate clerk (§ 44-7-56(b)(1)). A tenant who wants to stay
   in possession must pay the rent found due, and future rent, into the
-  registry (§ 44-7-56(b); the 2024 act moved this payment to the
-  trial court's registry, Source-reported). Missing these forfeits the appeal and
+  registry of the **reviewing** State or Superior Court
+  (§ 44-7-56(b)(3), (4)). (The 2024 act's change to the trial court's
+  registry concerns appeals to the Court of Appeals or Supreme Court,
+  per the Judicial Council's 2024 Legislative Update; Source-reported.)
+  Missing these forfeits the appeal and
   possession. `ga-hearings` carries the same appeal rules.
 
 On a de novo appeal the case is tried anew in the destination court as
@@ -184,7 +191,8 @@ supersede the full formal layout — confirm with the clerk.
 **within the current § 15-10-2(a)(5) cap** (or is a dispossessory or
 distress matter under (a)(6)), (2) the **answer deadline** (30 days,
 § 15-10-43; 7 days for dispossessory) and the **appeal window** (30
-days after the judgment is filed or recorded, § 5-3-7(b); 7 days from
+days after the judgment is filed or recorded, whichever is first,
+§ 5-3-7(b); 7 days from
 entry for dispossessory, § 44-7-56(b)(1); none from a default
 judgment, § 15-10-41(b)(2)), (3) whether the county supplies a
 **statement-of-claim form** (an oral answer is allowed everywhere,

@@ -156,14 +156,17 @@ open source for the operative text.
 
 - **§ 18-4-4** — what is garnishable and the **garnishment period**
   (financial institution: day of service plus 5 days; continuing:
-  1,095 days; others: 29 days).
+  1,095 days; continuing for support: while employed and until the
+  arrearage is retired; others: 29 days).
 - **§ 18-4-5** — wage-garnishment limit: lesser of 25% of disposable
   earnings (15% for private student loan judgments) or the amount over
   $217.50 a week.
 - **§ 18-4-6** — exempt property: retirement funds until distributed
   (then only to the § 18-4-5 extent), and the Attorney General's
   posted exemption list. Federal benefits are protected by federal law
-  (42 U.S.C. § 407; 31 C.F.R. Part 212), not by a list in § 18-4-6.
+  (42 U.S.C. § 407; 31 C.F.R. Part 212), not by a list in § 18-4-6,
+  with exceptions for child support and alimony (42 U.S.C. § 659;
+  31 C.F.R. § 212.4; not read 2026-12-09).
 - **§ 18-4-10** — garnishee's answer (not in the snapshot; FindLaw
   2024: 30 to 45 days after service, 5 to 15 days for a financial
   institution in a non-continuing garnishment).
