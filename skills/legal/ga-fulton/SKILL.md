@@ -10,12 +10,13 @@ description: >
   Court", "Fulton magistrate", "Fulton business case division",
   "Atlanta court e-file", "eFileGA", and "PeachCourt". Covers which
   Fulton court has jurisdiction, the Civil Action File No. caption,
-  the mandatory eFileGA / PeachCourt e-filing posture, the Family
+  which e-filing systems each Fulton court uses and who must e-file,
+  the Metro Atlanta Business Case Division's entry rules, the Family
   Division Automatic Domestic Standing Order, and the per-judge Civil
   Standing Case Management Orders. Layers on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Fulton County Trial Courts (Atlanta Judicial Circuit)
@@ -51,17 +52,35 @@ by dollar amount.
   superior-exclusive subjects. Most debt-collection and tort suits
   are filed here.
 - **Magistrate Court of Fulton County** — civil cap of **$15,000**
-  (O.C.G.A. § 15-10-2), plus dispossessory and garnishment matters
-  (the cap does not limit dispossessory money judgments). Fulton
-  Magistrate is **mandatory e-file with no paper accepted**, including
-  for dispossessory and garnishment filings.
-- **Metro Atlanta Business Case Division (MABCD)** — a local business
-  docket; the Fulton **State Court** joined effective January 2020.
-  **No fixed dollar threshold**; cases come in by transfer through a
-  selection committee. This is **distinct** from the statewide Georgia
-  State-wide Business Court (O.C.G.A. § 15-5A), whose thresholds are
-  generally ≥ $1,000,000 in real-property disputes or ≥ $500,000
-  otherwise. Do not conflate the two.
+  (O.C.G.A. § 15-10-2(a)(5)), plus dispossessory and distress
+  proceedings under (a)(6), which states no dollar cap. The court's
+  landlord and tenant pamphlets say it **requires e-filing** through
+  Odyssey eFileGA and that the clerk's office (Suite TG-100) has public
+  access terminals for e-filing free of charge. Whether it still takes
+  paper from a self-represented party was not confirmed; ask the clerk
+  before relying on paper. (Magistrate e-filing rests on the court's
+  own rules under O.C.G.A. § 15-10-53, not the attorney mandate in
+  § 15-6-11.)
+- **Metro Atlanta Business Case Division (MABCD)** — a business
+  docket established in 2005 in the Superior Court; the State Court of
+  Fulton County joined in January 2020. Cases enter only by
+  **transfer**: a party's motion (or a joint motion) or the assigned
+  judge's request, then a vote of a committee of Fulton Superior and
+  State judges under Atlanta Judicial Circuit Rule 1004; opposition is
+  due within 20 days and the court lists a $1,000 transfer fee. Case
+  types the rule enumerates qualify on subject matter; any other case
+  needs relief valued at about **$1,000,000** (Fulton's page says "at
+  least one million dollars"; the Rule 1004 text posted by Gwinnett in
+  2016 says "exceeds $1,000,000"; read the current rule). The page
+  excludes personal injury, wrongful death, employment discrimination
+  and low-dollar consumer class actions unless all parties consent.
+  This is
+  **distinct** from the Georgia State-wide Business Court (O.C.G.A.
+  § 15-5A-3): it hears only the claim types listed in (a)(1)(A); equity
+  claims qualify regardless of amount, and where damages are requested
+  the amount in controversy must be at least $1,000,000 for claims
+  involving commercial real property or $500,000 for other claims.
+  Do not conflate the two.
 
 ## Caption
 
@@ -89,18 +108,32 @@ assigned by the clerk at filing — do not invent or guess it. Party
 designations are Plaintiff/Defendant in civil actions and
 Petitioner/Respondent in divorce and family matters.
 
-## E-filing — eFileGA / PeachCourt
+## E-filing — which system, and who must use it
 
-> **WeaverSkills note (verified 2026-11-17 against court and clerk websites).** Fulton Superior Court assigns civil e-filing to Tyler's Odyssey eFileGA (standing order filed Sept. 2, 2025); the statewide e-file chart lists PeachCourt as also available for Fulton Superior and State. Cobb Superior has used PeachCourt since Oct. 1, 2018 and added Tyler as a second option on July 13, 2026. Gwinnett State and Superior civil e-filing is mandatory through Odyssey eFileGA (Magistrate optional). Where this skill says otherwise, this note controls. Confirm the current platform at georgiacourts.gov/efile-court-records before filing.
+> **WeaverSkills note (checked 2026-12-08 against the georgiacourts.gov e-file chart and Fulton's court pages; first checked 2026-11-17).** The chart and the courts change; confirm the current platform at georgiacourts.gov before filing.
 
+- **Superior Court:** the court's own e-file page names Tyler's
+  **Odyssey eFileGA** ("Electronic filing is mandatory in all CIVIL
+  CASES"; standing order filed Sept. 2, 2025). The statewide chart
+  also lists **PeachCourt** for Fulton Superior. PeachCourt is a
+  separate system run by GreenCourt Legal Technologies with the
+  Council of Superior Court Clerks; it is **not** built on Tyler
+  Odyssey.
+- **State Court:** Odyssey eFileGA (the chart lists no PeachCourt
+  option).
+- **Magistrate Court:** Odyssey eFileGA, with free public access
+  terminals in the clerk's office (see "Which Fulton court").
 
-Fulton civil filings run through **eFileGA / PeachCourt**, the
-electronic-filing portal built on the Tyler Odyssey backbone.
-E-filing is **mandatory** for Superior, State, and Magistrate civil
-cases under SB 407 (statewide civil e-file mandate, effective on or
-about January 1, 2019). Confirm the current portal entry point and
-document codes with the Clerk of Superior and Magistrate Courts before
-filing.
+**Who must e-file.** The statute binds **attorneys**: from January
+1, 2019, pleadings an attorney files in a superior or state court civil
+case must be e-filed (O.C.G.A. §§ 15-6-11(b)(1), 15-7-5, as amended by
+SB 407, Ga. L. 2018, p. 550). The exceptions in § 15-6-11(b)(3)
+include pauper's affidavits and filings made in person at the
+courthouse by a person who is not an attorney; ask the clerk how it
+takes a self-represented party's filing (paper or a public terminal).
+Magistrate courts are outside § 15-6-11; their e-filing rests on
+§ 15-10-53 and the court's own requirements. Confirm document codes
+with the clerk before filing.
 
 ## Family Division — Automatic Domestic Standing Order
 

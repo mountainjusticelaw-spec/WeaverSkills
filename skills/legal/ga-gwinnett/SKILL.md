@@ -11,11 +11,12 @@ description: >
   "Gwinnett magistrate", "Odyssey eFileGA Gwinnett", and "75 Langley
   Drive". Covers which Gwinnett court has jurisdiction, the Civil
   Action File No. caption, the Odyssey eFileGA e-filing posture (NOT
-  PeachCourt), the mandatory ADR program, the Superior Court Transfer
-  Rules, and the domestic standing order. Layers on top of
+  PeachCourt), the mandatory ADR program, transfers between courts
+  under the statewide Uniform Transfer Rules, magistrate post-judgment
+  discovery, and the domestic standing order. Layers on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Gwinnett County Trial Courts (Gwinnett Judicial Circuit)
@@ -49,16 +50,32 @@ jurisdiction by **subject matter**, not by dollar amount.
   filed here.
 - **Magistrate Court of Gwinnett County** — one of Georgia's busiest
   magistrate courts, reported at roughly 21 judges (*verify against
-  the current bench*). Civil cap of **$15,000** (O.C.G.A. § 15-10-2),
-  with **no cap on dispossessory** money judgments. Note the
-  **enhanced post-judgment discovery** posture under O.C.G.A. § 9-11-69
-  where a dispossessory or distress judgment exceeds **$5,000**.
-- **Business docket** — Gwinnett **opted into the Metro Atlanta
-  Business Case Division (MABCD)**, the first county outside Fulton to
-  do so and the **only county to enroll both its State and Superior
-  courts** in the division. MABCD has no fixed dollar threshold and
-  takes cases by transfer; it is distinct from the statewide Georgia
-  State-wide Business Court (O.C.G.A. § 15-5A).
+  the current bench*). Civil cap of **$15,000** (O.C.G.A.
+  § 15-10-2(a)(5)); dispossessory and distress proceedings come under
+  (a)(6), which states no dollar cap. **Post-judgment discovery** in
+  magistrate court has **no dollar trigger**: the judgment creditor may
+  use the statutory post-judgment interrogatories (O.C.G.A.
+  § 15-10-50) and, notwithstanding § 15-10-42, the discovery tools of
+  O.C.G.A. § 9-11-69 (§ 15-10-50(g)). Pretrial discovery, by
+  contrast, needs the court's permission (Uniform Magistrate Court
+  Rule 40).
+- **Business docket** — Gwinnett adopted Atlanta Judicial Circuit
+  Rule 1004 in July 2016 (effective July 14, 2016) to send cases to
+  the **Metro Atlanta Business Case Division (MABCD)**; it was then
+  reported as the first county to opt in and the only one to include
+  both its State and Superior courts. That second point is **out of
+  date**: the State Court of Fulton County joined in January 2020.
+  Fulton's current MABCD pages do not mention Gwinnett, so confirm
+  with the clerk that Gwinnett still participates before moving to
+  transfer. Under Rule 1004, cases come in by transfer approved by a
+  judges' committee: enumerated business case types, or others with
+  relief valued at about $1,000,000 (Fulton's page says "at least one
+  million dollars"; the 2016 Rule 1004 text says "exceeds
+  $1,000,000"; read the current rule). Fulton's page excludes personal
+  injury, wrongful death, employment discrimination and low-dollar
+  consumer class actions unless all parties consent. MABCD is distinct
+  from the
+  Georgia State-wide Business Court (O.C.G.A. § 15-5A-3).
 
 ## Caption
 
@@ -91,21 +108,35 @@ Petitioner/Respondent in divorce and family matters.
 Gwinnett civil filings run through **Odyssey eFileGA** (the Tyler
 Odyssey portal) — **not PeachCourt**. Flag this clearly: a filer who
 defaults to the PeachCourt portal will be at the wrong gateway for
-Gwinnett. E-filing is **mandatory** for all State and Superior civil
-cases and **optional** in the Magistrate Court. Confirm the current
-portal entry point and document codes with the Clerk of Superior Court
-before filing.
+Gwinnett. The courts' site makes e-filing **mandatory** for State and
+Superior civil cases and **optional** in the Magistrate Court
+(checked 2026-11-17). The statutory mandate binds **attorneys**
+(O.C.G.A. §§ 15-6-11(b)(1), 15-7-5); a person who is not an attorney
+may file in person at the courthouse (§ 15-6-11(b)(3)), so ask the
+clerk how it takes a self-represented party's filing. Confirm the
+current portal entry point and document codes with the Clerk of
+Superior Court before filing.
 
-## Mandatory ADR + Superior Court Transfer Rules
+## Mandatory ADR + transfers between courts
 
 - **Mandatory ADR program** — Gwinnett operates a court-annexed
   alternative-dispute-resolution program; civil cases are routinely
   ordered to ADR. Check the current ADR order and timing for the case.
-- **Superior Court Transfer Rules** — Gwinnett publishes transfer
-  rules governing movement of cases **between the State and Superior
-  Courts** (e.g., when a State Court case implicates a
-  superior-exclusive subject). Consult these before assuming the
-  filing court can keep a matter.
+- **Transfers between courts** — the "Transfer Rules" page on the
+  Gwinnett courts' site reproduces the **statewide Uniform Transfer
+  Rules (T-1 to T-13)**, not Gwinnett-specific rules. They implement
+  Ga. Const. art. VI, § I, para. VIII (a case filed in a court that
+  lacks jurisdiction or venue is transferred, not dismissed) and apply
+  to superior, state, probate, magistrate and juvenile courts; USCR
+  19.1 repeats the procedure for superior courts. Use them when, for
+  example, a State Court case turns out to involve a
+  superior-exclusive subject. **Costs trap:** after a transfer order
+  the clerk sends the plaintiff (or counsel) a cost bill, and the
+  plaintiff must pay the accrued costs within **20 days of mailing or
+  delivery of the cost bill**, or the case **automatically stands
+  dismissed** without
+  prejudice (Uniform Transfer Rules T-10(a) and T-11; USCR 19.1(F),
+  (G); T-11 does not apply in magistrate courts).
 - **Standing orders by document number** — Gwinnett publishes its
   standing orders by document number; cite the operative document
   number in filings that reference them.
