@@ -1909,7 +1909,7 @@
       "name": "ga-law-references",
       "category": "legal",
       "path": "skills/legal/ga-law-references",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1942,15 +1942,16 @@
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
-        "Statute snapshot labeled current as of 2024-03-28; court rules from a third-party mirror; USCR 5 text missing"
+        "Statute snapshot labeled current as of 2024-03-28; court rules from a third-party mirror; USCR 5 text missing",
+        "Authority index for service (§§ 9-11-4(d), 9-11-4.1), default and set-aside (§§ 9-11-55, 9-11-60), magistrate court (§§ 15-10-2, -41, -43), garnishment (§§ 18-4-4 to 18-4-6, -10, -15, -20) and exemptions (§§ 44-13-1, 44-13-100) checked 2026-12-09 against the firm snapshots, FindLaw text current to March 2024 and federal sources; the key cases, limitation periods, Title 19 and the FBPA pointers not re-checked"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-09"
     },
     {
       "name": "ga-magistrate",
       "category": "legal",
       "path": "skills/legal/ga-magistrate",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1982,15 +1983,16 @@
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Evidence, answer, entity appearance and appeal rules (§§ 24-1-2, 15-10-41, 15-10-43, 5-3-7, 44-7-56; UMCR 31, 40) checked 2026-12-09 against firm snapshots, FindLaw text current to March 2024 and the 2026-12-08 verification; whether a dispossessory rent judgment may exceed $15,000 is an open question; UMCR 31 (unofficial copies differ) and 40 and the 2024 SB 450 changes to §§ 15-10-41 and 44-7-56 are source-reported only"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-09"
     },
     {
       "name": "ga-post-judgment",
       "category": "legal",
       "path": "skills/legal/ga-post-judgment",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2022,9 +2024,10 @@
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
+        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Default, set-aside, garnishment (Title 18 ch. 4), exemptions (§§ 44-13-1, 44-13-100) and dormancy (§§ 9-12-60, -61) checked 2026-12-09 against firm snapshots, FindLaw text current to March 2024, Justia 2025 and federal sources; amendments after March 2024 and the Bowen v. Savoy holding (source-reported) not read in full; the child-support and alimony exceptions to federal-benefit protection (42 U.S.C. § 659, 31 C.F.R. § 212.4) are source-reported, not read"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-09"
     },
     {
       "name": "ga-pro-se",
