@@ -136,7 +136,8 @@ chapter — older forms and citations are unreliable.
 The garnishment summons is served on the garnishee (employer or bank).
 What it catches depends on the **garnishment period** in
 § 18-4-4(c): for a garnishment served on a **financial institution**
-(other than a continuing garnishment), the day of service and "the
+(other than a continuing garnishment or a continuing garnishment for
+support), the day of service and "the
 next five days"; for a **continuing garnishment**, "the next 1,095
 days"; for a **continuing garnishment for support**, for as long as
 the defendant is employed by the garnishee and until "the original

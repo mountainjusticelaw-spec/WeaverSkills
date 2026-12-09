@@ -155,7 +155,8 @@ open source for the operative text.
 ### Garnishment (Title 18, Ch. 4)
 
 - **§ 18-4-4** — what is garnishable and the **garnishment period**
-  (financial institution: day of service plus 5 days; continuing:
+  (financial institution, other than a continuing or support
+  garnishment: day of service plus 5 days; continuing:
   1,095 days; continuing for support: while employed and until the
   arrearage is retired; others: 29 days).
 - **§ 18-4-5** — wage-garnishment limit: lesser of 25% of disposable
