@@ -2389,7 +2389,11 @@
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
       "version": "0.2.4",
-      "status": "structurally-checked",
+      "status": "installed",
+      "installed_in": [
+        "Claude account skills @ 0.2.4 (branch skill/strategist-supervised-install, commit 846c1d58; exported package uploaded by the owner on 2026-12-10, owner-reported, not yet verified from a new session; supervised use until 2027-03-10 or evaluation, decisions/0043-strategist-supervised-install-claude-account.md)"
+      ],
+      "supervised_install": "decisions/0043-strategist-supervised-install-claude-account.md",
       "risk": "high",
       "engagement": "firm-wide",
       "source": {
@@ -2612,7 +2616,11 @@
       "category": "legal",
       "path": "skills/legal/ga-research-standards",
       "version": "0.1.1",
-      "status": "structurally-checked",
+      "status": "installed",
+      "installed_in": [
+        "Claude account skills @ 0.1.1 (branch skill/strategist-supervised-install, commit 846c1d58; exported package uploaded by the owner on 2026-12-10, owner-reported, not yet verified from a new session; supervised use until 2027-03-10 or evaluation, decisions/0043-strategist-supervised-install-claude-account.md)"
+      ],
+      "supervised_install": "decisions/0043-strategist-supervised-install-claude-account.md",
       "risk": "high",
       "engagement": "firm-wide",
       "source": {
