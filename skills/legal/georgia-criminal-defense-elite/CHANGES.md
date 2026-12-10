@@ -19,6 +19,9 @@
 | `references/deadlines.md` | Rule 7, "Computation tool"; later rules renumbered 8 and 9 |
 | `references/coverage-matrix.md` | Workflows paragraph |
 | `evals/cases.md`, `CHANGES.md` (new) | Evaluation cases and this record |
+| `scripts/filing_gate.py` | Two defects found by the Codex review on PR #118 (2026-12-10) and confirmed by test: a JSON `null` evidence, timestamp or checker was converted to the string "None" and accepted, so null fields could clear a check; and a `tool:` checker could clear treatment, contrary to `references/authority-verification.md` ("treatment judgments go to George") and `ga-research-standards` method step 5. Null and non-string fields now count as missing, and treatment needs an `attorney:` checker |
+| `tests/test_scripts.py` | Regression tests for both defects (fail on the received script, pass on the fix); the mechanical-check test no longer lists treatment |
+| `assets/templates/authority-table.json` | The example treatment check is recorded by the attorney, with the citator named in the evidence |
 
 ### Not carried from `ga-criminal-defense-apex`
 

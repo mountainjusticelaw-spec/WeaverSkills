@@ -14,7 +14,7 @@
         "quote": {"value": "PASS", "checker": "tool:SYNTHETIC-quote-match", "evidence": "page 3, para. 2", "method": "exact text match on official copy", "timestamp": "2099-01-02T10:05:00-05:00", "scope": "quoted sentence only"},
         "proposition": {"value": "PASS", "checker": "attorney:SYNTHETIC-REVIEWER", "evidence": "holding at page 4", "method": "read in context", "timestamp": "2099-01-02T11:00:00-05:00", "scope": "breath-refusal proposition"},
         "applicability": {"value": "PASS", "checker": "attorney:SYNTHETIC-REVIEWER", "evidence": "same forum type; offense date after decision", "method": "forum, posture, and date check", "timestamp": "2099-01-02T11:05:00-05:00", "scope": "this matter"},
-        "treatment": {"value": "PASS", "checker": "tool:SYNTHETIC-licensed-citator", "evidence": "citator report saved to research file", "method": "citator run", "timestamp": "2099-01-02T11:10:00-05:00", "scope": "subsequent history and citing references"}
+        "treatment": {"value": "PASS", "checker": "attorney:SYNTHETIC-REVIEWER", "evidence": "citator report (SYNTHETIC-licensed-citator) saved to research file", "method": "citator run recorded by the attorney", "timestamp": "2099-01-02T11:10:00-05:00", "scope": "subsequent history and citing references"}
       }
     },
     {

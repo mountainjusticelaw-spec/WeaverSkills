@@ -96,9 +96,33 @@ class FilingGate(unittest.TestCase):
 
     def test_mechanical_checks_may_be_tool_checked(self):
         row = good_row()
-        for name in ["identity", "quote", "treatment"]:
+        for name in ["identity", "quote"]:
             row["checks"][name]["checker"] = "tool:SYNTHETIC-tool"
         self.assertEqual(self.decide(row)["decision"], "ALLOWED")
+
+    def test_treatment_needs_the_attorney(self):
+        # Detects a gate that clears subsequent treatment on a tool's or staff's
+        # say-so; authority-verification.md assigns treatment to the attorney.
+        for checker in ["tool:SYNTHETIC-citator", "staff:SYNTHETIC-PARALEGAL", "attorney:"]:
+            with self.subTest(checker=checker):
+                row = good_row()
+                row["checks"]["treatment"]["checker"] = checker
+                r = self.decide(row)
+                self.assertEqual(r["decision"], "BLOCKED")
+                self.assertEqual(r["checks"]["treatment"], "NOT VERIFIED")
+
+    def test_null_or_non_string_fields_count_as_missing(self):
+        # Detects str(None) == "None" being accepted as evidence, a timestamp,
+        # or a checker when a JSON field is null or not a string.
+        for field in ["evidence", "timestamp", "checker"]:
+            for bad in [None, 0, ["SYNTHETIC"]]:
+                with self.subTest(field=field, value=bad):
+                    row = good_row()
+                    for name in filing_gate.CHECKS:
+                        row["checks"][name][field] = bad
+                    r = self.decide(row)
+                    self.assertEqual(r["decision"], "BLOCKED")
+                    self.assertTrue(all(v == "NOT VERIFIED" for v in r["checks"].values()))
 
     def test_pass_without_evidence_or_timestamp_blocks(self):
         for field in ["evidence", "timestamp"]:

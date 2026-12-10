@@ -9,11 +9,16 @@ A filing row is ALLOWED only when all of these hold:
   * publication_status is "published";
   * cert_status is "none" or "denied";
   * all five checks (identity, quote, proposition, applicability, treatment)
-    are PASS, each with a non-empty checker, evidence, and timestamp;
+    are PASS, each with a non-empty checker, evidence, and timestamp, each a
+    JSON string (null or any other type counts as missing);
   * each check was written by an accepted checker: "attorney:" or "staff:"
-    for every check, and "tool:" additionally for identity, quote, and
-    treatment (mechanical checks). Proposition and applicability are judgments
-    and need a human checker;
+    for identity, quote, proposition, and applicability, and "tool:"
+    additionally for identity and quote (mechanical checks). Proposition and
+    applicability are judgments and need a human checker. Treatment needs
+    "attorney:": the attorney records the citator run, and a tool's treatment
+    flag is supporting evidence only (references/authority-verification.md,
+    "What does not count as verification"; ga-research-standards method
+    step 5);
   * no check's evidence relies on an imported, unattributed marker such as
     "[web:12]".
 
@@ -43,12 +48,25 @@ CERT = {"none", "petition-pending", "granted", "denied", "unknown"}
 FILING_OK_CERT = {"none", "denied"}
 HUMAN_PREFIXES = ("attorney:", "staff:")
 TOOL_PREFIX = "tool:"
-MECHANICAL = {"identity", "quote", "treatment"}
+MECHANICAL = {"identity", "quote"}
+ATTORNEY_ONLY = {"treatment"}
+ATTORNEY_PREFIX = "attorney:"
 IMPORTED_MARKER = re.compile(r"\[web:\s*\d+\]", re.IGNORECASE)
+
+
+def _text(value: object) -> str:
+    """Return value stripped if it is a string, else "".
+
+    json.loads gives None for null; str(None) would be the non-empty "None",
+    so non-strings are treated as missing rather than converted.
+    """
+    return value.strip() if isinstance(value, str) else ""
 
 
 def _accepted_checker(check_name: str, checker: str) -> bool:
     checker = checker.strip()
+    if check_name in ATTORNEY_ONLY:
+        return checker.startswith(ATTORNEY_PREFIX) and len(checker[len(ATTORNEY_PREFIX):].strip()) > 0
     if checker.startswith(HUMAN_PREFIXES) and len(checker.split(":", 1)[1].strip()) > 0:
         return True
     if check_name in MECHANICAL and checker.startswith(TOOL_PREFIX) and len(checker[len(TOOL_PREFIX):].strip()) > 0:
@@ -102,16 +120,21 @@ def evaluate_row(row: dict) -> dict:
             value = "UNKNOWN"
         effective = value
         if value == "PASS":
-            checker = str(c.get("checker", ""))
+            checker = _text(c.get("checker"))
             if not _accepted_checker(name, checker):
                 effective = "NOT VERIFIED"
-                kind = "a human checker (attorney: or staff:)" if name not in MECHANICAL else "attorney:, staff:, or tool:"
+                if name in ATTORNEY_ONLY:
+                    kind = "attorney: (the attorney records the citator run)"
+                elif name in MECHANICAL:
+                    kind = "attorney:, staff:, or tool:"
+                else:
+                    kind = "a human checker (attorney: or staff:)"
                 reasons.append(f"{name}: PASS written by {checker or 'no one'!r}; needs {kind}")
-            missing = [f for f in ("evidence", "timestamp") if not str(c.get(f, "")).strip()]
+            missing = [f for f in ("evidence", "timestamp") if not _text(c.get(f))]
             if missing and effective == "PASS":
                 effective = "NOT VERIFIED"
                 reasons.append(f"{name}: PASS without {', '.join(missing)}")
-            if IMPORTED_MARKER.search(str(c.get("evidence", ""))) and effective == "PASS":
+            if IMPORTED_MARKER.search(_text(c.get("evidence"))) and effective == "PASS":
                 effective = "NOT VERIFIED"
                 reasons.append(f"{name}: evidence relies on an imported marker; re-verify at the source")
         else:
