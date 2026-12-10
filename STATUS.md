@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-12-09. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
+Last updated: 2026-12-10. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
 
 ## In place
 
@@ -60,6 +60,7 @@ Last updated: 2026-12-09. The tables below describe the current state; dated cha
 
 ### 2026-12-10
 
+- Daily review (branch `research/daily-skill-review-2026-12-10`; [record](reviews/daily/2026-12-10.md)): `evidence-ingest-legal` 0.5.0 and `ga-proposed-order-candor-gate` 0.3.0 gain the Boundary sections AUTHORIZATION.md section 5 control (a) requires (with critical boundary cases E16 and E22, unrun; evidence-ingest-legal also fixes `transcript.py` reporting 0.4.0); `elite-georgia-civil-litigation-strategist` 0.2.4 retained without edits (installed today). Found: HB 999 (2026) raises the magistrate civil cap to $25,000 for actions filed on or after 2027-01-01 (Verified against the passed bill text on legis.ga.gov); eleven Georgia skills still say $15,000 without the 2027 change (B-184, before 2027-01-01). New B-184 to B-187; CourtListener Citation Lookup API added to `sources/tools.md` as a candidate Exists pre-screen.
 - Audit of all 73 skill packages with repairs (B-178, [record](knowledge/records/2026-12-10-skill-audit.md)): 153 findings (1 critical, 14 high), 104 fixed on `claude/eloquent-shannon-awbv4y` with independent review; 51 packages get patch or minor versions; no status changes. Open items are owner decisions and deferred findings listed in the record. `ga-research-standards` is left at its installed 0.1.1 (decision 0043); the audit's HB 176 row for it waits for the owner's approval to update the installed copy.
 - Decision 0044 (branch `foundation/github-messages-no-approval`): the owner ruled that messages on GitHub, including on third-party repositories, need no owner approval. AUTHORIZATION.md 3.0.0 changes Tier 2 item 7 and the section 5 rule accordingly, and CONTROLS.md 2.0.0 narrows RSK-05 to match; the information classes and item 9 still apply, and law-office business stays under section 5. This answers decision 0038's open question.
 - Decision 0043 (branch `skill/strategist-supervised-install`): the owner approved, CONDITIONAL, supervised use of `elite-georgia-civil-litigation-strategist` 0.2.4 and `ga-research-standards` 0.1.1 in the owner's Claude account until 2027-03-10 or evaluation (P-06). 0.2.4 adds the boundary statement control (a) requires. Neither skill is evaluated. The owner uploaded both packages on 2026-12-10; the account's synced copies were then verified identical to the repository export; catalog records both as `installed` under supervised use (B-177 done).
