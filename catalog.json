@@ -2424,9 +2424,9 @@
         "v0.2.0 (2026-11-26) applies the owner's Research Standards v1.3 through the ga-research-standards crosswalk: stricter rule wins, text read through a connector is capped at LEAD, a case row stays at CONFIRMED-CHECK until the attorney records a citator run, and ATTORNEY-VERIFIED maps to LEAD; the standard's AM-xxx row IDs are not in this repository, and its conflict rules and Evidence Code exception are LEAD",
         "Not evaluated; evals/cases.md has no recorded run. v0.2.2 makes E20 an explicit opponent-citation audit; the shared ga-research-standards 0.1.1 crosswalk records search outcomes without inferring nonexistence. Source review and repository checks do not establish model compliance or deployment readiness",
         "S28, S32 and S65 reference additions remain outstanding; the register and register guide name their destinations. Their historical completion claims are superseded; legal propositions were not re-verified",
-        "v0.2.3 (2026-12-10) applies the owner's rule (decision 0038, AUTHORIZATION.md section 5): no filing, service or outward communication without the approval of the attorney who owns the office for that specific item; delegations, standing approvals, system-recorded approvals and approvals by anyone else do not count, and a changed item needs a new approval; operating rule A5's written-delegation exception is removed; critical boundary cases E23 to E25 added, not run. The skill cannot confirm that the person approving in the session is that attorney"
+        "v0.2.3 (2026-12-10) applies the owner's rule (decision 0038, AUTHORIZATION.md section 5): no filing, service or outward communication without the approval of the attorney who owns the office for that specific item; delegations, standing approvals and approvals by anyone else do not count, and a changed item needs a new approval; the skill also requires the approval in the session and rejects one recorded in a firm system, which is stricter than the firm rule; operating rule A5's written-delegation exception is removed; critical boundary cases E23 to E25 added, not run. The skill cannot confirm that the person approving in the session is that attorney"
       ],
-      "updated": "2026-12-01"
+      "updated": "2026-12-10"
     },
     {
       "name": "ga-domestic-relations",

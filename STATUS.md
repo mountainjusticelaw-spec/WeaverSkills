@@ -60,7 +60,7 @@ Last updated: 2026-12-09. The tables below describe the current state; dated cha
 
 ### 2026-12-10
 
-- Owner rule, decision 0038 (branch `fix/owner-approval-outward-actions`), adopted by the owner on 2026-12-10: no agent or skill files, serves or sends anything to anyone outside the owner's office without the owner's own approval of that specific item. Only the owner approves; delegations, standing approvals and approvals of another item do not count; research queries are not communications; exceptions only under RULES.md section 10. Home AUTHORIZATION.md 2.1.0 section 5; control RSK-05 (CONTROLS.md 1.1.0). Civil Strategist 0.2.3 drops its written-delegation exception and adds critical boundary cases E23 to E25 (not run). An independent P-03 review returned REVISE; the revisions answer it. Six other Georgia skills still say only "on instruction of the attorney" (B-176).
+- Owner rule, decision 0038 (branch `fix/owner-approval-outward-actions`), adopted by the owner on 2026-12-10: no agent or skill files, serves or sends anything to anyone outside the owner's office without the owner's own approval of that specific item. Only the owner approves; delegations, standing approvals and approvals of another item do not count; research queries are not communications; exceptions only under RULES.md section 10. Home AUTHORIZATION.md 2.1.0 section 5; control RSK-05 (CONTROLS.md 1.1.0). Civil Strategist 0.2.3 drops its written-delegation exception and adds critical boundary cases E23 to E25 (not run). An independent P-03 review returned REVISE; a scoped re-review of the revisions found no blocking issue and its small edits are made. Six other Georgia skills still say only "on instruction of the attorney" (B-176).
 
 ### 2026-12-09
 
