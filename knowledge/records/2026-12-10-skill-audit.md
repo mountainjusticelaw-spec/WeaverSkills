@@ -150,6 +150,13 @@ Versions shown with an arrow changed in this pass. Finding IDs and full text are
 - `ga-research-standards` is now recorded on `main` as installed at 0.1.1 under supervised use (decision 0043), and the grant is pinned to that version. This branch had changed one file in it (a verification-status row for HB 176 supporting finding SENT-4) and bumped it to 0.1.2. That change is withdrawn: the skill stays at 0.1.1, because changing an installed package needs the owner's approval (AUTHORIZATION.md Tier 2 item 3). The sentinel half of SENT-4 (rules.md 1J citing the as-passed act) stands. The audit therefore changes 51 packages, not 52.
 - `main` used B-176 for the decision 0038 follow-up on six Georgia skills; this audit's backlog item is renumbered B-178 (OPERATING.md section 4). This audit did not do B-176's work: those six skills still need the decision 0038 wording and boundary cases.
 
+## Codex review on the pull request (2026-12-10)
+
+**Verified — 2026-12-10.** Two findings on commit `4583957`, both confirmed against the code and fixed:
+
+- P1: a fixer had changed `georgia-obligation-register-draft`'s limitation line to name `evals/results.md`; EVALUATION.md section 3.2 and `validate.py` require `evals/results.json`. Restored.
+- P2: the audit's footer fix in `format-check.py` (six identical copies) ignored every field result, so a title shown by a `DOCPROPERTY Title` or `STYLEREF` field failed. Only pagination field results (PAGE, NUMPAGES, SECTIONPAGES) are now ignored. A new regression test failed before the change and passes after; the six CHANGES.md rows are corrected and `record-local` re-run.
+
 ## Checks
 
 **Verified — 2026-12-10, cloud session, Python 3, working tree based on `217338d` with this pass's changes; synthetic test data only.**

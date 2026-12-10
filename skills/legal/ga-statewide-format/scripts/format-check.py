@@ -391,6 +391,15 @@ def check_no_color(root: ET.Element) -> CheckResult:
     )
 
 
+PAGINATION_FIELDS = {"PAGE", "NUMPAGES", "SECTIONPAGES"}
+
+
+def _is_pagination_field(instr: str) -> bool:
+    """True when a field instruction is a page-number field."""
+    words = instr.split()
+    return bool(words) and words[0].upper() in PAGINATION_FIELDS
+
+
 def check_footer_pagination(zf: zipfile.ZipFile) -> CheckResult:
     """
     Verify every generated document has the required footer:
@@ -424,18 +433,26 @@ def check_footer_pagination(zf: zipfile.ZipFile) -> CheckResult:
                 has_numpages = True
             elif "PAGE" in instr:
                 has_page = True
-        # Literal text runs. Text inside a field (the cached PAGE / NUMPAGES
-        # results such as "1" and "3") is not a title.
-        in_simple = {id(t) for fld in root.iter(qn("w:fldSimple")) for t in fld.iter(qn("w:t"))}
-        depth = 0
+        # Literal text runs. The cached results of pagination fields (PAGE,
+        # NUMPAGES, SECTIONPAGES: "1" and "3") are not a title; the result of
+        # any other field, such as DOCPROPERTY Title or STYLEREF, can be.
+        in_simple = {id(t) for fld in root.iter(qn("w:fldSimple"))
+                     if _is_pagination_field(fld.get(qn("w:instr"), ""))
+                     for t in fld.iter(qn("w:t"))}
+        fields: list[list] = []  # open complex fields: [instruction text, pagination?]
         for el in root.iter():
             if el.tag == qn("w:fldChar"):
                 kind = el.get(qn("w:fldCharType"))
                 if kind == "begin":
-                    depth += 1
-                elif kind == "end" and depth:
-                    depth -= 1
-            elif el.tag == qn("w:t") and el.text and not depth and id(el) not in in_simple:
+                    fields.append(["", False])
+                elif kind == "separate" and fields:
+                    fields[-1][1] = _is_pagination_field(fields[-1][0])
+                elif kind == "end" and fields:
+                    fields.pop()
+            elif el.tag == qn("w:instrText") and fields:
+                fields[-1][0] += el.text or ""
+            elif (el.tag == qn("w:t") and el.text and id(el) not in in_simple
+                  and not any(paginated for _, paginated in fields)):
                 literal_text += el.text
 
     if not has_page:

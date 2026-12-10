@@ -384,6 +384,17 @@ class GeorgiaFormatCheckTests(unittest.TestCase):
         result = self.statuses(write_docx(self.dir / "titled.docx", para * 3, TITLED_FOOTER))
         self.assertEqual(result["Footer pagination"], "PASS", result)
 
+    def test_title_from_a_docproperty_field_passes(self):
+        # Codex review on PR #117: a title shown by a DOCPROPERTY Title (complex)
+        # or STYLEREF (simple) field is a document title; only pagination field
+        # results are excluded.
+        para = '<w:p><w:pPr><w:spacing w:line="480" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:t>Body</w:t></w:r></w:p>'
+        for title in (field("DOCPROPERTY Title", "Motion to Compel"), simple_field("STYLEREF Title", "Motion to Compel")):
+            footer = ('<w:p>' + title + '<w:r><w:t xml:space="preserve"> Page </w:t></w:r>' + field("PAGE", "1")
+                      + '<w:r><w:t xml:space="preserve"> of </w:t></w:r>' + field("NUMPAGES", "3") + '</w:p>')
+            result = self.statuses(write_docx(self.dir / "fieldtitle.docx", para * 3, footer))
+            self.assertEqual(result["Footer pagination"], "PASS", (title, result))
+
     def test_only_first_paragraph_double_spaced_fails(self):
         # Two of three paragraphs carry no spacing and inherit single spacing.
         double = '<w:p><w:pPr><w:spacing w:line="480" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:t>Body</w:t></w:r></w:p>'
