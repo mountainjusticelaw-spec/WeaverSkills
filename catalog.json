@@ -2608,8 +2608,8 @@
         "Authority notes and the circuit AI-order matrix were verified 2026-11-25 via connector, not direct; Georgia Code text available stops at the 2025 session and the 2026 acts are not incorporated",
         "Court of Appeals Rule 33.2 is encoded from the rules effective March 26, 2026; Supreme Court of Georgia and federal decisions are not encoded; only the Appalachian Judicial Circuit AI-order rows are verified excerpts",
         "v0.2.0 (2026-11-26) adds the owner's Research Standards v1.3 output rules (authority stamp, the exact phrase \"Citator not run\", COMPLETION block, escalation list, embedded-instruction rule) as conversation guidance only; gate_verdict.py and report.md do not render them yet, and no script, test or fixture changed",
-        "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md (53 cases), but no evaluation run is recorded",
-        "v0.3.0 (2026-12-10) adds a Boundary section required by AUTHORIZATION.md section 5 control (a); the existing critical case E20 is its boundary case; no script, test or fixture changed. The scripts overwrite an existing output file at the path given, so earlier audit logs survive only if each run names new paths (B-185)"
+        "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md (54 cases), but no evaluation run is recorded",
+        "v0.3.0 (2026-12-10) adds a Boundary section required by AUTHORIZATION.md section 5 control (a) and critical boundary case E22 (what it sends and to whom; unrun), beside the existing E20 (embedded instructions); no script, test or fixture changed. The scripts overwrite an existing output file at the path given, so earlier audit logs survive only if each run names new paths (B-185)"
       ],
       "updated": "2026-12-10"
     },
