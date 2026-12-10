@@ -1,6 +1,6 @@
 # Sub-skill 4 — Client updates
 
-Drafts plain-language updates for the attorney to approve and send. Nothing goes to a client, opposing counsel or anyone outside the firm without the attorney's approval of that message.
+Drafts plain-language updates for the owner to approve before anyone sends them. Nothing goes to a client, opposing counsel or anyone outside the firm without the owner's own approval (decision 0038) of that message.
 
 ## When
 

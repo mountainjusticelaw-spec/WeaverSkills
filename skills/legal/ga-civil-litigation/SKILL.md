@@ -55,7 +55,7 @@ Run the sub-skill the request needs; a new matter usually runs 2, 1 and 3 in tha
 3. **Compute, do not estimate.** Apply rule 0 of references/deadlines.md to every day count; show raw date, rolled date and the reason for any roll. A rule that requires an act *before* a day never rolls forward: if the last permitted day is not a business day, use the preceding business day and flag it. A scheduling order or other court order that sets a date controls over the default rule; report both and flag the difference.
 4. **Separate what is verified from what is not.** Each rule in references/deadlines.md carries a label. Carry the label into the output. An unverified rule produces a date marked CONFIRM RULE.
 5. **Check authority before it leaves the firm.** Every case, statute and rule cited in a draft goes through references/authority-checks.md.
-6. **Calendar and send only on instruction.** Calendar entries, filings and client messages leave the firm only after the attorney approves the specific item.
+6. **File, send and calendar only on approval.** Filings and messages to clients or anyone else outside the firm go out only after the owner approves that specific item (decision 0038); calendar entries are written only after the attorney approves them.
 7. **Stage control.** When a matter has several related deadlines or is about to change stage, work the section of sub-skill 6 for that stage and its transition gate. Sub-skill 6 adds checks; every period and computation still comes from sub-skill 1.
 
 ## Output
@@ -75,7 +75,7 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING, STOPPED, and 
 - Ante litem and limitations questions name the defendant type and the claim type, because both change the period.
 - SB 68 (2025) changes are applied where they govern and flagged where applicability is unclear.
 - Drafts cite only authority that passed the five checks, or mark the citation UNVERIFIED.
-- Nothing is filed, sent or calendared without the attorney's approval of that item.
+- Nothing is filed or sent outside the firm without the owner's own approval of that item (decision 0038), and nothing is calendared without the attorney's approval.
 
 ## Known limitations
 

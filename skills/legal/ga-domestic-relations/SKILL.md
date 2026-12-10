@@ -53,7 +53,7 @@ If an input is missing or two sources conflict, list it under MISSING / CONFLICT
 3. **Deadlines.** Compute under rule 0 of references/deadlines.md; show raw and rolled dates; carry each rule's verification label. A standing order, rule nisi or scheduling order that sets a date controls; report both.
 4. **Appeal procedure is a judgment call.** Divorce, alimony and most domestic orders need a discretionary application; a child custody case (not a divorce with custody issues) may be directly appealable. State the procedure each date assumes and flag it for the attorney.
 5. **Check authority** before anything is filed or sent (sub-skill 5).
-6. **Send, file and calendar only on instruction** of the attorney for that item.
+6. **File, send and calendar only on approval.** Filings and messages to clients or anyone else outside the firm go out only after the owner approves that specific item (decision 0038); calendar entries are written only after the attorney approves them.
 7. **Stage control.** When a matter has several related deadlines or is about to change stage, work the section of sub-skill 6 for that stage and its transition gate. Sub-skill 6 adds checks; every period and computation still comes from sub-skill 1.
 
 ## Output
@@ -67,7 +67,7 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 - Child support work states which guideline version applies (before or after January 1, 2026) and shows the worksheet inputs.
 - Appeal dates name the procedure assumed (discretionary application or direct appeal).
 - No contingent fee is proposed for securing a divorce or for the amount of alimony, support or property division.
-- Nothing leaves the firm without the attorney's approval of that item.
+- Nothing leaves the firm without the owner's own approval of that item (decision 0038).
 
 ## Known limitations
 
