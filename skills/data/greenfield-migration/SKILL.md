@@ -43,6 +43,16 @@ Record these standards in an `AGENTS.md` at the root of the target repository in
 
 If you are working from the user's description alone, with no code to read, still produce the files. Mark every fact you could not verify as an assumption, and put the assumptions at the top of the brief so they are the first thing the team checks.
 
+## Boundary (WeaverSkills)
+
+This skill plans and drafts; people decide what runs against real systems. "Run" in its description means preparing the work and running it in development or test environments, not acting on production unprompted.
+
+- **May do without asking:** read code, schemas, configuration, logs and usage data the user has made available; write the brief, inventory, parity contract, runbook and scripts on a working branch; run migration and reconciliation scripts against development or test copies built from synthetic or approved data.
+- **Defaults to a plan or dry run:** for anything that would touch a production system, produce the steps, the commands or SQL, the expected effect and the rollback, and stop there.
+- **Asks the owner first, every time, naming the action, its effect and how to reverse it:** copying, snapshotting or writing production data; any cutover, traffic shift or rollout step; deleting or archiving systems, data, repositories or records; removing or rotating credentials, DNS records, allow-lists or callbacks; cancelling or changing licences, hosting, subscriptions or other paid plans, or starting new paid resources; and sending any notice to users, partners, app stores or other outside parties.
+- **Data handling:** production data that may contain confidential or client-privileged material is used only where the firm's information-class rules allow it and under the owner's approval for that matter; never copy it into the WeaverSkills repository or a skill package.
+- **Never assumes access:** if no non-production environment or no usage data is available, say what was not tested or measured instead of claiming it.
+
 ## Phase 0 — Frame it and challenge it
 
 Read [references/strategy-and-assessment.md](references/strategy-and-assessment.md) for the strategy table, assessment checklist, success criteria and risk register format.

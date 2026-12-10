@@ -16,7 +16,7 @@ description: >
   discovery, and the domestic standing order. Layers on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Gwinnett County Trial Courts (Gwinnett Judicial Circuit)
@@ -32,7 +32,8 @@ is in a Gwinnett County trial court. The **Gwinnett Judicial Circuit**
 is a single-county circuit (Gwinnett County only), seated at **75
 Langley Drive, Lawrenceville, Georgia** (*verify the current
 address*). Pick the right court first — Georgia splits trial
-jurisdiction by **subject matter**, not by dollar amount.
+jurisdiction mainly by **subject matter**, and Magistrate Court also
+has a $15,000 civil cap (O.C.G.A. § 15-10-2(a)(5)).
 
 ## Which Gwinnett court
 

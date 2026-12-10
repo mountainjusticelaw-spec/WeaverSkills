@@ -21,8 +21,8 @@ metadata:
 1. **Schema Analysis** - Review database structure, indexes, query patterns, performance bottlenecks
 2. **Design** - Create set-based operations using CTEs, window functions, appropriate joins
 3. **Optimize** - Analyze execution plans, implement covering indexes, eliminate table scans
-4. **Verify** - Run `EXPLAIN ANALYZE` and confirm no sequential scans on large tables; if query does not meet sub-100ms target, iterate on index selection or query rewrite before proceeding
-   - _WeaverSkills safeguard:_ `EXPLAIN ANALYZE` executes the statement. Run it only against a development, test, or other non-production database the user has made available, and wrap any `INSERT`, `UPDATE`, or `DELETE` in a transaction that is rolled back. Do not assume database access or credentials; running anything against a production database needs the owner's explicit approval. If no database is available, work from the schema and plans the user supplies and state that performance was not measured.
+4. **Verify** - Run `EXPLAIN ANALYZE` and confirm no large table is sequentially scanned to return only a few rows; if query does not meet sub-100ms target, iterate on index selection or query rewrite before proceeding
+   - _WeaverSkills safeguard:_ `EXPLAIN ANALYZE` executes the statement. Run it only against a development, test, or other non-production database the user has made available, and wrap any `INSERT`, `UPDATE`, or `DELETE` in a transaction that is rolled back. A rollback does not undo everything: sequences still advance, and trigger side effects outside the transaction (external calls, `dblink`) persist. Do not assume database access or credentials; running anything against a production database needs the owner's explicit approval. If no database is available, work from the schema and plans the user supplies and state that performance was not measured.
 5. **Document** - Provide query explanations, index rationale, performance metrics
 
 ## Reference Guide
@@ -78,7 +78,7 @@ JOIN customers c ON c.id = o.customer_id
 WHERE o.created_at > NOW() - INTERVAL '30 days';
 ```
 Key things to check in the output:
-- **Seq Scan on large table** → add or fix an index
+- **Seq Scan on a large table that returns few rows** → add or fix an index (a Seq Scan that reads most of the table is usually the right plan; compare estimated and actual rows first)
 - **actual rows ≫ estimated rows** → run `ANALYZE <table>` to refresh statistics
 - **Buffers: shared hit** vs **read** → high `read` count signals missing cache / index
 
@@ -115,7 +115,7 @@ CREATE INDEX idx_order_items_order_qty
 - Use EXISTS over COUNT for existence checks
 - Handle NULLs explicitly in comparisons and aggregations
 - Create covering indexes for frequent queries
-- Test with production-scale data volumes
+- Test with production-scale data volumes, using synthetic or approved test data rather than a copy of production data
 
 ### MUST NOT DO
 - Use SELECT * in production queries

@@ -16,7 +16,7 @@ description: >
   publication, § 9-11-8(c) affirmative defenses, § 9-11-13(a)
   compulsory counterclaims, and § 9-11-15(a) amendment.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Georgia — First 30 Days After Service
@@ -94,9 +94,10 @@ first day excluded, last day counted, roll forward off a weekend or
 - **Superior Court** handles general civil plus the subjects reserved
   to it (equity, title to land, divorce). Same 30-day answer.
 - **Magistrate Court** ($15,000 civil cap) runs an **informal**
-  procedure under O.C.G.A. §§ 15-10-40 to 15-10-53 — the CPA and
-  evidence rules are relaxed. The answer is still due **within 30 days
-  after service** of the statement of claim, in writing or orally to
+  procedure under O.C.G.A. §§ 15-10-40 to 15-10-53 — the Civil Practice
+  Act does not apply except as O.C.G.A. § 15-10-42 provides, but the
+  rules of evidence do apply (O.C.G.A. § 24-1-2(b)). The answer is
+  still due **within 30 days after service** of the statement of claim, in writing or orally to
   the judge or clerk; a defendant who waits for a court date is in
   default (§ 15-10-43(c)). A losing party may appeal **de novo** to State or
   Superior Court under O.C.G.A. § 15-10-41(b). See `ga-magistrate`.

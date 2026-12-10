@@ -35,7 +35,7 @@ function openModal(modal) {
 }
 ```
 
-The native `<dialog>` element handles focus trapping automatically—prefer it when browser support allows.
+A native `<dialog>` opened with `showModal()` keeps focus inside it automatically (the rest of the page becomes inert); one opened with `show()` or the `open` attribute does not. Prefer `showModal()` when browser support allows.
 
 ---
 
@@ -77,7 +77,8 @@ Announce errors to screen readers and focus the first invalid field on submit.
 
 ```html
 <form novalidate>
-  <div class="field" aria-live="polite">
+  <div id="error-summary" role="alert"></div>
+  <div class="field">
     <label for="email">Email</label>
     <input type="email" id="email"
            aria-invalid="true"
@@ -91,15 +92,15 @@ Announce errors to screen readers and focus the first invalid field on submit.
 
 ```javascript
 form.addEventListener('submit', (e) => {
-  const firstError = form.querySelector('[aria-invalid="true"]');
-  if (firstError) {
+  const errors = form.querySelectorAll('[aria-invalid="true"]');
+  if (errors.length) {
     e.preventDefault();
-    firstError.focus();
 
+    // role="alert" announces the summary; focus goes to the first invalid field
     const errorSummary = document.getElementById('error-summary');
     errorSummary.textContent =
       `${errors.length} errors found. Please fix them and try again.`;
-    errorSummary.focus();
+    errors[0].focus();
   }
 });
 ```
@@ -195,12 +196,12 @@ Use `aria-live` to announce dynamic content changes to screen readers without mo
 
 ```html
 <!-- Status updates (polite — waits for pause in speech) -->
-<div aria-live="polite" aria-atomic="true" class="status">
+<div id="polite-announcer" aria-live="polite" aria-atomic="true" class="status">
   <!-- Content updates announced to screen readers -->
 </div>
 
 <!-- Urgent alerts (assertive — interrupts) -->
-<div role="alert" aria-live="assertive">
+<div id="assertive-announcer" role="alert" aria-live="assertive">
   <!-- Interrupts current announcement -->
 </div>
 ```

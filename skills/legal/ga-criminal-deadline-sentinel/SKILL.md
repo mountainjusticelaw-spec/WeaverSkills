@@ -31,8 +31,8 @@ From the matter record and documents, each with its source (field name, or docum
 - DDS notice method (personal service or mailed), service date or mailing date.
 - Arraignment date or waiver date; any written extension order; the circuit's criminal motions standing order.
 - Felony or not; discovery opt-in date; trial date; State's compliance date.
-- Custody status, confinement date, indicted or not.
-- Speedy demand filing date; capital case or not.
+- Custody status, confinement date, indicted or not, and whether bail was refused.
+- Speedy demand filing date; capital case or not; whether a competency plea or competency trial has been filed or held.
 - Judgment, motion-for-new-trial filing and ruling dates; revocation order, grant of application, sentence, remittitur, missed-deadline and finality dates; conviction class.
 - Firm tables (see [references/firm-tables.md](references/firm-tables.md)): the court's **term calendar** (required for speedy trial) and the **holiday list** (required for holiday rolls).
 
@@ -68,6 +68,7 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING inputs, STOPPE
 
 - Rule text was verified against public statute sources on 2026-11-18 (references/rules.md); statutes change. Re-verify before relying on the skill after each legislative session.
 - Speedy trial depends on facts the skill cannot see (juries impaneled and qualified in each term); it reports the term boundary only.
+- For a misdemeanor the speedy trial clock excludes civil terms (§ 17-7-170(b)); the script applies this only when the term calendar marks each term's `term_type`, and stops otherwise. Time a competency plea or trial is pending is excluded (§ 17-7-170(f)); the script does not compute the clock in that case.
 - Misdemeanor-only discovery, capital-case speedy trial (§ 17-7-171), extensions under § 5-6-39, guilty-plea withdrawal timing and the conditions of § 5-6-39.1(a) are flagged for the attorney, not computed.
 - A weekend that rolls onto a Monday holiday, backward counts that land on a non-business day and 29 February anniversaries are computed one reasonable way and flagged for attorney confirmation.
 - Holiday and term tables are firm-maintained; the skill is only as current as they are.

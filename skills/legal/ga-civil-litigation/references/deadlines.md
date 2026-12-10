@@ -46,6 +46,7 @@ Flags: accrual date and discovery-rule arguments [attorney decides]; minority an
 | Answer, § 9-11-12(a)(1) | 30 days after service of summons and complaint, unless a statute says otherwise | Verified | [Justia](https://law.justia.com/codes/georgia/title-9/chapter-11/article-3/section-9-11-12/) |
 | Answer after a § 9-11-12 motion, § 9-11-12(a)(2) | 15 days after notice the motion was denied or postponed to trial; 15 days after a more definite statement is served (unless the court sets a different time) | Verified | same |
 | Answer after acknowledgment and waiver of service, § 9-10-73 | 30 days after the acknowledgment (per case annotations) | Source-reported | same (annotations) |
+| Answer after a timely returned waiver of service, § 9-11-4(d)(5) | 60 days after the date the request for waiver was sent (90 days if the defendant was addressed outside any judicial district of the United States); a separate route from § 9-10-73 | Verified 2026-12-10 | [Justia (2025)](https://law.justia.com/codes/georgia/title-9/chapter-11/article-2/section-9-11-4/) |
 | Open default as of right, § 9-11-55(a) | Within 15 days of the day of default, by filing defenses and paying costs | Verified | [Justia](https://law.justia.com/codes/georgia/title-9/chapter-11/article-7/section-9-11-55/) |
 | Anti-SLAPP motion, § 9-11-11.1 | Hearing not more than 30 days after service of the motion (unless emergencies require later); discovery stayed on filing | Source-reported (statute quoted in a Supreme Court opinion) | [s19g1265](https://www.gasupreme.us/wp-content/uploads/2020/10/s19g1265_sub.pdf) |
 
@@ -53,7 +54,7 @@ Flags: default is the day after the answer was due; compute both the answer date
 
 ## 3. SB 68 (2025) — Act 9, effective April 21, 2025
 
-Applies to causes of action pending on the effective date, except the negligent-security sections (causes arising on or after that date). Source: [Legislative Counsel summary](https://www.legis.ga.gov/api/document/docs/default-source/legislative-counsel-document-library/25sumdoc.pdf); [as-passed text](https://gov.georgia.gov/document/2025-signed-legislation/sb-68/download).
+Applicability, SB 68 § 9(b) (as-passed text read 2026-12-10): sections 6 and 7 (negligent security, §§ 51-3-50 et seq.; medical expenses, § 51-12-1.1) apply only to causes of action arising on or after the effective date, prior causes under prior law; the other provisions apply to causes pending on the effective date unless that would be unconstitutional. The seat-belt amendment (§ 40-8-76.1(d)) was also enacted by SB 69 § 4, which applies only to causes commenced on or after its effective date; the two acts conflict for earlier actions [attorney decides]. Record the accrual and filing dates before applying any SB 68 rule. Source: [Legislative Counsel summary](https://www.legis.ga.gov/api/document/docs/default-source/legislative-counsel-document-library/25sumdoc.pdf); [as-passed text](https://gov.georgia.gov/document/2025-signed-legislation/sb-68/download).
 
 | Rule | Effect | Label |
 |---|---|---|
@@ -88,6 +89,7 @@ Applies to causes of action pending on the effective date, except the negligent-
 | Motion for new trial, § 5-5-40(a) | 30 days after entry of judgment | Verified 2026-11-18 | criminal sentinel rules |
 | Notice of appeal, § 5-6-38(a) | 30 days after entry of the appealable order (a timely motion for new trial extends to 30 days after its disposition) | Verified 2026-11-18 | criminal sentinel rules |
 | Discretionary application, § 5-6-35(d) | 30 days after entry of the order (cases listed in § 5-6-35(a)) | Verified 2026-11-18 | [Justia](https://law.justia.com/codes/georgia/title-5/chapter-6/article-2/section-5-6-35/) |
+| Grant of summary judgment on any issue or as to any party (partial grants included), § 9-11-56(h) | Directly appealable: notice of appeal within 30 days after entry (§ 5-6-38(a)); not extended by a motion for reconsideration; no certificate of immediate review needed. Read with §§ 5-6-34 and 5-6-35: a case within § 5-6-35(a) still needs an application. The losing party may instead wait for final judgment [attorney decides] | Verified 2026-12-10 (subsection text); appeal-time and § 5-6-35 points source-reported from the section's annotations (Becker v. Fairman, 167 Ga. App. 708; Bullock v. Sand, 260 Ga. App. 874) | [Justia (2025)](https://law.justia.com/codes/georgia/title-9/chapter-11/article-7/section-9-11-56/) |
 | Interlocutory review, § 5-6-34(b) | Certificate of immediate review entered within 10 days of the order; application filed within 10 days after the certificate | Verified | [Justia](https://law.justia.com/codes/georgia/title-5/chapter-6/article-2/section-5-6-34/) |
 | Want of prosecution, § 9-2-60 | Case with no written order for 5 years stands dismissed | Not re-verified | — |
 | Judgment dormancy, § 9-12-60 | 7 years without the required entries or actions | Not re-verified | — |

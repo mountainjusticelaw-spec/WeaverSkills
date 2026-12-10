@@ -16,7 +16,7 @@ description: >
   Standing Case Management Orders. Layers on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Fulton County Trial Courts (Atlanta Judicial Circuit)
@@ -30,8 +30,9 @@ metadata:
 Use this skill in addition to `ga-statewide-format` whenever the case
 is in a Fulton County trial court. The **Atlanta Judicial Circuit** is
 a single-county circuit (Fulton County only). Pick the right court
-first — Georgia splits trial jurisdiction by **subject matter**, not
-by dollar amount.
+first — Georgia splits trial jurisdiction mainly by **subject
+matter**, and Magistrate Court also has a $15,000 civil cap
+(O.C.G.A. § 15-10-2(a)(5)).
 
 ## Which Fulton court
 

@@ -15,7 +15,7 @@ description: >
   deadline confirmation via ga-deadlines, and confirmation of the
   correct court and venue. Provides a pre-flight checklist.
 metadata:
-  version: "0.1.0"
+  version: "0.2.1"
 ---
 
 # Georgia Pre-Filing Quality Check
@@ -91,8 +91,8 @@ Whether the source is `.docx`, markdown, or text, verify the
 - [ ] **Controlling authority applied** to the facts — not just cited
 - [ ] **Counter-arguments addressed**
 - [ ] **Specific conclusion** — what exactly should the court do?
-- [ ] **Proposed order** attached or referenced (USCR 6.3/6.4 Rule
-      Nisi where a hearing is sought — see `ga-schedule-hearing`)
+- [ ] **Proposed order** attached or referenced (Rule Nisi with a
+      USCR 6.3 request where a hearing is sought — see `ga-schedule-hearing`)
 
 ### For an affidavit / declaration:
 
@@ -171,9 +171,10 @@ certificate of service):
 
 ## Common Georgia pre-filing failures
 
-1. **Wrong court** — debt or tort suit filed in Superior Court where
-   the county's State Court is the proper forum, or a claim over
-   $15,000 filed in Magistrate Court.
+1. **Wrong court** — a matter reserved to Superior Court filed in
+   State or Magistrate Court, or a claim over $15,000 filed in
+   Magistrate Court. A debt or tort suit may go in either State or
+   Superior Court (O.C.G.A. § 15-7-4(a)(2)).
 2. **Caption omits the file number or county** required by § 9-11-10.
 3. **Missing certificate of service** under § 9-11-5.
 4. **No proposed Rule Nisi** when a hearing date is needed under USCR

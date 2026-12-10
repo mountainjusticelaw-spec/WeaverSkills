@@ -35,8 +35,11 @@ Sources: [Justia, § 40-5-67.1](https://law.justia.com/codes/georgia/title-40/ch
 - Binds only the court where filed. After appellate reversal, a new demand is due in the remittitur term or the next; after a mistrial, trial at the next regular term.
 - A demand filed before any accusation or indictment is a nullity (*Shire v. State*, Ga. Ct. App. 1997).
 - Capital cases: § 17-7-171 (not computed).
+- **Misdemeanor — civil terms excluded, § 17-7-170(b) sentence 2:** "For purposes of computing the term at which a misdemeanor must be tried under this Code section, there shall be excluded any civil term of court in a county in which civil and criminal terms of court are designated; and for purposes of this Code section it shall be as if such civil term was not held." The script skips terms marked `civil` in the term calendar for a misdemeanor (`felony: false`) and stops if any term in range has no `term_type`, or if the demand was filed in a civil term. ATTORNEY CHECK.
+- **Competency — time excluded, § 17-7-170(f):** "If a defendant files a special plea of incompetency to stand trial pursuant to Code Section 17-7-130 or if the court, pursuant to Code Section 17-7-129, conducts a trial on the competency of the defendant, the period of time during which such matter is pending shall not be included in the computation of determining whether a demand for speedy trial has been satisfied." The script does not compute the clock when `competency_proceedings` is true; the attorney computes it. ATTORNEY CHECK.
+- Quotations for (b) sentence 2 and (f) are from the firm's statute ledger, `skills/legal/ga-statute-authority-ledger/ledger/sections/17-7-170.json` (status CONFIRMED-CHECK, mirror tier, retrieved 2026-11-25); re-read the official text before relying on them in a filing.
 
-Flags: juries impaneled and qualified in both terms [verify from clerk records]; operative charging document [attorney]; service requirements [attorney confirms against current text].
+Flags: juries impaneled and qualified in both terms [verify from clerk records]; charge class and the county's civil/criminal term designation (misdemeanor) [verify]; any competency plea or trial [attorney computes]; operative charging document [attorney]; service requirements [attorney confirms against current text].
 
 Sources: [FindLaw, § 17-7-170](https://codes.findlaw.com/ga/title-17-criminal-procedure/ga-code-sect-17-7-170/); [Justia, Shire v. State (1997)](https://law.justia.com/cases/georgia/court-of-appeals/1997/a97a0182.html)
 
@@ -83,13 +86,13 @@ Source: [Court of Appeals of Georgia, discretionary applications guidance](https
 
 Source: [Justia, § 17-10-1](https://law.justia.com/codes/georgia/title-17/chapter-10/article-1/section-17-10-1/)
 
-## 1J. Out-of-time motion for new trial or appeal — O.C.G.A. § 5-6-39.1 — Verified in part
+## 1J. Out-of-time motion for new trial or appeal — O.C.G.A. § 5-6-39.1 — Verified in part (as-passed act text read 2026-12-10)
 
-- Effective May 14, 2025 (Ga. L. 2025, H.B. 176), after *Cook v. State*, 313 Ga. 471 (2022) ended the court-made procedure.
-- Subsection (a): leave may be sought within 100 days after the missed deadline, subject to conditions the attorney must read and apply.
+- Effective on the Governor's approval (H.B. 176 § 4-1; approval date May 14, 2025 source-reported), after *Cook v. State*, 313 Ga. 471 (2022) ended the court-made procedure.
+- Subsection (a)(1): leave may be sought "within 100 days from the expiration of the time period for the filing of such motion or notice", on one of the grounds listed in (a)(1)(A)-(D), which the attorney must read and apply; if leave is granted, 30 days to file ((a)(2)).
 - Subsection (b): a separate window for defendants whose motions were dismissed under *Cook* ran until June 30, 2026 (closed).
 
-Source: [Sullivan v. State, Ga. Ct. App. (applying § 5-6-39.1)](https://law.counselstack.com/opinion/mario-r-sullivan-v-state-gactapp-2026)
+Sources: [H.B. 176 (2025), as passed, Governor's signed legislation](https://gov.georgia.gov/document/2025-signed-legislation/hb-176/download) (§ 1-3 enacting § 5-6-39.1; bill text, not the codified section); [Sullivan v. State, Ga. Ct. App. (applying § 5-6-39.1)](https://law.counselstack.com/opinion/mario-r-sullivan-v-state-gactapp-2026)
 
 ## 1K. Habeas corpus and traffic-conviction challenges — Verified
 

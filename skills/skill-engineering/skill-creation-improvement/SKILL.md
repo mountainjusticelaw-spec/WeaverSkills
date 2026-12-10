@@ -49,7 +49,7 @@ In `evals/cases.md`: activation cases (should and should-not, including near mis
 
 ### 4. Build and check structure
 
-In WeaverSkills: start from `templates/skill/`, place the skill at `skills/<category>/<name>/`, add the `catalog.json` entry in the same commit, and run the repository checks. Passing structural checks supports status `structurally-checked`, nothing more. If the skill has scripts, give them tests that run on synthetic input. Text pasted from documents, web pages, or chat can carry invisible characters into a package without anyone seeing them; run a hidden-text check on your own package before calling it done (`skill-discovery-assessment` has one).
+In WeaverSkills: start from `templates/skill/`, place the skill at `skills/<category>/<name>/`, add the `catalog.json` entry in the same commit, and run the repository checks. Set the entry's `risk` (low, moderate, or high) by what the skill can do, not its topic, per `foundation/AUTHORIZATION.md` section 5; when unsure use the higher class and say why. A moderate or high skill also needs, before installation, a boundary section in `SKILL.md` (what it may touch, send, or spend, that it defaults to a preview or dry run, and what it asks before doing) and a critical edge case in `evals/cases.md` whose row contains the word "boundary". Passing structural checks supports status `structurally-checked`, nothing more. If the skill has scripts, give them tests that run on synthetic input. Text pasted from documents, web pages, or chat can carry invisible characters into a package without anyone seeing them; run a hidden-text check on your own package before calling it done (`skill-discovery-assessment` has one).
 
 ### 5. Evaluate
 
@@ -64,7 +64,7 @@ Record each run in a form a script can check, not only as prose: date, platform,
 3. **Generalize the fix**: change what would help across many prompts, not just the failing example. Remove instructions that are not pulling their weight. If several runs reinvent the same helper, bundle it as a script.
 4. **Re-run** the whole case set, not only the new case, and record the run.
 5. **Version** (semantic versioning): patch for wording fixes with no behavior change, minor for new capability, major for a changed contract (inputs, outputs, or triggers). Any change to fingerprinted content (instructions, supporting files, eval cases and fixtures) changes the fingerprint, so earlier runs no longer count for the new content: the skill is `structurally-checked` again until a run on the new version is recorded. Change logs, provenance records (`UPSTREAM.json`, `INSPECTION.md`, `CHANGES.md`), and result files are outside the fingerprint, so editing only those does not reset the status. Record what changed and why in a change log (`CHANGES.md`).
-6. **Update** the catalog entry's version, status, and date. Never push an update into a consuming project silently; installing or updating there needs the owner's approval.
+6. **Update** the catalog entry's version, status, and date, and re-check its risk class if what the skill can do changed. Never push an update into a consuming project silently; installing or updating there needs the owner's approval.
 
 ## Output
 
