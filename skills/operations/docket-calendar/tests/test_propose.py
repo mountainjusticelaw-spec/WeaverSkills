@@ -283,6 +283,34 @@ class CheckTests(unittest.TestCase):
         self.assertTrue(any("earliest business day" in item for item in late))
         self.assertEqual(propose.check_proposal(draft("2026-02-27")), [])
 
+    def test_backward_roll_needs_a_protective_date_at_every_tier(self):
+        # Regression (audit DOCK-1): "at least 30 days before" Tue 2026-06-02 lands on Sun 2026-05-03;
+        # the statute roll (Mon 2026-05-04) is only 29 days before, so a Tier 2 row needs the earlier date too.
+        result = propose.count_period(date(2026, 6, 2), 30, set(), True, "personal", "other")
+        variant = result["variants"][0]
+        self.assertEqual(variant["statute_roll"], "2026-05-04")
+        self.assertEqual(variant["earliest_business_day"], "2026-05-01")
+
+        def draft(protective, trigger="2026-06-02", v=variant):
+            return proposal(row(
+                kind="DEADLINE-RULE", clock="computed", stated_date=None,
+                computed_date=v["statute_roll"], protective_date=protective,
+                law_status="unverified", tier=2, approvals_required=1, service="personal",
+                computation={
+                    "trigger": trigger, "days": 30, "direction": "backward", "service": "personal",
+                    "trigger_kind": "other", "authority": "other", "holidays": [],
+                    "results": [{key: v[key] for key in ("days", "raw", "statute_roll", "added_for_service")}],
+                },
+            ))
+
+        missing = propose.check_proposal(draft(None))
+        self.assertTrue(any("needs a protective_date" in item for item in missing))
+        self.assertEqual(propose.check_proposal(draft("2026-05-01")), [])
+        # A backward count that lands on a business day needs no protective date below Tier 1.
+        weekday = propose.count_period(date(2026, 6, 3), 30, set(), True, "personal", "other")["variants"][0]
+        self.assertEqual(weekday["statute_roll"], weekday["earliest_business_day"])
+        self.assertEqual(propose.check_proposal(draft(None, "2026-06-03", weekday)), [])
+
     def test_tier_1_computed_date_needs_two_approvals_and_a_protective_date(self):
         bad = row(
             kind="DEADLINE-JURISDICTIONAL", tier=1, clock="computed",

@@ -14,6 +14,7 @@ Required for every speedy trial computation. One row per term, per court, per co
 | start_date | First day of the term, YYYY-MM-DD |
 | regular | `yes` for a regular term, `no` for a special or adjourned term (skipped when finding "the next succeeding regular term") |
 | source_url | Where the term date was taken from |
+| term_type | Optional: `civil`, `criminal` or `both`, as the court's term order designates it. Required for a misdemeanor speedy trial clock (O.C.G.A. § 17-7-170(b) excludes civil terms); without it the script stops that clock |
 
 A term ends the day before the next listed term in the same court starts, so always list at least the term after the last one you need. The script stops when a term has no successor.
 

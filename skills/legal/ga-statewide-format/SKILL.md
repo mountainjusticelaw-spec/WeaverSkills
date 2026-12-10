@@ -18,7 +18,7 @@ description: >
   marketplace format baseline, line-numbered pleading paper, footer
   conventions, and Georgia citation format.
 metadata:
-  version: "0.1.0"
+  version: "0.2.1"
 ---
 
 # Georgia Statewide Court Document Formatting
@@ -477,6 +477,16 @@ For `.docx` generation, use the `docx` npm package. Key points:
 
 Run `scripts/format-check.py` on the generated `.docx` to validate the
 baseline.
+
+## Platform notes
+
+The `scripts/office/unpack.py`, `pack.py`, `validate.py` and
+`soffice.py` commands in the margin-rule section come from a separate
+docx skill. They are not in this package or in this repository. If the
+session has no such skill, skip those steps and say so: add the margin
+rule with another tool that edits the header XML, or deliver the
+document without it and tell the user. Only `scripts/format-check.py`
+ships with this skill.
 
 ## Composition
 

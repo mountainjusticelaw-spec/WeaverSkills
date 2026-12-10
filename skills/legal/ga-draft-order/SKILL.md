@@ -14,7 +14,7 @@ description: >
   § 9-11-58(b)), and covers the default-judgment, summary-judgment
   and appealability language a Georgia order needs.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Draft a Georgia Proposed Order

@@ -58,6 +58,10 @@ Last updated: 2026-12-09. The tables below describe the current state; dated cha
 
 ## Change log (newest first)
 
+### 2026-12-10
+
+- Audit of all 73 skill packages with repairs (B-176, [record](knowledge/records/2026-12-10-skill-audit.md)): 153 findings (1 critical, 14 high), 104 fixed on `claude/eloquent-shannon-awbv4y` with independent review; 52 packages get patch or minor versions; no status changes. Open items are owner decisions and deferred findings listed in the record.
+
 ### 2026-12-09
 
 - Daily review (branch `research/daily-skill-review-2026-12-09`, stacked on the open 2026-12-08 branch, PR #111; [record](reviews/daily/2026-12-09.md)): `ga-post-judgment` 0.3.0 rewrites garnishment and exemptions from the statutes (no § 18-4-93; § 18-4-6 as written, with federal benefits under 42 U.S.C. § 407 and 31 C.F.R. Part 212; § 44-13-1 outside bankruptcy, § 44-13-100 in bankruptcy only; garnishee answer § 18-4-10; continuing garnishment §§ 18-4-40 to -43); `ga-magistrate` 0.3.0 states that the evidence rules apply, the § 15-10-43 answer and default rules, and the appeal clocks; `ga-law-references` 0.3.0 corrects the § 9-11-4.1, exemption, garnishment and magistrate pointers. Structurally checked, not evaluated; independent review (revise, five fixes made). No Georgia garnishment or small-claims skill in the Lawve catalogue (B-174 proposes a limit calculator). The Midpage connector reported a canceled subscription.

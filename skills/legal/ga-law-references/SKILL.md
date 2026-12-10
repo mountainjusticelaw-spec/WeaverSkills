@@ -8,8 +8,8 @@ description: >
   consumer, and family matters (Title 9 Civil Practice Act +
   limitations, Title 24 Evidence, Title 10 FBPA, Title 18 garnishment,
   Title 44 landlord-tenant + exemptions, Title 19 domestic relations,
-  Title 15 courts, Title 11 UCC) — plus the shared federal corpora it
-  symlinks. Triggers include "Georgia statute reference", "O.C.G.A.
+  Title 15 courts, Title 11 UCC). Federal law is not included.
+  Triggers include "Georgia statute reference", "O.C.G.A.
   text", "look up O.C.G.A. §", "Georgia court rules", "USCR", "Uniform
   Superior Court Rule", "Georgia Civil Practice Act", "Georgia
   evidence rule", "Georgia statute of limitations", "look up Georgia
@@ -17,7 +17,7 @@ description: >
   cites into this corpus for rule numbers, statute sections, and case
   authorities.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Georgia Law References
@@ -27,10 +27,11 @@ metadata:
 > against the authoritative source before relying on anything here.
 > Pair with substantive review by counsel where stakes warrant.
 
-> **Federal corpora.** `ga-law-references/references/federal-debt-laws/`, `federal-bankruptcy/`, and
-> `ucc-model/` are links into the `claude-legal-federal-laws` dependency. If one is missing or a dangling
-> link (some install methods copy only this plugin's folder), read the same file from
-> `claude-legal-federal-laws` via its `federal-law-references` skill; file names are identical.
+> **Federal law is not included in this package.** Upstream described
+> `federal-debt-laws/`, `federal-bankruptcy/` and `ucc-model/` links into a
+> `claude-legal-federal-laws` dependency; neither the links nor that dependency
+> exist in this repository (WeaverSkills check, 2026-12-10). Use a separate,
+> current source for federal statutes and the model UCC.
 
 This is the **matter-neutral reference hub** for Georgia civil
 practice. It is a pointer index: it tells the other `ga-` skills
@@ -49,21 +50,15 @@ references/
 │                           #   Uniform Magistrate Court Rules
 │                           #   Supreme Court of Georgia rules
 │                           #   Court of Appeals rules
-├── ga-statutes-debt/       # O.C.G.A. chapters most used in civil,
+└── ga-statutes-debt/       # O.C.G.A. chapters most used in civil,
 │                           #   consumer, and family practice
 │                           #   (slug retains the legacy "-debt"
 │                           #   suffix for path stability; scope is
-│                           #   full civil + family — see below)
-├── federal-debt-laws/      # FDCPA, FCRA, TILA, ECOA, etc. (symlink
-│                           #   into claude-legal-federal-laws)
-├── federal-bankruptcy/     # Title 11 U.S.C. (symlink)
-└── ucc-model/              # Model UCC Articles 1/2/3/9 (symlink)
+                            #   full civil + family — see below)
 ```
 
-The three symlinked directories point into the shared
-`claude-legal-federal-laws` plugin; the federal text is not
-duplicated per state. Georgia-specific text (`court-rules/`,
-`ga-statutes-debt/`) stays in-plugin.
+Only these two directories exist. Federal text is not included; use a
+separate source for it.
 
 ### O.C.G.A. chapters carried in `ga-statutes-debt/`
 
@@ -196,6 +191,9 @@ open source for the operative text.
 - **§ 19-5-3** — grounds for divorce (12 fault + no-fault
   "irretrievably broken").
 - **§ 19-6-15** — child support (income-shares model; BCSO table).
+  The corpus copy is a FindLaw snapshot marked current as of March 28,
+  2024; `references/ga-statutes-debt/README.md` reports a revision
+  effective 1/1/2026. Verify the current text before use.
 - **§ 19-9-3** — custody (best-interests standard; child election at
   14+).
 - **§ 19-13-1 et seq.** — Family Violence Act (definition,
@@ -274,20 +272,22 @@ so it is **not** scraped):
 - **Opinions**: `gasupreme.us/opinions/`, `gaappeals.gov/opinion-search/`,
   and CourtListener (court IDs **`ga`** = Supreme Court of Georgia,
   **`gactapp`** = Court of Appeals of Georgia).
-- **County e-filing portals**: PeachCourt (`peachcourt.com`; Cobb,
-  Gwinnett among others) and Odyssey eFileGA
+- **County e-filing portals**: PeachCourt (`peachcourt.com`; Cobb
+  among others) and Odyssey eFileGA
   (`efilega.tylertech.cloud`; Fulton and many others); county-to-portal
   map at `georgiacourts.gov/efile-court-records/`.
 
 ## Legal data APIs
 
-- **CourtListener / Legal Data Hunter MCP servers** — bundled by the
-  shared `claude-legal-federal-laws` dependency (its `.mcp.json`) for
-  live case-law lookup. Use court IDs `ga` and `gactapp` to scope to
+- **CourtListener / Legal Data Hunter MCP servers** — not bundled
+  with this package (upstream named a `claude-legal-federal-laws`
+  dependency that is not in this repository); use them for live
+  case-law lookup only where the session has them. Use court IDs `ga` and `gactapp` to scope to
   Georgia. These are the runtime path for "look up Georgia case law"
   — the snapshotted corpus carries statute and rule text, not the full
   opinion set.
-- **Puller URL patterns** (used by the refresh scripts):
+- **Puller URL patterns** (for refresh scripts that upstream planned
+  but never shipped; no `pull_georgia_*.py` exists in this package):
   - Statutes — `pull_georgia_statutes.py` (to be added): FindLaw
     (`codes.findlaw.com/ga/`), with Justia / `ga.elaws.us` as mirrors.
   - Court rules — `pull_georgia_rules.py` (to be added):
@@ -308,8 +308,8 @@ itself. In particular:
   § 1-4-1 holiday set; this hub holds the limitation periods it pairs
   with.
 - **`ga-consumer-debt`** — the FBPA, Installment Loan Act,
-  garnishment, exemption, and SOL pointers above plus the federal
-  symlinks.
+  garnishment, exemption, and SOL pointers above (federal law is not
+  included here).
 - **`ga-family-law`** — the Title 19 domestic-relations pointers.
 
 For the specific filing court, see the venue skills (`ga-fulton`,
@@ -318,17 +318,14 @@ For the specific filing court, see the venue skills (`ga-fulton`,
 
 ## References
 
-> **WeaverSkills note.** Upstream did not ship the `references/` files listed below for this skill (checked at codearranger/claude-legal `ff9c340`); only paths that exist in this package can be read. Do not say you consulted a missing file. Use `../ga-law-references/references/` for statute and rule text.
+> **WeaverSkills note (revised 2026-12-10).** Of the paths upstream listed, `references/court-rules/` and `references/ga-statutes-debt/` exist in this package; the federal paths do not. Do not say you consulted a missing file.
 
 
 - `references/court-rules/` — verbatim Georgia court-rule corpus
   (USCR, Uniform State Court Rules, Uniform Magistrate Court Rules,
-  Supreme Court & Court of Appeals rules); populated by
-  `pull_georgia_rules.py`.
+  Supreme Court & Court of Appeals rules): per-rule snapshots from the
+  courtrules.net mirror, plus UMCR 31 and 40 from the official
+  georgiacourts.gov PDF; each rule names its source URL.
 - `references/ga-statutes-debt/` — O.C.G.A. chapters most relevant to
-  civil, consumer, and family practice; populated by
-  `pull_georgia_statutes.py`.
-- `references/federal-debt-laws/` — shared federal-law corpus
-  (symlink).
-- `references/federal-bankruptcy/` — shared Title 11 corpus (symlink).
-- `references/ucc-model/` — shared Model UCC text (symlink).
+  civil, consumer, and family practice: snapshots from FindLaw, each
+  section dated and with its source URL.

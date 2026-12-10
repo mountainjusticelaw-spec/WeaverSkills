@@ -17,7 +17,7 @@ description: >
   weekends and holidays, and maps named civil rules and statutes of
   limitation to days plus authority via the bundled calendar script.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Georgia Case Deadlines
@@ -49,10 +49,12 @@ follows:
    intermediate Saturdays, Sundays, and legal holidays from the count
    (effectively count only business days).
 
-The roll-forward at the end can only extend a deadline; it never
-shortens one. A "minus" period (e.g., a notice that must be served a
-minimum number of days *before* an event) counts backward under the
-same rule.
+For a forward period, the roll at the end can only extend a deadline;
+it never shortens one. A "minus" period (e.g., a notice that must be
+served a minimum number of days *before* an event) counts backward, and
+when the day reached is a Saturday, Sunday or holiday the script moves
+it **earlier**, to the preceding business day, the safe direction for
+an "at least N days before" requirement.
 
 ### The +3-days-for-mail/e-mail rule — O.C.G.A. § 9-11-6(e)
 
@@ -74,7 +76,12 @@ to periods that run from service of a paper (`interrogatory-response`,
 `rfp-response`, `rfa-response`, `motion-response`,
 `amended-pleading-response`); for any other rule the output says it was
 not applied (WeaverSkills 0.3.0). With `--days` it is applied as asked,
-so pass it only when the period runs from service of a paper.
+so pass it only when the period runs from service of a paper. For a
+period under 7 days, adding three days can turn a business-day count
+into a shorter calendar-day count; the script then returns the later
+of the extended and unextended dates, because mail service never
+shortens a period. How § 1-3-1(d)(3) treats such a period is not
+settled here; verify before relying on the extra days.
 
 ## Georgia legal holidays — O.C.G.A. § 1-4-1
 
@@ -167,7 +174,7 @@ Most commonly invoked (the script holds the exact day counts):
 | `motion-jnov` | Motion for JNOV | O.C.G.A. § 9-11-50(b) |
 | `notice-of-appeal` | Notice of appeal | O.C.G.A. § 5-6-38(a) |
 | `set-aside-judgment` | Motion to set aside (certain grounds) | O.C.G.A. § 9-11-60(f) |
-| `judgment-dormancy` | Judgment becomes dormant | O.C.G.A. § 9-12-60 |
+| `judgment-dormancy` | Earliest dormancy if nothing is entered on the execution docket (rerun from the latest entry; not for support judgments) | O.C.G.A. § 9-12-60 |
 | `revive-dormant-judgment` | Revive a dormant judgment | O.C.G.A. § 9-12-61 |
 | `fbpa-demand` | FBPA written demand *before* filing suit | O.C.G.A. § 10-1-399(b) |
 
@@ -201,9 +208,16 @@ Key qualitative points the day counts encode:
   / holiday handling matters.
 - **Post-judgment**: motion for new trial, JNOV, and notice of appeal
   are each **30 days** (O.C.G.A. §§ 5-5-40, 9-11-50(b), 5-6-38(a)).
-- **Dormancy / revival**: a judgment goes **dormant after 7 years**
-  (O.C.G.A. § 9-12-60) and may be revived within **3 years** of
-  dormancy (O.C.G.A. § 9-12-61).
+- **Dormancy / revival**: a judgment goes **dormant** when 7 years
+  pass after it is rendered before execution issues and is entered on
+  the general execution docket, or 7 years pass between later
+  qualifying entries (an officer's entry on the execution, or an
+  entered notice of a public effort to enforce it); each entry starts
+  a new 7-year period (O.C.G.A. § 9-12-60(a), (b)). Run
+  `judgment-dormancy` from the latest entry. Child- and spousal-support
+  judgments do not go dormant this way (§ 9-12-60(d)). A dormant
+  judgment may be revived within **3 years** of dormancy (O.C.G.A.
+  § 9-12-61). Detail: `ga-post-judgment`.
 - **FBPA**: a written **demand for relief** must be delivered **at
   least 30 days before** filing suit (O.C.G.A. § 10-1-399(b)); it is
   a prerequisite and does **not** toll the SOL.

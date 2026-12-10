@@ -26,6 +26,7 @@ Exit code: 0 if all pass, 1 if any fail.
 
 from __future__ import annotations
 
+import re
 import sys
 import zipfile
 from dataclasses import dataclass
@@ -67,6 +68,107 @@ def load_part(zf: zipfile.ZipFile, path: str) -> ET.Element | None:
     return ET.fromstring(data)
 
 
+@dataclass
+class Styles:
+    """What word/styles.xml says about line spacing and font size.
+
+    Word resolves a paragraph's spacing and a run's size from direct
+    formatting, then the style chain (w:basedOn), then w:docDefaults.
+    Reading only direct formatting lets a document whose body inherits
+    single spacing or a small default size pass (WeaverSkills audit fix,
+    2026-12-10).
+    """
+    line: dict  # styleId -> (w:line, w:lineRule) set on that style
+    size: dict  # styleId -> w:sz half-points set on that style
+    based_on: dict  # styleId -> parent styleId
+    default_para: str | None  # paragraph style used when w:pStyle is absent
+    default_line: tuple | None  # docDefaults paragraph spacing
+    default_size: int | None  # docDefaults run size
+
+
+def _spacing_line(ppr: ET.Element | None) -> tuple | None:
+    """(line, lineRule) from a w:pPr, or None when it sets no w:line."""
+    if ppr is None:
+        return None
+    sp = ppr.find(qn("w:spacing"))
+    if sp is None or sp.get(qn("w:line")) is None:
+        return None
+    try:
+        return int(sp.get(qn("w:line"))), sp.get(qn("w:lineRule"), "auto")
+    except ValueError:
+        return None
+
+
+def _size(rpr: ET.Element | None) -> int | None:
+    """w:sz half-points from a w:rPr, or None when it sets none."""
+    if rpr is None:
+        return None
+    sz = rpr.find(qn("w:sz"))
+    val = sz.get(qn("w:val")) if sz is not None else None
+    return int(val) if val and val.isdigit() else None
+
+
+def load_styles(zf: zipfile.ZipFile) -> Styles:
+    root = load_part(zf, "word/styles.xml")
+    styles = Styles({}, {}, {}, None, None, None)
+    if root is None:
+        return styles
+    defaults = root.find(qn("w:docDefaults"))
+    if defaults is not None:
+        styles.default_line = _spacing_line(defaults.find(f"{qn('w:pPrDefault')}/{qn('w:pPr')}"))
+        styles.default_size = _size(defaults.find(f"{qn('w:rPrDefault')}/{qn('w:rPr')}"))
+    for st in root.findall(qn("w:style")):
+        sid = st.get(qn("w:styleId"))
+        if not sid:
+            continue
+        based = st.find(qn("w:basedOn"))
+        if based is not None and based.get(qn("w:val")):
+            styles.based_on[sid] = based.get(qn("w:val"))
+        line = _spacing_line(st.find(qn("w:pPr")))
+        if line is not None:
+            styles.line[sid] = line
+        size = _size(st.find(qn("w:rPr")))
+        if size is not None:
+            styles.size[sid] = size
+        if st.get(qn("w:type")) == "paragraph" and st.get(qn("w:default")) in ("1", "true", "on"):
+            styles.default_para = sid
+    return styles
+
+
+def _from_chain(table: dict, based_on: dict, sid: str | None):
+    seen = set()
+    while sid and sid not in seen:
+        seen.add(sid)
+        if sid in table:
+            return table[sid]
+        sid = based_on.get(sid)
+    return None
+
+
+def _para_style(p: ET.Element, styles: Styles) -> str | None:
+    ps = p.find(f"{qn('w:pPr')}/{qn('w:pStyle')}")
+    return ps.get(qn("w:val")) if ps is not None else styles.default_para
+
+
+def _has_text(el: ET.Element) -> bool:
+    return any((t.text or "").strip() for t in el.iter(qn("w:t")))
+
+
+def body_paragraphs(root: ET.Element) -> list[ET.Element]:
+    """Paragraphs with text, outside tables (captions and signature tables
+    are often single-spaced on purpose)."""
+    in_table = {id(p) for tbl in root.iter(qn("w:tbl")) for p in tbl.iter(qn("w:p"))}
+    return [p for p in root.iter(qn("w:p")) if id(p) not in in_table and _has_text(p)]
+
+
+def effective_line(p: ET.Element, styles: Styles) -> tuple:
+    """(line, lineRule) Word applies to a paragraph; single (240, auto) when nothing sets it."""
+    return (_spacing_line(p.find(qn("w:pPr")))
+            or _from_chain(styles.line, styles.based_on, _para_style(p, styles))
+            or styles.default_line
+            or (240, "auto"))
+
+
 def check_paper_size(root: ET.Element) -> CheckResult:
     pg_sz = root.find(f".//{qn('w:sectPr')}/{qn('w:pgSz')}")
     if pg_sz is None:
@@ -106,30 +208,32 @@ def check_margins(root: ET.Element) -> CheckResult:
     )
 
 
-def check_line_spacing(root: ET.Element) -> CheckResult:
+def check_line_spacing(root: ET.Element, styles: Styles | None = None) -> CheckResult:
     """
     Line spacing is expressed as w:spacing with w:line and w:lineRule.
     'auto' rule uses 240ths: 360 = 1.5x, 480 = 2x.
 
-    Some paragraphs (footer, captions, cover pages) are legitimately
-    single-spaced. Check the MODE (most common) spacing for body
-    paragraphs.
+    Each body paragraph's spacing is resolved as Word applies it: direct
+    formatting, then its paragraph style chain, then docDefaults, then
+    single spacing. Some paragraphs (footer, captions, cover pages) are
+    legitimately single-spaced. Check the MODE (most common) spacing for
+    body paragraphs.
     """
     from collections import Counter
 
-    spacings = root.findall(f".//{qn('w:p')}/{qn('w:pPr')}/{qn('w:spacing')}")
-    if not spacings:
+    styles = styles or Styles({}, {}, {}, None, None, None)
+    paragraphs = body_paragraphs(root)
+    if not paragraphs:
         return CheckResult(
             "Line spacing",
             "WARN",
-            "No paragraph-level spacing found (check styles.xml manually)",
+            "No body paragraphs with text found",
         )
     values: list[int] = []
-    for s in spacings:
-        line = s.get(qn("w:line"))
-        rule = s.get(qn("w:lineRule"), "auto")
-        if line and rule == "auto":
-            values.append(int(line))
+    for p in paragraphs:
+        line, rule = effective_line(p, styles)
+        if rule == "auto":
+            values.append(line)
     if not values:
         return CheckResult(
             "Line spacing",
@@ -160,16 +264,30 @@ def check_line_spacing(root: ET.Element) -> CheckResult:
     )
 
 
-def check_font_size(root: ET.Element) -> CheckResult:
+def check_font_size(root: ET.Element, styles: Styles | None = None) -> CheckResult:
     """
     Font size lives in <w:rPr><w:sz w:val="X"/> where X is half-points.
-    12pt = 24 half-points.
+    12pt = 24 half-points. Each text run's size is resolved as Word
+    applies it: direct formatting, its character style chain, its
+    paragraph's style chain, then docDefaults. Runs whose size nothing
+    sets are left out (the application default applies).
     """
+    styles = styles or Styles({}, {}, {}, None, None, None)
     sizes: list[int] = []
-    for sz in root.findall(f".//{qn('w:sz')}"):
-        val = sz.get(qn("w:val"))
-        if val and val.isdigit():
-            sizes.append(int(val))
+    for p in root.iter(qn("w:p")):
+        para_style = _para_style(p, styles)
+        for r in p.iter(qn("w:r")):
+            if not _has_text(r):
+                continue
+            rpr = r.find(qn("w:rPr"))
+            rstyle = rpr.find(qn("w:rStyle")) if rpr is not None else None
+            size = (_size(rpr)
+                    or _from_chain(styles.size, styles.based_on,
+                                   rstyle.get(qn("w:val")) if rstyle is not None else None)
+                    or _from_chain(styles.size, styles.based_on, para_style)
+                    or styles.default_size)
+            if size is not None:
+                sizes.append(size)
     if not sizes:
         return CheckResult(
             "Font size",
@@ -246,8 +364,8 @@ def check_no_color(root: ET.Element) -> CheckResult:
     violations: list[str] = []
     for color in root.findall(f".//{qn('w:color')}"):
         val = color.get(qn("w:val"), "auto")
-        # Allow black, auto, and blue-black approximations
-        if val not in ("auto", "000000", "000080", "00008B"):
+        # Black ink only: navy (000080) and dark blue (00008B) are colors
+        if val.upper() not in ("AUTO", "000000"):
             violations.append(f"color={val}")
     for hl in root.findall(f".//{qn('w:highlight')}"):
         val = hl.get(qn("w:val"), "none")
@@ -306,10 +424,19 @@ def check_footer_pagination(zf: zipfile.ZipFile) -> CheckResult:
                 has_numpages = True
             elif "PAGE" in instr:
                 has_page = True
-        # Literal text runs
-        for t in root.findall(f".//{qn('w:t')}"):
-            if t.text:
-                literal_text += t.text
+        # Literal text runs. Text inside a field (the cached PAGE / NUMPAGES
+        # results such as "1" and "3") is not a title.
+        in_simple = {id(t) for fld in root.iter(qn("w:fldSimple")) for t in fld.iter(qn("w:t"))}
+        depth = 0
+        for el in root.iter():
+            if el.tag == qn("w:fldChar"):
+                kind = el.get(qn("w:fldCharType"))
+                if kind == "begin":
+                    depth += 1
+                elif kind == "end" and depth:
+                    depth -= 1
+            elif el.tag == qn("w:t") and el.text and not depth and id(el) not in in_simple:
+                literal_text += el.text
 
     if not has_page:
         return CheckResult(
@@ -324,8 +451,8 @@ def check_footer_pagination(zf: zipfile.ZipFile) -> CheckResult:
             "Footer has PAGE but no NUMPAGES field — use 'Page X of Y', not just 'Page X'",
         )
     # Strip the expected pagination literals; anything left should be the title
-    stripped = literal_text.replace("Page", "").replace("of", "").strip()
-    if not stripped:
+    stripped = " ".join(re.sub(r"\bPage\b|\bof\b", " ", literal_text).split())
+    if not re.sub(r"[\d\W_]", "", stripped):
         return CheckResult(
             "Footer pagination",
             "FAIL",
@@ -351,11 +478,12 @@ def run_checks(docx_path: Path) -> list[CheckResult]:
         if doc_root is None:
             return [CheckResult("Structure", "FAIL", "Missing word/document.xml")]
 
+        styles = load_styles(zf)
         results.append(check_paper_size(doc_root))
         results.append(check_margins(doc_root))
-        results.append(check_line_spacing(doc_root))
+        results.append(check_line_spacing(doc_root, styles))
         results.append(check_font_family(doc_root))
-        results.append(check_font_size(doc_root))
+        results.append(check_font_size(doc_root, styles))
         results.append(check_no_color(doc_root))
         results.append(check_footer_pagination(zf))
 

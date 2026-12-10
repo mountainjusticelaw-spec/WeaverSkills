@@ -57,12 +57,12 @@
     ".gitignore"
   ],
   "local": {
-    "recorded": "2026-11-27",
+    "recorded": "2026-12-10",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "4233109f25da2a1642aea00f87d2466459675296c4e748bc03dbc8fca15f1877"
+        "sha256": "12ce62f8ae4ee7c77db7f430b1094e35f5ec460f41757a4ff6bc347238fd804d"
       },
       "references/strategy-and-assessment.md": {
         "status": "modified",

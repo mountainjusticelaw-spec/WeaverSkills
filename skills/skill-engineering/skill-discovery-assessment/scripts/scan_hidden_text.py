@@ -7,8 +7,16 @@ Reads every text file under the given paths and reports:
   and joiners, bidirectional controls, tag characters, soft hyphens, and the
   like), except a single byte-order mark at the very start of a file;
 - other control characters apart from tab, newline, and carriage return;
+- variation selectors (U+180B-U+180D, U+180F, U+FE00-U+FE0F,
+  U+E0100-U+E01EF), one finding per run, because a run after an emoji can
+  encode a payload; a lone U+FE0E or U+FE0F (text or emoji presentation, as
+  in most emoji) is not reported;
+- letters and symbols that display as blank space (Hangul fillers U+115F,
+  U+1160, U+3164, U+FFA0, and U+2800 BRAILLE PATTERN BLANK);
 - HTML comments in Markdown files, which most viewers do not render, including
   an opening `<!--` with no closing, which hides the rest of the file;
+- link reference definitions with a title in Markdown files, such as
+  `[//]: # (text)`, a common comment idiom that is not rendered;
 - symbolic links, which are reported and not followed: an agent loading the
   skill may follow a link to text that was never in the reviewed folder.
 
@@ -22,9 +30,9 @@ Usage:
     python3 scan_hidden_text.py PATH [PATH ...]
 
 A file that is valid UTF-8 is scanned even if it contains NUL bytes (each
-is reported). A file that is not valid UTF-8 cannot be checked: it is counted
-as a finding when its name says it is text (Markdown, scripts, configuration),
-and listed as skipped otherwise (images, archives).
+is reported). A file that is not valid UTF-8 cannot be checked: it is listed
+as skipped when its name marks a known binary type (images, archives, fonts,
+PDFs, audio, video, compiled files), and counted as a finding otherwise.
 
 Exit status: 0 when nothing is found, 1 when something is found, 2 on a usage
 error. A finding is not proof of an attack (a byte-order mark or a zero-width
@@ -42,11 +50,27 @@ import unicodedata
 from pathlib import Path
 
 MARKDOWN_SUFFIXES = {".md", ".mdx", ".markdown", ".mdc"}
-TEXT_SUFFIXES = MARKDOWN_SUFFIXES | {
-    ".txt", ".py", ".sh", ".bash", ".zsh", ".ps1", ".js", ".mjs", ".cjs", ".ts",
-    ".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".html", ".htm", ".xml",
-    ".csv", ".rb", ".go", ".rs", ".java", ".sql", "",
+# Only these may be skipped when they are not UTF-8; any other file that cannot
+# be decoded is a finding, because it was not checked.
+BINARY_SUFFIXES = {
+    ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".ico", ".webp", ".tif", ".tiff",
+    ".pdf", ".zip", ".gz", ".tgz", ".bz2", ".xz", ".7z", ".tar", ".jar", ".whl",
+    ".woff", ".woff2", ".ttf", ".otf", ".eot", ".mp3", ".wav", ".ogg", ".flac",
+    ".mp4", ".mov", ".webm", ".avi", ".pyc", ".so", ".dll", ".dylib", ".exe",
+    ".bin", ".docx", ".xlsx", ".pptx", ".odt",
 }
+VARIATION_SELECTORS = (
+    set(range(0x180B, 0x180E)) | {0x180F} | set(range(0xFE00, 0xFE10))
+    | set(range(0xE0100, 0xE01F0))
+)
+PRESENTATION_SELECTORS = {0xFE0E, 0xFE0F}
+BLANK_LOOKING = {0x115F, 0x1160, 0x3164, 0xFFA0, 0x2800}
+# A link reference definition whose destination is followed by a title on the
+# same line. The label excludes "]" and newlines, so each line is tried once.
+LINK_REFERENCE_TITLE = re.compile(
+    r"^ {0,3}\[(?:[^\]\\\n]|\\.)+\]:[ \t]*(?:<[^>\n]*>|[^\s<]\S*)[ \t]+([\"'(].*)$",
+    re.MULTILINE,
+)
 SKIP_DIRS = {".git"}
 ALLOWED_CONTROLS = {"\t", "\n", "\r"}
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
@@ -183,11 +207,27 @@ def scan_text(text: str, is_markdown: bool) -> list[tuple[int, int, str]]:
     """Return (line, column, description) for each hidden item in text."""
     findings: list[tuple[int, int, str]] = []
     for line_no, line in enumerate(lines_of(text), start=1):
+        run_start = None
         for col, char in enumerate(line, start=1):
+            if ord(char) in VARIATION_SELECTORS:
+                if run_start is None:
+                    run_start = col
+                if col == len(line) or ord(line[col]) not in VARIATION_SELECTORS:
+                    count = col - run_start + 1
+                    if count == 1 and ord(char) in PRESENTATION_SELECTORS:
+                        run_start = None
+                        continue
+                    findings.append((line_no, run_start, f"{count} variation selector(s) starting with "
+                                     + describe(line[run_start - 1])
+                                     + " (invisible; a run can carry hidden data)"))
+                    run_start = None
+                continue
             if line_no == 1 and col == 1 and char == BYTE_ORDER_MARK:
                 continue
             category = unicodedata.category(char)
-            if category == "Cf":
+            if ord(char) in BLANK_LOOKING:
+                findings.append((line_no, col, "blank-looking character " + describe(char)))
+            elif category == "Cf":
                 findings.append((line_no, col, "invisible format character " + describe(char)))
             elif category in ("Zl", "Zp"):
                 findings.append((line_no, col, "Unicode line or paragraph separator " + describe(char)))
@@ -207,6 +247,13 @@ def scan_text(text: str, is_markdown: bool) -> list[tuple[int, int, str]]:
             else:
                 preview = " ".join(text[start + 4:min(end - 3, start + 4 + 400)].split())[:80]
                 findings.append((line_no, col, f"HTML comment (not shown when rendered): {preview!r}" + note))
+        for match in LINK_REFERENCE_TITLE.finditer(text):
+            line_no, col = where(match.start())
+            in_code = masked[match.start():match.end()].strip() == ""
+            note = " (appears to be inside code, where it would show literally; check how it renders)" if in_code else ""
+            preview = " ".join(match.group(1)[:400].split())[:80]
+            findings.append((line_no, col, "link reference definition with a title (not shown when rendered): "
+                             f"{preview!r}" + note))
     findings.sort()
     if len(findings) > MAX_FINDINGS_SHOWN:
         hidden = len(findings) - MAX_FINDINGS_SHOWN
@@ -238,7 +285,7 @@ def scan_file(path: Path) -> tuple[list[tuple[int, int, str]], str | None]:
     if path.is_symlink():
         return [symlink_finding(path)], None
     suffix = path.suffix.lower()
-    looks_like_text = suffix in TEXT_SUFFIXES
+    looks_like_text = suffix not in BINARY_SUFFIXES
     if path.stat().st_size > MAX_BYTES:
         if looks_like_text:
             return [(0, 0, "text file larger than 5 MB; not checked")], None

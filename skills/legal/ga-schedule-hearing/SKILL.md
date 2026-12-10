@@ -7,14 +7,14 @@ description: >
   calendar", "schedule a hearing in Georgia", "reserve a hearing date
   Georgia". In Georgia, a party requests oral argument under USCR 6.3
   and the court sets the hearing by signing a Rule Nisi (a proposed
-  order setting the date and time) under USCR 6.4. This skill drafts
+  order setting the date and time). This skill drafts
   the Rule Nisi and the Notice of Hearing, explains coordinating with
   the assigned judge's staff attorney or calendar clerk, covers
   service and e-filing of the rule nisi through PeachCourt or Odyssey
   eFileGA, and addresses family-case calendaring through the assigned
   division.
 metadata:
-  version: "0.1.0"
+  version: "0.2.1"
 ---
 
 # Set a Hearing (Georgia)
@@ -28,7 +28,7 @@ metadata:
 In Georgia civil practice, a hearing on a motion is obtained through
 the **Rule Nisi** mechanism. A party requests oral argument under
 **USCR 6.3**, and the court sets the hearing by signing a **Rule
-Nisi** under **USCR 6.4** — a proposed order, prepared by the movant
+Nisi** — a practice device: a proposed order, prepared by the movant
 and presented to chambers, that fixes the date and time the judge
 will hear the matter. This skill drafts that Rule Nisi and the
 accompanying **Notice of Hearing**.
@@ -49,7 +49,7 @@ when and where to appear.
 | 2. Request oral argument | Under USCR 6.3 (for summary judgment, a timely request makes oral argument a matter of right) |
 | 3. Draft the Rule Nisi | Proposed order setting hearing date/time/place; leave date/time blank or propose dates |
 | 4. Coordinate with chambers | Get an available date from the judge's staff attorney / calendar clerk |
-| 5. Judge signs the Rule Nisi | Under USCR 6.4 the court sets the hearing |
+| 5. Judge signs the Rule Nisi | The court sets the hearing date |
 | 6. Serve and file | Serve the signed Rule Nisi + Notice of Hearing on all parties; e-file |
 
 ## Coordinating with chambers
@@ -138,13 +138,12 @@ receives actual notice of the date.
 > **WeaverSkills note (verified 2026-11-17 against court and clerk websites).** Fulton Superior Court assigns civil e-filing to Tyler's Odyssey eFileGA (standing order filed Sept. 2, 2025); the statewide e-file chart lists PeachCourt as also available for Fulton Superior and State. Cobb Superior has used PeachCourt since Oct. 1, 2018 and added Tyler as a second option on July 13, 2026. Gwinnett State and Superior civil e-filing is mandatory through Odyssey eFileGA (Magistrate optional). Where this skill says otherwise, this note controls. Confirm the current platform at georgiacourts.gov/efile-court-records before filing.
 
 
-Georgia civil e-filing is mandatory in the flagship counties (SB407
-mandate). The e-filing system is county-dependent:
-
-- **Fulton** and **Cobb** — **PeachCourt** (eFileGA).
-- **Gwinnett** — **Odyssey eFileGA** (Tyler).
-
-Confirm the county's system on the assigned court's site. Upload the
+Attorneys must e-file civil filings in superior court (O.C.G.A.
+§ 15-6-11(b)(1)); a filer who is not an attorney may still file on
+paper at the courthouse (§ 15-6-11(b)(3)(B)). Check the State Court
+and county rule for the court in question. The e-filing platform is
+county-dependent: use the platforms in the note above and confirm the
+county's system at georgiacourts.gov/efile-court-records. Upload the
 proposed Rule Nisi for chambers' signature per local practice, then
 file the signed Rule Nisi and the Notice of Hearing under the case.
 
@@ -153,10 +152,14 @@ file the signed Rule Nisi and the Notice of Hearing under the case.
 In divorce and other domestic matters (heard exclusively in Superior
 Court), the case is assigned to a division and calendaring runs
 through that **assigned division**. In Fulton, that is the dedicated
-Family Division. Before the hearing, confirm the pre-hearing filings
-required by the domestic standing order are on file — the Domestic
-Relations Financial Affidavit (USCR 24.2) and the Child Support
-Worksheet — or the court may decline to reach the merits. Temporary
+Family Division. Before the hearing, confirm the Domestic Relations
+Financial Affidavit and, where child support is at issue, the Child
+Support Worksheet were served on the other party at least 5 days
+before the hearing (USCR 24.2, as captured in
+`../ga-law-references/references/court-rules/uniform-superior-court-rules.md`),
+and check the domestic standing order for any filing requirement.
+Without them the court may decline to reach the merits. Verify the
+current rule. Temporary
 hearings in family cases are commonly set by Rule Nisi the same way.
 
 ## Hearing-length estimation guidance

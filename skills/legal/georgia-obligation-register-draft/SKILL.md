@@ -78,7 +78,8 @@ Every row uses statuses only through **Proposed** unless the user pastes human v
 - Criminal term/holiday tables must be supplied to `ga-criminal-deadline-sentinel` or marked UNKNOWN. Civil `ga-deadlines` cannot accept a firm holiday table; floating holidays and local closures stay UNKNOWN / protective-date / escalate.
 - Civil traces may lack raw/roll fields; record that gap rather than inventing a second calculator.
 - Whether e-filing-provider service is "e-mail" for § 9-11-6(e) is an attorney determination.
-- Not evaluated for behavioral reliability until `evals/results.json` records an independent passing run.
+- Not evaluated for behavioral reliability until `evals/results.md` records an independent passing run.
+- `scripts/validate_register.py` checks one verifier (`verifier_name`, `verifier_accepted_at`) on Verified and Entered rows. It does not check that a Tier 1 row had a second human; that stays an office-process check.
 - Specialty clocks need the governing primary authority cited per matter; this skill supplies the register workflow, not a complete rule table.
 
 ## Platform notes

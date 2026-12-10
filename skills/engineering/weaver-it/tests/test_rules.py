@@ -54,6 +54,14 @@ class AskFirst(unittest.TestCase):
             with self.subTest(item=item):
                 self.assertIn(item, line)
 
+    def test_governance_names_tier2_skill_and_history_actions(self):
+        # The firm's Tier 2 list names enabling or updating a skill and rewriting published history
+        # (foundation/AUTHORIZATION.md section 2 items 1 and 3); the external tier must name them too (audit WIT-4).
+        governance = (ROOT / 'references' / 'governance.md').read_text(encoding='utf-8')
+        row = next(l for l in governance.splitlines() if l.startswith('| External or high impact'))
+        self.assertIn('installing, enabling or updating skills, plugins or dependencies', row)
+        self.assertIn('rewriting published history (force-push, tag deletion)', row)
+
     def test_one_high_risk_list(self):
         governance = (ROOT / 'references' / 'governance.md').read_text(encoding='utf-8')
         listed = '(identity, authorization, cryptography, billing, migrations, external effects, privacy, supply-chain changes or production release)'

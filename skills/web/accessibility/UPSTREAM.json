@@ -30,12 +30,16 @@
   },
   "excluded": [],
   "local": {
-    "recorded": "2026-11-25",
+    "recorded": "2026-12-10",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "f8ff89eab4c33bfdb71589618c30d017534d123d8ed84c2131d8402dca211ec8"
+        "sha256": "5f5a3f9c34164fd88b8fc762cbe7cf476e2ece070aca8adcf0b3c93176f18cc8"
+      },
+      "references/A11Y-PATTERNS.md": {
+        "status": "modified",
+        "sha256": "24c0606f89245b4132d7b2466a042d763672078237de949ac833341e17923c65"
       },
       "references/WCAG.md": {
         "status": "modified",
