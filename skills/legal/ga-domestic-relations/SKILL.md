@@ -44,7 +44,7 @@ If an input is missing or two sources conflict, list it under MISSING / CONFLICT
 | 3 | Case workbench | [references/workbench.md](references/workbench.md) |
 | 4 | Client updates | [references/client-updates.md](references/client-updates.md) |
 | 5 | Authority checks | [references/authority-checks.md](references/authority-checks.md) |
-| 6 | Stage checklist (register, stage controls, transition gates; source-reported, sets no periods) | [references/stage-checklist.md](references/stage-checklist.md) |
+| 6 | Stage checklist (quick form, register, stage controls, transition gates; source-reported, sets no periods) | [references/stage-checklist.md](references/stage-checklist.md) |
 
 ## Method
 
@@ -75,7 +75,7 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 - Circuit standing orders (automatic restraints, parenting seminars, mediation) vary by circuit and are not computed; the skill asks for them.
 - The child support worksheet must be run in the Georgia Child Support Calculator; the skill prepares inputs and checks results, it does not replace the calculator.
 - Juvenile court, adoption and international custody (Hague) matters are out of scope.
-- The stage checklist (sub-skill 6) is source-reported: converted from a Lexis+ AI response exported 2026-12-10. It states no periods and was not checked against Georgia authority; a filled-in copy belongs in the matter's own system, not in shared notes.
+- The stage checklist (sub-skill 6) is source-reported: converted from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed Word workbook of the same date. It states no periods and was not checked against Georgia authority; a filled-in copy belongs in the matter's own system, not in shared notes.
 - Not evaluated: structurally checked only.
 
 ## Platform notes

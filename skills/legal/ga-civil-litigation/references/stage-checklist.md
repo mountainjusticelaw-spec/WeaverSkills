@@ -11,12 +11,85 @@ Sub-skill 6. A fillable checklist that controls deadlines across a whole matter:
 
 ## How to use
 
-1. Open the register (section 1) when a matter has more than one live deadline, and keep it current.
+1. Start with the quick form below for triage; then open the register (section 1) when a matter has more than one live deadline, and keep it current.
 2. Work only the section for the stage the matter is in, plus section 13 (authority, trigger and time-computation verification) for each deadline it produces.
 3. Before the matter moves to the next stage, complete the transition gate in the last section.
 4. Carry every open verification flag into the deadline output as a flag, not a date.
 
 Sections: Consolidated Related-Deadline Register; General Civil Matter Classification and Intake; Complaint, Filing, Summons, and Service Workflow; Responsive Pleadings, Defenses, Counterclaims, and Default; Case Management, Scheduling, and Early Disposition; Discovery, Subpoenas, Experts, and Evidence Preservation; Motions, Summary Judgment, and Hearing Controls; Mediation, Settlement, and Dismissal Controls; Pretrial, Jury, Trial, and Verdict Controls; Judgment, Costs, Fees, and Immediate Compliance Controls; Post-Judgment Motions, Appeals, and Remand; Judgment Enforcement, Collection, and Satisfaction; General Civil Authority, Trigger, and Time-Computation Verification; General Civil Verification Flags; Document and Evidence Preservation; Primary Verification, Second Review, and Final Deadline Status; General Civil Stage-Specific Intake Summary; General Civil Stage-Transition Deadline Gate.
+
+## Quick form
+
+A condensed one-pass version for triage and for the file cover sheet. The full checklist below controls; anything the quick form does not mention is still required where the full checklist requires it.
+
+Provenance: source-reported. Taken from an owner-supplied Word workbook, "Weaver Georgia Domestic Relations and General Civil Checklists, Appendices P and Q" (generated with python-docx, revision date 2026-12-10), which condenses the same Lexis response. Changes on carrying it here: the cover table (addressee, edition) is left out; repeated blank register rows are cut to one; one case citation in the control rules is left out; and one Federal Rules label is flagged. Some workbook items go beyond the Lexis text (for example SCRA and Rule 56(f) references); like the rest of this file, they are checks to run, not verified statements of Georgia law.
+
+Workbook control rules (carried as written, source-reported):
+
+1. No automatic reliance: no period, trigger, extension, tolling event, or remedy is treated as verified solely because it appears in a form, prior matter, docket entry, calendar entry, or informal communication.
+2. Unverified period rule: where the controlling period has not been verified from authority effective on the legally relevant date, record "Verification required before calculation," calendar the earliest reasonably possible protective deadline, and escalate before expiration.
+3. Georgia appellate and citation standards: verify primary-source existence and proposition-level support (the workbook cites Ga. Sup. Ct. R. 7 and a 2026 Supreme Court of Georgia case; the case citation is not carried here), distinguish binding precedent from physical precedent under Ga. Ct. App. R. 33.2 and Rule 33.3, and verify direct and cross-appeal triggers under O.C.G.A. §§ 5-6-37 and 5-6-38. Citation work follows `ga-research-standards`.
+
+#### Q.0 Matter Control Header
+
+| Field | Entry | Field | Entry |
+|---|---|---|---|
+| Matter Name | [MATTER NAME] | Court & County | [COURT NAME  \|  COUNTY] |
+| Case Number | [CASE NUMBER] | Assigned Judge | [JUDGE NAME] |
+| Primary Responsible Person | [NAME] | Second Reviewer | [NAME] |
+| Earliest Open Legal Deadline | [DATE AND TIME] | Earliest Internal Deadline | [DATE AND TIME] |
+| Current Procedural Stage | [CASE STAGE] | Authority Current-Through | Verification pending |
+
+#### Q.1 Consolidated Related-Deadline Register & Dependency Control
+
+| Deadline ID | Stage / Category | Action / Event | Trigger & Date | Governing Period | Earliest Possible | Verified Legal | Internal Target | Related IDs | Owner | Flags / Status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CV-001 | [Stage] | [Action] | [Trigger + Date] | Verification required | [Date/Time] | [Date/Time] | [Date/Time] | [IDs/None] | [Name] | [Flags/Status] |
+
+#### Q.2 – Q.12 General Civil Stage-Specific Workflow Controls
+
+**Sec. 2: Classification, Capacity, Forum, Limitations, Repose & Pre-Suit Notices**
+
+- [ ] Classify action (contract/commercial, tort/PI, property/title, construction, employment/restrictive covenant, fiduciary/business, insurance/bad faith, professional liability, declaratory/injunctive relief, garnishment/collection, Magistrate/State/Superior Court).
+- [ ] Verify legal capacity, real party in interest, registered agents, and subject-matter/personal/venue jurisdiction (including contractual forum-selection or arbitration clauses).
+- [ ] Audit accrual dates, statutes of limitation vs. statutes of repose, tolling/renewal rules, governmental ante-litem notices, exhaustion, professional affidavits, and insurance notice deadlines.
+
+**Sec. 3 – 4: Complaint, Summons, Service Diligence, Responsive Pleadings & Default**
+
+- [ ] Control summons issuance, authorized service methods (individual, entity, registered agent, nonresident, publication), and continuous service diligence where limitation/repose is implicated.
+- [ ] Calculate pre-answer motion and answer deadlines from verified service; preserve waivable defenses, affirmative defenses, compulsory counterclaims, crossclaims, third-party impleader, and jury demands.
+- [ ] Audit default posture: distinguish procedural default from default judgment, verify cure/opening windows, SCRA affidavits, and unliquidated damages proof hearings.
+
+**Sec. 5 – 6: Case Management, Scheduling Orders, Discovery, ESI Holds & Experts**
+
+- [ ] Decompose scheduling orders into individual deadlines (amendments, joinder, initial disclosures, written discovery, depositions, subpoenas, expert disclosures/rebuttals/challenges, dispositive motions, mediation, trial).
+- [ ] Issue litigation holds across custodians, email, messaging, mobile devices, cloud repositories, and third parties; maintain privilege logs, confidentiality redactions, and RFA response controls.
+
+**Sec. 7 – 8: Motions, Summary Judgment, TROs, Mediation & Settlement Offers**
+
+- [ ] Verify summary-judgment filing/response/hearing windows, authenticated record citations, statements of material fact, and Rule 56(f)/continuance affidavits. *(Open question: the workbook says "Rule 56(f)", a Federal Rules label; the attorney confirms the Georgia provision before relying on it.)*
+- [ ] Control TRO/interlocutory injunction bonds, service, and expiration dates; track formal statutory/rule settlement offers, mediation authority, general releases, and Settlement Implementation Registers.
+
+**Sec. 9 – 10: Pretrial Order, Trial Controls, Verdict, Judgment, Costs, Fees & Interest**
+
+- [ ] Control consolidated Pretrial Order deadlines, witness/exhibit lists, deposition designations, motions in limine, jury charges, verdict forms, directed verdict motions, and record proffers.
+- [ ] Audit entered judgment against verdict/decision; track post-trial motions for costs, attorney fees, sanctions, prejudgment/post-judgment interest, and immediate stay/supersedeas requirements.
+
+**Sec. 11 – 12: Post-Judgment Motions, Appeals (O.C.G.A. §§ 5-6-37, 5-6-38) & Enforcement**
+
+- [ ] Verify finality/certification for partial judgments; track direct appeals, discretionary/interlocutory applications, cross-appeals, transcript/record transmission, stays/supersedeas bonds, and remittitur/remand actions.
+- [ ] Control post-judgment discovery, garnishments, levies, property sales, exemptions, foreign-judgment domestication, judgment dormancy/renewal deadlines, and satisfaction/lien releases.
+
+#### Q.13 – Q.18 General Civil Verification Record, Flags & Stage-Transition Gate
+
+| Verification Component | Required Control Entry | Status / Sign-Off |
+|---|---|---|
+| Sec. 13: Authority & Trigger | Governing Statute/Rule/Contract \| Version Date \| Primary & Alt Triggers \| Computation | [AUTHORITY  \|  TRIGGER  \|  CALCULATION] |
+| Sec. 14: Active Flags | Unresolved Flags (Limitation/Repose / Service Diligence / Default / Finality / Appeal / Lien) | [FLAGS OR NONE  \|  ESCALATION] |
+| Sec. 15: Preservation & Hold | Litigation Hold Issued \| Custodian Acknowledgments \| ESI/Physical Repository Index | [HOLD DATE  \|  REPOSITORY  \|  VERIFIER] |
+| Sec. 16.A & C: Dual Review | Primary Verifier & Independent Second-Reviewer Reproduction Signatures & Dates | [PRIMARY  \|  SECOND REVIEWER  \|  DATES] |
+| Sec. 18: Stage-Transition Gate | Intake Reconciled \| Protective Deadlines Active \| Responsible & Second Sign-Off | [AUTHORIZED: YES/NO  \|  SIGNATURES] |
+
 
 ## Matter header
 

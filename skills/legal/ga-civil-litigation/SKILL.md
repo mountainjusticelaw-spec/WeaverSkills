@@ -46,7 +46,7 @@ Run the sub-skill the request needs; a new matter usually runs 2, 1 and 3 in tha
 | 3 | Case workbench | [references/workbench.md](references/workbench.md) |
 | 4 | Client updates | [references/client-updates.md](references/client-updates.md) |
 | 5 | Authority checks | [references/authority-checks.md](references/authority-checks.md) |
-| 6 | Stage checklist (register, stage controls, transition gates; source-reported, sets no periods) | [references/stage-checklist.md](references/stage-checklist.md) |
+| 6 | Stage checklist (quick form, register, stage controls, transition gates; source-reported, sets no periods) | [references/stage-checklist.md](references/stage-checklist.md) |
 
 ## Method
 
@@ -83,7 +83,7 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING, STOPPED, and 
 - Local standing orders, scheduling orders and judges' practices can shorten or change these periods; the skill reports the statutory or uniform-rule date and asks for the order.
 - Federal court, arbitration and administrative proceedings are out of scope.
 - No calculator script ships with this package; day counts follow rule 0 by hand or in ordinary date arithmetic.
-- The stage checklist (sub-skill 6) is source-reported: converted from a Lexis+ AI response exported 2026-12-10. It states no periods and was not checked against Georgia authority; a filled-in copy belongs in the matter's own system, not in shared notes.
+- The stage checklist (sub-skill 6) is source-reported: converted from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed Word workbook of the same date. It states no periods and was not checked against Georgia authority; a filled-in copy belongs in the matter's own system, not in shared notes.
 - Not evaluated: structurally checked only.
 
 ## Platform notes

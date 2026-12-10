@@ -12,12 +12,103 @@ Sub-skill 6. A fillable checklist that controls deadlines across a whole matter:
 
 ## How to use
 
-1. Open the register (section 1) when a matter has more than one live deadline, and keep it current.
+1. Start with the quick form below for triage; then open the register (section 1) when a matter has more than one live deadline, and keep it current.
 2. Work only the section for the stage the matter is in, plus section 13 (authority, trigger and time-computation verification) for each deadline it produces.
 3. Before the matter moves to the next stage, complete the transition gate in the last section.
 4. Carry every open verification flag into the deadline output as a flag, not a date.
 
 Sections: Consolidated Related-Deadline Register; Domestic-Relations Matter Classification and Intake; Commencement, Pleadings, Service, and Responsive Filings; Family-Violence Protective-Order Workflow; Financial Disclosure, Support, Alimony, and Equitable Division; Child Custody, Parenting Time, Relocation, and Child-Related Relief; Temporary Relief, Hearings, and Interim Orders; Discovery, Subpoenas, Experts, and Evidence Preservation; Mediation, Settlement, and Agreement Controls; Final Trial, Evidence, and Judgment Controls; Post-Judgment Motions, Appeals, and Remand; Modification, Contempt, and Enforcement Workflows; Domestic-Relations Authority, Trigger, and Time-Computation Verification; Domestic-Relations Verification Flags; Primary Verification, Second Review, and Final Status; Domestic-Relations Stage-Specific Intake Summary; Domestic-Relations Stage-Transition Deadline Gate.
+
+## Quick form
+
+A condensed one-pass version for triage and for the file cover sheet. The full checklist below controls; anything the quick form does not mention is still required where the full checklist requires it.
+
+Provenance: source-reported. Taken from an owner-supplied Word workbook, "Weaver Georgia Domestic Relations and General Civil Checklists, Appendices P and Q" (generated with python-docx, revision date 2026-12-10), which condenses the same Lexis response. Changes on carrying it here: the cover table (addressee, edition) is left out; repeated blank register rows are cut to one; and one case citation in the control rules is left out. Some workbook items go beyond the Lexis text (for example UCCJEA, SCRA and QDRO references); like the rest of this file, they are checks to run, not verified statements of Georgia law.
+
+Workbook control rules (carried as written, source-reported):
+
+1. No automatic reliance: no period, trigger, extension, tolling event, or remedy is treated as verified solely because it appears in a form, prior matter, docket entry, calendar entry, or informal communication.
+2. Unverified period rule: where the controlling period has not been verified from authority effective on the legally relevant date, record "Verification required before calculation," calendar the earliest reasonably possible protective deadline, and escalate before expiration.
+3. Georgia appellate and citation standards: verify primary-source existence and proposition-level support (the workbook cites Ga. Sup. Ct. R. 7 and a 2026 Supreme Court of Georgia case; the case citation is not carried here), distinguish binding precedent from physical precedent under Ga. Ct. App. R. 33.2 and Rule 33.3, and verify direct and cross-appeal triggers under O.C.G.A. §§ 5-6-37 and 5-6-38. Citation work follows `ga-research-standards`.
+
+#### P.0 Matter Control Header
+
+| Field | Entry | Field | Entry |
+|---|---|---|---|
+| Matter Name | [MATTER NAME] | Court & County | [COURT NAME  \|  COUNTY] |
+| Case Number | [CASE NUMBER] | Assigned Judge | [JUDGE NAME] |
+| Primary Responsible Person | [NAME] | Second Reviewer | [NAME] |
+| Earliest Open Legal Deadline | [DATE AND TIME] | Earliest Internal Deadline | [DATE AND TIME] |
+| Current Procedural Stage | [CASE STAGE] | Authority Current-Through | Verification pending |
+
+#### P.1 Consolidated Related-Deadline Register & Dependency Control
+
+| Deadline ID | Stage / Category | Action / Event | Trigger & Date | Governing Period | Earliest Possible | Verified Legal | Internal Target | Related IDs | Owner | Flags / Status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| DR-001 | [Stage] | [Action] | [Trigger + Date] | Verification required | [Date/Time] | [Date/Time] | [Date/Time] | [IDs/None] | [Name] | [Flags/Status] |
+
+| Primary ID | Related ID | Relationship / Dependency | Controlling Event | Effect of Change | Separate Check? | Status |
+|---|---|---|---|---|---|---|
+| [DR-ID] | [DR-ID] | [Dependency] | [Event] | [Effect] | [Yes/No] | [Status] |
+
+#### P.2 – P.12 Domestic-Relations Stage-Specific Workflow Controls
+
+**Sec. 2: Matter Classification, Jurisdiction, UCCJEA & Safety Screening**
+
+- [ ] Classify proceeding (divorce, separate maintenance, annulment, legitimation, paternity, custody, parenting time, child support, alimony, equitable division, modification, contempt, TPO, out-of-state order registration, relocation).
+- [ ] Verify subject-matter jurisdiction, personal jurisdiction, county venue, domicile/separation facts, military/SCRA status, and child-custody jurisdiction (home state / prior orders / competing proceedings).
+- [ ] Conduct immediate family-violence and child-safety screening; verify existing TPOs, criminal bond/no-contact orders, and protect confidential addresses/records.
+
+**Sec. 3: Commencement, Pleadings, Service & Responsive Filings**
+
+- [ ] Verify pre-filing standing orders, automatic domestic-relations asset/travel/insurance restraints, domestic case filing forms, redactions, and filing fees.
+- [ ] Control summons issuance, authorized service method (personal, acknowledgment/waiver, out-of-state, or court-approved publication after documented diligence), and proof of service.
+- [ ] Calculate response/answer/counterclaim periods from verified service triggers; review default rules (confirming evidentiary proof requirements for custody, support, alimony, and property division rather than automatic judgment).
+
+**Sec. 4: Family-Violence Protective-Order (TPO) Workflow**
+
+- [ ] Document qualifying relationship, specific incidents (date, location, conduct, witnesses, evidence), and immediate safety risks.
+- [ ] Calendar ex parte order service, statutory hearing deadline, expiration/extension rules, firearm/custody/residence provisions, and law-enforcement registry transmission.
+- [ ] Coordinate TPO provisions with pending divorce, custody, juvenile, and criminal proceedings to avoid conflicting orders.
+
+**Sec. 5: Financial Disclosure, Child Support, Alimony & Equitable Division**
+
+- [ ] Calendar domestic-relations financial affidavits, income/tax/bank/business records, and continuing supplementation duties.
+- [ ] Audit child support worksheets (income, imputed income, parenting-time adjustments, health insurance, childcare, deviations, retroactivity/effective date, income deduction orders).
+- [ ] Inventory all marital vs. separate/inherited/gifted/traced property and debts; verify valuation dates, real-property legal descriptions, and QDRO/retirement division deadlines.
+
+**Sec. 6: Child Custody, Parenting Time & Relocation**
+
+- [ ] Build comprehensive Parenting Plan (legal decision-making by subject, regular/holiday/vacation schedules, exchanges, transportation, communication, record access, dispute resolution).
+- [ ] Track Guardian ad Litem, custody evaluator, psychological evaluation, and home-study deadlines, collateral contacts, and report-review/objection windows.
+- [ ] Audit relocation notices, objections, modification prerequisites, and frequency/timing limits under verified Georgia statutes.
+
+**Sec. 7: Temporary Relief, Hearings & Interim Compliance Register**
+
+- [ ] Calendar temporary hearing notices, financial submissions, witness/exhibit limits, and proposed temporary orders.
+- [ ] Log every interim obligation (temporary support, alimony, residence possession, debt payment, counseling/testing, parenting exchanges) in the Interim Compliance Register.
+
+**Sec. 8 – 9: Discovery, Subpoenas, Experts, ESI Preservation & Mediation**
+
+- [ ] Track interrogatories, RFPs, RFAs, depositions, nonparty subpoenas, and ESI/device/social-media litigation holds.
+- [ ] Calendar mediation attendance, authority-to-settle rules, safety accommodations (separate sessions), confidential mediation statements, and Settlement Implementation Register tasks (deeds, titles, refinances, QDROs, account transfers).
+
+**Sec. 10 – 12: Trial, Final Decree, Appeals (O.C.G.A. §§ 5-6-37, 5-6-38), Modification & Contempt**
+
+- [ ] Audit Final Judgment and Decree against oral rulings, jury verdict, or incorporated settlement agreement; verify merger/supersession of temporary orders.
+- [ ] Track direct vs. discretionary appellate routes (O.C.G.A. §§ 5-6-35, 5-6-37, 5-6-38), post-judgment motions, stays/supersedeas, and remittitur/remand triggers.
+- [ ] Distinguish modification, civil/criminal contempt (notice, ability to pay/purge, liberty-restriction heightened review), and collection/garnishment/lien enforcement.
+
+#### P.13 – P.17 Domestic-Relations Verification Record, Flags & Stage-Transition Gate
+
+| Verification Component | Required Control Entry | Status / Sign-Off |
+|---|---|---|
+| Sec. 13: Authority & Trigger | Governing Statute/Rule \| Version Date \| Primary & Alt Triggers \| Computation & Cutoff | [AUTHORITY  \|  TRIGGER  \|  CALCULATION] |
+| Sec. 14: Active Flags | Unresolved Flags (Jurisdiction / UCCJEA / TPO / Support / QDRO / Finality / Appeal) | [FLAGS OR NONE  \|  ESCALATION] |
+| Sec. 15.A: Primary Verifier | Primary Verifier Name, Title, Signature & Verification Date/Time | [NAME  \|  TITLE  \|  SIGNATURE  \|  DATE] |
+| Sec. 15.B: Second Reviewer | Independent Reproduction Result \| Difference \| Second Reviewer & Date/Time | [SECOND CALC  \|  DIFF  \|  NAME  \|  DATE] |
+| Sec. 17: Stage-Transition Gate | Intake Reconciled \| Protective Deadlines Active \| Responsible & Second Sign-Off | [AUTHORIZED: YES/NO  \|  SIGNATURES] |
+
 
 ## Matter header
 
