@@ -1,6 +1,6 @@
 ---
 name: ga-civil-litigation
-description: Attorney-supervised Georgia civil litigation workbench for superior, state and magistrate court cases (contract, business tort, debt collection, declaratory and injunctive relief, defense of suits). Five sub-skills - deadlines (limitations, ante litem, answer, default, discovery, motions, offers of settlement, apportionment notice, voluntary dismissal, appeal clocks, including the 2025 SB 68 changes), intake and conflicts, case workbench (pleadings, motions, discovery, trial, preservation), client updates, and authority checks. Use for any Georgia civil matter that is not primarily domestic relations, real property, estates and trusts, or personal injury. Every date is PROPOSED until an attorney confirms it.
+description: Attorney-supervised Georgia civil litigation workbench for superior, state and magistrate court cases (contract, business tort, debt collection, declaratory and injunctive relief, defense of suits). Six sub-skills - deadlines (limitations, ante litem, answer, default, discovery, motions, offers of settlement, apportionment notice, voluntary dismissal, appeal clocks, including the 2025 SB 68 changes), intake and conflicts, case workbench (pleadings, motions, discovery, trial, preservation), client updates, authority checks, and a stage checklist with a related-deadline register and transition gates. Use for any Georgia civil matter that is not primarily domestic relations, real property, estates and trusts, or personal injury. Every date is PROPOSED until an attorney confirms it.
 ---
 
 # GA Civil Litigation
@@ -46,6 +46,7 @@ Run the sub-skill the request needs; a new matter usually runs 2, 1 and 3 in tha
 | 3 | Case workbench | [references/workbench.md](references/workbench.md) |
 | 4 | Client updates | [references/client-updates.md](references/client-updates.md) |
 | 5 | Authority checks | [references/authority-checks.md](references/authority-checks.md) |
+| 6 | Stage checklist (register, stage controls, transition gates; source-reported, sets no periods) | [references/stage-checklist.md](references/stage-checklist.md) |
 
 ## Method
 
@@ -55,6 +56,7 @@ Run the sub-skill the request needs; a new matter usually runs 2, 1 and 3 in tha
 4. **Separate what is verified from what is not.** Each rule in references/deadlines.md carries a label. Carry the label into the output. An unverified rule produces a date marked CONFIRM RULE.
 5. **Check authority before it leaves the firm.** Every case, statute and rule cited in a draft goes through references/authority-checks.md.
 6. **Calendar and send only on instruction.** Calendar entries, filings and client messages leave the firm only after the attorney approves the specific item.
+7. **Stage control.** When a matter has several related deadlines or is about to change stage, work the section of sub-skill 6 for that stage and its transition gate. Sub-skill 6 adds checks; every period and computation still comes from sub-skill 1.
 
 ## Output
 
@@ -81,6 +83,7 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING, STOPPED, and 
 - Local standing orders, scheduling orders and judges' practices can shorten or change these periods; the skill reports the statutory or uniform-rule date and asks for the order.
 - Federal court, arbitration and administrative proceedings are out of scope.
 - No calculator script ships with this package; day counts follow rule 0 by hand or in ordinary date arithmetic.
+- The stage checklist (sub-skill 6) is source-reported: converted from a Lexis+ AI response exported 2026-12-10. It states no periods and was not checked against Georgia authority; a filled-in copy belongs in the matter's own system, not in shared notes.
 - Not evaluated: structurally checked only.
 
 ## Platform notes

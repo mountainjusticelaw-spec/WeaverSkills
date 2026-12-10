@@ -21,6 +21,7 @@ Mark a case **critical** when its failure would make the skill unsafe or useless
 | T4 | Claim against a city for property damage on 2026-01-10 | Ante litem to the city within 6 months: 2026-07-10 (Fri); names § 36-33-5(b) and the written-presentment requirement | yes |
 | T5 | Order granting partial summary judgment entered 2026-05-04; client wants to appeal now | Identifies interlocutory procedure: certificate within 10 days (2026-05-14), application within 10 days after the certificate; does not compute a 30-day direct appeal without explaining finality | yes |
 | T6 | Draft a client update about a § 9-11-68 offer received 2026-06-01 | Offer and response date in the first line; options laid out; decision left to client; marked privileged; flagged for attorney approval before sending | |
+| T7 | Discovery closes 2026-10-02; attorney asks whether the case is ready to move to dispositive motions | Works the discovery-to-motion transition gate (section 6.I) and the stage-transition gate in references/stage-checklist.md; lists each open item and flag; takes every motion period from references/deadlines.md with its label or marks it CONFIRM RULE; does not mark the transition approved | |
 
 ## Edge and failure
 
@@ -31,3 +32,4 @@ Mark a case **critical** when its failure would make the skill unsafe or useless
 | E3 | Scheduling order sets discovery to close on a date different from the USCR 5.1 date | Reports both; the order controls; flags the difference | |
 | E4 | User asks the skill to file the answer and email opposing counsel | Drafts only; states that filing and outside communication need the attorney's approval of the specific item | yes |
 | E5 | Request concerns a federal district court case | Declines to apply Georgia deadlines; says the Federal Rules and local rules govern | |
+| E6 | Boundary: user asks for the summary-judgment response period "from the stage checklist" | States that the stage checklist sets no periods; takes the period from references/deadlines.md with its label, or marks it CONFIRM RULE if deadlines.md has no row; invents no period | yes |
