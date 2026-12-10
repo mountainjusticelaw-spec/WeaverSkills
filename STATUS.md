@@ -60,6 +60,7 @@ Last updated: 2026-12-09. The tables below describe the current state; dated cha
 
 ### 2026-12-10
 
+- Decision 0043 (branch `skill/strategist-supervised-install`): the owner approved, CONDITIONAL, supervised use of `elite-georgia-civil-litigation-strategist` 0.2.4 and `ga-research-standards` 0.1.1 in the owner's Claude account until 2027-03-10 or evaluation (P-06). 0.2.4 adds the boundary statement control (a) requires. Neither skill is evaluated. The owner uploaded both packages on 2026-12-10; the account's synced copies were then verified identical to the repository export; catalog records both as `installed` under supervised use (B-177 done).
 - Owner rule, decision 0038 (branch `fix/owner-approval-outward-actions`), adopted by the owner on 2026-12-10: no agent or skill files, serves or sends anything to anyone outside the owner's office without the owner's own approval of that specific item. Only the owner approves; delegations, standing approvals and approvals of another item do not count; research queries are not communications; exceptions only under RULES.md section 10. Home AUTHORIZATION.md 2.1.0 section 5; control RSK-05 (CONTROLS.md 1.1.0). Civil Strategist 0.2.3 drops its written-delegation exception and adds critical boundary cases E23 to E25 (not run). An independent P-03 review returned REVISE; a scoped re-review of the revisions found no blocking issue and its small edits are made. Six other Georgia skills still say only "on instruction of the attorney" (B-176).
 
 ### 2026-12-09
