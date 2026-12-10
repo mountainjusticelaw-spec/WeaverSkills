@@ -235,8 +235,7 @@ Screen for:
 
 - Compare the corrected order with the ruling.
 - Confirm that unaffected terms remain unchanged.
-- Recalculate custody and release dates.
-- Recalculate probation expiration.
+- Custody, release and probation-expiration dates under the corrected sentence: send the corrected order and custody records to George or a specialist for recomputation (deadlines rule 5) and record who computed and who verified each date. **[Correction]**
 - Update restitution and financial balances.
 - Notify custodial and supervisory agencies.
 - Notify the Department of Driver Services if applicable.

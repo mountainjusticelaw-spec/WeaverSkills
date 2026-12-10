@@ -87,12 +87,35 @@ class FilingGate(unittest.TestCase):
                 self.assertEqual(r["decision"], "BLOCKED")
                 self.assertEqual(r["checks"]["identity"], "NOT VERIFIED")
 
-    def test_judgment_checks_need_a_human(self):
+    def test_judgment_checks_need_the_attorney(self):
+        # Detects a gate that lets staff or a tool clear proposition or
+        # applicability; authority-verification.md reserves both to George.
         for name in ["proposition", "applicability"]:
-            with self.subTest(check=name):
+            for checker in ["tool:SYNTHETIC-matcher", "staff:SYNTHETIC-PARALEGAL", "attorney:"]:
+                with self.subTest(check=name, checker=checker):
+                    row = good_row()
+                    row["checks"][name]["checker"] = checker
+                    r = self.decide(row)
+                    self.assertEqual(r["decision"], "BLOCKED")
+                    self.assertEqual(r["checks"][name], "NOT VERIFIED")
+
+    def test_staff_may_clear_mechanical_checks(self):
+        row = good_row()
+        for name in ["identity", "quote"]:
+            row["checks"][name]["checker"] = "staff:SYNTHETIC-PARALEGAL"
+        self.assertEqual(self.decide(row)["decision"], "ALLOWED")
+
+    def test_wrong_typed_row_fields_block_without_error(self):
+        # Detects TypeError from list or dict values in set-membership tests.
+        for field, bad in [("use", ["filing"]), ("publication_status", ["published"]),
+                           ("cert_status", {"x": 1}), ("checks", ["SYNTHETIC"])]:
+            with self.subTest(field=field):
                 row = good_row()
-                row["checks"][name]["checker"] = "tool:SYNTHETIC-matcher"
+                row[field] = bad
                 self.assertEqual(self.decide(row)["decision"], "BLOCKED")
+        row = good_row()
+        row["checks"]["identity"]["value"] = ["PASS"]
+        self.assertEqual(self.decide(row)["decision"], "BLOCKED")
 
     def test_mechanical_checks_may_be_tool_checked(self):
         row = good_row()
@@ -167,6 +190,14 @@ class FilingGate(unittest.TestCase):
             self.assertEqual(run(ok).returncode, 0)
             self.assertEqual(run(bad).returncode, 1)
             self.assertEqual(run(broken).returncode, 2)
+            # Detects malformed top-level JSON escaping as a traceback
+            # instead of the documented input-error exit 2.
+            for i, text in enumerate(["[]", "null", "42", '"rows"', '{"rows": {}}']):
+                odd = Path(d) / f"odd{i}.json"
+                odd.write_text(text)
+                proc = run(odd)
+                self.assertEqual(proc.returncode, 2, text)
+                self.assertNotIn("Traceback", proc.stderr, text)
             self.assertEqual(run(Path(d) / "missing.json").returncode, 2)
 
     def test_bundled_example_table(self):

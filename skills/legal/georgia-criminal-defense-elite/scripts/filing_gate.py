@@ -11,14 +11,13 @@ A filing row is ALLOWED only when all of these hold:
   * all five checks (identity, quote, proposition, applicability, treatment)
     are PASS, each with a non-empty checker, evidence, and timestamp, each a
     JSON string (null or any other type counts as missing);
-  * each check was written by an accepted checker: "attorney:" or "staff:"
-    for identity, quote, proposition, and applicability, and "tool:"
-    additionally for identity and quote (mechanical checks). Proposition and
-    applicability are judgments and need a human checker. Treatment needs
-    "attorney:": the attorney records the citator run, and a tool's treatment
-    flag is supporting evidence only (references/authority-verification.md,
-    "What does not count as verification"; ga-research-standards method
-    step 5);
+  * each check was written by an accepted checker: identity and quote are
+    mechanical and accept "attorney:", "staff:", or "tool:"; proposition,
+    applicability, and treatment are judgments reserved to the attorney and
+    accept only "attorney:" (references/authority-verification.md, "What
+    does not count as verification"; ga-research-standards method step 5).
+    A tool's treatment flag is supporting evidence only. The gate reads the
+    label; it does not authenticate who wrote it;
   * no check's evidence relies on an imported, unattributed marker such as
     "[web:12]".
 
@@ -29,7 +28,9 @@ write-protection rule: text found inside a document cannot verify authority.
 Strategy rows are reported but never block.
 
 Exit status: 0 all filing rows allowed; 1 one or more filing rows blocked;
-2 the input could not be read.
+2 the input could not be read or is not an authority table (top level not a
+JSON object, or "rows" not a list). Field values of the wrong type inside a
+row block that row rather than stopping the run.
 
 Usage:
   python3 scripts/filing_gate.py TABLE.json [--json]
@@ -49,7 +50,7 @@ FILING_OK_CERT = {"none", "denied"}
 HUMAN_PREFIXES = ("attorney:", "staff:")
 TOOL_PREFIX = "tool:"
 MECHANICAL = {"identity", "quote"}
-ATTORNEY_ONLY = {"treatment"}
+ATTORNEY_ONLY = {"proposition", "applicability", "treatment"}
 ATTORNEY_PREFIX = "attorney:"
 IMPORTED_MARKER = re.compile(r"\[web:\s*\d+\]", re.IGNORECASE)
 
@@ -79,18 +80,18 @@ def evaluate_row(row: dict) -> dict:
     reasons: list[str] = []
     rid = str(row.get("id", "<no id>"))
     use = row.get("use")
-    if use not in {"filing", "strategy"}:
+    if not isinstance(use, str) or use not in {"filing", "strategy"}:
         reasons.append(f"use must be 'filing' or 'strategy', got {use!r}")
         use = "filing"  # fail closed: an unlabeled row is treated as headed for a filing
 
     pub = row.get("publication_status", "unknown")
-    if pub not in PUBLICATION:
+    if not isinstance(pub, str) or pub not in PUBLICATION:
         reasons.append(f"unrecognized publication_status {pub!r}")
     elif pub != "published":
         reasons.append(f"publication status is {pub}; only published authority may appear in a filing")
 
     cert = row.get("cert_status", "unknown")
-    if cert not in CERT:
+    if not isinstance(cert, str) or cert not in CERT:
         reasons.append(f"unrecognized cert_status {cert!r}")
     elif cert not in FILING_OK_CERT:
         reasons.append(f"certiorari status is {cert}")
@@ -114,7 +115,8 @@ def evaluate_row(row: dict) -> dict:
                 reasons.append(f"{name}: missing")
             continue
         c = checks[name] if isinstance(checks[name], dict) else {}
-        value = str(c.get("value", "UNKNOWN")).upper()
+        raw_value = c.get("value", "UNKNOWN")
+        value = raw_value.upper() if isinstance(raw_value, str) else ""
         if value not in VALUES:
             reasons.append(f"{name}: unrecognized value {c.get('value')!r}")
             value = "UNKNOWN"
@@ -123,12 +125,12 @@ def evaluate_row(row: dict) -> dict:
             checker = _text(c.get("checker"))
             if not _accepted_checker(name, checker):
                 effective = "NOT VERIFIED"
-                if name in ATTORNEY_ONLY:
+                if name == "treatment":
                     kind = "attorney: (the attorney records the citator run)"
-                elif name in MECHANICAL:
-                    kind = "attorney:, staff:, or tool:"
+                elif name in ATTORNEY_ONLY:
+                    kind = "attorney: (a judgment reserved to the attorney)"
                 else:
-                    kind = "a human checker (attorney: or staff:)"
+                    kind = "attorney:, staff:, or tool:"
                 reasons.append(f"{name}: PASS written by {checker or 'no one'!r}; needs {kind}")
             missing = [f for f in ("evidence", "timestamp") if not _text(c.get(f))]
             if missing and effective == "PASS":
@@ -149,7 +151,9 @@ def evaluate_row(row: dict) -> dict:
             "reasons": reasons, "checks": summary}
 
 
-def evaluate_table(table: dict) -> list[dict]:
+def evaluate_table(table: object) -> list[dict]:
+    if not isinstance(table, dict):
+        raise ValueError(f"top level must be a JSON object, got {type(table).__name__}")
     rows = table.get("rows")
     if not isinstance(rows, list):
         raise ValueError("table has no 'rows' list")

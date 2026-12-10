@@ -12,7 +12,7 @@
 - Identify the sentencing statute effective on the offense date.
 - Identify minimum, maximum, mandatory, enhanced, suspended, probated, split-sentence, and consecutive-sentence issues.
 - Verify every conviction alleged for recidivist or offense-specific enhancement.
-- Calculate confinement credit from reliable custody records.
+- Collect reliable custody records for confinement credit; refer the computation to George or a specialist (deadlines rule 5) and record who computed and who verified it. **[Correction]**
 - Identify restitution, fines, surcharges, fees, forfeiture, and probation conditions.
 - Identify victim-notification and victim-impact requirements.
 - Gather mitigation and aggravation evidence.
@@ -92,7 +92,7 @@ Collect and verify:
 - Confirm the presence of necessary witnesses and records.
 - Confirm prior-conviction evidence.
 - Confirm restitution documentation.
-- Confirm confinement-credit calculation.
+- Confirm that the referred confinement-credit computation was verified, and by whom. **[Correction]**
 - Confirm proposed probation conditions.
 - Confirm whether sentencing will be completed or taken under advisement.
 
@@ -303,7 +303,7 @@ Mark the matter ER if:
 - Determine whether probation, suspension, split sentence, or alternative placement is authorized.
 - Identify registration, monitoring, forfeiture, restitution, and special-condition issues.
 - Determine concurrent or consecutive treatment.
-- Calculate confinement credit.
+- Confinement credit: collect the custody records; refer the computation to George or a specialist (deadlines rule 5) and record who computed and who verified it. **[Correction]**
 - Address victim impact and mitigation.
 - Pronounce and document the sentence count by count.
 - Transmit the sentence to the appropriate custodial and supervisory agencies.

@@ -185,7 +185,7 @@ Georgia probation conditions may include location monitoring, completion of resi
 
 ### 65.3 Review Workflow
 
-- Calculate the incentive date.
+- Incentive date: collect the sentence and supervision records; refer the computation to George or a specialist (deadlines rule 5) and record who computed and who verified it. **[Correction]**
 - Begin a compliance audit before that date.
 - Resolve inaccurate arrest, payment, or revocation records.
 - Obtain proof of restitution payment.
@@ -241,7 +241,7 @@ Georgia probation conditions may include location monitoring, completion of resi
 ### 66.3 Early-Termination Review
 
 - Confirm the sentencing court and sentence expiration date.
-- Calculate time served on probation.
+- Time served on probation: collect the sentence and supervision records; refer the computation to George or a specialist (deadlines rule 5) and record who computed and who verified it. **[Correction]**
 - Review all conditions.
 - Confirm restitution and other financial balances.
 - Identify arrests, alleged violations, and revocations.
@@ -258,7 +258,7 @@ Upon the probationer’s written application, the trial court may suspend the ba
 **Special-Term Checklist**
 
 - Identify the special term.
-- Calculate the halfway date.
+- Halfway date: collect the sentence and special-term records; refer the computation to George or a specialist (deadlines rule 5) and record who computed and who verified it. **[Correction]**
 - Confirm that at least one-half has been completed.
 - Confirm payment of all associated fines.
 - Confirm compliance with the original sentence.
@@ -367,7 +367,7 @@ Upon the probationer’s written application, the trial court may suspend the ba
 - Subpoena witnesses and records.
 - Prepare exhibits.
 - Prepare a compliance and mitigation chronology.
-- Calculate the remaining sentence.
+- Remaining sentence: collect the sentence, credit and custody records; refer the computation to George or a specialist (deadlines rule 5) and record who computed and who verified it. **[Correction]**
 - Identify available dispositions.
 - Prepare a proposed order with allegation-specific findings.
 
@@ -392,7 +392,7 @@ Upon the probationer’s written application, the trial court may suspend the ba
 - Determine the remaining lawful sentence.
 - Pronounce the disposition.
 - Enter a written order.
-- Provide copies and calculate release or reporting dates.
+- Provide copies. Record any release or reporting date the order states; for any date it does not state, refer the computation to George or a specialist (deadlines rule 5) and record who computed and who verified it. **[Correction]**
 
 ### 68.4 Disposition Options Review
 
@@ -410,6 +410,8 @@ For each available disposition, determine whether the court will:
 - Terminate probation after satisfaction of the ordered sanction.
 
 ### 68.5 Revocation Calculation
+
+Record each figure as asserted by a party or found by the court, with its source. The skill does not compute these; any figure the defense needs computed goes to George or a specialist (deadlines rule 5), with who computed and who verified it recorded. **[Correction]**
 
 | Item | Calculation |
 |---|---|
@@ -501,7 +503,7 @@ Georgia law permits a probation condition requiring a device capable of tracking
 
 ### 69.5 Special-Term Completion Review
 
-- Calculate time completed.
+- Time completed: collect the sentence and special-term records; refer the computation to George or a specialist (deadlines rule 5) and record who computed and who verified it. **[Correction]**
 - Confirm all special conditions.
 - Confirm fine payment where relevant.
 - Obtain the supervision record.

@@ -4,7 +4,7 @@ Load this when a module needs authority. This file holds public law only, never 
 
 - **Identity (A)** is `PASS` only where a named research tool retrieved the source on the date shown.
 - **Quote (B)** is `N/A` until something is quoted.
-- **Proposition (C), applicability (D), and treatment (E)** stay `UNKNOWN` until George or a designated person checks them. A tool summary is not a proposition check. Descrybe's quick treatment signal returned "unknown" for the cases below, which is not a treatment check.
+- **Proposition (C), applicability (D), and treatment (E)** stay `UNKNOWN` until George checks them; they are judgments reserved to him, recorded with an `attorney:` checker ([authority-verification](authority-verification.md), "What does not count as verification"). A tool summary is not a proposition check. Descrybe's quick treatment signal returned "unknown" for the cases below, which is not a treatment check.
 
 Statute and rule text retrieved on 2026-11-13 came from Descrybe's index. That index serves Georgia Code text from georgiacommons.org and court rules from the official court PDFs. Before quoting a statute, confirm it against the official source and the version in force on the offense date.
 
@@ -86,7 +86,7 @@ Federal cases in this table are well known but were not checked in this pass; tr
 
 ## Recording a completed check
 
-When George or a designated person finishes a row, record:
+When George finishes a row, record:
 
 - the five checks, each with checker, evidence, method, date, and scope;
 - publication and certiorari status;
