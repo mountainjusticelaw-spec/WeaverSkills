@@ -1,0 +1,65 @@
+# Changes — georgia-criminal-defense-elite
+
+## 0.1.0 (2026-12-10) — imported and restructured
+
+### Provenance
+
+- **Source:** the owner's account copy of `georgia-criminal-defense-elite`, dated 2026-11-13, 35 files. Copied unchanged into this folder. The SHA-256 of each file as received is listed below; the files changed afterwards are named under "Adaptations".
+- **Source of the stage workflows:** four LexisNexis Protégé responses the owner supplied in conversation on 2026-12-10: the workflow notebook (Titles 16, 17 and 40), its second revision (Title 15, juvenile delinquency, Parts X and XI, Appendix N), its third revision (deadline citations) and a deadline and currentness audit (Appendix O). Their legal content is source-reported. Lexis attaches its own Shepard's note; nothing in them was checked against primary sources in this repository.
+
+### Adaptations
+
+| File | Change |
+|---|---|
+| `references/workflows/` (new, 13 files) | The notebook, converted to Markdown by stage, with the corrections listed in its README: actions that would leave the office become "prepare for the attorney"; deadlines route to `ga-criminal-deadline-sentinel`; State-side sections marked; juvenile work marked as referral boundary; revision-3 additions marked in place |
+| `references/attack-matrix.md` (new) | Carried from the account skill `ga-criminal-defense-apex`, under a leads-only banner |
+| `SKILL.md` | "Boundary and non-negotiables" section; "Read when" lines for the workflows and the attack matrix |
+| `references/skill-routing.md` | Firm gates section naming the four firm skills in `catalog.json` `dependencies.skills` |
+| `references/deadlines.md` | Rule 7, "Computation tool"; later rules renumbered 8 and 9 |
+| `references/coverage-matrix.md` | Workflows paragraph |
+| `evals/cases.md`, `CHANGES.md` (new) | Evaluation cases and this record |
+
+### Not carried from `ga-criminal-defense-apex`
+
+- Its authority map, whose rows are marked "VERIFIED" as of 2026-10-20 with no record of how they were checked.
+- The competency matrix, the weekly loop, the learned-intelligence store and the templates. They duplicate hub material or keep state the repository must not hold.
+
+### File hashes as received (account copy, 2026-11-13)
+
+```
+b63111173779d57e8e49d3a25f37dedda39ea5ec0235183a7566d3a74c0f8660  ./SKILL.md
+e28b11a3365127f88769fb732a0da99b0a214dbf69f32c7bc71a4ae6b5643f0f  ./assets/templates/authority-table.json
+78473a616213bbe408dc2623c4a148c72614ea8de3b83b595792657d35102b63  ./assets/templates/chronology.md
+85a704f363947e448f430b4f2ae345318071b108f6c0e88d9a9ada370f8fe22b  ./assets/templates/issue-record.md
+9512be038ff98fe3ffc729f5f84b0cba2610f9a7a482eea8f887e1c6575b85a5  ./assets/templates/qc-memo.md
+e9f1a985dd85863a79a14bd26f70445d5eca431f0efe9091a53852345d2fb27f  ./references/authority-rows.md
+6ca6359dada29b45fc9ccfe7fd6782c450a607f8216d117b41a74ec07bec1399  ./references/authority-verification.md
+15303d2081cd3e34860e3e40c972688308c6c52556823e8384bfcf5c3d2db3b5  ./references/coverage-matrix.md
+ffe4c307954567028d11dd62c4a93faef41b096bb22e49ab7d23b665113fb063  ./references/daily-protocol.md
+ae421f620370c14a79690d0088b99d04251748929471b5038e0bb965b283f70d  ./references/deadlines.md
+eb9f42ce94338187823739f75dda02bc4ae1ceb9e7018d6adee94ad35865bd74  ./references/decision-engine.md
+b5b6f2edf3afeba7704eaaf80c3cd77d61d31b975d9aa38037d6e3055393019b  ./references/modules/als.md
+41b38ccfb8fbeaf118b985a8d6cb4a5ce43f9577e20a8a59c68e14c3f76c4371  ./references/modules/bond-bail.md
+8f4400fec0a511bd4e527eb3a27ccc3a81a2e6d6cdd5472bfc83bd4ee650ee22  ./references/modules/charges-procedure.md
+726afae9b079c7644e909daf7d2103a3ed1bdf79fdcbdfe7fe819d147a3d0a56  ./references/modules/discovery-investigation.md
+67babc9fe985626299658c4328521417e6c5534b363222295da06b5b7a3614a9  ./references/modules/drugs.md
+7554a608bd2b410b38530b2b686cf1fe77f28f42add6bb81db3062e6d699b414  ./references/modules/dui.md
+7ed65fc925986f4d2075d1a235ec9c873509587c23d30bfd17e8b576a0a97088  ./references/modules/ethics.md
+a3dda25588057a5632541cb519c2021417e1f361e797346a708b4cd43abf9c5f  ./references/modules/evidence.md
+82a41e51aab486edf4a39beb2501c69f7aad8fd0338cd0bd465ad1321e9cff9e  ./references/modules/intake.md
+60703ae68a219e36c9d85ae6f557981789e649312b2556e24b6452277e0e0ad9  ./references/modules/other-offenses.md
+77b88eeb1e0d106bb530331af4af7213256326565bff1a5158c112ee8ad5d7e3  ./references/modules/pleas.md
+2e88668621a279525ad3a902ed407cf6d9dd66936099d23225b211d9b3029865  ./references/modules/post-trial.md
+b7b7e29d3ab10063a5f676a93d9f8a2ebd1247bd78666047a7ea16ff172df22e  ./references/modules/search-seizure.md
+d795f03b9180c48a9e61c779d9a6baeb235986755db01c94fd4cd18b0f08c5d8  ./references/modules/sensitive-cases.md
+5bd513cfcd38a96b7f8720ce395df2b7e6a5203795142841dcb9804b1d130e81  ./references/modules/sentencing.md
+892bd822adab1dfd6dca20894315a49c18f5a5aabe30f79b4771e21adc1f7b24  ./references/modules/statements-identification.md
+beacbea8043a75a651485737e85d7c0186ae8036af3a0282b4b3d3a5c75eae32  ./references/modules/trial.md
+8b3053215a040936c83cec799b12832d89b80b741428db07a41f23b66ca500cd  ./references/modules/violence.md
+c5b405ce2288e461f54fe78ab6ca6cbe3807ace5dde509363458a207dedcc435  ./references/output-contracts.md
+e188d5ec0378b7259afdf54a3723f49d6940580bda72f288a1a6316354fae68f  ./references/referral-boundaries.md
+cec3fde1b181bf35af914869a08f9000df9ec6fa471d029e4764cde007844fc9  ./references/skill-routing.md
+d1cea624469519e3858df527476dae4681d82f567caa8268d620bbf99aeb2b5d  ./scripts/filing_gate.py
+3287a05ae9e2b45ada67e4e86a991b0287692e09a09bd416cbbae6e2940287cc  ./scripts/package_check.py
+73ced6fe5871a914c2a4c801c386b5403f8838f97769680967120ca9cad57bbc  ./tests/test_scripts.py
+```

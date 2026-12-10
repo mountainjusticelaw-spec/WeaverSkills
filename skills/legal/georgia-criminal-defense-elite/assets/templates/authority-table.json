@@ -1,0 +1,36 @@
+{
+  "schema": "authority-table@1",
+  "as_of": "SYNTHETIC — example only; these rows are invented to show the format and are not real authority",
+  "rows": [
+    {
+      "id": "SYNTHETIC-AR-01",
+      "citation": "Example v. State, 000 Ga. 000 (2099)",
+      "use": "filing",
+      "publication_status": "published",
+      "cert_status": "none",
+      "recheck_trigger": "none pending",
+      "checks": {
+        "identity": {"value": "PASS", "checker": "tool:SYNTHETIC-official-court-site", "evidence": "SYNTHETIC opinion PDF, hash recorded", "method": "retrieved official copy", "timestamp": "2099-01-02T10:00:00-05:00", "scope": "citation and court"},
+        "quote": {"value": "PASS", "checker": "tool:SYNTHETIC-quote-match", "evidence": "page 3, para. 2", "method": "exact text match on official copy", "timestamp": "2099-01-02T10:05:00-05:00", "scope": "quoted sentence only"},
+        "proposition": {"value": "PASS", "checker": "attorney:SYNTHETIC-REVIEWER", "evidence": "holding at page 4", "method": "read in context", "timestamp": "2099-01-02T11:00:00-05:00", "scope": "breath-refusal proposition"},
+        "applicability": {"value": "PASS", "checker": "attorney:SYNTHETIC-REVIEWER", "evidence": "same forum type; offense date after decision", "method": "forum, posture, and date check", "timestamp": "2099-01-02T11:05:00-05:00", "scope": "this matter"},
+        "treatment": {"value": "PASS", "checker": "tool:SYNTHETIC-licensed-citator", "evidence": "citator report saved to research file", "method": "citator run", "timestamp": "2099-01-02T11:10:00-05:00", "scope": "subsequent history and citing references"}
+      }
+    },
+    {
+      "id": "SYNTHETIC-AR-02",
+      "citation": "Sample v. State, 000 Ga. App. 000 (2099)",
+      "use": "strategy",
+      "publication_status": "physical-precedent-only",
+      "cert_status": "unknown",
+      "recheck_trigger": "verify physical-precedent status under current Court of Appeals rule",
+      "checks": {
+        "identity": {"value": "PASS", "checker": "tool:SYNTHETIC-official-court-site", "evidence": "docket page", "method": "retrieved", "timestamp": "2099-01-02T12:00:00-05:00", "scope": "citation"},
+        "quote": {"value": "UNKNOWN", "checker": "", "evidence": "", "method": "", "timestamp": "", "scope": ""},
+        "proposition": {"value": "UNKNOWN", "checker": "", "evidence": "", "method": "", "timestamp": "", "scope": ""},
+        "applicability": {"value": "NEEDS REVIEW", "checker": "attorney:SYNTHETIC-REVIEWER", "evidence": "", "method": "", "timestamp": "", "scope": ""},
+        "treatment": {"value": "UNKNOWN", "checker": "", "evidence": "", "method": "", "timestamp": "", "scope": ""}
+      }
+    }
+  ]
+}

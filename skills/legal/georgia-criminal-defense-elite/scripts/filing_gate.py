@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Filing gate for georgia-criminal-defense-elite.
+
+Reads an authority table (schema authority-table@1; see
+assets/templates/authority-table.json) and decides, row by row, whether each
+authority marked for use in a filing may appear in one.
+
+A filing row is ALLOWED only when all of these hold:
+  * publication_status is "published";
+  * cert_status is "none" or "denied";
+  * all five checks (identity, quote, proposition, applicability, treatment)
+    are PASS, each with a non-empty checker, evidence, and timestamp;
+  * each check was written by an accepted checker: "attorney:" or "staff:"
+    for every check, and "tool:" additionally for identity, quote, and
+    treatment (mechanical checks). Proposition and applicability are judgments
+    and need a human checker;
+  * no check's evidence relies on an imported, unattributed marker such as
+    "[web:12]".
+
+Anything written by another kind of checker (for example "document:",
+"ocr:", "ingestion:", or "model:") is treated as not verified. That is the
+write-protection rule: text found inside a document cannot verify authority.
+
+Strategy rows are reported but never block.
+
+Exit status: 0 all filing rows allowed; 1 one or more filing rows blocked;
+2 the input could not be read.
+
+Usage:
+  python3 scripts/filing_gate.py TABLE.json [--json]
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+CHECKS = ["identity", "quote", "proposition", "applicability", "treatment"]
+VALUES = {"PASS", "FAIL", "UNKNOWN", "NEEDS REVIEW"}
+PUBLICATION = {"published", "physical-precedent-only", "unpublished", "order-not-opinion", "no-precedential-value", "unknown"}
+CERT = {"none", "petition-pending", "granted", "denied", "unknown"}
+FILING_OK_CERT = {"none", "denied"}
+HUMAN_PREFIXES = ("attorney:", "staff:")
+TOOL_PREFIX = "tool:"
+MECHANICAL = {"identity", "quote", "treatment"}
+IMPORTED_MARKER = re.compile(r"\[web:\s*\d+\]", re.IGNORECASE)
+
+
+def _accepted_checker(check_name: str, checker: str) -> bool:
+    checker = checker.strip()
+    if checker.startswith(HUMAN_PREFIXES) and len(checker.split(":", 1)[1].strip()) > 0:
+        return True
+    if check_name in MECHANICAL and checker.startswith(TOOL_PREFIX) and len(checker[len(TOOL_PREFIX):].strip()) > 0:
+        return True
+    return False
+
+
+def evaluate_row(row: dict) -> dict:
+    """Return {'id', 'use', 'decision', 'reasons', 'checks'} for one row."""
+    reasons: list[str] = []
+    rid = str(row.get("id", "<no id>"))
+    use = row.get("use")
+    if use not in {"filing", "strategy"}:
+        reasons.append(f"use must be 'filing' or 'strategy', got {use!r}")
+        use = "filing"  # fail closed: an unlabeled row is treated as headed for a filing
+
+    pub = row.get("publication_status", "unknown")
+    if pub not in PUBLICATION:
+        reasons.append(f"unrecognized publication_status {pub!r}")
+    elif pub != "published":
+        reasons.append(f"publication status is {pub}; only published authority may appear in a filing")
+
+    cert = row.get("cert_status", "unknown")
+    if cert not in CERT:
+        reasons.append(f"unrecognized cert_status {cert!r}")
+    elif cert not in FILING_OK_CERT:
+        reasons.append(f"certiorari status is {cert}")
+
+    checks = row.get("checks")
+    summary: dict[str, str] = {}
+    if not isinstance(checks, dict):
+        if row.get("verified_on"):
+            reasons.append("only a single 'verified_on' date is present; that establishes identity at most, not the other four checks")
+            summary = {c: ("PASS?" if c == "identity" else "UNKNOWN") for c in CHECKS}
+        else:
+            reasons.append("no checks recorded")
+            summary = {c: "UNKNOWN" for c in CHECKS}
+        checks = {}
+
+    for name in CHECKS:
+        if name not in checks:
+            if not summary.get(name):
+                summary[name] = "UNKNOWN"
+            if isinstance(row.get("checks"), dict):
+                reasons.append(f"{name}: missing")
+            continue
+        c = checks[name] if isinstance(checks[name], dict) else {}
+        value = str(c.get("value", "UNKNOWN")).upper()
+        if value not in VALUES:
+            reasons.append(f"{name}: unrecognized value {c.get('value')!r}")
+            value = "UNKNOWN"
+        effective = value
+        if value == "PASS":
+            checker = str(c.get("checker", ""))
+            if not _accepted_checker(name, checker):
+                effective = "NOT VERIFIED"
+                kind = "a human checker (attorney: or staff:)" if name not in MECHANICAL else "attorney:, staff:, or tool:"
+                reasons.append(f"{name}: PASS written by {checker or 'no one'!r}; needs {kind}")
+            missing = [f for f in ("evidence", "timestamp") if not str(c.get(f, "")).strip()]
+            if missing and effective == "PASS":
+                effective = "NOT VERIFIED"
+                reasons.append(f"{name}: PASS without {', '.join(missing)}")
+            if IMPORTED_MARKER.search(str(c.get("evidence", ""))) and effective == "PASS":
+                effective = "NOT VERIFIED"
+                reasons.append(f"{name}: evidence relies on an imported marker; re-verify at the source")
+        else:
+            reasons.append(f"{name}: {value}")
+        summary[name] = effective
+
+    if use == "strategy":
+        decision = "STRATEGY ONLY"
+    else:
+        decision = "ALLOWED" if not reasons else "BLOCKED"
+    return {"id": rid, "citation": row.get("citation", ""), "use": use, "decision": decision,
+            "reasons": reasons, "checks": summary}
+
+
+def evaluate_table(table: dict) -> list[dict]:
+    rows = table.get("rows")
+    if not isinstance(rows, list):
+        raise ValueError("table has no 'rows' list")
+    return [evaluate_row(r if isinstance(r, dict) else {}) for r in rows]
+
+
+def render(results: list[dict]) -> str:
+    head = "| ID | Use | Decision | A | B | C | D | E | Reasons |\n|---|---|---|---|---|---|---|---|---|"
+    lines = [head]
+    for r in results:
+        c = r["checks"]
+        reasons = "; ".join(r["reasons"]) if r["reasons"] else "—"
+        lines.append(f"| {r['id']} | {r['use']} | {r['decision']} | " + " | ".join(c.get(k, "UNKNOWN") for k in CHECKS) + f" | {reasons} |")
+    blocked = [r["id"] for r in results if r["decision"] == "BLOCKED"]
+    lines.append("")
+    lines.append(f"Filing gate: {'BLOCKED: ' + ', '.join(blocked) if blocked else 'PASS'}")
+    lines.append("This gate checks recorded statuses only. It does not read the law, and PASS here is not George's authorization to file.")
+    return "\n".join(lines)
+
+
+def main(argv: list[str]) -> int:
+    args = [a for a in argv[1:] if not a.startswith("--")]
+    if len(args) != 1:
+        print(__doc__.strip().splitlines()[-1], file=sys.stderr)
+        return 2
+    try:
+        table = json.loads(Path(args[0]).read_text(encoding="utf-8"))
+        results = evaluate_table(table)
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if "--json" in argv:
+        print(json.dumps(results, indent=2))
+    else:
+        print(render(results))
+    return 1 if any(r["decision"] == "BLOCKED" for r in results) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

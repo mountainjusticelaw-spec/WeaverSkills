@@ -121,6 +121,31 @@ class ValidatorTests(unittest.TestCase):
         self.write_catalog([entry(dependencies={"required": "pypdf>=6,<7"})])
         self.assert_error("dependencies.required must be a list of strings")
 
+    def test_skill_dependency_must_be_catalogued(self):
+        # Detects routing to a sibling skill that has no catalog entry (a typo or a removed skill).
+        self.write_catalog([entry(dependencies={"skills": ["no-such-skill"]})])
+        self.assert_error("dependencies.skills names 'no-such-skill', which has no catalog.json entry")
+
+    def test_skill_dependency_on_catalogued_sibling_passes(self):
+        # Asserts a dependency on another catalogued skill raises no error.
+        other = self.root / "skills" / "general" / "other-skill"
+        other.mkdir(parents=True)
+        (other / "SKILL.md").write_text(SKILL_MD.replace("demo-skill", "other-skill"), encoding="utf-8")
+        (other / "references").mkdir()
+        (other / "references" / "guide.md").write_text("Guide.\n", encoding="utf-8")
+        self.write_catalog([
+            entry(dependencies={"skills": ["other-skill"]}),
+            entry(name="other-skill", path="skills/general/other-skill"),
+        ])
+        self.assertEqual(self.errors(), [])
+
+    def test_skill_dependency_on_itself_or_as_string_fails(self):
+        # Detects a self-reference and a scalar written in place of a list.
+        self.write_catalog([entry(dependencies={"skills": ["demo-skill"]})])
+        self.assert_error("dependencies.skills names the skill itself")
+        self.write_catalog([entry(dependencies={"skills": "other-skill"})])
+        self.assert_error("dependencies.skills must be a list of strings")
+
     def test_name_pinned_under_two_markers_matches_either(self):
         # Asserts a marker-split pin is not overwritten: either line's specifier matches, a third fails.
         self.write_requirements("foo<2; python_version<'3.10'\nfoo>=2; python_version>='3.10'\n")

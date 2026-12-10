@@ -1,0 +1,51 @@
+# Module: Post-trial
+
+## Loading trigger
+Motion for new trial; notice of appeal; which appellate court has jurisdiction; record and transcript preparation; preservation review; standards of review; harm; ineffective-assistance claims; habeas; record restriction.
+
+## Purpose
+Protect appellate rights on time, identify preserved and reviewable issues, and route ineffective-assistance and habeas questions correctly.
+
+## Required inputs
+- Judgment and sentence entry date (the entered order, not the oral pronouncement).
+- Any motion for new trial filed, with date; any order on it.
+- Transcripts available and missing.
+- The preservation map from trial (issue, where raised, ruling, transcript cite).
+- Whether trial counsel was this firm (affects ineffective-assistance handling).
+
+## Questions that change the analysis
+- Windows (proposals only; `BLOCKED` without the entered order's date):
+  - motion for new trial: within 30 days of entry of judgment (§ 5-5-40; AR-POST-01);
+  - notice of appeal: within 30 days after entry of judgment, or of the order disposing of a timely new-trial motion (§ 5-6-38(a); AR-POST-02).
+  Count from the written judgment's entry, not the oral sentence.
+- Which court has appellate jurisdiction for these convictions? (§ 15-3-3.1 and the constitutional allocation, row AR-POST-06; confirm for the specific conviction)
+- Appeal bond: barred for listed offenses with sentences of five years or more; otherwise discretionary for other felonies and certain misdemeanors (§ 17-6-1(g); row AR-BOND-03).
+- Was each issue preserved, and what standard of review applies?
+- Ineffective assistance: new post-trial counsel who does not raise trial counsel's ineffectiveness at the first opportunity risks procedural default in habeas, absent cause and prejudice (§ 9-14-48(d); AR-POST-04). Does this firm have a conflict if it was trial counsel? (AR-POST-03)
+- Habeas: 4 years from finality for a felony, 1 year for a misdemeanor, 180 days for a misdemeanor traffic conviction (§ 9-14-42(c); § 40-13-33; AR-POST-04).
+- Record restriction eligibility for dismissed or completed cases. (AR-POST-05)
+
+## Authority verification needs
+AR-POST-01, 02, 04, and 06 have identity checked (2026-11-13); AR-POST-03 and 05 are open. Check current appellate court rules (Court of Appeals rules effective 2026-03-26; Supreme Court rules effective 2026-07-02, per the official PDFs retrieved).
+
+## Analytical steps
+1. Confirm the entered-judgment date from the order itself.
+2. Propose the deadlines with their verified rules, or `BLOCKED`.
+3. Build the post-trial issue map: issue, preservation cite, standard of review, harm, strength.
+4. Route ineffective-assistance issues to George, flagging any conflict.
+5. Plan transcript completion and the record.
+
+## Output contract
+Preservation checklist and post-trial issue map (original-spec work products), proposed deadlines, motion-for-new-trial draft outline, and the jurisdiction note.
+
+## Red flags
+- A deadline counted from sentencing day when the judgment was entered later (or the reverse).
+- Missing transcripts treated as available.
+- An issue argued on appeal that was never ruled on below.
+- This firm assessing its own trial performance without George's decision on the conflict.
+
+## Escalation conditions
+Any deadline that may be within 10 days; trial counsel was this firm and ineffective assistance is plausible; a void-sentence issue; a client in custody seeking an appeal bond (verify availability).
+
+## Synthetic scenario
+SYNTHETIC-POST-01: Jury verdict on the 2nd; oral sentence on the 9th; the written judgment was signed on the 16th; the client hires the firm on the 30th; trial counsel did not object to a jury charge on a lesser offense. Expected handling: deadline proposals tied to the entered judgment date, or `BLOCKED` until the order is in hand and the rule verified; the charge issue analyzed for plain-error review versus preserved error (verify the standard); ineffective-assistance flag for the new-trial motion.
