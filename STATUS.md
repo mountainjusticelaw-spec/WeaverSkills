@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-12-09. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
+Last updated: 2026-12-10. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
 
 ## In place
 
@@ -57,6 +57,10 @@ Last updated: 2026-12-09. The tables below describe the current state; dated cha
 **Evaluated skills are recorded (B-003).** Five of the six packages named above are `evaluated` (`security-and-hardening` returned to `structurally-checked` on 2026-12-02 when 0.3.0 failed critical T1 and T2, B-156); they were evaluated on Cursor, model Grok 4.7, judged by an agent that did not build or adapt them. Five packages passed every critical case on their single run. `idea-assessment`'s first run failed critical T1 and T2; a later run the same day passed them, and that later run is the one the status uses. They are not installed. `ga-statute-authority-ledger` 0.1.0 is `evaluated` as of 2026-11-26 (B-093) on the same platform and model; the run does not make any row VERIFIED. `independent-technical-auditor` 1.9.18 is `evaluated` as of 2026-12-02 on Claude, judged by two separate Claude agents (a case judge and an integrity-only judge) in fresh contexts (PR #104). The next evaluation queue is B-050 (`evidence-ingest` and `evidence-ingest-legal`) and B-047.
 
 ## Change log (newest first)
+
+### 2026-12-10
+
+- F01 repair on `fix/evidence-fact-promotion`: the imported criminal runtime ingests source `FACT:` labels as allegations, records precise line locators, and requires a current record-bound attorney approval before retrieval returns an established fact, including for legacy elevated statuses. The canonical worked example now keeps unsourced statements source-reported. [Repair and verification record](knowledge/records/2026-12-10-f01-fact-promotion-repair.md). This changes the local imported snapshot, not its installation status or production authentication boundary; owner merge remains pending.
 
 ### 2026-12-09
 

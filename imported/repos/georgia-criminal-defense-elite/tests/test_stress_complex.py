@@ -382,7 +382,10 @@ def test_ST18_conflicting_props_retained_across_assess(store: Store, attorney: A
     r1 = assess_matter(store, attorney, "m1", persist_artifact=False)
     r2 = assess_matter(store, attorney, "m1", persist_artifact=False)
     assert len(r1["disputed"]) >= 1 and len(r2["disputed"]) >= 1
-    assert len(r1["record_established"]) >= 1
+    assert r1["record_established"] == r2["record_established"] == []
+    assert {p["statement"] for p in r1["allegations"]} == {
+        "Officer said speed was 70.", "Reckless driving."
+    }
     # no invented resolution field
     assert "resolved_speed" not in r2
 
@@ -458,8 +461,10 @@ def test_ST23_large_document_ingest_and_assess(store: Store, attorney: AuthConte
     assert ev["status"] == "processed"
     report = assess_matter(store, attorney, "m1", persist_artifact=False)
     assert any(i["issue_id"] == "suppression_stop" for i in report["issues"])
-    stmts = [p["statement"] for p in report["record_established"]]
+    assert report["record_established"] == []
+    stmts = [p["statement"] for p in report["allegations"]]
     assert any("anchor-visible-token" in s for s in stmts)
+    assert "stop occurred without warrant" in stmts
 
 
 def test_ST24_evaluation_stub_handlers_are_non_falsifiable():
