@@ -7,15 +7,17 @@ description: >
   "summary judgment hearing", "rule nisi hearing", "Georgia
   courtroom etiquette", "appearing pro se at a hearing in Georgia".
   Covers Georgia motion practice under USCR 6 (30-day response under
-  USCR 6.2, request for oral hearing under USCR 6.3, the court
-  setting the hearing by Rule Nisi under USCR 6.4), how summary-
-  judgment hearings work under O.C.G.A. § 9-11-56, evidentiary
-  hearings, courtroom etiquette, appearing pro se, the per-judge
-  standing case-management orders in Fulton, the domestic standing
-  orders in family cases, and how State and Magistrate court hearing
-  practice differs.
+  USCR 6.2; motions decided without oral hearing unless the court
+  orders one, and the summary-judgment Request for Oral Hearing,
+  under USCR 6.3; hearings set by court order or Rule Nisi), how
+  summary-judgment hearings work under O.C.G.A. § 9-11-56,
+  evidentiary hearings, courtroom etiquette, appearing pro se, the
+  per-judge standing case-management orders in Fulton, the USCR 24.2
+  financial affidavit served before domestic hearings, and how State
+  and Magistrate court hearing practice differs (including magistrate
+  appeals and default judgments).
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Georgia Hearings
@@ -30,7 +32,7 @@ Use this skill in addition to `ga-statewide-format` and the specific
 court skill (`ga-fulton`, `ga-cobb`, `ga-gwinnett`) when preparing
 for, attending, or following up on a hearing.
 
-> **WeaverSkills note (2026-11-17).** USCR 6.4 governs motions to compel discovery (see `../ga-law-references/references/court-rules/uniform-superior-court-rules.md`), not the setting of hearings. Do not cite USCR 6.4 as authority for a Rule Nisi or a hearing date. The Rule Nisi is a practice device used with a USCR 6.3 request for oral hearing; USCR 6.3 makes oral argument on summary judgment available on a separate written request filed with the motion or within five days after the response time. Confirm the assigned judge's procedure.
+> **WeaverSkills note.** USCR 6.4 governs motions to compel discovery and the conference certificate that must accompany them (see `../ga-law-references/references/court-rules/uniform-superior-court-rules.md`); it says nothing about setting hearings. Never cite USCR 6.4 for a Rule Nisi or a hearing date. Rule numbers and text below were checked on 2026-12-08 against the firm's USCR snapshot and the courtrules.net mirror; confirm against the current official USCR on georgiacourts.gov.
 
 ## Motion practice and hearings — the basics
 
@@ -39,24 +41,25 @@ rhythm:
 
 | Step | Authority | Detail |
 |---|---|---|
-| Motion filed and served | USCR 6.1 | Motion stated with particularity; cite authority |
-| Response | USCR 6.2 | **30 days** after service of the motion |
-| Request for oral hearing | USCR 6.3 | A party must **request** oral argument; for summary-judgment motions oral argument is a matter of right if timely requested |
-| Court sets the hearing | USCR 6.4 | The court schedules the hearing by **Rule Nisi** (a proposed order setting date/time, signed by the judge) |
+| Motion filed and served | USCR 6.1 | Cite supporting authority; support unstipulated facts with affidavits or record citations. When a motion or response is e-filed, e-mail the opposing parties and the assigned judge (or designee) no later than 24 hours after e-filing |
+| Response | USCR 6.2 | **30 days** after service of the motion, unless the judge orders otherwise or law provides otherwise |
+| Oral hearing | USCR 6.3 | Default: every civil motion, summary judgment included, is **decided without oral hearing** unless the court orders otherwise (motions for new trial and j.n.o.v. excepted). Summary judgment only: oral argument "shall be permitted" on a separate pleading titled **"Request for Oral Hearing"**, filed with the motion or **no later than 5 days after the time for response** |
+| Court sets the hearing | Court order (no USCR number) | When a hearing is held, the court sets it by order; a **Rule Nisi** (an order to appear and show cause on a stated date) is the usual form. Follow the assigned judge's standing order for how to ask for one (`ga-schedule-hearing`) |
 
-Many motions are **decided on the briefs**. Oral argument is held
-only when a party requests it under USCR 6.3 (and the court grants
-it), or when the court orders it on its own. The court memorializes
-the setting in a **Rule Nisi**.
+Most motions are **decided on the briefs**. For any motion other
+than summary judgment there is no rule-based right to be heard: a
+party may ask, but the court decides whether to hold argument. A
+summary-judgment request that misses the 5-day window can be
+refused.
 
 Common hearing types:
 
 | Hearing | Typical length | Triggered by |
 |---|---|---|
-| Motion hearing | 20-60 min | USCR 6.3 request granted, or court-set |
-| Summary-judgment hearing | 30-60 min | O.C.G.A. § 9-11-56; oral argument on request |
+| Motion hearing | 20-60 min | Court orders argument (on request or on its own) |
+| Summary-judgment hearing | 30-60 min | O.C.G.A. § 9-11-56; timely USCR 6.3 Request for Oral Hearing |
 | Evidentiary hearing | 1+ hours | Court orders after motion practice |
-| Status / case-management conference | 15-30 min | Court-initiated; USCR 5 |
+| Pretrial conference | 15-30 min | USCR 7.1: set by the judge sua sponte or on motion. (The USCR 5.4 early planning conference is a meeting among the parties for a discovery plan, not a court hearing) |
 | Bench / jury trial | Variable | Final stage |
 
 ## Summary-judgment hearings — O.C.G.A. § 9-11-56
@@ -93,15 +96,31 @@ that attach automatically or by judge:
   formatting, courtesy copies, and hearing logistics. Read the
   **assigned judge's** standing order before drafting or appearing —
   requirements differ judge to judge.
-- **Domestic standing orders in family cases.** In divorce and other
-  domestic matters, a domestic relations standing order (and, in
-  several counties, a co-parenting / parenting-seminar standing order
-  under USCR 24.8) attaches automatically at filing. It restrains
-  conduct (asset disposal outside the ordinary course, insurance
-  changes, child removal) and sets pre-hearing filing duties — e.g.,
-  the Domestic Relations Financial Affidavit (USCR 24.2) and the
-  Child Support Worksheet must be on file before the hearing.
-  Violations are punishable as **contempt**.
+- **Domestic standing orders in family cases.** Many circuits enter a
+  local domestic relations standing order at filing. It typically
+  restrains conduct (asset disposal outside the ordinary course,
+  insurance changes, child removal); its terms are local, so read the
+  one in the case. Separately, a circuit that has set up a parenting
+  seminar under **USCR 24.8** may order the parties to attend; failing
+  to complete it can delay the final decree or lead to contempt.
+- **Financial affidavit before a domestic hearing (USCR 24.2).**
+  Before any temporary or final hearing on child support, alimony,
+  equitable division, modification or attorney's fees, each party
+  **serves the opposing party** the financial affidavit **at least 5
+  days before the hearing**, with the child support worksheet and
+  schedules where support is at issue. What is filed is a
+  **certificate of service**; the original affidavit is handed to the
+  court at the hearing. Notice of a temporary hearing must be served
+  at least **15 days** before it unless the court orders otherwise.
+  Failure to furnish the affidavit can lead to contempt, a
+  continuance or other sanctions. Exceptions: in a case filed with a
+  complete separation agreement or consent order **resolving every
+  issue except the divorce itself**, financial affidavits are not
+  required unless the court orders them, but where child support is
+  involved a completed worksheet and schedules must still be attached
+  to the proposed final judgment; in emergency actions the affidavit,
+  worksheet and schedules may be served on or before the hearing date
+  or as the court orders.
 
 ## In-person hearings — etiquette
 
@@ -162,23 +181,55 @@ injunctions, contempt, post-judgment exams):
   State Court Rules parallel the USCR, motions follow the USCR 6
   rhythm, and hearings are set by Rule Nisi. Most debt-collection and
   tort suits are heard here.
-- **Magistrate Court is informal.** Under O.C.G.A. §§ 15-10-40
-  through 15-10-53, the Civil Practice Act and the rules of evidence
-  are **relaxed** for the small-claims civil docket (cap $15,000,
-  O.C.G.A. § 15-10-2). Hearings are short, parties commonly appear
-  pro se (a corporation may appear through an officer or employee),
-  and the magistrate develops the facts conversationally. A losing
-  party may appeal **de novo** to State or Superior Court under
-  O.C.G.A. § 15-10-41(b). Bring your documents and witnesses — there
-  is no second chance at the magistrate level on the same record.
+- **Magistrate Court is informal, but the evidence rules still
+  apply.** The Civil Practice Act does not govern magistrate
+  proceedings except through subsection (g) of §§ 15-10-43 and
+  15-10-50 (O.C.G.A. § 15-10-42), and pretrial
+  discovery needs the court's permission (Uniform Magistrate Court
+  Rule 40). Do **not** tell a party the rules of evidence are relaxed:
+  O.C.G.A. § 24-1-2(b) applies them to nonjury trials and fact-finding
+  in "any court in this state", and the exceptions in § 24-1-2(c) and
+  (d) do not include magistrate civil hearings. Unless a proceeding is
+  one of those listed, "the rules of evidence fully apply" (*Parker v.
+  State*, 296 Ga. 586 (2015), as annotated to § 24-1-2). Civil claims
+  are capped at $15,000 (O.C.G.A. § 15-10-2(a)(5)); dispossessory and
+  distress proceedings are under (a)(6), which states no dollar cap.
+  Hearings are short and parties commonly appear without a lawyer. A
+  corporation, sole proprietorship, partnership or unincorporated
+  association may designate an officer or full-time employee as its
+  agent; the agent shows that status by sworn affidavit or supporting
+  documents (Uniform Magistrate Court Rule 31).
+- **Magistrate appeals.** A judgment after a hearing may be appealed
+  **de novo** to the State or Superior Court of the county (O.C.G.A.
+  § 15-10-41(b)(1)). Chapter 3 of Title 5 (rewritten in 2022) governs:
+  file within **30 days after the judgment is filed or recorded**
+  (§ 5-3-7(b)), and serve the parties and the magistrate court within
+  5 days after filing (§ 5-3-7(g), (h)). **Dispossessory judgments
+  are different: 7 days, counted from the date the judgment was
+  entered** (not filed or recorded), and within those 7 days a copy of
+  the petition for review or notice of appeal filed in the State or
+  Superior Court must also be filed with the magistrate clerk
+  (O.C.G.A. § 44-7-56(b)(1)). A tenant who wants to stay in possession
+  must pay the rent found due, and future rent, into the reviewing
+  court's registry (§ 44-7-56(b)(3), (4)). **No appeal lies from a
+  default judgment** or from a dismissal for the plaintiff's
+  nonappearance; review is by petition for review (§ 15-10-41(b)(2)),
+  and the same clocks apply to that petition: 30 days after the
+  judgment is filed or recorded (§ 5-3-7(b)), or, for a dispossessory
+  judgment, 7 days from entry, since § 44-7-56(b)(1) covers a
+  "petition for review" as well as a notice of appeal.
+  So answer on time and appear at the magistrate hearing with
+  documents and witnesses: a default leaves only the narrower petition
+  route.
 
 ## Appearing pro se
 
-Pro se filers are held to the same procedural rules as attorneys.
-Read the assigned judge's standing order, file and serve on time
-under USCR 6, request oral argument under USCR 6.3 if you want it,
-and bring organized copies. In Magistrate Court the relaxed procedure
-makes pro se appearance routine.
+Self-represented parties are held to the same procedural rules as
+attorneys. Read the assigned judge's standing order, file and serve
+on time under USCR 6, and, for summary judgment, file a separate
+Request for Oral Hearing within the USCR 6.3 window if you want to be
+heard. Bring organized copies. Magistrate Court procedure is simpler,
+which makes appearing without a lawyer routine there.
 
 ## Composition
 

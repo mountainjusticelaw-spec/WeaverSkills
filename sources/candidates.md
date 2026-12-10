@@ -214,3 +214,64 @@ Record: [reviews/daily/2026-12-03.md](../reviews/daily/2026-12-03.md).
 | Lawve catalogue search for Georgia venue and consumer-debt-defense skills | Lawve public catalogue via `lawvable_search_skills`, 2026-12-03 (queries "consumer debt collection defense FDCPA debt buyer" and "Georgia court filing local rules county") | per listing (CC-BY-4.0, MIT, AGPL-3.0 among results) | Search result titles and descriptions only; no package opened | **None found.** No Georgia court or debt-defense skill listed; nearest were Texas state and federal practice skills that bundle rule text (`texas-civil-litigation`, `texas-federal-civil-litigation`). Keep `ga-cobb`, `ga-consumer-debt`, `ga-county-courts` |
 | codearranger/claude-legal (upstream of the 26 `ga-*` court-document skills) | https://github.com/codearranger/claude-legal `HEAD` `ff9c340dc41afaee282de804db6ef0a481776b4d` (2026-10-09), unchanged since the pin | MIT | `git log` after the pin (empty) | **No newer version.** Firm repairs continue locally; reporting defects upstream remains B-080 (owner) |
 
+
+## Candidates reviewed 2026-12-04 (daily review)
+
+Record: [reviews/daily/2026-12-04.md](../reviews/daily/2026-12-04.md).
+
+| Candidate | Source @ revision | License | What was read | Disposition |
+|---|---|---|---|---|
+| Lawve catalogue search for deadline-computation and written-discovery skills | Lawve public catalogue via `lawvable_search_skills`, 2026-12-04 (queries "court deadline calculator computation of time holidays docketing" and "discovery requests interrogatories requests for admission responses", jurisdiction US) | per listing | Search result titles and descriptions only | **No Georgia alternative found.** No listed skill computes Georgia time periods or covers Georgia Civil Practice Act discovery |
+| `litigation-deadline-calendar` (Dave Marcus) | https://lawve.ai/@dave-marcus/skill/litigation-deadline-calendar, catalogue version 2026-11-05 | MIT (per listing) | Listing and manifest only; the manifest has no `SKILL.md` and an empty file tree, and `skill://litigation-deadline-calendar/SKILL.md` returned "not available" | **Not inspected; no action.** Described as reading scheduling orders and writing a calendar file for Outlook or Google Calendar. It does not compute statutory periods, so it would not replace `ga-deadlines`. A calendar-file export is a possible later feature for `docket-calendar`, which must stay propose-only; sending invitations would be an outside communication (Tier 2) |
+| `written-discovery` (Elijah Stone) | https://lawve.ai/@elijah-stone/skill/written-discovery, catalogue version 2026-11-08 | CC-BY-4.0 (per listing) | Listing and manifest only; `SKILL.md` not served | **Not inspected; no action.** Federal Northern and Eastern Districts of Texas only. Its listed parts (specific objections, withholding statements, deficiency letters, conference before a motion) are ideas for a later `ga-discovery` extension, to be written from Georgia rules (USCR 6.4(B), § 9-11-37) rather than adapted |
+| codearranger/claude-legal (upstream of `ga-deadlines`, `ga-discovery`) | https://github.com/codearranger/claude-legal `HEAD` `ff9c340dc41afaee282de804db6ef0a481776b4d` (`git ls-remote`, 2026-12-04) | MIT | Remote head only | **No newer version.** Repairs continue locally |
+| pypdf (dependency of `evidence-ingest`) | PyPI, latest 7.2.0 (`pip index versions`, 2026-12-04) | BSD-3-Clause (not re-read today) | Release list only | **Current.** The pin `pypdf>=7.2.0,<8` admits the latest release; the package's 96 tests pass with it (review record) |
+
+## Candidates reviewed 2026-12-05 (daily review)
+
+Record: [reviews/daily/2026-12-05.md](../reviews/daily/2026-12-05.md).
+
+| Candidate | Source @ revision | License | What was read | Disposition |
+|---|---|---|---|---|
+| Lawve catalogue search for affidavit and motion-drafting skills | Lawve public catalogue via `lawvable_search_skills`, 2026-12-05 (queries "affidavit declaration drafting personal knowledge summary judgment" and "motion brief drafting state court civil procedure", jurisdiction US) | per listing | Search result titles and descriptions only | **No Georgia alternative found.** Nearest: `affidavit-evidence-document-review` (Nigeria, Evidence Act s. 115), `texas-civil-litigation`, `style-and-citation` (Texas). Keep the three `ga-draft-*` skills |
+| `exemplar-drafting` (Elijah Stone) | https://lawve.ai/@elijah-stone/skill/exemplar-drafting, catalogue version 2026-11-07 | CC-BY-4.0 (per listing) | Listing and manifest only; `skill_md` null and empty file tree, as with this author's other listings on 2026-12-04 | **Not inspected; no action.** Described as drafting motions from successful exemplar filings, tailoring to the assigned judge, then auditing every fact and citation. The exemplar-and-audit method is a possible later extension of `ga-draft-motion`, to be written from Georgia sources rather than adapted. Retry when the catalogue serves the files |
+| codearranger/claude-legal (upstream of the three `ga-draft-*` skills) | https://github.com/codearranger/claude-legal `HEAD` `ff9c340dc41afaee282de804db6ef0a481776b4d` (`git ls-remote`, 2026-12-05) | MIT | Remote head only | **No newer version.** Repairs continue locally |
+
+## Candidates reviewed 2026-12-06 (daily review)
+
+Record: [reviews/daily/2026-12-06.md](../reviews/daily/2026-12-06.md).
+
+| Candidate | Source @ revision | License | What was read | Disposition |
+|---|---|---|---|---|
+| `uk-citation-verification` (Matei Clej; listed on Lawve) | lawve-ai/awesome-legal-skills @ `f9f28cdccbeb98bbdde010042ea9f525ca427c72`, folder `skills/uk-citation-verification-matei-clej` (last changed `f9f28cd`, 2026-10-19); Lawve catalogue version 2026-08-28. The Lawve connector returned `skill_md: null`, so the mirror was read | MIT (`LICENSE` in the folder, Copyright (c) 2026 Matei Clej) | `SKILL.md` (209 lines) in full; file list (`README.md`, `reference/coverage.md`, `scripts/ukcite.py` 638 lines). Not read: the script, README, coverage table. Nothing run | **Not adopted (UK registers only); method reused.** Graded verdicts (VERIFIED, MISMATCH, NOT ON REGISTER, OUTSIDE COVERAGE, UNCHECKABLE) keep "not found" apart from "fabricated" (Source-reported, SKILL.md). The design was rewritten for Georgia sources in `ga-fact-check` 0.3.0 with credit; no text copied. The `citable` candidate (B-134) remains the closer fit for US filings |
+| Lawve catalogue search for citation-verification and family-law skills | Lawve public catalogue via `lawvable_search_skills`, 2026-12-06 (queries "citation verification hallucinated case law check"; "protective order family violence custody divorce", jurisdiction US) | per listing | Search result titles and descriptions only | **No Georgia alternative found.** Nearest: `connecticut-divorce-planner` (Connecticut only), `style-and-citation` (Texas form), `citable` (already assessed). Keep `ga-fact-check` and `ga-family-court` |
+| codearranger/claude-legal (upstream of today's three skills) | https://github.com/codearranger/claude-legal `HEAD` `ff9c340dc41afaee282de804db6ef0a481776b4d` (`git ls-remote`, 2026-12-06) | MIT | Revision only | **Unchanged** since the 2026-11-17 import; repairs stay local |
+
+## Candidates reviewed 2026-12-07 (daily review)
+
+Record: [reviews/daily/2026-12-07.md](../reviews/daily/2026-12-07.md).
+
+| Candidate | Source @ revision | License | What was read | Disposition |
+|---|---|---|---|---|
+| Lawve catalogue search for answer-and-default skills | Lawve public catalogue via `lawvable_search_skills`, 2026-12-07 (query "answer complaint default judgment self-represented defendant served lawsuit", jurisdiction US) | per listing | Search result titles and descriptions only (9 results) | **No Georgia alternative found.** Nearest: `texas-civil-litigation`/`texas-federal-civil-litigation` (Texas), `exemplar-drafting` (not served on 2026-12-05), `connecticut-divorce-planner` (Connecticut). Keep `ga-first-30-days`, `ga-file-packet`, `ga-family-law` |
+| Courtroom5 deadline connector | see [tools.md](tools.md), "Connected legal tools examined 2026-12-07" | proprietary | Tool descriptions; one synthetic call | **Not adopted** (cross-check only) |
+| codearranger/claude-legal (upstream of today's three skills) | https://github.com/codearranger/claude-legal `HEAD` `ff9c340dc41afaee282de804db6ef0a481776b4d` (`git ls-remote`, 2026-12-07) | MIT | Revision only | **Unchanged** since the 2026-11-17 import; repairs stay local |
+
+## Candidates reviewed 2026-12-08 (daily review)
+
+Record: [reviews/daily/2026-12-08.md](../reviews/daily/2026-12-08.md).
+
+| Candidate | Source @ revision | License | What was read | Disposition |
+|---|---|---|---|---|
+| Lawve catalogue search for hearing and oral-argument skills | Lawve public catalogue via `lawvable_search_skills`, 2026-12-08 (query "motion hearing oral argument preparation courtroom summary judgment hearing", jurisdiction US) | per listing | Search result titles and descriptions only (10 results) | **No Georgia alternative found.** Nearest: `oral-argument` (below), `scotus-argument-analyzer` (U.S. Supreme Court transcripts), `texas-civil-litigation` (Texas). Keep `ga-hearings` |
+| `oral-argument` (Stephane Boghossian; listed on Lawve) | lawve-ai/awesome-legal-skills @ `f9f28cdccbeb98bbdde010042ea9f525ca427c72` (`git ls-remote` HEAD, 2026-12-08), folder `skills/oral-argument-stephane-boghossian` (last changed `f9f28cd`, 2026-10-19); Lawve catalogue version 2026-05-12. The connector returned `skill_md: null`, so the mirror was read | AGPL-3.0 per the frontmatter and the listing; the folder has no `LICENSE` file (only `SKILL.md` and an empty `README.md`) | `SKILL.md` (188 lines) in full. No scripts. Nothing run | **Not adopted; method noted.** A five-phase bench-preparation method: profile each judge from prior opinions and questions, predict 3–7 questions per judge with the worry behind each, map the narrowest ruling a skeptical judge could sign, run an adversarial moot, and end with a podium card of no more than about 150 words (Source-reported, SKILL.md). It does not cover Georgia procedure, and it asks the model to profile judges "from public sources", which in this firm would need the five-check authority verification and cannot rest on unverified recollection of a judge's opinions. Useful as a later "argument preparation" section for `ga-hearings` or the criminal hearing skills, written from the firm's own sources; copying text would need the AGPL decision (B-112), and the missing `LICENSE` file is a second gap |
+| codearranger/claude-legal (upstream of today's three skills) | https://github.com/codearranger/claude-legal `HEAD` `ff9c340dc41afaee282de804db6ef0a481776b4d` (`git ls-remote`, 2026-12-08) | MIT | Revision only | **Unchanged** since the 2026-11-17 import; repairs stay local |
+
+## Candidates reviewed 2026-12-09 (daily review)
+
+Record: [reviews/daily/2026-12-09.md](../reviews/daily/2026-12-09.md).
+
+| Candidate | Source @ revision | License | What was read | Disposition |
+|---|---|---|---|---|
+| Lawve catalogue search for garnishment, post-judgment and small-claims skills | Lawve public catalogue via `lawvable_search_skills`, 2026-12-09 (queries "garnishment judgment collection debt defense exemptions", 15 results; "small claims magistrate court self-represented litigant", jurisdiction US, 11 results) | per listing | Search result titles and descriptions only | **No Georgia alternative found.** No result covers garnishment, judgment collection or small-claims procedure in any U.S. state; the U.S. litigation results are a Texas suite (`texas-civil-litigation`, `claim-value-capper` and others). Keep `ga-post-judgment` and `ga-magistrate`; the gap is better closed by a firm-built limit calculator (B-174) |
+| codearranger/claude-legal (upstream of today's three skills) | https://github.com/codearranger/claude-legal `HEAD` `ff9c340dc41afaee282de804db6ef0a481776b4d` (`git ls-remote`, 2026-12-09) | MIT | Revision only | **Unchanged** since the 2026-11-17 import; repairs stay local |

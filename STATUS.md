@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-12-03. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
+Last updated: 2026-12-09. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
 
 ## In place
 
@@ -57,6 +57,30 @@ Last updated: 2026-12-03. The tables below describe the current state; dated cha
 **Evaluated skills are recorded (B-003).** Five of the six packages named above are `evaluated` (`security-and-hardening` returned to `structurally-checked` on 2026-12-02 when 0.3.0 failed critical T1 and T2, B-156); they were evaluated on Cursor, model Grok 4.7, judged by an agent that did not build or adapt them. Five packages passed every critical case on their single run. `idea-assessment`'s first run failed critical T1 and T2; a later run the same day passed them, and that later run is the one the status uses. They are not installed. `ga-statute-authority-ledger` 0.1.0 is `evaluated` as of 2026-11-26 (B-093) on the same platform and model; the run does not make any row VERIFIED. `independent-technical-auditor` 1.9.18 is `evaluated` as of 2026-12-02 on Claude, judged by two separate Claude agents (a case judge and an integrity-only judge) in fresh contexts (PR #104). The next evaluation queue is B-050 (`evidence-ingest` and `evidence-ingest-legal`) and B-047.
 
 ## Change log (newest first)
+
+### 2026-12-09
+
+- Daily review (branch `research/daily-skill-review-2026-12-09`, stacked on the open 2026-12-08 branch, PR #111; [record](reviews/daily/2026-12-09.md)): `ga-post-judgment` 0.3.0 rewrites garnishment and exemptions from the statutes (no § 18-4-93; § 18-4-6 as written, with federal benefits under 42 U.S.C. § 407 and 31 C.F.R. Part 212; § 44-13-1 outside bankruptcy, § 44-13-100 in bankruptcy only; garnishee answer § 18-4-10; continuing garnishment §§ 18-4-40 to -43); `ga-magistrate` 0.3.0 states that the evidence rules apply, the § 15-10-43 answer and default rules, and the appeal clocks; `ga-law-references` 0.3.0 corrects the § 9-11-4.1, exemption, garnishment and magistrate pointers. Structurally checked, not evaluated; independent review (revise, five fixes made). No Georgia garnishment or small-claims skill in the Lawve catalogue (B-174 proposes a limit calculator). The Midpage connector reported a canceled subscription.
+
+### 2026-12-08
+
+- Daily review (branch `research/daily-skill-review-2026-12-08`, stacked on the open 2026-12-07 branch, PR #110; [record](reviews/daily/2026-12-08.md)): `ga-hearings` 0.3.0 states USCR 6.3 as written (civil motions decided without oral hearing unless the court orders one; summary-judgment argument on a separate Request for Oral Hearing filed with the motion or within 5 days after the response time), drops USCR 6.4 and USCR 5 as hearing authorities, restates the USCR 24.2 affidavit as served 5 days before the hearing (certificate of service filed), and corrects magistrate practice (rules of evidence apply, § 24-1-2 and *Parker v. State*; no appeal from a default, § 15-10-41(b)(2); 7-day dispossessory appeal, § 44-7-56); `ga-fulton` 0.3.0 removes PeachCourt "on a Tyler Odyssey backbone" (B-160 done), states the e-filing mandate as attorneys only (SB 407, 2018) and the MABCD's Rule 1004 transfer test; `ga-gwinnett` 0.3.0 removes an unsupported "$5,000" post-judgment discovery trigger (§ 15-10-50(g)), an outdated "only county" MABCD claim and Gwinnett-specific "Transfer Rules" (they are the statewide Uniform Transfer Rules). Statuses unchanged (`structurally-checked`). New: B-172 (the "evidence rules relaxed" error in three sibling skills), B-173 (two venue facts to confirm).
+
+### 2026-12-07
+
+- Daily review (branch `research/daily-skill-review-2026-12-07`, stacked on the open 2026-12-05 branch, PR #108; [record](reviews/daily/2026-12-07.md)): `ga-first-30-days` 0.3.0 states that since SB 68 (effective April 21, 2025) a § 9-11-12 motion changes the State and Superior Court answer date (15 days after notice of denial), adds the 60-day answer after a waiver of service or publication and the late-proof rule, the 30-day Magistrate Court answer (§ 15-10-43(c)) and the § 9-11-55 limits; `ga-file-packet` 0.3.0 matches its county platform table to its own 2026-11-17 note, states that the e-filing mandate binds attorneys (self-represented parties may file on paper, § 15-6-11), names the § 9-11-3(b) civil case filing form and corrects § 9-11-4.1 (certified process servers, not waiver); `ga-family-law` 0.3.0 cites divorce venue to the Constitution, states SB 454's July 1, 2024 and January 1, 2026 child-support changes and the (j)/(k) modification rules, and replaces the "up to 30 days" ex parte order and invented TPO forms with § 19-13-3 and § 19-13-53. All three stay `structurally-checked`. The firm's CPA and Title 19 snapshots predate SB 68 and SB 454 (B-170). New BACKLOG B-170, B-171.
+
+### 2026-12-06
+
+- Daily review (branch `research/daily-skill-review-2026-12-06`, stacked on the open 2026-12-05 branch; [record](reviews/daily/2026-12-06.md)): `ga-draft-order` 0.3.0 states that entry of judgment needs the civil case disposition form (§ 9-11-58(b)), limits default judgment on the pleadings to liquidated claims, adds the 50 U.S.C. § 3931 military-service affidavit and a summary-judgment order section; `ga-fact-check` 0.3.0 grades citation checks (a database miss is NOT FOUND, not fabricated), relabels its case list as existence-only, quotes Supreme Court Rule 22(2) and Court of Appeals Rule 24(d), and corrects the garnishment-repeal and copyright statements; `ga-family-court` 0.3.0 sends most termination-of-parental-rights cases to juvenile court, states the ten-day family-violence hearing rule and automatic dismissal at 30 days, and states USCR 24.2 as written. All three stay `structurally-checked`. BACKLOG B-168, B-169.
+
+### 2026-12-05
+
+- Daily review (branch `research/daily-skill-review-2026-12-05`, stacked on the open 2026-12-04 branch; [record](reviews/daily/2026-12-05.md)): `ga-draft-declaration` 0.3.0 replaces the "O.C.G.A. § 9-10-111 / § 24-1-2" unsworn-declaration authority with § 9-1-1 (Uniform Unsworn Declarations Act, 2023), which covers only declarants outside the United States; `ga-draft-motion` 0.3.0 states USCR 6.1 to 6.7 as written (Request for Oral Hearing timing, USCR 6.5 statement of material facts, USCR 6.4(B) certificate, 24-hour e-mail notice) and separates opening a default from setting aside a default judgment; `ga-draft-note` 0.3.0 removes the USCR 6.4 hearing authority from its body and adds a Request for Oral Hearing scaffold. All three stay `structurally-checked`. BACKLOG B-166, B-167.
+
+### 2026-12-04
+
+- Daily review (branch `research/daily-skill-review-2026-12-04`, [record](reviews/daily/2026-12-04.md)): `ga-deadlines` 0.3.0 adds `--holiday` for proclaimed State Holiday days (the 2026 spring holiday was Good Friday, April 3, outside the old late-April warning), stops adding mail-service days to periods that run from service of process, and restates the amended-pleading and 45-day discovery rules to the Georgia text; `ga-discovery` 0.3.0 states the 45-day rule as the statute gives it and adds non-party requests (§ 9-11-34(c)) and the § 9-11-12(j) stay. `evidence-ingest` 0.3.1 retained; its tests pass under pypdf 7.2.0, the current pin. All three stay `structurally-checked`. `docket-calendar` added to the rotation. New BACKLOG B-161 to B-165.
 
 ### 2026-12-03
 

@@ -11,10 +11,12 @@ description: >
   dispossessory answer". Covers the 30-day answer window under
   O.C.G.A. § 9-11-12(a), the § 9-11-55 default regime and the 15-day
   open-as-of-right cure window, the § 9-11-12(b) motion-to-dismiss
-  triage, § 9-11-8(c) affirmative defenses, § 9-11-13(a) compulsory
-  counterclaims, and § 9-11-15(a) amendment as of right.
+  triage and the 2025 rule that a § 9-11-12 motion changes the answer
+  date, the 60-day answer after a waiver of service or service by
+  publication, § 9-11-8(c) affirmative defenses, § 9-11-13(a)
+  compulsory counterclaims, and § 9-11-15(a) amendment.
 metadata:
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Georgia — First 30 Days After Service
@@ -32,14 +34,34 @@ Chapter 11).
 
 ## The two clocks a pro se defendant must not miss
 
-1. **The 30-day answer clock.** Under O.C.G.A. § 9-11-12(a), the
+1. **The 30-day answer clock.** Under O.C.G.A. § 9-11-12(a)(1), the
    answer is due **within 30 days after service of the summons and
-   complaint**.
+   complaint**, unless a statute provides otherwise. Check which start
+   date applies:
+   - **Waiver of service.** A defendant who timely returns a requested
+     waiver has until **60 days after the date the request was sent**
+     (90 if addressed outside the United States) (§ 9-11-4(d)(5)).
+   - **Service by publication.** The notice commands an answer
+     **within 60 days of the date of the order for service by
+     publication**; personal service outside Georgia in lieu of
+     publication gives 30 days from that service (§ 9-11-4(f)(1)(C)).
+   - **Late proof of service.** If the server does not file proof of
+     service within five business days, the time to answer does not
+     begin to run until the proof is filed (§ 9-11-4(h)). Do not rely
+     on this without checking the docket date of the return.
+   - **A § 9-11-12 motion (State and Superior Court).** Since SB 68
+     (Ga. L. 2025, p. 19, effective April 21, 2025), serving a motion
+     under § 9-11-12 changes the answer date unless the court sets a
+     different time (§ 9-11-12(a)(2); see "Motion to dismiss and the
+     answer date" below). Not confirmed for a Magistrate Court
+     statement of claim (§ 15-10-43(c)) or a dispossessory answer
+     (§ 44-7-51(b)): in those cases file the answer on time.
 2. **The 15-day open-default cure clock.** If no timely answer is
-   filed, the case goes into default; O.C.G.A. § 9-11-55(a) lets a
-   defendant **open the default as of right within 15 days** of the
-   default date on payment of costs. Miss both and the only path is
-   the much harder § 9-11-55(b) motion.
+   filed, the case goes into default automatically; O.C.G.A.
+   § 9-11-55(a) lets a defendant **open the default as of right within
+   15 days** of the day of default by filing defenses and paying costs.
+   Miss both and the only path before final judgment is the much
+   harder § 9-11-55(b) motion; after final judgment it is § 9-11-60.
 
 Compute exact dates with `ga-deadlines` / `case-calendar.py` — time
 runs under O.C.G.A. § 1-3-1(d)(3) (as incorporated by § 9-11-6(a)):
@@ -51,10 +73,13 @@ first day excluded, last day counted, roll forward off a weekend or
 | Document served | Response | Authority |
 |---|---|---|
 | Summons & civil complaint | **30 days** to answer | O.C.G.A. § 9-11-12(a) |
-| Motion to dismiss denied | answer per court's order | O.C.G.A. § 9-11-12(a) |
-| Amended complaint | respond within remaining time, or as ordered | O.C.G.A. § 9-11-15(a) |
+| Summons & complaint, waiver of service returned in time | **60 days** after the waiver request was sent | O.C.G.A. § 9-11-4(d)(5) |
+| Service by publication | **60 days** from the order for publication | O.C.G.A. § 9-11-4(f)(1)(C) |
+| § 9-11-12 motion denied or deferred to trial (State and Superior Court only; see below) | **15 days** after notice of the court's action, unless the court sets a different time | O.C.G.A. § 9-11-12(a)(2)(A) (2025) |
+| Motion for more definite statement granted (State and Superior Court only) | **15 days** after the more definite statement is served | O.C.G.A. § 9-11-12(a)(2)(B) (2025) |
+| Amended complaint | response optional; if the court orders one, **15 days** after service of the amended pleading unless the order says otherwise | O.C.G.A. § 9-11-15(a) |
 | Dispossessory (eviction) affidavit | **7 days** to answer | O.C.G.A. § 44-7-51(b) |
-| Magistrate Court statement of claim | informal answer (often oral on the return date) | O.C.G.A. §§ 15-10-40 to 15-10-53 |
+| Magistrate Court statement of claim | **30 days** after service; written, or oral to the judge or clerk, who writes it down | O.C.G.A. § 15-10-43(c) |
 
 > ⚠ **Dispossessory is the short fuse.** An eviction answer is due in
 > **7 days** under O.C.G.A. § 44-7-51(b), not 30. If the seventh day
@@ -70,8 +95,10 @@ first day excluded, last day counted, roll forward off a weekend or
   to it (equity, title to land, divorce). Same 30-day answer.
 - **Magistrate Court** ($15,000 civil cap) runs an **informal**
   procedure under O.C.G.A. §§ 15-10-40 to 15-10-53 — the CPA and
-  evidence rules are relaxed and the answer is often made orally on
-  the return date. A losing party may appeal **de novo** to State or
+  evidence rules are relaxed. The answer is still due **within 30 days
+  after service** of the statement of claim, in writing or orally to
+  the judge or clerk; a defendant who waits for a court date is in
+  default (§ 15-10-43(c)). A losing party may appeal **de novo** to State or
   Superior Court under O.C.G.A. § 15-10-41(b). See `ga-magistrate`.
 - **Dispossessory** (Magistrate Court eviction) — the 7-day answer of
   O.C.G.A. § 44-7-51(b) controls.
@@ -101,6 +128,49 @@ A defendant has three principal paths:
    pleading without answering on the merits.
 3. **Both** — certain § 9-11-12(b) defenses may be raised *in* the
    answer rather than by separate motion.
+
+### Motion to dismiss and the answer date
+
+> ⚠ **The rule changed in 2025.** Before SB 68, a Georgia motion to
+> dismiss did **not** extend the 30-day answer deadline: in *Bowen v.
+> Savoy*, 308 Ga. 204 (2020), defendants who moved to dismiss but did
+> not answer within 30 days were in default, and *Frasure v. Calhoun*,
+> 221 Ga. App. 272 (1996), held a late motion "did not keep the case
+> from being in default." Since April 21, 2025, § 9-11-12(a)(2) says:
+> "Unless the court sets a different time, serving a motion under this
+> Code section alters the time for serving an answer"; if the motion
+> is denied or deferred to trial, the answer is due 15 days after
+> notice of the court's action.
+
+- The motion must be one **under § 9-11-12** and must itself be
+  served within the 30 days; a late motion does not help.
+- **Courts.** The rule is written for answers under § 9-11-12 in
+  State and Superior Court. Magistrate Court (§ 15-10-43(c): answer
+  within 30 days "to avoid a default") and dispossessory cases
+  (§ 44-7-51(b): 7 days) have their own answer statutes, and this
+  skill has not confirmed that the 2025 change reaches them. A
+  defendant there should file the answer itself on time, even with a
+  motion pending.
+- **Older cases.** The firm's reference
+  `../elite-georgia-civil-litigation-strategist/references/current-law-changes.md`
+  records that SB 68
+  § 9(b) applies this change to pending cases, but that a default which
+  had already ripened before April 21, 2025 with only a motion on file
+  is not cured and must be opened under § 9-11-55 (Source-reported;
+  not re-read for this skill). Read the Act's § 9(b) before relying on
+  it in an older case.
+- Older cases and treatises that say "a motion to dismiss does not
+  extend the time to answer" describe the pre-2025 statute.
+- **Trade-off.** Filing an answer inside the 30 days removes any
+  argument about default, and the answer can be amended later
+  (§ 9-11-15(a)). But a motion to dismiss filed before an answer
+  stays discovery until the ruling, and "if a defendant files an
+  answer before the ruling of the court on such motion, the stay …
+  shall immediately terminate with respect to such defendant"
+  (§ 9-11-12(j)(1), 2025 text). A self-represented defendant who is
+  unsure should answer on time; one who wants the stay should serve
+  the § 9-11-12 motion within the 30 days and calendar the 15-day
+  answer after the ruling.
 
 ### O.C.G.A. § 9-11-12(b) defenses — when to move to dismiss
 
@@ -240,36 +310,54 @@ must still be **filed on time** to avoid default.
 
 This is the heart of the "first 30 days" stakes:
 
-- **Default on the merits.** If the defendant files no answer within
-  the 30 days, the case is **in default** and the plaintiff may take
-  judgment as if every well-pleaded allegation were admitted
-  (O.C.G.A. § 9-11-55(a)).
+- **Automatic default.** If no answer is filed within the time
+  required (30 days, or the longer periods above), the case is
+  **automatically in default** unless the time was extended as
+  provided by law (O.C.G.A. § 9-11-55(a)).
+- **Judgment after the 15 days.** If the case is still in default
+  after the 15 days, the plaintiff may take judgment as if every item
+  of the complaint were supported by proper evidence, **except** in an
+  ex delicto action or one for unliquidated damages, where the
+  plaintiff must prove the amount of damages and the defendant may put
+  in evidence on damages. An open account counts as liquidated. A
+  defaulting defendant who put damages in issue by a pleading may
+  demand a jury on damages (§ 9-11-55(a)).
 - **Open as of right — the 15-day cure (§ 9-11-55(a)).** The default
   **may be opened as a matter of right** by filing an answer and
   **paying costs** within **15 days** of the day of default. This is
   the single most important escape valve for a defendant who missed
   the answer date.
-- **After the 15 days — § 9-11-55(b).** Once the cure window closes,
-  the default may be opened only on motion showing one of three
+- **After the 15 days, before final judgment — § 9-11-55(b).** Once
+  the cure window closes, and **only until final judgment**, the
+  default may be opened only on motion showing one of three
   grounds — **providential cause**, **excusable neglect**, or a
   **proper case** — and only if the movant also satisfies **four
   conditions**: a meritorious defense, a showing under oath, the
   offer to plead instanter, and an announcement of readiness to proceed
-  with trial (payment of costs is also required). See *Bowen v.
-  Savoy*, 308 Ga. 204 (2020), on the standard for opening a default.
+  with trial (payment of costs is also required). *Bowen v. Savoy*,
+  308 Ga. 204 (2020), held that the "proper case" ground does not
+  require the defendant to give a reasonable excuse for the late
+  answer; the court weighs all the facts.
+- **After final judgment.** § 9-11-55(b) no longer applies; relief is
+  a motion to set aside under § 9-11-60 on its narrower grounds. See
+  `ga-post-judgment`.
 
 > ⚠ **Calendar both clocks the moment you are served.** Day 30 for the
-> answer; day 30 + 15 for the open-as-of-right deadline if the answer
-> slips. Use `ga-deadlines`.
+> answer (or the 60-day date after a waiver or publication); 15 days
+> after the day of default for the open-as-of-right deadline if the
+> answer slips. Use `ga-deadlines`, and recompute if a § 9-11-12
+> motion is filed or the return of service was filed late.
 
 ## Filing the answer or motion
 
 - **File** in the court named in the caption (State, Superior, or
   Magistrate) by the deadline, with the civil-action file number.
-- **E-file** where required — most Georgia State and Superior civil
-  filings are mandatory e-file (PeachCourt or Odyssey eFileGA,
-  depending on county). See `ga-statewide-format` and the venue skill
-  (`ga-fulton`, `ga-cobb`, `ga-gwinnett`, `ga-county-courts`).
+- **E-file or file in person** — attorneys must e-file civil papers in
+  superior court (O.C.G.A. § 15-6-11(b)(1)); a self-represented party
+  may file in person at the clerk's office (§ 15-6-11(b)(3)(B); ask
+  whether the clerk takes paper or uses a public terminal) or e-file
+  through the county's platform. See `ga-file-packet` and the venue
+  skill (`ga-fulton`, `ga-cobb`, `ga-gwinnett`, `ga-county-courts`).
 - **Pay the answer filing fee** or apply for a pauper's affidavit /
   fee waiver.
 - **Serve** every subsequent paper on all parties under O.C.G.A.
