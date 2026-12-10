@@ -2,7 +2,7 @@
 
 ## Request and scope
 
-The owner asked for an audit of each skill in WeaverSkills and chose "structure + content + fixes": audit every package, repair the clear defects on a branch, and open a draft pull request. Base: `main` at `217338d793ecc97734c26887899e4f0edbad0553` (73 packages in `catalog.json`). Branch: `claude/eloquent-shannon-awbv4y`. BACKLOG item B-176.
+The owner asked for an audit of each skill in WeaverSkills and chose "structure + content + fixes": audit every package, repair the clear defects on a branch, and open a draft pull request. Base: `main` at `217338d793ecc97734c26887899e4f0edbad0553` (73 packages in `catalog.json`). Branch: `claude/eloquent-shannon-awbv4y`. BACKLOG item B-178.
 
 This is an audit and source-repair record. It is not a behavioural evaluation: no skill's status changes, and no skill was run against its evaluation cases.
 
@@ -137,11 +137,18 @@ Versions shown with an arrow changed in this pass. Finding IDs and full text are
 | `ga-estates-trusts` | structurally-checked | high | 0.1.0 → 0.1.1 | retain | 0/0/0/1 | 0 | EST-1 (owner-decision) |
 | `ga-personal-injury` | structurally-checked | high | 0.1.0 → 0.1.1 | repair | 0/2/0/0 | 2 | — |
 | `ga-proposed-order-candor-gate` | structurally-checked | high | 0.2.0 | retain | 0/0/0/0 | 0 | — |
-| `ga-research-standards` | structurally-checked | high | 0.1.1 → 0.1.2 | repair | 0/0/1/0 | 0 | RS-1 (owner-decision) |
+| `ga-research-standards` | installed (supervised, decision 0043) | high | 0.1.1 (unchanged) | none (row held) | 0/0/1/0 | 0 | RS-1 (owner-decision) |
 | `skill-library` | structurally-checked | moderate | 0.1.0 → 0.2.0 | repair | 0/2/1/2 | 2 | SL-2 (owner-decision), SL-3 (owner-decision), SL-5 (owner-decision) |
 | `independent-technical-auditor` | evaluated | moderate | 1.9.18 | retain | 0/0/1/2 | 0 | ITA-1 (evaluated-skill), ITA-2 (evaluated-skill), ITA-3 (evaluated-skill) |
 | `georgia-obligation-register-draft` | structurally-checked | high | 0.1.0 → 0.1.1 | simplify | 0/0/0/2 | 2 | — |
 | `claim-verification-states` | structurally-checked | high | 0.1.0 → 0.1.1 | repair | 0/0/1/0 | 1 | — |
+
+## Merge with main (2026-12-10)
+
+**Verified — 2026-12-10.** After the pull request opened, `main` gained PRs #113, #115 and #116 (decisions 0038, 0043 and 0044). Merging `main` into this branch conflicted in `catalog.json` and `STATUS.md`:
+
+- `ga-research-standards` is now recorded on `main` as installed at 0.1.1 under supervised use (decision 0043), and the grant is pinned to that version. This branch had changed one file in it (a verification-status row for HB 176 supporting finding SENT-4) and bumped it to 0.1.2. That change is withdrawn: the skill stays at 0.1.1, because changing an installed package needs the owner's approval (AUTHORIZATION.md Tier 2 item 3). The sentinel half of SENT-4 (rules.md 1J citing the as-passed act) stands. The audit therefore changes 51 packages, not 52.
+- `main` used B-176 for the decision 0038 follow-up on six Georgia skills; this audit's backlog item is renumbered B-178 (OPERATING.md section 4). This audit did not do B-176's work: those six skills still need the decision 0038 wording and boundary cases.
 
 ## Checks
 
@@ -151,6 +158,7 @@ Versions shown with an arrow changed in this pass. Finding IDs and full text are
 - `python3 -B -m unittest discover -s scripts -p "test_*.py"`: 397 tests, OK (6 skipped: mcp-builder SDK, as on `main`). Includes 12 new `ga_court_docs` regression tests.
 - `python3 -B scripts/build_weaver_it_plugin.py --check`: up to date (plugin 0.2.21).
 - Package tests: weaver-it 50 OK; mcp-builder 4 OK (new); skill-discovery-assessment 30 OK; evidence-ingest 96 OK, 9 skipped (tesseract not installed); ga-criminal-deadline-sentinel 41 OK; docket-calendar 31 OK; georgia-obligation-register-draft 14 OK; evidence-ingest-legal 93 OK, 2 skipped; ga-proposed-order-candor-gate 353 OK.
+- Re-run after merging `main` (merge commit on this branch, base `708ae8e`): `validate.py` OK; scripts unit tests 397 OK (6 skipped); weaver-it 50 OK; plugin bundle up to date; ga-criminal-deadline-sentinel, docket-calendar and ga-proposed-order-candor-gate package tests OK. The other package suites were not re-run after the merge; the merge changed none of their files.
 - Not run: security-audit's node tests after the lead's last edits (its fixer reports 65 of 65 passing; its scripts were not changed); no skill was run against its evaluation cases.
 
 ## Limits
@@ -158,4 +166,4 @@ Versions shown with an arrow changed in this pass. Finding IDs and full text are
 - Transcript-level review: the skills were read, not run against their evaluation cases. No status changed.
 - Reviewers and fixers are agents of the same model family; the two P-03 reviewers did not write the changes, but they are not human review. Legal changes in particular need the owner's review before any is relied on (high risk class, AUTHORIZATION.md section 5 control (d)).
 - Justia refused automated access to some reviewers; where a statement could only be checked against search excerpts or secondary sources it is marked unconfirmed or concern-requiring-validation, not verified.
-- 26 Georgia packages still have no evaluation cases (B-078), and most moderate and high-risk packages still lack the boundary section and boundary case required before installation; none is installed.
+- 26 Georgia packages still have no evaluation cases (B-078), and most moderate and high-risk packages still lack the boundary section and boundary case required before installation. None of the 51 packages changed here is installed.

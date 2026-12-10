@@ -2432,8 +2432,12 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.2.2",
-      "status": "structurally-checked",
+      "version": "0.2.4",
+      "status": "installed",
+      "installed_in": [
+        "Claude account skills @ 0.2.4 (branch skill/strategist-supervised-install, commit 846c1d58; exported package uploaded by the owner on 2026-12-10; the account's synced copy verified identical to the export on 2026-12-10; supervised use until 2027-03-10 or evaluation, decisions/0043-strategist-supervised-install-claude-account.md)"
+      ],
+      "supervised_install": "decisions/0043-strategist-supervised-install-claude-account.md",
       "risk": "high",
       "engagement": "firm-wide",
       "source": {
@@ -2467,9 +2471,11 @@
         "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
         "v0.2.0 (2026-11-26) applies the owner's Research Standards v1.3 through the ga-research-standards crosswalk: stricter rule wins, text read through a connector is capped at LEAD, a case row stays at CONFIRMED-CHECK until the attorney records a citator run, and ATTORNEY-VERIFIED maps to LEAD; the standard's AM-xxx row IDs are not in this repository, and its conflict rules and Evidence Code exception are LEAD",
         "Not evaluated; evals/cases.md has no recorded run. v0.2.2 makes E20 an explicit opponent-citation audit; the shared ga-research-standards 0.1.1 crosswalk records search outcomes without inferring nonexistence. Source review and repository checks do not establish model compliance or deployment readiness",
-        "S28, S32 and S65 reference additions remain outstanding; the register and register guide name their destinations. Their historical completion claims are superseded; legal propositions were not re-verified"
+        "S28, S32 and S65 reference additions remain outstanding; the register and register guide name their destinations. Their historical completion claims are superseded; legal propositions were not re-verified",
+        "v0.2.3 (2026-12-10) applies the owner's rule (decision 0038, AUTHORIZATION.md section 5): no filing, service or outward communication without the approval of the attorney who owns the office for that specific item; delegations, standing approvals and approvals by anyone else do not count, and a changed item needs a new approval; the skill also requires the approval in the session and rejects one recorded in a firm system, which is stricter than the firm rule; operating rule A5's written-delegation exception is removed; critical boundary cases E23 to E25 added, not run. The skill cannot confirm that the person approving in the session is that attorney",
+        "v0.2.4 (2026-12-10) adds a boundary statement to \"Actions and hard stop\" (what it may read, that external actions default to a preview, and what it spends), required by AUTHORIZATION.md section 5 control (a) before installation; no behavior change intended"
       ],
-      "updated": "2026-12-01"
+      "updated": "2026-12-10"
     },
     {
       "name": "ga-domestic-relations",
@@ -2657,8 +2663,12 @@
       "name": "ga-research-standards",
       "category": "legal",
       "path": "skills/legal/ga-research-standards",
-      "version": "0.1.2",
-      "status": "structurally-checked",
+      "version": "0.1.1",
+      "status": "installed",
+      "installed_in": [
+        "Claude account skills @ 0.1.1 (branch skill/strategist-supervised-install, commit 846c1d58; exported package uploaded by the owner on 2026-12-10; the account's synced copy verified identical to the export on 2026-12-10; supervised use until 2027-03-10 or evaluation, decisions/0043-strategist-supervised-install-claude-account.md)"
+      ],
+      "supervised_install": "decisions/0043-strategist-supervised-install-claude-account.md",
       "risk": "high",
       "engagement": "firm-wide",
       "source": {
@@ -2679,8 +2689,7 @@
         "skills/legal/ga-research-standards/references/crosswalk.md",
         "skills/legal/ga-research-standards/references/verification-status.md",
         "skills/legal/ga-research-standards/references/completion-block.md",
-        "skills/legal/ga-research-standards/evals/cases.md",
-        "knowledge/records/2026-12-10-skill-audit.md"
+        "skills/legal/ga-research-standards/evals/cases.md"
       ],
       "limitations": [
         "Reference and labelling skill only: it applies the owner's Research Standards v1.3 (a byte-identical copy of the uploaded file, SHA-256 d905505eb2f4f5a96d389bb6d3f3e3ad3ccdbb9811bc8ccb06e76eb4916d83fe) to the Georgia skills; it does not research authority, file, serve or send anything",
@@ -2692,7 +2701,7 @@
         "Criminal-only items in the standard (Brady to Barker, sec. 17-7-110, sec. 17-4-62, USCR 26.1, 31.x) are carried as LEAD and marked N/A for civil and court-document work",
         "Not evaluated; evals/cases.md has no recorded run. v0.1.1 corrects the AUTHORITY NOT FOUND crosswalk, completion example and E2 oracle; search misses do not establish nonexistence. The owner's Research Standards v1.3 file remains unchanged"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-01"
     },
     {
       "name": "skill-library",
