@@ -447,6 +447,8 @@ Before filing or responding to a demand:
 
 If a case subject to the referenced demand results in a mistrial, the statute directs trial at the next succeeding regular term. A pending special plea of incompetency or a court-conducted competency trial under the referenced provisions is excluded from the demand calculation. O.C.G.A. § 17-7-170.
 
+For a capital charge the demand runs under O.C.G.A. § 17-7-171, which counts terms differently; see worksheets Appendix T.5 (source-reported; Lead, UNVERIFIED).
+
 A statutory speedy-trial demand expires upon trial or upon entry of a guilty or nolo contendere plea. If the case is reversed on direct appeal, a new demand must be filed during the term in which the clerk receives the remittitur or during the next succeeding regular term. O.C.G.A. § 17-7-170. *(Notebook revision 3, source-reported.)*
 
 | Event | Date | Term | Effect asserted | Supporting document | Disputed |

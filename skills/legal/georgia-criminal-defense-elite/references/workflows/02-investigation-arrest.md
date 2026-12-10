@@ -313,7 +313,7 @@ An officer making an arrest under a warrant must exercise reasonable diligence i
 
 > **Verification flags** (Appendix O; placed by this conversion): STATUTORY VERSION CHECK REQUIRED; TRIGGER CHECK REQUIRED. The § 17-4-62 period is a lead from memory: verification required before calculation. Proposed deadline only; compute under [deadlines](../deadlines.md).
 
-Section 14.1 covers arrests under a warrant only. For an arrest without a warrant, screen O.C.G.A. § 17-4-62 (Lead, UNVERIFIED, summarized from memory): the person arrested is to be taken without delay before a judicial officer for a warrant hearing, and the statute limits confinement without one to 48 hours, after which release is required. Record the arrest time and compute the 48-hour point the same way as the 72-hour control sheet. Retrieve the current text before relying on it.
+Section 14.1 covers arrests under a warrant only. For an arrest without a warrant, screen O.C.G.A. § 17-4-62 (Lead, UNVERIFIED, summarized from memory): the person arrested is to be taken without delay before a judicial officer for a warrant hearing, and the statute limits confinement without one to 48 hours, after which release is required. Record the arrest time and compute the 48-hour point the same way as the 72-hour control sheet. Retrieve the current text before relying on it. Lexis's tenth response cites Uniform Superior Court Rule 26.1 for the same 48-hour period, and for 72 hours after an arrest under a warrant, unless bond is given first (source-reported; see worksheets Appendix T.3).
 
 ## 15. Commitment Hearing and Probable-Cause Review
 

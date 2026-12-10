@@ -51,6 +51,9 @@ Statute and rule text retrieved on 2026-11-13 came from Descrybe's index. That i
 | AR-PROC-03 | charges-procedure | Constitutional speedy trial | Barker v. Wingo (U.S. 1972); Georgia applications |
 | AR-PROC-05 | charges-procedure, sentencing | Merger, included offenses, double jeopardy | O.C.G.A. §§ 16-1-6, 16-1-7 |
 | AR-PROC-06 | charges-procedure | Limitation periods and tolling | O.C.G.A. § 17-3-1 et seq. |
+| AR-PROC-07 | charges-procedure | Presentation after arrest: 48 hours without a warrant, 72 hours under one, and the effect of bond (lead from Lexis's tenth response) | Unif. Super. Ct. R. 26.1; O.C.G.A. §§ 17-4-26, 17-4-62 |
+| AR-PROC-08 | charges-procedure | Capital speedy-trial demand: filing window, term counting, readiness, exclusions (lead from Lexis's tenth response) | O.C.G.A. § 17-7-171 |
+| AR-PROC-09 | charges-procedure, evidence | Trial notices due 10 days before trial: child hearsay, insanity or mental illness, victim's specific acts of violence (lead from Lexis's tenth response) | Unif. Super. Ct. R. 31.1 |
 | AR-DUI-01 | dui | DUI subsections and per se limits | O.C.G.A. § 40-6-391 |
 | AR-DUI-03 | dui | Warrantless blood draws, exigency, breath versus blood | Missouri v. McNeely (U.S. 2013); Birchfield v. North Dakota (U.S. 2016); Williams v. State (Ga. 2015) |
 | AR-STMT-01 | statements-identification | Custodial warnings | Miranda v. Arizona (U.S. 1966) |
@@ -75,6 +78,7 @@ Statute and rule text retrieved on 2026-11-13 came from Descrybe's index. That i
 | AR-SENT-04 | sentencing, pleas | Conditional discharge | O.C.G.A. § 16-13-2 |
 | AR-POST-03 | post-trial | Ineffective assistance | Strickland v. Washington (U.S. 1984) |
 | AR-POST-05 | post-trial | Record restriction | O.C.G.A. § 35-3-37 |
+| AR-POST-07 | post-trial | Notice-of-appeal contents and service (lead from Lexis's tenth response) | O.C.G.A. § 5-6-37 |
 | AR-ETH-02 | ethics | Represented persons | Ga. R. Prof. Conduct 4.2 |
 | AR-ETH-04 | ethics | Fairness to opposing party; evidence handling | Ga. R. Prof. Conduct 3.4 |
 

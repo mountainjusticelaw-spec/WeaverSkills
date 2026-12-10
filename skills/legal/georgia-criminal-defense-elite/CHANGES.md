@@ -5,7 +5,7 @@
 ### Provenance
 
 - **Source:** the owner's account copy of `georgia-criminal-defense-elite`, dated 2026-11-13, 35 files. Copied unchanged into this folder. The SHA-256 of each file as received is listed below; the files changed afterwards are named under "Adaptations".
-- **Source of the stage workflows:** four LexisNexis Protégé responses the owner supplied in conversation on 2026-12-10: the workflow notebook (Titles 16, 17 and 40), its second revision (Title 15, juvenile delinquency, Parts X and XI, Appendix N), its third revision (deadline citations) and a deadline and currentness audit (Appendix O). Their legal content is source-reported. Lexis attaches its own Shepard's note; nothing in them was checked against primary sources in this repository.
+- **Source of the stage workflows:** four LexisNexis Protégé responses the owner supplied in conversation on 2026-12-10: the workflow notebook (Titles 16, 17 and 40), its second revision (Title 15, juvenile delinquency, Parts X and XI, Appendix N), its third revision (deadline citations) and a deadline and currentness audit (Appendix O). Six later responses the same day added Appendices O.8 and P to T; the last of them (Appendix T) revised the checklist for Georgia state proceedings. Their legal content is source-reported. Lexis attaches its own Shepard's note; nothing in them was checked against primary sources in this repository.
 
 ### Adaptations
 
@@ -15,6 +15,7 @@
 | `references/attack-matrix.md` (new) | Carried from the account skill `ga-criminal-defense-apex`, under a leads-only banner |
 | `SKILL.md` | "Boundary and non-negotiables" section; "Read when" lines for the workflows and the attack matrix |
 | `references/skill-routing.md` | Firm gates section naming the four firm skills in `catalog.json` `dependencies.skills` |
+| `references/authority-rows.md` | Four research leads from Lexis's tenth response: AR-PROC-07 to 09 and AR-POST-07, all five checks UNKNOWN |
 | `references/deadlines.md` | Rule 7, "Computation tool"; later rules renumbered 8 and 9 |
 | `references/coverage-matrix.md` | Workflows paragraph |
 | `evals/cases.md`, `CHANGES.md` (new) | Evaluation cases and this record |

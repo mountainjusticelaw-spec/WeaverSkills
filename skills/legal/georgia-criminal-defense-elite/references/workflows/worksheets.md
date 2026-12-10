@@ -478,7 +478,7 @@ At each review, compare the register against the docket, filed documents, orders
 
 | Prompt | Where in this notebook | Authority row |
 |---|---|---|
-| Arrest under a warrant or without one? Date and time of arrest, booking and presentation? | 14.1 to 14.4 | Lead (§ 17-4-26; § 17-4-62 from memory) |
+| Arrest under a warrant or without one? Date and time of arrest, booking and presentation? | 14.1 to 14.4; T.3 | Lead (§ 17-4-26; § 17-4-62 from memory; Unif. Super. Ct. R. 26.1 per the tenth response) |
 | Commitment hearing requested, held, waived or continued? | 15 | — |
 | Bond set, denied or reserved for a superior court judge? Bail-restricted offense? | 20 | AR-BOND-01 to AR-BOND-04 |
 | Indictment or accusation? Date returned or filed; any superseding, reindictment or nolle prosequi? | 17, 18 | AR-PROC-06 (limitations and tolling) |
@@ -505,7 +505,7 @@ At each review, compare the register against the docket, filed documents, orders
 | Prompt | Where in this notebook | Authority row |
 |---|---|---|
 | Scheduling order, motion deadlines, calendar calls | 24, 28 | AR-PROC-04 |
-| Statutory speedy-trial demand: term filed, next term, juries impaneled, exclusions | 24, 30 | AR-PROC-02 (term-based; never convert to days) |
+| Statutory speedy-trial demand: term filed, next term, juries impaneled, exclusions; capital or not | 24, 30; T.2, T.5 | AR-PROC-02 (term-based; never convert to days); capital: Lead (§ 17-7-171) |
 | Constitutional speedy-trial analysis | 30 | AR-PROC-03 |
 | Competency proceedings and their effect on demands | 23, 30.4 | — |
 | Negotiated plea, change of plea, plea-withdrawal window | 32, 70 | — |
@@ -566,3 +566,104 @@ At each review, compare the register against the docket, filed documents, orders
 12. **Final status.** Verified, Proposed (flagged and escalated), Met, Missed or Superseded.
 
 **Stage gate and certification.** The preparer and the second reviewer each confirm that the entry matches the register and that every flag is resolved or escalated. The certification records who checked what; it is not a filing and is not sent outside the office.
+
+## Appendix T. Georgia Forum, Court-Term and Trigger Controls
+
+*(Tenth Lexis response, "revise the checklist for Georgia state criminal proceedings"; source-reported, condensed. It confirms the Georgia rewrite of Appendix R and adds the items below. Use these with the Appendix S checklist and the Appendix Q register. They identify triggers; they compute nothing. Every date found is a Proposed deadline under [deadlines](../deadlines.md) until it is verified.)*
+
+**Not carried.** The response cites a 2026 Supreme Court of Georgia decision for the timing of a pretrial immunity motion. Like the earlier case citations, it is not reproduced here and could not be checked; T.6 keeps the point as a lead. Lexis's own Shepard's note was not repeated.
+
+### T.1 Forum control
+
+- [ ] Court type: superior, state, probate, magistrate, municipal or juvenile court, the Court of Appeals or the Supreme Court of Georgia; county; judicial circuit; assigned judge.
+- [ ] Subject-matter jurisdiction confirmed for each count; transfer, bind-over, change of venue, remand, severance or consolidation recorded.
+- [ ] A filing in one court is not assumed effective in another. After a transfer or reassignment, check whether a pending speedy-trial demand still binds, and whether the defendant asked for the transfer (source-reported; read § 17-7-170 for the offense date, AR-PROC-02).
+- [ ] Criminal-court, administrative-licence, juvenile, appellate and collateral-review deadlines are kept in separate tracks and cross-referenced in the register.
+- [ ] Local practice never overrides a statute or statewide rule; a conflict is calendared on the earliest date and escalated.
+
+### T.2 Court-term worksheet
+
+Use when a deadline is measured in terms (AR-PROC-02). Never convert a term into days.
+
+| Term | Opens | Adjourns | Regular or special | Juries impaneled and qualified | Defendant present and announced ready (if required) | Counts toward the demand | Source |
+|---|---|---|---|---|---|---|---|
+| [Term] | [Date] | [Date] | [Type] | [Yes, No, Unverified] | [Status] | [Yes, No, Disputed] | [Source] |
+
+- [ ] Terms taken from a controlling source for that county, not assumed from a calendar.
+- [ ] Regular and special terms distinguished; opening and adjournment verified separately.
+- [ ] Jury status verified, not inferred; a partial term is not counted automatically.
+- [ ] Continuances, mistrials, reversals and remittiturs checked for their effect on the count.
+- [ ] Second reviewer reproduced the worksheet.
+
+### T.3 Arrest and presentation triggers
+
+The response cites Uniform Superior Court Rule 26.1 for presentation without delay and, unless bond is given first, within 48 hours after an arrest without a warrant and 72 hours after an arrest under a warrant (source-reported; Lead, UNVERIFIED for the rule text). Section 14.1 carries the 72-hour statutory control (§ 17-4-26) and section 14.4 the warrantless-arrest lead.
+
+- [ ] Arrest classified: with a warrant, without one, warrant obtained afterwards, or disputed. Each classification gets its own presentation date in the register.
+- [ ] Exact arrest time recorded; bond posted before presentation recorded; any waiver tied to giving bond identified.
+- [ ] Commitment-hearing notice: given, when, how, and before the hearing (§ 17-4-26; release issue if not).
+- [ ] An indictment returned before the commitment hearing is checked for its effect on the hearing.
+
+### T.4 Charging and arraignment triggers
+
+- [ ] Indictment, accusation, citation or petition identified; return or filing date from the clerk's record; filing term recorded for T.2.
+- [ ] Each count's offense date, classification (capital or not; felony, misdemeanor, traffic) and limitation period recorded (AR-PROC-06).
+- [ ] Arraignment date, or the date and legal effect of a waiver of arraignment, recorded as the trigger for the 10-day motion period (§ 17-7-110, AR-PROC-04).
+- [ ] An amended, superseding, dismissed and refiled, or reindicted charge reopens arraignment, motion, discovery, demand and trial-date analysis.
+
+### T.5 Statutory speedy-trial demand: noncapital and capital
+
+| | Noncapital (§ 17-7-170) | Capital (§ 17-7-171) |
+|---|---|---|
+| When filed | Term of filing or the next regular term; later only with the court's permission (AR-PROC-02, verified identity) | Same window; permission for a later term (source-reported) |
+| Form | Separate document titled "Demand for Speedy Trial", citing the statute and the case number; filed with the clerk; served on the prosecutor and the assigned judge (AR-PROC-02) | Same form requirements (source-reported) |
+| Counting | Not tried that term or the next, with juries impaneled and qualified at both (AR-PROC-02) | More than two regular terms convene and adjourn after the filing term without trial, with qualified juries, the defendant present, and an announcement of ready and a request for trial (source-reported; Lead, UNVERIFIED) |
+| Exclusions | Competency matters; after a mistrial, trial at the next term; after reversal, a new demand (AR-PROC-02) | Competency and intellectual-disability notice periods; in a death-penalty case, counting starts only after pretrial review is complete (source-reported; Lead, UNVERIFIED) |
+
+- [ ] Whether the State seeks death confirmed in writing before the capital column is used.
+- [ ] Each term the demand runs through entered in the T.2 worksheet.
+- [ ] The constitutional speedy-trial chronology kept separately (AR-PROC-03); a demand is not inferred from a general request for trial.
+
+### T.6 Pretrial notices and immunity
+
+- [ ] Notices the response places at least 10 days before trial under Uniform Superior Court Rule 31.1, unless the court shortens or enlarges the period (source-reported; Lead, UNVERIFIED for the rule text): the State's intent to offer child-hearsay evidence; a defense of insanity, mental illness or intellectual disability; and evidence of specific acts of violence by the victim against third persons.
+- [ ] Prior-DUI evidence after a refusal: the State discloses at least 10 days before trial (§ 24-4-417, AR-DUI-04, verified identity).
+- [ ] Each notice date is recomputed whenever the trial date moves.
+- [ ] Pretrial immunity (§ 16-3-24.2, AR-VIOL-01): the response treats the motion as subject to the 10-day post-arraignment period unless extended, with a late motion in the court's discretion. Lead, UNVERIFIED. Calendar it on the arraignment trigger and seek an extension in writing if the facts need more time.
+
+### T.7 Notice of appeal
+
+- [ ] Filing period: 30 days after entry of the judgment, or of the order disposing of a timely motion for new trial (§ 5-6-38, AR-POST-02, verified identity). Entry on the docket, not oral pronouncement, is the trigger.
+- [ ] Contents the response attributes to § 5-6-37 (source-reported; Lead, UNVERIFIED): case title and number; appellant and counsel; the judgment or order appealed; the appellate court; a jurisdictional statement; any parts of the record to be omitted; whether a transcript will be sent; and, for a criminal conviction, the offense and punishment. Filed with the trial-court clerk and served on all parties.
+- [ ] Which appellate court hears the case confirmed before filing (AR-POST-06).
+- [ ] Proposed notice prepared for the attorney's review; nothing is filed or served without the owner's approval of that item (decision 0038).
+
+### T.8 Event-to-deadline cross-check
+
+| Georgia event | Check for these deadlines |
+|---|---|
+| Arrest, with or without a warrant | Presentation, probable cause, commitment hearing, counsel, bond |
+| Indictment or accusation filed | Arraignment, motions, discovery, demand window, limitations |
+| Arraignment or waiver | Pretrial motions, immunity, suppression, discovery elections, notices |
+| Speedy-trial demand filed | Each counting term, jury status, readiness, enforcement motion |
+| Trial date set or moved | Trial-based notices, subpoenas, experts, discovery, plea-offer dates |
+| DUI arrest or licence notice | Administrative hearing or interlock election (AR-ALS-01, AR-ALS-02), court dates, testing |
+| Plea, verdict or mistrial | Sentencing, plea withdrawal, retrial, jeopardy, a renewed demand |
+| Sentence or revocation order entered | Motion for new trial, notice of appeal, compliance dates, custody, probation |
+| Juvenile custody or petition | Detention review, petition filing and service, adjudication, disposition |
+| Appellate decision or remittitur | Reconsideration, further review, remand, retrial, a new demand |
+| Finality or a change in custody | State habeas period, venue and respondent (AR-POST-04) |
+
+### T.9 Flags added by this response
+
+Use with the flags in O.6, O.8, Q and R; each goes at the point of use.
+
+| Flag | Raise when |
+|---|---|
+| GEORGIA FORUM CHECK REQUIRED | The court type, county or circuit is not confirmed |
+| REGULAR-OR-SPECIAL-TERM CHECK REQUIRED | A term-based count includes a term whose type is unknown |
+| JURY-AVAILABILITY CHECK REQUIRED | A counted term's jury status is inferred, not verified |
+| ARREST-CLASSIFICATION CHECK REQUIRED | It is unclear whether the arrest was under a warrant |
+| ARRAIGNMENT OR WAIVER CHECK REQUIRED | The motion-period trigger rests on an unconfirmed arraignment or waiver |
+| CAPITAL-DEMAND CHECK REQUIRED | A demand is tracked in a case where death is or may be sought |
+| CLIENT AUTHORIZATION REQUIRED | A waiver, election or demand needs the client's documented decision |

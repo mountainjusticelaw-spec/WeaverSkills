@@ -28,7 +28,7 @@ Load this when the task is about *where a case stands* and what has to happen ne
 | Plea withdrawal, new trial, appeal, sentence correction, habeas, file closure | [09-post-judgment](09-post-judgment.md) (70–76) | [post-trial](../modules/post-trial.md) | `ga-criminal-deadline-sentinel` |
 | Juvenile delinquency (Title 15) | [10-juvenile](10-juvenile.md) (77–84) | [intake](../modules/intake.md) | [referral-boundaries](../referral-boundaries.md): issue-spotting and referral only |
 | Which section next, by event | [11-navigation](11-navigation.md) (85–86) | — | — |
-| Fill-in worksheets, the deadline audit, quick reference, related-deadline register, stage intake and per-deadline checklist | [worksheets](worksheets.md) (Appendices A–S) | — | `ga-criminal-deadline-sentinel` for Appendices A, L, N, Q and S |
+| Fill-in worksheets, the deadline audit, quick reference, related-deadline register, stage intake and per-deadline checklist | [worksheets](worksheets.md) (Appendices A–T) | — | `ga-criminal-deadline-sentinel` for Appendices A, L, N, Q and S |
 
 Names in `code` are firm skills in the WeaverSkills repository; the other ga-* names are specialist skills installed in the owner's account. Neither kind is bundled in this package. When one is not available, say so and do the step by hand under the same rules.
 
@@ -63,6 +63,7 @@ Changes from the Lexis text, each marked **[Correction]** where it appears:
 | Appendices P and S (new) | Quick reference (sixth response) and per-deadline checklist (seventh, with eighth and ninth additions), condensed | Desk tools for the Appendix O controls | Source-reported |
 | Appendix Q (new) | Consolidated related-deadline register (eighth response), with three register flags | Tracks dependent deadlines in one matter | Source-reported |
 | Appendix R (new) | Stage-specific deadline intake (ninth response), rewritten for Georgia | Lexis framed it for federal court and dropped terms of court; the prompts now point to this notebook's Georgia sections and authority rows, with federal items kept only as an overlay | Source-reported structure; Georgia mapping is judgment |
+| Appendix T (new); 14.4, 30.4, R.2, R.4 | Georgia forum, court-term and trigger controls (tenth response): presentation under Unif. Super. Ct. R. 26.1, capital demands under § 17-7-171, Rule 31.1 trial notices, notice-of-appeal contents under § 5-6-37, an event-to-deadline cross-check and seven flags; notes at the sections they touch | The tenth response revised the checklist for Georgia state proceedings; its one case citation (immunity-motion timing) is not carried | Source-reported; rule and statute texts are leads until verified (B-183) |
 
 Not carried from the Lexis session: the case citations in its first, shorter answer (for example *Smallwood*, *McNeely*, *Riley*, *Grube*, *Lamberson*, *Dickerson*). They could not be checked here because both case-law research connectors were unavailable on 2026-12-10, so they appear nowhere in this package. Re-check them before use.
 
