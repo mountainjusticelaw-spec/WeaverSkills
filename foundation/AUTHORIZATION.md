@@ -4,13 +4,13 @@
 |---|---|
 | Document ID | WS-POL-001 |
 | Document type | Policy |
-| Version | 2.1.0 |
+| Version | 2.2.0 |
 | Classification | Internal |
 | Policy owner | Owner |
 | Approver | Owner |
 | Review cycle | Annual, and on any change to an authority, tier or class |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | Owner decision: adopted as written by the owner ([decision 0015](../decisions/0015-baseline-and-risk-classes.md), "Adoption"); earlier items per [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md). Version 2.0.1 adds only this table and section numbers ([decision 0030](../decisions/0030-governance-document-hierarchy.md)). Version 2.1.0 adds the section 5 rule on filings and outward communications, an owner decision with implemented-convention wording marked in the text ([decision 0038](../decisions/0038-owner-approval-for-filings-and-outward-communications.md)) |
+| Adoption status | Owner decision: adopted as written by the owner ([decision 0015](../decisions/0015-baseline-and-risk-classes.md), "Adoption"); earlier items per [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md). Version 2.0.1 adds only this table and section numbers ([decision 0030](../decisions/0030-governance-document-hierarchy.md)). Version 2.1.0 adds the section 5 rule on filings and outward communications, an owner decision with implemented-convention wording marked in the text ([decision 0038](../decisions/0038-owner-approval-for-filings-and-outward-communications.md)). Version 2.2.0 removes approval for messages on GitHub, an owner decision ([decision 0044](../decisions/0044-github-messages-need-no-owner-approval.md)) |
 | Controls | AUT-01 to AUT-05, INF-01 to INF-03, RSK-01 to RSK-05 in [CONTROLS.md](CONTROLS.md) |
 
 One baseline applies to every agent and skill. Extra controls attach only to the skills whose function needs them, by risk class (below), not to the whole firm. An engagement may add controls for its own work in `engagements/<name>/README.md`; it may not loosen Tier 2 without a recorded decision.
@@ -39,7 +39,7 @@ Approval must name the action (or a clearly bounded class of actions) and is not
 4. Deleting, moving, or overwriting files or records outside a working branch, other than the temporary files allowed in Tier 1.
 5. Changing access: sharing settings, permissions, collaborators, connector scopes, API keys, or credentials.
 6. Spending money or creating resources that bill: paid services, cloud resources, domains, subscriptions.
-7. Any communication that leaves the firm: email, messages, issues or comments on third-party repositories, public posts.
+7. Any communication that leaves the firm: email, messages, public posts. Messages on GitHub (issues, comments, pull requests and reviews, including on third-party repositories) need no owner approval ([decision 0044](../decisions/0044-github-messages-need-no-owner-approval.md)); the information classes and item 9 still govern what they may contain, and a message that is law-office business stays under section 5.
 8. Deploying to production or writing to production data stores.
 9. Giving an agent or skill access to client-privileged material. Approval is given per matter (or engagement) and per skill, and covers routine work on that matter until the owner withdraws it. Sending that material outside the systems approved for it still needs approval under item 7.
 
@@ -72,7 +72,7 @@ Every skill's catalog entry records a risk class (`risk` in `catalog.json`), set
 
 - When a skill fits more than one class, use the higher one. When unsure, use the higher one and say why in the catalog entry.
 - Changing what a skill can do means re-checking its class.
-- **Filings and outward communications (owner decision, [decision 0038](../decisions/0038-owner-approval-for-filings-and-outward-communications.md)).** No agent or skill SHALL file, serve or send a filing or communication addressed to anyone outside the owner's office (a client, an opposing party or counsel, a court, an agency or any other third party) without the owner's own approval of that specific item. Only the owner can give this approval. A staff instruction, a staff-relayed or written delegation, a standing approval, an approval given for another item, and silence do not satisfy this requirement. Research queries and data lookups sent to outside services are not communications under this rule. An exception requires the owner's approval and a decision record under [RULES.md](RULES.md) section 10. *Implemented convention (decision 0038 item 6; the owner may correct):* an approval covers the item as approved, so a changed item needs a new approval; Tier 2 items 7 and 9 and the information classes still govern research queries and data sent to outside services; where Tier 2 item 7 also applies, this rule governs because it is stricter; the agent or skill MAY prepare the item and present it to the owner for approval.
+- **Filings and outward communications (owner decision, [decision 0038](../decisions/0038-owner-approval-for-filings-and-outward-communications.md)).** No agent or skill SHALL file, serve or send a filing or communication addressed to anyone outside the owner's office (a client, an opposing party or counsel, a court, an agency or any other third party) without the owner's own approval of that specific item. Only the owner can give this approval. A staff instruction, a staff-relayed or written delegation, a standing approval, an approval given for another item, and silence do not satisfy this requirement. Research queries and data lookups sent to outside services are not communications under this rule, and neither are messages on GitHub that are not law-office business ([decision 0044](../decisions/0044-github-messages-need-no-owner-approval.md)). An exception requires the owner's approval and a decision record under [RULES.md](RULES.md) section 10. *Implemented convention (decision 0038 item 6; the owner may correct):* an approval covers the item as approved, so a changed item needs a new approval; Tier 2 items 7 and 9 and the information classes still govern research queries and data sent to outside services; where Tier 2 item 7 also applies, this rule governs because it is stricter; the agent or skill MAY prepare the item and present it to the owner for approval.
 - `scripts/validate.py` checks that every entry has a class and that controls (a), (b) and (c) are present before a skill is recorded as installed. The owner checks (d) to (f) when approving the installation.
 
 ## 6. Basis
