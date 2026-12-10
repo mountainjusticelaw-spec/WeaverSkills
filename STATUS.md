@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-12-09. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
+Last updated: 2026-12-10. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
 
 ## In place
 
@@ -60,6 +60,7 @@ Last updated: 2026-12-09. The tables below describe the current state; dated cha
 
 ### 2026-12-10
 
+- Daily review (branch `research/daily-skill-review-2026-12-10`; [record](reviews/daily/2026-12-10.md)): `evidence-ingest-legal` 0.5.0 and `ga-proposed-order-candor-gate` 0.3.0 gain the Boundary sections AUTHORIZATION.md section 5 control (a) requires (evidence-ingest-legal also gains boundary case E16 and fixes `transcript.py` reporting 0.4.0); `elite-georgia-civil-litigation-strategist` 0.2.4 retained without edits (installed today). Found: HB 999 (2026) raises the magistrate civil cap to $25,000 for actions filed on or after 2027-01-01 (Verified against the passed bill text on legis.ga.gov); eleven Georgia skills still say $15,000 (B-184, before 2027-01-01). New B-184 to B-187; CourtListener Citation Lookup API added to `sources/tools.md` as a candidate Exists pre-screen.
 - Decision 0044 (branch `foundation/github-messages-no-approval`): the owner ruled that messages on GitHub, including on third-party repositories, need no owner approval. AUTHORIZATION.md 3.0.0 changes Tier 2 item 7 and the section 5 rule accordingly, and CONTROLS.md 2.0.0 narrows RSK-05 to match; the information classes and item 9 still apply, and law-office business stays under section 5. This answers decision 0038's open question.
 - Decision 0043 (branch `skill/strategist-supervised-install`): the owner approved, CONDITIONAL, supervised use of `elite-georgia-civil-litigation-strategist` 0.2.4 and `ga-research-standards` 0.1.1 in the owner's Claude account until 2027-03-10 or evaluation (P-06). 0.2.4 adds the boundary statement control (a) requires. Neither skill is evaluated. The owner uploaded both packages on 2026-12-10; the account's synced copies were then verified identical to the repository export; catalog records both as `installed` under supervised use (B-177 done).
 - Owner rule, decision 0038 (branch `fix/owner-approval-outward-actions`), adopted by the owner on 2026-12-10: no agent or skill files, serves or sends anything to anyone outside the owner's office without the owner's own approval of that specific item. Only the owner approves; delegations, standing approvals and approvals of another item do not count; research queries are not communications; exceptions only under RULES.md section 10. Home AUTHORIZATION.md 2.1.0 section 5; control RSK-05 (CONTROLS.md 1.1.0). Civil Strategist 0.2.3 drops its written-delegation exception and adds critical boundary cases E23 to E25 (not run). An independent P-03 review returned REVISE; a scoped re-review of the revisions found no blocking issue and its small edits are made. Six other Georgia skills still say only "on instruction of the attorney" (B-176).

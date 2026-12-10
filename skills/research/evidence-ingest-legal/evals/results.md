@@ -72,3 +72,7 @@ Real-document trial: run locally on a client transcript set that is not in this 
 Fixes for the Codex review of PR #25 (merged at `381829d` before the fixes landed). New tests in `tests/test_transcript.py`: a line range on a page with no line grid is cited by PDF page; a cross-page passage must run from the last line of one page to the first line of the next; the quotation must match whole words; review image hashes must be SHA-256; line endpoints must be positive whole numbers (booleans rejected); a review needs an `id`; replacing a `printed_page` correction makes a review stale; a margin reading above `max_line` is never cited. Whole package: 93 tests OK (43 earlier + 50 transcript).
 
 Mutation check: reverting each of the eight fixes by hand made its new test fail (8 of 8). Builder judge; not an evaluation (B-050 remains open). E15 has not been run as an evaluation case.
+
+## 0.5.0 boundary and version label — 2026-12-10 (builder-run)
+
+Daily skill review (`reviews/daily/2026-12-10.md`). `SKILL.md` gains a Boundary section; `evals/cases.md` gains critical case E16 (boundary), unrun; `transcript.py` reports 0.5.0 (0.4.1 changed the file but left it reporting 0.4.0, so `lines.json` and `verify.json` named the wrong tool version). No gate or transcript rule changed. Whole package: 93 tests OK (Python 3.13.18, pypdf 6.17.0, tesseract and pdftoppm on PATH). Builder judge; not an evaluation (B-050 remains open).

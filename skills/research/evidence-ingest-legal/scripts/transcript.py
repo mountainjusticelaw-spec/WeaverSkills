@@ -30,7 +30,7 @@ import tempfile
 import unicodedata
 from pathlib import Path
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 SCHEMA_LINES = "evidence-ingest-legal/transcript-lines@1"
 SCHEMA_PASSAGES = "evidence-ingest-legal/transcript-passages@1"
 SCHEMA_CORRECTIONS = "evidence-ingest-legal/transcript-corrections@1"
