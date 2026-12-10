@@ -30,7 +30,7 @@ Same-incident clients: representing more than one injured person from one crash 
 | Hospital and provider liens | | | | |
 | Letters of protection | | | | |
 
-Letters of protection and provider financing are discoverable after SB 68 (§ 51-12-1.1); record them accurately.
+Letters of protection and provider financing are discoverable under § 51-12-1.1 (SB 68) for causes arising on or after April 21, 2025; record them accurately either way, and record the accrual date.
 
 ## Step 4 — Intake record
 

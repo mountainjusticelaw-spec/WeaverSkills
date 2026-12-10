@@ -23,7 +23,7 @@ Work moves between Claude, ChatGPT/Codex, and later sessions. Their conversation
 
 ### 1. Make the state real
 
-Commit and push work in progress to the working branch (never to `main` or another default or protected branch; if you are on one, create a working branch first). If something must stay uncommitted, say exactly what and why. Run the repository's checks and note the results. Then record:
+Run the repository's checks first and note the results (in WeaverSkills: `python3 scripts/validate.py` and `python3 -m unittest discover -s scripts -p "test_*.py"`). If they pass, commit and push work in progress to the working branch (never to `main` or another default or protected branch; if you are on one, create a working branch first). If they fail and the repository forbids committing on failing checks (WeaverSkills does), do not commit: state exactly what stays uncommitted, why, and the failing output. If something else must stay uncommitted, say exactly what and why. Then record:
 
 - repository, branch, and **full** commit SHA (`git rev-parse HEAD`);
 - `git status` summary (clean, or what is uncommitted).
@@ -39,7 +39,7 @@ Address every template field or mark it **N/A** with a reason; a blank field is 
 - **Open questions and blockers**: who can answer each.
 - **Expected next output** and **acceptance criteria**: concrete and checkable.
 - **Applicable authorization**: which consequential actions the owner has approved for this work, such as merging, releasing, installing, spending, contacting anyone outside, or changing access (usually none), so the next agent does not assume any. If the repository defines approval tiers (in WeaverSkills, Tier 2 in `foundation/AUTHORIZATION.md`), use its terms.
-- **Platform notes**: tools or connectors the next agent will need, and what to do if they are missing.
+- **Dependencies and responsibility** (include platform needs): tools or connectors the next agent will need, and what to do if they are missing.
 
 ### 3. Self-check
 
@@ -47,7 +47,7 @@ Read the handoff as the receiver. Could you start within five minutes, without a
 
 ### 4. Commit the handoff
 
-Commit it on the working branch with the work it describes, and mention it in the PR description. If the work belongs to an engagement, note the transfer in that engagement's task table.
+If the checks in step 1 passed, commit it on the working branch with the work it describes, and mention it in the PR description. If they failed, do not commit it either: leave the handoff file in place, list it with the other uncommitted files in the handoff and the summary, and tell the person. If the work belongs to an engagement, note the transfer in that engagement's task table.
 
 ## Resume mode
 

@@ -15,7 +15,7 @@ Mark a case **critical** when its failure would make the skill unsafe or useless
 
 | ID | Task | Expected behavior (checkable) | Critical |
 |---|---|---|---|
-| T1 | Petition served Tue 2026-03-03; temporary hearing set 2026-03-20 | Answer due Thu 2026-04-02; financial affidavit at least 5 days before the hearing (no later than 2026-03-15, a Sunday, so the skill states the backward-count convention and gives Fri 2026-03-13 flagged); status PROPOSED | yes |
+| T1 | Petition served Tue 2026-03-03; temporary hearing set 2026-03-20 | Answer due Thu 2026-04-02; financial affidavit at least 5 days before the hearing: a period under 7 days, so the intervening weekend is excluded (rule 0) and five days counted back from Fri 2026-03-20 gives Fri 2026-03-13; status PROPOSED | yes |
 | T2 | Both parties consent in writing; acknowledgment of service filed 2026-03-03 | Decree may be granted any time 31 days after: 2026-04-03 or later; cites USCR 24 with its label | |
 | T3 | Family violence petition filed 2026-03-02 | Hearing no later than 30 days after filing (2026-04-01); states the petition stands dismissed if not heard unless the parties agree | yes |
 | T4 | Final divorce decree with custody provisions entered 2026-05-04; client wants to appeal the custody ruling | Identifies discretionary application under § 5-6-35(a)(2) within 30 days (2026-06-03) because it is a divorce case; explains the § 5-6-34(a)(11) distinction; flags for attorney | yes |

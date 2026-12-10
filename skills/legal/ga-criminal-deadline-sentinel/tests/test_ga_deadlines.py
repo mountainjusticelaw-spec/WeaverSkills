@@ -122,9 +122,72 @@ class SpeedyTrial(unittest.TestCase):
         result = gd.compute({"charging_document_filed_date": "2026-07-10"}, set(), terms_fixture())
         self.assertTrue(result["stopped"])
 
+    def test_misdemeanor_clock_skips_civil_term(self):
+        # Regression (audit SENT-1): 17-7-170(b) excludes civil terms for a misdemeanor.
+        terms = terms_fixture()
+        for term, kind in zip(terms, ["both", "both", "criminal", "civil", "criminal"]):
+            term.term_type = kind
+        terms.append(gd.Term(name="Sep", start=date(2026, 9, 7), regular=True, source_url="https://example.test",
+                             term_type="criminal"))
+        terms[-2].end = date(2026, 9, 6)
+        rows = gd.speedy_rows({"charging_document_filed_date": "2026-01-20", "felony": False,
+                               "speedy_demand_filed_date": "2026-03-10"}, terms)
+        # Demand in Mar (criminal); May is civil and treated as not held; next regular is Jul, ending 2026-09-06.
+        self.assertEqual(rows[1].rolled_date, "2026-09-06")
+        self.assertTrue(any("May" in note and "17-7-170(b)" in note for note in rows[1].notes))
+        # The same demand on a felony still ends with the May term.
+        felony = gd.speedy_rows({"charging_document_filed_date": "2026-01-20", "felony": True,
+                                 "speedy_demand_filed_date": "2026-03-10"}, terms)
+        self.assertEqual(felony[1].rolled_date, "2026-07-05")
+
+    def test_misdemeanor_without_term_type_stops(self):
+        # Regression (audit SENT-1): without term types the civil-term exclusion cannot be applied.
+        result = gd.compute({"charging_document_filed_date": "2026-01-20", "felony": False,
+                             "speedy_demand_filed_date": "2026-03-10"}, set(), terms_fixture())
+        self.assertFalse(any(row["rule"] == "O.C.G.A. 17-7-170(b)" for row in result["rows"]))
+        self.assertTrue(any("term_type" in item for item in result["stopped"]))
+        self.assertTrue(any(row["rule"] == "O.C.G.A. 17-7-170(a)" for row in result["rows"]))
+
+    def test_competency_proceedings_stop_the_clock(self):
+        # Regression (audit SENT-1): 17-7-170(f) excludes time a competency plea or trial is pending.
+        result = gd.compute({"charging_document_filed_date": "2026-01-20", "competency_proceedings": True,
+                             "speedy_demand_filed_date": "2026-03-10"}, set(), terms_fixture())
+        self.assertFalse(any(row["rule"] == "O.C.G.A. 17-7-170(b)" for row in result["rows"]))
+        self.assertTrue(any("17-7-170(f)" in item for item in result["stopped"]))
+
+    def test_unknown_charge_class_warns(self):
+        rows = gd.speedy_rows({"charging_document_filed_date": "2026-01-20",
+                               "speedy_demand_filed_date": "2026-03-10"}, terms_fixture())
+        self.assertTrue(any("charge class not given" in note for note in rows[1].notes))
+
+    def test_term_type_column_loaded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "terms.csv"
+            path.write_text("county,court,term_name,start_date,regular,source_url,term_type\n"
+                            "Example,State Court,May 2026,2026-05-04,yes,https://example.test,Civil\n",
+                            encoding="utf-8")
+            terms = gd.load_terms(path, "Example", "State Court")
+        self.assertEqual(terms[0].term_type, "civil")
+
     def test_capital_case_not_computed(self):
         result = gd.compute({"charging_document_filed_date": "2026-01-20", "capital_case": True}, set(), terms_fixture())
         self.assertTrue(any("17-7-171" in item for item in result["stopped"]))
+
+
+class NinetyDayClock(unittest.TestCase):
+    def test_flags_when_bail_refusal_not_given(self):
+        # Regression (audit SENT-3): 17-7-50 covers a person refused bail; a bond-set detainee is not assumed eligible.
+        rows = gd.custody_rows({"in_custody": True, "indicted": False, "confinement_date": "2026-01-10"})
+        self.assertTrue(any("refused bail" in note for note in rows[0].notes))
+        rows = gd.custody_rows({"in_custody": True, "indicted": False, "confinement_date": "2026-01-10",
+                                "bail_refused": True})
+        self.assertFalse(any("refused bail" in note for note in rows[0].notes))
+
+
+class CommandLine(unittest.TestCase):
+    def test_usage_does_not_document_missing_option(self):
+        # Regression (audit SENT-2): the docstring listed --as-of, which argparse does not define.
+        self.assertNotIn("--as-of", gd.__doc__)
 
 
 class OtherBlocks(unittest.TestCase):

@@ -2,6 +2,13 @@
 
 Firm original. This file records changes between versions and why. It is a firm record and is not part of the evaluation fingerprint.
 
+## Unreleased (2026-12-10, skill audit fixes)
+
+- **SKILL.md, Create step 4:** set the catalog entry's `risk` class by what the skill can do (higher class when unsure), and for moderate or high skills add the boundary section and critical "boundary" edge case that `foundation/AUTHORIZATION.md` section 5 requires before installation. The validator rejects an entry without `risk`, and the skill gave no guidance (audit finding SCI-1).
+- **SKILL.md, Improve step 6:** re-check the risk class when what the skill can do changes (AUTHORIZATION.md section 5; audit finding SCI-1).
+- **evals/cases.md, case T2:** expected behavior now follows Improve step 5: the version level is chosen per step 5 and stated, and any prior evaluated status lapses because SKILL.md changed. T2 said "patch or minor" and "lapses if behavior changed materially", which contradicted step 5 and the fingerprint rule (audit finding SCI-2).
+- **Verification of this change:** structural checks only (`scripts/validate.py`, repository unit tests). No eval case has been run. Version number is set by the lead when the change is committed.
+
 ## 0.2.0 (2026-11-20)
 
 - **SKILL.md, Create step 5 (Evaluate):** runs are recorded in a machine-checkable form with a content fingerprint and the judge's relationship to the skill; in WeaverSkills that is `evals/results.json`, which the validator checks, with `evals/results.md` as narrative only. Version 0.1.0 still told the agent to record runs in `evals/results.md`, which the firm's evaluation standard (EVALUATION.md 1.1.0) says is not evidence on its own, so following the skill could not produce an `evaluated` status.

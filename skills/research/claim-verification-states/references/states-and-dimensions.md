@@ -35,6 +35,8 @@ Every card still lists A–E. Example: a factual claim with no quotation marks B
 
 Record for each: result, method (opened official PDF; secondary site; citator upload; human read; or N/A reason), actor, timestamp, evidence pointer, scope notes.
 
+For legal authority, a PASS on A–C needs the primary text opened in the session; secondary, mirror or connector text is at most NEEDS REVIEW. For Georgia matters also apply `ga-research-standards`; where the two differ, the stricter rule governs.
+
 ## Relationship to ordinary research labels
 
 Ordinary labels (Verified, Source-reported, Assumption, Estimate, Judgment, Open question) remain useful for low-stakes synthesis. When the use is high-consequence (filing, operative deadline, advice relying on a quote), upgrade to this card rather than a single “Verified” word.

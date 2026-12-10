@@ -96,6 +96,7 @@ Use PostgreSQL with Prisma ORM.
 PROPOSED → ACCEPTED → (SUPERSEDED or DEPRECATED)
 ```
 
+- **An ADR you draft stays Proposed.** Only the person who owns the decision changes it to Accepted; record who accepted it and when. Never mark your own draft Accepted.
 - **Don't delete old ADRs.** They capture historical context.
 - When a decision changes, write a new ADR that references and supersedes the old one.
 

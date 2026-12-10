@@ -124,12 +124,16 @@
     "plugins/ga-court-docs/skills/ga-law-references/references/ucc-model"
   ],
   "local": {
-    "recorded": "2026-12-09",
+    "recorded": "2026-12-10",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "a2b1b92b415d7f90986349365817635ecd35923f646e05ea0d089972c7c857f0"
+        "sha256": "df80eb57bbf516f70e4eb762d5030c3e917b6675c947ca524854e176f68556f6"
+      },
+      "references/court-rules/uniform-magistrate-court-rules.md": {
+        "status": "modified",
+        "sha256": "e3c69190b0ffec85124e53a5fe3983fe5b09a3cc8282a57bc60d3b622d461cb8"
       }
     }
   }

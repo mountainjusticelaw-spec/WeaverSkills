@@ -7,7 +7,7 @@ date is final. Standard library only.
 
 Usage:
     python3 ga_deadlines.py --facts facts.json --holidays holidays.csv \
-        [--terms terms.csv] [--format md|json] [--as-of YYYY-MM-DD]
+        [--terms terms.csv] [--format md|json]
 
 facts.json keys (all optional; a missing key skips the deadlines that need it):
     court, county                      text; used to pick terms from terms.csv
@@ -16,11 +16,16 @@ facts.json keys (all optional; a missing key skips the deadlines that need it):
     charging_document_filed_date       YYYY-MM-DD (accusation or indictment)
     speedy_demand_filed_date           YYYY-MM-DD
     capital_case                       true/false (speedy trial then not computed)
+    competency_proceedings             true/false: a special plea of incompetency (17-7-130) or a
+                                       competency trial (17-7-129) has been filed or held; the
+                                       speedy trial clock is then not computed (17-7-170(f))
     arraignment_date                   YYYY-MM-DD (or arraignment_waived_date)
     grounds_learned_date, hearing_or_trial_date   YYYY-MM-DD (recusal)
-    felony                             true/false
+    felony                             true/false (false = misdemeanor: civil terms are excluded
+                                       from the speedy trial clock, 17-7-170(b))
     discovery_opt_in_date, trial_date, state_compliance_date   YYYY-MM-DD
     in_custody, indicted               true/false
+    bail_refused                       true/false (17-7-50 row is flagged unless true)
     confinement_date                   YYYY-MM-DD
     judgment_entered_date, mnt_filed_date, mnt_ruling_date     YYYY-MM-DD
     revocation_order_date, discretionary_grant_date            YYYY-MM-DD
@@ -31,7 +36,8 @@ facts.json keys (all optional; a missing key skips the deadlines that need it):
 
 holidays.csv columns: date,name,source   (firm-maintained; O.C.G.A. 1-4-1 list
     plus court closure orders). Weekend rolls work without it; holiday rolls do not.
-terms.csv columns: county,court,term_name,start_date,regular,source_url
+terms.csv columns: county,court,term_name,start_date,regular,source_url[,term_type]
+    term_type (optional): civil, criminal or both; needed for a misdemeanor speedy trial clock.
     (firm-maintained from each court's published term calendar; one row per term).
 """
 from __future__ import annotations
@@ -94,6 +100,7 @@ class Term:
     regular: bool
     source_url: str
     end: date | None = None  # day before the next listed term starts
+    term_type: str = ""  # civil, criminal, both, or "" when the table does not say
 
 
 def load_terms(path: Path | None, county: str | None, court: str | None) -> list[Term]:
@@ -110,6 +117,7 @@ def load_terms(path: Path | None, county: str | None, court: str | None) -> list
                 start=parse_date(row["start_date"], f"{path}:{line_no}"),
                 regular=row.get("regular", "yes").strip().lower() in ("yes", "y", "true", "1"),
                 source_url=row.get("source_url", "").strip(),
+                term_type=(row.get("term_type") or "").strip().lower(),
             ))
     terms.sort(key=lambda term: term.start)
     for current, following in zip(terms, terms[1:]):
@@ -230,8 +238,10 @@ def _term_containing(day: date, terms: list[Term]) -> Term:
     raise DeadlineError(f"No term in the term calendar contains {day.isoformat()}; add the court's terms")
 
 
-def _next_regular(after: Term, terms: list[Term]) -> Term:
+def _next_regular(after: Term, terms: list[Term], *, skip_civil: bool = False) -> Term:
     for term in terms:
+        if skip_civil and term.term_type == "civil":
+            continue  # O.C.G.A. 17-7-170(b): for a misdemeanor, as if the civil term was not held
         if term.start > after.start and term.regular:
             if term.end is None:
                 raise DeadlineError(f"Term '{term.name}' has no end: add the term that follows it")
@@ -271,7 +281,9 @@ def speedy_rows(facts: dict, terms: list[Term], stopped: list[str] | None = None
                     f"end of next regular term ({nxt.name})", nxt.end.isoformat(), nxt.end.isoformat(),
                     "none (term boundary from term calendar)",
                     notes=[f"Terms from: {filing_term.source_url or 'source missing'}; "
-                           f"{nxt.source_url or 'source missing'}"])]
+                           f"{nxt.source_url or 'source missing'}"]
+                    + (["ATTORNEY CHECK: misdemeanor; whether a civil term counts toward this filing window "
+                        "(17-7-170(b)) is not computed."] if facts.get("felony") is False else []))]
 
     def demand_clock() -> list[Row]:
         demand = facts.get("speedy_demand_filed_date")
@@ -280,14 +292,36 @@ def speedy_rows(facts: dict, terms: list[Term], stopped: list[str] | None = None
         demand_d = parse_date(demand, "speedy_demand_filed_date")
         if demand_d < filed_d:
             raise DeadlineError("Demand predates the charging document: a nullity (Shire v. State); attorney review")
+        if facts.get("competency_proceedings"):
+            raise DeadlineError("Competency plea or trial: O.C.G.A. 17-7-170(f) excludes the time it is pending "
+                                "from the speedy trial computation; clock not computed, attorney computes")
+        notes = ["VERIFY from clerk records: juries impaneled and qualified in BOTH terms.",
+                 "Binds only the court where filed; capital cases excluded."]
+        misdemeanor = facts.get("felony") is False
         demand_term = _term_containing(demand_d, terms)
-        second = _next_regular(demand_term, terms)
+        if misdemeanor:
+            second = _next_regular(demand_term, terms, skip_civil=True)
+            used = [t for t in terms if demand_term.start <= t.start <= second.start]
+            if any(t.term_type not in ("civil", "criminal", "both") for t in used):
+                raise DeadlineError("Misdemeanor demand: O.C.G.A. 17-7-170(b) excludes civil terms where civil and "
+                                    "criminal terms are designated; add term_type (civil, criminal or both) to "
+                                    "every term in the term calendar for this court; clock not computed")
+            if demand_term.term_type == "civil":
+                raise DeadlineError("Misdemeanor demand filed during a civil term, which 17-7-170(b) treats as "
+                                    "not held; clock not computed, attorney decides the demand term")
+            skipped = [t.name for t in used if t.term_type == "civil"]
+            notes.append("Misdemeanor: civil terms excluded under 17-7-170(b)"
+                         + (f" (skipped: {', '.join(skipped)})" if skipped else " (none in range)") + ".")
+        else:
+            second = _next_regular(demand_term, terms)
+            if "felony" not in facts:
+                notes.append("ATTORNEY CHECK: charge class not given; for a misdemeanor, civil terms are "
+                             "excluded (17-7-170(b)) and this date may be early.")
+        notes.append("ATTORNEY CHECK: time a competency plea or trial is pending is excluded (17-7-170(f)).")
         return [Row("Speedy trial clock expires (end of second term)", "O.C.G.A. 17-7-170(b)",
                     f"demand filed {demand_d.isoformat()} in {demand_term.name}",
                     f"demand term + next regular term ({second.name})", second.end.isoformat(),
-                    second.end.isoformat(), "none (term boundary from term calendar)",
-                    notes=["VERIFY from clerk records: juries impaneled and qualified in BOTH terms.",
-                           "Binds only the court where filed; capital cases excluded."])]
+                    second.end.isoformat(), "none (term boundary from term calendar)", notes=notes)]
 
     return _run([window, demand_clock], stopped)
 
@@ -371,7 +405,10 @@ def custody_rows(facts: dict) -> list[Row]:
     day = confined + timedelta(days=90)
     return [Row("Bond application available if not indicted by", "O.C.G.A. 17-7-50", f"confinement {confined.isoformat()}",
                 "+90 days", day.isoformat(), day.isoformat(), "not rolled (entitlement date, not a filing deadline)",
-                notes=["Death-penalty case: one extension of up to 90 days is possible."])]
+                notes=["Death-penalty case: one extension of up to 90 days is possible."]
+                + ([] if facts.get("bail_refused") else
+                   ["ATTORNEY CHECK: 17-7-50 covers a person arrested and refused bail; confirm bail was refused "
+                    "(bail_refused not given)."]))]
 
 
 def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | None = None) -> list[Row]:

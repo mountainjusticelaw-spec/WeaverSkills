@@ -9,6 +9,7 @@ One entry per change from the upstream revision named in INSPECTION.md. Apache-2
 |---|---|---|---|---|---|
 | 1 | `SKILL.md` | Added `<!-- Modified by WeaverSkills on 2026-11-26; see CHANGES.md. -->` after the frontmatter. | Apache-2.0 §4(b) notice for a modified file. | 2026-11-26 | Claude (claude-opus-5-5), daily review |
 | 2 | `SKILL.md` (Ground your designs) | "information in your memory about the client's preferences ... use that as a hint" now limits the hint to this client's own work and says preferences remembered from another client or project do not carry over. | FOUNDATION.md keeps engagements separate. The limitation was recorded only in `catalog.json` (inspection of 2026-10-31), so a copy of the package taken without the catalog, for example by a law-office project browsing published skills, would not carry it. Same reasoning as the 2026-11-25 repair of `security-audit`. | 2026-11-26 | Claude (claude-opus-5-5), daily review |
+| 3 | `SKILL.md` (CSS specificity sentence; notice) | The selector examples now name an element-based selector (`section a`) and a class selector (`.cta`); notice date added. | Audit finding FD-1: `.section` and `.cta` are both class selectors. | 2026-12-10 | Claude (audit fixer) |
 
 ## Upstream changes since adaptation
 

@@ -1,6 +1,6 @@
 ---
 name: observability-and-instrumentation
-description: Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, or alerting. Use when shipping any feature that runs in production and you need evidence it works. Use when production issues are reported but you can't tell what happened from the available data.
+description: Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, or alerting. Use when shipping any feature that runs in production and you need evidence it works. Use after a production issue could not be explained from the available data, to add the missing telemetry.
 ---
 
 # Observability and Instrumentation
@@ -191,8 +191,9 @@ Rule 2 above requires every alert to link to a runbook. A runbook's job is to an
 ```markdown
 # Runbook: High Error Rate on /api/tasks
 **Means:** DB connection pool likely exhausted, or a bad deploy.
-**First check:** `SELECT count(*) FROM pg_stat_activity WHERE backend_type = 'client backend';`
-  — if count > pool limit, see Step 2. (Swap in the equivalent for your database.)
+**First check:** `SELECT application_name, count(*) FROM pg_stat_activity WHERE backend_type = 'client backend' GROUP BY 1;`
+  — this counts every client on the database server, not one pool: if this service's count nears
+  instances × pool max, or the total nears `SHOW max_connections`, see Step 2. (Swap in the equivalent for your database.)
 **Escalate to:** #db-oncall or engineering on-call rotation.
 ```
 

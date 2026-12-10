@@ -19,6 +19,7 @@ Produce research the owner can rely on and see through: every finding shows wher
 
 - Judging whether an idea is worth pursuing: `idea-assessment` (which may call on this skill for facts).
 - Finding and inspecting agent skills specifically: `skill-discovery-assessment` (which applies this method to skill sources).
+- Checking quotes, facts, or citations against specific PDF documents with page-level traceability: `evidence-ingest`.
 - Legal research requiring authoritative citation of law for a client matter: use the office's legal research tools and professional review; this skill can help organize but does not replace them.
 
 ## Inputs

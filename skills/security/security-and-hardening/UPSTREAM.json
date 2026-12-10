@@ -32,16 +32,16 @@
     "skills/security-and-hardening/references/shared/security-checklist.md"
   ],
   "local": {
-    "recorded": "2026-12-02",
+    "recorded": "2026-12-10",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "cc4364be9f99ccea0573d66b56ed4ba6b80289c0a491d701d73b8f318128dde7"
+        "sha256": "4bcc69f7c9ddc3d4eaf32361b96d2ced4e06896231ccd542233d8e0590fcc0e2"
       },
       "references/hardening-patterns.md": {
         "status": "modified",
-        "sha256": "7c30fbe861c44ced231d9e347cca041bc57df6d1502e8f6ddb624483fc49fdbc"
+        "sha256": "8c4f67d7c224ec7c623e832bf9609fa79a99553869d87eb91856e94ce0fe6423"
       },
       "references/security-checklist.md": {
         "status": "modified",
