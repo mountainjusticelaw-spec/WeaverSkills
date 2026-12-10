@@ -2,6 +2,12 @@
 
 Firm original. This file records changes between versions and why. It is a firm record and is not part of the evaluation fingerprint.
 
+## Unreleased (2026-12-10, skill audit fixes)
+
+- **SKILL.md, Write mode step 1:** run the repository's checks before committing, and do not commit when they fail and the repository forbids it (WeaverSkills `foundation/OPERATING.md` section 5); state what stays uncommitted, why, and the failing output instead. The step committed first and ran the checks afterwards (audit finding EH-1).
+- **SKILL.md, Write mode step 2:** the connector and tool needs now go under **Dependencies and responsibility**, a section both templates have; the step named a "Platform notes" field that neither template has (audit finding EH-2).
+- **Verification of this change:** structural checks only (`scripts/validate.py`, repository unit tests). No eval case has been run. Version number is set by the lead when the change is committed.
+
 ## 0.3.0 (2026-11-19)
 
 - **SKILL.md, Write mode step 1:** "never to `main`" extended to any default or protected branch, with "create a working branch first" when on one (eval case E1).

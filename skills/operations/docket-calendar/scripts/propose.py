@@ -437,6 +437,12 @@ def check_proposal(document: dict) -> list[str]:
         )
         if tier == 1 and uncertain and not no_date_row and not row.get("protective_date"):
             problems.append(f"{label} tier 1 with an uncertain date needs a protective_date")
+        if (floors and dated and min(floors) < max(dated) and not no_date_row
+                and not row.get("protective_date")):
+            # A backward count that lands on a non-business day: the statute roll is later than the
+            # earliest business day and can fall inside the minimum gap, at every tier (step 8).
+            problems.append(f"{label} backward count rolled past the earliest business day; "
+                            "it needs a protective_date on or before that day")
         if no_date_row and row.get("protective_date"):
             problems.append(f"{label} cannot carry a protective date when it cannot carry a date")
 

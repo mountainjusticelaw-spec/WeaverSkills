@@ -41,7 +41,7 @@ app.use(session({
   cookie: {
     httpOnly: true,     // Not accessible via JavaScript
     secure: true,       // HTTPS only
-    sameSite: 'lax',    // CSRF protection
+    sameSite: 'lax',    // CSRF defense in depth; still use a CSRF token or Origin check
     maxAge: 24 * 60 * 60 * 1000,  // 24 hours
   },
 }));

@@ -48,7 +48,7 @@ Three things in the output decide the fix:
 | What you see | What it means |
 |---|---|
 | `Seq Scan` on a large table where you expected an index | No usable index for this predicate |
-| Estimated `rows=` off from actual by an order of magnitude | Stale statistics; the planner is choosing on bad information |
+| Estimated `rows=` off from actual by an order of magnitude | The planner is choosing on bad information: stale statistics, or columns it cannot estimate well (correlated columns, skewed values). Run `ANALYZE` first; if the estimate stays wrong, consider extended statistics (`CREATE STATISTICS`) before changing indexes |
 | A `Sort` node above the scan | The index covers the filter but not the `ORDER BY` |
 
 Index for the **shape of the query**, not the column in isolation. In a composite index, equality columns come first, then the range or sort column:
@@ -232,7 +232,10 @@ app.use('/static', express.static('public', {
 }));
 
 // Cache-Control for API responses
-res.set('Cache-Control', 'public, max-age=300'); // 5 minutes
+// Per-user or authenticated responses: 'private' keeps them out of shared caches (CDNs, proxies)
+res.set('Cache-Control', 'private, max-age=300'); // 5 minutes
+// Use 'public' only for responses identical for every viewer: it lets shared caches store
+// the response, including responses to requests that carry Authorization (RFC 9111 3.5)
 ```
 
 **Key design decides correctness.** Every input that changes the response belongs in the key: tenant, locale, permissions, feature flags. A key that omits the viewer is how one user's data gets served to another, and that ships as a performance win.

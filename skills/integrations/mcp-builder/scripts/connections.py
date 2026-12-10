@@ -68,8 +68,12 @@ class MCPConnection(ABC):
 
     async def call_tool(self, tool_name: str, arguments: dict[str, Any]) -> Any:
         """Call a tool on the MCP server with provided arguments."""
-        result = await self.session.call_tool(tool_name, arguments=arguments)
+        result = await self.call_tool_result(tool_name, arguments)
         return result.content
+
+    async def call_tool_result(self, tool_name: str, arguments: dict[str, Any]) -> Any:
+        """Call a tool and return the whole result, including its error flag."""
+        return await self.session.call_tool(tool_name, arguments=arguments)
 
 
 class MCPConnectionStdio(MCPConnection):

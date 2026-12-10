@@ -17,7 +17,7 @@ description: >
   filing). Layer on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Cobb County courts (Marietta, Georgia)
@@ -126,7 +126,10 @@ COUNTY / STATE OF GEORGIA"**; everything else is the same.
   matters.
 - For the page setup (US Letter, 1" margins, 12-pt serif,
   double-spacing, line numbering, footer), follow
-  `ga-statewide-format` and O.C.G.A. § 9-11-10.
+  `ga-statewide-format`; these are house defaults, not statutory
+  requirements. O.C.G.A. § 9-11-10(a) governs only the caption
+  (court and county, title of the action, file number, and the
+  pleading's designation).
 
 ## E-filing — PeachCourt (confirm current options)
 
@@ -226,7 +229,11 @@ It also requires, as part of the domestic case:
 
 There is **no business court in Cobb** — Cobb operates accountability
 courts (e.g., drug/mental-health courts) but does not participate in a
-business-case division.
+business-case division. A qualifying commercial case may still belong
+in the **Georgia State-wide Business Court** (O.C.G.A. ch. 15-5A:
+§ 15-5A-3 sets its authority and § 15-5A-4 how a claim comes before
+it, both as in effect from July 1, 2026); read the current text before
+advising on that route.
 
 ## Cobb traps for non-Cobb filers
 

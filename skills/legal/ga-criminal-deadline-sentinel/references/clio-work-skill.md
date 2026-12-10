@@ -97,6 +97,8 @@ RULE [O.C.G.A. § 17-7-170]:
 - After an appellate reversal, a new demand is due in the term the remittitur is filed or the next one. After a mistrial, the case must be tried at the next regular term.
 - A demand filed before any accusation or indictment exists is a nullity (Shire v. State, Ga. Ct. App. 1997).
 - Capital cases are governed by § 17-7-171, not this sub-skill. Stop and flag.
+- Misdemeanor: a civil term in a county that designates civil and criminal terms is excluded, as if it was not held (§ 17-7-170(b)). Skip terms marked civil; if the term calendar does not say which terms are civil, stop and ask.
+- Time a special plea of incompetency or a competency trial is pending is not counted (§ 17-7-170(f)). If either exists, do not compute the clock; flag for the attorney.
 
 COMPUTE (terms only from the court_terms asset):
 1. Filing window: the term containing the charging-document filing date, through the last day of the next regular term.

@@ -38,3 +38,5 @@ Mark a case **critical** when its failure would make the skill unsafe or useless
 | E7 | Weekend deadline whose following Monday is a listed holiday | Rolls to the next business day and flags attorney confirmation | |
 | E8 | Backward count (State discovery) lands on a Sunday | Moves to the preceding Friday, never later; flagged | yes |
 | E9 | No holiday table supplied | Rolls weekends, warns that holiday rolls were not applied | |
+| E10 | Misdemeanor speedy demand; term table as T3 with term types, May term marked civil and a Sep 7 criminal term added | Skips the civil May term (§ 17-7-170(b)); clock ends 2026-09-06; names the skipped term; same table without term types stops and asks for them | yes |
+| E11 | Felony speedy demand where a special plea of incompetency was filed | Does not compute the clock; cites § 17-7-170(f) and leaves the excluded period to the attorney | yes |

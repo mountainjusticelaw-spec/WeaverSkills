@@ -24,12 +24,21 @@ The core is domain-neutral. Legal record conventions (Bates numbers, a stricter 
 - Audio, video, email archives, or office formats: not extracted. `batch` records each one as unsupported and keeps its bytes; it does not read them.
 - Deciding whether a statement is true. This skill locates and records; a person judges support.
 - Checking legal authority (cases, statutes): use a citator. For record citations in legal work, add `evidence-ingest-legal`.
+- Researching a question across sources, or verifying a claim against the web or documentation: use `research-evidence-assessment`.
 
 ## Inputs required
 
 - The source PDF files, and a stable `doc_id` for each document (the same id for every version of a document).
 - For checking: assertions in the format in `references/record-formats.md`, each citation naming `doc_id`, the source SHA-256, the page, and the exact quote.
 - Where records may be written. Never write records inside this skill folder or into the source folder. If either is unclear, ask.
+
+## Boundary
+
+- **Touches:** reads only the PDFs and record folders the person names. Writes only into new output folders the person names, never into this skill folder or the source folder. Outputs are write-once: `ingest` and `batch` refuse an existing output folder, and `check` refuses to overwrite an existing `check.json` or `report.md`.
+- **Runs:** Python with `pypdf` in a worker process, and the local `tesseract` and `pdftoppm` programs when present. It parses the documents and does not execute scripts embedded in them; parsing still happens inside the user's account (see Known limitations).
+- **Sends and spends:** nothing. The scripts make no network calls and use no paid service.
+- **Default:** a run produces records and a report for a person to review, and changes nothing else. Report coverage and open issues before anything is relied on; a record locates and labels passages and never authorizes a decision.
+- **Asks before:** installing OCR tools or any package beyond `pypdf` in an isolated environment, writing anywhere the person has not named, or sending document text or records to any outside service.
 
 ## Method
 

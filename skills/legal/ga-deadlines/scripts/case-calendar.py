@@ -213,9 +213,12 @@ RULES = {
     ),
     "judgment-dormancy": (
         2557, "calendar",  # 7 years
-        "Judgment becomes dormant 7 years after entry unless a writ of "
-        "execution is issued and entered on the GED",
-        "O.C.G.A. § 9-12-60",
+        "Earliest dormancy — 7 years after the judgment if no execution is "
+        "issued and entered on the general execution docket. Each recorded "
+        "execution, levy entry, or entered notice of public enforcement "
+        "effort starts a new 7-year period: rerun with the latest entry as "
+        "--from. Not applicable to child- or spousal-support judgments",
+        "O.C.G.A. § 9-12-60(a), (b), (d)",
     ),
     "revive-dormant-judgment": (
         1096, "calendar",  # 3 years
@@ -227,10 +230,13 @@ RULES = {
     # --- Garnishment (post-2016 chapter) ---
     "garnishment-claim": (
         20, "calendar",
-        "Defendant's claim/challenge to garnishment — file promptly "
-        "(before disbursement/distribution); ~20 days after the "
-        "garnishee's answer is the practical window",
-        "O.C.G.A. §§ 18-4-15, 18-4-93",
+        "Defendant's garnishment claim — NOT a safe deadline. A claim may be "
+        "filed until a judgment is entered, a disbursement order issues, or "
+        "the court distributes the money, whichever is first; with no claim "
+        "or traverse within 20 days after the garnishee's answer is filed, "
+        "the clerk may pay the plaintiff. Use the answer's filing date as "
+        "--from; this date is the latest point, so file at once",
+        "O.C.G.A. §§ 18-4-15(a), (h), 18-4-20(a)",
     ),
 
     # --- FBPA pre-suit demand ---
@@ -550,7 +556,12 @@ def compute_with_service(start: datetime.date, days: int, mode: str, mail: bool)
     Returns (deadline, applied_mail_bool)."""
     if mail and days > 0:
         if mode == "calendar":
-            return compute_deadline(start, days + 3, mode), True
+            # A period under 7 days becomes 7+ days with the three added and is
+            # then counted in calendar days, which can land EARLIER than the
+            # unextended business-day count. Mail service never shortens a
+            # period, so return the later of the two (WeaverSkills audit fix).
+            return max(compute_deadline(start, days + 3, mode),
+                       compute_deadline(start, days, mode)), True
         # Court-day period: add 3 calendar days, then roll to a court day.
         base = add_court_days(start, days) + datetime.timedelta(days=3)
         while not is_court_day(base):

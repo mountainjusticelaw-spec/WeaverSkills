@@ -134,8 +134,8 @@ debounce(fn, 300);
 ### Format selection
 | Format | Use case | Browser support |
 |--------|----------|-----------------|
-| AVIF | Photos, best compression | 92%+ |
-| WebP | Photos, good fallback | 97%+ |
+| AVIF | Photos, best compression | Current major browsers; keep a fallback for older ones |
+| WebP | Photos, good fallback | Current major browsers |
 | PNG | Graphics with transparency | Universal |
 | SVG | Icons, logos, illustrations | Universal |
 

@@ -106,7 +106,7 @@ If neither live tools nor Lighthouse CLI or axe can run (for example, no browser
 |-----------|------------|--------------|
 | Normal text (< 18pt / < 14pt bold) | 4.5:1 | 7:1 |
 | Large text (≥ 18pt / ≥ 14pt bold; about 24px / 18.5px bold in CSS pixels) | 3:1 | 4.5:1 |
-| UI components & graphics | 3:1 | 3:1 |
+| UI components & graphics (1.4.11) | 3:1 | n/a (no AAA criterion) |
 
 ```css
 /* ❌ Low contrast (#999 on #fff is about 2.85:1) */
@@ -156,7 +156,7 @@ If neither live tools nor Lighthouse CLI or axe can run (for example, no browser
 
 <!-- Audio with transcript -->
 <audio controls>
-  <source src="podcast.mp3" type="audio/mp3">
+  <source src="podcast.mp3" type="audio/mpeg">
 </audio>
 <details>
   <summary>Transcript</summary>
@@ -209,7 +209,7 @@ element.addEventListener('keydown', (e) => {
 }
 
 :focus-visible {
-  outline: 2px solid currentColor; /* inherits text color → already contrast-checked */
+  outline: 2px solid currentColor; /* still check ≥3:1 against the background around the element: the outline sits outside it */
   outline-offset: 2px;
 }
 

@@ -56,3 +56,29 @@ Source: https://www.courtrules.net/georgia/ga-magistrate-court/rule-10
 Where statutes or case law of general application in this state require action within term of court, in the magistrate court this shall signify within thirty (30) days; where readiness is required by the next term of court, this shall signify after thirty (30) days.
 
 Amendment history: Former Rule 10 renumbered as new Rule 22 effective October 28, 1993. New Rule 10 adopted effective October 28, 1993.
+
+## Rule 31. Designated Agent for Civil Actions
+
+Source: https://georgiacourts.gov/wp-content/uploads/2024/02/UNIFORM-MAGISTRATE-COURT-RULES-2022_05_06.pdf
+
+_(WeaverSkills addition, 2026-12-10: text copied from the Council of Magistrate Court Judges PDF dated 2022-05-06 on georgiacourts.gov, not from courtrules.net. Verify against the current official text before relying on it.)_
+
+Any officer or full-time employee of a corporation, sole proprietorship, partnership or unincorporated association may be designated by such entity as agent for purposes of representing it in civil actions to which it is a party in magistrate court. An action on behalf of a corporation, sole proprietorship, partnership, or unincorporated association, except affidavits in attachment, may be filed and presented by such designated agent.
+
+Said individual claiming to represent one of the aforementioned entities as its agent shall file with the court a sworn affidavit or otherwise provide supporting documents sufficient to establish to the court that said individual is in fact a bona fide officer or full-time employee of the entity that is a party to the action.
+
+Amendment history: Former Rule 14 renumbered as new Rule 31 effective October 28, 1993.
+
+## Rule 40. Pre-Trial Discovery
+
+Source: https://georgiacourts.gov/wp-content/uploads/2024/02/UNIFORM-MAGISTRATE-COURT-RULES-2022_05_06.pdf
+
+_(WeaverSkills addition, 2026-12-10: text copied from the Council of Magistrate Court Judges PDF dated 2022-05-06 on georgiacourts.gov, not from courtrules.net. Verify against the current official text before relying on it.)_
+
+Use of OCGA §§ 9-11-26 through 9-11-37 for purposes of pre-trial discovery in the magistrate court is not favored; however, requests for such discovery may be entertained when made by joint request of all parties. Requests for use of these provisions may also be allowed for preservation of testimony, obtaining evidence from out-of-state, minimizing expense and similar purposes in order to do substantial justice or lessen the expense to the parties.
+
+No party or attorney may file any discovery request pursuant to OCGA §§ 9-11-26 through 9-11-37 without permission of the court; any such filing shall be a nullity.
+
+Where discovery is permitted by the magistrate court, the magistrate may nevertheless decline to rule on a motion pursuant to OCGA § 9-11-37 in which case such motion may be renewed upon de novo appeal.
+
+Amendment history: Adopted effective October 28, 1993.

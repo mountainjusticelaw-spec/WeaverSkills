@@ -4,27 +4,19 @@ description: Run an incident response workflow — triage, communicate, and writ
 metadata:
   argument-hint: "<incident description or alert>"
 ---
-<!-- Modified by WeaverSkills on 2026-10-31 and 2026-11-28; see CHANGES.md. -->
+<!-- Modified by WeaverSkills on 2026-10-31, 2026-11-28 and 2026-12-10; see CHANGES.md. -->
 
-# /incident-response
+# Incident Response
 
 > Placeholders such as `~~monitoring`, `~~incident management`, and `~~chat` mean whatever tool the host has connected in that category (for example Datadog, PagerDuty, Slack). The upstream plugin's CONNECTORS.md that lists them is not included here. If no tool in a category is connected, skip that step and work from what the user provides.
 
 Manage an incident from detection through postmortem.
 
-## Usage
-
-```
-/incident-response $ARGUMENTS
-```
-
 ## Modes
 
-```
-/incident-response new [description]     # Start a new incident
-/incident-response update [status]       # Post a status update
-/incident-response postmortem            # Generate postmortem from incident data
-```
+- `new` [description]: start a new incident
+- `update` [status]: post a status update
+- `postmortem`: generate a postmortem from incident data
 
 If no mode is named, infer it from the message: an alert or a report that something is broken now is `new`; news about an incident already under way is `update`; a resolved incident with a timeline is `postmortem`. Ask what phase the incident is in only when the message does not say. During a live incident a question costs response time, so do not ask what the message already answers.
 
@@ -149,6 +141,15 @@ Run one chain per contributing factor that matters. Stop at a condition in the s
 - Incident data may contain confidential client material; keep it out of repositories and shared reports.
 - The severity table and response times above are generic examples; use the organization's own severity policy where one exists.
 
+## Security or Privacy Incidents
+
+If the incident may involve unauthorized access to, or exposure of, systems or data, add these steps to the workflow above:
+
+- Record when and how the incident was discovered, and by whom, in the timeline from the start.
+- Propose that logs, snapshots, and access records be preserved before affected systems are changed. Where containment cannot wait, record each change made and what evidence it may have overwritten.
+- Keep the circle small: draft updates only for the people who need to know, and leave details of the weakness and of affected individuals out of broad channels.
+- Escalate at once to whoever decides legal, client, and regulator notification for the organization. Notification obligations can carry deadlines; this skill does not decide whether notice is required or when, and does not contact affected people, clients, or regulators. It drafts for approval under Authority Boundaries.
+
 ## If Connectors Available
 
 Reading needs no approval; every item marked *draft first* follows "Authority Boundaries" above.
@@ -159,7 +160,7 @@ If **~~monitoring** is connected:
 
 If **~~incident management** is connected:
 - Read the incident's current state and responders
-- Create or update the incident in PagerDuty/Opsgenie (*draft first*)
+- Create or update the incident in the incident-management tool, for example PagerDuty (*draft first*)
 - Page on-call responders (*draft first*)
 
 If **~~chat** is connected:
@@ -171,3 +172,7 @@ If **~~chat** is connected:
 1. **Start writing immediately** — Don't wait for complete information. Update as you learn more.
 2. **Keep updates factual** — What we know, what we've done, what's next. No speculation.
 3. **Postmortems are blameless** — Focus on systems and processes, not individuals.
+
+## Platform Notes
+
+In Claude Code this skill can also be run as a command: `/incident-response [mode] [details]`, for example `/incident-response postmortem`. On other platforms, name the mode in the message or let it be inferred as described under Modes.

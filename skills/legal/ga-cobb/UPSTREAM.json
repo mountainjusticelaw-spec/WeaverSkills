@@ -20,12 +20,12 @@
   },
   "excluded": [],
   "local": {
-    "recorded": "2026-12-03",
+    "recorded": "2026-12-10",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "73b8d350750afc86328b01043a4f52e18e630d934921050a5df12c13c50c64e1"
+        "sha256": "59a20e4ace22b90ac5659515c8a6fdcbaec0cd1a290919f5a8c036b41daf2842"
       }
     }
   }

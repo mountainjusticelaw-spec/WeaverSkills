@@ -14,7 +14,7 @@ description: >
   for sworn facts, `ga-draft-order` for the proposed order, and the
   relevant venue and subject-matter skills.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Draft a Georgia Motion

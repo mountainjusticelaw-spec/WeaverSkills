@@ -15,7 +15,7 @@ description: >
   form" where required, the certificate of service, and confirming the
   signed and entered order.
 metadata:
-  version: "0.1.0"
+  version: "0.2.1"
 ---
 
 # Post-Hearing Order Submission (Georgia)
@@ -76,9 +76,13 @@ the oral ruling is ambiguous:
 
 ## Transmittal cover email — Word copy to staff attorney
 
+Copy every other party or counsel of record, by mail if a party has no
+email address. Do not send a proposed order to chambers without
+copying the other side.
+
 ```
 To:      [Staff Attorney / Chambers — assigned judge]
-CC:      [Opposing counsel]
+CC:      [Every other party or counsel of record]
 Subject: Proposed Order — [Case Short Title], Case No. [Number]
 
 Dear [Staff Attorney / Chambers]:
