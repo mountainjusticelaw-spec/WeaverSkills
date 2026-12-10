@@ -72,3 +72,9 @@ Protocol P-06 requires an evidence package (steps 1 to 5), recorded below.
 - **Action:** the owner replaces the account's strategist copy and adds `ga-research-standards`.
 - **Effect:** sessions on the owner's account load the new rules.
 - **Reversal:** disable or remove either skill in the account. The 2026-11-13 account copy is not the same file as the upstream snapshot in `imported/repos/elite-georgia-civil-litigation-strategist/SKILL.md`: their SHA-256 hashes begin `0f6a5ee6f6c2d214` and `ef7a2fd1b06ddd3f` (2026-12-10, Verified). To be able to restore the old copy exactly, the owner keeps it before replacing it.
+
+**Upload (2026-12-10).**
+- **Owner report:** the owner confirmed in the session that both skills are saved in the Claude account and that the v2.8 single-file strategist was replaced. This is Source-reported: this session's synced copy predates the upload.
+- **Content check (Verified):** the uploaded packages were exported before commit `846c1d58`, so their export manifests read `source_tree_dirty: true`. Every skill file in them is byte-identical to the same path at `846c1d58` and `8e93a7a1`, compared with `cmp`; only the untracked `.weaverskills-export.json` differs. A re-export from the clean tree at `8e93a7a1` reads `source_tree_dirty: false`.
+- **Recipient-session inspection (Source-reported):** another Claude session read both packages before saving them. It reported that the names match their folders, every referenced file is present, the Research Standards v1.3 hash matches, and a pattern scan found no secrets or matter identifiers.
+- **Not included:** `evals/` is left out of the packages (export without `--include-evals`). Neither skill has a recorded evaluation run.
