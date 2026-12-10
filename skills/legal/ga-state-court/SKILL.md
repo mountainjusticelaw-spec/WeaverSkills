@@ -16,7 +16,7 @@ description: >
   amount; not every county has a State Court (created by local act).
   Layers on top of `ga-statewide-format`.
 metadata:
-  version: "0.1.0"
+  version: "0.2.1"
 ---
 
 # Georgia State Court — O.C.G.A. § 15-7-4
@@ -121,8 +121,11 @@ counts) — see `ga-statewide-format`.
   (O.C.G.A. § 9-11-33, with a cap on the number — verify the current
   § 9-11-33 limit), requests for production (§ 9-11-34), requests for
   admission (§ 9-11-36, deemed admitted if not timely answered), and
-  depositions (§ 9-11-30). The discovery period is set by the Uniform
-  State Court Rules. See `ga-discovery`.
+  depositions (§ 9-11-30). There is no separate State Court discovery
+  rule: the Uniform Superior Court Rules' Rule 5 applies in State Court
+  (see `../ga-law-references/references/court-rules/uniform-state-court-rules.md`),
+  so read the current USCR 5.1 for the discovery period and check for
+  any extension order. See `ga-discovery`.
 
 ## Caption — State Court variant
 

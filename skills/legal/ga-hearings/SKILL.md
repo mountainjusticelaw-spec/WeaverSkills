@@ -17,7 +17,7 @@ description: >
   and Magistrate court hearing practice differs (including magistrate
   appeals and default judgments).
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Georgia Hearings
@@ -144,7 +144,7 @@ that attach automatically or by judge:
 | Key cases, flagged | The dispositive authorities tabbed |
 | Witness outlines (if evidentiary) | One per witness |
 | Exhibit list and copies | Original + court copy + opposing-party copy |
-| Proposed order + Rule Nisi | The judge may sign in court immediately |
+| Proposed order on the motion | The judge may sign in court immediately (the Rule Nisi that set the hearing was signed before it) |
 | Notepad and pens | For notes during the hearing |
 
 ## Oral argument — structure

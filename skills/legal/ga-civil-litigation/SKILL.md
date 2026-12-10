@@ -90,3 +90,7 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING, STOPPED, and 
 
 - **Claude with the Clio connector:** resolve the matter with the connector's matter search; read dates from the matter and documents; write calendar entries only through an approved write path and only after approval.
 - **Clio Work (Vincent):** paste the parent section and each sub-skill reference as separate sub-skills; Vincent computes in prose, so check its arithmetic before relying on it.
+
+## Changelog
+
+- 2026-12-10 (audit fix): critical eval T5 changed from the certificate-of-immediate-review route to direct appeal under § 9-11-56(h) within 30 days (Wed 2026-06-03), with the § 5-6-35(a) check; § 9-11-56(h) row added to the appeal table; § 9-11-4(d)(5) waiver-of-service answer row added; SB 68 § 9(b) and SB 69 seat-belt applicability stated from the as-passed acts.

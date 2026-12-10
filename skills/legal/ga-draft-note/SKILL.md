@@ -13,7 +13,7 @@ description: >
   drafts the separate "Request for Oral Hearing" that USCR 6.3 requires
   for argument on a summary-judgment motion.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Draft a Georgia Notice of Hearing / Rule Nisi
@@ -51,7 +51,7 @@ skills). Three documents can be involved:
 | Document | Who prepares / signs | Purpose | Authority |
 |---|---|---|---|
 | **Request for Oral Hearing** | Filer prepares, files and serves | Preserves oral argument on a summary-judgment motion | USCR 6.3 (deadline: with the motion or within 5 days after the response time) |
-| **Notice of Hearing** | Filer prepares and serves | Notifies all parties of the date, time, and place of a hearing the court has set | Court or local practice; service under O.C.G.A. § 9-11-5 |
+| **Notice of Hearing** | Filer prepares and serves | Notifies all parties of the date, time, and place of a hearing the court has set | Court or local practice; service under O.C.G.A. § 9-11-5; the motion and notice of hearing must be served at least 5 days before the hearing unless the Civil Practice Act or a court order fixes another period (§ 9-11-6(d)); a summary-judgment motion at least 30 days before (§ 9-11-56(c)) |
 | **Rule Nisi** | Filer drafts; **judge signs** | The court's order setting the matter down and directing the parties to appear and show cause | Court or local practice |
 
 The filer commonly prepares the **Rule Nisi** in proposed form and
@@ -158,6 +158,7 @@ SO ORDERED, this ___ day of __________, 20__.
 - [ ] Date, time, and place fields present (or marked "to be set by the Court")
 - [ ] Proposed Rule Nisi attached for the judge's signature, where the judge uses one
 - [ ] Certificate of Service complete (O.C.G.A. § 9-11-5)
+- [ ] Motion and notice served at least 5 days before the hearing unless the Act or an order fixes another period (O.C.G.A. § 9-11-6(d)); summary-judgment motion at least 30 days before (§ 9-11-56(c)); date computed with `ga-deadlines`
 - [ ] Summary judgment: separate "Request for Oral Hearing" filed with the motion or within 5 days after the response time, if argument is wanted (USCR 6.3)
 - [ ] Assigned judge's hearing procedure checked (calendar, notice, or Rule Nisi)
 - [ ] Format check passes (`scripts/format-check.py`)

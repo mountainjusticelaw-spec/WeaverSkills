@@ -2,6 +2,11 @@
 
 Firm original. This file records changes between versions and why. It is a firm record and is not part of the evaluation fingerprint.
 
+## Unreleased (2026-12-10, skill audit fixes)
+
+- **SKILL.md, When not to use:** routes checking quotes, facts, or citations against specific PDFs with page-level traceability to `evidence-ingest`. Both skills trigger on checking claims or citations and neither pointed to the other (skill audit of 2026-12-10, cross-skill finding). `evidence-ingest` gained the reverse pointer.
+- **Verification of this change:** structural checks only (`scripts/validate.py`, repository unit tests). No eval case has been run. Version number is set by the lead when the change is committed.
+
 ## 0.2.0 (2026-11-19)
 
 - **SKILL.md, step 2:** an explicit fallback when no research tool is available: say so first, label remembered claims as Assumption (unverified training data) with the knowledge cutoff, not Source-reported, which requires a source (Codex review of PR #28), and list how to confirm them. Eval case E1 (critical) expected this; the instructions did not ask for it.

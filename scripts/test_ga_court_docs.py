@@ -142,6 +142,26 @@ class GeorgiaCalendarTests(unittest.TestCase):
         # 30 + 3 = 33 days from Mon Nov 2 is Sat Dec 5 -> Mon Dec 7
         self.assertEqual(self.rule(D(2026, 11, 2), "rfp-response", mail=True), D(2026, 12, 7))
 
+    def test_mail_service_never_shortens_a_period_under_seven_days(self):
+        # Audit 2026-12-10: 6 + 3 = 9 days is a 7-day-or-more period, so weekends
+        # count; from Wed Nov 25, 2026 that gave Fri Dec 4, earlier than the
+        # unextended 6-day period (Thu 26 and Fri 27 holidays, weekend excluded:
+        # Mon 30, Tue 1, Wed 2, Thu 3, Fri 4, Mon Dec 7). The later date is returned.
+        self.assertEqual(self.cal.compute_with_service(D(2026, 11, 25), 6, "calendar", True)[0], D(2026, 12, 7))
+
+    def test_dormancy_and_garnishment_rules_state_georgia_text(self):
+        # Audit 2026-12-10: § 18-4-93 does not exist (chapter 4 of title 18 ends at
+        # § 18-4-90); the 20-day payout is § 18-4-20(a). Dormancy restarts on each
+        # docket entry and does not apply to support judgments (§ 9-12-60(b), (d)).
+        _d, _m, desc, auth = self.cal.RULES["garnishment-claim"]
+        self.assertNotIn("18-4-93", auth)
+        self.assertIn("18-4-20", auth)
+        self.assertIn("NOT a safe deadline", desc)
+        _d, _m, desc, auth = self.cal.RULES["judgment-dormancy"]
+        self.assertIn("new 7-year period", desc)
+        self.assertIn("support", desc)
+        self.assertIn("9-12-60", auth)
+
     def test_mail_service_not_applied_to_periods_that_run_from_process(self):
         # § 9-11-6(e) adds three days only after service of a paper other than process.
         # The 45-day defendant rules and the answer run from service of the summons and
@@ -250,6 +270,39 @@ def make_docx(path: Path, *, width=12240, height=15840, margin=1440, size=24, li
     return path
 
 
+def write_docx(path: Path, paragraphs: str, footer: str, styles: str | None = None) -> Path:
+    """Write a .docx from raw body paragraphs, a footer body and optional styles.xml."""
+    document = (f'<w:document xmlns:w="{W}"><w:body>{paragraphs}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/>'
+                '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>')
+    with zipfile.ZipFile(path, "w") as zf:
+        zf.writestr("word/document.xml", document)
+        zf.writestr("word/footer1.xml", f'<w:ftr xmlns:w="{W}">{footer}</w:ftr>')
+        if styles is not None:
+            zf.writestr("word/styles.xml", styles)
+    return path
+
+
+def field(instr: str, cached: str) -> str:
+    """A complex field (fldChar begin/separate/end) with its cached result."""
+    return (f'<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText> {instr} </w:instrText></w:r>'
+            f'<w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>{cached}</w:t></w:r>'
+            '<w:r><w:fldChar w:fldCharType="end"/></w:r>')
+
+
+def simple_field(instr: str, cached: str) -> str:
+    return f'<w:fldSimple w:instr=" {instr} "><w:r><w:t>{cached}</w:t></w:r></w:fldSimple>'
+
+
+TITLED_FOOTER = ('<w:p><w:r><w:t xml:space="preserve">Motion Page </w:t></w:r>' + simple_field("PAGE", "1")
+                 + '<w:r><w:t xml:space="preserve"> of </w:t></w:r>' + simple_field("NUMPAGES", "2") + '</w:p>')
+STYLES = (f'<w:styles xmlns:w="{W}"><w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="20"/></w:rPr></w:rPrDefault>'
+          '<w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="259" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'
+          '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>'
+          '<w:style w:type="paragraph" w:styleId="Body"><w:basedOn w:val="Normal"/>'
+          '<w:pPr><w:spacing w:line="480" w:lineRule="auto"/></w:pPr><w:rPr><w:sz w:val="24"/></w:rPr></w:style>'
+          '</w:styles>')
+
+
 @unittest.skipUnless(FORMAT_CHECK.is_file(), "ga-statewide-format package not present")
 class GeorgiaFormatCheckTests(unittest.TestCase):
     @classmethod
@@ -313,6 +366,62 @@ class GeorgiaFormatCheckTests(unittest.TestCase):
         copies = sorted(LEGAL.glob("*/scripts/format-check.py"))
         self.assertEqual(len(copies), 6)
         self.assertEqual({p.read_bytes() for p in copies}, {FORMAT_CHECK.read_bytes()})
+
+    # Audit 2026-12-10 (findings FPK-2, QC-1, SWF-1, QC-4 and the spacing and size
+    # inheritance defects): each case below passed every check before the repair.
+
+    def test_footer_with_only_field_results_fails(self):
+        # "Page 1 of 3" with no title: the cached field results "1" and "3" are
+        # not a document title. The checker read them as one and passed.
+        footer = ('<w:p><w:r><w:t xml:space="preserve">Page </w:t></w:r>' + field("PAGE", "1")
+                  + '<w:r><w:t xml:space="preserve"> of </w:t></w:r>' + field("NUMPAGES", "3") + '</w:p>')
+        para = '<w:p><w:pPr><w:spacing w:line="480" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:t>Body</w:t></w:r></w:p>'
+        result = self.statuses(write_docx(self.dir / "notitle.docx", para * 3, footer))
+        self.assertEqual(result["Footer pagination"], "FAIL", result)
+
+    def test_titled_footer_with_simple_fields_passes(self):
+        para = '<w:p><w:pPr><w:spacing w:line="480" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:t>Body</w:t></w:r></w:p>'
+        result = self.statuses(write_docx(self.dir / "titled.docx", para * 3, TITLED_FOOTER))
+        self.assertEqual(result["Footer pagination"], "PASS", result)
+
+    def test_title_from_a_docproperty_field_passes(self):
+        # Codex review on PR #117: a title shown by a DOCPROPERTY Title (complex)
+        # or STYLEREF (simple) field is a document title; only pagination field
+        # results are excluded.
+        para = '<w:p><w:pPr><w:spacing w:line="480" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:t>Body</w:t></w:r></w:p>'
+        for title in (field("DOCPROPERTY Title", "Motion to Compel"), simple_field("STYLEREF Title", "Motion to Compel")):
+            footer = ('<w:p>' + title + '<w:r><w:t xml:space="preserve"> Page </w:t></w:r>' + field("PAGE", "1")
+                      + '<w:r><w:t xml:space="preserve"> of </w:t></w:r>' + field("NUMPAGES", "3") + '</w:p>')
+            result = self.statuses(write_docx(self.dir / "fieldtitle.docx", para * 3, footer))
+            self.assertEqual(result["Footer pagination"], "PASS", (title, result))
+
+    def test_only_first_paragraph_double_spaced_fails(self):
+        # Two of three paragraphs carry no spacing and inherit single spacing.
+        double = '<w:p><w:pPr><w:spacing w:line="480" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:t>Body</w:t></w:r></w:p>'
+        single = '<w:p><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:t>Body</w:t></w:r></w:p>'
+        result = self.statuses(write_docx(self.dir / "mixed.docx", double + single * 2, TITLED_FOOTER))
+        self.assertEqual(result["Line spacing"], "FAIL", result)
+
+    def test_spacing_and_size_from_a_paragraph_style_pass(self):
+        para = '<w:p><w:pPr><w:pStyle w:val="Body"/></w:pPr><w:r><w:t>Body</w:t></w:r></w:p>'
+        result = self.statuses(write_docx(self.dir / "styled.docx", para * 3, TITLED_FOOTER, STYLES))
+        self.assertEqual(result["Line spacing"], "PASS", result)
+        self.assertEqual(result["Font size"], "PASS", result)
+
+    def test_document_defaults_below_baseline_fail(self):
+        # No direct formatting: docDefaults give 10 pt and 1.08 spacing.
+        para = '<w:p><w:r><w:t>Body</w:t></w:r></w:p>'
+        result = self.statuses(write_docx(self.dir / "defaults.docx", para * 3, TITLED_FOOTER, STYLES))
+        self.assertEqual(result["Line spacing"], "FAIL", result)
+        self.assertEqual(result["Font size"], "FAIL", result)
+
+    def test_navy_and_dark_blue_text_are_flagged(self):
+        # Black ink only (ga-statewide-format, ga-quality-check); 000080 and
+        # 00008B were whitelisted as if they were black.
+        for color in ("000080", "00008B"):
+            with self.subTest(color=color):
+                result = self.statuses(make_docx(self.dir / f"{color}.docx", color=color))
+                self.assertIn(result["No color markings"], {"WARN", "FAIL"}, result)
 
 
 class GeorgiaDraftingTextTests(unittest.TestCase):
@@ -379,6 +488,28 @@ class GeorgiaDraftingTextTests(unittest.TestCase):
         self.assertIsNone(re.search(r"verified\s+and\s+may\s+be\s+relied\s+on", text))
         self.assertIsNone(re.search(r"paywalled\s*/\s*copyrighted", text))
         self.assertIsNone(re.search(r"no\s+such\s+case\s+found", text))
+
+    # 2026-12-10 audit.
+
+    def test_note_states_hearing_notice_periods(self):
+        text = self.read("ga-draft-note")
+        self.assertIn("9-11-6(d)", text)  # five days before the hearing
+        self.assertIn("9-11-56(c)", text)  # summary judgment: 30 days
+
+    def test_fact_check_names_no_bundled_servers_and_counts_add_up(self):
+        text = self.read("ga-fact-check")
+        # Earlier text: "the bundled **CourtListener**" MCP servers (not imported)
+        # and a summary of "3 PASS / 2 WARN / 3 FAIL" over four FAIL rows.
+        self.assertNotIn("bundled **CourtListener**", text)
+        self.assertIn("3 PASS / 2 WARN / 4 FAIL", text)
+
+    def test_cobb_page_setup_is_not_attributed_to_9_11_10(self):
+        text = self.read("ga-cobb")
+        # Earlier text: "follow `ga-statewide-format` and O.C.G.A. § 9-11-10" for
+        # page setup; § 9-11-10 covers the caption, paragraphs and exhibits only.
+        self.assertIsNone(re.search(r"`ga-statewide-format`\s+and\s+O\.C\.G\.A\.\s+§\s*9-11-10", text))
+        self.assertIn("not statutory", text)
+        self.assertIn("15-5A", text)  # State-wide Business Court
 
     def test_family_court_tpr_and_tpo_hearing_rules(self):
         text = self.read("ga-family-court")

@@ -13,7 +13,7 @@ description: >
   order + certificate of service; (4) sworn-versus-argued consistency
   between affidavit assertions and motion arguments.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Fact-Check Georgia Court Filings
@@ -105,11 +105,15 @@ library guide rather than from memory. Open sources:
   citations, but **Justia 403s automated fetches** — expect to open
   it manually rather than fetch it programmatically.
 
-For live verification, prefer the bundled **CourtListener** and
-**Legal Data Hunter** MCP servers (shipped via the shared federal
-dependency). They can confirm a case exists, surface the reporter
-citation, and check subsequent-history / good-law status without
-scraping paywalled or bot-gated sites.
+For live verification, use a **CourtListener** or **Legal Data
+Hunter** connector if this session has one. Neither is bundled with
+this skill: upstream shipped them through a shared federal dependency
+that WeaverSkills did not import. Confirm the connector responds before
+relying on it. Such a connector can confirm a case exists, surface the
+reporter citation, and check subsequent-history / good-law status
+without scraping paywalled or bot-gated sites. With no source
+available, report the citation as NOT CHECKED (see "Verdicts for
+Pass 1").
 
 ### Georgia citations already checked for existence
 
@@ -289,7 +293,7 @@ Pass 4 (Sworn vs. argued)
   FAIL  Motion ¶ 3 asserts "Plaintiff sent a 30-day notice"; no
         corresponding affidavit paragraph
 
-Summary: 6 PASS / 2 WARN / 4 FAIL — DO NOT FILE until 4 FAILs resolved.
+Summary: 3 PASS / 2 WARN / 4 FAIL — DO NOT FILE until 4 FAILs resolved.
 ```
 
 ## Composition

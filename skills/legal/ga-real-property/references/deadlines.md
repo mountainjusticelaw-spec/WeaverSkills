@@ -35,8 +35,8 @@ Flags: wrongful-foreclosure and injunction strategy before the sale date [attorn
 |---|---|---|---|
 | File the claim of lien | Within 90 days after completing the work or furnishing the material or machinery, in the superior court clerk's office of the county where the property lies | Verified | [Justia](https://law.justia.com/codes/georgia/title-44/chapter-14/article-8/part-3/section-44-14-361-1/) |
 | Send a copy to the owner | Promptly after filing, as the section requires (2 business days in the current text) | Not re-verified | same |
-| Commence the lien action | Within 365 days from filing the claim of lien, or the lien is unenforceable (§ 44-14-367) | Verified (case quoting the section) | [Handy Andy of Eastman v. Evans](https://www.courtlistener.com/opinion/2510022/handy-andy-of-eastman-inc-v-evans/) |
-| Notice of commencement of action | Filed with the clerk within 30 days after commencing the action | Verified (case quoting the section) | same |
+| Commence the lien action | Within 365 days from filing the claim of lien, or the lien is unenforceable (§ 44-14-361.1(a)(3); § 44-14-367) | Verified 2026-12-10 (current text of both sections) | [Justia § 44-14-361.1 (2025)](https://law.justia.com/codes/georgia/title-44/chapter-14/article-8/part-3/section-44-14-361-1/); [Justia § 44-14-367 (2025)](https://law.justia.com/codes/georgia/title-44/chapter-14/article-8/part-3/section-44-14-367/) |
+| Notice of commencement of action | Filed with the clerk of the superior court of the county where the lien was filed, within 30 days after commencing the action (§ 44-14-361.1(a)(3)); a claim of lien may be disregarded if no notice of commencement was filed within 395 days from filing the lien (§ 44-14-367) | Verified 2026-12-10 (current text) | same |
 
 Flags: lien waivers and releases on statutory forms (§ 44-14-366) can bar the claim [attorney checks]; contractor versus subcontractor rights differ.
 

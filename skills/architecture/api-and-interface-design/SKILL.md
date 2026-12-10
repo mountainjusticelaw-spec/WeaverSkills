@@ -181,16 +181,16 @@ if (!(await db.exists(key))) {
 
 // ✓ let the unique constraint pick the winner
 try {
-  await db.insert({ key, state: 'in_progress', requestHash });
+  await db.insert({ tenantId, key, state: 'in_progress', requestHash }); // unique on (tenantId, key)
 } catch (e) {
-  if (isUniqueViolation(e)) return replayOrReject(key);
+  if (isUniqueViolation(e)) return replayOrReject(tenantId, key);
   throw e;
 }
 const result = await chargeCard(amount);
-await db.update({ key, state: 'succeeded', response: result });
+await db.update({ tenantId, key, state: 'succeeded', response: result });
 ```
 
-The unique constraint *is* the mechanism. A store that cannot enforce uniqueness in one operation cannot back this.
+The unique constraint *is* the mechanism. A store that cannot enforce uniqueness in one operation cannot back this. Scope it to the caller: unique on (client or tenant, key), never on the key alone, or two tenants whose keys collide share one record and the second is skipped and served the first one's response.
 
 **Guard the payload.** Same key with a different body is a client bug, and must fail loudly rather than serving the first response to a second request:
 
@@ -348,6 +348,7 @@ function getTask(id: TaskId): Promise<Task> { ... }
 - Third-party API responses used without validation or sanitization
 - A `SELECT` for an idempotency key followed by an `INSERT` — that's a race, not a guard
 - An idempotency key derived from a UUID, timestamp, or anything else regenerated per attempt
+- An idempotency key that is unique on its own rather than per client or tenant
 - The same key accepted with a different request body, silently returning the first response
 - A key retention window shorter than the longest path that can re-deliver the request
 
@@ -363,6 +364,7 @@ After designing an API:
 - [ ] Naming follows consistent conventions across all endpoints
 - [ ] API documentation or types are committed alongside the implementation
 - [ ] State-changing endpoints either honour an idempotency key or are documented as unsafe to retry
+- [ ] Idempotency keys are stored unique per client or tenant, not globally
 - [ ] The key is claimed in one atomic operation, guarded by a unique constraint
 - [ ] A reused key with a different payload fails loudly rather than replaying the wrong response
 - [ ] The in-flight-duplicate response is a deliberate choice (409, wait, or 202) rather than whatever falls out

@@ -96,7 +96,7 @@ When TTFB is slow (> 800ms), check each component in DevTools Network waterfall:
 #### Query plans
 - [ ] `EXPLAIN ANALYZE` captured **before** the fix, not just after — it is the baseline
 - [ ] `Seq Scan` on a large table understood: index missing, unusable, or genuinely not worth it
-- [ ] Estimated vs actual `rows=` within an order of magnitude (if not, refresh statistics before touching indexes)
+- [ ] Estimated vs actual `rows=` within an order of magnitude (if not, refresh statistics with `ANALYZE` before touching indexes; if the estimate stays wrong, check for correlated columns, which `CREATE STATISTICS` can address, or skewed values)
 - [ ] No `Sort` node that a composite index could absorb
 - [ ] Plan re-checked after the change — an index that did not change the plan gets reverted
 

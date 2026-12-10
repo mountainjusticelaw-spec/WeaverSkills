@@ -49,7 +49,7 @@ If an input is missing or conflicting, list it under MISSING / CONFLICTING and d
 1. **Defendant type first.** A city needs written notice within 6 months; a county within 12 months; the State within 12 months under the Tort Claims Act. Identify every possible government defendant before anything else.
 2. **Bind to the matter** and gather inputs with sources.
 3. **Compute** under rule 0 of references/deadlines.md with raw and rolled dates and each rule's label; a court order that sets a date controls.
-4. **Apply SB 68 (2025) where it governs** (pending cases, except negligent security for causes arising before April 21, 2025): medical-expense evidence, seat-belt evidence, damages argument limits, phased trials, voluntary dismissal timing and the discovery stay.
+4. **Apply SB 68 (2025) where it governs.** Record the accrual and filing dates first. Negligent security and medical-expense evidence (§ 51-12-1.1) reach only causes arising on or after the Act's effective date, reported as April 21, 2025 (SB 68 § 9(b); confirm the approval date); damages argument limits, phased trials, voluntary dismissal timing and the discovery stay reach pending cases; seat-belt evidence for an action commenced before SB 69's effective date is contested (SB 69 § 5(c)(2)) and is flagged. See references/deadlines.md section 5.
 5. **Pre-suit offers are contracts.** A § 9-11-67.1 offer must contain only the listed material terms and be sent the required way; check every element before it goes out, and read incoming offers element by element with the acceptance date computed.
 6. **Check authority** before anything is filed or sent (sub-skill 5).
 7. **Send, file, settle, disburse and calendar only on instruction** of the attorney for that item.

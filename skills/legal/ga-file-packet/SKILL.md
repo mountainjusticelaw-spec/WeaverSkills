@@ -18,7 +18,7 @@ description: >
   financial affidavit and Child Support Worksheet. Provides a
   pre-flight checklist.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Assemble a Georgia Court Filing Packet
@@ -68,8 +68,11 @@ PeachCourt or Odyssey covers a given county.
 Confirm the **court layer** is right before filing: Superior (general
 jurisdiction; exclusive over divorce, equity, title to land,
 felonies), State (civil of any amount except the Superior-exclusive
-subjects), or Magistrate ($15,000 cap, § 15-10-2(5); dispossessory and
-garnishment within the cap). See `ga-state-court`, `ga-magistrate`,
+subjects), or Magistrate ($15,000 cap, § 15-10-2(a)(5); garnishment
+within the cap; dispossessory under § 15-10-2(a)(6), where the cap
+does not limit the rent judgment, *Atlanta J's, Inc. v. Houston Foods,
+Inc.*, 237 Ga. App. 415 (1999), decided under the earlier $5,000 cap;
+check later treatment before relying on it). See `ga-state-court`, `ga-magistrate`,
 and the venue skills.
 
 ## Step 2 — Assemble a new civil action

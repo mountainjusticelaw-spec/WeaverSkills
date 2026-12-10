@@ -95,7 +95,7 @@ SELECT * FROM orders WHERE metadata @> '{"priority": "high"}';
 -- PostgreSQL: Find missing indexes
 SELECT
     schemaname,
-    tablename,
+    relname,
     seq_scan,
     seq_tup_read,
     idx_scan,
@@ -106,16 +106,21 @@ WHERE seq_scan > 0
 ORDER BY seq_tup_read DESC;
 
 -- Find unused indexes
+-- idx_scan counts scans on this server only, since statistics were last reset
+-- (stats_reset): check replicas and the reset time before dropping anything.
 SELECT
-    schemaname,
-    tablename,
-    indexname,
-    idx_scan,
-    pg_size_pretty(pg_relation_size(indexrelid)) as index_size
-FROM pg_stat_user_indexes
-WHERE idx_scan = 0
-  AND indexrelname NOT LIKE 'pg_toast%'
-ORDER BY pg_relation_size(indexrelid) DESC;
+    s.schemaname,
+    s.relname,
+    s.indexrelname,
+    s.idx_scan,
+    pg_size_pretty(pg_relation_size(s.indexrelid)) as index_size
+FROM pg_stat_user_indexes s
+JOIN pg_index i ON i.indexrelid = s.indexrelid
+WHERE s.idx_scan = 0
+  AND NOT i.indisunique      -- primary-key and unique indexes enforce constraints even when never scanned
+  AND NOT i.indisexclusion   -- so do exclusion-constraint indexes
+  AND s.indexrelname NOT LIKE 'pg_toast%'
+ORDER BY pg_relation_size(s.indexrelid) DESC;
 
 -- Find duplicate indexes
 SELECT
@@ -274,19 +279,10 @@ CREATE UNIQUE INDEX idx_daily_sales_day ON daily_sales_summary (day);
 -- Refresh strategy
 REFRESH MATERIALIZED VIEW CONCURRENTLY daily_sales_summary;
 
--- Auto-refresh with trigger (PostgreSQL)
-CREATE OR REPLACE FUNCTION refresh_daily_sales()
-RETURNS TRIGGER AS $$
-BEGIN
-    REFRESH MATERIALIZED VIEW CONCURRENTLY daily_sales_summary;
-    RETURN NULL;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER trigger_refresh_daily_sales
-AFTER INSERT OR UPDATE OR DELETE ON orders
-FOR EACH STATEMENT
-EXECUTE FUNCTION refresh_daily_sales();
+-- Run the refresh on a schedule (cron or the application's job runner), not from a
+-- trigger on orders: a refresh trigger recomputes the whole aggregate inside every
+-- writing transaction, so each INSERT, UPDATE or DELETE on orders pays for it.
+-- Where the summary must be current, maintain a summary table incrementally instead.
 ```
 
 ## Query Hints and Optimization
@@ -360,8 +356,8 @@ WHERE NOT blocked_locks.granted;
 -- Table bloat detection
 SELECT
     schemaname,
-    tablename,
-    pg_size_pretty(pg_total_relation_size(schemaname||'.'||tablename)) as size,
+    relname,
+    pg_size_pretty(pg_total_relation_size(relid)) as size,
     n_dead_tup,
     n_live_tup,
     ROUND(n_dead_tup * 100.0 / NULLIF(n_live_tup + n_dead_tup, 0), 2) as dead_pct
