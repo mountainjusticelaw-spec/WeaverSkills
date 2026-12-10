@@ -2872,6 +2872,50 @@
         "Risk class high: citations and filing-ready gates relied on in a matter (decision 0015)"
       ],
       "updated": "2026-12-10"
+    },
+    {
+      "name": "georgia-criminal-defense-elite",
+      "category": "legal",
+      "path": "skills/legal/georgia-criminal-defense-elite",
+      "version": "0.1.0",
+      "status": "structurally-checked",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10+ standard library (scripts/filing_gate.py, scripts/package_check.py)"
+        ],
+        "optional": [
+          "Research connectors for pulling statutes, rules and opinions in the session (for example Descrybe, Midpage); without one, every authority stays a lead",
+          "Account specialist skills named in references/skill-routing.md (ga-search-warrant-analyzer, ga-indictment-review, ga-404b-evidence-analyzer and others); not in this repository"
+        ],
+        "skills": [
+          "ga-research-standards",
+          "ga-criminal-deadline-sentinel",
+          "ga-statute-authority-ledger",
+          "ga-proposed-order-candor-gate"
+        ],
+        "credentials": [],
+        "network": "none required; pulls authority only through research connectors the session already has"
+      },
+      "evidence": [
+        "skills/legal/georgia-criminal-defense-elite/CHANGES.md",
+        "skills/legal/georgia-criminal-defense-elite/tests/test_scripts.py",
+        "skills/legal/georgia-criminal-defense-elite/references/workflows/README.md",
+        "skills/legal/georgia-criminal-defense-elite/evals/cases.md"
+      ],
+      "limitations": [
+        "Provenance: copied unchanged from the owner's Claude account skill (synced copy dated 2026-11-13; SHA-256 list in CHANGES.md), which is newer than the imported/repos snapshot; the owner is the author, so source.type stays original",
+        "Layer 3 stage workflows are a converted Lexis+ AI Protégé notebook the owner pasted on 2026-12-10, corrected where marked; source-reported, not checked against official text",
+        "The attack matrix carried from ga-criminal-defense-apex holds research leads only; the Apex authority map it cites was not carried",
+        "No authority row has all five checks; legal accuracy unevaluated; not evaluated under EVALUATION.md",
+        "The account copy is unchanged; installing this version, and archiving the superseded account skills, need owner approval (Tier 2)",
+        "The specialist analyzers it hands work to exist only in the owner's account, not in this repository"
+      ],
+      "updated": "2026-12-10"
     }
   ]
 }
