@@ -19,7 +19,7 @@ Decision 0038 left open whether WeaverSkills' own messages that are not law-offi
 1. **Owner decision.** Messages on GitHub need no owner approval.
 2. **Implemented convention: scope.** The owner may correct any of these points.
    - **What counts as a message on GitHub:** issues, comments, pull requests and reviews, in this repository or any other, including third-party repositories.
-   - **Where it is recorded:** in AUTHORIZATION.md 2.2.0, Tier 2 item 7 and the section 5 rule.
+   - **Where it is recorded:** in AUTHORIZATION.md 3.0.0, Tier 2 item 7 and the section 5 rule, and in control RSK-05 (CONTROLS.md 2.0.0).
    - **Law-office business:** the owner answered a question about messages that are not law-office business. A message on GitHub that is law-office business stays under section 5. An example is one addressed to a client, an opposing party or counsel, a court or an agency.
    - **Content limits:** a message on GitHub still may not carry confidential or client-privileged material. The information classes and Tier 2 item 9 apply unchanged.
 

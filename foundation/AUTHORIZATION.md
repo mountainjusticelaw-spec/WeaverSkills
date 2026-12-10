@@ -4,13 +4,13 @@
 |---|---|
 | Document ID | WS-POL-001 |
 | Document type | Policy |
-| Version | 2.2.0 |
+| Version | 3.0.0 |
 | Classification | Internal |
 | Policy owner | Owner |
 | Approver | Owner |
 | Review cycle | Annual, and on any change to an authority, tier or class |
 | Next scheduled review | 2027-11-26 |
-| Adoption status | Owner decision: adopted as written by the owner ([decision 0015](../decisions/0015-baseline-and-risk-classes.md), "Adoption"); earlier items per [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md). Version 2.0.1 adds only this table and section numbers ([decision 0030](../decisions/0030-governance-document-hierarchy.md)). Version 2.1.0 adds the section 5 rule on filings and outward communications, an owner decision with implemented-convention wording marked in the text ([decision 0038](../decisions/0038-owner-approval-for-filings-and-outward-communications.md)). Version 2.2.0 removes approval for messages on GitHub, an owner decision ([decision 0044](../decisions/0044-github-messages-need-no-owner-approval.md)) |
+| Adoption status | Owner decision: adopted as written by the owner ([decision 0015](../decisions/0015-baseline-and-risk-classes.md), "Adoption"); earlier items per [decisions/0003](../decisions/0003-owner-decisions-versus-incorporation.md). Version 2.0.1 adds only this table and section numbers ([decision 0030](../decisions/0030-governance-document-hierarchy.md)). Version 2.1.0 adds the section 5 rule on filings and outward communications, an owner decision with implemented-convention wording marked in the text ([decision 0038](../decisions/0038-owner-approval-for-filings-and-outward-communications.md)). Version 3.0.0 removes approval for messages on GitHub, an owner decision ([decision 0044](../decisions/0044-github-messages-need-no-owner-approval.md)) |
 | Controls | AUT-01 to AUT-05, INF-01 to INF-03, RSK-01 to RSK-05 in [CONTROLS.md](CONTROLS.md) |
 
 One baseline applies to every agent and skill. Extra controls attach only to the skills whose function needs them, by risk class (below), not to the whole firm. An engagement may add controls for its own work in `engagements/<name>/README.md`; it may not loosen Tier 2 without a recorded decision.
