@@ -17,7 +17,7 @@ description: >
   cites into this corpus for rule numbers, statute sections, and case
   authorities.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Georgia Law References
@@ -89,7 +89,11 @@ open source for the operative text.
   civil actions of **any amount** except the superior-exclusive
   classes — most debt and tort suits sit here).
 - **O.C.G.A. § 15-10-2** — Magistrate Court (civil jurisdiction
-  capped at **$15,000** in (a)(5), with no prejudgment attachment;
+  capped in (a)(5) at **$15,000** for actions filed through
+  December 31, 2026 and **$25,000** for actions filed on or after
+  January 1, 2027 (HB 999 (2026), Act 707, §§ 3 and 4(b); the
+  `title-15-courts.md` snapshot, current to March 2024, still shows
+  $15,000), with no prejudgment attachment;
   dispossessory and distress warrants in (a)(6)).
 - **O.C.G.A. § 15-10-41** — no jury trials in magistrate court; appeal
   **de novo** to State or Superior Court under Title 5, Ch. 3; no

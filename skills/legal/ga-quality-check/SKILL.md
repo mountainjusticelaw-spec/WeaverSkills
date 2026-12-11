@@ -15,7 +15,7 @@ description: >
   deadline confirmation via ga-deadlines, and confirmation of the
   correct court and venue. Provides a pre-flight checklist.
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # Georgia Pre-Filing Quality Check
@@ -26,7 +26,8 @@ metadata:
 > substantive review by counsel where stakes warrant.
 
 Use this skill as the **last step** before filing any Georgia court
-document. Two passes, then a pre-flight checklist.
+document. A format pass and a content pass (Passes 1 to 4 below), then
+a pre-flight checklist.
 
 > **WeaverSkills note (2026-11-17).** USCR 6.4 governs motions to compel discovery (see `../ga-law-references/references/court-rules/uniform-superior-court-rules.md`), not the setting of hearings. Do not cite USCR 6.4 as authority for a Rule Nisi or a hearing date. The Rule Nisi is a practice device used with a USCR 6.3 request for oral hearing; USCR 6.3 makes oral argument on summary judgment available on a separate written request filed with the motion or within five days after the response time. Confirm the assigned judge's procedure.
 
@@ -38,17 +39,31 @@ For a `.docx` filing, run `scripts/format-check.py` first:
 python3 scripts/format-check.py path/to/filing.docx
 ```
 
-The format-check script validates the **marketplace format baseline**:
+The **marketplace format baseline** is: US Letter paper; 1-inch
+margins; 12-point body font in Times New Roman, Arial or a similar
+serif; black ink only; double-spaced body; a footer with "Page X of Y",
+the document title and the case number; and continuous line numbering
+down the left margin.
 
-- US Letter paper (8.5" × 11")
-- 1-inch margins on all four sides
-- 12-point body font
-- Acceptable serif/sans family (Times New Roman / Arial)
-- Black ink only (no colored text / highlight / shading)
-- Double-spaced body
-- Footer with PAGE and NUMPAGES fields ("Page X of Y") plus the
-  document title and case number
-- Continuous line numbering down the left margin
+The script checks only part of that baseline. Report each item by
+how it was actually checked, never as "verified by the script" when
+the script does not look at it:
+
+| Item | What `format-check.py` does |
+|---|---|
+| Letter paper | FAIL unless 8.5" × 11" (WARN if landscape) |
+| Margins | FAIL if any margin is under 1" |
+| Body font size | FAIL if the most common size is under 12 pt; WARN if only some runs are smaller |
+| Font family | WARN only, never FAIL, for a font outside its list |
+| Black ink | WARN for up to five distinct color, highlight or shading values; FAIL only above five |
+| Line spacing | FAIL if the most common body spacing is under **1.5**; it does not require double spacing, and spacing set as an exact or minimum height gets only a WARN |
+| Footer | FAIL without PAGE and NUMPAGES fields and some title text; it does **not** look for the case number |
+| Line numbering | **Not checked** |
+
+So after the script runs, check by hand: double spacing (a 1.5-spaced
+body passes the script), the case number in the footer, line numbering
+if the baseline or the judge's order calls for it, and every WARN line
+(colored text can pass with only a WARN).
 
 Resolve any **FAIL** before continuing. Georgia has **no single
 statewide pleading-paper rule**; the baseline above is the default,
@@ -132,7 +147,9 @@ Whether the source is `.docx`, markdown, or text, verify the
   (USCR 6.2 — 30 days) deadlines are correct.
 - **Court / venue** — confirm the filing court is correct
   (Superior vs. State vs. Magistrate, by subject matter and the
-  $15,000 Magistrate cap) and the venue county is proper. See
+  Magistrate cap: $15,000 for cases filed through December 31, 2026,
+  $25,000 for cases filed on or after January 1, 2027, O.C.G.A.
+  § 15-10-2(a)(5) as amended by HB 999 (2026)) and the venue county is proper. See
   `ga-state-court`, `ga-magistrate`, and the venue skills.
 
 ## Pass 4 — Packet consistency
@@ -172,8 +189,9 @@ certificate of service):
 ## Common Georgia pre-filing failures
 
 1. **Wrong court** — a matter reserved to Superior Court filed in
-   State or Magistrate Court, or a claim over $15,000 filed in
-   Magistrate Court. A debt or tort suit may go in either State or
+   State or Magistrate Court, or a claim over the Magistrate cap filed
+   in Magistrate Court ($15,000 if filed through December 31, 2026;
+   $25,000 if filed on or after January 1, 2027). A debt or tort suit may go in either State or
    Superior Court (O.C.G.A. § 15-7-4(a)(2)).
 2. **Caption omits the file number or county** required by § 9-11-10.
 3. **Missing certificate of service** under § 9-11-5.

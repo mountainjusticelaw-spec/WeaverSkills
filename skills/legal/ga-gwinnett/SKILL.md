@@ -16,7 +16,7 @@ description: >
   discovery, and the domestic standing order. Layers on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Gwinnett County Trial Courts (Gwinnett Judicial Circuit)
@@ -33,7 +33,9 @@ is a single-county circuit (Gwinnett County only), seated at **75
 Langley Drive, Lawrenceville, Georgia** (*verify the current
 address*). Pick the right court first — Georgia splits trial
 jurisdiction mainly by **subject matter**, and Magistrate Court also
-has a $15,000 civil cap (O.C.G.A. § 15-10-2(a)(5)).
+has a civil cap (O.C.G.A. § 15-10-2(a)(5)): $15,000 for cases filed
+through December 31, 2026, $25,000 for cases filed on or after
+January 1, 2027 (HB 999 (2026), Act 707, §§ 3 and 4(b)).
 
 ## Which Gwinnett court
 
@@ -51,8 +53,9 @@ has a $15,000 civil cap (O.C.G.A. § 15-10-2(a)(5)).
   filed here.
 - **Magistrate Court of Gwinnett County** — one of Georgia's busiest
   magistrate courts, reported at roughly 21 judges (*verify against
-  the current bench*). Civil cap of **$15,000** (O.C.G.A.
-  § 15-10-2(a)(5)); dispossessory and distress proceedings come under
+  the current bench*). Civil cap of **$15,000** for cases filed
+  through December 31, 2026 and **$25,000** for cases filed on or after
+  January 1, 2027 (O.C.G.A. § 15-10-2(a)(5), as amended by HB 999); dispossessory and distress proceedings come under
   (a)(6), which states no dollar cap. **Post-judgment discovery** in
   magistrate court has **no dollar trigger**: the judgment creditor may
   use the statutory post-judgment interrogatories (O.C.G.A.
@@ -157,7 +160,7 @@ courthouse address change; treat any specific count or address here as
 
 - `ga-statewide-format` — format baseline (O.C.G.A. § 9-11-10 + USCR)
 - `ga-state-court` — State Court of Gwinnett County practice
-- `ga-magistrate` — Magistrate Court $15,000 / dispossessory mechanics
+- `ga-magistrate` — Magistrate Court cap ($15,000, or $25,000 for cases filed from January 1, 2027) / dispossessory mechanics
 - `ga-family-court` — divorce, equity, and the domestic standing order
 - `ga-consumer-debt` — debt-collection subject-matter bundle
 - `ga-first-30-days` — answer, defenses, counterclaims

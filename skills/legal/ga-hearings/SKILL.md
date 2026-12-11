@@ -17,7 +17,7 @@ description: >
   and Magistrate court hearing practice differs (including magistrate
   appeals and default judgments).
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Georgia Hearings
@@ -192,7 +192,9 @@ injunctions, contempt, post-judgment exams):
   (d) do not include magistrate civil hearings. Unless a proceeding is
   one of those listed, "the rules of evidence fully apply" (*Parker v.
   State*, 296 Ga. 586 (2015), as annotated to § 24-1-2). Civil claims
-  are capped at $15,000 (O.C.G.A. § 15-10-2(a)(5)); dispossessory and
+  are capped at $15,000 for cases filed through December 31, 2026 and
+  $25,000 for cases filed on or after January 1, 2027 (O.C.G.A.
+  § 15-10-2(a)(5), as amended by HB 999 (2026), Act 707, §§ 3 and 4(b)); dispossessory and
   distress proceedings are under (a)(6), which states no dollar cap.
   Hearings are short and parties commonly appear without a lawyer. A
   corporation, sole proprietorship, partnership or unincorporated

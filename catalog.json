@@ -1211,7 +1211,7 @@
       "name": "ga-cobb",
       "category": "legal",
       "path": "skills/legal/ga-cobb",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1247,7 +1247,7 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Cobb standing-order deadlines and fee (15/10-day affidavit, 30-day seminar, $50) and pro se e-filing are upstream-asserted; not found in the sources read on 2026-12-03 (see the notes in SKILL.md)"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-consumer-debt",
@@ -1381,7 +1381,7 @@
       "name": "ga-discovery",
       "category": "legal",
       "path": "skills/legal/ga-discovery",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1416,7 +1416,7 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "0.3.0 (2026-12-04): 45-day defendant response rule stated as the statute gives it and non-party requests under § 9-11-34(c) added; not evaluated"
       ],
-      "updated": "2026-12-04"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-draft-declaration",
@@ -1727,7 +1727,7 @@
       "name": "ga-file-packet",
       "category": "legal",
       "path": "skills/legal/ga-file-packet",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1766,13 +1766,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "§§ 9-11-3, 9-11-4, 9-11-4.1 and 15-6-11 checked against Justia 2025 and the firm CPA snapshot (2026-12-07 review); county e-filing platforms rest on the 2026-11-17 check; domestic standing orders and portal-generated forms not checked"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-first-30-days",
       "category": "legal",
       "path": "skills/legal/ga-first-30-days",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1809,13 +1809,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Answer timing checked against the 2025 Code text of § 9-11-12 (SB 68, effective 2025-04-21; (a)(2) and (j) read on Justia), the firm § 9-11-4, -15, -55 snapshots and § 15-10-43 (2026-12-07 review); SB 68's § 9(b) application to pending cases is Source-reported from the strategist's reference, not re-read"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-fulton",
       "category": "legal",
       "path": "skills/legal/ga-fulton",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1852,13 +1852,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "E-filing systems (georgiacourts.gov chart and Fulton court pages), MABCD entry rules and the Fulton Magistrate pamphlets checked 2026-12-08 by a research agent; §§ 15-5A-3 and 15-6-11 checked against the 2025 Code on Justia; whether Fulton Magistrate takes paper from self-represented filers not confirmed; judge counts and the 1976 State Court act not checked"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-gwinnett",
       "category": "legal",
       "path": "skills/legal/ga-gwinnett",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1895,13 +1895,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Magistrate post-judgment discovery (§§ 15-10-50, 9-11-69), the Uniform Transfer Rules page and Gwinnett's 2016 MABCD opt-in checked 2026-12-08 by a research agent; whether Gwinnett still participates in MABCD, the ADR program, standing-order numbers and judge counts not checked"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-hearings",
       "category": "legal",
       "path": "skills/legal/ga-hearings",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1938,13 +1938,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "USCR 5, 6.1-6.4, 7.1, 24.2 and 24.8, magistrate procedure (§§ 15-10-41, -42, 24-1-2, UMCR 31, 40) and appeal times (§§ 5-3-7, 44-7-56) checked 2026-12-08 against the firm USCR snapshot, courtrules.net, the 2025 Code and firm snapshots (independent reviewer); the Uniform State Court Rules and etiquette guidance not checked"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-law-references",
       "category": "legal",
       "path": "skills/legal/ga-law-references",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1981,13 +1981,13 @@
         "Statute snapshot labeled current as of 2024-03-28; court rules from a third-party mirror; USCR 5 text missing",
         "Authority index for service (§§ 9-11-4(d), 9-11-4.1), default and set-aside (§§ 9-11-55, 9-11-60), magistrate court (§§ 15-10-2, -41, -43), garnishment (§§ 18-4-4 to 18-4-6, -10, -15, -20) and exemptions (§§ 44-13-1, 44-13-100) checked 2026-12-09 against the firm snapshots, FindLaw text current to March 2024 and federal sources; the key cases, limitation periods, Title 19 and the FBPA pointers not re-checked"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-magistrate",
       "category": "legal",
       "path": "skills/legal/ga-magistrate",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2023,7 +2023,7 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Evidence, answer, entity appearance and appeal rules (§§ 24-1-2, 15-10-41, 15-10-43, 5-3-7, 44-7-56; UMCR 31, 40) checked 2026-12-09 against firm snapshots, FindLaw text current to March 2024 and the 2026-12-08 verification; whether a dispossessory rent judgment may exceed $15,000 is an open question; UMCR 31 (unofficial copies differ) and 40 and the 2024 SB 450 changes to §§ 15-10-41 and 44-7-56 are source-reported only"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-post-judgment",
@@ -2070,7 +2070,7 @@
       "name": "ga-pro-se",
       "category": "legal",
       "path": "skills/legal/ga-pro-se",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2105,13 +2105,13 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-quality-check",
       "category": "legal",
       "path": "skills/legal/ga-quality-check",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2150,13 +2150,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "format-check.py does not check line numbering or the case number despite the skill's description"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-schedule-hearing",
       "category": "legal",
       "path": "skills/legal/ga-schedule-hearing",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2191,7 +2191,7 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-state-court",

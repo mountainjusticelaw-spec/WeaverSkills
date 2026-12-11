@@ -17,7 +17,7 @@ description: >
   period, protective orders, supplementation, motions to compel with
   expenses, and subpoenas.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Georgia Discovery
@@ -208,7 +208,9 @@ O.C.G.A. § 9-11-37(b).
 
 ## Discovery in Magistrate Court
 
-Magistrate Court ($15,000 civil cap) runs a **relaxed** procedure
+Magistrate Court (civil cap $15,000 for cases filed through December
+31, 2026, $25,000 for cases filed on or after January 1, 2027,
+§ 15-10-2(a)(5) as amended by HB 999 (2026)) runs a **relaxed** procedure
 under O.C.G.A. §§ 15-10-40 to 15-10-53 in which the formal CPA
 discovery devices generally do not apply; discovery there is limited
 and court-directed. The full §§ 9-11-26 to 9-11-37 framework above is
