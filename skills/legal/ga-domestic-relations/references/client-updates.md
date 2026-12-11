@@ -1,6 +1,6 @@
 # Sub-skill 4 — Client updates
 
-Drafts updates for the attorney to approve and send. Nothing leaves the firm without the attorney's approval of that message.
+Drafts updates for the owner to approve before anyone sends them. Nothing leaves the firm without the owner's own approval of that message (decision 0038).
 
 ## Before drafting
 

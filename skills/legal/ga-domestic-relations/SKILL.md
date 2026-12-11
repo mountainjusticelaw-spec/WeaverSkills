@@ -1,6 +1,6 @@
 ---
 name: ga-domestic-relations
-description: Attorney-supervised Georgia domestic relations workbench - divorce, alimony, equitable division, custody and parenting plans, child support (including the guideline changes effective January 1, 2026), legitimation, modification, contempt and family violence protective orders. Five sub-skills - deadlines (residency, answer, financial affidavit, uncontested decree timing, family violence hearing, support-modification bar, discretionary and direct appeals), intake and conflicts with a safety screen, case workbench, client updates, and authority checks. Use for any Georgia family-law matter. Every date is PROPOSED until an attorney confirms it.
+description: Attorney-supervised Georgia domestic relations workbench - divorce, alimony, equitable division, custody and parenting plans, child support (including the guideline changes effective January 1, 2026), legitimation, modification, contempt and family violence protective orders. Six sub-skills - deadlines (residency, answer, financial affidavit, uncontested decree timing, family violence hearing, support-modification bar, discretionary and direct appeals), intake and conflicts with a safety screen, case workbench, client updates, authority checks, and a stage checklist with a related-deadline register and transition gates. Use for any Georgia family-law matter. Every date is PROPOSED until an attorney confirms it.
 ---
 
 # GA Domestic Relations
@@ -44,6 +44,7 @@ If an input is missing or two sources conflict, list it under MISSING / CONFLICT
 | 3 | Case workbench | [references/workbench.md](references/workbench.md) |
 | 4 | Client updates | [references/client-updates.md](references/client-updates.md) |
 | 5 | Authority checks | [references/authority-checks.md](references/authority-checks.md) |
+| 6 | Stage checklist (quick form, register, stage controls, transition gates; source-reported, sets no periods) | [references/stage-checklist.md](references/stage-checklist.md) |
 
 ## Method
 
@@ -52,7 +53,8 @@ If an input is missing or two sources conflict, list it under MISSING / CONFLICT
 3. **Deadlines.** Compute under rule 0 of references/deadlines.md; show raw and rolled dates; carry each rule's verification label. A standing order, rule nisi or scheduling order that sets a date controls; report both.
 4. **Appeal procedure is a judgment call.** Divorce, alimony and most domestic orders need a discretionary application; a child custody case (not a divorce with custody issues) may be directly appealable. State the procedure each date assumes and flag it for the attorney.
 5. **Check authority** before anything is filed or sent (sub-skill 5).
-6. **Send, file and calendar only on instruction** of the attorney for that item.
+6. **File, send and calendar only on approval.** Filings and messages to clients or anyone else outside the firm go out only after the owner approves that specific item (decision 0038); calendar entries are written only after the attorney approves them.
+7. **Stage control.** When a matter has several related deadlines or is about to change stage, work the section of sub-skill 6 for that stage and its transition gate. Sub-skill 6 adds checks; every period and computation still comes from sub-skill 1. Each date follows the date-source order in sub-skill 6: a date set by an order or contract in hand, a rule calculation, the earliest of conflicting supported dates (marked CONFLICTING), or UNKNOWN with immediate escalation when no date is supported; never an invented "protective" date.
 
 ## Output
 
@@ -65,7 +67,7 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 - Child support work states which guideline version applies (before or after January 1, 2026) and shows the worksheet inputs.
 - Appeal dates name the procedure assumed (discretionary application or direct appeal).
 - No contingent fee is proposed for securing a divorce or for the amount of alimony, support or property division.
-- Nothing leaves the firm without the attorney's approval of that item.
+- Nothing leaves the firm without the owner's own approval of that item (decision 0038).
 
 ## Known limitations
 
@@ -73,6 +75,7 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 - Circuit standing orders (automatic restraints, parenting seminars, mediation) vary by circuit and are not computed; the skill asks for them.
 - The child support worksheet must be run in the Georgia Child Support Calculator; the skill prepares inputs and checks results, it does not replace the calculator.
 - Juvenile court, adoption and international custody (Hague) matters are out of scope.
+- The stage checklist (sub-skill 6) is source-reported: converted from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed Word workbook of the same date. It states no periods and was not checked against Georgia authority; a filled-in copy belongs in the matter's own system, not in shared notes.
 - Not evaluated: structurally checked only.
 
 ## Platform notes

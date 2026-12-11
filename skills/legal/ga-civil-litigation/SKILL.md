@@ -1,6 +1,6 @@
 ---
 name: ga-civil-litigation
-description: Attorney-supervised Georgia civil litigation workbench for superior, state and magistrate court cases (contract, business tort, debt collection, declaratory and injunctive relief, defense of suits). Five sub-skills - deadlines (limitations, ante litem, answer, default, discovery, motions, offers of settlement, apportionment notice, voluntary dismissal, appeal clocks, including the 2025 SB 68 changes), intake and conflicts, case workbench (pleadings, motions, discovery, trial, preservation), client updates, and authority checks. Use for any Georgia civil matter that is not primarily domestic relations, real property, estates and trusts, or personal injury. Every date is PROPOSED until an attorney confirms it.
+description: Attorney-supervised Georgia civil litigation workbench for superior, state and magistrate court cases (contract, business tort, debt collection, declaratory and injunctive relief, defense of suits). Six sub-skills - deadlines (limitations, ante litem, answer, default, discovery, motions, offers of settlement, apportionment notice, voluntary dismissal, appeal clocks, including the 2025 SB 68 changes), intake and conflicts, case workbench (pleadings, motions, discovery, trial, preservation), client updates, authority checks, and a stage checklist with a related-deadline register and transition gates. Use for any Georgia civil matter that is not primarily domestic relations, real property, estates and trusts, or personal injury. Every date is PROPOSED until an attorney confirms it.
 ---
 
 # GA Civil Litigation
@@ -46,6 +46,7 @@ Run the sub-skill the request needs; a new matter usually runs 2, 1 and 3 in tha
 | 3 | Case workbench | [references/workbench.md](references/workbench.md) |
 | 4 | Client updates | [references/client-updates.md](references/client-updates.md) |
 | 5 | Authority checks | [references/authority-checks.md](references/authority-checks.md) |
+| 6 | Stage checklist (quick form, register, stage controls, transition gates; source-reported, sets no periods) | [references/stage-checklist.md](references/stage-checklist.md) |
 
 ## Method
 
@@ -54,7 +55,8 @@ Run the sub-skill the request needs; a new matter usually runs 2, 1 and 3 in tha
 3. **Compute, do not estimate.** Apply rule 0 of references/deadlines.md to every day count; show raw date, rolled date and the reason for any roll. A rule that requires an act *before* a day never rolls forward: if the last permitted day is not a business day, use the preceding business day and flag it. A scheduling order or other court order that sets a date controls over the default rule; report both and flag the difference.
 4. **Separate what is verified from what is not.** Each rule in references/deadlines.md carries a label. Carry the label into the output. An unverified rule produces a date marked CONFIRM RULE.
 5. **Check authority before it leaves the firm.** Every case, statute and rule cited in a draft goes through references/authority-checks.md.
-6. **Calendar and send only on instruction.** Calendar entries, filings and client messages leave the firm only after the attorney approves the specific item.
+6. **File, send and calendar only on approval.** Filings and messages to clients or anyone else outside the firm go out only after the owner approves that specific item (decision 0038); calendar entries are written only after the attorney approves them.
+7. **Stage control.** When a matter has several related deadlines or is about to change stage, work the section of sub-skill 6 for that stage and its transition gate. Sub-skill 6 adds checks; every period and computation still comes from sub-skill 1. Each date follows the date-source order in sub-skill 6: a date set by an order or contract in hand, a rule calculation, the earliest of conflicting supported dates (marked CONFLICTING), or UNKNOWN with immediate escalation when no date is supported; never an invented "protective" date.
 
 ## Output
 
@@ -73,7 +75,7 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING, STOPPED, and 
 - Ante litem and limitations questions name the defendant type and the claim type, because both change the period.
 - SB 68 (2025) changes are applied where they govern and flagged where applicability is unclear.
 - Drafts cite only authority that passed the five checks, or mark the citation UNVERIFIED.
-- Nothing is filed, sent or calendared without the attorney's approval of that item.
+- Nothing is filed or sent outside the firm without the owner's own approval of that item (decision 0038), and nothing is calendared without the attorney's approval.
 
 ## Known limitations
 
@@ -81,6 +83,7 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING, STOPPED, and 
 - Local standing orders, scheduling orders and judges' practices can shorten or change these periods; the skill reports the statutory or uniform-rule date and asks for the order.
 - Federal court, arbitration and administrative proceedings are out of scope.
 - No calculator script ships with this package; day counts follow rule 0 by hand or in ordinary date arithmetic.
+- The stage checklist (sub-skill 6) is source-reported: converted from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed Word workbook of the same date. It states no periods and was not checked against Georgia authority; a filled-in copy belongs in the matter's own system, not in shared notes.
 - Not evaluated: structurally checked only.
 
 ## Platform notes
