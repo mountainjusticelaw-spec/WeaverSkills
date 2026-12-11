@@ -54,7 +54,7 @@ If an input is missing or two sources conflict, list it under MISSING / CONFLICT
 4. **Appeal procedure is a judgment call.** Divorce, alimony and most domestic orders need a discretionary application; a child custody case (not a divorce with custody issues) may be directly appealable. State the procedure each date assumes and flag it for the attorney.
 5. **Check authority** before anything is filed or sent (sub-skill 5).
 6. **File, send and calendar only on approval.** Filings and messages to clients or anyone else outside the firm go out only after the owner approves that specific item (decision 0038); calendar entries are written only after the attorney approves them.
-7. **Stage control.** When a matter has several related deadlines or is about to change stage, work the section of sub-skill 6 for that stage and its transition gate. Sub-skill 6 adds checks; every period and computation still comes from sub-skill 1.
+7. **Stage control.** When a matter has several related deadlines or is about to change stage, work the section of sub-skill 6 for that stage and its transition gate. Sub-skill 6 adds checks; every period and computation still comes from sub-skill 1. Each date follows the date-source order in sub-skill 6: a date set by an order or contract in hand, a rule calculation, the earliest of conflicting supported dates (marked CONFLICTING), or UNKNOWN with immediate escalation when no date is supported; never an invented "protective" date.
 
 ## Output
 

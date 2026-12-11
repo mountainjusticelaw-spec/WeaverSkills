@@ -2424,10 +2424,10 @@
         "Georgia civil litigation (contract, business tort, collection, declaratory and injunctive relief) only; every date is PROPOSED until an attorney confirms it",
         "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
         "Limitations, ante litem, answer, default, discovery, motion, settlement-offer, apportionment and appeal deadlines; SB 68 (2025) changes",
-        "Stage checklist (references/stage-checklist.md) is source-reported from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed workbook of the same date; it adds register, stage and transition controls and sets no periods",
+        "Stage checklist (references/stage-checklist.md) is source-reported from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed workbook of the same date; it adds register, stage and transition controls and sets no periods; a four-path date-source order (sourced date, rule calculation, earliest of conflicting dates, or UNKNOWN with escalation) replaces any invented protective date",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "name": "elite-georgia-civil-litigation-strategist",
@@ -2508,10 +2508,10 @@
         "Georgia divorce, custody, child support, legitimation, modification and family violence orders only; every date is PROPOSED until an attorney confirms it",
         "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
         "Child support work follows the guidelines in effect from 2026-01-01; the official calculator still computes the figures",
-        "Stage checklist (references/stage-checklist.md) is source-reported from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed workbook of the same date; it adds register, stage and transition controls and sets no periods",
+        "Stage checklist (references/stage-checklist.md) is source-reported from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed workbook of the same date; it adds register, stage and transition controls and sets no periods; a four-path date-source order (sourced date, rule calculation, earliest of conflicting dates, or UNKNOWN with escalation) replaces any invented protective date",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-real-property",
