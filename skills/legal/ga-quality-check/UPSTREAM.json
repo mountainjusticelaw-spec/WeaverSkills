@@ -30,7 +30,7 @@
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "94f17aa30cc4202cb3d266cb31d050d478cc49e6863560e8396cb43812ca14e4"
+        "sha256": "c480d323acf4eb3e72aa9d56645006d9b30c6a9c61393bbd3e5165e453b07e5f"
       },
       "scripts/format-check.py": {
         "status": "modified",

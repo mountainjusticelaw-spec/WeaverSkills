@@ -51,19 +51,21 @@ the script does not look at it:
 
 | Item | What `format-check.py` does |
 |---|---|
-| Letter paper | FAIL unless 8.5" × 11" (WARN if landscape) |
-| Margins | FAIL if any margin is under 1" |
+| Letter paper | FAIL unless 8.5" × 11" (WARN if landscape); reads the first section only |
+| Margins | FAIL if any margin is under 1"; reads the first section only, so a later section with narrower margins is not checked |
 | Body font size | FAIL if the most common size is under 12 pt; WARN if only some runs are smaller |
-| Font family | WARN only, never FAIL, for a font outside its list |
-| Black ink | WARN for up to five distinct color, highlight or shading values; FAIL only above five |
-| Line spacing | FAIL if the most common body spacing is under **1.5**; it does not require double spacing, and spacing set as an exact or minimum height gets only a WARN |
+| Font family | PASS if any listed font (Times New Roman, Arial and a few serifs) appears anywhere, even if most text uses another font; WARN otherwise, never FAIL; reads only fonts set directly on text, not fonts set by a style |
+| Black ink | WARN for up to five distinct color, highlight or shading values; FAIL only above five; reads only color set directly on text, so color that comes from a style (a default Word heading, for example) is not seen |
+| Line spacing | FAIL if the most common body spacing is under **1.5**; it does not require double spacing. Paragraphs set to an exact or minimum height are left out of the count, so a mostly single-spaced document with a few double-spaced paragraphs can PASS; a WARN appears only when no paragraph uses ordinary spacing |
 | Footer | FAIL without PAGE and NUMPAGES fields and some title text; it does **not** look for the case number |
 | Line numbering | **Not checked** |
 
 So after the script runs, check by hand: double spacing (a 1.5-spaced
-body passes the script), the case number in the footer, line numbering
-if the baseline or the judge's order calls for it, and every WARN line
-(colored text can pass with only a WARN).
+body, or exact-height single spacing, can pass the script), the font
+used for the body text, colors set by styles (headings, for example),
+the case number in the footer, line numbering, margins in any later
+section, and every WARN line (colored text can pass with only a WARN,
+or with a PASS when the color comes from a style).
 
 Resolve any **FAIL** before continuing. Georgia has **no single
 statewide pleading-paper rule**; the baseline above is the default,

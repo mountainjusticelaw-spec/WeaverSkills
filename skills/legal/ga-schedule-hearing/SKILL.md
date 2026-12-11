@@ -37,12 +37,16 @@ accompanying **Notice of Hearing**.
 the court, all motions in civil actions, including those for summary
 judgment, shall be decided by the court without oral hearing, except
 motions for new trial and motions for judgment notwithstanding the
-verdict." Only summary judgment carries a right to oral argument, and
-only on a separate pleading titled "Request for Oral Hearing" filed
-with the motion or not later than five days after the time for
-response. For any other motion, the request asks the court to exercise
-its discretion; tell the user the judge may rule on the papers without
-signing a Rule Nisi. (Rule text: the USCR copy in
+verdict." Apart from motions for new trial and motions for judgment
+notwithstanding the verdict, which the rule excepts, USCR 6.3 gives a
+right to oral argument only on summary judgment, and only on a
+separate pleading titled "Request for Oral Hearing" filed with the
+motion or not later than five days after the time for response. For
+other motions, unless a statute or the court's order requires a
+hearing for that kind of motion (check before telling the user there
+is none), the request asks the court to exercise its discretion; tell
+the user the judge may rule on the papers without signing a Rule
+Nisi. (Rule text: the USCR copy in
 `../ga-law-references/references/court-rules/uniform-superior-court-rules.md`.)
 
 > **WeaverSkills note (2026-11-17).** USCR 6.4 governs motions to compel discovery (see `../ga-law-references/references/court-rules/uniform-superior-court-rules.md`), not the setting of hearings. Do not cite USCR 6.4 as authority for a Rule Nisi or a hearing date. The Rule Nisi is a practice device used with a USCR 6.3 request for oral hearing; USCR 6.3 makes oral argument on summary judgment available on a separate written request filed with the motion or within five days after the response time. Confirm the assigned judge's procedure.
@@ -58,7 +62,7 @@ when and where to appear.
 | Step | What happens |
 |---|---|
 | 1. File the motion | Stated with particularity under USCR 6.1 |
-| 2. Request oral argument | Under USCR 6.3: for summary judgment, a timely separate "Request for Oral Hearing" makes oral argument a matter of right; for other motions the court decides whether to hear argument |
+| 2. Request oral argument | Under USCR 6.3: for summary judgment, a timely separate "Request for Oral Hearing" makes oral argument a matter of right; for other motions the court decides whether to hear argument, unless a statute or order requires a hearing |
 | 3. Draft the Rule Nisi | Proposed order setting hearing date/time/place; leave date/time blank or propose dates |
 | 4. Coordinate with chambers | Get an available date from the judge's staff attorney / calendar clerk |
 | 5. Judge signs the Rule Nisi | The court sets the hearing date |
@@ -74,7 +78,7 @@ met. Count each period with `ga-deadlines` (O.C.G.A. § 1-3-1(d)(3)).
 | Written motion and notice of its hearing | Served **not later than 5 days** before the hearing, unless the CPA or a court order fixes a different period | O.C.G.A. § 9-11-6(d) |
 | Summary-judgment motion | Served **at least 30 days** before the hearing | O.C.G.A. § 9-11-56(c) |
 | Temporary hearing in a domestic case | Notice of the date served on the adverse party **at least 15 days** before, unless the court orders otherwise | USCR 24.2 |
-| Domestic financial affidavit (and child-support worksheet) | Served **at least 5 days** before any temporary or final hearing on support, alimony, property division or fees | USCR 24.2 |
+| Domestic financial affidavit (and child-support worksheet) | Served **at least 5 days** before any temporary or final hearing on support, alimony, property division or fees; in emergency actions, on or before the hearing date or as the court orders; not required where a complete separation agreement or consent order resolves all issues but divorce, unless the court orders | USCR 24.2 |
 
 Serve the motion and the notice by a method § 9-11-5 allows.
 If the date chambers offers is too close to meet a period, ask for a
