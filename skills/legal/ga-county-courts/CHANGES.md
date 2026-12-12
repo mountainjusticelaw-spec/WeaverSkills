@@ -10,6 +10,7 @@
 | 3 | `SKILL.md` frontmatter | `metadata.version` set to `0.3.0`, the catalog version. | One version number per package. | 2026-12-03 | Claude (claude-opus-5-5), daily review 2026-12-03 |
 | 4 | `SKILL.md` (description, step 4, agent-behavior paragraph) | Removed the statement that PeachCourt is "the eFileGA front end on a Tyler Odyssey backbone"; the step now lists Odyssey eFileGA, PeachCourt and GreenFiling/InfoTrack as the separate providers on the statewide chart, with a dated note. | The georgiacourts.gov e-file chart (read 2026-12-03) lists them as separate columns, and the firm's `ga-cobb` note treats them as separate platforms. | 2026-12-03 | Claude (claude-opus-5-5), daily review 2026-12-03 |
 | 5 | `SKILL.md` (step 4 note) | Removed "separate accounts"; the note now says the chart lists separate filing vendors and that sign-in sharing must be checked with the court and vendor. | Codex review of PR #106: the chart does not show whether accounts are separate. | 2026-12-03 | Claude (claude-opus-5-5), daily review 2026-12-03 |
+| 6 | `SKILL.md` (Magistrate Court locator and routing table); version 0.3.1 | Citation "§ 15-10-2(5)" corrected to "§ 15-10-2(a)(5)" in two places. | Finding left open by the 2026-12-11 independent review; the cap is in paragraph (a)(5). | 2026-12-12 | Claude (daily review) |
 
 Upstream-to-local diff: `python3 scripts/upstream.py diff --clone <clone of codearranger/claude-legal> --dest skills/legal/ga-county-courts`.
 

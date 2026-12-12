@@ -1294,7 +1294,7 @@
       "name": "ga-county-courts",
       "category": "legal",
       "path": "skills/legal/ga-county-courts",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1329,7 +1329,7 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "No evals/cases.md; the per-county workflow depends on live georgiacourts.gov and clerk pages that change"
       ],
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "name": "ga-deadlines",
@@ -1381,7 +1381,7 @@
       "name": "ga-discovery",
       "category": "legal",
       "path": "skills/legal/ga-discovery",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1416,7 +1416,7 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "0.3.0 (2026-12-04): 45-day defendant response rule stated as the statute gives it and non-party requests under § 9-11-34(c) added; not evaluated"
       ],
-      "updated": "2026-12-11"
+      "updated": "2026-12-12"
     },
     {
       "name": "ga-draft-declaration",
@@ -2197,7 +2197,7 @@
       "name": "ga-state-court",
       "category": "legal",
       "path": "skills/legal/ga-state-court",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2232,13 +2232,13 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-12"
     },
     {
       "name": "ga-statewide-format",
       "category": "legal",
       "path": "skills/legal/ga-statewide-format",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2277,13 +2277,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Applies line-numbered pleading paper and a double margin rule by default (upstream style, not a Georgia requirement); owner decision pending"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-12"
     },
     {
       "name": "ga-submit-order",
       "category": "legal",
       "path": "skills/legal/ga-submit-order",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2318,7 +2318,7 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-12"
     },
     {
       "name": "ga-criminal-deadline-sentinel",

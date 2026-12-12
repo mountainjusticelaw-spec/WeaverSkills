@@ -17,7 +17,7 @@ description: >
   period, protective orders, supplementation, motions to compel with
   expenses, and subpoenas.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Georgia Discovery
@@ -210,13 +210,30 @@ O.C.G.A. § 9-11-37(b).
 
 Magistrate Court (civil cap $15,000 for cases filed through December
 31, 2026, $25,000 for cases filed on or after January 1, 2027,
-§ 15-10-2(a)(5) as amended by HB 999 (2026)) runs a **relaxed** procedure
-under O.C.G.A. §§ 15-10-40 to 15-10-53 in which the formal CPA
-discovery devices generally do not apply; discovery there is limited
-and court-directed. The full §§ 9-11-26 to 9-11-37 framework above is
-the State / Superior Court regime. See `ga-magistrate`. Note that
-post-judgment discovery in aid of execution remains available under
-O.C.G.A. § 9-11-69 (see `ga-post-judgment`).
+§ 15-10-2(a)(5) as amended by HB 999 (2026)) has its own procedure
+(O.C.G.A. §§ 15-10-40 to 15-10-53), and pretrial discovery there is
+governed by **Uniform Magistrate Court Rule 40**:
+
+- Discovery under §§ 9-11-26 to 9-11-37 "is not favored", but the
+  court may entertain it on a **joint request of all parties**, and
+  may allow it to preserve testimony, obtain evidence from out of
+  state, minimize expense and similar purposes.
+- "No party or attorney may file any discovery request pursuant to
+  OCGA §§ 9-11-26 through 9-11-37 **without permission of the court**;
+  any such filing shall be a **nullity**." Ask for permission first;
+  do not serve interrogatories, requests for production or requests
+  for admission in magistrate court on the State/Superior Court
+  schedule above.
+- Where discovery is allowed, the magistrate may decline to rule on a
+  § 9-11-37 motion, which can then be renewed on de novo appeal.
+
+The full §§ 9-11-26 to 9-11-37 framework above is the State /
+Superior Court regime. Post-judgment discovery is different: § 9-11-69
+discovery in aid of execution is available in magistrate court
+notwithstanding § 15-10-42 (§ 15-10-50(g)), alongside the statutory
+post-judgment interrogatories of § 15-10-50 (see `ga-post-judgment`).
+Simplified procedure does not mean relaxed evidence: the rules of
+evidence apply at the magistrate trial (see `ga-magistrate`).
 
 ## Composition
 
@@ -225,7 +242,7 @@ O.C.G.A. § 9-11-69 (see `ga-post-judgment`).
   `ga-deadlines`
 - For drafting the motion to compel: `ga-draft-motion`
 - For the supporting affidavit / declaration: `ga-draft-declaration`
-- For the usual debt forum and the relaxed Magistrate procedure:
+- For the usual debt forum and the simplified Magistrate procedure:
   `ga-state-court`, `ga-magistrate`
 - For consumer-debt RFP / RFA / interrogatory banks and the
   business-records (O.C.G.A. § 24-8-803(6)) foundation fight:

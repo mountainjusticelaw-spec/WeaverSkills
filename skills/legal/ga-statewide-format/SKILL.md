@@ -18,7 +18,7 @@ description: >
   marketplace format baseline, line-numbered pleading paper, footer
   conventions, and Georgia citation format.
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # Georgia Statewide Court Document Formatting
@@ -82,15 +82,30 @@ live in the rule text and never drift here.
   papers subsequent to the original complaint, and the **certificate
   of service** (see below).
 - **Uniform Superior Court Rules (USCR)** govern practice in the
-  Superior Courts; the **Uniform State Court Rules** parallel them in
-  the State Courts, and the **Uniform Magistrate Court Rules** govern
-  Magistrate Court. **USCR 36** governs electronic filing.
+  Superior Courts; they also apply in the State Courts except where a
+  **Uniform State Court Rule** provides otherwise, and the **Uniform
+  Magistrate Court Rules** govern Magistrate Court. Within **USCR 36**
+  (filing and processing):
+  - **USCR 36.1** — "to the extent practical", papers are typed or
+    printed **on one side only**, in **blue or black ink**, on
+    **opaque white 8½ × 11 paper** (State Court has its own Rule 36.1;
+    check it for State Court filings);
+  - **USCR 36.3** — the caption states "the *exact* nature of the
+    pleading or the type of complaint";
+  - **USCR 36.4** — every **proposed judgment or order** carries the
+    preparer's printed name, bar number, address, telephone, fax and
+    email; signature pages stay with text of the document where
+    practicable, and a separate signature page must identify the
+    parties, the case number and the document;
+  - **USCR 36.16** — electronic filing.
 
 ## Paper and legibility
 
 Georgia does not impose a single statewide font / margin / spacing
-rule for pleadings. The marketplace applies a clean, e-filing-ready
-baseline **by default**, since no Georgia rule displaces it:
+rule for pleadings. USCR 36.1 fixes only the paper (8½ × 11, opaque
+white), one-sided printing and blue or black ink, "to the extent
+practical". The marketplace applies a clean, e-filing-ready baseline
+**by default** on top of that, since no Georgia rule displaces it:
 
 | Item | Baseline (confirm local rules) |
 |------|--------------------------------|
@@ -105,8 +120,17 @@ baseline **by default**, since no Georgia rule displaces it:
 
 Local rules of a specific court (and a judge's standing order) may add
 page limits on motions and briefs, chambers-copy requirements, and
-exhibit-tabbing conventions. `scripts/format-check.py` validates a
-generated `.docx` against this baseline and flags departures.
+exhibit-tabbing conventions.
+
+`scripts/format-check.py` checks **only part** of this baseline. It
+fails a body spaced under 1.5 (so 1.5 spacing passes; it does not
+require double spacing), never looks for line numbering or the case
+number in the footer, reads paper size and margins from the first
+section only, and reads fonts and colors only where they are set
+directly on text, not through styles. The full table of what each
+check does is in `ga-quality-check` (Pass 1). Report each baseline
+item by how it was actually checked: double spacing, line numbering,
+the footer case number and style-set colors are hand checks.
 
 ## Line numbering (pleading paper) — applied BY DEFAULT
 
@@ -378,6 +402,12 @@ pro se:
                                    [Party], Pro Se
 ```
 
+For a **proposed order or judgment**, USCR 36.4 also requires the
+preparer's **fax number** (the rule has no exception for a preparer
+without fax; ask the clerk what to put) and,
+for a self-represented preparer, the name, address, telephone and
+email without a bar number. See `ga-submit-order`.
+
 There is **no general verification requirement** under § 9-11-11 —
 most pleadings need only the signature, not a notarized verification —
 but certain equitable and extraordinary actions require verification
@@ -475,8 +505,9 @@ For `.docx` generation, use the `docx` npm package. Key points:
 - Apply the `lineNumbers` section property above (omit `start`); set
   it on every section if you use a two-section page-1 layout.
 
-Run `scripts/format-check.py` on the generated `.docx` to validate the
-baseline.
+Run `scripts/format-check.py` on the generated `.docx`, then make the
+hand checks listed under "Paper and legibility": the script covers
+only part of the baseline.
 
 ## Platform notes
 
