@@ -135,7 +135,7 @@ for the county before filing.
 |---|---|
 | A civil money/tort claim, any amount, **and the county has a State Court** | **State Court** (`ga-state-court`) |
 | A civil money/tort claim where the county has **no** State Court | **Superior Court** (per the county's circuit) |
-| Equity, divorce, title to land, or a felony | **Superior Court** (exclusive) |
+| Equity, divorce, title to land, or a felony | **Superior Court** (exclusive, except that equity is shared with the state-wide business court and the Georgia Tax Court; never State Court) |
 | A small civil claim within the § 15-10-2(a)(5) cap, dispossessory, or garnishment | **Magistrate Court** (`ga-magistrate`) |
 
 Confirm the subject-matter routing — the State/Superior split is by

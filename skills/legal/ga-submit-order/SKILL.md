@@ -63,14 +63,20 @@ proposed final judgment** you are asked to prepare.
 **Which date starts the clocks.** For appeals, "the filing with the
 clerk of a judgment, signed by the judge, constitutes the entry of a
 judgment" (O.C.G.A. § 5-6-31), and the notice of appeal is due within
-30 days after entry (§ 5-6-38(a)). The Court of Appeals has held that
+30 days after entry (§ 5-6-38(a)). Two cautions: a timely motion for
+new trial or for judgment notwithstanding the verdict moves that
+30-day clock to the order disposing of the motion, and some
+judgments (for example, many money judgments of $10,000 or less) can
+be appealed only by an application for discretionary appeal, not a
+notice of appeal (§ 5-6-35). Verify which route applies before
+counting. The Court of Appeals has held that
 the disposition-form requirement does not move that date: the
 § 9-15-14 fee-motion period ran from the § 5-6-31 filing, not from
 the later filing of the form (*Horesh v. DeKinder*, 295 Ga. App. 826
 (2009); see also *GMC Group, Inc. v. Harsco Corp.*, 293 Ga. App. 707
-(2008)). So calendar post-judgment deadlines from the date the
-signed judgment was filed, and never wait for the form before
-counting. Use `ga-deadlines` for the arithmetic.
+(2008)). So, as the conservative counting date, calendar
+post-judgment deadlines from the date the signed judgment was filed,
+and never wait for the form before counting. Use `ga-deadlines` for the arithmetic.
 
 ## Cardinal rule — conform the order to the ruling
 
@@ -116,7 +122,7 @@ Copy every other party or counsel of record, by mail if a party has no
 email address. Do not send a proposed order to chambers without
 copying the other side: judges "shall neither initiate nor consider ex
 parte communications by interested parties or their attorneys" (USCR
-4.1), and chambers may disregard an uncopied submission.
+4.1).
 
 **Before anything is sent.** Transmitting a proposed order to the
 court or emailing other parties is an outward communication. A
@@ -203,9 +209,9 @@ Once the judge signs and the clerk files (enters) the order:
    interlineate changes before signing.
 3. **Calendar any deadlines** the order imposes (e.g., "Defendant
    shall serve supplemental responses within 14 days") and note that
-   appeal and post-judgment clocks run from the date the signed order
-   was filed (O.C.G.A. § 5-6-31; see "Which date starts the clocks"
-   above).
+   appeal clocks run, and other post-judgment clocks are safest
+   counted, from the date the signed order was filed (O.C.G.A.
+   § 5-6-31; see "Which date starts the clocks" above).
 4. **Serve all parties** with a certificate of service; mail any
    party not on the e-filing system.
 5. **Final judgment:** confirm the civil case disposition form was

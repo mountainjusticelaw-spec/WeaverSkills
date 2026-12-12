@@ -122,15 +122,27 @@ Local rules of a specific court (and a judge's standing order) may add
 page limits on motions and briefs, chambers-copy requirements, and
 exhibit-tabbing conventions.
 
-`scripts/format-check.py` checks **only part** of this baseline. It
-fails a body spaced under 1.5 (so 1.5 spacing passes; it does not
-require double spacing), never looks for line numbering or the case
-number in the footer, reads paper size and margins from the first
-section only, and reads fonts and colors only where they are set
-directly on text, not through styles. The full table of what each
-check does is in `ga-quality-check` (Pass 1). Report each baseline
-item by how it was actually checked: double spacing, line numbering,
-the footer case number and style-set colors are hand checks.
+`scripts/format-check.py` checks **only part** of this baseline:
+
+- **Line spacing:** fails only a body whose most common spacing is
+  under 1.5, so 1.5 spacing passes; it does not require double
+  spacing, and paragraphs set to an exact or minimum height are left
+  out of the count.
+- **Font size:** resolved through styles and document defaults; fails
+  a most-common body size under 12 pt.
+- **Font family:** passes if any listed font appears anywhere, even
+  if the body uses another; reads only fonts set directly on text.
+- **Color:** reads only color set directly on text (a heading colored
+  by its style is not seen); up to five colors give only a WARN.
+- **Paper and margins:** read from the first section only.
+- **Footer:** needs PAGE and NUMPAGES fields and some title text; it
+  does not look for the case number.
+- **Line numbering:** not checked.
+
+Report each baseline item by how it was actually checked. Check by
+hand: double spacing, the body font, style-set colors, paper and
+margins in any later section, the footer case number, line
+numbering, and every WARN line.
 
 ## Line numbering (pleading paper) — applied BY DEFAULT
 
@@ -404,9 +416,8 @@ pro se:
 
 For a **proposed order or judgment**, USCR 36.4 also requires the
 preparer's **fax number** (the rule has no exception for a preparer
-without fax; ask the clerk what to put) and,
-for a self-represented preparer, the name, address, telephone and
-email without a bar number. See `ga-submit-order`.
+without fax; ask the clerk what to put). A self-represented preparer
+gives the same items without a bar number. See `ga-submit-order`.
 
 There is **no general verification requirement** under § 9-11-11 —
 most pleadings need only the signature, not a notarized verification —

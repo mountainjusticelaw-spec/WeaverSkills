@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-12-11. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
+Last updated: 2026-12-12. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
 
 ## In place
 
@@ -57,6 +57,10 @@ Last updated: 2026-12-11. The tables below describe the current state; dated cha
 **Evaluated skills are recorded (B-003).** Five of the six packages named above are `evaluated` (`security-and-hardening` returned to `structurally-checked` on 2026-12-02 when 0.3.0 failed critical T1 and T2, B-156); they were evaluated on Cursor, model Grok 4.7, judged by an agent that did not build or adapt them. Five packages passed every critical case on their single run. `idea-assessment`'s first run failed critical T1 and T2; a later run the same day passed them, and that later run is the one the status uses. They are not installed. `ga-statute-authority-ledger` 0.1.0 is `evaluated` as of 2026-11-26 (B-093) on the same platform and model; the run does not make any row VERIFIED. `independent-technical-auditor` 1.9.18 is `evaluated` as of 2026-12-02 on Claude, judged by two separate Claude agents (a case judge and an integrity-only judge) in fresh contexts (PR #104). The next evaluation queue is B-050 (`evidence-ingest` and `evidence-ingest-legal`) and B-047.
 
 ## Change log (newest first)
+
+### 2026-12-12
+
+- Daily review (branch `research/daily-skill-review-2026-12-12`, stacked on the open 2026-12-11 branch, PR #121; [record](reviews/daily/2026-12-12.md)): `ga-state-court` 0.3.0 states State Court Rule 6.2 (an opposing response is due 30 days after service or on the hearing date, whichever is sooner; for summary judgment § 9-11-56(c) governs opposing affidavits) and the § 15-7-4(a)(2) exception (felony, title to land and divorce exclusive to Superior Court; equity shared with the business court and Tax Court, never State Court); `ga-submit-order` 0.3.0 adds the § 9-11-58(b) civil case disposition form for final judgments, which date starts appeal clocks (§ 5-6-31, *Horesh v. DeKinder*), the USCR 36.4 preparer block and USCR 4.1, and a prepare-only rule; `ga-statewide-format` 0.3.0 cites USCR 36.1, 36.3 and 36.4 and stops saying `format-check.py` validates the whole baseline; `ga-discovery` 0.3.2 restates magistrate discovery from Uniform Magistrate Court Rule 40 (B-172 done); `ga-county-courts` 0.3.1 citation and equity row. All stay `structurally-checked`. Independent review: revise, five fixes made. New B-189, B-190.
 
 ### 2026-12-11
 

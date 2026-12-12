@@ -43,14 +43,17 @@ The State Court's jurisdiction (**O.C.G.A. § 15-7-4**) is
 **concurrent** with the Superior Court over civil actions **of any
 amount** — there is **no dollar ceiling** in State Court. What the
 State Court **cannot** hear is any action "in which exclusive
-jurisdiction is vested in the superior courts" (§ 15-7-4(a)(2)). The
-Constitution reserves four subjects to the **Superior Court** (Ga.
-Const. art. VI, § IV, ¶ I):
+jurisdiction is vested in the superior courts" (§ 15-7-4(a)(2)), and
+it has no equity jurisdiction. In practice that keeps these out of
+State Court:
 
-- **equity** (injunctions and other equitable relief);
-- **divorce**;
-- **title to land**;
-- **felony trials**.
+- **felony trials**, **title to land** and **divorce** — the subjects
+  the Constitution makes exclusive to the **Superior Court** (Ga.
+  Const. art. VI, § IV, ¶ I);
+- **equity** (injunctions and other equitable relief) — the same
+  paragraph gives it to the Superior Court concurrently with the
+  state-wide business court and the Georgia Tax Court, not to State
+  Court.
 
 A statute can reserve other matters to the Superior Court as well, so
 for anything outside an ordinary money claim, check before filing in
@@ -106,9 +109,20 @@ one is held) whichever occurs sooner**," unless the judge orders
 otherwise. In Superior Court (USCR 6.2) it is 30 days, with no
 hearing-date cut-off. If a hearing is set inside the 30 days, the
 response is due by the hearing date. Calendar it from the State Court
-rule, not the Superior Court one (*Milestone v. David*, 251 Ga. App.
-832 (2001), discusses the rule). Motions are still decided without a
-hearing unless the court orders one (USCR 6.3).
+rule, not the Superior Court one.
+
+**Summary judgment is the exception.** For a summary-judgment motion,
+§ 9-11-56(c) controls over State Court Rule 6.2 for opposing
+affidavits: they may be served at any time **"prior to the day of
+hearing"**, so the day before the hearing at the latest, not on it.
+But the court is not obliged to consider a late brief or other late
+responsive material (*Milestone v. David*, 251 Ga. App. 832 (2001),
+citing *Bell v. Norfolk Southern R. Co.*, 222 Ga. App. 788 (1996)).
+The safe course is to file the whole response within the Rule 6.2
+period. Motions other than for new trial and JNOV are decided without
+a hearing unless the court orders one (USCR 6.3); summary-judgment
+argument needs a separate "Request for Oral Hearing" filed with the
+motion or within 5 days after the response time.
 
 ## Commencement, the answer, and default
 
@@ -185,7 +199,8 @@ title-to-land / felony (those are Superior-exclusive regardless of
 amount), (3) the **30-day answer deadline (O.C.G.A. § 9-11-12(a))**
 and the **§ 9-11-55** default/open-default windows, (4) for any
 motion, the **State Court Rule 6.2** response deadline (30 days or
-the hearing date, whichever is sooner), and (5) the
+the hearing date, whichever is sooner; summary-judgment affidavits by
+the day before the hearing under § 9-11-56(c)), and (5) the
 county's **e-filing platform** (PeachCourt vs. Odyssey eFileGA) and
 local State Court rules — see `ga-county-courts`.
 
