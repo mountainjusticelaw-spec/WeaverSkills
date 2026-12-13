@@ -326,6 +326,12 @@ def speedy_rows(facts: dict, terms: list[Term], stopped: list[str] | None = None
     return _run([window, demand_clock], stopped)
 
 
+RECUSAL_NOTES = [
+    "USCR 25.1 excuses a late motion only if good cause is shown, and the motion may not delay the trial.",
+    "State Court matter: ATTORNEY CHECK which recusal rule the Uniform State Court Rules apply.",
+]
+
+
 def motions_rows(facts: dict, holidays: set[date], stopped: list[str] | None = None) -> list[Row]:
     def motions() -> list[Row]:
         arraigned = facts.get("arraignment_date") or facts.get("arraignment_waived_date")
@@ -341,15 +347,16 @@ def motions_rows(facts: dict, holidays: set[date], stopped: list[str] | None = N
         learned = facts.get("grounds_learned_date")
         if not learned:
             return []
-        return [make_row("Recusal motion (with affidavit)", "Uniform Superior Court Rules (recusal)",
-                         "grounds learned", parse_date(learned, "grounds_learned_date"), 5, holidays)]
+        return [make_row("Recusal motion (with affidavit)", "USCR 25.1",
+                         "grounds learned", parse_date(learned, "grounds_learned_date"), 5, holidays,
+                         notes=RECUSAL_NOTES)]
 
     def recusal_outer() -> list[Row]:
         if not (facts.get("grounds_learned_date") and facts.get("hearing_or_trial_date")):
             return []
-        return [make_row("Recusal motion outer limit", "Uniform Superior Court Rules (recusal)", "hearing/trial",
+        return [make_row("Recusal motion outer limit", "USCR 25.1", "hearing/trial",
                          parse_date(facts["hearing_or_trial_date"], "hearing_or_trial_date"), 10, holidays,
-                         backward=True, notes=["The earlier of the two recusal dates controls."])]
+                         backward=True, notes=["The earlier of the two recusal dates controls."] + RECUSAL_NOTES)]
 
     return _run([motions, recusal_learned, recusal_outer], stopped)
 

@@ -2324,7 +2324,7 @@
       "name": "ga-criminal-deadline-sentinel",
       "category": "legal",
       "path": "skills/legal/ga-criminal-deadline-sentinel",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2351,11 +2351,11 @@
       ],
       "limitations": [
         "Georgia criminal and DDS deadlines only; every date is PROPOSED until an attorney confirms it",
-        "Rules verified against public statute sources on 2026-11-18; re-verify after each legislative session",
+        "Rules verified against public statute sources on 2026-11-18 (USCR 25.1 source-reported 2026-12-13); re-verify after each legislative session",
         "Speedy trial needs the firm's term calendar and cannot see whether juries were impaneled",
         "Not evaluated; script tests use synthetic dates only"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-13"
     },
     {
       "name": "ga-statute-authority-ledger",
@@ -2399,7 +2399,7 @@
       "name": "ga-civil-litigation",
       "category": "legal",
       "path": "skills/legal/ga-civil-litigation",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2423,12 +2423,12 @@
       ],
       "limitations": [
         "Georgia civil litigation (contract, business tort, collection, declaratory and injunctive relief) only; every date is PROPOSED until an attorney confirms it",
-        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Rules checked against public sources on 2026-11-19, with re-checks dated in each row (latest 2026-12-13); each rule is labeled Verified or Source-reported, several read only in excerpts; re-verify after each legislative session",
         "Limitations, ante litem, answer, default, discovery, motion, settlement-offer, apportionment and appeal deadlines; SB 68 (2025) changes",
         "Stage checklist (references/stage-checklist.md) is source-reported from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed workbook of the same date; it adds register, stage and transition controls and sets no periods; a four-path date-source order (sourced date, rule calculation, earliest of conflicting dates, or UNKNOWN with escalation) replaces any invented protective date",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-12-11"
+      "updated": "2026-12-13"
     },
     {
       "name": "elite-georgia-civil-litigation-strategist",
@@ -2711,18 +2711,36 @@
       "name": "skill-library",
       "category": "operations",
       "path": "skills/operations/skill-library",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-12-10",
+      "updated": "2026-12-13",
       "evidence": [
         "decisions/0008-consolidate-skill-repositories.md",
         "imported/plugin-library/README.md",
-        "knowledge/records/2026-12-10-skill-audit.md"
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "skills/operations/skill-library/evals/cases.md"
+      ],
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (imported/plugin-library/scripts/find.py)",
+          "The library folder imported/plugin-library/ in a WeaverSkills checkout, or the private repository to clone"
+        ],
+        "optional": [
+          "GitHub access to clone mountainjusticelaw-spec/WeaverSkills when no checkout is present"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none, except a git clone of the private repository when no library folder is found"
+      },
+      "limitations": [
+        "Library copies are uninspected third-party text, built 2026-11-17; the index and ids go stale until the library is rebuilt",
+        "Not evaluated; evals/cases.md (written 2026-12-13) has not been run",
+        "Owner decisions open (2026-12-10 audit): SL-2 whether the always-on router is an installation needing a Tier 2 record, SL-3 whether library skills must pass the hidden-text scan before use, SL-5 which rule 'the rule against unverified legal authority' means"
       ]
     },
     {

@@ -119,7 +119,7 @@ USE WHEN: there is an arraignment date or arraignment waiver, a scheduling order
 RULES:
 - [O.C.G.A. § 17-7-110; USCR 31.1] All pretrial motions, demurrers and special pleas are due within 10 days after arraignment, unless the court extends the time in writing.
 - Then apply the circuit's criminal motions standing order from the assets. The stricter date controls; show both.
-- [Uniform Superior Court Rules, recusal] A recusal motion is due within 5 days after the facts for recusal are learned, and no later than 10 days before the hearing or trial, with an affidavit.
+- [USCR 25.1] A recusal motion is due within 5 days after the affiant first learned of the grounds, and no later than 10 days before the hearing or trial, with an affidavit, unless good cause is shown for missing those times; the motion may not delay the trial. In State Court, ask the attorney which recusal rule applies.
 
 COMPUTE:
 1. Motions deadline = arraignment (or waiver) date + 10 days, then "Georgia Time Computation."

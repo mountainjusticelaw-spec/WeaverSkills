@@ -79,7 +79,7 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING, STOPPED, and 
 
 ## Known limitations
 
-- Rule text was checked against public sources on 2026-11-19 (references/deadlines.md); some rules are labeled not re-verified. Statutes and court rules change; re-verify after each legislative session and before relying on a date in a filing.
+- Rule text was checked against public sources on 2026-11-19, with later re-checks dated in the row (references/deadlines.md); since 2026-12-13 no row is labeled Not re-verified, but several are Source-reported or were read only in excerpts. Statutes and court rules change; re-verify after each legislative session and before relying on a date in a filing.
 - Local standing orders, scheduling orders and judges' practices can shorten or change these periods; the skill reports the statutory or uniform-rule date and asks for the order.
 - Federal court, arbitration and administrative proceedings are out of scope.
 - No calculator script ships with this package; day counts follow rule 0 by hand or in ordinary date arithmetic.
@@ -93,4 +93,5 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING, STOPPED, and 
 
 ## Changelog
 
+- 0.2.1 (2026-12-13, daily review): the six rows labeled Not re-verified (§§ 9-3-30/31, 9-11-33/34/36, 9-11-68 open period, 9-2-60, 9-12-60) re-checked and relabeled, with the § 9-11-68(c) deemed-rejection rule and the 45-day defendant rule for all early discovery stated; State Court Rule 6.2 relabeled Source-reported (its official PDF is 404) with the summary-judgment caution, matching `ga-state-court`; eval cases T11 (critical) and T12 added.
 - 2026-12-10 (audit fix): critical eval T5 changed from the certificate-of-immediate-review route to direct appeal under § 9-11-56(h) within 30 days (Wed 2026-06-03), with the § 5-6-35(a) check; § 9-11-56(h) row added to the appeal table; § 9-11-4(d)(5) waiver-of-service answer row added; SB 68 § 9(b) and SB 69 seat-belt applicability stated from the as-passed acts.

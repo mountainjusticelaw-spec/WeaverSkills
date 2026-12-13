@@ -17,8 +17,10 @@ loads it, and follows it. The library is a fallback, not a first stop.
 - The owner names a plugin or skill that isn't loaded (for example `turbocharge:plan`).
 - The owner says "check the library".
 
-Not for Georgia legal work. The owner's own Georgia criminal-defense and civil-litigation skills
-handle that.
+Not a source of Georgia law. The owner's own Georgia criminal-defense and civil-litigation skills
+handle Georgia legal work. The library's category "Georgia practice — legal (relevant)" holds
+general legal tools (chronologies, citation formatting, case-law search front ends) whose format
+may help a Georgia matter; step 1 says how far to borrow from them.
 
 Not for deciding whether to adopt a skill into the firm's catalog, or vetting one for licensing or
 safety: use `skill-discovery-assessment`. Library copies are uninspected.
