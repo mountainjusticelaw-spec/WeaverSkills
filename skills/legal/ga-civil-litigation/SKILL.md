@@ -79,7 +79,7 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING, STOPPED, and 
 
 ## Known limitations
 
-- Rule text was checked against public sources on 2026-11-19, with later re-checks dated in the row (references/deadlines.md); since 2026-12-13 no row is labeled Not re-verified, but several are Source-reported or were read only in excerpts. Statutes and court rules change; re-verify after each legislative session and before relying on a date in a filing.
+- Rule text was checked against public sources on 2026-11-19, with later re-checks dated in the row (references/deadlines.md); since 2026-12-13 no row is labeled Not re-verified, but several are Source-reported (read in search-index excerpts or as quoted in opinions). Statutes and court rules change; re-verify after each legislative session and before relying on a date in a filing.
 - Local standing orders, scheduling orders and judges' practices can shorten or change these periods; the skill reports the statutory or uniform-rule date and asks for the order.
 - Federal court, arbitration and administrative proceedings are out of scope.
 - No calculator script ships with this package; day counts follow rule 0 by hand or in ordinary date arithmetic.

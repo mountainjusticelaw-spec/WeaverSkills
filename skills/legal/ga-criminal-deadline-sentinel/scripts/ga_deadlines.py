@@ -327,7 +327,7 @@ def speedy_rows(facts: dict, terms: list[Term], stopped: list[str] | None = None
 
 
 RECUSAL_NOTES = [
-    "USCR 25.1 excuses a late motion only if good cause is shown, and the motion may not delay the trial.",
+    "USCR 25.1 excuses a late motion only if good cause is shown, and the motion may not delay the trial or proceeding.",
     "State Court matter: ATTORNEY CHECK which recusal rule the Uniform State Court Rules apply.",
 ]
 
