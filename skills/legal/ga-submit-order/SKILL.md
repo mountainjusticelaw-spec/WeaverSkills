@@ -41,10 +41,17 @@ In Georgia, an order or judgment must be **in writing, signed by the
 judge and filed with the clerk** (O.C.G.A. § 9-11-58(a)), and "unless
 the court otherwise directs, no judgment shall be effective for any
 purpose until the entry of the same" (§ 9-11-58(b)). An oral ruling
-from the bench is **not yet an order**: nobody can be held in contempt
-of it or appeal from it until it is written, signed and filed. The
-proposed order you submit is not operative until the judge signs it
-and it is filed.
+from the bench is **not yet a judgment**: it cannot be appealed, and
+as a rule it cannot be enforced, until it is written, signed and
+filed (*Huffman v. Armenia*, 284 Ga. App. 822 (2007): contempt of an
+oral TRO not yet reduced to writing was error). Do not tell a party
+that compliance can wait for the new order, though. An existing
+written order may already require the conduct, and an oral directive
+that carries out that order can support contempt (*Chatfield v.
+Adkins-Chatfield*, 282 Ga. 190 (2007)); the court may also direct that
+a ruling take effect at once. Check the earlier orders before
+advising. The proposed order you submit is not operative until the
+judge signs it and it is filed.
 
 **Final judgments: the civil case disposition form.** Under
 § 9-11-58(b), entry of a judgment is the filing of the signed judgment
@@ -62,14 +69,28 @@ proposed final judgment** you are asked to prepare.
 
 **Which date starts the clocks.** For appeals, "the filing with the
 clerk of a judgment, signed by the judge, constitutes the entry of a
-judgment" (O.C.G.A. § 5-6-31), and the notice of appeal is due within
-30 days after entry (§ 5-6-38(a)). Two cautions: a timely motion for
-new trial or for judgment notwithstanding the verdict moves that
-30-day clock to the order disposing of the motion, and some
-judgments (for example, many money judgments of $10,000 or less) can
-be appealed only by an application for discretionary appeal, not a
-notice of appeal (§ 5-6-35). Verify which route applies before
-counting. The Court of Appeals has held that
+judgment" (O.C.G.A. § 5-6-31), and the general rule is a notice of
+appeal within 30 days after entry (§ 5-6-38(a)). Cautions before
+counting:
+
+- **Dispossessory judgments: 7 days, not 30.** In a dispossessory
+  action the notice of appeal (or petition for review) must be filed
+  with the trial court clerk "within seven days after the date the
+  judgment was entered" (O.C.G.A. § 44-7-56(b)(1)); see
+  `ga-hearings`.
+- **A motion for new trial or JNOV moves the 30-day clock only if it
+  is a proper vehicle for that ruling.** After a summary judgment it
+  is not: "A motion for new trial is not the proper vehicle to obtain
+  a re-examination of the grant of a summary judgment and a motion so
+  filed has no validity and will not extend the filing date of a
+  notice of appeal" (*Debter v. Stephens*, 297 Ga. 652 (2015)). After
+  a summary judgment, or any ruling without a trial, count from entry
+  of the judgment itself.
+- **Some judgments need an application for discretionary appeal**,
+  not a notice of appeal (for example, many money judgments of
+  $10,000 or less; § 5-6-35).
+
+Verify which route and which period apply before counting. The Court of Appeals has held that
 the disposition-form requirement does not move that date: the
 § 9-15-14 fee-motion period ran from the § 5-6-31 filing, not from
 the later filing of the form (*Horesh v. DeKinder*, 295 Ga. App. 826
