@@ -1,6 +1,6 @@
 # Sub-skill 1 — Real property deadlines
 
-Checked 2026-11-19 against the linked public sources. Labels: **Verified** (rule text read at the source that day), **Source-reported** (from an opinion, agency publication or bill text; confirm the codified text), **Not re-verified** (working knowledge; dates marked CONFIRM RULE).
+Checked 2026-11-19 against the linked public sources; rows marked 2026-12-14 were re-checked that day (daily review) in the Firecrawl government-law index, whose excerpts of code pages and opinions count as **Source-reported**, because the pages themselves could not be opened. Labels: **Verified** (rule text read at the source that day), **Source-reported** (from an opinion, agency publication or bill text; confirm the codified text), **Not re-verified** (working knowledge; dates marked CONFIRM RULE).
 
 ## 0. Computation of time — O.C.G.A. § 1-3-1(d)(3) — Verified 2026-11-18
 
@@ -12,12 +12,15 @@ Source: [Justia, § 1-3-1](https://law.justia.com/codes/georgia/title-1/chapter-
 
 | Rule | Period | Label | Source |
 |---|---|---|---|
+| Notice before filing for nonpayment, § 44-7-50 | Before filing a dispossessory for nonpayment of rent, the landlord must give the tenant a notice to vacate or pay all past due rent, late fees, utilities and other charges within **three business days** (2025 Code text). A drafting version of HB 404 (2024) (LC 50 0504) places this notice in subsection (c) and adds a subsection (d): the demand or notice is posted conspicuously on the door and delivered by statutory overnight delivery; whether (d) was enacted in that form was not confirmed. Judgment [attorney decides]: a missing or short notice may defeat or delay the filing; check it first. Filings on or after 2027-01-01: SB 406 (2026) adds a new subsection to § 44-7-50 effective that day (content not read; see the flag below) | Source-reported 2026-12-14 (three business days: index excerpt of the 2025 Code section and the DCA Landlord-Tenant Handbook; subsection letters and delivery: HB 404 drafting text only) | [Justia § 44-7-50 (2025)](https://law.justia.com/codes/georgia/title-44/chapter-7/article-3/section-44-7-50/); [HB 404 (2024)](https://www.legis.ga.gov/api/legislation/document/20232024/214640); [Landlord-Tenant Handbook](https://dca.georgia.gov/document/manuals/georgia-landlord-tenant-handbook/download) |
 | Dispossessory answer, § 44-7-51(b) | Tenant answers orally or in writing within 7 days of service; a last day on a weekend or legal holiday moves to the next business day | Verified | [Justia](https://law.justia.com/codes/georgia/title-44/chapter-7/article-3/section-44-7-51/); [Landlord-Tenant Handbook](https://dca.georgia.gov/document/manuals/georgia-landlord-tenant-handbook/download) |
-| Dispossessory appeal, § 44-7-56 | Within 7 days of the judgment; the 7-day limit also governs applications for discretionary review in dispossessory cases | Verified (annotations: Stubbs; untimely application dismissed) | [Justia](https://law.justia.com/codes/georgia/title-44/chapter-7/article-3/section-44-7-56/) |
+| Dispossessory appeal, § 44-7-56(b)(1) | Within 7 days of the date the judgment was entered (not the 30 days of § 5-3-7 for other magistrate appeals); the 7-day limit also governs applications for discretionary review in dispossessory cases | Verified (annotations: Stubbs; untimely application dismissed); subsection (b)(1) source-reported 2026-12-14 (Court of Appeals dismissal orders citing it) | [Justia](https://law.justia.com/codes/georgia/title-44/chapter-7/article-3/section-44-7-56/); [Court of Appeals order](https://efast.gaappeals.gov/download?filingId=82329c58-21af-4187-a8ee-ef5ab2d6c9b9) |
 | Possession pending appeal, § 44-7-56 | Tenant must pay rent found due into the court registry to remain in possession during the appeal | Source-reported (county magistrate court publication) | [Cherokee County Magistrate Court](https://www.cherokeecountyga.gov/Magistrate-Court/_resources/documents/dispossessory%20facts.pdf) |
 | Security deposit return, § 44-7-34(a) | Within 30 days after the landlord obtains possession; no deduction for ordinary wear and tear | Verified | [Justia](https://law.justia.com/codes/georgia/title-44/chapter-7/article-2/section-44-7-34/) |
 
 Flags: default rules on a missed dispossessory answer leave little discretion (annotation: Mt. Nebo Baptist Life Center); federal notice periods for covered properties and the bankruptcy stay [attorney checks].
+
+Flags (2026-12-14): (1) **SB 406 (2026)**, effective 2027-01-01 (Legislative Counsel's 2026 summary), adds a new subsection to § 44-7-50 (as-passed Section 8); its text was not read, and a news report says it lets a court make eviction records unavailable after motion and hearing (B-187). For any dispossessory filed or pending on or after 2027-01-01, read the new subsection before relying on this table. (2) HB 270 (2025), effective 2025-07-01, amended § 44-7-51 to widen the use of approved process servers; HB 270's text was not read; the 7-day answer row rests on § 44-7-51(b) as verified 2026-11-19 against the then-current text, so check the service method the summons recites. (3) Whether rent paid to stay in possession during an appeal goes to the trial court's or the reviewing court's registry after SB 450 (2024) is open (B-175).
 
 ## 2. Foreclosure under power of sale
 
@@ -34,7 +37,7 @@ Flags: wrongful-foreclosure and injunction strategy before the sale date [attorn
 | Step | Period | Label | Source |
 |---|---|---|---|
 | File the claim of lien | Within 90 days after completing the work or furnishing the material or machinery, in the superior court clerk's office of the county where the property lies | Verified | [Justia](https://law.justia.com/codes/georgia/title-44/chapter-14/article-8/part-3/section-44-14-361-1/) |
-| Send a copy to the owner | Promptly after filing, as the section requires (2 business days in the current text) | Not re-verified | same |
+| Send a copy to the owner | No later than 2 business days after the claim is filed of record, by registered or certified mail or statutory overnight delivery to the owner (or, if the owner's address cannot be found, to the contractor as the owner's agent) (§ 44-14-361.1(a)(2)) | Source-reported 2026-12-14 (index excerpt of the 2025 Code section) | same |
 | Commence the lien action | Within 365 days from filing the claim of lien, or the lien is unenforceable (§ 44-14-361.1(a)(3); § 44-14-367) | Verified 2026-12-10 (current text of both sections) | [Justia § 44-14-361.1 (2025)](https://law.justia.com/codes/georgia/title-44/chapter-14/article-8/part-3/section-44-14-361-1/); [Justia § 44-14-367 (2025)](https://law.justia.com/codes/georgia/title-44/chapter-14/article-8/part-3/section-44-14-367/) |
 | Notice of commencement of action | Filed with the clerk of the superior court of the county where the lien was filed, within 30 days after commencing the action (§ 44-14-361.1(a)(3)); a claim of lien may be disregarded if no notice of commencement was filed within 395 days from filing the lien (§ 44-14-367) | Verified 2026-12-10 (current text) | same |
 
@@ -53,7 +56,7 @@ Flags: lien waivers and releases on statutory forms (§ 44-14-366) can bar the c
 |---|---|---|---|
 | Prescription without color of title, § 44-5-163 | 20 years of qualifying possession | Verified | [Justia](https://law.justia.com/codes/georgia/title-44/chapter-5/article-7/section-44-5-163/) |
 | Prescription under color of title, § 44-5-164 | 7 years under written evidence of title | Verified | [Justia](https://law.justia.com/codes/georgia/title-44/chapter-5/article-7/section-44-5-164/) |
-| Damage to realty, § 9-3-30 | 4 years | Not re-verified | — |
+| Damage to realty, § 9-3-30 | 4 years after the right of action accrues (trespass upon or damage to realty) | Source-reported (index excerpt of the **2020** Code, re-checked for `ga-civil-litigation` on 2026-12-13; current text not read) | [Justia § 9-3-30 (2020)](https://law.justia.com/codes/georgia/2020/title-9/chapter-3/article-2/section-9-3-30/) |
 | Written contract (purchase and sale), § 9-3-24 | 6 years | Verified | [Justia](https://law.justia.com/codes/georgia/title-9/chapter-3/article-2/section-9-3-24/) |
 
 ## 6. Appeals

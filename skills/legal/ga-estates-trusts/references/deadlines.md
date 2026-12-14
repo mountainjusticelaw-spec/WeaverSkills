@@ -1,6 +1,6 @@
 # Sub-skill 1 — Estates and trusts deadlines
 
-Checked 2026-11-19 against the linked public sources. Labels: **Verified** (rule text read at the source that day), **Source-reported** (from bill text, an opinion or an agency page; confirm the codified text), **Not re-verified** (working knowledge; dates marked CONFIRM RULE).
+Checked 2026-11-19 against the linked public sources; rows marked 2026-12-14 were re-checked that day (daily review) in the Firecrawl government-law index, whose excerpts count as **Source-reported**, because the pages themselves could not be opened. Labels: **Verified** (rule text read at the source that day), **Source-reported** (from bill text, an opinion or an agency page; confirm the codified text), **Not re-verified** (working knowledge; dates marked CONFIRM RULE).
 
 ## 0. Computation of time — O.C.G.A. § 1-3-1(d)(3) — Verified 2026-11-18
 
@@ -44,16 +44,16 @@ Flags: federal qualified-disclaimer rules have their own requirements [attorney 
 
 | Rule | Period | Label | Source |
 |---|---|---|---|
-| Breach of trust, § 53-12-307 as amended by HB 327 (2025) | If the beneficiary was **sent** a written report that adequately disclosed the claim: 2 years after the date the report was sent. Otherwise: 6 years after the beneficiary discovered or reasonably should have discovered the subject of the claim | Verified (as-passed bill text); effective date and application to earlier reports not confirmed | [HB 327 (2025)](https://gov.georgia.gov/document/2025-signed-legislation/hb-327/download) |
+| Breach of trust, § 53-12-307 as amended by HB 327 (2025) | If the beneficiary was **sent** a written report that adequately disclosed the claim: 2 years after the date the report was sent. Otherwise: 6 years after the beneficiary discovered or reasonably should have discovered the subject of the claim | Verified (as-passed bill text: "if a beneficiary has received a written report" became "was sent a written report"); effective date **July 1, 2025** source-reported 2026-12-14 (Senate Research Office summary of 2025 legislation: signed May 14, 2025, Act 310; the House end-of-session report describes the change); the Act's effective-date and applicability sections were not read, so treatment of reports sent before that date is open | [HB 327 (2025)](https://gov.georgia.gov/document/2025-signed-legislation/hb-327/download); [Senate Research Office summary](https://www.legis.ga.gov/api/document/docs/default-source/senate-research-office-document-library/july-1-opla-final-passage-doc-pdf.pdf) |
 
-Flags: reports sent before HB 327 took effect were measured from receipt under the earlier text [attorney confirms which text governs]; adequacy of a report's disclosure [attorney decides].
+Flags: for a report sent before 2025-07-01, show both readings (2 years after the date sent; 2 years after the beneficiary received it, under the earlier text) and use the earlier date as the protective one until the attorney decides which text governs; for a report sent on or after 2025-07-01, the 2025 text applies; adequacy of a report's disclosure [attorney decides].
 
 ## 6. Appeals from probate court
 
 | Rule | Period | Label | Source |
 |---|---|---|---|
 | Direct appeal, § 15-9-123 | Probate courts that meet § 15-9-120(2) (county population over 90,000 and the judge's law-practice requirement): appeal directly to the Court of Appeals or Supreme Court, notice of appeal 30 days (§ 5-6-38) | Verified (Court of Appeals orders quoting the sections) | [Court of Appeals order](https://efast.gaappeals.gov/download?filingId=7bed0e97-b2df-4a40-b859-0c84e844f799) |
-| Appeal to superior court, § 5-3-20; de novo, § 5-3-29 | Other probate courts: appeal to superior court within 30 days of the decision; heard de novo | 30-day period not re-verified; de novo hearing verified | [Justia § 5-3-29 (2020)](https://law.justia.com/codes/georgia/2020/title-5/chapter-3/article-2/section-5-3-29/) |
+| Appeal to superior court, § 5-3-20(a); de novo, § 5-3-29 | Other probate courts: appeal to superior court "within 30 days of the date the judgment, order, or decision complained of was entered"; heard de novo | 30-day period source-reported 2026-12-14 (quoted in *Duncan v. Moreland*, 325 Ga. App. 364 (2013), and *Hunt v. Henderson*, 178 Ga. App. 688 (1986), as the index lists them; reporter cites not checked); de novo hearing verified | [Duncan v. Moreland](https://www.courtlistener.com/opinion/7929424/duncan-v-moreland/); [Hunt v. Henderson](https://www.courtlistener.com/opinion/1385574/hunt-v-henderson/); [Justia § 5-3-29 (2020)](https://law.justia.com/codes/georgia/2020/title-5/chapter-3/article-2/section-5-3-29/) |
 
 Flags: confirm the county's current census population and the judge's qualification before choosing the route; the firm's Appalachian Circuit counties are expected to fall under the superior-court route [attorney confirms].
 

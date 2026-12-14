@@ -2483,7 +2483,7 @@
       "name": "ga-domestic-relations",
       "category": "legal",
       "path": "skills/legal/ga-domestic-relations",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2503,22 +2503,23 @@
       "evidence": [
         "skills/legal/ga-domestic-relations/references/deadlines.md",
         "skills/legal/ga-domestic-relations/evals/cases.md",
-        "knowledge/records/2026-12-10-skill-audit.md"
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-14.md"
       ],
       "limitations": [
         "Georgia divorce, custody, child support, legitimation, modification and family violence orders only; every date is PROPOSED until an attorney confirms it",
-        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Rules checked against public sources on 2026-11-19, the protective-order length and child-selection rows again on 2026-12-14 from government-law index excerpts (Source-reported); each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
         "Child support work follows the guidelines in effect from 2026-01-01; the official calculator still computes the figures",
         "Stage checklist (references/stage-checklist.md) is source-reported from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed workbook of the same date; it adds register, stage and transition controls and sets no periods; a four-path date-source order (sourced date, rule calculation, earliest of conflicting dates, or UNKNOWN with escalation) replaces any invented protective date",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-12-11"
+      "updated": "2026-12-14"
     },
     {
       "name": "ga-real-property",
       "category": "legal",
       "path": "skills/legal/ga-real-property",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2538,21 +2539,23 @@
       "evidence": [
         "skills/legal/ga-real-property/references/deadlines.md",
         "skills/legal/ga-real-property/evals/cases.md",
-        "knowledge/records/2026-12-10-skill-audit.md"
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-14.md"
       ],
       "limitations": [
         "Georgia landlord-tenant, foreclosure, liens, tax sales, title and boundary disputes only; every date is PROPOSED until an attorney confirms it",
-        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Rules checked against public sources on 2026-11-19, several again on 2026-12-14 from government-law index excerpts (Source-reported); each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "SB 406 (2026) adds a subsection to O.C.G.A. § 44-7-50 effective 2027-01-01 that was not read; dispossessory work filed or pending on or after that date carries a flag (B-187)",
         "Federal overlays (bankruptcy stay, CARES Act, servicemember protections) are flagged, not computed",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-14"
     },
     {
       "name": "ga-estates-trusts",
       "category": "legal",
       "path": "skills/legal/ga-estates-trusts",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2572,15 +2575,16 @@
       "evidence": [
         "skills/legal/ga-estates-trusts/references/deadlines.md",
         "skills/legal/ga-estates-trusts/evals/cases.md",
-        "knowledge/records/2026-12-10-skill-audit.md"
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-14.md"
       ],
       "limitations": [
         "Georgia probate, estate administration, year's support, renunciation, caveats and trusts only; every date is PROPOSED until an attorney confirms it",
         "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
-        "HB 327 (2025) effective date and application to earlier trust reports not confirmed; federal tax deadlines are flags only",
+        "HB 327 (2025) effective date July 1, 2025 is source-reported (Senate Research Office summary); its application to trust reports sent before that date is not settled, so both readings are shown; federal tax deadlines are flags only",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-14"
     },
     {
       "name": "ga-personal-injury",
