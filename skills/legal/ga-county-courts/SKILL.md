@@ -17,7 +17,7 @@ description: >
   everywhere; local practice and standing orders vary by circuit.
   Layers on top of `ga-statewide-format`.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Georgia County Courts — Rest-of-State Roll-Up
@@ -78,7 +78,7 @@ the forum.
 ### 3. Locate the Magistrate Court
 
 Every county has a **Magistrate Court** for small-claims (within the
-current O.C.G.A. § 15-10-2(5) cap), dispossessory, and garnishment —
+current O.C.G.A. § 15-10-2(a)(5) cap), dispossessory, and garnishment —
 see `ga-magistrate`. Confirm the local Magistrate Court's filing
 practices and whether it supplies statement-of-claim forms.
 
@@ -135,8 +135,8 @@ for the county before filing.
 |---|---|
 | A civil money/tort claim, any amount, **and the county has a State Court** | **State Court** (`ga-state-court`) |
 | A civil money/tort claim where the county has **no** State Court | **Superior Court** (per the county's circuit) |
-| Equity, divorce, title to land, or a felony | **Superior Court** (exclusive) |
-| A small civil claim within the § 15-10-2(5) cap, dispossessory, or garnishment | **Magistrate Court** (`ga-magistrate`) |
+| Equity, divorce, title to land, or a felony | **Superior Court** (exclusive, except that equity is shared with the state-wide business court and the Georgia Tax Court; never State Court) |
+| A small civil claim within the § 15-10-2(a)(5) cap, dispossessory, or garnishment | **Magistrate Court** (`ga-magistrate`) |
 
 Confirm the subject-matter routing — the State/Superior split is by
 **subject, not dollar amount** (see `ga-state-court`).

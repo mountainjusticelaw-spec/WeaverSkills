@@ -15,7 +15,7 @@ description: >
   § 9-11-11, and courtroom etiquette and candor. Pro se litigants are
   held to the same procedural rules as licensed attorneys.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Pro Se Drafting for Georgia
@@ -79,7 +79,7 @@ amount above the Magistrate cap:
 |---|---|---|
 | **Superior Court** (O.C.G.A. § 15-6-8) | General jurisdiction; **exclusive** over divorce, equity, title to land, and felonies | 30 days (CPA) |
 | **State Court** (O.C.G.A. § 15-7-4) | Civil actions of **any amount** except the Superior-exclusive subjects; most debt-collection and tort suits land here in counties that have a State Court | 30 days (CPA) |
-| **Magistrate Court** (O.C.G.A. § 15-10-2) | Civil claims up to **$15,000** (§ 15-10-2(a)(5)); dispossessory under § 15-10-2(a)(6), where the $15,000 cap does not limit the judgment for rent (*Atlanta J's, Inc. v. Houston Foods, Inc.*, 237 Ga. App. 415 (1999), decided under the earlier $5,000 cap; check later treatment before relying on it; see `ga-magistrate`); garnishment within the cap | **30 days** after service of a statement of claim (O.C.G.A. § 15-10-43(c)); **7 days** after service of a dispossessory (eviction) summons (O.C.G.A. § 44-7-51(b)) |
+| **Magistrate Court** (O.C.G.A. § 15-10-2) | Civil claims up to **$15,000** if filed through December 31, 2026, and up to **$25,000** if filed on or after January 1, 2027 (§ 15-10-2(a)(5), as amended by HB 999 (2026), Act 707, §§ 3 and 4(b)); dispossessory under § 15-10-2(a)(6), where the cap does not limit the judgment for rent (*Atlanta J's, Inc. v. Houston Foods, Inc.*, 237 Ga. App. 415 (1999), decided under the earlier $5,000 cap; check later treatment before relying on it; see `ga-magistrate`); garnishment within the cap | **30 days** after service of a statement of claim (O.C.G.A. § 15-10-43(c)); **7 days** after service of a dispossessory (eviction) summons (O.C.G.A. § 44-7-51(b)) |
 
 Because most counties with high filing volume (Fulton, Cobb, Gwinnett)
 have all three trial courts, do not assume a debt or tort case is in
@@ -215,8 +215,9 @@ A pro se plaintiff cannot personally serve their own defendant.
 
 1. **Filing in the wrong court** — putting a matter within the
    Superior Court's exclusive jurisdiction (see the table above) in
-   State or Magistrate Court, or misjudging the $15,000 Magistrate
-   cap. A debt or tort suit may be filed in either State or Superior
+   State or Magistrate Court, or misjudging the Magistrate cap
+   ($15,000 for cases filed through December 31, 2026; $25,000 for
+   cases filed on or after January 1, 2027). A debt or tort suit may be filed in either State or Superior
    Court: State Court's civil jurisdiction is concurrent with the
    Superior Court's (O.C.G.A. § 15-7-4(a)(2)).
 2. **Missing the answer deadline** — 30 days in most cases, and not

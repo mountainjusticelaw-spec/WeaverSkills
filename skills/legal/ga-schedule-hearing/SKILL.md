@@ -14,7 +14,7 @@ description: >
   eFileGA, and addresses family-case calendaring through the assigned
   division.
 metadata:
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # Set a Hearing (Georgia)
@@ -33,6 +33,22 @@ and presented to chambers, that fixes the date and time the judge
 will hear the matter. This skill drafts that Rule Nisi and the
 accompanying **Notice of Hearing**.
 
+**A hearing is not automatic.** USCR 6.3: "Unless otherwise ordered by
+the court, all motions in civil actions, including those for summary
+judgment, shall be decided by the court without oral hearing, except
+motions for new trial and motions for judgment notwithstanding the
+verdict." Apart from motions for new trial and motions for judgment
+notwithstanding the verdict, which the rule excepts, USCR 6.3 gives a
+right to oral argument only on summary judgment, and only on a
+separate pleading titled "Request for Oral Hearing" filed with the
+motion or not later than five days after the time for response. For
+other motions, unless a statute or the court's order requires a
+hearing for that kind of motion (check before telling the user there
+is none), the request asks the court to exercise its discretion; tell
+the user the judge may rule on the papers without signing a Rule
+Nisi. (Rule text: the USCR copy in
+`../ga-law-references/references/court-rules/uniform-superior-court-rules.md`.)
+
 > **WeaverSkills note (2026-11-17).** USCR 6.4 governs motions to compel discovery (see `../ga-law-references/references/court-rules/uniform-superior-court-rules.md`), not the setting of hearings. Do not cite USCR 6.4 as authority for a Rule Nisi or a hearing date. The Rule Nisi is a practice device used with a USCR 6.3 request for oral hearing; USCR 6.3 makes oral argument on summary judgment available on a separate written request filed with the motion or within five days after the response time. Confirm the assigned judge's procedure.
 
 ## The Rule Nisi — Georgia's hearing-setting device
@@ -46,11 +62,27 @@ when and where to appear.
 | Step | What happens |
 |---|---|
 | 1. File the motion | Stated with particularity under USCR 6.1 |
-| 2. Request oral argument | Under USCR 6.3 (for summary judgment, a timely request makes oral argument a matter of right) |
+| 2. Request oral argument | Under USCR 6.3: for summary judgment, a timely separate "Request for Oral Hearing" makes oral argument a matter of right; for other motions the court decides whether to hear argument, unless a statute or order requires a hearing |
 | 3. Draft the Rule Nisi | Proposed order setting hearing date/time/place; leave date/time blank or propose dates |
 | 4. Coordinate with chambers | Get an available date from the judge's staff attorney / calendar clerk |
 | 5. Judge signs the Rule Nisi | The court sets the hearing date |
-| 6. Serve and file | Serve the signed Rule Nisi + Notice of Hearing on all parties; e-file |
+| 6. Serve and file | Serve the signed Rule Nisi + Notice of Hearing on all parties; e-file; check the notice periods below before accepting a date |
+
+## Notice periods — check before accepting a date
+
+A date from chambers is only usable if the notice rules can still be
+met. Count each period with `ga-deadlines` (O.C.G.A. § 1-3-1(d)(3)).
+
+| What | Period | Source |
+|---|---|---|
+| Written motion and notice of its hearing | Served **not later than 5 days** before the hearing, unless the CPA or a court order fixes a different period | O.C.G.A. § 9-11-6(d) |
+| Summary-judgment motion | Served **at least 30 days** before the hearing | O.C.G.A. § 9-11-56(c) |
+| Temporary hearing in a domestic case | Notice of the date served on the adverse party **at least 15 days** before, unless the court orders otherwise | USCR 24.2 |
+| Domestic financial affidavit (and child-support worksheet) | Served **at least 5 days** before any temporary or final hearing on support, alimony, property division or fees; in emergency actions, on or before the hearing date or as the court orders; not required where a complete separation agreement or consent order resolves all issues but divorce, unless the court orders | USCR 24.2 |
+
+Serve the motion and the notice by a method § 9-11-5 allows.
+If the date chambers offers is too close to meet a period, ask for a
+later date or an order shortening time; do not serve late and hope.
 
 ## Coordinating with chambers
 
@@ -157,12 +189,17 @@ Financial Affidavit and, where child support is at issue, the Child
 Support Worksheet were served on the other party at least 5 days
 before the hearing (USCR 24.2, as captured in
 `../ga-law-references/references/court-rules/uniform-superior-court-rules.md`),
-and check the domestic standing order for any filing requirement.
+and that notice of a temporary hearing date was served at least 15
+days before it (USCR 24.2, unless the court orders otherwise), and
+check the domestic standing order for any filing requirement.
 Without them the court may decline to reach the merits. Verify the
 current rule. Temporary
 hearings in family cases are commonly set by Rule Nisi the same way.
 
 ## Hearing-length estimation guidance
+
+These are rough planning estimates from the upstream package, not a
+rule or a measured figure (Estimate); chambers' own time slots control.
 
 | Motion type | Typical length |
 |---|---|

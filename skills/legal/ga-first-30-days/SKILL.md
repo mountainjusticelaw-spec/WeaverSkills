@@ -16,7 +16,7 @@ description: >
   publication, § 9-11-8(c) affirmative defenses, § 9-11-13(a)
   compulsory counterclaims, and § 9-11-15(a) amendment.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Georgia — First 30 Days After Service
@@ -93,7 +93,9 @@ first day excluded, last day counted, roll forward off a weekend or
   30-day CPA answer regime applies.
 - **Superior Court** handles general civil plus the subjects reserved
   to it (equity, title to land, divorce). Same 30-day answer.
-- **Magistrate Court** ($15,000 civil cap) runs an **informal**
+- **Magistrate Court** (civil cap $15,000 for cases filed through
+  December 31, 2026, $25,000 for cases filed on or after January 1,
+  2027, § 15-10-2(a)(5) as amended by HB 999 (2026)) runs an **informal**
   procedure under O.C.G.A. §§ 15-10-40 to 15-10-53 — the Civil Practice
   Act does not apply except as O.C.G.A. § 15-10-42 provides, but the
   rules of evidence do apply (O.C.G.A. § 24-1-2(b)). The answer is

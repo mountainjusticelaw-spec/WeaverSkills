@@ -17,7 +17,7 @@ description: >
   DE NOVO to State or Superior Court, none from a default judgment.
   Layers on top of `ga-statewide-format`.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Georgia Magistrate Court (Small Claims) — O.C.G.A. § 15-10-2
@@ -45,7 +45,12 @@ The core grants the bundle cares about:
 - **Civil claims up to the statutory cap (O.C.G.A. § 15-10-2(a)(5))**
   — "the amount demanded or the value of the property claimed does not
   exceed $15,000.00" (text current to March 2024 in the firm's
-  snapshot). Verify the current figure before relying on it.
+  snapshot). **HB 999 (2026), Act 707, § 3 raises the figure to
+  $25,000.00, and § 4(b) applies it "to any actions filed on or after"
+  January 1, 2027.** Use the filing date: $15,000 for a statement of
+  claim filed through December 31, 2026, $25,000 for one filed on or
+  after January 1, 2027. The snapshot does not yet show the change;
+  confirm the published Code text when it appears.
 - **Dispossessory and distress-warrant proceedings (O.C.G.A.
   § 15-10-2(a)(6))** — paragraph (6) states no dollar limit, and a
   judgment against the tenant is "for all rents due and for any other
