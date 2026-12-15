@@ -1,6 +1,6 @@
 # Sub-skill 1 — Domestic relations deadlines
 
-Checked 2026-11-19 against the linked public sources. Labels: **Verified** (rule text read at the source that day), **Source-reported** (from an opinion, agency page or bill text quoting the rule; confirm the codified text), **Not re-verified** (working knowledge; dates marked CONFIRM RULE).
+Checked 2026-11-19 against the linked public sources; rows marked 2026-12-14 were re-checked that day (daily review) in the Firecrawl government-law index, whose excerpts count as **Source-reported**, because the pages themselves could not be opened. Labels: **Verified** (rule text read at the source that day), **Source-reported** (from an opinion, agency page or bill text quoting the rule; confirm the codified text), **Not re-verified** (working knowledge; dates marked CONFIRM RULE).
 
 ## 0. Computation of time — O.C.G.A. § 1-3-1(d)(3) — Verified 2026-11-18
 
@@ -30,7 +30,7 @@ Source: [Justia, § 1-3-1](https://law.justia.com/codes/georgia/title-1/chapter-
 | Rule | Period | Label | Source |
 |---|---|---|---|
 | Hearing on petition, § 19-13-3(c) | Within 10 days of filing or as soon as practical, but not later than 30 days after filing; if no hearing within 30 days the petition stands dismissed unless the parties agree otherwise | Verified | [Justia](https://law.justia.com/codes/georgia/title-19/chapter-13/article-1/section-19-13-3/) |
-| Length of protective order, § 19-13-4 | Up to 1 year; may be converted to permanent on motion | Not re-verified | [Justia](https://law.justia.com/codes/georgia/title-19/chapter-13/article-1/section-19-13-4/) |
+| Length of protective order, § 19-13-4(c) | Effective for up to 1 year (the excerpt read begins "… up to one year"; its subject, and whether consent agreements are covered, were not seen); "upon the motion of a petitioner and notice to the respondent and after a hearing, the court in its discretion may convert a temporary order granted under this Code section to an order effective for not more than three years or to a permanent order." The expiry is the date the order states (path 1 of sub-skill 6); this row only bounds it | Source-reported 2026-12-14 (index excerpts of the 2025 Code section and the Secretary of State's copy; the USCR 39.7 order forms of 2026-02 carry the three-year and permanent options). A county clerk page shows a six-month limit, which Judgment reads as an older text: do not rely on clerk or agency summaries for the period. HB 177 (2025, effective July 1, 2025) amended § 19-13-4 (per `ga-family-law`); the index excerpt is of the 2025 Code, but the amendment's own text was not read | [Justia § 19-13-4 (2025)](https://law.justia.com/codes/georgia/title-19/chapter-13/article-1/section-19-13-4/); [USCR 39.7 forms (2026)](https://www.gasupreme.us/wp-content/uploads/2026/02/ORDER_USCR-39.7-forms-_FINAL2-Forms.pdf) |
 
 Flags: for a respondent client, the hearing date is the deadline to prepare and to decide on a consent agreement [attorney decides]; firearms consequences under federal law are not computed.
 
@@ -40,7 +40,7 @@ Flags: for a respondent client, the hearing date is the deadline to prepare and 
 |---|---|---|---|
 | Modification bar, § 19-6-15(k)(2) | No petition to modify by the same parent within 2 years of the final order on that parent's previous petition, except as the subsection lists (for example parenting-time exceptions) | Verified | [§ 19-6-15 through 2026](https://csc.georgiacourts.gov/wp-content/uploads/2024/07/OCGA-19-6-15-through-01-01-2026.pdf) |
 | Guideline changes effective 2026-01-01 | Parenting Time Deviation replaced by a Parenting Time Adjustment (new Schedule C); low-income adjustment changes; use the version in effect for the order being sought | Verified (Child Support Commission notice) | [CSC notice](https://csc.georgiacourts.gov/wp-content/uploads/2026/01/Using-Parenting-Time-Adj-and-Low-Income-Adj.pdf) |
-| Child's selection of custodial parent, § 19-9-3(a)(5) | At 14, the child's election is presumptive subject to the best-interest finding; at 11–13 the court considers the child's desires | Not re-verified | — |
+| Child's selection of custodial parent, § 19-9-3(a)(5) and the paragraph after it | At 14 or older, the child has the right to select the parent to live with, and the selection is presumptive unless that parent is determined not to be in the child's best interests; at 11 through 13 the judge shall consider the child's desires and educational needs. Not a deadline; what weight the selection carries in a modification [attorney decides] | Source-reported 2026-12-14 (index excerpt of the 2020 Code text; Court of Appeals opinions quoting (a)(5), e.g. *Woodruff v. Choate*, *Edler v. Hedden*; current text not read) | [Justia § 19-9-3 (2020)](https://law.justia.com/codes/georgia/2020/title-19/chapter-9/article-1/section-19-9-3/); [Woodruff v. Choate](https://www.courtlistener.com/opinion/3157038/woodruff-v-choate/) |
 
 ## 5. Post-decree and appeal
 

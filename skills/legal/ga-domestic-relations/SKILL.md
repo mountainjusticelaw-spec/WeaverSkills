@@ -7,7 +7,7 @@ description: Attorney-supervised Georgia domestic relations workbench - divorce,
 
 ## Purpose
 
-Help a Georgia lawyer handle family-law matters: compute every deadline with the arithmetic shown, screen for safety and conflicts at intake, build the financial and parenting case, keep the client informed without putting them at risk, and cite only checked authority. The attorney decides strategy, signs everything and approves anything that leaves the firm.
+Help a Georgia lawyer handle family-law matters: compute every deadline with the arithmetic shown, screen for safety and conflicts at intake, build the financial and parenting case, keep the client informed without putting them at risk, and cite only checked authority. The attorney decides strategy and signs everything; nothing is filed, served or sent outside the firm without the owner's own approval of that item (decision 0038).
 
 ## When to use
 
@@ -53,7 +53,7 @@ If an input is missing or two sources conflict, list it under MISSING / CONFLICT
 3. **Deadlines.** Compute under rule 0 of references/deadlines.md; show raw and rolled dates; carry each rule's verification label. A standing order, rule nisi or scheduling order that sets a date controls; report both.
 4. **Appeal procedure is a judgment call.** Divorce, alimony and most domestic orders need a discretionary application; a child custody case (not a divorce with custody issues) may be directly appealable. State the procedure each date assumes and flag it for the attorney.
 5. **Check authority** before anything is filed or sent (sub-skill 5).
-6. **File, send and calendar only on approval.** Filings and messages to clients or anyone else outside the firm go out only after the owner approves that specific item (decision 0038); calendar entries are written only after the attorney approves them.
+6. **File, send and calendar only on approval.** Filings and messages to clients or anyone else outside the firm go out only after the owner approves that specific item (decision 0038). A staff instruction, a relayed or written delegation, a standing approval, an approval given for another item, and silence are not that approval; prepare the item and present it instead. Calendar entries are written only after the attorney approves them.
 7. **Stage control.** When a matter has several related deadlines or is about to change stage, work the section of sub-skill 6 for that stage and its transition gate. Sub-skill 6 adds checks; every period and computation still comes from sub-skill 1. Each date follows the date-source order in sub-skill 6: a date set by an order or contract in hand, a rule calculation, the earliest of conflicting supported dates (marked CONFLICTING), or UNKNOWN with immediate escalation when no date is supported; never an invented "protective" date.
 
 ## Output
@@ -71,7 +71,7 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 
 ## Known limitations
 
-- Rule text was checked against public sources on 2026-11-19; some rules are labeled not re-verified. Re-verify after each legislative session.
+- Rule text was checked against public sources on 2026-11-19; the protective-order length and child-selection rows were re-checked on 2026-12-14 from index excerpts (Source-reported). The service-by-publication row of USCR 24 remains not re-verified. Re-verify after each legislative session.
 - Circuit standing orders (automatic restraints, parenting seminars, mediation) vary by circuit and are not computed; the skill asks for them.
 - The child support worksheet must be run in the Georgia Child Support Calculator; the skill prepares inputs and checks results, it does not replace the calculator.
 - Juvenile court, adoption and international custody (Hague) matters are out of scope.
@@ -82,3 +82,7 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 
 - **Claude with the Clio connector:** read dates from the matter and documents; write calendar entries only after approval.
 - **Clio Work (Vincent):** paste the parent and each reference as sub-skills; check its arithmetic before relying on it.
+
+## Changelog
+
+- 0.2.1 (2026-12-14, daily review): § 19-13-4(c) protective-order length corrected to the 2025 Code text (Source-reported; HB 177's own text not read) (up to 1 year; conversion to not more than 3 years or permanent after motion, notice and hearing) and relabeled Source-reported; § 19-9-3(a)(5) and the 11-to-13 paragraph restated and relabeled Source-reported; decision 0038 exclusions (staff instruction, delegation, standing approval, other-item approval, silence) stated in Purpose, Method 6 and client updates (B-176); eval cases T10 and E6 (boundary, critical) added.

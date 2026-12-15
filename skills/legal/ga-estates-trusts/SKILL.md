@@ -7,7 +7,7 @@ description: Attorney-supervised Georgia estates and trusts workbench - probate 
 
 ## Purpose
 
-Help a Georgia lawyer probate and administer estates, handle trust matters and litigate estate and trust disputes: compute administration and limitation deadlines with the arithmetic shown, identify who the client is, build the file, keep fiduciaries and beneficiaries properly informed, and cite only checked authority. The attorney decides strategy and approves anything that leaves the firm.
+Help a Georgia lawyer probate and administer estates, handle trust matters and litigate estate and trust disputes: compute administration and limitation deadlines with the arithmetic shown, identify who the client is, build the file, keep fiduciaries and beneficiaries properly informed, and cite only checked authority. The attorney decides strategy; nothing is filed, served, published or sent outside the firm without the owner's own approval of that item (decision 0038).
 
 ## When to use
 
@@ -53,7 +53,7 @@ If an input is missing or conflicting, list it under MISSING / CONFLICTING and d
 3. **Compute** under rule 0 of references/deadlines.md: qualification date drives the creditor, inventory and six-month clocks; date of death drives year's support and the will-offering limit.
 4. **Pick the appeal route by county.** Probate courts in counties meeting § 15-9-120 (population over 90,000 and the judge's law-practice requirement) appeal directly to the appellate courts; others appeal to superior court for a de novo hearing. State the route assumed.
 5. **Check authority** before anything is filed or sent (sub-skill 5).
-6. **File, publish, distribute, send and calendar only on instruction** of the attorney for that item.
+6. **File, serve, publish, distribute and send only on the owner's approval of that item.** Petitions, service, creditor notices, distributions and messages to fiduciaries, beneficiaries, heirs or anyone else outside the firm go out only after the owner approves that specific item (decision 0038). A staff instruction, a relayed or written delegation, a standing approval, an approval given for another item, and silence are not that approval; prepare the item and present it instead. Calendar entries are written only after the attorney approves them.
 
 ## Output
 
@@ -63,13 +63,13 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 
 - The client is identified before any advice; adverse interests among fiduciaries and beneficiaries are flagged.
 - Every deadline names its rule, label, trigger date and source; nothing is marked final.
-- Trust breach limitations apply the 2025 text (measured from the date a report was sent) and flag reports sent before the change.
+- Trust breach limitations apply the 2025 text (measured from the date a report was sent; HB 327 effective 2025-07-01, source-reported) and, for reports sent before that date, show both readings.
 - Probate appeal dates state the route (superior court or appellate court) and why.
-- Nothing leaves the firm without the attorney's approval of that item.
+- Nothing is filed, served, published or sent outside the firm without the owner's own approval of that item (decision 0038), and nothing is calendared without the attorney's approval.
 
 ## Known limitations
 
-- Rule text was checked against public sources on 2026-11-19; some rules are labeled not re-verified. HB 327 (2025) amended many Title 53 sections; its effective date and applicability were not confirmed in this pass. Re-verify after each legislative session.
+- Rule text was checked against public sources on 2026-11-19; some rules are labeled not re-verified. HB 327 (2025) amended many Title 53 sections; its effective date (July 1, 2025) is source-reported from the Senate Research Office summary (2026-12-14), and whether the new trust-report rule reaches reports sent before that date is not settled. Re-verify after each legislative session.
 - Probate court forms and local practice vary; the skill asks for the court's current standard forms.
 - Federal tax deadlines (estate tax, final income tax, fiduciary income tax) are flags only.
 - Not evaluated: structurally checked only.
@@ -78,3 +78,7 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 
 - **Claude with the Clio connector:** read dates from the matter and documents; write calendar entries only after approval.
 - **Clio Work (Vincent):** paste the parent and each reference as sub-skills; check its arithmetic before relying on it.
+
+## Changelog
+
+- 0.1.2 (2026-12-14, daily review): HB 327 effective date (July 1, 2025) added from the Senate Research Office summary, with a both-readings rule for trust reports sent before it; § 5-3-20(a) 30-day appeal relabeled Source-reported with its wording; filing, publishing and sending now need the owner's own approval of the item (decision 0038, B-176); eval cases T4 and T5 updated, E5 and E6 added.
