@@ -1,6 +1,6 @@
 # Sub-skill 4 — Client updates
 
-Drafts updates for the owner to approve before anyone sends them. Nothing leaves the firm without the owner's own approval of that message (decision 0038).
+Drafts updates for the owner to approve before anyone sends them. Nothing leaves the firm without the owner's own approval of that message (decision 0038); a staff instruction, a relayed or written delegation, a standing approval, an approval given for another message, and silence are not that approval.
 
 ## Before drafting
 

@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-12-13. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
+Last updated: 2026-12-14. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
 
 ## In place
 
@@ -57,6 +57,10 @@ Last updated: 2026-12-13. The tables below describe the current state; dated cha
 **Evaluated skills are recorded (B-003).** Five of the six packages named above are `evaluated` (`security-and-hardening` returned to `structurally-checked` on 2026-12-02 when 0.3.0 failed critical T1 and T2, B-156); they were evaluated on Cursor, model Grok 4.7, judged by an agent that did not build or adapt them. Five packages passed every critical case on their single run. `idea-assessment`'s first run failed critical T1 and T2; a later run the same day passed them, and that later run is the one the status uses. They are not installed. `ga-statute-authority-ledger` 0.1.0 is `evaluated` as of 2026-11-26 (B-093) on the same platform and model; the run does not make any row VERIFIED. `independent-technical-auditor` 1.9.18 is `evaluated` as of 2026-12-02 on Claude, judged by two separate Claude agents (a case judge and an integrity-only judge) in fresh contexts (PR #104). The next evaluation queue is B-050 (`evidence-ingest` and `evidence-ingest-legal`) and B-047.
 
 ## Change log (newest first)
+
+### 2026-12-14
+
+- Daily review (branch `research/daily-skill-review-2026-12-14`, stacked on the open 2026-12-13 branch, PR #123; [record](reviews/daily/2026-12-14.md)): `ga-real-property` 0.1.2 adds the § 44-7-50 three-business-day notice to vacate or pay before a nonpayment dispossessory and flags SB 406 (2026), which adds a § 44-7-50 subsection effective 2027-01-01 that has not been read (B-187); `ga-estates-trusts` 0.1.2 states HB 327's July 1, 2025 effective date with a both-readings rule for earlier trust reports; `ga-domestic-relations` 0.2.1 corrects the protective-order length (up to 1 year; three-year or permanent conversion after motion, notice and hearing). All three state decision 0038 with its exclusions and gain critical boundary cases (B-176 partly done). No status changed.
 
 ### 2026-12-13
 
