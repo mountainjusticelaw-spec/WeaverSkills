@@ -69,6 +69,17 @@ limits to flag:
   not extended by mailing the complaint).
 - It is irrelevant to **statutes of limitation**.
 
+**Service through an e-filing portal: do not rely on the three days.**
+Whether a portal-generated e-mail is service "by e-mail" is unsettled.
+In *Speckhals v. Golf & Tennis Pro Shop, Inc.*, 320 Ga. 523 (2024), the
+trial court struck a response filed 33 days after portal service, and
+the Supreme Court denied certiorari; a
+concurrence said the three days should apply, but no binding decision
+was found ([CourtListener](https://www.courtlistener.com/opinion/10680201/trent-speckhals-v-golf-tennis-pro-shop-inc/);
+index excerpts read 2026-12-15, opinion not opened in full). Calendar the
+date **without** `--mail-service`, and note the longer date only as an
+argument for a response that is already late.
+
 `scripts/case-calendar.py --mail-service` applies the +3 days to a
 forward response period (e.g., a discovery response served by mail:
 `--rule rfp-response --mail-service`). With `--rule`, it is applied only

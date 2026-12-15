@@ -4,7 +4,7 @@ import json
 import subprocess
 import sys
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
@@ -85,6 +85,37 @@ class CountTests(unittest.TestCase):
         self.assertIsNone(result["chosen"])
         self.assertEqual([item["days"] for item in result["variants"]], [30, 33])
 
+    def test_added_service_days_never_shorten_a_short_period(self):
+        # Asserts the forward clock with three days added is never earlier than the clock without
+        # them. Detects the defect found 2026-12-15: a 6-day period counts business days, but 6 + 3
+        # = 9 was counted as calendar days and could end first.
+        holidays = {date(2026, 9, 7), date(2026, 5, 25)}
+        day = date(2026, 1, 1)
+        while day < date(2027, 1, 1):
+            for days in range(1, 8):
+                plain = propose.count_period(
+                    day, days, holidays, False, "personal", "service-of-paper", "ocga-9-11-6"
+                )["results"][0]
+                mailed = propose.count_period(
+                    day, days, holidays, False, "mail", "service-of-paper", "ocga-9-11-6"
+                )["results"][0]
+                self.assertGreaterEqual(mailed["statute_roll"], plain["statute_roll"], (day, days))
+            day += timedelta(days=1)
+        # Served Friday 2026-09-04, Labor Day supplied: 6 business days end Tuesday 2026-09-15,
+        # while 9 calendar days would end Sunday 2026-09-13 and roll to Monday 2026-09-14.
+        pinned = propose.count_period(
+            date(2026, 9, 4), 6, holidays, False, "mail", "service-of-paper", "ocga-9-11-6"
+        )["results"][0]
+        self.assertEqual(pinned["statute_roll"], "2026-09-15")
+
+    def test_backward_count_cannot_run_from_service_of_a_paper(self):
+        # Asserts a backward count with the service trigger is refused. Detects three days being
+        # added to an "at least N days before" period, which no paper's service starts.
+        with self.assertRaisesRegex(ValueError, "backward"):
+            propose.count_period(
+                date(2026, 3, 31), 30, set(), True, "mail", "service-of-paper", "ocga-9-11-6"
+            )
+
     def test_supplied_christmas_rolls_and_december_24_does_not(self):
         christmas = {date(2026, 12, 25)}
         landed = propose.count_period(
@@ -158,6 +189,88 @@ class CheckTests(unittest.TestCase):
         self.assertTrue(any("operative_date" in item for item in problems))
         self.assertTrue(any("entered" in item for item in problems))
         self.assertTrue(any("sent" in item for item in problems))
+
+    def test_unlisted_fields_fail_at_every_level(self):
+        # Asserts a field name outside the draft's list is refused. Detects the gap found
+        # 2026-12-15, when verified_by, filed_on and entered_in_clio passed the checker, and the
+        # spellings an independent review found a word match would still miss.
+        for key in ("Verified", "verified_by", "filed_on", "entered_in_clio", "clientNotified",
+                    "verifiedby", "HTMLVerified", "verification_status", "approved_by", "docketed",
+                    "served_on", "calendar_entry", "state"):
+            with self.subTest(key=key):
+                problems = propose.check_proposal(proposal(row(**{key: "verified"})))
+                self.assertTrue(any("forbidden field" in item for item in problems), key)
+        source = row()
+        source["source"]["verified_by"] = "role"
+        computed = self._computed()
+        computed["computation"]["checked_by"] = "role"
+        result = self._computed()
+        result["computation"]["results"][0]["confirmed"] = True
+        instruction = row(embedded_instruction={
+            "text": "calendar this", "treated_as": "data", "done": True,
+        })
+        for nested in (source, computed, result, instruction):
+            self.assertTrue(any(
+                "forbidden field" in item for item in propose.check_proposal(proposal(nested))
+            ))
+        outer = proposal(row())
+        outer["approved"] = True
+        self.assertTrue(any("forbidden field" in item for item in propose.check_proposal(outer)))
+
+    def test_short_extended_period_needs_the_earliest_reading_as_protective(self):
+        # Asserts a 6-day period extended for mail service carries the earlier of its two readings
+        # and fails without a protective date on or before it. Detects a draft that shows only the
+        # later reading of an open question.
+        counted = propose.count_period(
+            date(2026, 9, 4), 6, {date(2026, 9, 7)}, False, "mail", "service-of-paper",
+            "ocga-9-11-6",
+        )
+        self.assertEqual(counted["results"][0]["statute_roll"], "2026-09-15")
+        self.assertEqual(counted["results"][0]["earliest_reading"], "2026-09-14")
+        short = row(
+            kind="DEADLINE-RULE", tier=2, clock="computed", stated_date=None,
+            computed_date="2026-09-15", law_status="unverified", status="unverified-law",
+            service="mail",
+            computation={
+                "trigger": "2026-09-04", "days": 6, "direction": "forward", "service": "mail",
+                "trigger_kind": "service-of-paper", "authority": "ocga-9-11-6",
+                "holidays": ["2026-09-07"], "results": counted["results"],
+            },
+        )
+        for late in (None, "2026-09-15"):
+            short["protective_date"] = late
+            self.assertTrue(any(
+                "2026-09-14" in item for item in propose.check_proposal(proposal(short))
+            ))
+        short["protective_date"] = "2026-09-14"
+        self.assertEqual(propose.check_proposal(proposal(short)), [])
+
+    def test_both_clocks_need_a_protective_date_at_every_tier(self):
+        # Asserts a Tier 2 e-filing-provider row without a protective date fails, and passes with
+        # the shorter clock's date. Detects a draft that shows day 33 with no warning that a
+        # court may treat day 30 as the last day.
+        counted = propose.count_period(
+            date(2026, 11, 2), 30, set(), False, "e-filing-provider", "service-of-paper",
+            "ocga-9-11-6",
+        )
+        short, long = (item["statute_roll"] for item in counted["results"])
+        both = row(
+            kind="DEADLINE-RULE", tier=2, clock="computed", stated_date=None,
+            computed_date=short, alternate_computed_date=long, law_status="unverified",
+            status="unverified-law", service="e-filing-provider", notes=["both clocks"],
+            computation={
+                "trigger": "2026-11-02", "days": 30, "direction": "forward",
+                "service": "e-filing-provider", "trigger_kind": "service-of-paper",
+                "authority": "ocga-9-11-6", "holidays": [], "results": counted["results"],
+            },
+        )
+        self.assertTrue(any(
+            "protective_date" in item for item in propose.check_proposal(proposal(both))
+        ))
+        both["protective_date"] = long
+        self.assertTrue(any("later" in item for item in propose.check_proposal(proposal(both))))
+        both["protective_date"] = short
+        self.assertEqual(propose.check_proposal(proposal(both)), [])
 
     def test_malformed_notes_are_reported(self):
         problems = propose.check_proposal(proposal(row(notes=3)))
@@ -450,6 +563,7 @@ class CheckTests(unittest.TestCase):
             law_status="unverified",
             service="e-filing-provider",
             notes=["both clocks"] if len(rolls) == 2 else [],
+            protective_date=rolls[0] if len(rolls) == 2 else None,
             computation={
                 "trigger": "2026-11-02",
                 "days": 30,

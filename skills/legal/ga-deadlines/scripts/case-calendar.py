@@ -614,7 +614,9 @@ def main():
         parser.error("--from is required")
 
     start = parse_date(args.from_date)
-    mail_note = "  +3 days added for service by mail/e-mail (O.C.G.A. § 9-11-6(e))"
+    mail_note = ("  +3 days added for service by mail/e-mail (O.C.G.A. § 9-11-6(e))\n"
+                 "  If the paper came through an e-filing portal, whether the 3 days apply is "
+                 "unsettled:\n  use the date without --mail-service")
 
     if args.rule:
         if args.rule not in RULES:

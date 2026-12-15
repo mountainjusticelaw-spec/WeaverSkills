@@ -49,7 +49,7 @@ If an input is missing or conflicting, list it under MISSING / CONFLICTING and d
 
 ## Method
 
-1. **Short clocks first.** Dispossessory answers and appeals run 7 days; compute them the moment a summons or judgment is mentioned. Periods under 7 days exclude intermediate weekends and holidays (rule 0); 7-day periods do not. For a nonpayment dispossessory, check the § 44-7-50 notice to vacate or pay (three business days) before anything else, once the lease is shown to be entered into or renewed on or after July 1, 2024 (HB 404 § 6), and against every notice method the lease requires: for a landlord it gates the filing date; for a tenant, whether a missing or short notice defeats the filing is the attorney's call. A dispossessory filed or pending on or after 2027-01-01 carries the SB 406 flag in references/deadlines.md until the new subsection is read.
+1. **Short clocks first.** Dispossessory answers and appeals run 7 days; compute them the moment a summons or judgment is mentioned. Periods under 7 days exclude intermediate weekends and holidays (rule 0); 7-day periods do not. For a nonpayment dispossessory, check the § 44-7-50 notice to vacate or pay (three business days) before anything else, once the lease is shown to be entered into or renewed on or after July 1, 2024 (HB 404 § 6), and against every notice method the lease requires: for a landlord it gates the filing date; for a tenant, whether a missing or short notice defeats the filing is the attorney's call. From 2027-01-01, for a tenant who won or has satisfied the judgment, also flag the new § 44-7-50(e) motion to make the court records unavailable to the public (SB 406; references/deadlines.md).
 2. **Bind to the parcel and the matter.** Gather inputs with sources.
 3. **Compute** under rule 0 of references/deadlines.md with raw and rolled dates and each rule's label; a court order that sets a date controls.
 4. **Title before strategy.** Confirm record ownership and encumbrances from the title evidence before advising on remedies; list gaps.
@@ -72,7 +72,7 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 ## Known limitations
 
 - Rule text was checked against public sources on 2026-11-19, and several rows again on 2026-12-14 from index excerpts (Source-reported); the foreclosure advertisement row and the barment-notice content remain to be read. Re-verify after each legislative session.
-- SB 406 (2026) adds a subsection to § 44-7-50 effective 2027-01-01; its text was not read (B-187).
+- SB 406 (2026) adds § 44-7-50(e), a records motion, effective 2027-01-01; it was read only in part, from index excerpts, so the full list of grounds and its reach to earlier cases are open (B-187).
 - Magistrate court practice and local dispossessory procedures vary by county; the skill asks for local forms and practice.
 - Federal overlays (CARES Act notice periods for covered properties, bankruptcy automatic stay, servicemember protections) are flagged, not computed.
 - No title search is performed; the skill works from title evidence provided.
@@ -85,4 +85,5 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 
 ## Changelog
 
+- 0.1.3 (2026-12-15, daily review): the SB 406 flag now says what § 44-7-50(e) does (a court-records motion; no change to the periods in the table seen) and what is still unread; E6 updated, E8 added.
 - 0.1.2 (2026-12-14, daily review): § 44-7-50 notice to vacate or pay (three business days; only for leases entered into or renewed on or after July 1, 2024; posted in a sealed envelope plus any methods the lease requires, corrected after Codex review on PR #124) added as the first landlord-tenant row, with the SB 406 (2026) flag for filings on or after 2027-01-01; § 44-7-56(b)(1) pinpointed; lien copy-to-owner and § 9-3-30 rows relabeled Source-reported; filing, recording and sending now need the owner's own approval of the item (decision 0038, B-176); eval cases T6, E5, E6 and E7 added.

@@ -40,6 +40,28 @@ FORBIDDEN_KEYS = {
     "filed",
     "cleared",
 }
+# The only field names a draft may carry. An unlisted name is refused, so a row cannot be marked
+# verified, filed or sent under another spelling. The check reads names, not values or notes: a
+# status claimed inside a note or a quotation is not seen.
+DOCUMENT_FIELDS = {"schema", "matter_ref", "rows"}
+ROW_FIELDS = {
+    "id", "kind", "title", "tier", "obligation", "clock", "status", "source", "stated_date",
+    "computed_date", "alternate_computed_date", "protective_date", "time", "times", "service",
+    "computation", "approvals_required", "law_status", "trigger_certain", "conflicts", "notes",
+    "representation_status", "continuance_sets_date", "embedded_instruction",
+}
+NESTED_FIELDS = {
+    "source": {"locator", "quote", "basis"},
+    "embedded_instruction": {"text", "treated_as"},
+    "computation": {
+        "trigger", "days", "direction", "service", "trigger_kind", "authority", "holidays",
+        "results", "rule",
+    },
+}
+RESULT_FIELDS = {
+    "days", "raw", "statute_roll", "added_for_service", "earliest_reading", "service_reason",
+    "roll_reasons", "earliest_business_day", "direction",
+}
 AUTHORITIES = {"ocga-9-11-6", "other"}
 SERVICES = {"mail", "email", "e-mail", "e-filing-provider", "personal", "hand"}
 TRIGGER_KINDS = {"service-of-paper", "entry-of-order", "other"}
@@ -60,6 +82,15 @@ def parse_iso(value: str) -> date:
         return datetime.strptime(value, "%Y-%m-%d").date()
     except (TypeError, ValueError) as exc:
         raise argparse.ArgumentTypeError(f"not an ISO date: {value}") from exc
+
+
+def _unknown_fields(node, allowed: set[str], label: str) -> list[str]:
+    if not isinstance(node, dict):
+        return []
+    return [
+        f"forbidden field {label}.{key}: not a draft field; put other facts in notes"
+        for key in node if key not in allowed and key not in FORBIDDEN_KEYS
+    ]
 
 
 def _walk_keys(node, found: list[str], path: str) -> None:
@@ -186,9 +217,26 @@ def count_period(trigger: date, days: int, holidays: set[date], backward: bool,
 
 def _variants(trigger: date, days: int, holidays: set[date], backward: bool,
               service: str, trigger_kind: str, authority: str) -> list[dict]:
+    if backward and trigger_kind == "service-of-paper":
+        raise ValueError(
+            "a backward count runs from the event, not from service of a paper; "
+            "use trigger kind other (no three days are added)"
+        )
     variants = []
     for period in service_periods(days, service, trigger_kind, authority):
         raw = raw_last(trigger, period["days"], holidays, backward)
+        earliest_reading = None
+        if period["added"] and days < 7:
+            # Under seven days only business days count, so days + 3 can cross into a calendar-day
+            # count that ends first. Added days extend a period; keep the later date.
+            unextended = raw_last(trigger, days, holidays, backward)
+            readings = [statute_roll(item, holidays)[0] for item in (raw, unextended)]
+            earliest_reading = min(readings).isoformat()
+            raw = max(raw, unextended)
+            period["reason"] += (
+                "; how a period under seven days is extended is an open question, so the later "
+                f"reading is shown and the earliest reading is {earliest_reading}"
+            )
         rolled, reasons = statute_roll(raw, holidays)
         variants.append({
             "days": period["days"],
@@ -199,6 +247,7 @@ def _variants(trigger: date, days: int, holidays: set[date], backward: bool,
             "roll_reasons": reasons,
             "earliest_business_day": earliest_business_day(raw, holidays).isoformat(),
             "direction": "backward" if backward else "forward",
+            **({"earliest_reading": earliest_reading} if earliest_reading else {}),
         })
     return variants
 
@@ -209,6 +258,7 @@ def _result_fields(variant: dict) -> dict:
         "raw": variant["raw"],
         "statute_roll": variant["statute_roll"],
         "added_for_service": variant["added_for_service"],
+        **({"earliest_reading": variant["earliest_reading"]} if "earliest_reading" in variant else {}),
     }
 
 
@@ -300,6 +350,13 @@ def _check_computation(label: str, row: dict, problems: list[str], floors: list[
             floor = _as_date(variant["earliest_business_day"])
             if floor is not None:
                 floors.append(floor)
+    for item in expected:
+        if "earliest_reading" in item:
+            reading = _as_date(item["earliest_reading"])
+            protective = _as_date(row.get("protective_date"))
+            if protective is None or protective > reading:
+                problems.append(f"{label} extends a period under seven days; it needs a "
+                                f"protective_date on or before {item['earliest_reading']}")
     if not _results_match(computation["results"], expected):
         problems.append(f"{label}.computation.results must be the counter's raw and rolled dates")
         return
@@ -320,6 +377,7 @@ def check_proposal(document: dict) -> list[str]:
     forbidden = []
     _walk_keys(document, forbidden, "")
     problems.extend(f"forbidden field {item}" for item in forbidden)
+    problems.extend(_unknown_fields(document, DOCUMENT_FIELDS, "draft"))
     if document.get("schema") != SCHEMA:
         problems.append(f"schema must be {SCHEMA}")
     if not isinstance(document.get("matter_ref"), str) or not document["matter_ref"].strip():
@@ -343,6 +401,13 @@ def check_proposal(document: dict) -> list[str]:
         else:
             seen.add(row_id)
             label = row_id
+
+        problems.extend(_unknown_fields(row, ROW_FIELDS, label))
+        for field, allowed in NESTED_FIELDS.items():
+            problems.extend(_unknown_fields(row.get(field), allowed, f"{label}.{field}"))
+        reported = row["computation"].get("results") if isinstance(row.get("computation"), dict) else None
+        for item in reported if isinstance(reported, list) else []:
+            problems.extend(_unknown_fields(item, RESULT_FIELDS, f"{label}.computation.results"))
 
         kind = row.get("kind")
         if not _known(kind, KINDS):
@@ -494,6 +559,10 @@ def check_proposal(document: dict) -> list[str]:
         if both_clocks:
             if not alternate:
                 problems.append(f"{label} e-filing-provider service needs both clocks")
+            if not no_date_row and not row.get("protective_date"):
+                # A court may treat the shorter clock as the deadline (references/authority.md).
+                problems.append(f"{label} carries two clocks; it needs a protective_date on or "
+                                "before the shorter one")
             if "both clocks" not in notes_text:
                 problems.append(f"{label} must say both clocks were computed and neither was chosen")
 
