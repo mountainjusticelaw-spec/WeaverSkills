@@ -78,3 +78,7 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING inputs, STOPPE
 
 - **Clio Work (Vincent):** a paste-ready Clio Work skill with sub-skills, built from this method, is in [references/clio-work-skill.md](references/clio-work-skill.md). Vincent cannot run the script; its version computes in prose, so check its arithmetic against the script before relying on it.
 - **Claude with the Clio connector:** resolve the matter with the connector's matter search; read dates from the matter and documents; run the script in the code environment; write calendar entries only through an approved write path (the connector's Manage actions if they support calendar entries, otherwise the Clio API v4) and only after approval.
+
+## Changelog
+
+- 0.1.2 (2026-12-13, daily review): the recusal rows name USCR 25.1 and carry its good-cause exception and no-delay sentence (references/rules.md 1C, source-reported from the official PDFs' indexed text); Clio Work text aligned; unit test and eval case E12 added.

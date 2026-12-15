@@ -275,3 +275,22 @@ Record: [reviews/daily/2026-12-09.md](../reviews/daily/2026-12-09.md).
 |---|---|---|---|---|
 | Lawve catalogue search for garnishment, post-judgment and small-claims skills | Lawve public catalogue via `lawvable_search_skills`, 2026-12-09 (queries "garnishment judgment collection debt defense exemptions", 15 results; "small claims magistrate court self-represented litigant", jurisdiction US, 11 results) | per listing | Search result titles and descriptions only | **No Georgia alternative found.** No result covers garnishment, judgment collection or small-claims procedure in any U.S. state; the U.S. litigation results are a Texas suite (`texas-civil-litigation`, `claim-value-capper` and others). Keep `ga-post-judgment` and `ga-magistrate`; the gap is better closed by a firm-built limit calculator (B-174) |
 | codearranger/claude-legal (upstream of today's three skills) | https://github.com/codearranger/claude-legal `HEAD` `ff9c340dc41afaee282de804db6ef0a481776b4d` (`git ls-remote`, 2026-12-09) | MIT | Revision only | **Unchanged** since the 2026-11-17 import; repairs stay local |
+
+## Candidates reviewed 2026-12-13 (daily review)
+
+Record: [reviews/daily/2026-12-13.md](../reviews/daily/2026-12-13.md).
+
+| Candidate | Source @ revision | License | What was read | Disposition |
+|---|---|---|---|---|
+| Lawve catalogue search for Georgia-usable criminal deadline skills (speedy trial, post-conviction, probation revocation) | Lawve public catalogue via `lawvable_search_skills`, 2026-12-13 (query "criminal speedy trial post-conviction appeal deadline probation revocation", 15 results) | — | Result titles and descriptions | **None fits.** The criminal hits are international tribunals (ICC, Kosovo, Extraordinary African Chambers, Central African Republic); none covers a US state criminal calendar. `ga-criminal-deadline-sentinel` has no catalogue alternative |
+| `litigation-deadline-calendar` (Dave Marcus, Lawve; scheduling orders to an Outlook or Google calendar file, with invites) | Lawve manifest, version 2026-11-05 | MIT (as listed) | Manifest only: `skill_md` is null and the file tree is empty, so the content could not be inspected | **Not assessable.** Possible fit for path 1 of `ga-civil-litigation`'s date-source order (dates set by a scheduling order) and for `docket-calendar`; sending invites to team members is outward communication only if it leaves the office. Re-check when the marketplace serves its files; inspection status stays none |
+| aitmpl catalogue search for an on-demand skill router (alternative to `skill-library`) | aitmpl MCP `search_components`, 2026-12-13 | — | Nothing: the server asked a question that an unattended run could not answer and timed out | **Not run.** Retry in a run with someone present |
+
+## Candidates reviewed 2026-12-14 (daily review)
+
+Record: [reviews/daily/2026-12-14.md](../reviews/daily/2026-12-14.md).
+
+| Candidate | Source @ revision | License | What was read | Disposition |
+|---|---|---|---|---|
+| Lawve catalogue search for probate, trust, landlord-tenant and real-property skills | Lawve public catalogue via `lawvable_search_skills`, 2026-12-14 (query "probate estate administration trust landlord tenant eviction real property title", 15 results) | per listing | Result titles and descriptions | **No Georgia or US-state alternative found** for `ga-estates-trusts` or `ga-real-property`. The nearest hits are `housing-disrepair-triage` (England and Wales) and `connecticut-divorce-planner` (Connecticut); none covers Georgia probate, dispossessory or lien practice |
+| `divorce-practice` (Stephane Boghossian, Lawve; jurisdiction-portable family-law co-counsel, eight modes) | Lawve manifest, version 2026-06-30 | AGPL-3.0 (as listed) | Manifest only: `skill_md` is null, the file tree is empty, and `skill://divorce-practice/SKILL.md` returned "not available (skill may have been delisted)" | **Not assessable.** Possible source of structure for `ga-domestic-relations` (modes for financial disclosure, QDRO, post-judgment); AGPL-3.0 would govern any adapted text, so adoption would need the owner's license decision. Inspection status stays none |
