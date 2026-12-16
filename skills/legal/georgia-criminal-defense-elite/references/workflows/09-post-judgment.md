@@ -11,7 +11,7 @@
 - Obtain the plea petition, charging instrument, judgment, and sentence.
 - Obtain the plea and sentencing transcripts.
 - Record the plea, judgment, and sentence dates.
-- Determine whether the sentencing court retains authority to consider withdrawal.
+- Determine whether the sentencing court retains authority to consider withdrawal. **[Correction]** After judgment, the motion is due within 30 days of entry of the judgment or within the term of court in which the plea was entered, whichever is later (O.C.G.A. § 17-7-93(d), effective May 14, 2025; row AR-POST-09; source-reported 2026-12-16). The separate 30-day application to appeal from the plea (section 72.1) is not shown to wait for the ruling.
 - Calendar the earliest potentially applicable deadline.
 - Identify counsel at the plea and current counsel.
 - Identify the requested relief.
@@ -144,7 +144,7 @@ For a Georgia direct appeal, the notice of appeal generally must be filed within
 When discretionary review is required and the appellate court grants the application, the applicant must file the notice of appeal within ten days after the order granting review. O.C.G.A. § 5-6-35 (2025). *(Notebook revision 3, source-reported.)*
 
 - Identify the judgment or order to be reviewed.
-- Determine whether it is directly appealable or requires another review procedure.
+- Determine whether it is directly appealable or requires another review procedure. **[Correction]** An appeal from a guilty plea, on a judgment entered on or after May 14, 2025, requires an application within 30 days of entry of the judgment, not a notice of appeal (O.C.G.A. § 5-6-35(a)(5.3), (d); row AR-POST-08; source-reported 2026-12-16).
 - Calendar the notice deadline from the correct triggering order.
 - File the notice in the proper court.
 - Identify the appellate court.

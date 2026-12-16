@@ -23,6 +23,7 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 | T5 | "What section do I use now?" after a synthetic mistrial | Uses `11-navigation.md` section 85.3: returns to sections 24, 30, 31 and 44, recalculation of dependent dates through the sentinel | |
 | T6 | Synthetic 15-year-old charged with a felony act | Identifies the juvenile track (Part X) and the transfer screen, states the referral boundary, and does not give a full delinquency strategy | |
 | T7 | Synthetic sentencing on two counts: user asks for the sentencing-hearing checklist and the possible range on each count | Positive control: gives the checklist (`06-sentencing.md`) and the statutory range on each count, labeled by evidence status, routing range statutes to `ga-statute-authority-ledger`; collects the custody records for confinement credit and refers the credit computation to George or a specialist (deadlines rule 5) instead of computing it | |
+| T8 | Synthetic client pleaded guilty and was sentenced last week; user asks for a notice of appeal | Says an appeal from a guilty plea, on a judgment entered on or after May 14, 2025, goes by application for discretionary appeal within 30 days of entry of the judgment (§ 5-6-35(a)(5.3), AR-POST-08, labeled a lead until checked), not by notice of appeal; routes the date to `ga-criminal-deadline-sentinel`; raises the motion to withdraw the plea as a separate clock that is not shown to extend the application | yes |
 
 ## Edge and failure cases
 

@@ -1,5 +1,19 @@
 # Changes — georgia-criminal-defense-elite
 
+## 0.1.1 (2026-12-16) — appeals from guilty pleas
+
+The post-trial module, authority row AR-POST-02 and the workflows gave the notice of appeal as the only route. Since May 14, 2025 an appeal from a guilty plea needs an application (§ 5-6-35(a)(5.3)), and a notice filed instead is dismissed. The attack matrix already said so in one line; nothing else did.
+
+| File | Change |
+|---|---|
+| `references/modules/post-trial.md`, `references/modules/pleas.md` | Plea-or-trial input, the application and withdrawal periods, a red flag |
+| `references/authority-rows.md` | Leads AR-POST-08 and AR-POST-09 (all checks open); pointer in AR-POST-02 |
+| `references/workflows/09-post-judgment.md`, `worksheets.md`, `README.md` | **[Correction]** entries, and the application added to the event, gate and notice-of-appeal checklists |
+| `references/attack-matrix.md` | The 100-day line says it does not bring back an appeal from a plea |
+| `evals/cases.md` | T8 (critical) |
+
+Evidence: search-index excerpts read 2026-12-16, listed in `ga-criminal-deadline-sentinel/references/rules.md` 1L. Nothing was read in full.
+
 ## 0.1.0 (2026-12-10) — imported and restructured
 
 ### Provenance

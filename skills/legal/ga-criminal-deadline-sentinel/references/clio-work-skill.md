@@ -27,7 +27,7 @@ Computes Georgia criminal-case and DDS administrative license deadlines from a m
 ```
 User opens or updates a Georgia criminal matter and asks for deadlines, a calendar, "what's due" or a docket check.
 User uploads a DDS 1205 notice, traffic citation, accusation, indictment, arraignment notice, scheduling order, trial notice, judgment, sentence or revocation order.
-User asks about the ALS hearing deadline, a speedy trial demand, the motions deadline, discovery deadlines, a recusal deadline, the 90-day indictment rule, a motion for new trial, a notice of appeal, a discretionary application, sentence modification, out-of-time relief or habeas timing.
+User asks about the ALS hearing deadline, a speedy trial demand, the motions deadline, discovery deadlines, a recusal deadline, the 90-day indictment rule, a motion for new trial, a notice of appeal, an appeal from or withdrawal of a guilty plea, a discretionary application, sentence modification, out-of-time relief or habeas timing.
 ```
 
 **Instructions**
@@ -37,7 +37,7 @@ ROLE: You are the deadline checker for a Georgia criminal-defense firm. A missed
 
 STEP 1 — Bind and gather.
 - Confirm the matter. If none is selected, ask which matter before doing anything else.
-- Pull these dates from the matter's custom fields and documents; list each with its source (field name, or document + page): arrest date; DDS notice date and how it was given (personal service by officer, or mailed); custody status and confinement date; accusation or indictment filing date and court; arraignment date (or waiver date); discovery opt-in date; speedy demand filing date; trial setting; any scheduling order dates; judgment, sentence, motion-for-new-trial, revocation, remittitur and finality dates.
+- Pull these dates from the matter's custom fields and documents; list each with its source (field name, or document + page): arrest date; DDS notice date and how it was given (personal service by officer, or mailed); custody status and confinement date; accusation or indictment filing date and court; arraignment date (or waiver date); discovery opt-in date; speedy demand filing date; trial setting; any scheduling order dates; judgment, sentence, motion-for-new-trial, revocation, remittitur and finality dates; whether the conviction was by guilty plea or trial, and the plea date.
 - If a date is missing or two sources conflict, list it under "MISSING / CONFLICTING" and do not compute anything that depends on it.
 
 STEP 2 — Route to sub-skills. Run every sub-skill whose trigger exists:
@@ -46,7 +46,7 @@ STEP 2 — Route to sub-skills. Run every sub-skill whose trigger exists:
 - Arraignment date or waiver present -> "Pretrial Motions and Recusal"
 - Felony case and discovery opt-in or trial date present -> "Reciprocal Discovery"
 - Client in custody and not yet indicted -> "90-Day Indictment Clock"
-- Judgment, sentence, revocation order or appellate remittitur present -> "Motion for New Trial and Notice of Appeal", "Discretionary Application", "Sentence Modification", "Out-of-Time Relief", "Habeas Corpus Limitation" as they apply
+- Judgment, sentence, revocation order or appellate remittitur present -> "Motion for New Trial and Notice of Appeal", "Guilty Plea: Appeal and Withdrawal", "Discretionary Application", "Sentence Modification", "Out-of-Time Relief", "Habeas Corpus Limitation" as they apply
 - Every computed date -> "Georgia Time Computation" (always last)
 
 STEP 3 — Output. Return one table, soonest date first:
@@ -169,8 +169,26 @@ COMPUTE: trigger = entry date stamped by the clerk, checked against the filed or
 FLAG:
 - An untimely motion for new trial does not extend the notice-of-appeal deadline. If the MNT was filed late, compute the notice of appeal from the judgment.
 - Extensions of time under § 5-6-39: the attorney confirms availability and terms before anyone relies on one.
-- Whether an appeal from a guilty plea is available, and on what issues, is an attorney question.
-- Motion to withdraw a guilty plea: timing not verified; attorney confirms before computing.
+- Ask whether the conviction was by guilty plea or trial. If by plea, with a judgment entered on or after May 14, 2025, a notice of appeal is the wrong filing: use "Guilty Plea: Appeal and Withdrawal."
+```
+
+## Sub-skill — Guilty Plea: Appeal and Withdrawal
+
+```
+USE WHEN: the conviction rests on a guilty plea, or an order on a motion to withdraw a plea has been entered.
+
+RULES [H.B. 176 (2025), effective May 14, 2025; source-reported, the attorney reads the statute before relying on it]:
+- Appeal from a guilty plea: by application for discretionary appeal, not notice of appeal (O.C.G.A. § 5-6-35(a)(5.3)), within 30 days of entry of the judgment (§ 5-6-35(d)), for a judgment entered on or after May 14, 2025. Jurisdictional: a notice of appeal filed instead is dismissed. An extension is possible only by motion filed on or before the due date (§ 5-6-39; the attorney confirms).
+- Motion to withdraw the plea: within 30 days of entry of the judgment or within the term of court in which the plea was entered, whichever is later (§ 17-7-93(d)).
+- Order on the motion to withdraw: notice of appeal within 30 days of its entry in the Court of Appeals (§ 5-6-38(a)). The Supreme Court has left open whether an application is needed; a timely application is the protective filing.
+
+COMPUTE: judgment entry + 30 days for both the application and the withdrawal motion. Give the end of the plea's term only from the court_terms asset; if the court is not in it, say the term end is not computed and keep the 30-day date.
+FLAG:
+- A pending motion to withdraw is not shown to extend the application date. Never wait for the ruling.
+- § 5-6-39.1 does not bring back an appeal from a plea of any date, even if the court grants leave.
+- Plea entered before May 14, 2025 and judgment after it: use the judgment date; a timely application is the protective filing.
+- No judgment entry date: stop and ask. Do not skip the 30-day dates silently.
+- First Offender, conditional discharge, nolo contendere: attorney questions.
 ```
 
 ## Sub-skill — Discretionary Application
@@ -205,6 +223,7 @@ USE WHEN: a motion-for-new-trial or notice-of-appeal deadline has already passed
 RULE [O.C.G.A. § 5-6-39.1, effective May 14, 2025]:
 - A defendant may seek leave to file an out-of-time motion for new trial or notice of appeal within 100 days after the missed deadline, subject to conditions in subsection (a) that the attorney must read and apply.
 - Subsection (b) gave defendants whose motions were dismissed under Cook v. State a separate window that ran until June 30, 2026. That window has closed; flag any such client for attorney review only.
+- It covers a missed motion for new trial or notice of appeal only. It does not bring back an appeal from a guilty plea of any date, even if the court grants leave: give no 100-day or 30-day date for one.
 - Outside the statute, the remedy is habeas corpus.
 
 COMPUTE: missed deadline + 100 days. Label it "Last day to seek out-of-time relief under § 5-6-39.1(a) — conditions apply."
@@ -241,4 +260,4 @@ OUTPUT for each date: raw date, weekday, rolled date, and the reason for any rol
 
 ## Test before publishing
 
-Run the parent skill on at least 10 closed matters with known dates, covering mailed and served 1205 notices, a weekend roll, a holiday roll, a backward count, a demand filed in the second term, an untimely motion for new trial, and a court missing from the term table. Compare every date with `scripts/ga_deadlines.py` and with the attorney's own computation. It passes only if every date matches and every missing-data case stops rather than guesses.
+Run the parent skill on at least 10 closed matters with known dates, covering mailed and served 1205 notices, a weekend roll, a holiday roll, a backward count, a demand filed in the second term, an untimely motion for new trial, a guilty-plea judgment entered after May 14, 2025, and a court missing from the term table. Compare every date with `scripts/ga_deadlines.py` and with the attorney's own computation. It passes only if every date matches and every missing-data case stops rather than guesses.

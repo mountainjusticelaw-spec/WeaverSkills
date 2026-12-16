@@ -299,6 +299,155 @@ class PostConviction(unittest.TestCase):
         self.assertEqual(rolled(rows[0]), "2026-08-31")  # 2026-08-30 is a Sunday
 
 
+class PleaConviction(unittest.TestCase):
+    """O.C.G.A. 5-6-35(a)(5.3), 17-7-93(d) and 5-6-39.1 (H.B. 176, 2025). Synthetic dates and terms."""
+
+    def rows(self, facts, terms=None):
+        return gd.post_conviction_rows(facts, set(), None, terms)
+
+    def named(self, rows, start):
+        return [row for row in rows if row.deadline.startswith(start)]
+
+    def test_plea_appeal_is_by_application_not_notice(self):
+        rows = self.rows({"judgment_entered_date": "2026-03-03", "conviction_by_plea": True})
+        application = self.named(rows, "Application for discretionary appeal")
+        self.assertEqual([rolled(row) for row in application], ["2026-04-02"])
+        self.assertIn("5-6-35(a)(5.3)", application[0].rule)
+        self.assertEqual(self.named(rows, "Notice of appeal"), [])
+
+    def test_effective_date_boundary(self):
+        on_the_day = self.rows({"judgment_entered_date": "2025-05-14", "conviction_by_plea": True})
+        self.assertEqual(len(self.named(on_the_day, "Application")), 1)
+        result = gd.compute({"judgment_entered_date": "2025-05-13", "conviction_by_plea": True}, set(), [])
+        names = [row["deadline"] for row in result["rows"]]
+        self.assertIn("Notice of appeal", names)
+        self.assertFalse(any(name.startswith(("Application", "Motion to withdraw")) for name in names))
+        self.assertTrue(any("17-7-93(d)" in item for item in result["stopped"]))
+
+    def test_plea_before_and_judgment_after_gives_the_protective_application(self):
+        rows = self.rows({"judgment_entered_date": "2025-06-02", "plea_entered_date": "2025-05-01"})
+        row = self.named(rows, "Application")[0]
+        self.assertTrue(any("protective filing" in note for note in row.notes))
+        self.assertEqual(rolled(row), "2025-07-02")
+
+    def test_new_trial_dates_never_extend_the_plea_application(self):
+        rows = self.rows({"judgment_entered_date": "2026-03-03", "conviction_by_plea": True,
+                          "mnt_filed_date": "2026-03-20", "mnt_ruling_date": "2026-06-01"})
+        row = self.named(rows, "Application")[0]
+        self.assertEqual(rolled(row), "2026-04-02")
+        self.assertTrue(any("not used to extend" in note for note in row.notes))
+
+    def test_unknown_plea_or_trial_warns_on_every_notice_row(self):
+        for extra in ({}, {"mnt_filed_date": "2026-03-20"},
+                      {"mnt_filed_date": "2026-03-20", "mnt_ruling_date": "2026-06-01"},
+                      {"mnt_filed_date": "2026-04-20"}):
+            row = self.named(self.rows({"judgment_entered_date": "2026-03-03", **extra}), "Notice of appeal")[0]
+            self.assertTrue(any("5-6-35(a)(5.3)" in note for note in row.notes), extra)
+        trial = self.named(self.rows({"judgment_entered_date": "2026-03-03", "conviction_by_plea": False}),
+                           "Notice of appeal")[0]
+        self.assertFalse(any("5-6-35(a)(5.3)" in note for note in trial.notes))
+
+    def test_conflicting_or_bad_plea_facts_stop_the_appeal_row(self):
+        for facts in ({"conviction_by_plea": "yes"},
+                      {"conviction_by_plea": False, "plea_withdrawal_ruling_date": "2026-06-01"},
+                      {"conviction_by_plea": False, "plea_entered_date": "2026-03-02"},
+                      {"conviction_by_plea": True, "plea_entered_date": "2026-03-04"}):
+            result = gd.compute({"judgment_entered_date": "2026-03-03", **facts}, set(), [])
+            names = [row["deadline"] for row in result["rows"]]
+            self.assertEqual(names, ["Motion for new trial"], facts)
+            self.assertEqual(len(result["stopped"]), 1, facts)
+
+    def test_withdrawal_reports_the_later_term_end_beside_the_30_day_date(self):
+        terms = [gd.Term("March", date(2026, 3, 2), True, "u", date(2026, 5, 3)), gd.Term("May", date(2026, 5, 4), True, "u")]
+        facts = {"judgment_entered_date": "2026-03-03", "plea_entered_date": "2026-03-03"}
+        found = self.named(self.rows(facts, terms), "Motion to withdraw")
+        self.assertEqual([rolled(row) for row in found], ["2026-04-02", "2026-05-03"])
+
+    def test_withdrawal_term_ending_first_leaves_the_30_day_date(self):
+        terms = [gd.Term("January", date(2026, 1, 5), True, "u", date(2026, 3, 8)), gd.Term("March", date(2026, 3, 9), True, "u")]
+        facts = {"judgment_entered_date": "2026-03-03", "plea_entered_date": "2026-03-03"}
+        found = self.named(self.rows(facts, terms), "Motion to withdraw")
+        self.assertEqual([rolled(row) for row in found], ["2026-04-02"])
+
+    def test_withdrawal_keeps_the_30_day_date_when_the_term_is_unknown(self):
+        uncovered = [gd.Term("Later", date(2027, 1, 4), True, "u")]
+        for facts, terms in (({"conviction_by_plea": True}, None), ({"plea_entered_date": "2026-03-03"}, None),
+                             ({"plea_entered_date": "2026-03-03"}, uncovered)):
+            found = self.named(self.rows({"judgment_entered_date": "2026-03-03", **facts}, terms), "Motion to withdraw")
+            self.assertEqual([rolled(row) for row in found], ["2026-04-02"])
+            self.assertTrue(any("Term end not computed" in note for note in found[0].notes))
+
+    def test_term_table_reaches_the_withdrawal_row_through_compute(self):
+        terms = [gd.Term("March", date(2026, 3, 2), True, "u", date(2026, 5, 3)), gd.Term("May", date(2026, 5, 4), True, "u")]
+        result = gd.compute({"judgment_entered_date": "2026-03-03", "plea_entered_date": "2026-03-03"}, set(), terms)
+        self.assertIn("2026-05-03", [row["rolled_date"] for row in result["rows"]])
+
+    def test_order_on_withdrawal_motion_runs_a_notice_of_appeal(self):
+        rows = self.rows({"judgment_entered_date": "2026-03-03", "plea_withdrawal_ruling_date": "2026-06-01"})
+        order = self.named(rows, "Notice of appeal from the order")
+        self.assertEqual([(row.rule, rolled(row)) for row in order], [("O.C.G.A. 5-6-38(a)", "2026-07-01")])
+        self.assertTrue(any("left the question open" in note for note in order[0].notes))
+        # The order itself shows a plea, so the appeal from the judgment is an application.
+        self.assertEqual([rolled(row) for row in self.named(rows, "Application")], ["2026-04-02"])
+        self.assertEqual(len(self.named(rows, "Notice of appeal")), 1)
+
+    def test_order_before_judgment_stops(self):
+        result = gd.compute({"judgment_entered_date": "2026-03-03", "plea_withdrawal_ruling_date": "2026-02-01"},
+                            set(), [])
+        self.assertFalse(any(row["deadline"].startswith("Notice of appeal") for row in result["rows"]))
+        self.assertTrue(any("before judgment_entered_date" in item for item in result["stopped"]))
+
+    def test_plea_facts_without_the_judgment_date_stop(self):
+        for facts in ({"conviction_by_plea": True}, {"plea_entered_date": "2026-03-03"},
+                      {"mnt_filed_date": "2026-03-20"}, {"plea_withdrawal_ruling_date": "2026-06-01"}):
+            result = gd.compute(facts, set(), [])
+            self.assertTrue(any("NOT computed" in item for item in result["stopped"]), facts)
+        sentence = gd.compute({"sentence_date": "2026-03-03"}, set(), [])["rows"][0]
+        self.assertTrue(any("NOT computed" in note for note in sentence["notes"]))
+
+    def test_application_row_carries_the_extension_and_source_flags(self):
+        row = self.named(self.rows({"judgment_entered_date": "2026-03-03", "conviction_by_plea": True}),
+                         "Application")[0]
+        self.assertTrue(any("on or before this date (5-6-39(a)(5)" in note for note in row.notes))
+        self.assertIn(gd.SOURCE_NOTE, row.notes)
+
+    def test_special_term_does_not_end_the_pleas_regular_term(self):
+        terms = [gd.Term("March", date(2026, 3, 2), True, "u", date(2026, 3, 15)),
+                 gd.Term("Special", date(2026, 3, 16), False, "u", date(2026, 5, 3)),
+                 gd.Term("May", date(2026, 5, 4), True, "u")]
+        facts = {"judgment_entered_date": "2026-03-03", "plea_entered_date": "2026-03-03"}
+        found = self.named(self.rows(facts, terms), "Motion to withdraw")
+        self.assertEqual([rolled(row) for row in found], ["2026-04-02", "2026-05-03"])
+        self.assertTrue(any("special term falls inside" in note for note in found[1].notes))
+        in_special = self.named(self.rows({"judgment_entered_date": "2026-03-20", "plea_entered_date": "2026-03-20"},
+                                          terms), "Motion to withdraw")
+        self.assertEqual(len(in_special), 1)
+        self.assertTrue(any("special term 'Special' began" in note for note in in_special[0].notes))
+
+    def test_term_end_says_how_it_was_derived(self):
+        terms = [gd.Term("March", date(2026, 3, 2), True, "u", date(2026, 9, 6)),
+                 gd.Term("September", date(2026, 9, 7), True, "u")]
+        facts = {"judgment_entered_date": "2026-03-03", "plea_entered_date": "2026-03-03"}
+        row = self.named(self.rows(facts, terms), "Motion to withdraw")[1]
+        self.assertTrue(any("wrong if the table omits a term" in note for note in row.notes))
+
+    def test_out_of_time_relief_is_for_trial_convictions(self):
+        row = self.rows({"missed_deadline_date": "2026-03-03"})[0]
+        self.assertEqual(rolled(row), "2026-06-11")
+        self.assertIn(gd.PLEA_OR_TRIAL, row.notes)
+        leave = self.rows({"out_of_time_leave_granted_date": "2026-03-03"})[0]
+        self.assertEqual((leave.rule, rolled(leave)), ("O.C.G.A. 5-6-39.1(a)(2)", "2026-04-02"))
+        self.assertIn(gd.PLEA_OR_TRIAL, leave.notes)
+
+    def test_no_out_of_time_date_for_a_plea_of_any_date(self):
+        # The pattern in Charles: an old plea, leave granted, notice filed, appeal dismissed.
+        for extra in ({"out_of_time_leave_granted_date": "2026-12-01"}, {"missed_deadline_date": "2026-03-03"}):
+            for judgment in ("1997-03-03", "2026-03-03"):
+                result = gd.compute({"judgment_entered_date": judgment, "conviction_by_plea": True, **extra}, set(), [])
+                self.assertFalse(any("5-6-39.1" in row["rule"] for row in result["rows"]), extra)
+                self.assertTrue(any("does not bring back" in item for item in result["stopped"]), extra)
+
+
 class Cli(unittest.TestCase):
     def test_markdown_output_marks_everything_proposed_and_warns_without_holidays(self):
         with tempfile.TemporaryDirectory() as tmp:

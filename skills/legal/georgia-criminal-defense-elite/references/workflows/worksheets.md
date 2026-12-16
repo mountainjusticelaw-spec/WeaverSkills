@@ -294,6 +294,7 @@ After the review, write: "Authority current-through date: [Verification Date]. T
 | Delinquency petition, child not detained | 30 days from the complaint or qualifying release | O.C.G.A. § 15-11-521(b) | Fields for both triggers and any extension order. |
 | Juvenile disposition hearing | Immediately, or within 30 days after the adjudication hearing | O.C.G.A. § 15-11-600(b) | Record whether written delay findings were filed. |
 | Georgia notice of appeal | 30 days after the appealable judgment or the order disposing of a qualifying post-judgment motion | O.C.G.A. § 5-6-38(a) | Never show "30 days" without its trigger. |
+| Application to appeal from a guilty plea, judgment entered on or after May 14, 2025 **[Correction]** | 30 days after entry of the judgment | O.C.G.A. § 5-6-35(a)(5.3), (d) | Not a notice of appeal. Record plea or trial, and the plea date. Source-reported 2026-12-16 (row AR-POST-08). |
 | Notice of appeal after a granted discretionary application | 10 days after the order granting it | O.C.G.A. § 5-6-35(g) | Separate from the application deadline, which the source does not supply. |
 | Federal habeas limitation | One year from the latest statutory trigger, less statutory tolling | 28 U.S.C. § 2244(d) | Fields for each trigger, finality, untolled time and state collateral filing and disposition dates. |
 | Federal criminal notice of appeal (only if a federal module is added) | 14 days; extension up to 30 days | Fed. R. App. P. 4(b) | Never apply Georgia's 30 days to a federal criminal case. |
@@ -524,7 +525,7 @@ At each review, compare the register against the docket, filed documents, orders
 | First Offender or conditional discharge | 53 | AR-SENT-03; AR-SENT-04 |
 | Restitution, fines and fees; ability to pay | 52 | — |
 | Oral pronouncement and written sentence; correction or modification | 54, 73 | — |
-| Motion for new trial, notice of appeal, discretionary application | 71, 72 | AR-POST-01; AR-POST-02 |
+| Motion for new trial, notice of appeal, discretionary application | 71, 72 | AR-POST-01; AR-POST-02; AR-POST-08; AR-POST-09 |
 | Record preservation | 76 | — |
 | **Sentencing gate:** each sentencing and appeal deadline is in the register with its flags | — | — |
 
@@ -633,6 +634,7 @@ The response cites Uniform Superior Court Rule 26.1 for presentation without del
 
 ### T.7 Notice of appeal
 
+- [ ] **[Correction]** Plea or trial? On a guilty-plea judgment entered on or after May 14, 2025, stop: the filing is an application for discretionary appeal, not this notice (AR-POST-08).
 - [ ] Filing period: 30 days after entry of the judgment, or of the order disposing of a timely motion for new trial (§ 5-6-38, AR-POST-02, verified identity). Entry on the docket, not oral pronouncement, is the trigger.
 - [ ] Contents the response attributes to § 5-6-37 (source-reported; Lead, UNVERIFIED): case title and number; appellant and counsel; the judgment or order appealed; the appellate court; a jurisdictional statement; any parts of the record to be omitted; whether a transcript will be sent; and, for a criminal conviction, the offense and punishment. Filed with the trial-court clerk and served on all parties.
 - [ ] Which appellate court hears the case confirmed before filing (AR-POST-06).
@@ -649,7 +651,7 @@ The response cites Uniform Superior Court Rule 26.1 for presentation without del
 | Trial date set or moved | Trial-based notices, subpoenas, experts, discovery, plea-offer dates |
 | DUI arrest or licence notice | Administrative hearing or interlock election (AR-ALS-01, AR-ALS-02), court dates, testing |
 | Plea, verdict or mistrial | Sentencing, plea withdrawal, retrial, jeopardy, a renewed demand |
-| Sentence or revocation order entered | Motion for new trial, notice of appeal, compliance dates, custody, probation |
+| Sentence or revocation order entered | Motion for new trial, notice of appeal, application for discretionary appeal (guilty plea or revocation; AR-POST-08), plea withdrawal (AR-POST-09), compliance dates, custody, probation |
 | Juvenile custody or petition | Detention review, petition filing and service, adjudication, disposition |
 | Appellate decision or remittitur | Reconsideration, further review, remand, retrial, a new demand |
 | Finality or a change in custody | State habeas period, venue and respondent (AR-POST-04) |

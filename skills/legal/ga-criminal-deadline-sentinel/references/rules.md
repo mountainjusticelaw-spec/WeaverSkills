@@ -32,6 +32,7 @@ Sources: [Justia, § 40-5-67.1](https://law.justia.com/codes/georgia/title-40/ch
 
 - Demand filed in the term the indictment or accusation is filed or the next succeeding regular term; later only with the court's special permission.
 - Not tried in the demand term or the next succeeding regular term, with juries impaneled and qualified to try the defendant in both: discharged and acquitted.
+- A motion to withdraw a guilty plea tolls "the applicable statute of limitations and statutory demand for speedy trial from the date of the plea until the resolution of the motion" (§ 17-7-93(d), rule 1L; source-reported). The script does not apply this tolling. ATTORNEY CHECK.
 - Binds only the court where filed. After appellate reversal, a new demand is due in the remittitur term or the next; after a mistrial, trial at the next regular term.
 - A demand filed before any accusation or indictment is a nullity (*Shire v. State*, Ga. Ct. App. 1997).
 - Capital cases: § 17-7-171 (not computed).
@@ -70,13 +71,17 @@ Source: [Justia, § 17-7-50](https://law.justia.com/codes/georgia/title-17/chapt
 
 - O.C.G.A. § 5-5-40(a): motion for new trial within 30 days of entry of judgment; § 5-5-40(b): amendable until the ruling.
 - O.C.G.A. § 5-6-38(a): notice of appeal within 30 days after entry of the appealable judgment; if a timely motion for new trial, in arrest of judgment or for judgment notwithstanding the verdict was filed, within 30 days after entry of the order finally disposing of it. An untimely motion for new trial does not extend the time.
+- **Guilty pleas are different** (source-reported; rule 1L). On a judgment entered on or after May 14, 2025, the appeal is by application, not notice of appeal.
+- § 5-5-40(b) was also amended by H.B. 176 for a criminal defendant who substantially amends the motion (the State gets time to respond: 10 days, per the House's February 19, 2025 report). Source-reported; it sets no defense deadline.
+- **Lead:** H.B. 176 also amended § 5-6-34. An authority map in the owner's account skill `ga-criminal-defense-apex` (row GA-L-25-01) reads it to make a judgment final and appealable when the remaining counts are dead-docketed (§ 5-6-34(a)(1)(A)). If so, the 30 days runs from that judgment, not from a later order on the dead-docketed counts. Not read here. ATTORNEY CHECK.
 
-Flags: extensions under § 5-6-39 [attorney confirms]; appealability after a guilty plea [attorney]; guilty-plea withdrawal timing [not verified; attorney confirms].
+Flags: extensions under § 5-6-39 [attorney confirms]; plea or trial conviction [required input, `conviction_by_plea`].
 
 Sources: [Justia, § 5-5-40](https://law.justia.com/codes/georgia/title-5/chapter-5/article-3/section-5-5-40/); [Justia, § 5-6-38](https://law.justia.com/codes/georgia/title-5/chapter-6/article-2/section-5-6-38/)
 
 ## 1H. Discretionary application — O.C.G.A. § 5-6-35 — Verified
 
+- Direct appeals from guilty pleas require an application (§ 5-6-35(a)(5.3)): rule 1L, source-reported.
 - Appeals from orders revoking probation require an application (§ 5-6-35(a)(5)), filed within 30 days of entry of the order (§ 5-6-35(d)); jurisdictional.
 - After a grant, the notice of appeal is filed in the trial court within 10 days of the order granting the application.
 
@@ -92,6 +97,8 @@ Source: [Justia, § 17-10-1](https://law.justia.com/codes/georgia/title-17/chapt
 
 - Effective on the Governor's approval (H.B. 176 § 4-1; approval date May 14, 2025 source-reported), after *Cook v. State*, 313 Ga. 471 (2022) ended the court-made procedure.
 - Subsection (a)(1): leave may be sought "within 100 days from the expiration of the time period for the filing of such motion or notice", on one of the grounds listed in (a)(1)(A)-(D), which the attorney must read and apply; if leave is granted, 30 days to file ((a)(2)).
+- The 100 days is a limit on the trial court's power: the Court of Appeals says a trial court "has jurisdiction to consider a motion for leave to file an out-of-time notice of appeal only if it is filed" within it (Source-reported, 2026 opinion excerpt).
+- **It does not reach applications.** The statute "says nothing about out-of-time applications for discretionary appeal" (*Charles v. State*, S26A1046 (Ga. Aug. 13, 2026), quoting *Burkett*, S26A0395 (Ga. 2026)). This covers pleas of any date, and cases where the trial court granted leave: *Burkett* was a 2006 plea, and in *Charles* the court granted leave in March 2026 on 1997 pleas, the notice was filed, and the Supreme Court held it had no jurisdiction. *Martin*, S26A1488 (Ga. 2026), repeats the rule. The script gives no § 5-6-39.1 date when the facts show a plea. The attorney considers habeas corpus (rule 1K). Source-reported.
 - Subsection (b): a separate window for defendants whose motions were dismissed under *Cook* ran until June 30, 2026 (closed).
 
 Sources: [H.B. 176 (2025), as passed, Governor's signed legislation](https://gov.georgia.gov/document/2025-signed-legislation/hb-176/download) (§ 1-3 enacting § 5-6-39.1; bill text, not the codified section); [Sullivan v. State, Ga. Ct. App. (applying § 5-6-39.1)](https://law.counselstack.com/opinion/mario-r-sullivan-v-state-gactapp-2026)
@@ -102,3 +109,22 @@ Sources: [H.B. 176 (2025), as passed, Governor's signed legislation](https://gov
 - O.C.G.A. § 40-13-33(a): any challenge to a misdemeanor traffic conviction that could be brought by habeas must be filed within 180 days of the date the conviction becomes final; courts apply it whatever procedure is used (*Brown v. Earp*, 1991).
 
 Sources: [Justia, § 9-14-42](https://law.justia.com/codes/georgia/title-9/chapter-14/article-2/section-9-14-42/); [Justia, § 40-13-33 (2019)](https://law.justia.com/codes/georgia/2019/title-40/chapter-13/article-2/section-40-13-33/)
+
+## 1L. Guilty pleas: appeal and withdrawal — O.C.G.A. §§ 5-6-35(a)(5.3), 17-7-93(d) — Source-reported 2026-12-16
+
+H.B. 176 (2025), Ga. L. 2025, p. 621, effective May 14, 2025.
+
+- **Appeal from the plea.** § 5-6-35(a) now lists "(5.3) Direct appeals from guilty pleas". The application is due within 30 days of entry of the judgment (§ 5-6-35(d)), and the requirement is jurisdictional. The Court of Appeals has dismissed a *timely* notice of appeal for want of an application.
+- **Which date decides: the judgment.** In *Clark v. State*, 378 Ga. App. 111 (2025), the court took a direct appeal because "the law governing appellate procedure at the time the sentence was entered allowed for a direct appeal" (sentence of May 8, 2025). In *Godfrey*, S26A0785 (Ga. 2026), the amendment applied because it was in effect when the trial court re-entered the judgment. Some Court of Appeals orders speak instead of a plea "entered on or after May 14, 2025". The script uses the judgment date and flags an earlier plea.
+- **Protective filing.** When the route is in doubt, file a timely **application**: the Court of Appeals grants one if the order was directly appealable (§ 5-6-35(j)), and nothing found in this check saves a notice of appeal filed where an application was required.
+- **Extension.** Available only by motion filed on or before the due date (§ 5-6-39(a)(5), (d); Court of Appeals Rule 31). ATTORNEY CONFIRM.
+- **Withdrawal after judgment.** "After the entry of a guilty plea which results in a conviction, a person may file a motion to withdraw such plea within 30 days of the entry of such judgment or within the term of court in which such plea was entered, whichever is later" (§ 17-7-93(d)). The script shows the 30-day date first and the end of the plea's term beside it only when the term calendar covers the plea date. Earlier decisions measured by the term of court alone.
+- **What the motion tolls.** The proviso tolls the statute of limitations and the statutory speedy-trial demand. The text read does not mention the time to appeal, so the application date is never extended for a pending motion.
+- **Order on the motion to withdraw.** The Court of Appeals takes this by notice of appeal within 30 days of entry (§ 5-6-38(a)); (5.3) does not apply there (*Peoples v. State*, 378 Ga. App. 740, 741 n.1 (2026)). The Supreme Court has not decided it: "We express no opinion about that question" (*Godfrey*, n.1), which matters most for murder pleas. A timely application in the same 30 days is the protective filing. A motion to reconsider does not extend the time (Court of Appeals order dismissing a notice filed July 9, 2026 from an order of May 28, 2026).
+- **End of the plea's term.** The script takes the day before the next *regular* term in the firm's table, names any special term in between, and gives no term end when the plea falls after a special term began. A table that omits a term gives a wrong date.
+
+Flags: First Offender or conditional discharge, where there may be no "conviction" [attorney]; nolo contendere [attorney]; whether a motion for new trial is available after a plea [attorney]; a notice of appeal filed while a motion to withdraw is pending, which one trial court held took away its power to rule [attorney].
+
+How it was read: excerpts returned by a government-law search index on 2026-12-16. No opinion, Code page or act was opened in full, and no citator was run. The owner's account skill `ga-criminal-defense-apex` (authority map rows GA-S-12 and GA-L-25-01) independently states the application, withdrawal and tolling rules. Read the statute and the opinions before relying on any of this in a filing.
+
+Sources: [H.B. 176 (2025), signed copy](https://gov.georgia.gov/document/2025-signed-legislation/hb-176/download) (§§ 1-2, 3-1); [§ 17-7-93](https://law.justia.com/codes/georgia/title-17/chapter-7/article-5/section-17-7-93/); [Burkett, S26A0395](https://www.gasupreme.us/wp-content/uploads/2026/05/s26a0395.pdf); [Godfrey, S26A0785](https://www.gasupreme.us/wp-content/uploads/2026/08/s26a0785.pdf); [Charles v. State, S26A1046](https://www.gasupreme.us/wp-content/uploads/2026/08/s26a1046.pdf); [Martin, S26A1488](https://www.gasupreme.us/wp-content/uploads/2026/09/s26a1488.pdf); [Clark v. State](https://efast.gaappeals.gov/download?filingId=a1e3a719-cd9f-426c-b7f9-d9dc595d0805); [Court of Appeals Rule 31](https://www.gaappeals.gov/rule-31/); Court of Appeals orders [on § 5-6-35(j)](https://efast.gaappeals.gov/download?filingId=f81d88d9-0a53-45a9-8810-552a49ee2481), [using the plea date](https://efast.gaappeals.gov/download?filingId=69cdf655-61d2-48b9-9ba6-1d63a87a2b1f), [citing Peoples](https://efast.gaappeals.gov/download?filingId=173a0c67-1a40-432a-9c14-7a35769bd8b3), [dismissing a timely notice](https://efast.gaappeals.gov/download?filingId=1b9f72d1-5738-4f0a-996f-9bbecff13190) and [on reconsideration](https://efast.gaappeals.gov/download?filingId=1b4c2c0c-478f-46af-a7cf-6b4b03a3edd6)

@@ -28,6 +28,13 @@ facts.json keys (all optional; a missing key skips the deadlines that need it):
     bail_refused                       true/false (17-7-50 row is flagged unless true)
     confinement_date                   YYYY-MM-DD
     judgment_entered_date, mnt_filed_date, mnt_ruling_date     YYYY-MM-DD
+    conviction_by_plea                 true/false: the conviction rests on a guilty plea. On a judgment
+                                       entered on or after 2025-05-14 the appeal is by application,
+                                       not notice of appeal (5-6-35(a)(5.3)). Nolo contendere: leave
+                                       it out and ask the attorney
+    plea_entered_date                  YYYY-MM-DD (guilty plea; also picks the plea's term of court)
+    plea_withdrawal_ruling_date        YYYY-MM-DD (order on a motion to withdraw the plea)
+    out_of_time_leave_granted_date     YYYY-MM-DD (leave granted under 5-6-39.1(a)(2))
     revocation_order_date, discretionary_grant_date            YYYY-MM-DD
     sentence_date, remittitur_received_date                    YYYY-MM-DD
     missed_deadline_date               YYYY-MM-DD (out-of-time relief)
@@ -51,6 +58,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 PROPOSED = "PROPOSED"
+# Ga. L. 2025, p. 621 (H.B. 176), effective on approval: O.C.G.A. 5-6-35(a)(5.3) and 17-7-93(d).
+PLEA_APPEAL_BY_APPLICATION = date(2025, 5, 14)
 
 
 class DeadlineError(ValueError):
@@ -418,17 +427,98 @@ def custody_rows(facts: dict) -> list[Row]:
                     "(bail_refused not given)."]))]
 
 
-def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | None = None) -> list[Row]:
+SOURCE_NOTE = "Source-reported (references/rules.md 1L): read the statute and the opinions before filing."
+NO_PLEA_REVIVAL = ("Guilty plea: no 5-6-39.1 date is given, because that section does not bring back an appeal from a "
+                   "guilty plea of any date, even with leave (Burkett, S26A0395; Charles, S26A1046; Martin, S26A1488). "
+                   "ATTORNEY: habeas corpus, and whether a motion to withdraw the plea is still open. If what was missed "
+                   "is the appeal from an order on a motion to withdraw, the attorney computes it.")
+PLEA_OR_TRIAL = ("For a trial conviction. If the conviction rests on a guilty plea of any date, this section does not bring "
+                 "the appeal back, even with leave (Burkett, S26A0395; Charles, S26A1046): ask about habeas corpus.")
+NEEDS_JUDGMENT = ("conviction_by_plea", "plea_entered_date", "plea_withdrawal_ruling_date", "mnt_filed_date",
+                  "mnt_ruling_date")
+
+
+def _plea_known(facts: dict) -> bool:
+    """True when the facts show a guilty plea, whether or not conviction_by_plea was given."""
+    return bool(facts.get("conviction_by_plea") is True or facts.get("plea_entered_date")
+                or facts.get("plea_withdrawal_ruling_date"))
+
+
+def _plea_facts(facts: dict, judgment: date) -> tuple[bool | None, date | None]:
+    """(conviction_by_plea, plea_entered_date), checked. None means the fact was not given."""
+    not_computed = "so the appeal and plea-withdrawal dates are not computed"
+    plea = facts.get("conviction_by_plea")
+    if plea not in (None, True, False):
+        raise DeadlineError("conviction_by_plea must be true or false: it decides whether the appeal is by "
+                            f"application or by notice of appeal, {not_computed}")
+    if plea is False and _plea_known(facts):
+        raise DeadlineError("conviction_by_plea is false but a plea date or an order on a motion to withdraw a plea "
+                            f"was given: conflicting, {not_computed}")
+    entered = facts.get("plea_entered_date")
+    entered_d = parse_date(entered, "plea_entered_date") if entered else None
+    if entered_d and entered_d > judgment:
+        raise DeadlineError(f"plea_entered_date is after judgment_entered_date: conflicting, {not_computed}")
+    return (True if _plea_known(facts) else plea), entered_d
+
+
+def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | None = None,
+                         terms: list[Term] | None = None) -> list[Row]:
+    def judgment_missing() -> list[Row]:
+        given = [key for key in NEEDS_JUDGMENT if facts.get(key) is not None]
+        if given and not facts.get("judgment_entered_date"):
+            raise DeadlineError(f"judgment_entered_date not given ({', '.join(given)} given): the 30-day dates for a "
+                                "new trial, an appeal or application, and a motion to withdraw a plea are NOT "
+                                "computed. They may be running")
+        return []
+
     def mnt() -> list[Row]:
         if not facts.get("judgment_entered_date"):
             return []
         j = parse_date(facts["judgment_entered_date"], "judgment_entered_date")
-        return [make_row("Motion for new trial", "O.C.G.A. 5-5-40(a)", "judgment entered", j, 30, holidays)]
+        notes = (["ATTORNEY CHECK: whether a motion for new trial is available after a guilty plea."]
+                 if _plea_known(facts) else [])
+        return [make_row("Motion for new trial", "O.C.G.A. 5-5-40(a)", "judgment entered", j, 30, holidays,
+                         notes=notes)]
 
     def appeal() -> list[Row]:
         if not facts.get("judgment_entered_date"):
             return []
         j = parse_date(facts["judgment_entered_date"], "judgment_entered_date")
+        plea, plea_d = _plea_facts(facts, j)
+        if plea and j >= PLEA_APPEAL_BY_APPLICATION:
+            return [plea_application(j, plea_d)]
+        rows = notice_of_appeal(j)
+        if plea:
+            for row in rows:
+                row.notes.append("Judgment before 2025-05-14, so by notice of appeal. If the judgment was entered again "
+                                 "on or after that date, give the new date: the appeal is then by application "
+                                 "(Godfrey, S26A0785).")
+        if plea is None and j >= PLEA_APPEAL_BY_APPLICATION:
+            for row in rows:
+                row.notes.append("Trial conviction assumed. If it rests on a guilty plea, a notice of appeal is the "
+                                 "wrong filing: an application is due within 30 days of the judgment "
+                                 "(5-6-35(a)(5.3), (d)). Give conviction_by_plea.")
+        return rows
+
+    def plea_application(j: date, plea_d: date | None) -> Row:
+        notes = ["Jurisdictional. Filed in the appellate court; a notice of appeal in its place is dismissed.",
+                 "An extension is possible only by motion filed on or before this date (5-6-39(a)(5), (d); Ct. App. R. "
+                 "31). ATTORNEY CONFIRM.",
+                 "Once missed, 5-6-39.1 does not bring the appeal back (Burkett, S26A0395; Charles, S26A1046).",
+                 "A motion to withdraw the plea is not shown to extend this date (17-7-93(d)): do not wait for a "
+                 "ruling.", SOURCE_NOTE]
+        if plea_d and plea_d < PLEA_APPEAL_BY_APPLICATION:
+            notes.append("ATTORNEY CHECK: plea entered before 2025-05-14, judgment on or after it. Clark and Godfrey "
+                         "look to the judgment, some Court of Appeals orders to the plea. A timely application is "
+                         "the protective filing: it is granted if a notice of appeal was the right route "
+                         "(5-6-35(j)).")
+        if facts.get("mnt_filed_date") or facts.get("mnt_ruling_date"):
+            notes.append("Motion-for-new-trial dates were given; they are not used to extend this date. ATTORNEY "
+                         "CHECK.")
+        return make_row("Application for discretionary appeal (guilty plea)", "O.C.G.A. 5-6-35(a)(5.3), (d)",
+                        "judgment entered", j, 30, holidays, notes=notes)
+
+    def notice_of_appeal(j: date) -> list[Row]:
         filed, ruling = facts.get("mnt_filed_date"), facts.get("mnt_ruling_date")
         if not filed and not ruling:
             return [make_row("Notice of appeal", "O.C.G.A. 5-6-38(a)", "judgment entered", j, 30, holidays,
@@ -449,6 +539,81 @@ def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | 
                     f"MNT filed {filed_d.isoformat()}; no ruling yet", "+30 days after the order disposing of the MNT",
                     "not yet triggered", "not yet triggered", "n/a",
                     notes=["Recompute when the order on the MNT is entered."])]
+
+    def plea_withdrawal() -> list[Row]:
+        if not facts.get("judgment_entered_date"):
+            return []
+        j = parse_date(facts["judgment_entered_date"], "judgment_entered_date")
+        try:
+            plea, plea_d = _plea_facts(facts, j)
+        except DeadlineError:
+            return []  # appeal() reports it; one STOPPED line is enough
+        if not plea:
+            return []
+        if j < PLEA_APPEAL_BY_APPLICATION:
+            raise DeadlineError("Judgment entered before 2025-05-14: 17-7-93(d) was not yet in effect; the time to "
+                                "move to withdraw the plea is not computed")
+        first = make_row("Motion to withdraw guilty plea (30-day date)", "O.C.G.A. 17-7-93(d)", "judgment entered",
+                         j, 30, holidays,
+                         notes=["The period is the later of this date and the end of the term in which the plea was "
+                                "entered; treat this date as the deadline unless the attorney confirms the term.",
+                                "Covers a plea that results in a conviction. ATTORNEY CHECK: First Offender or "
+                                "conditional discharge, and nolo contendere."])
+        first.notes.append(SOURCE_NOTE)
+        if not plea_d or not terms:
+            first.notes.append("Term end not computed: needs plea_entered_date and the court's term calendar.")
+            return [first]
+        try:
+            term = _term_containing(plea_d, terms)
+            if not term.regular:
+                raise DeadlineError(f"the plea date falls after special term '{term.name}' began")
+            following = next((item for item in terms if item.regular and item.start > term.start), None)
+            if following is None:
+                raise DeadlineError(f"no regular term after '{term.name}' in the term calendar")
+        except DeadlineError as exc:
+            first.notes.append(f"Term end not computed: {exc}. ATTORNEY CHECK.")
+            return [first]
+        end = following.start - timedelta(days=1)
+        basis = (f"By the term calendar the plea's term ({term.name}) ends {end.isoformat()}, the day before the next "
+                 f"regular term listed ({following.name}); wrong if the table omits a term.")
+        special = [item.name for item in terms if not item.regular and term.start < item.start < following.start]
+        if special:
+            basis += f" A special term falls inside it ({', '.join(special)})."
+        if end.isoformat() <= first.rolled_date[:10]:
+            first.notes.append(f"{basis} Not later than this date, so this date controls. ATTORNEY CONFIRM.")
+            return [first]
+        return [first, Row("Motion to withdraw guilty plea (end of the plea's term)", "O.C.G.A. 17-7-93(d)",
+                           f"plea entered {plea_d.isoformat()} in {term.name}", "end of that term", end.isoformat(),
+                           end.isoformat(), "none (term boundary from term calendar)",
+                           notes=[f"{basis} Term from: {term.source_url or 'source missing'}. ATTORNEY CONFIRM the "
+                                  "term before relying on any date after the 30-day date."])]
+
+    def plea_withdrawal_ruling() -> list[Row]:
+        if not facts.get("plea_withdrawal_ruling_date"):
+            return []
+        ruled = parse_date(facts["plea_withdrawal_ruling_date"], "plea_withdrawal_ruling_date")
+        if facts.get("conviction_by_plea") is False:
+            return []  # conflicting facts; appeal() or judgment_missing() reports them
+        if facts.get("judgment_entered_date") and ruled < parse_date(facts["judgment_entered_date"],
+                                                                     "judgment_entered_date"):
+            raise DeadlineError("plea_withdrawal_ruling_date is before judgment_entered_date: the order may not be "
+                                "appealable on its own, so its appeal date is not computed. ATTORNEY CHECK")
+        return [make_row("Notice of appeal from the order on the motion to withdraw the plea", "O.C.G.A. 5-6-38(a)",
+                         "order entered", ruled, 30, holidays,
+                         notes=["The Court of Appeals takes this by notice of appeal, not application (Peoples, 378 Ga. "
+                                "App. 740, 741 n.1). The Supreme Court has left the question open (Godfrey, S26A0785, "
+                                "n.1). A timely application in the same 30 days is the protective filing "
+                                "(5-6-35(j)). ATTORNEY DECIDES.",
+                                "A motion to reconsider does not extend it.", SOURCE_NOTE])]
+
+    def out_of_time_leave() -> list[Row]:
+        if not facts.get("out_of_time_leave_granted_date"):
+            return []
+        if _plea_known(facts):
+            raise DeadlineError(NO_PLEA_REVIVAL + " A notice filed after leave was granted was dismissed in Charles")
+        granted = parse_date(facts["out_of_time_leave_granted_date"], "out_of_time_leave_granted_date")
+        return [make_row("Out-of-time MNT or notice of appeal after leave is granted", "O.C.G.A. 5-6-39.1(a)(2)",
+                         "leave granted", granted, 30, holidays, notes=[PLEA_OR_TRIAL])]
 
     def discretionary() -> list[Row]:
         if not facts.get("revocation_order_date"):
@@ -478,14 +643,21 @@ def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | 
         return [Row("Motion to modify sentence (later of the periods)", "O.C.G.A. 17-10-1(f)(1)", basis,
                     "later of 1 year / 120 days after remittitur", f"{raw.isoformat()} ({raw:%a})",
                     f"{rolled.isoformat()} ({rolled:%a})", reason,
-                    notes=notes + ["Prosecutor must get notice and a chance to be heard."])]
+                    notes=notes + ["Prosecutor must get notice and a chance to be heard."]
+                    + ([] if facts.get("judgment_entered_date") else
+                       ["judgment_entered_date not given: the 30-day new-trial, appeal and plea-withdrawal dates are "
+                        "NOT computed and may be running."]))]
 
     def out_of_time() -> list[Row]:
         if not facts.get("missed_deadline_date"):
             return []
+        if _plea_known(facts):
+            raise DeadlineError(NO_PLEA_REVIVAL)
         return [make_row("Out-of-time MNT or notice of appeal (conditions apply)", "O.C.G.A. 5-6-39.1(a)",
                          "missed deadline", parse_date(facts["missed_deadline_date"], "missed_deadline_date"),
-                         100, holidays, notes=["Every condition of 5-6-39.1(a) is an ATTORNEY CHECK item."])]
+                         100, holidays,
+                         notes=["Every condition of 5-6-39.1(a) is an ATTORNEY CHECK item.",
+                                PLEA_OR_TRIAL])]
 
     def habeas() -> list[Row]:
         if not facts.get("conviction_final_date"):
@@ -504,7 +676,8 @@ def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | 
                         notes=notes + ["Later start dates possible (impediment, new retroactive right, new facts)."])]
         raise DeadlineError("conviction_class must be traffic_misdemeanor, misdemeanor or felony")
 
-    return _run([mnt, appeal, discretionary, after_grant, sentence_mod, out_of_time, habeas], stopped)
+    return _run([judgment_missing, mnt, appeal, plea_withdrawal, plea_withdrawal_ruling, discretionary, after_grant, sentence_mod,
+                 out_of_time, out_of_time_leave, habeas], stopped)
 
 
 # --------------------------------------------------------------------------
@@ -515,7 +688,7 @@ def compute(facts: dict, holidays: set[date], terms: list[Term]) -> dict:
     stopped: list[str] = []
     for block in (lambda: als_rows(facts, holidays), lambda: speedy_rows(facts, terms, stopped),
                   lambda: motions_rows(facts, holidays, stopped), lambda: discovery_rows(facts, holidays, stopped),
-                  lambda: custody_rows(facts), lambda: post_conviction_rows(facts, holidays, stopped)):
+                  lambda: custody_rows(facts), lambda: post_conviction_rows(facts, holidays, stopped, terms)):
         try:
             rows.extend(block())
         except DeadlineError as exc:

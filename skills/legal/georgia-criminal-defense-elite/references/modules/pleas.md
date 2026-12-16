@@ -18,6 +18,7 @@ Give George an accurate exposure picture and a counseling aid so the client can 
 - Is First Offender or conditional discharge available, and what does it require? (AR-SENT-03, AR-SENT-04; research, do not assume)
 - Immigration: if the client is not a citizen or status is unknown, refer before plea advice. (AR-PLEA-01)
 - Collateral consequences: license, firearms, registration, employment, housing, benefits.
+- After the plea: the client has 30 days from entry of the judgment to apply for discretionary appeal, and a notice of appeal will not do (AR-POST-08). See [post-trial](post-trial.md).
 - Merger and parole eligibility: referral flags, not computations ([deadlines](../deadlines.md)).
 
 ## Authority verification needs
