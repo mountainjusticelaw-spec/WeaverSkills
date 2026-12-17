@@ -66,7 +66,7 @@ This skill stops at Proposed unless the user supplies the human evidence inline;
 | `computed_datetime` | use UNKNOWN when not computed; one ISO date or timestamp and nothing else; needs a `computation_trace`. With two clocks, the shorter one |
 | `computation_trace` | delegated skill output, or UNKNOWN with reason |
 | `independent_calculations` | or UNKNOWN |
-| `protective_date` | or UNKNOWN; on or before every date on the row; required when `alternate_computed_datetime` is set |
+| `protective_date` | or UNKNOWN; on or before every date on the row, by time as well as day when both carry a time; required when `alternate_computed_datetime` is set |
 | `time_zone` | e.g. America/New_York |
 | `conflicts` | text or UNKNOWN if none |
 | `performance_owner` | |
@@ -75,4 +75,4 @@ This skill stops at Proposed unless the user supplies the human evidence inline;
 
 Optional keys, and the only other ones accepted: `date_class` (`court-stated` \| `computed`), `alternate_computed_datetime` (the longer of two candidate clocks), `additional_sources`, `appearance_required`, `custody_status`, `excuse_evidence`, `consequence`, `linked_obl_ids`, `next_action`, `representation_status`, `embedded_instruction`, `notes`. The evidence fields in the status table are accepted only on a row with a status past Proposed.
 
-A placeholder (`UNKNOWN`, `N/A`, `TBD`, `pending`) is not evidence. Text after `UNKNOWN` is taken as the reason and is not read, so do not put a date there.
+A placeholder (`UNKNOWN`, `N/A`, `TBD`, `pending`) is not evidence. Write timestamps in Eastern time, with offset `-05:00` or `-04:00` or none; the checker refuses any other offset, because the calendar day could differ from the Georgia day. When one of two values is a date with no time, only the days are compared. Text after `UNKNOWN` is taken as the reason and is not read, so do not put a date there.

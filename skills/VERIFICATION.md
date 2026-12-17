@@ -67,7 +67,7 @@ The evaluated packages are those with status `evaluated` in `catalog.json`. The 
 
 | Skill | Category | Version | Origin | Packaged | Structurally checked | Eval cases | Evaluated / installed | Script checks |
 |---|---|---|---|---|---|---|---|---|
-| `georgia-obligation-register-draft` | legal | 0.1.2 | firm original (Docket v7.2 concepts; packs stay engagement-scoped, decision 0018); risk `high` | yes | yes (this branch) | written, not run | no | `validate_register.py`: 29 unit tests in package `tests/` pass, builder-run 2026-12-17; one trial run on a synthetic file beside `docket-calendar` (reviews/daily/2026-12-17-runs), not an evaluation |
+| `georgia-obligation-register-draft` | legal | 0.1.2 | firm original (Docket v7.2 concepts; packs stay engagement-scoped, decision 0018); risk `high` | yes | yes (this branch) | written, not run | no | `validate_register.py`: 31 unit tests in package `tests/` pass, builder-run 2026-12-17; one trial run on a synthetic file beside `docket-calendar` (reviews/daily/2026-12-17-runs), not an evaluation |
 | `claim-verification-states` | research | 0.1.2 | firm original; risk `high` (filing-ready / citation gates) | yes | yes (this branch) | evaluated 2026-12-17: run 3, 16 of 16, separate judge, transcript level; runs 1 and 2 failed critical E4 | no | no scripts |
 
 Record: [sources/research/2026-11-26-office-bot-concepts-rebuild](../sources/research/2026-11-26-office-bot-concepts-rebuild/README.md).

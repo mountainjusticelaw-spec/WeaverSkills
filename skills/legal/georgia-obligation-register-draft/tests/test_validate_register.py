@@ -217,8 +217,25 @@ class RowHonestyTests(unittest.TestCase):
         for value in ("Dec. 2, 2026", "2026-12-07 or 2026-12-02", "20261202", "2026-W49-3"):
             with self.subTest(value=value):
                 self.assertFails(computed_row(computed_datetime=value), "must be one ISO date")
-        for value in ("2026-12-02", "2026-12-02T17:00:00-05:00", "2026-12-02T22:00:00Z"):
+        for value in ("2026-12-02", "2026-12-02T17:00:00-05:00", "2026-12-02T17:00:00"):
             self.assertEqual(vr.validate_rows([computed_row(computed_datetime=value)]), [])
+
+    def test_protective_time_is_compared_on_the_same_day(self):
+        # The fixture's court-stated hearing is 2026-12-15T09:00:00-05:00.
+        late = "protective_date is later than court_stated_datetime"
+        self.assertFails(proposed_row(protective_date="2026-12-15T17:00:00-05:00"), late)
+        self.assertFails(proposed_row(protective_date="2026-12-15T17:00:00"), late)
+        # 09:30-04:00 is 08:30-05:00: later by the clock as written, earlier as an instant.
+        for value in ("2026-12-15T08:00:00-05:00", "2026-12-15T09:00:00-05:00",
+                      "2026-12-15T09:30:00-04:00", "2026-12-15T08:00:00", "2026-12-15"):
+            with self.subTest(value=value):
+                self.assertEqual(vr.validate_rows([proposed_row(protective_date=value)]), [])
+
+    def test_timestamps_are_eastern(self):
+        # 2026-12-03T02:00Z is the evening of December 2 in Georgia.
+        for value in ("2026-12-03T02:00:00Z", "2026-12-02T17:00:00+01:00"):
+            with self.subTest(value=value):
+                self.assertFails(computed_row(computed_datetime=value), "must be in Eastern time")
 
     def test_period_set_by_an_order_is_labeled_computed(self):
         # "Respond within 20 days of entry of this order": set by the court, counted by the firm.

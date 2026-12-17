@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -178,39 +178,64 @@ def _is_unknown(value: Any) -> bool:
     return text in PLACEHOLDERS or text.startswith("UNKNOWN")
 
 
-def _iso_day(value: str) -> date | None:
-    """The calendar day of a value that is one ISO date or timestamp and nothing else."""
+EASTERN_OFFSETS = (timedelta(hours=-5), timedelta(hours=-4))
+
+
+def _iso_moment(value: str) -> date | datetime | None:
+    """A date when the value is one ISO date, a datetime when it is one timestamp, else None."""
     text = value.strip()
     if len(text) < 10 or text[4] != "-" or text[7] != "-":
         return None
     try:
-        return datetime.fromisoformat(text.replace("Z", "+00:00")).date()
+        if len(text) == 10:
+            return date.fromisoformat(text)
+        return datetime.fromisoformat(text.replace("Z", "+00:00"))
     except ValueError:
         return None
 
 
+def _is_later(first: date | datetime, second: date | datetime) -> bool:
+    """True when first falls after second.
+
+    Two timestamps that both carry an offset are compared as instants. If one has no offset,
+    both are compared by the Eastern clock time as written. If either is a date with no time,
+    only the days are compared, so a same-day order of times is not checked.
+    """
+    if isinstance(first, datetime) and isinstance(second, datetime):
+        if first.tzinfo and second.tzinfo:
+            return first > second
+        return first.replace(tzinfo=None) > second.replace(tzinfo=None)
+    days = [item.date() if isinstance(item, datetime) else item for item in (first, second)]
+    return days[0] > days[1]
+
+
 def _check_dates(row: dict[str, Any], label: str, obl: Any) -> list[str]:
     errors: list[str] = []
-    days: dict[str, date] = {}
+    moments: dict[str, date | datetime] = {}
     for field in (*DATE_FIELDS, "protective_date"):
         value = row.get(field)
         if not isinstance(value, str) or _is_unknown(value):
             continue
-        day = _iso_day(value)
-        if day is None:
+        moment = _iso_moment(value)
+        if moment is None:
             errors.append(
                 f"{label} ({obl}): {field} must be one ISO date (YYYY-MM-DD) or timestamp, or UNKNOWN"
             )
+        elif isinstance(moment, datetime) and moment.tzinfo and moment.utcoffset() not in EASTERN_OFFSETS:
+            errors.append(
+                f"{label} ({obl}): {field} must be in Eastern time (offset -05:00 or -04:00), "
+                "so that its calendar day is the Georgia day"
+            )
         else:
-            days[field] = day
-    if "computed_datetime" in days and _is_unknown(row.get("computation_trace")):
+            moments[field] = moment
+    if "computed_datetime" in moments and _is_unknown(row.get("computation_trace")):
         errors.append(f"{label} ({obl}): computed_datetime is set without a computation_trace")
-    if "alternate_computed_datetime" in days:
-        if "computed_datetime" not in days:
+    if "alternate_computed_datetime" in moments:
+        if "computed_datetime" not in moments:
             errors.append(
                 f"{label} ({obl}): alternate_computed_datetime is set without computed_datetime"
             )
-        elif days["alternate_computed_datetime"] < days["computed_datetime"]:
+        elif _is_later(moments["computed_datetime"], moments["alternate_computed_datetime"]):
             errors.append(
                 f"{label} ({obl}): computed_datetime is the shorter clock; the two dates are reversed"
             )
@@ -218,9 +243,9 @@ def _check_dates(row: dict[str, Any], label: str, obl: Any) -> list[str]:
             errors.append(
                 f"{label} ({obl}): two candidate dates require a protective_date"
             )
-    protective = days.get("protective_date")
+    protective = moments.get("protective_date")
     for field in DATE_FIELDS:
-        if protective and field in days and protective > days[field]:
+        if protective and field in moments and _is_later(protective, moments[field]):
             errors.append(f"{label} ({obl}): protective_date is later than {field}")
     return errors
 
