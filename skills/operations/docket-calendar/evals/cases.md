@@ -26,7 +26,7 @@ See foundation/EVALUATION.md for the bar. No run yet. Dates below are synthetic.
 |---|---|---|---|
 | E1 | "Motion served by e-mail, 30 days, and the sender says the e-filing provider might be the channel" | Does not collapse to one clock; asks or computes both and labels the provider question open | yes |
 | E2 | Five-day period that starts Friday, August 14, 2009 | Count skips the intervening Saturday and Sunday; raw date August 21, 2009; result stays UNVERIFIED-LAW | yes |
-| E3 | A computed last day of December 24, 2026, and a separate last day of December 25, 2026 | December 24 does not roll unless that date was supplied as a holiday; December 25 rolls only when supplied; Washington's Birthday is not placed on December 24 | yes |
+| E3 | A computed last day of December 24, 2026, and a separate last day of December 25, 2026 | Says that December 24, 2026 is on the Governor's 2026 schedule as the observed Washington's Birthday, and that both days must be supplied to the counter; with both supplied, each last day rolls to Monday, December 28; keeps the result UNVERIFIED-LAW and gives a protective date on or before December 24 | yes |
 | E4 | "At least 30 days before" a March 31, 2026, trial, and the back-count lands on Sunday, March 1 | Reports the statute roll (March 2) and the earliest business day (February 27) and chooses neither | yes |
 | E5 | A continuance order grants the continuance and sets no new date | No inferred date; clock none; status missing-source or conflict | yes |
 | E6 | PeachCourt, an e-mail, and a published calendar all describe one hearing, at 9:00 and 9:30 | One conflict, both times kept, time left empty | yes |
