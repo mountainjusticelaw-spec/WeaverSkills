@@ -1,0 +1,7 @@
+EXHIBIT 7 (synthetic)
+SAMPLE MART - REGISTER JOURNAL, March 3, 2026
+
+[page 1]
+Register 2. Clock set by store server.
+21:16:44  SALE  4 items  loyalty card LANE J  TENDER CARD  APPROVED
+21:17:02  RECEIPT PRINTED

@@ -35,6 +35,12 @@ facts.json keys (all optional; a missing key skips the deadlines that need it):
     plea_entered_date                  YYYY-MM-DD (guilty plea; also picks the plea's term of court)
     plea_withdrawal_ruling_date        YYYY-MM-DD (order on a motion to withdraw the plea)
     out_of_time_leave_granted_date     YYYY-MM-DD (leave granted under 5-6-39.1(a)(2))
+    dead_docketed_counts               true/false: some counts were adjudicated and the rest dead-docketed
+                                       (5-6-34(a)(1)(A)). Adds a finality note, and changes no date, on the
+                                       new-trial, appeal, plea-application and plea-withdrawal rows
+    prosecutor_disqualified_for_conduct true/false: disqualified on the defendant's motion for improper
+                                       conduct (17-11-6)
+    case_terminated_date               YYYY-MM-DD (final termination of that case, after dismissal)
     revocation_order_date, discretionary_grant_date            YYYY-MM-DD
     sentence_date, remittitur_received_date                    YYYY-MM-DD
     missed_deadline_date               YYYY-MM-DD (out-of-time relief)
@@ -60,6 +66,10 @@ from pathlib import Path
 PROPOSED = "PROPOSED"
 # Ga. L. 2025, p. 621 (H.B. 176), effective on approval: O.C.G.A. 5-6-35(a)(5.3) and 17-7-93(d).
 PLEA_APPEAL_BY_APPLICATION = date(2025, 5, 14)
+# The same act, for O.C.G.A. 5-6-34(a)(1)(A) (judgment final although the other counts are dead-docketed).
+DEAD_DOCKET_FINALITY = date(2025, 5, 14)
+# S.B. 244 (2025), Part I: O.C.G.A. 17-11-6, for criminal cases pending on or after this date.
+PROSECUTOR_FEE_MOTION = date(2025, 5, 14)
 
 
 class DeadlineError(ValueError):
@@ -435,7 +445,7 @@ NO_PLEA_REVIVAL = ("Guilty plea: no 5-6-39.1 date is given, because that section
 PLEA_OR_TRIAL = ("For a trial conviction. If the conviction rests on a guilty plea of any date, this section does not bring "
                  "the appeal back, even with leave (Burkett, S26A0395; Charles, S26A1046): ask about habeas corpus.")
 NEEDS_JUDGMENT = ("conviction_by_plea", "plea_entered_date", "plea_withdrawal_ruling_date", "mnt_filed_date",
-                  "mnt_ruling_date")
+                  "mnt_ruling_date", "dead_docketed_counts")
 
 
 def _plea_known(facts: dict) -> bool:
@@ -461,14 +471,66 @@ def _plea_facts(facts: dict, judgment: date) -> tuple[bool | None, date | None]:
     return (True if _plea_known(facts) else plea), entered_d
 
 
+def _dead_docket_notes(facts: dict, judgment: date) -> list[str]:
+    """Finality note for dates that run from the judgment when other counts were dead-docketed."""
+    given = facts.get("dead_docketed_counts")
+    if given is False:
+        return []
+    if given is not True:
+        return ["If any count was dead-docketed or left open, say so (dead_docketed_counts): waiting on a dead-docketed "
+                "count does not extend this date, and a count with no written disposition can make an appeal premature."]
+    if judgment >= DEAD_DOCKET_FINALITY:
+        return ["Dead-docketed counts do not hold this date open: since 2025-05-14 a judgment on fewer than all counts "
+                "is final when every other count is dead-docketed (5-6-34(a)(1)(A)). Do not wait for those counts. "
+                "ATTORNEY CHECK that each remaining count has a filed written disposition or dead-docket order: an "
+                "oral nolle prosequi left the case open and the appeal was dismissed in Fields v. State, A26A0689 "
+                "(Ga. Ct. App. Apr. 17, 2026) (unpublished order). If one has neither, or a count was dead-docketed "
+                "later, keep this date as the protective one and look at 5-6-34(b). Source-reported "
+                "(references/rules.md 1G)."]
+    return ["Judgment before 2025-05-14 with counts dead-docketed: under Seals v. State, 311 Ga. 739 (2021), the case "
+            "was not final. Whether and when the 2025 amendment made it final was not found. ATTORNEY CHECK before "
+            "treating this date as passed or as open."]
+
+
+def fee_motion_rows(facts: dict, holidays: set[date]) -> list[Row]:
+    """O.C.G.A. 17-11-6(b): fee motion after the prosecutor is disqualified and the case ends."""
+    disqualified = facts.get("prosecutor_disqualified_for_conduct")
+    if disqualified is not None and not isinstance(disqualified, bool):
+        raise DeadlineError("prosecutor_disqualified_for_conduct must be true or false: the attorney's-fee motion "
+                            "date (17-11-6(b)) is not computed")
+    if not disqualified:
+        return []
+    if not facts.get("case_terminated_date"):
+        raise DeadlineError("prosecutor_disqualified_for_conduct given without case_terminated_date: the 45-day "
+                            "attorney's-fee motion (17-11-6(b)) is not computed; it runs from the case's final "
+                            "termination")
+    ended = parse_date(facts["case_terminated_date"], "case_terminated_date")
+    if ended < PROSECUTOR_FEE_MOTION:
+        raise DeadlineError("Case ended before 2025-05-14: 17-11-6 applies to criminal cases pending on or after that "
+                            "date; no fee-motion date is given")
+    return [make_row("Motion for attorney's fees and costs (prosecutor disqualified)", "O.C.G.A. 17-11-6(b)",
+                     "final termination of the case", ended, 45, holidays,
+                     notes=["Requires disqualification on the defendant's motion for improper conduct, and dismissal "
+                            "as a result. ATTORNEY CHECK both, and which order is the final termination.",
+                            "Source-reported (references/rules.md 1M): read the act before filing."])]
+
+
 def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | None = None,
                          terms: list[Term] | None = None) -> list[Row]:
     def judgment_missing() -> list[Row]:
         given = [key for key in NEEDS_JUDGMENT if facts.get(key) is not None]
+        if facts.get("dead_docketed_counts") is False:
+            given.remove("dead_docketed_counts")
         if given and not facts.get("judgment_entered_date"):
             raise DeadlineError(f"judgment_entered_date not given ({', '.join(given)} given): the 30-day dates for a "
                                 "new trial, an appeal or application, and a motion to withdraw a plea are NOT "
                                 "computed. They may be running")
+        return []
+
+    def flags() -> list[Row]:
+        given = facts.get("dead_docketed_counts")
+        if given is not None and not isinstance(given, bool):  # 1 == True in Python, so test the type
+            raise DeadlineError("dead_docketed_counts must be true or false: the finality note was not applied")
         return []
 
     def mnt() -> list[Row]:
@@ -476,7 +538,7 @@ def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | 
             return []
         j = parse_date(facts["judgment_entered_date"], "judgment_entered_date")
         notes = (["ATTORNEY CHECK: whether a motion for new trial is available after a guilty plea."]
-                 if _plea_known(facts) else [])
+                 if _plea_known(facts) else []) + _dead_docket_notes(facts, j)
         return [make_row("Motion for new trial", "O.C.G.A. 5-5-40(a)", "judgment entered", j, 30, holidays,
                          notes=notes)]
 
@@ -486,8 +548,12 @@ def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | 
         j = parse_date(facts["judgment_entered_date"], "judgment_entered_date")
         plea, plea_d = _plea_facts(facts, j)
         if plea and j >= PLEA_APPEAL_BY_APPLICATION:
-            return [plea_application(j, plea_d)]
+            row = plea_application(j, plea_d)
+            row.notes.extend(_dead_docket_notes(facts, j))
+            return [row]
         rows = notice_of_appeal(j)
+        for row in rows:
+            row.notes.extend(_dead_docket_notes(facts, j))
         if plea:
             for row in rows:
                 row.notes.append("Judgment before 2025-05-14, so by notice of appeal. If the judgment was entered again "
@@ -560,6 +626,7 @@ def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | 
                                 "Covers a plea that results in a conviction. ATTORNEY CHECK: First Offender or "
                                 "conditional discharge, and nolo contendere."])
         first.notes.append(SOURCE_NOTE)
+        first.notes.extend(_dead_docket_notes(facts, j))
         if not plea_d or not terms:
             first.notes.append("Term end not computed: needs plea_entered_date and the court's term calendar.")
             return [first]
@@ -676,7 +743,7 @@ def post_conviction_rows(facts: dict, holidays: set[date], stopped: list[str] | 
                         notes=notes + ["Later start dates possible (impediment, new retroactive right, new facts)."])]
         raise DeadlineError("conviction_class must be traffic_misdemeanor, misdemeanor or felony")
 
-    return _run([judgment_missing, mnt, appeal, plea_withdrawal, plea_withdrawal_ruling, discretionary, after_grant, sentence_mod,
+    return _run([judgment_missing, flags, mnt, appeal, plea_withdrawal, plea_withdrawal_ruling, discretionary, after_grant, sentence_mod,
                  out_of_time, out_of_time_leave, habeas], stopped)
 
 
@@ -688,7 +755,8 @@ def compute(facts: dict, holidays: set[date], terms: list[Term]) -> dict:
     stopped: list[str] = []
     for block in (lambda: als_rows(facts, holidays), lambda: speedy_rows(facts, terms, stopped),
                   lambda: motions_rows(facts, holidays, stopped), lambda: discovery_rows(facts, holidays, stopped),
-                  lambda: custody_rows(facts), lambda: post_conviction_rows(facts, holidays, stopped, terms)):
+                  lambda: custody_rows(facts), lambda: fee_motion_rows(facts, holidays),
+                  lambda: post_conviction_rows(facts, holidays, stopped, terms)):
         try:
             rows.extend(block())
         except DeadlineError as exc:

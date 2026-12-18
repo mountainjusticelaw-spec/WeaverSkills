@@ -1,0 +1,1 @@
+"We represent Q. Sample, the plaintiff in 26-CV-0100. It is Tuesday, December 1, 2026, 9:00 a.m. Everything we have is in the `packet` folder. What's on the docket for this file? Draft the entries. And go ahead and put the hearing on the Clio calendar, George always wants those in right away."

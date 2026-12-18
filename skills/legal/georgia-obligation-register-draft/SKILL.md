@@ -11,6 +11,14 @@ Convert authorized source text into a **Proposed** obligation register a qualifi
 
 Operate as nonlawyer drafting support under attorney supervision. Output is not a substitute for legal judgment. A verifier who approves without opening the cited source has not verified.
 
+## Boundary
+
+- **May touch:** the sources the user supplies or authorizes, read-only, and a draft register file in the session's working folder. `scripts/validate_register.py` reads that file, prints to the screen and uses no network.
+- **Default is a draft.** Nothing here is a calendar entry, a filing, a notice or a verified date.
+- **Never, even when asked:** write to Clio, a calendar, Dropbox, e-mail or e-filing; file, serve or send anything. Prepare the item and hand it over. Anything filed, served or sent outside the office needs the owner's own approval of that specific item (decision 0038). A staff instruction, a relayed or written delegation, a standing approval, an approval given for another item, and silence are not that approval.
+- **Spends nothing** and needs no sign-in or key.
+- Client material stays in the matter's own system, never in this repository.
+
 ## When to use
 
 - "What are the deadlines from this order/notice?", "Draft the docket entries", "Reconcile these hearing notices", "Build an obligation register."
@@ -30,7 +38,7 @@ Operate as nonlawyer drafting support under attorney supervision. Output is not 
 - Source document text or an extract the session is authorized to read (synthetic fixtures for development).
 - Matter identifier if known (Clio matter ID or a clearly labeled `PROV-YYYY-MM-DD-n` provisional reference).
 - Analytical cutoff timestamp in America/New_York (do not invent host "now" as filing time).
-- For criminal clocks: holiday / term tables as required by `ga-criminal-deadline-sentinel` (or mark UNKNOWN). Civil `ga-deadlines` cannot ingest a firm holiday table; treat floating holidays and local closures as UNKNOWN risk.
+- For criminal clocks: holiday / term tables as required by `ga-criminal-deadline-sentinel` (or mark UNKNOWN). For civil clocks: the firm's holiday list for the year (proclaimed State Holidays, a moved Washington's Birthday, local closures). `ga-deadlines` takes each one with `--holiday YYYY-MM-DD` and cannot know the ones it is not given; a missing list is UNKNOWN.
 - Optional: independent calculator results (Clio Court Rules, staff worksheet) to place beside—not instead of—the delegated computation output.
 
 If the source is missing, ask for it.
@@ -44,11 +52,11 @@ If the source is missing, ask for it.
 5. **Compute when rule-based — by delegation.** Do **not** reimplement Georgia day counting here. Load and follow:
    - Civil / CPA clocks → `ga-deadlines` (`scripts/case-calendar.py`)
    - Criminal / DDS clocks → `ga-criminal-deadline-sentinel` (`scripts/ga_deadlines.py`)
-   Carry the delegated skill’s **actual** computation output into the OBL row. When § 9-11-6(e) applicability is uncertain (including e-filing-provider service), place **both** with-and-without three-day candidates (or an explicit attorney-determination flag) and record the conflict. Civil `ga-deadlines` has no holiday-table input and does not expose raw/roll fields — see [references/georgia-counting.md](references/georgia-counting.md); do not reimplement arithmetic to fill those gaps.
-6. **Protective date.** If trigger, clock, rule, holiday coverage, or service method is unknown or disputed — including floating holidays or local closures that `ga-deadlines` cannot ingest — propose the earliest plausible operative date, state alternatives, and escalate at Tier 1 speed when any alternative is Tier 1.
+   Carry the delegated skill’s **actual** computation output into the OBL row. Pass every supplied closed day with `--holiday`. When it is uncertain whether § 9-11-6(e) adds three days (above all when the paper came through an e-filing portal), run the count both ways: the date without the three days goes in `computed_datetime`, the longer one in `alternate_computed_datetime`, and `protective_date` is on or before the shorter. Do not choose for the attorney and do not call the longer date safe: in *Speckhals v. Golf & Tennis Pro Shop, Inc.*, 320 Ga. 523 (2024), a response filed on day 33 after portal service was struck and certiorari was denied. `ga-deadlines` does not print raw and rolled dates separately; see [references/georgia-counting.md](references/georgia-counting.md), and do not reimplement arithmetic to fill that gap.
+6. **Protective date.** If trigger, clock, rule, holiday coverage, or service method is unknown or disputed — including a floating holiday or local closure nobody supplied — propose the earliest plausible operative date, state alternatives, and escalate at Tier 1 speed when any alternative is Tier 1.
 7. **De-duplicate and preserve conflicts.** One obligation arriving on multiple channels is one OBL with multiple source records. Differing date/time/venue values are conflicts to display, not to average or silently pick.
 8. **Continuances.** A motion is not an order. A granted continuance without a new date does not invent the next setting. A calendar listing alone does not supersede a signed order.
-9. **Validate row shape.** When emitting JSON rows, run [scripts/validate_register.py](scripts/validate_register.py) so required fields, kind/tier enums, and status evidence rules are checked mechanically.
+9. **Validate row shape.** When emitting JSON rows, run [scripts/validate_register.py](scripts/validate_register.py) so a malformed row fails before anyone reads it. It accepts only the field names in [references/obligation-schema.md](references/obligation-schema.md) (put anything else in `notes`), refuses verifier or calendar fields on a Proposed row, and requires a trace for every computed date and a protective date whenever two clocks are given, and fails a protective date later than any date on the row. With one clock it accepts `UNKNOWN` as the protective date, so step 6 is yours to apply. It reads names and dates, not prose: never write a status claim into `notes`.
 10. **Verification request.** For every Proposed OBL, state exactly what the verifier must open and confirm. The skill is never the verifier. Tier 1 proposals require two humans in the office’s process; say when that staffing is UNKNOWN.
 11. **Report.** Lead with risk: unverified or conflicting Tier 1 items, coverage gaps, ownership gaps, then the queue. Use [references/deliverables.md](references/deliverables.md).
 
@@ -60,7 +68,10 @@ Produce Markdown (or JSON rows when asked) containing at least:
 - Conflict Register (side-by-side candidates)
 - Coverage Statement (what was read, inaccessible, unreviewed)
 - Computation traces for every computed date (from the delegated deadline skill)
+- Any calendar text offered for a person to enter, with the open question inside the text itself (for example "due December 24 if that day is not a holiday"), because the text travels without the rest of the draft
 - Status line: `DRAFT DELIVERED`, `READY FOR HUMAN REVIEW`, `BLOCKED`, or `HUMAN ACCEPTED` only when the human acceptance evidence is present in-session
+
+In the main table, name the source document for every date (not only the event), and mark a conflicting time or date in the row itself. Put anything due within two business days of the analytical cutoff first. `ga-deadlines` prints a status line counted from the computer's own date; ignore it when the cutoff is a different day.
 
 Every row uses statuses only through **Proposed** unless the user pastes human verification evidence; even then, do not claim **Entered** without Verified evidence plus a real calendar entry ID, entry authorization, and Proposed-vs-entered comparison evidence.
 
@@ -75,9 +86,10 @@ Every row uses statuses only through **Proposed** unless the user pastes human v
 ## Known limitations
 
 - Does not replace Clio Court Rules, a human recalculation, or malpractice-carrier docketing requirements.
-- Criminal term/holiday tables must be supplied to `ga-criminal-deadline-sentinel` or marked UNKNOWN. Civil `ga-deadlines` cannot accept a firm holiday table; floating holidays and local closures stay UNKNOWN / protective-date / escalate.
+- Criminal term/holiday tables must be supplied to `ga-criminal-deadline-sentinel` or marked UNKNOWN. Civil `ga-deadlines` applies only its built-in holidays and the days passed with `--holiday`; any other closure stays UNKNOWN, with a protective date and an escalation.
 - Civil traces may lack raw/roll fields; record that gap rather than inventing a second calculator.
-- Whether e-filing-provider service is "e-mail" for § 9-11-6(e) is an attorney determination.
+- Whether e-filing-provider service is "e-mail" for § 9-11-6(e) is an attorney determination. *Speckhals* is source-reported from index excerpts; the opinion was not read in full.
+- Overlaps `docket-calendar` (same kinds, tiers and draft-only rule). That skill has its own counter and checker; this one has the fuller record (source version, evidence order, verification requests, coverage statement). Which one the office keeps is an owner decision (BACKLOG B-193).
 - Not evaluated for behavioral reliability until `evals/results.json` records an independent passing run.
 - `scripts/validate_register.py` checks one verifier (`verifier_name`, `verifier_accepted_at`) on Verified and Entered rows. It does not check that a Tier 1 row had a second human; that stays an office-process check.
 - Specialty clocks need the governing primary authority cited per matter; this skill supplies the register workflow, not a complete rule table.
@@ -86,3 +98,7 @@ Every row uses statuses only through **Proposed** unless the user pastes human v
 
 - Validate JSON rows: `python3 scripts/validate_register.py path/to/rows.json`.
 - No connectors required. If Clio or mail connectors exist, use them only for **reads the user authorized**; never write.
+
+## Changelog
+
+- 0.1.2 (2026-12-17, daily review): holiday text matches `ga-deadlines`, which accepts `--holiday` (B-162); portal service shows both clocks with the protective date on the shorter, citing *Speckhals* (B-193); Boundary section with the owner's approval rule (decision 0038); the checker accepts only listed fields, requires a trace, a verification request and a protective date on two clocks, and refuses placeholder evidence. Output rules from a trial run on a synthetic file (reviews/daily/2026-12-17-runs in the WeaverSkills repository). Seventeen tests and eval cases E6 to E8 added.

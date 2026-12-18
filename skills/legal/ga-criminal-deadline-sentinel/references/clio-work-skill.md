@@ -169,6 +169,7 @@ COMPUTE: trigger = entry date stamped by the clerk, checked against the filed or
 FLAG:
 - An untimely motion for new trial does not extend the notice-of-appeal deadline. If the MNT was filed late, compute the notice of appeal from the judgment.
 - Extensions of time under § 5-6-39: the attorney confirms availability and terms before anyone relies on one.
+- Ask whether any count was dead-docketed. On a judgment entered on or after May 14, 2025 that does not keep the judgment from being final (O.C.G.A. § 5-6-34(a)(1)(A)), so the 30 days are already running: do not wait for the dead-docketed counts. Then ask whether every other count has a filed written disposition or dead-docket order. If one has neither, the case may still be pending and an appeal premature: show the 30-day date as protective and flag § 5-6-34(b) for the attorney. For an earlier judgment, stop and ask the attorney.
 - Ask whether the conviction was by guilty plea or trial. If by plea, with a judgment entered on or after May 14, 2025, a notice of appeal is the wrong filing: use "Guilty Plea: Appeal and Withdrawal."
 ```
 

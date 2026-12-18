@@ -139,5 +139,114 @@ class ValidateRegisterTests(unittest.TestCase):
             self.assertEqual(vr.main(["validate_register.py", str(path)]), 1)
 
 
+def computed_row(**overrides):
+    """A rule-computed row with one clock, a trace and a protective date."""
+    row = proposed_row(
+        kind="DEADLINE-RULE",
+        court_stated_datetime="UNKNOWN",
+        computed_datetime="2026-12-02",
+        computation_trace="ga-deadlines: Deadline: Wednesday, December 2, 2026",
+        protective_date="2026-12-02",
+        date_class="computed",
+    )
+    row.update(overrides)
+    return row
+
+
+class RowHonestyTests(unittest.TestCase):
+    """Each rejected row here passed version 0.1.1 of the script."""
+
+    def assertFails(self, row, text):
+        errors = vr.validate_rows([row])
+        self.assertTrue(any(text in e for e in errors), errors)
+
+    def test_single_clock_row_passes(self):
+        self.assertEqual(vr.validate_rows([computed_row()]), [])
+
+    def test_two_clock_row_with_protective_date_passes(self):
+        row = computed_row(alternate_computed_datetime="2026-12-07")
+        self.assertEqual(vr.validate_rows([row]), [])
+
+    def test_unlisted_field_names_fail(self):
+        for name in ("verified_by", "filed_on", "sent_at", "operative_date"):
+            with self.subTest(name=name):
+                self.assertFails(proposed_row(**{name: "2026-12-01"}), f"'{name}' is not in the schema")
+
+    def test_listed_optional_fields_pass(self):
+        row = proposed_row(custody_status="in custody", notes="two sources", linked_obl_ids=["OBL-002"])
+        self.assertEqual(vr.validate_rows([row]), [])
+
+    def test_evidence_field_on_proposed_row_fails(self):
+        for name in sorted(vr.EVIDENCE_FIELDS):
+            with self.subTest(name=name):
+                self.assertFails(proposed_row(**{name: "x"}), "does not belong on a row with status")
+
+    def test_placeholder_is_not_evidence(self):
+        for value in ("unknown", "N/A", "tbd", "UNKNOWN - waiting", "  "):
+            with self.subTest(value=value):
+                row = proposed_row(status="Verified", verifier_name=value,
+                                   verifier_accepted_at="2026-11-26T10:00:00-05:00")
+                self.assertFails(row, "requires non-empty 'verifier_name'")
+
+    def test_whitespace_is_blank(self):
+        self.assertFails(proposed_row(source_locator="   "), "blank")
+
+    def test_computed_date_needs_trace(self):
+        self.assertFails(computed_row(computation_trace="UNKNOWN"), "without a computation_trace")
+
+    def test_proposed_needs_verification_request(self):
+        self.assertFails(proposed_row(verification_request="UNKNOWN"), "requires a verification_request")
+
+    def test_two_clocks_need_protective_date(self):
+        row = computed_row(alternate_computed_datetime="2026-12-07", protective_date="UNKNOWN")
+        self.assertFails(row, "require a protective_date")
+
+    def test_alternate_needs_first_clock(self):
+        row = proposed_row(alternate_computed_datetime="2026-12-07", protective_date="2026-12-02")
+        self.assertFails(row, "without computed_datetime")
+
+    def test_protective_date_is_the_earliest(self):
+        self.assertFails(computed_row(protective_date="2026-12-07"), "later than computed_datetime")
+        row = computed_row(computed_datetime="2026-12-07", alternate_computed_datetime="2026-12-02",
+                           protective_date="2026-12-07")
+        self.assertFails(row, "later than alternate_computed_datetime")
+        self.assertFails(row, "reversed")
+        self.assertFails(proposed_row(protective_date="2026-12-16"), "later than court_stated_datetime")
+
+    def test_dates_are_iso(self):
+        for value in ("Dec. 2, 2026", "2026-12-07 or 2026-12-02", "20261202", "2026-W49-3"):
+            with self.subTest(value=value):
+                self.assertFails(computed_row(computed_datetime=value), "must be one ISO date")
+        for value in ("2026-12-02", "2026-12-02T17:00:00-05:00", "2026-12-02T17:00:00"):
+            self.assertEqual(vr.validate_rows([computed_row(computed_datetime=value)]), [])
+
+    def test_protective_time_is_compared_on_the_same_day(self):
+        # The fixture's court-stated hearing is 2026-12-15T09:00:00-05:00.
+        late = "protective_date is later than court_stated_datetime"
+        self.assertFails(proposed_row(protective_date="2026-12-15T17:00:00-05:00"), late)
+        self.assertFails(proposed_row(protective_date="2026-12-15T17:00:00"), late)
+        # 09:30-04:00 is 08:30-05:00: later by the clock as written, earlier as an instant.
+        for value in ("2026-12-15T08:00:00-05:00", "2026-12-15T09:00:00-05:00",
+                      "2026-12-15T09:30:00-04:00", "2026-12-15T08:00:00", "2026-12-15"):
+            with self.subTest(value=value):
+                self.assertEqual(vr.validate_rows([proposed_row(protective_date=value)]), [])
+
+    def test_timestamps_are_eastern(self):
+        # 2026-12-03T02:00Z is the evening of December 2 in Georgia.
+        for value in ("2026-12-03T02:00:00Z", "2026-12-02T17:00:00+01:00"):
+            with self.subTest(value=value):
+                self.assertFails(computed_row(computed_datetime=value), "must be in Eastern time")
+
+    def test_period_set_by_an_order_is_labeled_computed(self):
+        # "Respond within 20 days of entry of this order": set by the court, counted by the firm.
+        self.assertEqual(vr.validate_rows([computed_row(kind="DEADLINE-COURT")]), [])
+        row = computed_row(kind="DEADLINE-COURT")
+        del row["date_class"]
+        self.assertFails(row, "needs date_class computed")
+
+    def test_unknown_date_class_fails(self):
+        self.assertFails(proposed_row(date_class="court"), "must be court-stated or computed")
+
+
 if __name__ == "__main__":
     unittest.main()

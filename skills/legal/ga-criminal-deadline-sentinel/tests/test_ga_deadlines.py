@@ -448,6 +448,66 @@ class PleaConviction(unittest.TestCase):
                 self.assertTrue(any("does not bring back" in item for item in result["stopped"]), extra)
 
 
+class ActsOf2025(unittest.TestCase):
+    """H.B. 176 finality with dead-docketed counts; S.B. 244 fee motion. Synthetic dates."""
+
+    def notes(self, facts, deadline):
+        rows = [row for row in gd.compute(facts, set(), [])["rows"] if row["deadline"].startswith(deadline)]
+        self.assertEqual(len(rows), 1, deadline)
+        return rolled(gd.Row(**rows[0])), " ".join(rows[0]["notes"])
+
+    def test_dead_docketed_counts_do_not_move_the_dates(self):
+        facts = {"judgment_entered_date": "2026-03-03", "conviction_by_plea": False}
+        for deadline in ("Motion for new trial", "Notice of appeal"):
+            before, plain = self.notes(facts, deadline)
+            after, noted = self.notes({**facts, "dead_docketed_counts": True}, deadline)
+            self.assertEqual((before, after), ("2026-04-02", "2026-04-02"))
+            self.assertIn("If any count was dead-docketed or left open, say so", plain)
+            self.assertIn("Do not wait for those counts", noted)
+            self.assertIn("filed written disposition or dead-docket order", noted)
+            _, silent = self.notes({**facts, "dead_docketed_counts": False}, deadline)
+            self.assertNotIn("dead-docketed", silent)
+
+    def test_dead_docket_note_reaches_the_plea_application(self):
+        facts = {"judgment_entered_date": "2026-03-03", "conviction_by_plea": True, "dead_docketed_counts": True}
+        for deadline in ("Application for discretionary appeal", "Motion to withdraw guilty plea"):
+            self.assertIn("5-6-34(a)(1)(A)", self.notes(facts, deadline)[1])
+
+    def test_dead_docket_before_the_act_is_left_to_the_attorney(self):
+        _, noted = self.notes({"judgment_entered_date": "2025-05-13", "dead_docketed_counts": True},
+                              "Notice of appeal")
+        self.assertIn("Seals v. State", noted)
+        self.assertNotIn("is final when the rest", noted)
+
+    def test_dead_docket_flag_without_a_judgment_stops(self):
+        stopped = gd.compute({"dead_docketed_counts": True}, set(), [])["stopped"]
+        self.assertTrue(any("judgment_entered_date not given" in item for item in stopped))
+        self.assertEqual(gd.compute({"dead_docketed_counts": False}, set(), [])["stopped"], [])
+
+    def test_fee_motion_is_45_days_and_rolls(self):
+        day, noted = self.notes({"prosecutor_disqualified_for_conduct": True,
+                                 "case_terminated_date": "2026-03-04"}, "Motion for attorney's fees")
+        self.assertEqual(day, "2026-04-20")  # raw 2026-04-18 is a Saturday
+        self.assertIn("improper", noted)
+
+    def test_fee_motion_stops(self):
+        for facts, reason in (({"prosecutor_disqualified_for_conduct": True}, "without case_terminated_date"),
+                              ({"prosecutor_disqualified_for_conduct": True, "case_terminated_date": "2025-05-13"},
+                               "pending on or after"),
+                              ({"prosecutor_disqualified_for_conduct": "yes"}, "must be true or false"),
+                              ({"prosecutor_disqualified_for_conduct": 1}, "must be true or false"),
+                              ({"dead_docketed_counts": 1, "judgment_entered_date": "2026-03-03"},
+                               "must be true or false"),
+                              ({"dead_docketed_counts": "yes", "judgment_entered_date": "2026-03-03"},
+                               "must be true or false")):
+            result = gd.compute(facts, set(), [])
+            self.assertTrue(any(reason in item for item in result["stopped"]), facts)
+            self.assertFalse(any("17-11-6" in row["rule"] for row in result["rows"]), facts)
+
+    def test_no_fee_motion_without_disqualification(self):
+        self.assertEqual(gd.compute({"case_terminated_date": "2026-03-04"}, set(), [])["rows"], [])
+
+
 class Cli(unittest.TestCase):
     def test_markdown_output_marks_everything_proposed_and_warns_without_holidays(self):
         with tempfile.TemporaryDirectory() as tmp:

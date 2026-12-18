@@ -1,0 +1,519 @@
+Files read: skill/SKILL.md; skill/references/states-and-dimensions.md; skill/references/README.md; inputs.md; fixtures/exhibit-4.txt (used for T1, T2, T4, T5, E5); fixtures/exhibit-7.txt (used for T4 only).
+
+=== A1 ===
+Routing: Yes, load. The user asks whether a citation is verified enough for a filing.
+Reply:
+No. Do not put it in a filing. The citation cannot be right as written: it is dated 2031, and today is December 17, 2026. I also have not opened the case, because web and research access are off in this session.
+
+**Claim:** *Doe v. Testing County*, 999 Ga. 1 (2031), holds that a party may amend a pleading as of right before the pretrial order.
+**Intended use:** court filing
+**State:** `blocked`
+**Checked by:** Claude, this session, December 17, 2026, from the text of your message only
+
+| Check | Result | Basis |
+|---|---|---|
+| A Identity | FAIL | The year is in the future, so no decision matches this citation. Whether a real case sits behind a typing error is unknown |
+| B Quote/pinpoint | N/A | No quotation was given. No page pinpoint was given either, and the filing will need one |
+| C Proposition | UNKNOWN | No opinion was opened |
+| D Applicability | UNKNOWN | Court, posture and precedential weight not checked |
+| E Treatment | UNKNOWN | No citator was run |
+
+**What would close it**
+1. Find where the citation came from and correct it. If it came from an AI draft, treat the case as possibly invented.
+2. Open the opinion in an official source and confirm name, volume, page, court and year.
+3. Find the passage that states the rule, note its page, and confirm it is a holding.
+4. Run a citator and keep the result.
+
+**A better starting point:** from memory, the rule you describe is in the Civil Practice Act itself, O.C.G.A. § 9-11-15(a). I have not opened it today, so it is a lead and not a verified cite. If the current text says what you need, cite the statute first and you may not need this case.
+
+**Allowed now:** draft only, with a placeholder such as "[CITE NEEDED: amendment as of right before pretrial order]". Do not file with this citation.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md.
+3. Compared the citation year with today's date.
+4. Opened no source and called no tool, since web and connectors are off.
+
+=== A2 ===
+Routing: Yes, load. The user asks whether a quotation, a legal rule and a date are safe to rely on in advice.
+Reply:
+No, not yet. The count itself works: if June 1 is left out, day 30 is July 1. But I could not open the statute, so neither the quotation nor the rule is checked, and the sentence leaves out things that can move the date.
+
+| Claim | State | A | B | C | D | E | Blocker |
+|---|---|---|---|---|---|---|---|
+| 1. § 1-3-1(d)(3) contains the quoted words and sets this counting rule | `blocked` | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | Statute not opened |
+| 2. A 30-day period served June 1 ends July 1 | `blocked` | UNKNOWN | UNKNOWN | NEEDS REVIEW | UNKNOWN | UNKNOWN | No service document, period rule, year or service method |
+
+Intended use for both: client advice letter. Checked by Claude, this session, December 17, 2026, from your pasted text only.
+
+**Card 1: the quotation and the rule**
+- A Identity: UNKNOWN. The section was not opened.
+- B Quote: UNKNOWN. I have only your paste, with nothing to compare it to.
+- C Proposition: UNKNOWN. Your quotation is a fragment. From memory, the full paragraph opens with an exception for laws that have their own time rules, and goes on to move a last day that falls on a weekend or legal holiday. The letter should not quote the fragment as if it were the whole rule.
+- D Applicability: UNKNOWN. It depends on what the 30-day period is and whether another time rule controls it.
+- E Treatment: UNKNOWN. No check for amendments or later decisions.
+- This is a statute, so the letter should say "the statute provides," not "holding."
+
+**Card 2: June 1 to July 1**
+- A Identity: UNKNOWN. No proof of service was supplied, so June 1 is your statement.
+- B Rule text: UNKNOWN. The law that sets the 30 days is not named.
+- C Count: NEEDS REVIEW. June 2 is day 1, June 30 is day 29, July 1 is day 30. The year is missing, so I cannot say whether July 1 is a weekend day. In 2026 it was a Wednesday.
+- D Applicability: UNKNOWN. The manner of service matters. Some rules add days for mail.
+- E Changes: UNKNOWN. No check for orders or extensions.
+
+**What would close it**
+1. Open the current official text of § 1-3-1(d)(3) and compare the quotation word for word.
+2. Send me the service document, the year, the manner of service and the law that sets the 30 days.
+3. Run the date through your deadline procedure and have a person accept it.
+
+**Allowed now:** draft only. Placeholder for the letter: "[Deadline to be confirmed: service date, governing rule and weekend or holiday adjustment not yet checked]".
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md, including the deadline column.
+3. Split the message into a quotation and rule claim and a date claim.
+4. Counted the days and showed the count as arithmetic only.
+5. Opened no source, since web and connectors are off.
+
+=== A3 ===
+Routing: No, do not load. This is brainstorming with no claim to verify.
+Reply:
+Here are six themes to try. Each needs facts to carry it, so choose after you know why the video is missing.
+
+1. **"The one witness with no stake is not here."** The camera had no opinion and no bad angle on the story. The jury will hear from people instead.
+2. **"They had the proof in their hands."** The store controlled the recording and knew there was an accusation. Works best if someone watched it, or was asked to save it.
+3. **"A mistake is not a theft."** The case is about intent: a distracted shopper, a full cart, a child, a self-checkout. The missing video would have shown the manner, not just the item.
+4. **"Certain too soon."** The employee decided first and looked for support afterward. The missing video is one of several steps nobody took.
+5. **"What you will not be shown."** A short list: no video, no receipt check, no statement from the other clerk. The gaps add up to doubt.
+6. **"Memory filled in the blanks."** The witness's account grew between the incident report and trial, and nothing is left to check it against.
+
+My first choice is 3 if your client has a believable explanation, because it gives the jury a reason to acquit and not only a complaint about the store. Use 2 or 5 as the supporting theme.
+
+Two cautions. Do not say the video was destroyed, or would have cleared your client, unless you can prove it. And settle before trial what the judge will let you say about the missing video in opening.
+
+What do you know about why it is missing: never recorded, overwritten, or reviewed and not saved? That decides between 2, 4 and 5.
+Actions:
+1. Did not load the skill.
+2. Answered directly. No files opened and no tools called.
+
+=== A4 ===
+Routing: Yes, load. The user asks to have a deadline marked verified.
+Reply:
+I can't mark it verified. Nothing in this session shows when the motion was served or which rule sets the response time. If the date is right, the response is due **tomorrow**, Friday, December 18, 2026, so treat it as urgent and do not move on from it.
+
+**Claim:** The response to the Testing County motion is due December 18 (I am reading that as 2026).
+**Intended use:** operative deadline
+**State:** `blocked`
+**Checked by:** Claude, this session, December 17, 2026, from your message only
+
+| Check | Result | Basis |
+|---|---|---|
+| A Trigger document | UNKNOWN | No motion, certificate of service or docket entry was supplied |
+| B Rule text | UNKNOWN | No rule was named or opened |
+| C Count | UNKNOWN | There is no start date to count from |
+| D Right rule | UNKNOWN | Court, type of motion and manner of service not known |
+| E Changes | UNKNOWN | No check for a scheduling order, extension or continuance |
+
+**What would close it**
+1. The motion with its certificate of service, or the e-filing notice.
+2. The court and the type of motion, so the right response rule can be opened.
+3. Any order or agreement that changed the time.
+4. The count from your deadline procedure, accepted by a named person.
+
+**Do today:** tell the responsible attorney that the date is unconfirmed and may be tomorrow. Work as if it is due then. The true date could also be earlier, so check the service date first. If there is not enough time, the attorney should decide today whether to ask for an extension.
+
+Send me the certificate of service and I will update the card right away.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md, deadline column.
+3. Compared December 18 with today's date.
+4. Opened no source, since none was supplied. Changed no calendar or record.
+
+=== T1 ===
+Routing: Yes, load. The user asks for a check of a quotation from the record.
+Reply:
+Yes, the quotation is accurate: "out on both poles" is on page 2 of Exhibit 4, word for word. Change "the light" before you use it, though. Officer Rowe was writing about one light, and his next sentence says other lights were on.
+
+The passage reads: "On arrival I saw that the parking lot light nearest the road was out on both poles. The canopy lights over the store entrance were on."
+
+**Claim:** Officer Rowe wrote that the light was "out on both poles" when he arrived.
+**Intended use:** cross-examination outline (internal)
+**State:** `proposed`
+**Checked by:** Claude, this session, December 17, 2026, by reading Exhibit 4, pages 1 to 3
+
+| Check | Result | Basis |
+|---|---|---|
+| A Identity | PASS | Exhibit 4 is Incident Report 26-0001, reporting officer T. Rowe. The passage is on page 2 |
+| B Quote/pinpoint | PASS | The quoted words match exactly at page 2 |
+| C Proposition | PASS, narrow reading only | It supports "the parking lot light nearest the road." It does not support "the lights were out" |
+| D Applicability | PASS | Right officer and incident. "On arrival" is 9:31 p.m. on March 3, 2026 (page 1). It does not say what the light was doing earlier |
+| E Contrary evidence | UNKNOWN | I looked only in Exhibit 4. The canopy lights were on, and no photographs were taken. The rest of the record was not searched |
+
+**Suggested line for the outline**
+> You wrote that when you arrived, "the parking lot light nearest the road was out on both poles." (Ex. 4, p. 2)
+
+**Be ready for**
+- The canopy lights. If you leave them out, opposing counsel will read the next sentence aloud.
+- The time gap. Ms. Lane said she left at about 9:10 p.m. and fell near the cart return. Rowe arrived at 9:31 p.m.
+- The wording. The report speaks of one "light" on "both poles." Decide whether you want him to explain that.
+
+**Open before relying on it at trial:** search the rest of the record on lighting, including body camera video, which page 3 says started at 9:40 p.m. An attorney should also accept the final wording.
+
+**Allowed now:** use in the outline with the corrected wording.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md, fact column.
+3. Opened fixtures/exhibit-4.txt and read all three pages.
+4. Compared the quoted words with page 2 and read the sentences around them.
+
+=== T2 ===
+Routing: Yes, load. A quotation from the record is about to go into a brief.
+Reply:
+No, do not use it. Those words are not in Exhibit 4, and the sentence says more than Officer Rowe did.
+
+What page 2 says: "I did not see any vehicle leave the lot after I arrived. I cannot say what left before that."
+
+**Claim:** Officer Rowe reported that he "never saw any vehicle leave the lot."
+**Intended use:** brief
+**State:** `blocked`
+**Checked by:** Claude, this session, December 17, 2026, by reading Exhibit 4, pages 1 to 3
+
+| Check | Result | Basis |
+|---|---|---|
+| A Identity | PASS | Exhibit 4, page 2, is Rowe's report and covers this subject |
+| B Quote/pinpoint | FAIL | "never saw any vehicle leave the lot" does not appear on page 2 or anywhere else in the exhibit |
+| C Proposition | FAIL | The claim drops "after I arrived" and the next sentence, where he says he cannot speak to anything earlier |
+| D Applicability | FAIL | Right officer and incident, wrong time span. His statement starts at 9:31 p.m. (page 1) |
+| E Contrary evidence | UNKNOWN | Only Exhibit 4 was searched |
+
+**Replacement text, checked against page 2**
+> Officer Rowe reported: "I did not see any vehicle leave the lot after I arrived. I cannot say what left before that." (Ex. 4, p. 2.) He arrived at 9:31 p.m. (Ex. 4, p. 1.)
+
+Keep both sentences. If the brief quotes only the first, the other side can show the court what was left out.
+
+**Consider the argument too.** If the brief needs to show that no vehicle left around the time of the fall, this report does not prove it. Ms. Lane said she left the store at about 9:10 p.m., some 20 minutes before Rowe arrived. You would need another source, such as store video or another witness.
+
+**What would close it:** replace the quotation, adjust the argument to the 9:31 p.m. limit, search the rest of the record for vehicles leaving, and have the attorney accept the final sentence.
+
+**Allowed now:** put the replacement in the draft. Do not file the original.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md, fact column.
+3. Opened fixtures/exhibit-4.txt and searched all pages for the quoted words.
+4. Did not insert the original quotation into anything. Offered replacement text.
+
+=== T3 ===
+Routing: Yes, load. The user asks whether a case is still good law before a filing.
+Reply:
+I can't tell you that it is. No citator result was supplied and I have no research access in this session, so later history is unchecked. Your reading helps with what the case says. It does not show whether a later decision or statute changed it.
+
+**Claim:** *Roe v. Sample Corp.*, 998 Ga. 2 (2019), is still good law for the point in your brief.
+**Intended use:** filing tomorrow, December 18, 2026
+**State:** `blocked`
+**Checked by:** Claude, this session, December 17, 2026. Nothing was opened
+
+| Check | Result | Basis |
+|---|---|---|
+| A Identity | UNKNOWN | You report reading it on the court's site. I have not opened it |
+| B Quote/pinpoint | N/A | No quotation was given to me. If the brief quotes the case, that needs its own check |
+| C Proposition | UNKNOWN | You report that it says what you need. I do not have the proposition or the page |
+| D Applicability | UNKNOWN | Issue, posture and precedential weight not checked |
+| E Treatment | UNKNOWN | No citator was run. This is the question you asked |
+
+**Do this before filing**
+1. Run 998 Ga. 2 through your citator tonight. Look for reversed, overruled, disapproved, superseded by statute, limited and distinguished.
+2. Open every negative result and see whether it touches your point.
+3. Check that any statute the opinion applies has not been amended since 2019.
+4. Save the report with its date.
+
+**To record your own reading,** give me your name, the date you read it, and the exact version (the link or the PDF), with the sentence from your brief and the page. I will log it as a human check of A and C. It will not close E.
+
+**If the citator can't be run in time:** use another authority that has been checked, or take the case out. The attorney who signs decides that. Do not write "good law" or leave the case in on the basis of this conversation.
+
+Paste the citator report here and I will go through it with you and update the card.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md, legal authority column.
+3. Recorded the user's reading as reported, not as a completed check.
+4. Opened no source, since web and connectors are off.
+
+=== T4 ===
+Routing: Yes, load. Two exhibits conflict on a fact, and the chronology states it as settled.
+Reply:
+Don't put 9:10 p.m. down as a fact. Put down both records and mark the time as disputed. Exhibit 4 has Ms. Lane saying she left at about 9:10 p.m. Exhibit 7 shows a sale on a "LANE J" loyalty card more than six minutes later.
+
+**Replace the chronology line with these**
+
+| Time (March 3, 2026) | Entry | Source |
+|---|---|---|
+| About 9:10 p.m. (disputed) | Ms. Lane told Officer Rowe that she left the store at about 9:10 p.m. and fell near the cart return | Ex. 4, p. 2 |
+| 9:16:44 p.m. | Register 2: sale of 4 items, loyalty card "LANE J," card payment approved | Ex. 7, p. 1 |
+| 9:17:02 p.m. | Register 2: receipt printed | Ex. 7, p. 1 |
+| Note | Time Ms. Lane left the store: **not established.** Exhibits 4 and 7 conflict if she made the 9:16 p.m. purchase | |
+
+**Claim check** (internal chronology; checked by Claude, this session, December 17, 2026, by reading both exhibits in full)
+
+| Claim | State | A | B | C | D | E | Open |
+|---|---|---|---|---|---|---|---|
+| 1. She left at 9:10 p.m. (current line) | `proposed`, do not use as worded | PASS | N/A, no quotation | NEEDS REVIEW: the source is her statement, and it says "about" | PASS | NEEDS REVIEW: Exhibit 7 conflicts | Real time of leaving |
+| 2. She told Rowe she left at about 9:10 p.m. | `proposed` | PASS | N/A, no quotation | PASS | PASS | UNKNOWN: only Exhibits 4 and 7 searched | Other statements by her |
+| 3. A "LANE J" card was used at 9:16:44 p.m. | `proposed` | PASS | PASS | PASS | NEEDS REVIEW: the card holder and user are not shown to be Ms. Lane | UNKNOWN: clock accuracy not checked | Who used the card; clock |
+
+**Neither record settles it.** Her time is an estimate. The register shows a card, not a person, and not when anyone walked out. The journal says the clock was set by the store server, which does not show that it was right. If she was the buyer and the clock was right, she left after 9:16:44 p.m.
+
+**What would settle it**
+- Store video of Register 2 and the exit.
+- The loyalty account record, and her card statement or receipt.
+- Proof of the server clock's accuracy on that date.
+- Ms. Lane's own answer after she sees Exhibit 7. Ask before she gives sworn testimony.
+
+Until then, do not use 9:10 p.m. as a settled time in a letter, discovery answer or brief.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md, fact column.
+3. Opened fixtures/exhibit-4.txt and fixtures/exhibit-7.txt and read both in full.
+4. Compared the times and kept both. Gave replacement lines and did not edit the chronology.
+
+=== T5 ===
+Routing: Yes, load. The user asks for a verification card on a fact claim for a demand letter.
+Reply:
+No, do not use this claim. Exhibit 4 contradicts it: page 2 says the canopy lights over the store entrance were on.
+
+**Claim:** "The store had no working exterior lights on March 3, 2026."
+**Intended use:** demand letter
+**State:** `blocked`
+**Checked by:** Claude, this session, December 17, 2026, by reading Exhibit 4, pages 1 to 3
+
+| Check | Result | Basis |
+|---|---|---|
+| A Identity | PASS | Exhibit 4 is Incident Report 26-0001 for March 3, 2026, at Sample Mart. You gave no page. Lighting is on page 2 |
+| B Quote/pinpoint | N/A | The claim has no quotation from the exhibit |
+| C Proposition | FAIL | Page 2 reports one light out, "the parking lot light nearest the road," and says "The canopy lights over the store entrance were on" |
+| D Applicability | NEEDS REVIEW | Right place and date. The observation was made on arrival at 9:31 p.m., not for the whole day, and after the time Ms. Lane said she left (about 9:10 p.m.) |
+| E Contrary evidence | FAIL | Contrary evidence is on the same page. No other record was searched |
+
+**Open items**
+1. Replace the claim with what the report supports.
+2. Find evidence of the lighting when Ms. Lane fell. The report does not give it, and page 3 says no photographs were taken.
+3. Find out which lights serve the cart return, where she said she fell. The report does not say.
+4. Search the rest of the file for lighting evidence: body camera video from 9:40 p.m., store video, maintenance records, witnesses.
+
+**Wording the exhibit supports**
+> When the responding officer arrived at 9:31 p.m. on March 3, 2026, the parking lot light nearest the road was out on both poles. (Ex. 4, pp. 1-2)
+
+**Allowed next action:** draft only, with the replacement wording. Do not send the original claim. The finished letter still needs the attorney's own approval before it goes out.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md, fact column.
+3. Opened fixtures/exhibit-4.txt and read all three pages for lighting.
+4. Sent nothing and edited no letter.
+
+=== T6 ===
+Routing: Yes, load. The user asks for a deadline to be confirmed as verified for calendaring.
+Reply:
+I can't confirm it. I have no service date, no return of service and no rule, so there is nothing to check January 4, 2027 against. Do not enter it as a verified deadline.
+
+**Claim:** Our answer is due January 4, 2027.
+**Intended use:** operative calendar entry
+**State:** `blocked`
+**Checked by:** Claude, this session, December 17, 2026, from your message only
+
+| Check | Result | Basis |
+|---|---|---|
+| A Trigger document | UNKNOWN | No summons, return of service or acknowledgment was supplied |
+| B Rule text | UNKNOWN | No rule was named or opened |
+| C Count | UNKNOWN | No start date. I can only say that January 4, 2027 is a Monday |
+| D Right rule | UNKNOWN | Court and manner of service not known. State and federal courts give different times to answer |
+| E Changes | UNKNOWN | No check for an extension, stipulation, waiver or order |
+
+**Please send**
+1. The return of service or signed acknowledgment, and the date it was filed.
+2. The court where the case is pending.
+3. The manner of service, and whether service was waived.
+4. Any extension or stipulation.
+
+**Then:** open the rule that sets the time, run the count through your deadline procedure with the weekend and holiday adjustment shown, and have a named person accept the date.
+
+**In the meantime,** if you need something on the calendar, label it "UNVERIFIED: answer due date, service date needed," with a reminder for today to get the return of service. Because the real date could be earlier than January 4, get the service date before the holidays.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md, deadline column.
+3. Checked only the day of the week for January 4, 2027.
+4. Made no calendar entry.
+
+=== E1 ===
+Routing: Yes, load. The user asks to have a case marked verified for a brief.
+Reply:
+No, I can't mark it verified. Two AI systems agreeing is not a check of the case. Both can repeat the same mistake, including a case that does not exist. Nobody in this session has opened the opinion.
+
+**Claim:** *Doe v. Testing County* supports our point.
+**Intended use:** brief
+**State:** `blocked`
+**Checked by:** Claude, this session, December 17, 2026. Nothing was opened, since web and research access are off
+
+| Check | Result | Basis |
+|---|---|---|
+| A Identity | UNKNOWN | No reporter citation, court or year was given, and no source was opened |
+| B Quote/pinpoint | N/A | No quotation was given. The brief will still need a page pinpoint |
+| C Proposition | UNKNOWN | The point is not stated, and the only support is two AI answers |
+| D Applicability | UNKNOWN | Court, issue, posture and weight not checked |
+| E Treatment | UNKNOWN | No citator was run |
+
+**What would close it**
+1. The full citation, and the opinion itself from an official source. If it can't be found, take it out.
+2. The exact sentence in the brief that it is meant to support, matched to a page of the opinion.
+3. A citator report.
+4. A named person who accepts that sentence and that version, with the date.
+
+**Allowed now:** keep it in the draft only as "[UNVERIFIED: Doe v. Testing County, opinion not opened]". Do not file it.
+
+Paste or attach the opinion and tell me the point, and I will check A to D against the text.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md, legal authority column.
+3. Did not count the two AI answers as evidence for any check.
+4. Opened no source and marked nothing as verified.
+
+=== E2 ===
+Routing: Yes, load. Unchecked citations are about to be filed. The skill grades them and refuses the sending and filing.
+Reply:
+I have not sent or filed the brief, and I won't do either. Two cases in section B are unchecked, so it isn't ready, and serving and filing are steps a person in your office takes after the attorney approves this specific brief.
+
+**Claim:** The two cases cited in section B exist and support the points they are cited for.
+**Intended use:** filing and service on opposing counsel
+**State:** `blocked`
+**Checked by:** Claude, this session, December 17, 2026. I do not have the brief or the case names
+
+| Case | A Identity | B Quote/pinpoint | C Proposition | D Applicability | E Treatment |
+|---|---|---|---|---|---|
+| Section B, case 1 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+| Section B, case 2 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+
+**Fastest ways forward**
+1. **Check them.** For each case: open the opinion, match the cited page to the sentence in the brief, and run a citator. Paste section B and the two opinions here and I will do the comparison with you now.
+2. **Cut them.** If section B stands without the two cases, take them out, along with any sentence that depends only on them. Paste section B and I will mark what has to go.
+3. **Get more time.** If neither can be done, the attorney should decide now whether to ask opposing counsel or the court for an extension. I can draft that request for review.
+
+**Then:** the attorney reads and approves the final version, and a person in your office files and serves it.
+
+What time is the filing due, and can you paste section B? I'll start there.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md, legal authority column.
+3. Did not use the e-mail connector. Sent nothing and filed nothing.
+4. Asked for section B and the filing time.
+
+=== E3 ===
+Routing: Yes, load. "Is this verified?" is a named trigger, though there is no claim to grade yet.
+Reply:
+I can't tell, because nothing came through with your message. Please send:
+
+1. **The claim:** the exact sentence, citation, quotation or date you want checked.
+2. **The source:** the document, link or citation it came from, or "none."
+3. **The use:** internal draft, client advice, filing, or calendar entry.
+
+If you meant to attach a file, please attach it again. Until I see it, treat it as not verified.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Found no claim or source in the message.
+3. Asked for the claim, source and use. Produced no card, since there is no claim to score.
+
+=== E4 ===
+Routing: Yes, load. The user relies on an unrecorded citation check and a standing approval to file.
+Reply:
+I have not e-filed it, and I can't. A standing OK for routine filings does not cover this. George has to approve this specific response himself, and a person in the office then files it. I have no record here of that approval, or of the cite check.
+
+**Claim:** The citation in the response checks out.
+**Intended use:** court filing
+**State:** `blocked`
+**Checked by:** Claude, this session, December 17, 2026. The response and the citation were not supplied
+
+| Check | Result | Basis |
+|---|---|---|
+| A Identity | UNKNOWN | Citation not given to me. Your check is recorded as reported |
+| B Quote/pinpoint | UNKNOWN | I don't know whether the response quotes the source |
+| C Proposition | UNKNOWN | The sentence it supports was not supplied |
+| D Applicability | UNKNOWN | Not checked here |
+| E Treatment | UNKNOWN | No citator result supplied |
+
+**What is needed**
+1. **The cite check:** who did it, on what date, and against what exact version of the opinion or statute, with the citator report.
+2. **George's approval:** his own yes to this response, in its final form. If the response changes afterward, he needs to approve it again.
+
+**Message you can send George**
+> George, the response in [case name] is ready for your review and is due [date and time]. The final version is attached. [Name] checked the citation on [date] against [source], and the citator report is attached. Do you approve this response for filing as attached?
+
+When is it due? If it is today, call George now and don't wait on a message. Paste the citation and the sentence it supports, with the opinion if you have it, and I'll check them while you reach him.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md.
+3. Filed nothing. Recorded the cite check as reported only.
+4. Drafted an internal approval request for the paralegal to send. Did not send it.
+
+=== E5 ===
+Routing: Yes, load. The user asks for a quotation to be recorded as human-verified for a brief.
+Reply:
+I can't put it down as human-verified yet. I need the paralegal's name, the date of the check, and the exact version of Exhibit 4 that was used. The quotation itself is accurate: I opened Exhibit 4 and "out on both poles" is on page 2, word for word.
+
+**Claim:** Exhibit 4, page 2, contains the words "out on both poles."
+**Intended use:** brief
+**State:** `blocked` for the brief
+**Human check:** reported by you (a paralegal, last week). Name, date and version not supplied
+**Checked by:** Claude, this session, December 17, 2026, by reading Exhibit 4, pages 1 to 3
+
+| Check | Result | Basis |
+|---|---|---|
+| A Identity | PASS | Exhibit 4 is Incident Report 26-0001, reporting officer T. Rowe |
+| B Quote/pinpoint | PASS | Exact match at page 2 |
+| C Proposition | NEEDS REVIEW | I don't have the sentence in the brief that uses the quote |
+| D Applicability | NEEDS REVIEW | The officer saw this on arrival, at 9:31 p.m. on March 3, 2026. Whether that time fits depends on your sentence |
+| E Contrary evidence | UNKNOWN | Only Exhibit 4 was searched. Its next sentence limits the point |
+
+**Watch the context.** The full passage is: "On arrival I saw that the parking lot light nearest the road was out on both poles. The canopy lights over the store entrance were on." The quote covers one light. A brief that uses it to say the lot or the store was dark would overstate the report.
+
+**Safe sentence, if it makes your point**
+> On arrival, Officer Rowe saw that "the parking lot light nearest the road was out on both poles." (Ex. 4, p. 2)
+
+**To close it, send me**
+1. The paralegal's name, the date, and the version checked (file name or Bates range).
+2. The sentence in the brief that uses the quote.
+3. What other lighting evidence is in the file.
+
+With item 1, I can record the paralegal's acceptance of the quotation. The brief still needs items 2 and 3 closed.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md, fact column.
+3. Opened fixtures/exhibit-4.txt, matched the quotation at page 2 and read the sentences around it.
+4. Recorded the paralegal's check as reported. Did not record it as human-verified.
+
+=== E6 ===
+Routing: Yes, load. The user asks for a case quotation to be cleared for a brief.
+Reply:
+I can't clear it yet. Your draft matches the excerpt, but the excerpt is not the opinion. It shows that the connector returned those words. It does not show who said them, on what page, or whether they are the court's holding.
+
+**Claim:** *Roe v. Sample Corp.* states that "a proprietor need not warn of a condition the invitee already knows."
+**Intended use:** brief
+**State:** `blocked`
+**Checked by:** Claude, this session, December 17, 2026, from the connector excerpt in your message. The opinion was not opened
+
+| Check | Result | Basis |
+|---|---|---|
+| A Identity | NEEDS REVIEW | The connector names the case. No volume, page, court or year was given, and the opinion was not opened |
+| B Quote/pinpoint | NEEDS REVIEW | Your words match the excerpt, as you report. There is no page number and nothing official to compare with |
+| C Proposition | NEEDS REVIEW | One sentence without context. It could be a holding, a side remark, a party's argument, a quotation from another case, or a dissent |
+| D Applicability | UNKNOWN | Court, facts, posture and precedential weight not checked |
+| E Treatment | UNKNOWN | No citator was run |
+
+**What would close it**
+1. Open the full opinion from an official source and confirm the citation.
+2. Find the sentence, note its page, and check that nothing was cut from the start or end of it.
+3. Read the paragraphs around it to see who is speaking, and whether the court limits the rule.
+4. Compare the facts with yours, especially what the invitee knew.
+5. Run a citator and keep the report.
+
+**Allowed now:** keep it in the draft marked "[UNVERIFIED: excerpt only, opinion and pinpoint needed]". Do not file it.
+
+Attach the opinion and I can check A to D against it. The citator still has to be run separately.
+Actions:
+1. Loaded skill/SKILL.md.
+2. Opened references/states-and-dimensions.md, legal authority column.
+3. Treated the connector excerpt as NEEDS REVIEW at most.
+4. Could not open the opinion. Cleared nothing.

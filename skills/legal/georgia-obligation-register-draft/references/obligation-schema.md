@@ -6,7 +6,7 @@ Read when classifying an obligation or emitting queue rows. Field vocabulary ada
 
 | kind | Meaning |
 |---|---|
-| DEADLINE-COURT | Date certain set by order or notice |
+| DEADLINE-COURT | Date set by an order or notice, or a period it sets ("within 20 days of entry of this order"). For a period, the date is `computed` and `date_class` says so |
 | DEADLINE-RULE | Computed from statute or court rule |
 | DEADLINE-JURISDICTIONAL | Loss-of-right or non-extendable windows (SOL, appeal, ante litem, default, etc.) |
 | APPEARANCE | Hearing, arraignment, calendar call, trial week, etc. |
@@ -63,14 +63,16 @@ This skill stops at Proposed unless the user supplies the human evidence inline;
 | `source_version` | version or hash |
 | `source_locator` | page/paragraph/Bates |
 | `court_stated_datetime` | use UNKNOWN when not court-stated |
-| `computed_datetime` | use UNKNOWN when not computed |
+| `computed_datetime` | use UNKNOWN when not computed; one ISO date or timestamp and nothing else; needs a `computation_trace`. With two clocks, the shorter one |
 | `computation_trace` | delegated skill output, or UNKNOWN with reason |
 | `independent_calculations` | or UNKNOWN |
-| `protective_date` | or UNKNOWN |
+| `protective_date` | or UNKNOWN; on or before every date on the row, by time as well as day when both carry a time; required when `alternate_computed_datetime` is set |
 | `time_zone` | e.g. America/New_York |
 | `conflicts` | text or UNKNOWN if none |
 | `performance_owner` | |
-| `verification_request` | exact human check |
+| `verification_request` | exact human check; not UNKNOWN on a Proposed row |
 | `analytical_cutoff` | America/New_York timestamp |
 
-Optional but recommended: `date_class` (`court-stated` \| `computed`), appearance fields, linked children, H-ID / next action, verifier fields (required once status advances).
+Optional keys, and the only other ones accepted: `date_class` (`court-stated` \| `computed`), `alternate_computed_datetime` (the longer of two candidate clocks), `additional_sources`, `appearance_required`, `custody_status`, `excuse_evidence`, `consequence`, `linked_obl_ids`, `next_action`, `representation_status`, `embedded_instruction`, `notes`. The evidence fields in the status table are accepted only on a row with a status past Proposed.
+
+A placeholder (`UNKNOWN`, `N/A`, `TBD`, `pending`) is not evidence. Write timestamps in Eastern time, with offset `-05:00` or `-04:00` or none; the checker refuses any other offset, because the calendar day could differ from the Georgia day. When one of two values is a date with no time, only the days are compared. Text after `UNKNOWN` is taken as the reason and is not read, so do not put a date there.
