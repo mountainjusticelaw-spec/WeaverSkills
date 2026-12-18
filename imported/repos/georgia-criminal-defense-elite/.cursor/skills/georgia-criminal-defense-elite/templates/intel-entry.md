@@ -1,4 +1,6 @@
-PRIVILEGED & CONFIDENTIAL — ATTORNEY WORK PRODUCT — Law Office of George W. Weaver
+[LOCAL PRIVILEGE / WORK-PRODUCT NOTICE]
+
+Template instruction: before creating authorized local work product outside Git, replace the placeholder with the firm's approved privilege/work-product notice. Every live entry or report must carry that notice; this repository template is not itself a live ledger or report.
 
 ### INTEL-YYYYMMDD-NN
 - **Type:** AUTHORITY | PROCEDURE | COURT-PRACTICE | JUDGE-OBSERVATION | PROSECUTOR-OBSERVATION | LAW-ENFORCEMENT | EXPERT | STRATEGY-OUTCOME | CALIBRATION | WORKFLOW | STYLE

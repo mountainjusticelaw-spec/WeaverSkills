@@ -1,5 +1,14 @@
 # Changes — georgia-criminal-defense-elite
 
+## 0.2.0 (2026-12-18) — consolidated criminal defense
+
+- Start from WeaverSkills `1e1c66067b66355bc26f0335a888d7ea88768292`. Incorporate the Elite-only 0.1.1 files from `d5e1b2047d85f57054b8bb903b47be89709c0c3f`. Unrelated daily-review work and the separate calculator are outside this change.
+- [Co-Counsel source](https://github.com/mountainjusticelaw-spec/georgia-criminal-defense-elite/tree/3e45bcf556e64debc79f61fb3a3f53876277b0b5/skill/georgia-criminal-defense) supplies the topic guides, forms, review checklists, disputed citations, text scan and warrant dependency tool. The [practice index](references/practice-index.md) connects these resources to the existing modules. Older release scripts, research databases and parallel calculators stay in the reference archive.
+- [Original Elite](https://github.com/mountainjusticelaw-spec/georgia-criminal-defense-elite/tree/3e45bcf556e64debc79f61fb3a3f53876277b0b5/.cursor/skills/georgia-criminal-defense-elite) contributes additional record checks, six forms, the competency rubric and the second review. The original motion skeleton is now `motion-outline.md`. Keep the existing five checks, attorney decisions, current firm profile, referral limits and deadline controls. Do not carry over probability forecasts, historic staff assignments, automatic writes or cached authority approvals.
+- The duplicate entry files are removed. Four archived files now use the original repository’s current template placeholders for office details and local privilege notices. The counsel memo also calls for the approved notice in the private matter copy.
+- Filing review rejects empty sets and compares an independent inventory with the recorded rows. A text scan flags internal material. Neither checks the law or grants approval. Post-judgment screening identifies the exact order and disposition of every count. See [research notes](references/authority-rows.md#plea-and-finality-sources) for scope.
+- The legal evaluation remains open. Scenario definitions and deterministic script tests are separate.
+
 ## 0.1.1 (2026-12-16) — appeals from guilty pleas
 
 The post-trial module, authority row AR-POST-02 and the workflows gave the notice of appeal as the only route. Since May 14, 2025 an appeal from a guilty plea needs an application (§ 5-6-35(a)(5.3)), and a notice filed instead is dismissed. The attack matrix already said so in one line; nothing else did.
@@ -12,7 +21,7 @@ The post-trial module, authority row AR-POST-02 and the workflows gave the notic
 | `references/attack-matrix.md` | The 100-day line says it does not bring back an appeal from a plea |
 | `evals/cases.md` | T8 (critical) |
 
-Evidence: search-index excerpts read 2026-12-16, listed in `ga-criminal-deadline-sentinel/references/rules.md` 1L. Nothing was read in full.
+Evidence: search-index excerpts read 2026-12-16, listed in [the source revision of the deadline rules](https://github.com/mountainjusticelaw-spec/WeaverSkills/blob/d5e1b2047d85f57054b8bb903b47be89709c0c3f/skills/legal/ga-criminal-deadline-sentinel/references/rules.md) §1L. That revision used excerpts only.
 
 ## 0.1.0 (2026-12-10) — imported and restructured
 

@@ -4,7 +4,7 @@ Load this when another criminal-defense skill also loaded or might fit the reque
 
 ## Superseded skills
 
-This skill controls every overlap with the skills below. They remain installed and discoverable by description match until George archives them. That is an accepted risk and an owner decision, not a defect to fix silently.
+Use this package for all overlapping work. The former Co-Counsel (`georgia-criminal-defense`) and original Cursor Elite entry points now resolve through the [practice collection](practice-index.md) and [quality review](quality-review.md). Historical names below describe routing conflicts only. Installation state in separate accounts must be checked independently.
 
 | Request shape | ga-elite-criminal-defense | criminal-defense-space-loadout | ga-motions-specialist | ga-dui-trial-defense | ga-sentencing-strategist | **This skill keys on** |
 |---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ This skill controls every overlap with the skills below. They remain installed a
 
 Source: Part A of the repaired build prompt (Cursor environment). The ga-dui-trial-defense and ga-sentencing-strategist rows supersede only their substantive portions.
 
-Installed in George's Claude account and also superseded (added 2026-11-13 by owner decision):
+Additional historical names covered by this workflow
 
 | Skill | Keys on | Overlap | Controls |
 |---|---|---|---|
@@ -33,7 +33,7 @@ None of the five Part A skills was installed in George's Claude account when thi
 2. If the other skill's guidance differs on something that matters (a rule, a deadline, a filing decision), note it under the status banner in one line, with the reason this skill controls.
 3. Do not merge their instructions silently, and do not edit or delete them.
 
-Build-ledger entry: `ARCHIVE-SUPERSEDED-SKILLS: pending owner decision`.
+Use the GitHub source in WeaverSkills for maintenance. Separate account installations are outside this package.
 
 ## Specialist skills: hand off, do not supersede
 
