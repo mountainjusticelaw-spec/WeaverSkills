@@ -35,6 +35,16 @@ AR-BOND-01 to AR-BOND-04 each have identity checked (2026-11-13). Proposition, a
 5. Identify review routes if bond is denied or the conditions are unworkable (modification or appeal route; verify).
 6. Prepare the hearing outline and a witness list (employer, family, treatment provider).
 
+For focused work use [bond speedy trial](../practice/05-bond-speedy-trial.md), [statements identification arrest competency](../practice/19-statements-identification-arrest-competency.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Confirm engagement boundaries and conflict escalation path (attorney owns).
+- Separate staff tasks from legal strategy.
+- Map custody → first appearance → bond factors with sourced facts only.
+- Flag competency / criminal responsibility for attorney evaluation; do not diagnose.
+- List missing record items; never invent appointments or access rights.
+
 ## Output contract
 Bond memo: answer first (court, route, type of release available, realistic conditions), then the two-column charge classification table, the findings map, proposed conditions, hearing outline, and what to bring. Every authority shown with its five checks.
 

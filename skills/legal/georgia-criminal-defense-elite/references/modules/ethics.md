@@ -27,6 +27,8 @@ AR-ETH-01 and 03 are source-reported, from secondary reproductions; confirm them
 3. Lay out options that satisfy the rule and still serve the defense.
 4. Document the decision and its basis.
 
+For focused work use [research protocol](../practice/02-research-protocol.md), [agent coordination](../practice/15-agent-coordination.md). See the [form index](../practice-index.md) for matching outlines.
+
 ## Output contract
 Short ethics note for George: the question, the rule (with its five checks), options, and the decision needed. Never a conclusion that George has violated or complied with a rule; that judgment is his.
 

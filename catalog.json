@@ -2879,7 +2879,7 @@
       "name": "georgia-criminal-defense-elite",
       "category": "legal",
       "path": "skills/legal/georgia-criminal-defense-elite",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2907,17 +2907,20 @@
         "skills/legal/georgia-criminal-defense-elite/CHANGES.md",
         "skills/legal/georgia-criminal-defense-elite/tests/test_scripts.py",
         "skills/legal/georgia-criminal-defense-elite/references/workflows/README.md",
-        "skills/legal/georgia-criminal-defense-elite/evals/cases.md"
+        "skills/legal/georgia-criminal-defense-elite/evals/cases.md",
+        "skills/legal/georgia-criminal-defense-elite/references/practice-index.md",
+        "skills/legal/georgia-criminal-defense-elite/references/quality-review.md",
+        "skills/legal/georgia-criminal-defense-elite/tests/test_consolidation.py"
       ],
       "limitations": [
-        "Provenance: copied unchanged from the owner's Claude account skill (synced copy dated 2026-11-13; SHA-256 list in CHANGES.md), which is newer than the imported/repos snapshot; the owner is the author, so source.type stays original",
         "Layer 3 stage workflows are a converted Lexis+ AI Protégé notebook the owner pasted on 2026-12-10, corrected where marked; source-reported, not checked against official text",
         "The attack matrix carried from ga-criminal-defense-apex holds research leads only; the Apex authority map it cites was not carried",
         "No authority row has all five checks; legal accuracy unevaluated; not evaluated under EVALUATION.md",
-        "The account copy is unchanged; installing this version, and archiving the superseded account skills, need owner approval (Tier 2)",
-        "The specialist analyzers it hands work to exist only in the owner's account, not in this repository"
+        "The specialist analyzers it hands work to exist only in the owner's account, not in this repository",
+        "The Co-Counsel and Cursor collections supply issue guides and review aids. Legacy legal content and authority labels are research leads. No installation or client-data access is implied.",
+        "Filing coverage depends on an independently compiled inventory. Text scans miss layout, metadata and omissions."
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-18"
     }
   ]
 }

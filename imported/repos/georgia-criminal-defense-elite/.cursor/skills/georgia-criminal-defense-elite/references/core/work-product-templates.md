@@ -16,6 +16,8 @@ House style comes from the firm's Criminal Defense Package v2.0 (SOP-CRIM-001, C
 
 ---
 
+**Verify local contact fields before use.** The contact fields below are template placeholders. Fill them from the firm's verified current contact record outside this repository and have the responsible attorney check them before service, filing or sending. Do not guess or rely on a remembered address, phone, fax or email. The attorney identity, signature forms and bar number below remain controlling.
+
 ## 1. Identity block and signature blocks
 
 **Firm name in work product:** Law Office of George W. Weaver. (The package never uses "Mountain Justice Law, P.C.". Use it only where the entity name is legally required.)
@@ -23,8 +25,8 @@ House style comes from the firm's Criminal Defense Package v2.0 (SOP-CRIM-001, C
 **Letterhead (exact):**
 ```
 LAW OFFICE OF GEORGE W. WEAVER
-150 North Main Street  •  Jasper, Georgia 30143
-Tel: (706) 692-3527  •  Fax: (706) 692-6687  •  mountainjusticelaw@gmail.com  •  service@gwweaver.com
+[VERIFIED FIRM STREET ADDRESS]  •  [CITY, STATE POSTAL CODE]
+Tel: [VERIFIED FIRM PHONE]  •  Fax: [VERIFIED FIRM FAX]  •  [VERIFIED FIRM EMAIL]  •  [VERIFIED SERVICE EMAIL]
 ```
 
 **Pleading signature block:**
@@ -37,15 +39,15 @@ LAW OFFICE OF GEORGE W. WEAVER
 George W. Weaver, Jr.
 Georgia Bar No. 171332
 Attorney for Defendant
-150 North Main Street
-Jasper, Georgia 30143
-(706) 692-3527
-mountainjusticelaw@gmail.com
+[VERIFIED FIRM STREET ADDRESS]
+[CITY, STATE POSTAL CODE]
+[VERIFIED FIRM PHONE]
+[VERIFIED FIRM EMAIL]
 ```
 
 **Letter / agreement signature (package form):** `George W. Weaver, Jr., Esq.` / `Georgia Bar No. 171332`.
 
-**Email signature (skill default; matches the letterhead details):** George W. Weaver, Jr. / Georgia Bar No. 171332 / Law Office of George W. Weaver / 150 North Main Street / Jasper, Georgia 30143 / (706) 692-3527.
+**Email signature (skill default; matches the letterhead details):** George W. Weaver, Jr. / Georgia Bar No. 171332 / Law Office of George W. Weaver / [VERIFIED FIRM MAILING ADDRESS] / [VERIFIED FIRM PHONE].
 
 ## 2. Staff roles and the Clio task block
 

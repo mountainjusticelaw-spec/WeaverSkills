@@ -4,7 +4,7 @@ This map records how historical repository material relates to the current core.
 
 | Source | Disposition | Notes |
 |---|---|---|
-| `main` seed: `skill/SKILL.md`, `docs/governance/authority-policy.md`, `schemas/warrant-dependency.schema.json` | **Preserved and superseded in place where noted** | Authority policy retained; skill pointer redirects to `.cursor/skills/...`. Warrant schema retained as specialized schema. |
+| Original skill seed, `docs/governance/authority-policy.md`, `schemas/warrant-dependency.schema.json` | **Skill retired** | [Archive pointer](../../skill/README.md). Authority policy and specialized warrant schema retained. |
 | Branches `claude/release-candidate-*`, `claude/wlos-*`, `remediation/*` | **Historical research / prior engineering** | Large skill trees, HTTP runtime, Terraform, and scenario harnesses. Not merged wholesale. Useful taxonomy headings inform new modules; legal propositions remain UNVERIFIED until primary-source checks. |
 | Codex independent audits (`codex/independent-audit-*`) | **Findings retained as engineering constraints** | Coverage-without-execution false passes, deadline router inconsistencies, log path leakage, streaming limits, stale module routing — addressed as design requirements in the new core. |
 | Grok / Vincent intake markdown under `docs/research/` | **Attributed intake only** | Sanitized research streams; not approved authority. |
@@ -17,7 +17,7 @@ This map records how historical repository material relates to the current core.
 | CL-001 Bot Ecosystem Audit Decisions (attachment F) | **Governance constraints — selective absorb; install not authorized here** | D8/D9/D12/D19 inform deadlines/drafting policy. “APPROVED FOR INSTALLATION — NOT YET INSTALLED” does **not** enable Clio/Dropbox/email in this repo. Pending D15/D16/D25/D31 remain blockers for multi-bot go-live. |
 
 ## Active supersession rules
-1. Canonical skill path: `.cursor/skills/georgia-criminal-defense-elite/SKILL.md`.
+1. [Georgia Criminal Defense Elite in WeaverSkills](https://github.com/mountainjusticelaw-spec/WeaverSkills/blob/main/skills/legal/georgia-criminal-defense-elite/SKILL.md) supersedes local Cursor and Co-Counsel entry points and earlier installation instructions.
 2. Executable safety controls in `src/gcd_elite` prevail over Markdown instructions when they conflict.
 3. Fixture authorities are labeled `fixture` / `synthetic` unless a live official fetch is recorded with retrieval evidence.
 4. External integrations remain DISABLED in `config/permissions.json` until owner approval.
