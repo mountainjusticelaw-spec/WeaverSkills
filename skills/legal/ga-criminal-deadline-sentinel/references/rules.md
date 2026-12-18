@@ -43,12 +43,14 @@ Flags: juries impaneled and qualified in both terms [verify from clerk records];
 
 Sources: [FindLaw, § 17-7-170](https://codes.findlaw.com/ga/title-17-criminal-procedure/ga-code-sect-17-7-170/); [Justia, Shire v. State (1997)](https://law.justia.com/cases/georgia/court-of-appeals/1997/a97a0182.html)
 
-## 1C. Pretrial motions and recusal — Verified
+## 1C. Pretrial motions and recusal — Source-reported (§ 17-7-110 as quoted in a standing order; USCR 25.1 as below)
 
 - O.C.G.A. § 17-7-110 / USCR 31.1: all pretrial motions, demurrers and special pleas within 10 days after arraignment unless the court extends the time in writing. Circuit standing orders may add earlier requirements; the stricter date controls.
-- Uniform Superior Court Rules (recusal): within 5 days after the grounds are learned and no later than 10 days before the hearing or trial, with an affidavit.
+- USCR 25.1 (recusal): filed with an affidavit "not later than five (5) days after the affiant first learned of the alleged grounds for disqualification, and not later than ten (10) days prior to the hearing or trial which is the subject of recusal or disqualification, unless good cause be shown for failure to meet such time requirements. In no event shall the motion be allowed to delay the trial or proceeding." Source-reported 2026-12-13: the same words in the government-law index's excerpts of the official 2025-03-06 and 2026-04-09 USCR PDFs, and as quoted by the Supreme Court in *Daker v. State* (Ga. 2016; 300 Ga. 74 as the index lists it) and in full in S17G1478 (2018); the PDFs themselves were not opened today. The script names USCR 25.1 and carries the good-cause and no-delay note on both recusal rows.
 
-Sources: [§ 17-7-110 as quoted in a circuit standing order](https://morgancountyga.gov/DocumentCenter/View/1414/Criminal-Motions-Standing-Order?bidId=); [Uniform Superior Court Rules, 2025 PDF](https://assets.georgiacourts.gov/4/wp-content/uploads/2025/05/03170432/UNIFORM-SUPERIOR-COURT-RULES-2025_03_06.pdf)
+Flags: good cause for a late motion [attorney decides]; in State Court, which recusal rule the Uniform State Court Rules apply [attorney confirms].
+
+Sources: [§ 17-7-110 as quoted in a circuit standing order](https://morgancountyga.gov/DocumentCenter/View/1414/Criminal-Motions-Standing-Order?bidId=); [Uniform Superior Court Rules, 2025 PDF](https://assets.georgiacourts.gov/4/wp-content/uploads/2025/05/03170432/UNIFORM-SUPERIOR-COURT-RULES-2025_03_06.pdf); [Uniform Superior Court Rules, 2026-04-09 PDF](https://www.gasupreme.us/wp-content/uploads/2026/04/UNIFORM-SUPERIOR-COURT-RULES-2026_04_09.pdf) (returned 404 on 2026-12-12); [S17G1478](https://www.gasupreme.us/wp-content/uploads/2018/06/s17g1478.pdf); [Daker v. State](https://www.courtlistener.com/opinion/5749498/daker-v-state/)
 
 ## 1D. Felony reciprocal discovery — O.C.G.A. § 17-16-4 — Verified (statute); opt-in mechanics source-reported
 

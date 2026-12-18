@@ -16,6 +16,10 @@ O.C.G.A. § 9-11-6(e), in those same publications, adds three days when a person
 
 Whether service through an e-filing provider is "e-mail" for § 9-11-6(e) was not decided by the text retrieved. When the caller identifies § 9-11-6 as the authority and the period runs from service of a paper, the counter returns both the unextended period and the period plus three days, and it does not choose. See [open-decisions.md](open-decisions.md).
 
+[*Speckhals v. Golf & Tennis Pro Shop, Inc.*](https://www.courtlistener.com/opinion/10680201/trent-speckhals-v-golf-tennis-pro-shop-inc/), 320 Ga. 523, 910 S.E.2d 224 (2024) (S24C0848, order of December 10, 2024), concerns that exact question (Source-reported 2026-12-15 from index excerpts; the opinion was not opened in full). The petitioners filed a response 33 days after a cross-motion served by an e-mail that an electronic filing service provider generated. The trial court struck the response, determining that the three-day rule does not apply to service by electronic filing, the Court of Appeals affirmed summarily under its Rule 36, and the Supreme Court denied certiorari. A concurrence in the denial disagrees with the trial court's reading and notes that the Court of Appeals did not address it in a published opinion. No binding decision was found either way (Open question). The concurrence supports the longer clock; the result shows the cost of relying on it. Treat the shorter clock as the protective date, and read the opinion and run a citator before citing it.
+
+Subsection (e) speaks of a period "after the service of a notice or other paper." A backward count ("at least N days before" a hearing) starts from the event, so the counter refuses to combine the two. For a period under seven days, adding three days can turn a business-day count into a calendar-day count that ends first; because the added days extend a period, the counter shows the later date, reports the earlier one as `earliest_reading`, and the checker requires a protective date on or before it. `ga-deadlines` also returns the later date, without reporting the earlier one.
+
 The three-day addition is not applied unless the caller passes authority `ocga-9-11-6`. A criminal period, or any other period the caller does not identify as governed by § 9-11-6, is counted without those three days. Naming that authority is the caller's claim that the Civil Practice Act applies. The counter still labels the result `UNVERIFIED-LAW`.
 
 ## Holidays
@@ -36,7 +40,7 @@ Uniform Superior Court Rule 6.2, read on 2026-11-26 from the Council of Superior
 
 O.C.G.A. § 17-7-110, on Georgia Commons through the 2025 regular session, says all pretrial motions, including demurrers and special pleas, shall be filed within ten days after arraignment unless the court extends the time.
 
-House Bill 1255 (2025–2026 regular session) would amend criminal motions and discovery. The General Assembly status page, retrieved 2026-11-26, records its last action as "House Committee Favorably Reported By Substitute" on March 6, 2026. No enacted amendment was found. Third-party pages disagree about later disposition. Do not treat the bill as law. A criminal deadline that depends on a later enactment stays on Rule-Change Watch until the Managing Attorney points to the enrolled act.
+House Bill 1255 (2025–2026 regular session) would amend criminal motions and discovery. The General Assembly status page, retrieved 2026-11-26, records its last action as "House Committee Favorably Reported By Substitute" on March 6, 2026. No enacted amendment was found. An index excerpt of the General Assembly's 2026 session summary, read 2026-12-15, lists the bill in committee with no passage (Source-reported). Third-party pages disagree about later disposition. Do not treat the bill as law. A criminal deadline that depends on a later enactment stays on Rule-Change Watch until the Managing Attorney points to the enrolled act.
 
 ## What this skill does not adopt
 

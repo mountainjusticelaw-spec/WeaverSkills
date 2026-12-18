@@ -55,7 +55,7 @@ Run the sub-skill the request needs; a new matter usually runs 2, 1 and 3 in tha
 3. **Compute, do not estimate.** Apply rule 0 of references/deadlines.md to every day count; show raw date, rolled date and the reason for any roll. A rule that requires an act *before* a day never rolls forward: if the last permitted day is not a business day, use the preceding business day and flag it. A scheduling order or other court order that sets a date controls over the default rule; report both and flag the difference.
 4. **Separate what is verified from what is not.** Each rule in references/deadlines.md carries a label. Carry the label into the output. An unverified rule produces a date marked CONFIRM RULE.
 5. **Check authority before it leaves the firm.** Every case, statute and rule cited in a draft goes through references/authority-checks.md.
-6. **File, send and calendar only on approval.** Filings and messages to clients or anyone else outside the firm go out only after the owner approves that specific item (decision 0038); calendar entries are written only after the attorney approves them.
+6. **File, send and calendar only on approval.** Filings and messages to clients or anyone else outside the firm go out only after the owner approves that specific item (decision 0038). A staff instruction, a relayed or written delegation, a standing approval, an approval given for another item, and silence are not that approval. Calendar entries are written only after the attorney approves them.
 7. **Stage control.** When a matter has several related deadlines or is about to change stage, work the section of sub-skill 6 for that stage and its transition gate. Sub-skill 6 adds checks; every period and computation still comes from sub-skill 1. Each date follows the date-source order in sub-skill 6: a date set by an order or contract in hand, a rule calculation, the earliest of conflicting supported dates (marked CONFLICTING), or UNKNOWN with immediate escalation when no date is supported; never an invented "protective" date.
 
 ## Output
@@ -79,7 +79,7 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING, STOPPED, and 
 
 ## Known limitations
 
-- Rule text was checked against public sources on 2026-11-19 (references/deadlines.md); some rules are labeled not re-verified. Statutes and court rules change; re-verify after each legislative session and before relying on a date in a filing.
+- Rule text was checked against public sources on 2026-11-19, with later re-checks dated in the row (references/deadlines.md); since 2026-12-13 no row is labeled Not re-verified, but several are Source-reported (read in search-index excerpts or as quoted in opinions). Statutes and court rules change; re-verify after each legislative session and before relying on a date in a filing.
 - Local standing orders, scheduling orders and judges' practices can shorten or change these periods; the skill reports the statutory or uniform-rule date and asks for the order.
 - Federal court, arbitration and administrative proceedings are out of scope.
 - No calculator script ships with this package; day counts follow rule 0 by hand or in ordinary date arithmetic.
@@ -93,4 +93,6 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING, STOPPED, and 
 
 ## Changelog
 
+- 0.2.2 (2026-12-15, daily review): city notice row states the specific-amount and service rules; government notices are not extended by limitation tolling (*Dates*, *Ragsdale*); the owner's approval rule now lists what does not count as approval (B-176); eval T4 updated.
+- 0.2.1 (2026-12-13, daily review): the six rows labeled Not re-verified (§§ 9-3-30/31, 9-11-33/34/36, 9-11-68 open period, 9-2-60, 9-12-60) re-checked and relabeled, with the § 9-11-68(c) deemed-rejection rule and the 45-day defendant rule for all early discovery stated; State Court Rule 6.2 relabeled Source-reported (its official PDF is 404) with the summary-judgment caution, matching `ga-state-court`; eval cases T11 (critical) and T12 added.
 - 2026-12-10 (audit fix): critical eval T5 changed from the certificate-of-immediate-review route to direct appeal under § 9-11-56(h) within 30 days (Wed 2026-06-03), with the § 5-6-35(a) check; § 9-11-56(h) row added to the appeal table; § 9-11-4(d)(5) waiver-of-service answer row added; SB 68 § 9(b) and SB 69 seat-belt applicability stated from the as-passed acts.

@@ -22,7 +22,7 @@ Result is PASS, FAIL (with reason) or UNVERIFIED (what could not be checked). A 
 
 - SB 68 (2025) changed medical-expense evidence, seat-belt evidence, damages argument, phased trials, negligent security, fee recovery, voluntary dismissal and discovery stays; pre-2025 cases on these points may no longer state the rule.
 - § 9-11-67.1 has been amended since its 2013 enactment, including in 2021; confirm the version in force on the date the offer was made.
-- Ante litem statutes are strictly construed; cite current text for content and delivery requirements.
+- Ante litem standards differ by government: the State notice needs strict compliance; for a city, *Fleureme v. City of Atlanta*, 322 Ga. 180 (2025), says substantial compliance is enough and disapproves a contrary Court of Appeals decision, so check any older "strict compliance" city case against it. Cite current text for content and delivery requirements. Cases before *Ragsdale* (2020) and *Dates* (2025) that toll a government notice are no longer safe to cite; check 3 must be run on any of them.
 - Medicare, Medicaid and ERISA reimbursement rules are federal or contractual.
 
 ## Never

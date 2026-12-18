@@ -32,7 +32,7 @@ Code numbers here are research pointers; run them through sub-skill 5 before the
 ## E. Settlement and disbursement
 
 - Settlement statement: gross, fee, expenses, each lien with its final payoff letter, net to client.
-- Minors and incapacitated clients: court approval and conservatorship thresholds — not re-verified; attorney confirms before any minor settlement.
+- Minors and incapacitated clients: court approval and conservatorship thresholds. Lead only: a 2022 House session report says the amount a minor's guardian may accept without a conservatorship or court approval rose from $15,000 to $25,000, and that the bill revised "gross settlement" and added "net settlement" as the test for when a conservator and court approval are needed. Read §§ 29-3-1 and 29-3-3 before any minor settlement [attorney confirms].
 - Medicare: conditional payment letter and final demand before disbursing; Section 111 reporting by the paying insurer.
 - Releases reviewed for scope (indemnity and hold-harmless terms, confidentiality).
 

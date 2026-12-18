@@ -195,6 +195,17 @@ class OtherBlocks(unittest.TestCase):
         rows = gd.motions_rows({"arraignment_date": "2026-03-03"}, set())
         self.assertEqual(rolled(rows[0]), "2026-03-13")
 
+    def test_recusal_rows_name_uscr_25_1_and_good_cause(self):
+        # 2026-12-13 review: rule was named only "Uniform Superior Court Rules (recusal)".
+        rows = gd.motions_rows({"grounds_learned_date": "2026-03-02", "hearing_or_trial_date": "2026-03-20"}, set())
+        self.assertEqual([row.rule for row in rows], ["USCR 25.1", "USCR 25.1"])
+        # 5 days, under 7, so intermediate weekend excluded: Mon 03-02 -> Mon 03-09
+        self.assertEqual(rolled(rows[0]), "2026-03-09")
+        # 10 days before Fri 03-20 -> Tue 03-10 (backward count)
+        self.assertEqual(rolled(rows[1]), "2026-03-10")
+        for row in rows:
+            self.assertTrue(any("good cause" in note for note in row.notes))
+
     def test_discovery_only_for_felony_with_opt_in(self):
         self.assertTrue(gd.compute({"trial_date": "2026-03-16"}, set(), [])["stopped"])
         self.assertTrue(gd.compute({"trial_date": "2026-03-16", "felony": True}, set(), [])["stopped"])
