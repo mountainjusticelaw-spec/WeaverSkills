@@ -29,6 +29,20 @@ AR-DISC-02 has identity checked (2026-11-13). State disclosures are due no later
 4. Map the reciprocal obligations created by each planned defense step.
 5. Assess sanctions or lost-evidence remedies.
 
+For focused work use [discovery brady](../practice/06-discovery-brady.md), [forensics](../practice/17-forensics.md), [immunity discovery speedy preservation](../practice/20-immunity-discovery-speedy-preservation.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Coverage report: received/processed/partial/failed/unsupported.
+- Brady/Giglio categories tied to defense theories.
+- Preservation letters; lost-evidence remedies.
+- Silence in discovery ≠ proof of nonexistence.
+- Defense investigation exposure — attorney controls contacts.
+- Proposition to prove → evidence → lawful collection → expert → preservation → foundation → admissibility → trial use.
+- Separate measured data / assumptions / calculations / uncertainty / interpretation / admissibility.
+- Track missing native files and reproducibility.
+- Never manufacture evidence or recommend unlawful access.
+
 ## Output contract
 Discovery coverage table and missing-evidence request draft (both are original-spec work products), preservation letter drafts for George to send, an investigation plan where each step lists the proposition, source, lawful collection route, witness or expert needed, preservation risk, and disclosure consequence.
 

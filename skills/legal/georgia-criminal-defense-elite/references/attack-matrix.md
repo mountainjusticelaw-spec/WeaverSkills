@@ -113,8 +113,8 @@ Map IDs (GA-S, GA-C, GA-L, GA-R) name entries in the Apex authority map, which i
 14. **Collateral consequences.** Immigration: Padilla advisement on every plea (USCR 33.8, GA-R-06). DDS and licenses. Firearms. Professional licenses. Housing. Sex-offender registration [V]. Habitual-misdemeanor predicate value (GA-L-26-02).
 15. **Post-trial clocks.**
     - Motion for new trial and notice of appeal: 30 days (GA-S-11, GA-S-12).
-    - If a deadline is missed, seek leave for an out-of-time MNT or NOA **within 100 days** (§ 5-6-39.1, GA-L-25-01).
-    - Appeals from guilty pleas now go by application.
+    - If a deadline is missed, seek leave for an out-of-time MNT or NOA **within 100 days** (§ 5-6-39.1, GA-L-25-01). This does not bring back an appeal from a guilty plea, even with leave (AR-POST-08).
+    - Appeals from guilty pleas now go by application (AR-POST-08): ask plea or trial first.
     - SB 298 did **not** create a direct appeal from denial of § 16-3-24.2 immunity (GA-L-25-13). Use the interlocutory-application route [V].
     - Extraordinary motion requirements (GA-S-17). Sentence modification window (GA-S-18).
 16. **Competency.** For a nonviolent misdemeanor (not DUI or DV), the SB 132 track leads to dismissal after a failed restoration period (GA-L-25-08). For any case, request the bona fide doubt hearing before an evaluation is ordered.

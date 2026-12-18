@@ -35,7 +35,7 @@ Statute and rule text retrieved on 2026-11-13 came from Descrybe's index. That i
 | AR-STMT-03 | Lineup and showup policies | O.C.G.A. §§ 17-20-1 to 17-20-3 | PASS (tool:Descrybe, 2026-11-13) | Required policies: a blind or blinded administrator; a may-or-may-not-be-present instruction; similar fillers (at least 4 live, 5 photo); and a confidence statement in the witness's own words. Noncompliance may be considered but does not require exclusion. |
 | AR-EVID-04 | Expert reliability | O.C.G.A. § 24-7-702; § 24-7-704(b) | PASS (tool:Descrybe, 2026-11-13) | The current text applies "in all proceedings" and points to Daubert, Joiner, and Kumho. An expert may not opine on whether the accused had the required mental state. Confirm the version applicable on the trial date. |
 | AR-POST-01 | Motion for new trial timing | O.C.G.A. § 5-5-40; § 5-5-41 | PASS (tool:Descrybe, 2026-11-13) | Due within 30 days of entry of judgment. An extraordinary motion requires good reason and 20 days' notice, and only one is allowed. |
-| AR-POST-02 | Notice of appeal timing | O.C.G.A. § 5-6-38(a); § 5-6-36 | PASS (tool:Descrybe, 2026-11-13) | Due within 30 days after entry of the judgment, or of the order disposing of a timely motion for new trial. A new-trial motion is not a prerequisite to appeal, except for matters outside the record. |
+| AR-POST-02 | Notice of appeal timing | O.C.G.A. § 5-6-38(a); § 5-6-36 | PASS (tool:Descrybe, 2026-11-13) | Due within 30 days after entry of the judgment, or of the order disposing of a timely motion for new trial. A new-trial motion is not a prerequisite to appeal, except for matters outside the record. Not the route for an appeal from a guilty plea on a judgment entered on or after 2025-05-14: see AR-POST-08. |
 | AR-POST-04 | Habeas filing periods and procedural default | O.C.G.A. § 9-14-42(c), (d); § 9-14-48(d); § 40-13-33 | PASS (tool:Descrybe, 2026-11-13) | Felony: 4 years from finality (or later triggers). Misdemeanor: 1 year. Misdemeanor traffic: 180 days. The court must advise of these periods at sentencing. New post-trial counsel who does not raise ineffective assistance on appeal faces default absent cause and prejudice. |
 | AR-POST-06 | Appellate jurisdiction | O.C.G.A. § 15-3-3.1; Ga. Const. art. VI, § VI, para. III | PASS (tool:Descrybe, 2026-11-13) | The Court of Appeals has the classes of cases listed by statute, including all cases not reserved to the Supreme Court. Confirm which court hears the particular conviction before filing. |
 | AR-ETH-03 | Disclosure of directly adverse controlling authority | Ga. R. Prof. Conduct 3.3(a)(3) | source-reported (courtrules.net and a UGA Law excerpt) | A lawyer shall not knowingly fail to disclose legal authority in the controlling jurisdiction, known to the lawyer to be directly adverse to the client's position and not disclosed by opposing counsel. Confirm on gabar.org. |
@@ -78,6 +78,8 @@ Statute and rule text retrieved on 2026-11-13 came from Descrybe's index. That i
 | AR-SENT-04 | sentencing, pleas | Conditional discharge | O.C.G.A. § 16-13-2 |
 | AR-POST-03 | post-trial | Ineffective assistance | Strickland v. Washington (U.S. 1984) |
 | AR-POST-05 | post-trial | Record restriction | O.C.G.A. § 35-3-37 |
+| AR-POST-08 | post-trial, pleas | Appeal from a guilty plea, on a judgment entered on or after May 14, 2025, is by application, within 30 days (lead: search-index excerpts read 2026-12-16; H.B. 176 (2025) § 1-2; *Burkett*, S26A0395; *Charles v. State*, S26A1046; *Clark v. State*, 378 Ga. App. 111 (2025)) | O.C.G.A. § 5-6-35(a)(5.3), (d) |
+| AR-POST-09 | post-trial, pleas | Motion to withdraw a guilty plea after judgment: 30 days or the plea's term, whichever is later (lead: search-index excerpts read 2026-12-16; H.B. 176 (2025) § 3-1) | O.C.G.A. § 17-7-93(d) |
 | AR-POST-07 | post-trial | Notice-of-appeal contents and service (lead from Lexis's tenth response) | O.C.G.A. § 5-6-37 |
 | AR-ETH-02 | ethics | Represented persons | Ga. R. Prof. Conduct 4.2 |
 | AR-ETH-04 | ethics | Fairness to opposing party; evidence handling | Ga. R. Prof. Conduct 3.4 |
@@ -94,3 +96,11 @@ When George finishes a row, record:
 - the recheck trigger.
 
 Public-law results may be kept here. Anything about how authority applies to a particular matter belongs in the firm's matter file, not in this skill.
+
+## Plea and finality sources
+
+Research notes for AR-POST-02, AR-POST-08 and AR-POST-09. On December 18, 2026 the web reader retrieved [Georgia HB 176 as signed](https://gov.georgia.gov/document/2025-signed-legislation/hb-176/download), pp. 2 and 4, and the published opinion text reproduced for [Godfrey v. State, S26A0785](https://law.justia.com/cases/georgia/supreme-court/2026/s26a0785.html), slip pp. 2–4 and n.1. These are research leads. No citator or attorney approval is recorded by this note.
+
+- Section 1-1 addresses adjudicated counts with the remainder ordered dead docketed. Obtain each written disposition and check the operative law before treating the judgment as final.
+- Section 1-2 adds direct appeals from guilty pleas to the application list. In Godfrey the court dismissed an appeal taken by notice from the re-entered plea judgment. Footnote 1 reserves orders denying withdrawal or vacatur. Identify the order precisely and check later decisions.
+- Section 3-1 supplies a separate withdrawal period and names two tolling effects. Do not infer that it extends the appellate application period. Research each clock separately.

@@ -28,6 +28,15 @@ AR-OTHR-01, AR-OTHR-02, the specific offense statutes in force on the offense da
 3. Predicate-record review for firearm and recidivist issues.
 4. Severance and other-acts issues for gang and conspiracy cases.
 
+For focused work use [offense library](../practice/16-offense-library.md), [defenses immunity](../practice/09-defenses-immunity.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Value and intent elements.
+- Firearm status/possession knowledge.
+- Parties/conspiracy: agreement vs mere presence.
+- Gang evidence: prejudice vs proof need.
+
 ## Output contract
 Elements and proof matrix, predicate-record table, motion triage (severance, in limine on gang evidence), and research rows to add.
 

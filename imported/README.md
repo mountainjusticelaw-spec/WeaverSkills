@@ -1,6 +1,6 @@
 # Imported skill material
 
-Content brought into WeaverSkills from other places, kept verbatim so nothing is lost.
+Original imports and their maintenance history. The criminal-defense archive retains its runtime and reference files. Its former skill entry points have been retired.
 Owner decision: [0008](../decisions/0008-consolidate-skill-repositories.md).
 
 Nothing here is a catalogued firm skill. It is not inspected, evaluated, or installed. Promoting a
@@ -15,13 +15,11 @@ package into `skills/` follows `foundation/EVALUATION.md`.
 | [repos/elite-georgia-civil-litigation-strategist/](repos/elite-georgia-civil-litigation-strategist/README.md) | github.com/mountainjusticelaw-spec/elite-georgia-civil-litigation-strategist | `aefda9a7d75e2c25b81bd5a378b9161adbda2e6e` | 2026-11-17 |
 | [repos/weaverlawos-agent-28-skill-library-controlled-improvement/](repos/weaverlawos-agent-28-skill-library-controlled-improvement/README.md) | github.com/mountainjusticelaw-spec/weaverlawos-agent-28-skill-library-controlled-improvement | `864b909a5943182b09cd14e467c5c8cc5800f27d` | 2026-11-17 |
 
-Each repository snapshot is the default branch at the revision shown, without its `.git`
-folder or caches. The source repositories were not changed.
+The revisions above identify the initial imports. Later changes are recorded in Git history.
 
 ## Working with the snapshots
 
-- **Georgia criminal defense.** The canonical skill is
-  `repos/georgia-criminal-defense-elite/.cursor/skills/georgia-criminal-defense-elite/SKILL.md`.
+- **Georgia criminal defense.** Use [Elite](../skills/legal/georgia-criminal-defense-elite/SKILL.md) for every general defense request.
   The snapshot also holds a Python application (`src/`, `tests/`). Its own `AGENTS.md` rules
   apply when working inside it. Run its tests from inside that folder.
 - **Georgia civil litigation.** `repos/elite-georgia-civil-litigation-strategist/SKILL.md`, with
