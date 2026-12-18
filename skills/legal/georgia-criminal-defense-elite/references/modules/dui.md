@@ -38,6 +38,17 @@ AR-STATE-01 to 03, AR-DUI-02, 04, and 05 have identity checked (2026-11-13). AR-
 6. Impairment proof without the test: what remains for the State.
 7. Motions: suppression, in limine on refusal and on prior DUIs, and on any test result.
 
+For focused work use [dui traffic](../practice/10-dui-traffic.md), [suppression](../practice/07-suppression.md), [statements identification arrest competency](../practice/19-statements-identification-arrest-competency.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Elements per charged DUI theory.
+- Stop → SFST → arrest → test chain. Audit the timing of detention and the administration of every field exercise.
+- Implied consent/refusal: statutory version + admin consequences (separate).
+- ALS deadlines ≠ criminal deadlines.
+- Crash cases: causation, impairment proof, reconstruction / EDR interface (Mobley/EDR claims are research targets — verify holdings; never invent).
+- ALS hearing requests / interlock elections: may **draft for signature** only after a decision memo; never state a submission was made (CL-001 D9). Practice defaults still `PENDING_OWNER_INPUT`.
+
 ## Output contract
 DUI issue matrix (each issue with state and federal axes), motion drafts, an SFST and video discrepancy table with timecodes, a § 24-4-417 risk note, and confirmation that the ALS track was opened.
 

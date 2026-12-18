@@ -29,6 +29,15 @@ AR-TRIAL-01, AR-TRIAL-02, pattern-charge sources (verify the current edition), a
 5. Charge requests and verdict-form review.
 6. Directed-verdict motion outline.
 
+For focused work use [trial strategy advocacy](../practice/22-trial-strategy-advocacy.md), [evidence mastery](../practice/24-evidence-mastery.md), [appeal preservation state appeals](../practice/23-appeal-preservation-state-appeals.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Theory of defense + element audit.
+- Voir dire: cause challenges lawful; peremptories nondiscriminatory analysis.
+- Cross: short questions, locators, stop points.
+- Charge requests/objections; verdict forms; directed verdict timing.
+
 ## Output contract
 Trial notebook sections: theory, opening outline, witness plans, cross pages, objection cards, charge requests, verdict-form analysis, directed-verdict outline, and a preservation checklist. Contradiction maps show conflicts without deciding credibility.
 

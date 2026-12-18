@@ -48,6 +48,9 @@ def check(root: Path) -> list[str]:
     hub = root / "SKILL.md"
     if not hub.is_file():
         return ["SKILL.md missing"]
+    for other in root.rglob("SKILL.md"):
+        if other != hub:
+            problems.append(f"unexpected nested skill entry: {other.relative_to(root)}")
     text = hub.read_text(encoding="utf-8")
     if len(text) > HUB_CEILING:
         problems.append(f"SKILL.md is {len(text)} characters; ceiling is {HUB_CEILING}")

@@ -18,7 +18,7 @@ Give George an accurate exposure picture and a counseling aid so the client can 
 - Is First Offender or conditional discharge available, and what does it require? (AR-SENT-03, AR-SENT-04; research, do not assume)
 - Immigration: if the client is not a citizen or status is unknown, refer before plea advice. (AR-PLEA-01)
 - Collateral consequences: license, firearms, registration, employment, housing, benefits.
-- After the plea: the client has 30 days from entry of the judgment to apply for discretionary appeal, and a notice of appeal will not do (AR-POST-08). See [post-trial](post-trial.md).
+- For direct review of a guilty-plea judgment entered on or after May 14, 2025, screen for a discretionary application and verify the period independently (AR-POST-08). Consider plea withdrawal separately. See [post-trial](post-trial.md).
 - Merger and parole eligibility: referral flags, not computations ([deadlines](../deadlines.md)).
 
 ## Authority verification needs
@@ -30,6 +30,15 @@ Sentencing statutes by offense-date version; AR-PLEA-01; AR-SENT-01 to 04.
 3. Strength-of-case summary from the issue records.
 4. Counseling aid in plain language for George to use with the client.
 5. Decision-documentation template (client's informed choice, date, what was explained).
+
+For focused work use [sentencing collateral](../practice/11-sentencing-collateral.md), [post conviction](../practice/14-post-conviction.md), [appeal preservation state appeals](../practice/23-appeal-preservation-state-appeals.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Charge-by-charge exposure ranges with statutory version.
+- Collateral: licenses, FOID/firearms, registration, employment — flag unknowns.
+- Immigration: refer to qualified counsel; do not give immigration advice unless authorized/credentialed.
+- Document informed-decision support for attorney counseling; client decides plea.
 
 ## Output contract
 Plea, exposure, and mitigation memo (an original-spec work product): scenarios, assumptions, collateral consequences, referral flags, and the counseling aid. No predicted sentence and no outcome probabilities.

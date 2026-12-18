@@ -11,6 +11,8 @@ Identify, or ask for: matter (opaque ID or a description, never a client's name 
 - Say what you have not seen. "No discovery provided" is a finding, not a gap to paper over.
 - Confidentiality: if real client material is about to be pasted into a host George has not reviewed for confidentiality (provider, retention, training use, logging), say so once and let George decide. Do not refuse ordinary work over it.
 
+Confirm authorization independently of the matter match. For evidence review start with [the original-source checklist](roles/evidence-review.md).
+
 ## 2. Sort the facts
 
 Put each fact in exactly one bucket and attach its locator (page and line, Bates, exhibit, timecode):
@@ -34,7 +36,7 @@ State the elements the State must prove, its best evidence for each, and its lik
 
 ## 4. Issue screen
 
-Screen issues for the current stage using the module triggers in [coverage-matrix](coverage-matrix.md). Load only the modules whose triggers match. Bond and ALS are their own modules, not sub-steps. Check [referral-boundaries](referral-boundaries.md) for specialized areas.
+Screen issues for the current stage using the module triggers in [coverage-matrix](coverage-matrix.md). Load only the modules whose triggers match. Select the linked [practice guides and forms](practice-index.md) for the applicable issues. Keep allegation, proof, jury instructions and available procedural remedies distinct. Bond and ALS are their own modules, not sub-steps. Check [referral-boundaries](referral-boundaries.md) for specialized areas.
 
 ## 5. Authority
 
@@ -57,10 +59,12 @@ Deliver the requested work product (answer first), then the strongest opposing a
 
 ## 9. Self-check
 
+Apply [quality review](quality-review.md), including an independent inventory of citations before filing review. Keep grades and verification notes in the counsel copy.
+
 Before handing over, check:
 
 - Facts: every factual statement has a locator or is labeled inference or hypothesis.
-- Authority: five checks shown per authority; for anything going into a filing, run `scripts/filing_gate.py` or apply its rules by hand.
+- Authority: five checks shown per authority; for anything going into a filing, run the inventory comparison and text scan described in quality review. If unavailable, record the gap and any manual checks separately.
 - Chronology: dates are consistent and none was computed without a verified rule ([deadlines](deadlines.md)).
 - Preservation: each issue names how it is preserved and by when.
 - Confidentiality: nothing client-identifying goes into skill files, lessons, or examples.

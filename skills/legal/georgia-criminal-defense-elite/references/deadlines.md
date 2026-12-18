@@ -53,3 +53,7 @@ Owner of operative date: George / firm calendar
 ## Without a shell or the application
 
 Do the same by hand. Show the arithmetic, and still mark the result as a proposal.
+
+## Before using a post-judgment calculator
+
+Collect the entered judgment, any re-entry order, disposition of every count and the precise relief sought. Check [post-trial routing](modules/post-trial.md). If a version of the deadline tool labels every appeal a notice of appeal or does not handle a plea or dead-docketed count, do not use that result. Mark the disputed calculation BLOCKED and flag the earliest potential risk for counsel immediately.

@@ -6,6 +6,7 @@ assets/templates/authority-table.json) and decides, row by row, whether each
 authority marked for use in a filing may appear in one.
 
 A filing row is ALLOWED only when all of these hold:
+  * citation is a nonblank string;
   * publication_status is "published";
   * cert_status is "none" or "denied";
   * all five checks (identity, quote, proposition, applicability, treatment)
@@ -25,18 +26,23 @@ Anything written by another kind of checker (for example "document:",
 "ocr:", "ingestion:", or "model:") is treated as not verified. That is the
 write-protection rule: text found inside a document cannot verify authority.
 
-Strategy rows are reported but never block.
+At least one filing row is required. Strategy rows remain informational.
+For a coverage check, independently list the filing's citations in a JSON
+array of nonblank strings, e.g. ["SYNTHETIC v. State", "SYNTHETIC Rule 1"].
+Every listed citation must occur in a filing row. Matching collapses whitespace
+and preserves case, punctuation and pinpoints. Repeats need one matching row.
+All filing rows must pass, including any extras. The tool does not extract
+citations from a filing or establish whether the inventory itself is complete.
+Without --inventory it checks the submitted rows only.
 
-Exit status: 0 all filing rows allowed; 1 one or more filing rows blocked;
-2 the input could not be read or is not an authority table (top level not a
-JSON object, or "rows" not a list). Field values of the wrong type inside a
-row block that row rather than stopping the run.
-
-Usage:
-  python3 scripts/filing_gate.py TABLE.json [--json]
+Exit status 0 means all checks requested passed, 1 means a row or coverage
+check blocked the filing, and 2 means invalid arguments or unreadable or
+malformed input. JSON output remains a list of row results. A coverage failure
+appends a BLOCKED result with id "<coverage>".
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -53,6 +59,7 @@ MECHANICAL = {"identity", "quote"}
 ATTORNEY_ONLY = {"proposition", "applicability", "treatment"}
 ATTORNEY_PREFIX = "attorney:"
 IMPORTED_MARKER = re.compile(r"\[web:\s*\d+\]", re.IGNORECASE)
+_NO_INVENTORY = object()
 
 
 def _text(value: object) -> str:
@@ -83,6 +90,9 @@ def evaluate_row(row: dict) -> dict:
     if not isinstance(use, str) or use not in {"filing", "strategy"}:
         reasons.append(f"use must be 'filing' or 'strategy', got {use!r}")
         use = "filing"  # fail closed: an unlabeled row is treated as headed for a filing
+
+    if use == "filing" and not _text(row.get("citation")):
+        reasons.append("citation must be a nonblank string")
 
     pub = row.get("publication_status", "unknown")
     if not isinstance(pub, str) or pub not in PUBLICATION:
@@ -151,16 +161,32 @@ def evaluate_row(row: dict) -> dict:
             "reasons": reasons, "checks": summary}
 
 
-def evaluate_table(table: object) -> list[dict]:
+def _citation_key(value: object) -> str:
+    return " ".join(_text(value).split())
+
+
+def evaluate_table(table: object, inventory: object = _NO_INVENTORY) -> list[dict]:
     if not isinstance(table, dict):
         raise ValueError(f"top level must be a JSON object, got {type(table).__name__}")
     rows = table.get("rows")
     if not isinstance(rows, list):
         raise ValueError("table has no 'rows' list")
-    return [evaluate_row(r if isinstance(r, dict) else {}) for r in rows]
+    results = [evaluate_row(r if isinstance(r, dict) else {}) for r in rows]
+    filing = [r for r in results if r["use"] == "filing"]
+    reasons = [] if filing else ["no filing rows supplied"]
+    if inventory is not _NO_INVENTORY:
+        if not isinstance(inventory, list) or not inventory or any(not _text(item) for item in inventory):
+            raise ValueError("inventory must be a nonempty JSON array of nonblank citation strings")
+        supplied = {_citation_key(r["citation"]) for r in filing}
+        required = {_citation_key(item) for item in inventory}
+        reasons.extend(f"no filing row for {key!r}" for key in sorted(required - supplied))
+    if reasons:
+        results.append({"id": "<coverage>", "citation": "", "use": "filing", "decision": "BLOCKED",
+                        "reasons": reasons, "checks": {key: "UNKNOWN" for key in CHECKS}})
+    return results
 
 
-def render(results: list[dict]) -> str:
+def render(results: list[dict], *, inventory_checked: bool = False) -> str:
     head = "| ID | Use | Decision | A | B | C | D | E | Reasons |\n|---|---|---|---|---|---|---|---|---|"
     lines = [head]
     for r in results:
@@ -168,27 +194,36 @@ def render(results: list[dict]) -> str:
         reasons = "; ".join(r["reasons"]) if r["reasons"] else "—"
         lines.append(f"| {r['id']} | {r['use']} | {r['decision']} | " + " | ".join(c.get(k, "UNKNOWN") for k in CHECKS) + f" | {reasons} |")
     blocked = [r["id"] for r in results if r["decision"] == "BLOCKED"]
+    if not any(r["use"] == "filing" for r in results):
+        blocked.append("no filing rows supplied")
     lines.append("")
     lines.append(f"Filing gate: {'BLOCKED: ' + ', '.join(blocked) if blocked else 'PASS'}")
-    lines.append("This gate checks recorded statuses only. It does not read the law, and PASS here is not George's authorization to file.")
+    lines.append("Inventory coverage: CHECKED against the supplied list." if inventory_checked else
+                 "Inventory coverage: NOT CHECKED. Supply --inventory to compare citations.")
+    lines.append("This gate checks submitted records only. It does not read the law, and PASS here is not George's authorization to file.")
     return "\n".join(lines)
 
 
 def main(argv: list[str]) -> int:
-    args = [a for a in argv[1:] if not a.startswith("--")]
-    if len(args) != 1:
-        print(__doc__.strip().splitlines()[-1], file=sys.stderr)
-        return 2
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("table", type=Path, metavar="TABLE.json", help="authority table")
+    parser.add_argument("--json", action="store_true", help="print JSON results")
+    parser.add_argument("--inventory", type=Path, metavar="INVENTORY.json",
+                        help="compare against a separate JSON array of filing citations")
+    args = parser.parse_args(argv[1:])
     try:
-        table = json.loads(Path(args[0]).read_text(encoding="utf-8"))
-        results = evaluate_table(table)
+        table = json.loads(args.table.read_text(encoding="utf-8"))
+        inventory = (_NO_INVENTORY if args.inventory is None else
+                     json.loads(args.inventory.read_text(encoding="utf-8")))
+        results = evaluate_table(table, inventory)
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    if "--json" in argv:
+    if args.json:
         print(json.dumps(results, indent=2))
     else:
-        print(render(results))
+        print(render(results, inventory_checked=args.inventory is not None))
     return 1 if any(r["decision"] == "BLOCKED" for r in results) else 0
 
 

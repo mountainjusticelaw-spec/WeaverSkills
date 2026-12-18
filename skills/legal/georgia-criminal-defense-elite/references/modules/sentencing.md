@@ -31,6 +31,15 @@ AR-SENT-01 to AR-SENT-05, AR-PROC-05, versions by offense date.
 4. Restitution review.
 5. Preservation for appeal.
 
+For focused work use [sentencing collateral](../practice/11-sentencing-collateral.md), [probation revocation](../practice/12-probation-revocation.md), [revocation defense playbook](../practice/21-revocation-defense-playbook.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Lawful range + enhancements with proof.
+- Mitigation sourced.
+- FO/CD eligibility research — verify.
+- Revocation: conditions, proof burden, credit, alternatives.
+
 ## Output contract
 Sentencing memo and hearing outline: legal range table, mitigation narrative with exhibits, objections to terms, restitution analysis, and preservation notes. Parole eligibility appears only as a referral flag.
 
