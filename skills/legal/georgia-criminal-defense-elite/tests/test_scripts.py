@@ -163,6 +163,83 @@ class FilingGate(unittest.TestCase):
         row = good_row(use="strategy", publication_status="unpublished", cert_status="petition-pending")
         self.assertEqual(self.decide(row)["decision"], "STRATEGY ONLY")
 
+    def test_empty_and_strategy_only_tables_do_not_pass(self):
+        for rows in [[], [good_row(use="strategy")]]:
+            with self.subTest(rows=rows):
+                results = filing_gate.evaluate_table({"rows": rows})
+                self.assertEqual([r["decision"] for r in results],
+                                 ["STRATEGY ONLY"] * len(rows) + ["BLOCKED"])
+                self.assertIn("Filing gate: BLOCKED", filing_gate.render(results))
+
+    def test_filing_citation_required_even_if_five_checks_pass(self):
+        row = good_row()
+        del row["citation"]
+        self.assertEqual(self.decide(row)["decision"], "BLOCKED")
+        for bad in [None, "", "  \t", 5, [], {}]:
+            with self.subTest(citation=bad):
+                result = self.decide(good_row(citation=bad))
+                self.assertEqual(result["decision"], "BLOCKED")
+                self.assertIn("citation", " ".join(result["reasons"]))
+
+    def test_inventory_matches_repeated_citations_and_normalizes_only_whitespace(self):
+        table = {"rows": [good_row(), good_row(id="SYNTHETIC-X", citation="SYNTHETIC additional")]}
+        matches = [" SYNTHETIC   v.\nState ", "SYNTHETIC v. State"]
+        self.assertEqual(filing_gate.evaluate_table(table, matches), filing_gate.evaluate_table(table))
+        for missing in ["SYNTHETIC v State", "SYNTHETIC v. state", "SYNTHETIC v. State at 4"]:
+            with self.subTest(missing=missing):
+                result = filing_gate.evaluate_table(table, matches + [missing])[-1]
+                self.assertEqual(result["decision"], "BLOCKED")
+                self.assertIn(missing, " ".join(result["reasons"]))
+
+    def test_strategy_row_does_not_cover_a_filing_citation(self):
+        rows = [good_row(), good_row(use="strategy", id="SYNTHETIC-S", citation="SYNTHETIC other")]
+        results = filing_gate.evaluate_table({"rows": rows}, ["SYNTHETIC other"])
+        self.assertEqual([r["decision"] for r in results], ["ALLOWED", "STRATEGY ONLY", "BLOCKED"])
+
+    def test_inventory_does_not_override_a_failed_check(self):
+        row = good_row()
+        row["checks"]["quote"]["value"] = "FAIL"
+        results = filing_gate.evaluate_table({"rows": [row]}, [row["citation"]])
+        self.assertEqual(results[0]["decision"], "BLOCKED")
+
+    def test_invalid_inventory_is_an_input_error(self):
+        for bad in [None, {}, "string", [], [""], ["  "], [None], [12], [[]], ["SYNTHETIC", {}]]:
+            with self.subTest(inventory=bad), self.assertRaises(ValueError):
+                filing_gate.evaluate_table({"rows": [good_row()]}, bad)
+
+    def test_cli_inventory_coverage_and_empty_tables(self):
+        script = ROOT / "scripts" / "filing_gate.py"
+        with tempfile.TemporaryDirectory() as d:
+            table = Path(d) / "table.json"
+            inventory = Path(d) / "inventory.json"
+
+            def run(*args):
+                return subprocess.run([sys.executable, "-B", str(script), str(table), *args],
+                                      capture_output=True, text=True)
+
+            table.write_text(json.dumps({"rows": []}))
+            self.assertEqual(run().returncode, 1)
+            table.write_text(json.dumps({"rows": [good_row(use="strategy")]}))
+            self.assertEqual(run("--json").returncode, 1)
+            table.write_text(json.dumps({"rows": [good_row()]}))
+            self.assertIn("Inventory coverage: NOT CHECKED", run().stdout)
+            self.assertIn("--inventory", run("--help").stdout)
+            self.assertEqual(run("--inventory").returncode, 2)
+            self.assertEqual(run("--invent", str(inventory)).returncode, 2)
+            option = ["--inventory", str(inventory)]
+            self.assertEqual(run(*option).returncode, 2)
+            for malformed in ["null", "[]", "{bad"]:
+                inventory.write_text(malformed)
+                self.assertEqual(run(*option).returncode, 2)
+            inventory.write_text(json.dumps([good_row()["citation"]]))
+            proc = run(*option)
+            self.assertEqual(proc.returncode, 0)
+            self.assertIn("Inventory coverage: CHECKED", proc.stdout)
+            inventory.write_text(json.dumps(["SYNTHETIC missing"]))
+            proc = run("--json", *option)
+            self.assertEqual(proc.returncode, 1)
+            self.assertEqual(json.loads(proc.stdout)[-1]["decision"], "BLOCKED")
+
     def test_unlabeled_use_fails_closed_as_filing(self):
         row = good_row()
         del row["use"]

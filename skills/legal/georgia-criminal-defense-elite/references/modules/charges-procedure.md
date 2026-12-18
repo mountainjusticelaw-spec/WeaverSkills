@@ -37,6 +37,16 @@ AR-PROC-02 and AR-PROC-04 have identity checked (2026-11-13); AR-PROC-03, 05, an
 5. Evaluate speedy-trial routes separately.
 6. Identify vehicles and deadlines (proposals only).
 
+For focused work use [charging instrument](../practice/04-charging-instrument.md), [offense library](../practice/16-offense-library.md), [immunity discovery speedy preservation](../practice/20-immunity-discovery-speedy-preservation.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Build count-by-count elements vs proof matrix.
+- Check jurisdiction, venue, limitations with dated statutory version.
+- Classify pleading defects; demurrer timing.
+- Screen joinder/severance, multiplicity, merger, double jeopardy with sourced events.
+- Distinguish accusation language from proven facts.
+
 ## Output contract
 Charge-by-charge elements and proof matrix (the original spec's work-product item), defect list as issue records, demurrer or motion triage, and proposed deadlines with `BLOCKED` where term or order data is missing.
 

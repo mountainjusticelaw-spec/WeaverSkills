@@ -23,3 +23,5 @@ Fields as defined in references/output-contracts.md. Copy once per issue.
 | Missing proof | |
 | Priority (reasons, no percentages) | |
 | Next step (George decides / staff) | |
+
+For counsel, apply [quality review](../../references/quality-review.md) before relying on this record.

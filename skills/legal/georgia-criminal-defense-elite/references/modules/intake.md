@@ -33,6 +33,16 @@ Statutes and rules for first appearance, preliminary hearing, and the right to c
 4. List the documents to request first, in order of consequence.
 5. Load the charge-specific modules.
 
+For focused work use [issue spotting engine](../practice/01-issue-spotting-engine.md), [agent coordination](../practice/15-agent-coordination.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Confirm engagement boundaries and conflict escalation path (attorney owns).
+- Separate staff tasks from legal strategy.
+- Map custody → first appearance → bond factors with sourced facts only.
+- Flag competency / criminal responsibility for attorney evaluation; do not diagnose.
+- List missing record items; never invent appointments or access rights.
+
 ## Output contract
 Intake sheet (answer first: "Most urgent: ..."), clocks table with `BLOCKED` where inputs are missing, flags, first document requests, and next actions marked "George decides" or "staff."
 

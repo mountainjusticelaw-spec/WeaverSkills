@@ -30,6 +30,8 @@ AR-ALS-01 to AR-ALS-03: identity checked; the remaining checks are George's. Cur
 4. Compare options: contest (discovery and cross-examination value; outcome uncertain) versus the permit (driving now; waives the hearing).
 5. Prepare the hearing request or permit paperwork for George.
 
+For focused work use [dui traffic](../practice/10-dui-traffic.md), [procedure deadlines](../practice/03-procedure-deadlines.md). See the [form index](../practice-index.md) for matching outlines.
+
 ## Output contract
 ALS card, at the top of every DUI deliverable while the window is open: service date and source, proposed deadline or BLOCKED, permit eligibility, the options with consequences, a recommendation for George, and paperwork drafts.
 

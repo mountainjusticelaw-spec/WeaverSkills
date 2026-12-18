@@ -29,6 +29,15 @@ AR-VIOL-01, the justification statutes applicable to the offense date, and the r
 4. Plan the investigation: each step with proposition, source, lawful route, and disclosure consequence.
 5. Lesser-included and charge planning.
 
+For focused work use [defenses immunity](../practice/09-defenses-immunity.md), [offense library](../practice/16-offense-library.md), [immunity discovery speedy preservation](../practice/20-immunity-discovery-speedy-preservation.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Causation and manner theories.
+- Self-defense / defense of others elements; immunity procedure.
+- Alternative perpetrator: admissible theory vs speculation.
+- Preserve justification instructions.
+
 ## Output contract
 Theory memo (answer first), conflicting-accounts map that does not decide credibility, immunity motion triage, investigation plan, and charge requests to research.
 

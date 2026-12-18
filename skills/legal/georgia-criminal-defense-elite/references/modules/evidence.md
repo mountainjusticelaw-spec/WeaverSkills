@@ -29,6 +29,15 @@ AR-EVID-04 has identity checked (2026-11-13); AR-EVID-01 to 03 are open. In DUI 
 4. Plan the objection, offer of proof, or limiting instruction needed to preserve the issue.
 5. Draft in-limine motions for the predictable issues.
 
+For focused work use [evidence trial](../practice/08-evidence-trial.md), [evidence mastery](../practice/24-evidence-mastery.md), [forensics](../practice/17-forensics.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Proposition → foundation → objection → response.
+- Hearsay tree then confrontation.
+- Other-acts: purpose, similarity, notice, limiting instruction.
+- Experts: method, validation, error rates, qualifications — units matter.
+
 ## Output contract
 For pretrial: motions in limine with issue records. For trial: the objection card format in [output-contracts](../output-contracts.md) (one-line objection, ground, preservation step, fallback).
 
