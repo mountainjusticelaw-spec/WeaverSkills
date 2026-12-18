@@ -45,34 +45,37 @@
       "name": "opportunity-development",
       "category": "consulting",
       "path": "skills/consulting/opportunity-development",
-      "version": "0.3.0",
-      "status": "structurally-checked",
+      "version": "0.3.1",
+      "status": "evaluated",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-11-19",
+      "updated": "2026-12-18",
       "evidence": [
         "sources/inputs/2026-10-31-research/README.md",
-        "reviews/daily/2026-11-19.md"
+        "reviews/daily/2026-11-19.md",
+        "skills/consulting/opportunity-development/evals/results.json",
+        "reviews/daily/2026-12-18.md"
       ]
     },
     {
       "name": "research-evidence-assessment",
       "category": "research",
       "path": "skills/research/research-evidence-assessment",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-12-10",
+      "updated": "2026-12-18",
       "evidence": [
         "reviews/daily/2026-11-19.md",
-        "knowledge/records/2026-12-10-skill-audit.md"
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-18.md"
       ]
     },
     {
@@ -1359,7 +1362,7 @@
       "name": "ga-deadlines",
       "category": "legal",
       "path": "skills/legal/ga-deadlines",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1390,7 +1393,8 @@
         "skills/legal/ga-deadlines/CHANGES.md",
         "scripts/test_ga_court_docs.py",
         "knowledge/records/2026-12-10-skill-audit.md",
-        "reviews/daily/2026-12-15.md"
+        "reviews/daily/2026-12-15.md",
+        "reviews/daily/2026-12-18.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1399,9 +1403,10 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Year-based periods repaired on this branch (upstream counted fixed days and landed a day early); proclamation-driven state holidays are not computed; the caller supplies them with --holiday (0.3.0)",
         "0.3.0 (2026-12-04): amended-pleading rule restated to the Georgia text and the 45-day defendant discovery rules clarified; holiday statements corrected against the 2026 schedule; not evaluated",
-        "0.3.2 (2026-12-15): warns that the three added days are not safe to use after service through an e-filing portal (Speckhals, 320 Ga. 523 (2024)); no date computation changed; not evaluated"
+        "0.3.2 (2026-12-15): warns that the three added days are not safe to use after service through an e-filing portal (Speckhals, 320 Ga. 523 (2024)); no date computation changed; not evaluated",
+        "0.3.3 (2026-12-18): --as-of sets the date the status line counts from, and the line names it; deadline computation unchanged; not evaluated"
       ],
-      "updated": "2026-12-15"
+      "updated": "2026-12-18"
     },
     {
       "name": "ga-discovery",
@@ -2857,7 +2862,7 @@
       "name": "georgia-obligation-register-draft",
       "category": "legal",
       "path": "skills/legal/georgia-obligation-register-draft",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "weaver-law-office",
@@ -2886,7 +2891,8 @@
         "skills/legal/georgia-obligation-register-draft/evals/cases.md",
         "skills/legal/georgia-obligation-register-draft/tests/test_validate_register.py",
         "knowledge/records/2026-12-10-skill-audit.md",
-        "reviews/daily/2026-12-17.md"
+        "reviews/daily/2026-12-17.md",
+        "reviews/daily/2026-12-18.md"
       ],
       "limitations": [
         "Draft-only: statuses stop at Proposed unless human evidence is supplied; never writes calendars",
@@ -2897,7 +2903,7 @@
         "Not evaluated; script tests cover validate_register.py only",
         "Risk class high: legal category / matter deadlines (decision 0015)"
       ],
-      "updated": "2026-12-17"
+      "updated": "2026-12-18"
     },
     {
       "name": "claim-verification-states",

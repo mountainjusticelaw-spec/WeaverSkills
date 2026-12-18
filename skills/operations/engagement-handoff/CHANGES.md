@@ -2,7 +2,7 @@
 
 Firm original. This file records changes between versions and why. It is a firm record and is not part of the evaluation fingerprint.
 
-## Unreleased (2026-12-10, skill audit fixes)
+## 0.3.1 (2026-12-10, skill audit fixes)
 
 - **SKILL.md, Write mode step 1:** run the repository's checks before committing, and do not commit when they fail and the repository forbids it (WeaverSkills `foundation/OPERATING.md` section 5); state what stays uncommitted, why, and the failing output instead. The step committed first and ran the checks afterwards (audit finding EH-1).
 - **SKILL.md, Write mode step 2:** the connector and tool needs now go under **Dependencies and responsibility**, a section both templates have; the step named a "Platform notes" field that neither template has (audit finding EH-2).

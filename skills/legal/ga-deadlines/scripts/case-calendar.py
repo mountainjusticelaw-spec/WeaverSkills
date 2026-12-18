@@ -501,6 +501,7 @@ def format_result(
     description: Optional[str] = None,
     authority: Optional[str] = None,
     span: Optional[str] = None,
+    as_of: Optional[datetime.date] = None,
 ) -> str:
     direction = "after" if days >= 0 else "before"
     n = abs(days)
@@ -512,14 +513,22 @@ def format_result(
     lines.append(span or f"  {n} {mode} day{'s' if n != 1 else ''} {direction}")
     if authority:
         lines.append(f"  Authority: {authority}")
-    today = datetime.date.today()
-    delta = (deadline - today).days
-    if delta == 0:
-        lines.append("  Status: TODAY")
-    elif delta < 0:
-        lines.append(f"  Status: {abs(delta)} day(s) ago (OVERDUE if not done)")
+    # The status line counts from a reference date. Without --as-of that is the
+    # computer's clock, which misleads when the question is asked as of another day,
+    # so the line always says which date it used and where that date came from.
+    if as_of is None:
+        ref, ref_label = datetime.date.today(), "today, from the computer's clock"
     else:
-        lines.append(f"  Status: {delta} day(s) from today")
+        ref, ref_label = as_of, "--as-of"
+    delta = (deadline - ref).days
+    basis = f"as of {ref.isoformat()} ({ref_label})"
+    if delta == 0:
+        lines.append(f"  Status: DUE ON THE REFERENCE DATE, {basis}")
+    elif delta < 0:
+        lines.append(f"  Status: {abs(delta)} day(s) before the reference date "
+                     f"(OVERDUE if not done), {basis}")
+    else:
+        lines.append(f"  Status: {delta} day(s) away, {basis}")
     return "\n".join(lines)
 
 
@@ -589,6 +598,13 @@ def main():
         "response periods only, not process or SOLs)",
     )
     parser.add_argument(
+        "--as-of",
+        dest="as_of",
+        metavar="YYYY-MM-DD",
+        help="Date the status line counts from (default: the computer's date); "
+        "does not change the deadline itself",
+    )
+    parser.add_argument(
         "--holiday",
         action="append",
         default=[],
@@ -598,6 +614,7 @@ def main():
     )
     args = parser.parse_args()
     EXTRA_HOLIDAYS.update(parse_date(h) for h in args.holiday)
+    as_of = parse_date(args.as_of) if args.as_of is not None else None
     if EXTRA_HOLIDAYS:
         holiday_note = ("  Also closed (--holiday): " + ", ".join(
             d.isoformat() for d in sorted(EXTRA_HOLIDAYS))
@@ -631,7 +648,7 @@ def main():
         elif args.rule in MONTH_RULES:
             months = MONTH_RULES[args.rule]
             span = f"  {months} calendar month{'s' if months != 1 else ''} after"
-        print(format_result(start, days, mode, deadline, desc, auth, span))
+        print(format_result(start, days, mode, deadline, desc, auth, span, as_of))
         print(holiday_note)
         if applied:
             print(mail_note)
@@ -646,7 +663,7 @@ def main():
         parser.error("Either --days or --rule is required")
 
     deadline, applied = compute_with_service(start, args.days, args.mode, args.mail_service)
-    print(format_result(start, args.days, args.mode, deadline))
+    print(format_result(start, args.days, args.mode, deadline, as_of=as_of))
     print(holiday_note)
     if applied:
         print(mail_note)

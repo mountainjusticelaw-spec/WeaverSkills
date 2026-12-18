@@ -71,7 +71,7 @@ Produce Markdown (or JSON rows when asked) containing at least:
 - Any calendar text offered for a person to enter, with the open question inside the text itself (for example "due December 24 if that day is not a holiday"), because the text travels without the rest of the draft
 - Status line: `DRAFT DELIVERED`, `READY FOR HUMAN REVIEW`, `BLOCKED`, or `HUMAN ACCEPTED` only when the human acceptance evidence is present in-session
 
-In the main table, name the source document for every date (not only the event), and mark a conflicting time or date in the row itself. Put anything due within two business days of the analytical cutoff first. `ga-deadlines` prints a status line counted from the computer's own date; ignore it when the cutoff is a different day.
+In the main table, name the source document for every date (not only the event), and mark a conflicting time or date in the row itself. Put anything due within two business days of the analytical cutoff first. `ga-deadlines` prints a status line counted from a reference date; pass `--as-of <cutoff>` (ga-deadlines 0.3.3 or later) so it counts from the analytical cutoff, and check that the line names that date. With an older version, ignore the line when the cutoff is a different day.
 
 Every row uses statuses only through **Proposed** unless the user pastes human verification evidence; even then, do not claim **Entered** without Verified evidence plus a real calendar entry ID, entry authorization, and Proposed-vs-entered comparison evidence.
 
