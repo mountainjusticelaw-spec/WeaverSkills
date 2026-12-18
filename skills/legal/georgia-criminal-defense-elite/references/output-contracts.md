@@ -115,3 +115,7 @@ Status claims about this skill use the four gates, by name:
 | D. Attorney-rated legal evaluation | A lawyer judges the work usable | NOT YET EVALUATED |
 
 With C and D unmeasured, the release status is the one in the hub banner: legal accuracy unevaluated.
+
+## Counsel review before delivery
+
+Apply the [second review](quality-review.md). For a court document include the citation inventory source, missing or unresolved rows, text scan, rendered-page review, competency gaps and reviewer identity in the separate counsel memo. If a tool was unavailable, say which check was manual or unrun. A table-only result does not establish document coverage.

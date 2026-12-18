@@ -18,3 +18,5 @@ Facts only, each with a locator. Conflicting accounts stay side by side; this ma
 
 | Missing item | Why we expect it exists | Request or preservation step |
 |---|---|---|
+
+For counsel, apply [quality review](../../references/quality-review.md) before relying on this record.

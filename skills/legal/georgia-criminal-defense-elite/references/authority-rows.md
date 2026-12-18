@@ -96,3 +96,11 @@ When George finishes a row, record:
 - the recheck trigger.
 
 Public-law results may be kept here. Anything about how authority applies to a particular matter belongs in the firm's matter file, not in this skill.
+
+## Plea and finality sources
+
+Research notes for AR-POST-02, AR-POST-08 and AR-POST-09. On December 18, 2026 the web reader retrieved [Georgia HB 176 as signed](https://gov.georgia.gov/document/2025-signed-legislation/hb-176/download), pp. 2 and 4, and the published opinion text reproduced for [Godfrey v. State, S26A0785](https://law.justia.com/cases/georgia/supreme-court/2026/s26a0785.html), slip pp. 2–4 and n.1. These are research leads. No citator or attorney approval is recorded by this note.
+
+- Section 1-1 addresses adjudicated counts with the remainder ordered dead docketed. Obtain each written disposition and check the operative law before treating the judgment as final.
+- Section 1-2 adds direct appeals from guilty pleas to the application list. In Godfrey the court dismissed an appeal taken by notice from the re-entered plea judgment. Footnote 1 reserves orders denying withdrawal or vacatur. Identify the order precisely and check later decisions.
+- Section 3-1 supplies a separate withdrawal period and names two tolling effects. Do not infer that it extends the appellate application period. Research each clock separately.

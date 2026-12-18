@@ -33,6 +33,16 @@ AR-STMT-03 has identity checked (2026-11-13). AR-STMT-01 and 02 are open. Reques
 4. For identifications: procedure compliance, suggestiveness, reliability factors, and an in-court identification plan.
 5. Decide the remedy sought per segment.
 
+For focused work use [suppression](../practice/07-suppression.md), [statements identification arrest competency](../practice/19-statements-identification-arrest-competency.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Custody + interrogation analysis separate from voluntariness.
+- Invocation/waiver chronology.
+- ID: procedure type, suggestiveness, independent basis, reliability factors.
+- Statutory procedure check (map GA-S-35, §§ 17-20-1 to -3): request the agency's written lineup/showup policy and the witness's documented confidence statement; compare the procedure with each 17-20-2(b) element (blind or blinded administrator, "may or may not be present" instruction, filler resemblance and count, contemporaneous confidence statement). Under 17-20-3 noncompliance is something the court "may consider" and does not mandate exclusion, so argue it to reliability and weight and request a jury instruction where supported; do not promise exclusion.
+- Do not infer dishonesty from inconsistency alone.
+
 ## Output contract
 Statement table (segment, timecode, status, ground, remedy), identification analysis, motion draft, and hearing notebook. Mark the client's own account as an allegation until it is corroborated.
 

@@ -1,6 +1,8 @@
 # Georgia Criminal Defense Elite
 
-Attorney-supervised criminal-defense workbench and portable Cursor skill for **George W. Weaver, Jr.**, Law Office of George W. Weaver, Jr., Jasper, Georgia.
+Attorney-supervised criminal-defense workbench for **George W. Weaver, Jr.**, Law Office of George W. Weaver, Jr., Jasper, Georgia.
+
+Use [Georgia Criminal Defense Elite in WeaverSkills](https://github.com/mountainjusticelaw-spec/WeaverSkills/blob/main/skills/legal/georgia-criminal-defense-elite/SKILL.md) for all Georgia criminal-defense work. Install only the full Elite folder from WeaverSkills. Earlier installation instructions in historical reports and specifications are obsolete.
 
 **Elite** is an acceptance standard (accurate sources, adverse analysis, useful work product, reliable tools, honest limits). This repository does **not** claim superiority, guaranteed outcomes, autonomous legal practice, or continuously improving model weights.
 
@@ -8,8 +10,8 @@ Status: **local usable core** — not production-ready, not continuously running
 
 ## Layers
 
-1. **Portable skill** — `.cursor/skills/georgia-criminal-defense-elite/` (canonical for Claude, Cursor, and Grok; see `docs/acceptance/CONSOLIDATION_2026-11-09.md`). It holds the topic modules, the verified authority map and quality bar in `references/core/`, and the learning ledgers in `references/learning/`. Legacy `skill/SKILL.md` is a pointer only.
-2. **Maintenance/runtime** — `src/gcd_elite/` (SQLite, CLI, ingest/retrieve/assess/lessons/evaluate/promote/rollback).
+1. **Local runtime** — `src/gcd_elite/` provides SQLite storage and CLI commands for ingest, retrieval, assessment, lessons, evaluation, promotion and rollback.
+2. **Supporting material** — [specialist checklists](georgia-crim-defense/README.md), the [Cursor reference archive](.cursor/skills/georgia-criminal-defense-elite/README.md) and the [Co-Counsel archive](skill/georgia-criminal-defense/README.md). Treat archived authorities as research leads. Historical verification labels do not establish current law.
 
 ## Quick start (verified commands)
 
@@ -33,8 +35,8 @@ python -m gcd_elite.cli fetch-public --url https://www.gasupreme.us/
 
 ## Attorney quick-start
 
-1. Open the skill: `.cursor/skills/georgia-criminal-defense-elite/SKILL.md`.
-2. Provide `matter_id`, court/county, posture, dates, and source documents (local/synthetic by default).
+1. Open Elite in WeaverSkills using the link above.
+2. Confirm access to the specific `matter_id` before reading any matter records. Use local synthetic data for the demo.
 3. Ask for a named work product (issue assessment, elements matrix, suppression triage, etc.).
 4. Require verification dimensions before any filing-ready claim.
 5. You control strategy, advice, filings, and signatures. Client decisions remain with the client after counseling.

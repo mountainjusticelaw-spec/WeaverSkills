@@ -1,13 +1,9 @@
 # Georgia Crim Defense — modular multi-agent package
 
-Lean production package for Cursor: one master orchestrator + specialized agents, schemas, and playbooks.
+One orchestrator, 14 specialist checklists, schemas and playbooks for use under [Georgia Criminal Defense Elite in WeaverSkills](https://github.com/mountainjusticelaw-spec/WeaverSkills/blob/main/skills/legal/georgia-criminal-defense-elite/SKILL.md).
 
 ## Relationship to the elite skill/runtime
-This package is a **routing and checklist layer**. It does **not** replace:
-- `.cursor/skills/georgia-criminal-defense-elite/` (substantive modules + hard limits)
-- `src/gcd_elite` (ACL, ingest, assess, promote)
-
-Always load the mapped skill reference modules. Case cites in agent files are research targets (`VERIFY_REQUIRED`), not approved holdings.
+Start with the matching Elite modules. The old Cursor paths in agent files identify the [reference archive](../.cursor/skills/georgia-criminal-defense-elite/README.md). The runtime in `src/gcd_elite` enforces matter access and promotion permissions. Treat every case citation in these checklists as a research target (`VERIFY_REQUIRED`).
 
 ## Suggested usage
 1. Start with `agents/00-master-orchestrator.md`.

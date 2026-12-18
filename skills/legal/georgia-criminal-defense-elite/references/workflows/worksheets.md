@@ -651,7 +651,7 @@ The response cites Uniform Superior Court Rule 26.1 for presentation without del
 | Trial date set or moved | Trial-based notices, subpoenas, experts, discovery, plea-offer dates |
 | DUI arrest or licence notice | Administrative hearing or interlock election (AR-ALS-01, AR-ALS-02), court dates, testing |
 | Plea, verdict or mistrial | Sentencing, plea withdrawal, retrial, jeopardy, a renewed demand |
-| Sentence or revocation order entered | Motion for new trial, notice of appeal, application for discretionary appeal (guilty plea or revocation; AR-POST-08), plea withdrawal (AR-POST-09), compliance dates, custody, probation |
+| Sentence or revocation order entered | Motion for new trial, notice of appeal, application for discretionary appeal (guilty plea under AR-POST-08, revocation checked separately under the applicable discretionary review rule), plea withdrawal (AR-POST-09), compliance dates, custody, probation |
 | Juvenile custody or petition | Detention review, petition filing and service, adjudication, disposition |
 | Appellate decision or remittitur | Reconsideration, further review, remand, retrial, a new demand |
 | Finality or a change in custody | State habeas period, venue and respondent (AR-POST-04) |

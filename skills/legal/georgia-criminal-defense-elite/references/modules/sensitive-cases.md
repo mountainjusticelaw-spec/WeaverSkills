@@ -29,6 +29,15 @@ AR-SENS-01, AR-EVID-01, AR-EVID-03, plus the rape-shield and other-acts provisio
 4. Records requests and protective-order compliance.
 5. Defense theory consistent with the evidence.
 
+For focused work use [evidence trial](../practice/08-evidence-trial.md), [statements identification arrest competency](../practice/19-statements-identification-arrest-competency.md), [evidence mastery](../practice/24-evidence-mastery.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Charging elements + venue/date ranges.
+- Interview suggestibility / protocol deviations.
+- Sensitive-evidence restrictions; no unnecessary duplication.
+- Digital evidence lawful process only.
+
 ## Output contract
 Disclosure chronology, interview-suggestibility issue list tied to timecodes, admissibility analysis, records-request drafts, and a sensitive-evidence handling note (where it is stored, who may view it).
 

@@ -1,4 +1,4 @@
-"""Checks on the canonical skill folder: structure, links, authority map hygiene, and no client data.
+"""Check the archived references and pointers to Elite in WeaverSkills.
 
 These tests check the package, not the law. Passing them does not verify any authority.
 """
@@ -9,6 +9,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / ".cursor" / "skills" / "georgia-criminal-defense-elite"
+RETIRED = (SKILL, ROOT / "skill", ROOT / "skill" / "georgia-criminal-defense")
+ELITE = (
+    "https://github.com/mountainjusticelaw-spec/WeaverSkills/blob/main/"
+    "skills/legal/georgia-criminal-defense-elite/SKILL.md"
+)
 MAP = SKILL / "references" / "core" / "georgia-authority-map.md"
 STATUSES = ("VERIFIED", "PARTIAL", "UNVERIFIED", "WATCH", "SUPERSEDED")
 
@@ -17,13 +22,27 @@ def _text_files():
     return [p for p in SKILL.rglob("*") if p.is_file() and p.suffix in {".md", ".csv"}]
 
 
-def test_frontmatter_has_name_and_description():
-    text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-    assert text.startswith("---\n")
-    front = text.split("---", 2)[1]
-    assert re.search(r"^name: georgia-criminal-defense-elite$", front, re.M)
-    desc = re.search(r"^description: (.+)$", front, re.M)
-    assert desc and 100 < len(desc.group(1)) < 1024
+def test_retired_entry_points_are_absent():
+    for directory in RETIRED:
+        assert not (directory / "SKILL.md").exists(), directory
+        assert not (directory / "README.md").read_text(encoding="utf-8").startswith("---"), directory
+
+
+def test_active_docs_point_to_elite_and_local_links_resolve():
+    docs = [directory / "README.md" for directory in RETIRED]
+    docs += [
+        ROOT / "AGENTS.md",
+        ROOT / "README.md",
+        ROOT / "georgia-crim-defense/README.md",
+        ROOT / "docs/adr/0001-architecture.md",
+        ROOT / "docs/reconciliation/CONFLICT_SUPERSESSION_MAP.md",
+    ]
+    for path in docs:
+        links = re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8"))
+        assert ELITE in links, path
+        for link in links:
+            if not link.startswith(("https://", "http://", "#")):
+                assert (path.parent / link.split("#")[0]).exists(), (path, link)
 
 
 def test_every_referenced_file_exists():
@@ -35,11 +54,14 @@ def test_every_referenced_file_exists():
     assert not missing, missing
 
 
-def test_every_module_file_is_routed_from_skill_md():
-    hub = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-    unrouted = [p.name for p in (SKILL / "references").glob("[0-9][0-9]-*.md") if f"references/{p.name}" not in hub]
-    unrouted += [p.name for p in (SKILL / "references" / "core").glob("*.md") if f"references/core/{p.name}" not in hub]
-    assert not unrouted, unrouted
+def test_archive_inventory_covers_every_topic_and_core_reference():
+    inventory = (SKILL / "README.md").read_text(encoding="utf-8")
+    refs = SKILL / "references"
+    topics = list(refs.glob("[0-9][0-9]-*.md"))
+    core = list((refs / "core").glob("*.md"))
+    assert len(topics) >= 21 and len(core) >= 7
+    for path in topics + core:
+        assert f"]({path.relative_to(SKILL).as_posix()})" in inventory, path
 
 
 def _map_rows():
@@ -116,9 +138,10 @@ def _core(name):
 
 
 def test_matter_reads_require_access_check():
-    hub = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-    assert "AuthContext.assert_matter_access(matter_id)" in hub
-    assert "not that the requester may see it" in hub
+    safeguards = (SKILL / "README.md").read_text(encoding="utf-8")
+    assert "AuthContext.assert_matter_access(matter_id)" in safeguards
+    assert "not that the requester may see it" in safeguards
+    assert "Stop without reading" in safeguards
 
 
 def test_ledger_never_falls_back_into_a_repository():

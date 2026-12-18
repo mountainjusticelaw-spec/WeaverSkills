@@ -30,6 +30,15 @@ AR-DRUG-01, AR-SENT-04, and the version of the controlled-substances schedules i
 4. Search and statement issues.
 5. Disposition options if the evidence is strong.
 
+For focused work use [offense library](../practice/16-offense-library.md), [forensics](../practice/17-forensics.md). See the [form index](../practice-index.md) for matching outlines.
+
+Additional record checks from the original Elite review
+
+- Possession vs equal access theories.
+- Knowledge evidence map.
+- Trafficking thresholds with method/uncertainty.
+- Challenge lab method versions and chain.
+
 ## Output contract
 Possession and knowledge matrix, lab-proof gap list with requests for bench notes and validation records, motion triage, and disposition options flagged for research.
 

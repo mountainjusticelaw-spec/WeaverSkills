@@ -4,7 +4,7 @@
 Attorney-supervised support for George W. Weaver, Jr. Not a licensed lawyer. Do not claim continuous model-weight improvement, guaranteed outcomes, or autonomous practice.
 
 ## Canonical skill
-`.cursor/skills/georgia-criminal-defense-elite/SKILL.md` (routing hub). Load `references/` modules by trigger. Do not duplicate discoverable skill copies.
+Use [Georgia Criminal Defense Elite in WeaverSkills](https://github.com/mountainjusticelaw-spec/WeaverSkills/blob/main/skills/legal/georgia-criminal-defense-elite/SKILL.md) for substantive work. This workbench retains the runtime and historical references. Earlier installation instructions, manifests and agent paths describe the former layout. Do not restore local skill entry points or use archived instructions as a fallback if Elite is unavailable.
 
 ## Engineering invariants
 1. Matter operations require `matter_id` + authorized user context; enforce in code (`src/gcd_elite/security.py`, store queries).
