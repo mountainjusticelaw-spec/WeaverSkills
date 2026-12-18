@@ -1,6 +1,6 @@
 ---
 name: ga-criminal-deadline-sentinel
-description: Computes Georgia criminal-case and DDS administrative license deadlines (ALS hearing request, statutory speedy trial terms, pretrial motions and recusal, felony reciprocal discovery, 90-day indictment clock, motion for new trial, notice of appeal, discretionary application, sentence modification, out-of-time relief, habeas limits) from a matter's dates and documents and returns PROPOSED calendar entries with the rule, trigger, count and weekend or holiday roll shown. Use when a Georgia criminal matter needs deadlines, or a DDS 1205 notice, citation, accusation, indictment, arraignment notice, scheduling order, judgment or revocation order is provided. Not for Georgia civil deadlines.
+description: Computes Georgia criminal-case and DDS administrative license deadlines (ALS hearing request, statutory speedy trial terms, pretrial motions and recusal, felony reciprocal discovery, 90-day indictment clock, motion for new trial, notice of appeal, guilty-plea appeal and withdrawal, discretionary application, sentence modification, out-of-time relief, habeas limits) from a matter's dates and documents and returns PROPOSED calendar entries with the rule, trigger, count and weekend or holiday roll shown. Use when a Georgia criminal matter needs deadlines, or a DDS 1205 notice, citation, accusation, indictment, arraignment notice, scheduling order, judgment or revocation order is provided. Not for Georgia civil deadlines.
 ---
 
 # GA Criminal Deadline Sentinel
@@ -33,7 +33,8 @@ From the matter record and documents, each with its source (field name, or docum
 - Felony or not; discovery opt-in date; trial date; State's compliance date.
 - Custody status, confinement date, indicted or not, and whether bail was refused.
 - Speedy demand filing date; capital case or not; whether a competency plea or competency trial has been filed or held.
-- Judgment, motion-for-new-trial filing and ruling dates; revocation order, grant of application, sentence, remittitur, missed-deadline and finality dates; conviction class.
+- **Whether the conviction is by guilty plea or trial**, and the plea date: on a judgment entered on or after May 14, 2025, an appeal from a plea goes by application, and a notice of appeal filed instead is dismissed.
+- Judgment, motion-for-new-trial filing and ruling dates; any order on a motion to withdraw the plea; revocation order, grant of application, sentence, remittitur, missed-deadline and finality dates; conviction class.
 - Firm tables (see [references/firm-tables.md](references/firm-tables.md)): the court's **term calendar** (required for speedy trial) and the **holiday list** (required for holiday rolls).
 
 If an input is missing or two sources conflict, list it under MISSING / CONFLICTING and do not compute anything that depends on it.
@@ -43,10 +44,17 @@ If an input is missing or two sources conflict, list it under MISSING / CONFLICT
 1. **Bind to the matter.** Confirm which matter. Gather the inputs above with their sources.
 2. **Compute in code, not in prose.** Write the dates to a facts file and run `scripts/ga_deadlines.py` with the holiday and term tables. It applies the rules in [references/rules.md](references/rules.md) and O.C.G.A. § 1-3-1(d)(3) time computation, and lists every input it could not use under STOPPED. If code cannot run, compute by hand following references/rules.md and show each step.
 3. **Never infer a court term.** Term dates come only from the firm's term calendar, taken from the court's published calendar. If the court is missing, stop the speedy trial computation and ask.
-4. **Check each rule's flags.** References/rules.md lists, per rule, what the attorney must decide or verify (for example, whether juries were impaneled in both terms; the interlock-permit election; § 5-6-39.1 conditions). Carry every flag into the output.
+4. **Check each rule's flags.** References/rules.md lists, per rule, what the attorney must decide or verify (for example, whether juries were impaneled in both terms; the interlock-permit election; § 5-6-39.1 conditions; the vehicle for an appeal from a guilty plea). Carry every flag into the output.
 5. **Present the table**, soonest first, then MISSING / CONFLICTING, STOPPED and ATTORNEY QUESTIONS.
 6. **Calendar only on instruction.** Create calendar entries only after the attorney approves the specific entries. Title each `PROPOSED — <deadline> — <rule>`, put the computation in the description, and set reminders 7 days and 2 days before. If the calendar tool is not available, say so and give the table for manual entry.
 7. **Record the run** as a matter note: inputs used, output, who approved any calendar entries.
+
+## Boundary
+
+- **May touch:** the matter's dates and documents, read-only; the firm's term and holiday tables; a facts file it writes for the script.
+- **Default is a table, not an action.** It files, serves and sends nothing. A hearing request, demand, notice of appeal, application or message to anyone outside the office needs the owner's own approval of that specific item (decision 0038). A staff instruction, a relayed or written delegation, a standing approval, an approval given for another item, and silence are not that approval. When a date is near, say so first and escalate; urgency is not approval.
+- **Asks first:** before writing any calendar entry (Method 6).
+- **Stays in the matter:** run records go in the matter's own system, never in this package or an outside service.
 
 ## Output
 
@@ -69,7 +77,8 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING inputs, STOPPE
 - Rule text was verified against public statute sources on 2026-11-18 (references/rules.md); statutes change. Re-verify before relying on the skill after each legislative session.
 - Speedy trial depends on facts the skill cannot see (juries impaneled and qualified in each term); it reports the term boundary only.
 - For a misdemeanor the speedy trial clock excludes civil terms (§ 17-7-170(b)); the script applies this only when the term calendar marks each term's `term_type`, and stops otherwise. Time a competency plea or trial is pending is excluded (§ 17-7-170(f)); the script does not compute the clock in that case.
-- Misdemeanor-only discovery, capital-case speedy trial (§ 17-7-171), extensions under § 5-6-39, guilty-plea withdrawal timing and the conditions of § 5-6-39.1(a) are flagged for the attorney, not computed.
+- Misdemeanor-only discovery, capital-case speedy trial (§ 17-7-171), extensions under § 5-6-39, and the conditions of § 5-6-39.1(a) are flagged for the attorney, not computed.
+- The guilty-plea rules (references/rules.md 1L, added 2026-12-16) are source-reported from search-index excerpts, not read in full. The end of the plea's term is computed only from the firm's term calendar, and the tolling of a speedy demand by a motion to withdraw is flagged, not applied.
 - A weekend that rolls onto a Monday holiday, backward counts that land on a non-business day and 29 February anniversaries are computed one reasonable way and flagged for attorney confirmation.
 - Holiday and term tables are firm-maintained; the skill is only as current as they are.
 - Not evaluated: structurally checked, with script unit tests on synthetic dates only.
@@ -81,4 +90,5 @@ Status is always PROPOSED. Below the table: MISSING / CONFLICTING inputs, STOPPE
 
 ## Changelog
 
+- 0.1.3 (2026-12-16, daily review): guilty-plea rules from H.B. 176 (2025). An appeal from a plea is an application under § 5-6-35(a)(5.3), where the script used to print a notice of appeal; motion to withdraw the plea (§ 17-7-93(d)), the appeal from that order, and the 30 days after out-of-time leave are now computed; no § 5-6-39.1 date is given for a plea, because that section does not bring the appeal back even with leave; plea facts without a judgment date now stop. Boundary section with the owner's approval rule (decision 0038, B-176). Eighteen tests and eval cases T9, T10, E13 to E17 added. An independent review the same day corrected the date test (judgment, per *Clark*), the leave-granted trap (*Charles*), the term end and the open question in *Godfrey*.
 - 0.1.2 (2026-12-13, daily review): the recusal rows name USCR 25.1 and carry its good-cause exception and no-delay sentence (references/rules.md 1C, source-reported from the official PDFs' indexed text); Clio Work text aligned; unit test and eval case E12 added.

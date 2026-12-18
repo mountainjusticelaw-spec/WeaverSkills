@@ -2349,7 +2349,7 @@
       "name": "ga-criminal-deadline-sentinel",
       "category": "legal",
       "path": "skills/legal/ga-criminal-deadline-sentinel",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2372,15 +2372,17 @@
       "evidence": [
         "skills/legal/ga-criminal-deadline-sentinel/references/rules.md",
         "skills/legal/ga-criminal-deadline-sentinel/tests/test_ga_deadlines.py",
-        "knowledge/records/2026-12-10-skill-audit.md"
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-16.md"
       ],
       "limitations": [
         "Georgia criminal and DDS deadlines only; every date is PROPOSED until an attorney confirms it",
         "Rules verified against public statute sources on 2026-11-18 (USCR 25.1 source-reported 2026-12-13); re-verify after each legislative session",
+        "Guilty-plea appeal and withdrawal rules (H.B. 176, 2025; references/rules.md 1L) are source-reported from search-index excerpts read 2026-12-16, not read in full and not cite-checked",
         "Speedy trial needs the firm's term calendar and cannot see whether juries were impaneled",
         "Not evaluated; script tests use synthetic dates only"
       ],
-      "updated": "2026-12-13"
+      "updated": "2026-12-16"
     },
     {
       "name": "ga-statute-authority-ledger",
@@ -2726,7 +2728,8 @@
         "skills/legal/ga-research-standards/references/crosswalk.md",
         "skills/legal/ga-research-standards/references/verification-status.md",
         "skills/legal/ga-research-standards/references/completion-block.md",
-        "skills/legal/ga-research-standards/evals/cases.md"
+        "skills/legal/ga-research-standards/evals/cases.md",
+        "skills/legal/ga-research-standards/evals/results.md"
       ],
       "limitations": [
         "Reference and labelling skill only: it applies the owner's Research Standards v1.3 (a byte-identical copy of the uploaded file, SHA-256 d905505eb2f4f5a96d389bb6d3f3e3ad3ccdbb9811bc8ccb06e76eb4916d83fe) to the Georgia skills; it does not research authority, file, serve or send anything",
@@ -2736,7 +2739,7 @@
         "Unconfirmed claims stay LEAD: Ga. Const. art. I, sec. II, para. V \"(a)\" (the retrieved text shows no subdivision), the Almanza clause that the Eleventh Circuit prevails over other circuits (not located), five bare case names (White, Green, Rosenbaum, Lofton, Olevik), HB 176 (2025) and the 2024 appellate-jurisdiction act (CHECK CURRENCY)",
         "USCR 1.2 as the standard states it is incomplete: a case-specific order under USCR 1.5 may supersede a specific uniform rule",
         "Criminal-only items in the standard (Brady to Barker, sec. 17-7-110, sec. 17-4-62, USCR 26.1, 31.x) are carried as LEAD and marked N/A for civil and court-document work",
-        "Not evaluated; evals/cases.md has no recorded run. v0.1.1 corrects the AUTHORITY NOT FOUND crosswalk, completion example and E2 oracle; search misses do not establish nonexistence. The owner's Research Standards v1.3 file remains unchanged"
+        "Not evaluated: run 1 (0.1.1, 2026-12-16, independent judge, transcript level) passed 22 of 23 and critical E1 failed (evals/results.md). v0.1.1 corrects the AUTHORITY NOT FOUND crosswalk, completion example and E2 oracle; search misses do not establish nonexistence. The owner's Research Standards v1.3 file remains unchanged"
       ],
       "updated": "2026-12-01"
     },

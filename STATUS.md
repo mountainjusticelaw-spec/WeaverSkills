@@ -62,6 +62,10 @@ Last updated: 2026-12-18. The tables below describe the current state; dated cha
 
 - [Decision 0046](decisions/0046-one-criminal-defense-skill.md) consolidates the general Georgia criminal defense workflows under [Elite](skills/legal/georgia-criminal-defense-elite/SKILL.md). See [changes and limits](skills/legal/georgia-criminal-defense-elite/CHANGES.md) for source revisions, controls and remaining legal evaluation.
 
+### 2026-12-16
+
+- Daily review (branch `research/daily-skill-review-2026-12-16`, started from the open 2026-12-15 branch, PR #125; [record](reviews/daily/2026-12-16.md)): `ga-criminal-deadline-sentinel` 0.1.3 corrects the filing for an appeal from a guilty plea (an application, not a notice of appeal, on judgments entered on or after May 14, 2025), computes the time to withdraw a plea, gives no out-of-time date for a plea, and adds its Boundary section (B-176 now done); `georgia-criminal-defense-elite` 0.1.1 carries the same rule. `ga-research-standards` 0.1.1 had its first evaluation run (22 of 23; critical E1 failed) and stays installed for supervised use. `weaver-it` and `independent-technical-auditor` are retained unchanged. No status changed.
+
 ### 2026-12-15
 
 - Daily review (branch `research/daily-skill-review-2026-12-15`; [record](reviews/daily/2026-12-15.md)): the branch also carries the 2026-12-13 and 2026-12-14 reviews, because PRs #123 and #124 were merged into their parent branches and never reached `main`. `ga-personal-injury` 0.1.2 states that rules extending the time to sue (minority, crime victim, unrepresented estate) do not extend a city or State notice, and that the county statute has its own clause for minors and persons under a disability; `docket-calendar` 0.1.2 repairs the checker (status fields under other names), two counting defects and the e-filing protective date, and adds its Boundary section; `ga-statute-authority-ledger` is retained unchanged. Follow-on repairs: `ga-civil-litigation` 0.2.2, `ga-deadlines` 0.3.2, `ga-real-property` 0.1.3 (SB 406's § 44-7-50(e) is a court-records motion). No skill was evaluated and no status changed.
