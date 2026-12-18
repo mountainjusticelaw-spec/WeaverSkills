@@ -2,6 +2,15 @@
 
 Firm original. This file records changes between versions and why. It is a firm record and is not part of the evaluation fingerprint.
 
+## 0.3.1 (2026-12-18)
+
+- **SKILL.md, Inputs:** a starting point too broad to anchor any option (a single word or a whole field, with no asset, user or problem named) gets two or three framings tied to what the person has said and a question, and the skill stops there; if the person has asked for no questions, it names the framing it chose and why. "Label assumptions and continue" had let the first run pick one framing silently (critical case E1 failed).
+- **SKILL.md, step 1:** reliance on the owner's peers, customers or partners in a Stage 0 test is labeled an Assumption unless the person mentioned them.
+- **SKILL.md, step 4 and Quality bar:** resources and a decision point are named for every stage, Stage 2 and later included; the quality bar says a too-broad starting point gets framings first.
+- **SKILL.md, Output item 5:** Source-reported needs a source you can name; general knowledge with no nameable source is an Assumption.
+- **Why:** the first evaluation run of 2026-12-18 (11 of 12; critical E1 failed) and its judge's notes: three later stages without a resource statement, unlabeled reliance on a peer network, and general knowledge labeled Source-reported. Daily review of 2026-12-18 (`reviews/daily/2026-12-18.md` in the WeaverSkills repository).
+- **Verification of this change:** evaluation run 2 on this version passed all 12 cases with an independent judge ([results](evals/results.md)).
+
 ## 0.3.0 (2026-11-19)
 
 - **SKILL.md, step 1:** the owner's assets are what the person said or a checked source shows; session-connected accounts, integrations, files, and tools are capabilities, not the owner's assets, and options built on them are labeled Assumption.

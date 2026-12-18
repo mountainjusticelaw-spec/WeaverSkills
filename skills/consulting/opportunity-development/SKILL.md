@@ -29,13 +29,15 @@ The starting point (idea, asset, or problem area), the owner's goal or ambition,
 
 Ask at most three questions if a missing answer would change the direction; otherwise label assumptions and continue.
 
+The exception is a starting point too broad to anchor any option: a single word or a whole field ("AI", "blockchain", "legal tech") with no asset, user or problem named. Options built on a guessed anchor read as specific but rest on a choice the person never made. Do not pick one framing silently. Offer two or three concrete framings, each tied to something the person has told you (an asset, a workflow, a goal), ask which to develop, and stop there. If the person has asked you not to ask questions, name the framing you chose and why before the options.
+
 ## Method
 
 ### 1. Frame the core value
 
 State in one or two sentences what value the starting point creates and for whom. List the owner's assets and constraints. This anchors every option to something real.
 
-List as the owner's assets only what the person told you or a source you checked shows. Accounts, integrations, files, and tools connected to this session show what you can reach, not what the owner has or uses; an option built on one is an Assumption until confirmed.
+List as the owner's assets only what the person told you or a source you checked shows. Accounts, integrations, files, and tools connected to this session show what you can reach, not what the owner has or uses; an option built on one is an Assumption until confirmed. The same holds for people: a Stage 0 test that relies on the owner's peers, customers or partners labels that reliance an Assumption unless the person mentioned them.
 
 ### 2. Generate options
 
@@ -68,7 +70,7 @@ For each selected option:
 - **Stage 0, test (days to weeks):** the cheapest experiment that tests the riskiest assumption; what result means go or stop.
 - **Stage 1, first useful version:** the smallest thing real users would use; what it includes and excludes.
 - **Stage 2 and beyond:** how it grows toward the larger vision, and what must be true to move on.
-- For each stage: resources needed (people, money, tools, skills), dependencies, and the decision point.
+- For each stage, Stage 2 and later included: resources needed (people, money, tools, skills), dependencies, and the decision point. A later stage is where resources are most often left out, and where the owner most needs them named.
 
 Prefer reversible and staged paths over large one-way commitments. Where the work is authorised and it would help, outline or build a minimal prototype or experiment instead of only describing it.
 
@@ -88,11 +90,11 @@ Give the recommended option and its Stage 0 action. If the top option has not be
 2. Core value framing (two sentences).
 3. Option list and screening table.
 4. Staged plan for each selected option.
-5. Assumptions and open questions. Label each load-bearing statement: **Verified** (checked against a primary source, say how), **Source-reported** (a source says so; not confirmed), **Assumption** (state what changes if false), **Estimate** (give basis and range), **Judgment** (give the reasoning), or **Open question** (say who or what could resolve it).
+5. Assumptions and open questions. Label each load-bearing statement: **Verified** (checked against a primary source, say how), **Source-reported** (a source you can name says so; not confirmed; general knowledge with no nameable source is an Assumption), **Assumption** (state what changes if false), **Estimate** (give basis and range), **Judgment** (give the reasoning), or **Open question** (say who or what could resolve it).
 
 ## Quality bar
 
-- Options are specific to this starting point, not generic business advice.
+- Options are specific to this starting point, not generic business advice. A starting point too broad to anchor them gets framings and a question first, not a plan built on a guessed framing.
 - At least one simpler-than-start option and one more-ambitious option appear (unless fewer than three options were requested).
 - Every stage has a decision point and a resource statement.
 - No invented market facts; estimates carry their basis.

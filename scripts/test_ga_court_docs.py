@@ -107,6 +107,27 @@ class GeorgiaCalendarTests(unittest.TestCase):
         bad = subprocess.run(base + ["--holiday", "April 3"], capture_output=True, text=True)
         self.assertEqual(bad.returncode, 2)
 
+    def test_status_line_counts_from_as_of_and_names_its_reference(self):
+        base = [sys.executable, "-I", str(CALENDAR), "--from", "2026-11-17", "--rule", "answer-due"]
+        before = subprocess.run(base + ["--as-of", "2026-12-10"],
+                                capture_output=True, text=True, check=True).stdout
+        self.assertIn("Thursday, December 17, 2026", before)  # deadline unchanged
+        self.assertIn("7 day(s) away, as of 2026-12-10 (--as-of)", before)
+        same = subprocess.run(base + ["--as-of", "2026-12-17"],
+                              capture_output=True, text=True, check=True).stdout
+        self.assertIn("DUE ON THE REFERENCE DATE, as of 2026-12-17 (--as-of)", same)
+        after = subprocess.run(base + ["--as-of", "2026-12-21"],
+                               capture_output=True, text=True, check=True).stdout
+        self.assertIn("4 day(s) before the reference date (OVERDUE if not done)", after)
+        plain = subprocess.run(base, capture_output=True, text=True, check=True).stdout
+        self.assertIn("(today, from the computer's clock)", plain)
+        bad = subprocess.run(base + ["--as-of", "Dec 18"], capture_output=True, text=True)
+        self.assertEqual(bad.returncode, 2)
+        days = subprocess.run([sys.executable, "-I", str(CALENDAR), "--from", "2026-11-17", "--days", "10",
+                               "--as-of", "2026-11-20"], capture_output=True, text=True, check=True).stdout
+        self.assertIn("Monday, November 30, 2026", days)  # Nov 27 is the day after Thanksgiving
+        self.assertIn("10 day(s) away, as of 2026-11-20 (--as-of)", days)
+
     def test_amended_pleading_rule_states_georgia_text(self):
         # O.C.G.A. § 9-11-15(a): a response is required only when the court orders one,
         # within 15 days after service of the amended pleading. No "whichever is longer"

@@ -155,6 +155,12 @@ any floating day you did not pass was not applied. The script cannot
 reopen a built-in day (for example the day after Thanksgiving) if a
 year's schedule omits it; check the schedule.
 
+The status line ("N day(s) away", "OVERDUE if not done") counts from the
+computer's date unless you pass `--as-of YYYY-MM-DD`. Use `--as-of` when
+the question is asked as of another day (a file reviewed later, a
+hypothetical, a run on a server with a different clock). The line always
+says which date it counted from; `--as-of` never changes the deadline.
+
 > ⚠ **Check every computed date against the year's schedule.** Before
 > relying on a date, read that year's state-holiday schedule at
 > **georgia.gov** and the court's own closure notices. A floating day

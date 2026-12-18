@@ -1,6 +1,6 @@
 ---
 name: research-evidence-assessment
-description: Plan and carry out research on a technical, market, product, or factual question and report findings graded by evidence strength. Prefers primary sources, official documentation, original repositories, and standards; checks currency and version; separates verified facts from source-reported claims, assumptions, estimates, and judgment; records exactly what was inspected versus merely located; and treats research reports from other AI systems as leads to verify, not facts. Use when someone asks to research, investigate, compare options, verify a claim, check whether something is true or current, or review a research report or recommendation list.
+description: Plan and carry out research on a technical, market, product, or factual question and report findings graded by evidence strength. Prefers primary sources, official documentation, original repositories, and standards; checks currency and version; separates verified facts from source-reported claims, assumptions, estimates, and judgment; records exactly what was inspected versus merely located; and treats research reports from other AI systems as leads to verify, not facts. Use when someone asks to research, investigate, compare options, verify a claim, check whether something is true or current, or review a research report or recommendation list. For whether a citation, quotation, deadline or record fact is ready to file, calendar or rely on in a matter, use claim-verification-states instead.
 ---
 
 # Research and Evidence Assessment
@@ -20,7 +20,10 @@ Produce research the owner can rely on and see through: every finding shows wher
 - Judging whether an idea is worth pursuing: `idea-assessment` (which may call on this skill for facts).
 - Finding and inspecting agent skills specifically: `skill-discovery-assessment` (which applies this method to skill sources).
 - Checking quotes, facts, or citations against specific PDF documents with page-level traceability: `evidence-ingest`.
-- Legal research requiring authoritative citation of law for a client matter: use the office's legal research tools and professional review; this skill can help organize but does not replace them.
+- Legal research requiring authoritative citation of law for a client matter: use the office's legal research tools and professional review; this skill can help organize but does not replace them. For Georgia work product, `ga-research-standards` sets which law controls, the citation stamp and the deadline format.
+- Deciding whether a specific citation, quotation, deadline, or fact from the record is verified enough to file, enter on a calendar, or rely on in a matter: use `claim-verification-states`, which scores each check and withholds filing-ready or calendar-ready status while one is open. This skill's labels describe how well a finding is supported; they are not a release for filing.
+
+Both this skill and `claim-verification-states` answer "is this true?". The difference is the use: a finding that informs a decision belongs here; a claim that will go into a filing, a calendar or advice in a matter belongs there.
 
 ## Inputs
 

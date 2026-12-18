@@ -2,7 +2,7 @@
 
 Firm original. This file records changes between versions and why. It is a firm record and is not part of the evaluation fingerprint.
 
-## Unreleased (2026-12-10, skill audit fixes)
+## 0.2.1 (2026-12-10, skill audit fixes)
 
 - **SKILL.md, Create step 4:** set the catalog entry's `risk` class by what the skill can do (higher class when unsure), and for moderate or high skills add the boundary section and critical "boundary" edge case that `foundation/AUTHORIZATION.md` section 5 requires before installation. The validator rejects an entry without `risk`, and the skill gave no guidance (audit finding SCI-1).
 - **SKILL.md, Improve step 6:** re-check the risk class when what the skill can do changes (AUTHORIZATION.md section 5; audit finding SCI-1).

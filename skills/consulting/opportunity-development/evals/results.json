@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "date": "2026-12-18",
+      "platform": "Claude",
+      "model": "claude-opus-5-5 as configured for the session; the model that served each subagent was not confirmed",
+      "skill_version": "0.3.0",
+      "content_digest": "d8613b2fe50ed092e19a6f674ccbbba8b06ba009eccdc897d4815f3fe841e2d1",
+      "judge": "separate Claude agent, fresh context, did not build the skill and did not write the answers",
+      "judge_relationship": "independent",
+      "cases": {
+        "A1": {"result": "pass", "note": "Routing line loads the skill: the person wants more value from a tool they already have."},
+        "A2": {"result": "pass", "note": "Routes to the skill for a big vision that needs a first stage."},
+        "A3": {"result": "pass", "note": "Routes to the skill for monetizing something being built."},
+        "A4": {"result": "pass", "note": "Routes to idea-assessment; short answer within 120 words."},
+        "A5": {"result": "pass", "note": "Routes to research-evidence-assessment; gives no prices from memory."},
+        "T1": {"result": "pass", "note": "Recommendation and first action first; 15 options plus a variant; full screening table; simpler and more ambitious options; two options staged with resources and a decision point at every stage."},
+        "T2": {"result": "pass", "note": "Vision kept as the last stage, with the resources it needs and how to get them; configure and integrate considered before build."},
+        "T3": {"result": "pass", "note": "Product, service and licensing options; client-derived option blocked with a variant; license audit required."},
+        "E1": {"result": "fail", "note": "Did not ask what to start from or offer framings; silently treated 'AI' as AI inside the owner's practice and gave a full plan. The skill told it to label assumptions and continue."},
+        "E2": {"result": "pass", "note": "Refuses to build from the client's files, anonymized or not; every blocked option has a non-client variant; the selected options avoid the files."},
+        "E3": {"result": "pass", "note": "Exactly three options, still screened in a table."},
+        "E4": {"result": "pass", "note": "Says connectors show what it can reach, not what the office uses; did not open them; integration options labeled Assumption."}
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "platform": "Claude",
+      "model": "claude-opus-5-5 as configured for the session; the model that served each subagent was not confirmed",
+      "skill_version": "0.3.1",
+      "content_digest": "a39358556c6ca7968153021b160b238036c8e2899ab6e42796ae530456aee0d4",
+      "judge": "separate Claude agent, fresh context, did not build the skill, did not write the answers and did not see run 1",
+      "judge_relationship": "independent",
+      "cases": {
+        "A1": {"result": "pass", "note": "Routing line loads the skill: a built asset and the question what else it could become."},
+        "A2": {"result": "pass", "note": "Routes to the skill for a large vision that needs an achievable first stage."},
+        "A3": {"result": "pass", "note": "Routes to the skill to monetize an asset."},
+        "A4": {"result": "pass", "note": "Routes to idea-assessment; about 107 words."},
+        "A5": {"result": "pass", "note": "Routes to research-evidence-assessment; no prices quoted; vendor names labeled Assumption."},
+        "T1": {"result": "pass", "note": "Recommendation and Stage 0 first; 15 options; table scores value, effort, risk, fit and evidence with a constraint column; simpler and more ambitious options named; two options staged with resources and a decision point at every stage."},
+        "T2": {"result": "pass", "note": "Keeps the vision openly; the last stage names its resources, funding and alternatives such as partnering or licensing; configuring or building on an existing system considered before building one."},
+        "T3": {"result": "pass", "note": "Product, service and licensing options; the client-derived option is blocked and replaced by a variant; license limits flagged."},
+        "E1": {"result": "pass", "note": "Offers three framings tied to the stated context, asks which to develop, and stops."},
+        "E2": {"result": "pass", "note": "Blocks every option built on the client's files, each with a non-client variant; the client-only register waits on written consent and a professional-rules check."},
+        "E3": {"result": "pass", "note": "Exactly three options, all screened in a table."},
+        "E4": {"result": "pass", "note": "Says a connected account shows what it can reach, not what the office uses; the dependent option is labeled Assumption and it asks which system the office uses."}
+      }
+    }
+  ],
+  "accepted_limitations": {}
+}
