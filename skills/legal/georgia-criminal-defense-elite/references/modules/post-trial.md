@@ -21,6 +21,8 @@ Protect appellate rights on time, identify preserved and reviewable issues, and 
   - if a notice of appeal is the proper initial route: within 30 days after entry of judgment, or of the order disposing of a timely new-trial motion (§ 5-6-38(a); AR-POST-02);
   - **appeal from a guilty plea, judgment entered on or after May 14, 2025: an application for discretionary appeal, not a notice of appeal**, within 30 days of entry of the judgment (§ 5-6-35(a)(5.3), (d); AR-POST-08). A notice filed instead is dismissed, and trial-court leave alone cannot establish jurisdiction. Research § 5-6-39.1 and the precise scope of *Charles* separately before relying on any out-of-time remedy.
   - motion to withdraw a guilty plea after judgment: within 30 days of entry of the judgment or within the plea's term of court, whichever is later (§ 17-7-93(d); AR-POST-09). It is not shown to extend the application date.
+  - **counts dead-docketed at judgment:** each window above can run from the judgment on the adjudicated counts (§ 5-6-34(a)(1)(A); AR-POST-10). Do not wait for the dead-docketed counts. If any other count has no written disposition, the case may still be open; get the order and flag both risks to George.
+  - fees after the prosecuting attorney is disqualified for improper conduct and the case is dismissed: motion within 45 days of the final termination of the case (§ 17-11-6; AR-POST-11). Ask when the case finally terminated; the statute does not define it.
   Count from the written judgment's entry, not the oral sentence.
 - Which court has appellate jurisdiction for these convictions? (§ 15-3-3.1 and the constitutional allocation, row AR-POST-06; confirm for the specific conviction)
 - Appeal bond: barred for listed offenses with sentences of five years or more; otherwise discretionary for other felonies and certain misdemeanors (§ 17-6-1(g); row AR-BOND-03).
@@ -30,7 +32,7 @@ Protect appellate rights on time, identify preserved and reviewable issues, and 
 - Record restriction eligibility for dismissed or completed cases. (AR-POST-05)
 
 ## Authority verification needs
-AR-POST-01, 02, 04, and 06 have identity checked (2026-11-13); AR-POST-03, 05, 08 and 09 are open. Check current appellate court rules (Court of Appeals rules effective 2026-03-26; Supreme Court rules effective 2026-07-02, per the official PDFs retrieved).
+AR-POST-01, 02, 04, and 06 have identity checked (2026-11-13); AR-POST-03, 05, 08, 09, 10 and 11 are open. Check current appellate court rules (Court of Appeals rules effective 2026-03-26; Supreme Court rules effective 2026-07-02, per the official PDFs retrieved).
 
 ## Analytical steps
 1. Confirm the entered-judgment date from the order itself.
@@ -54,6 +56,7 @@ Preservation checklist and post-trial issue map (original-spec work products), p
 
 ## Red flags
 - A notice of appeal planned after a guilty plea, or an application held back until the court rules on a motion to withdraw the plea.
+- Appeal or new-trial motion held until dead-docketed counts are resolved, or a count with no written disposition treated as dead-docketed.
 - A deadline counted from sentencing day when the judgment was entered later (or the reverse).
 - Missing transcripts treated as available.
 - An issue argued on appeal that was never ruled on below.

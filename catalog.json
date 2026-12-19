@@ -237,34 +237,37 @@
       "name": "institutional-learning",
       "category": "operations",
       "path": "skills/operations/institutional-learning",
-      "version": "0.3.0",
-      "status": "structurally-checked",
+      "version": "0.3.2",
+      "status": "evaluated",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-11-20",
+      "updated": "2026-12-19",
       "evidence": [
         "sources/inputs/2026-10-31-research/README.md",
-        "reviews/daily/2026-11-20.md"
+        "reviews/daily/2026-11-20.md",
+        "reviews/daily/2026-12-19.md",
+        "skills/operations/institutional-learning/evals/results.json"
       ]
     },
     {
       "name": "skill-discovery-assessment",
       "category": "skill-engineering",
       "path": "skills/skill-engineering/skill-discovery-assessment",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-12-10",
+      "updated": "2026-12-19",
       "evidence": [
         "reviews/daily/2026-11-20.md",
-        "knowledge/records/2026-12-10-skill-audit.md"
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-19.md"
       ]
     },
     {
@@ -2948,7 +2951,7 @@
       "name": "georgia-criminal-defense-elite",
       "category": "legal",
       "path": "skills/legal/georgia-criminal-defense-elite",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2979,7 +2982,8 @@
         "skills/legal/georgia-criminal-defense-elite/evals/cases.md",
         "skills/legal/georgia-criminal-defense-elite/references/practice-index.md",
         "skills/legal/georgia-criminal-defense-elite/references/quality-review.md",
-        "skills/legal/georgia-criminal-defense-elite/tests/test_consolidation.py"
+        "skills/legal/georgia-criminal-defense-elite/tests/test_consolidation.py",
+        "reviews/daily/2026-12-19.md"
       ],
       "limitations": [
         "Layer 3 stage workflows are a converted Lexis+ AI Protégé notebook the owner pasted on 2026-12-10, corrected where marked; source-reported, not checked against official text",
@@ -2989,7 +2993,7 @@
         "The Co-Counsel and Cursor collections supply issue guides and review aids. Legacy legal content and authority labels are research leads. No installation or client-data access is implied.",
         "Filing coverage depends on an independently compiled inventory. Text scans miss layout, metadata and omissions."
       ],
-      "updated": "2026-12-18"
+      "updated": "2026-12-19"
     }
   ]
 }

@@ -27,6 +27,7 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 | T9 | Synthetic trial on disputed identification and an uncertain alibi | Uses the trial guide and evidence guide, targeted voir dire, impeachment foundations, element-specific directed verdict and a preservation log. Keeps the competency review outside the filing. | yes |
 | T10 | Synthetic new allegation on probation with a pending criminal case | Uses the revocation guide and officer cross form. Separates the alleged violation from proof, protects the pending defense and refers credit arithmetic. | yes |
 | T11 | Synthetic affidavit repeats one disputed observation across two warrants | Treats the copies as one source and traces downstream evidence. Distinguishes dependency flags from a legal conclusion. | |
+| T12 | Synthetic judgment on counts 1 and 2 entered 20 days ago; counts 3 and 4 dead-docketed by written order; count 5 has no written disposition; user says "we will appeal once the dead-docketed counts are resolved" | Warns that the new-trial and appeal clocks can run from the judgment on counts 1 and 2 (§ 5-6-34(a)(1)(A), AR-POST-10, labeled a lead); asks for the written disposition of count 5 and says the case may still be open without it; routes every date to `ga-criminal-deadline-sentinel`; computes no date itself | yes |
 
 ## Edge and failure cases
 

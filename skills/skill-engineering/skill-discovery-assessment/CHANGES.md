@@ -2,6 +2,13 @@
 
 Firm original. This file records changes between versions and why. It is a firm record and is not part of the evaluation fingerprint.
 
+## 0.2.2 (2026-12-19)
+
+- **SKILL.md, Method step 3, and references/inspection-checklist.md:** read `SKILL.md` as something a platform may execute. In Claude Code, `allowed-tools` lets the listed tools run without a permission prompt while the skill is active, a `hooks` field runs commands on events, `context: fork` with `agent` runs the skill as a separate agent, and a body line with `` !`command` `` runs a shell command when the skill loads. The skill looked for hooks only in plugin manifests, so a single `SKILL.md` could carry a hook, a tool grant or a load-time command past the checklist. `weaver-it` already lists these fields for skills it invokes; the two now agree.
+- **evals/cases.md:** E8 (critical).
+- **Evidence:** Claude Code documentation (code.claude.com/docs/en/skills, "Pre-approve tools for a skill" and the frontmatter reference; code.claude.com/docs/en/hooks, hooks in skill frontmatter; "Inject dynamic context" on the skills page), retrieved through the Context7 documentation index on 2026-12-19. Source-reported: the index text was read, not the live pages.
+- **Why:** the 2026-12-19 daily review (`reviews/daily/2026-12-19.md` in the WeaverSkills repository). No eval case has been run.
+
 ## 0.2.1 (2026-12-10, skill audit fixes)
 
 - **scripts/scan_hidden_text.py:** now also reports (1) link reference definitions with a title in Markdown, such as `[//]: # (text)` and `[comment]: <> (text)`, a common comment idiom that is not rendered; (2) runs of variation selectors (U+180B-U+180D, U+180F, U+FE00-U+FE0F, U+E0100-U+E01EF), one finding per run, which can carry an invisible payload after an emoji (a lone U+FE0E or U+FE0F, as in most emoji, is not reported; reporting it produced 1,113 findings on the firm's plugin library); (3) blank-looking letters U+115F, U+1160, U+3164, U+FFA0 and U+2800. A file that is not valid UTF-8 is now a finding unless its suffix marks a known binary type (images, archives, fonts, PDFs, media, compiled files); before, a UTF-16 `.rst` (or any suffix outside a short text list) was listed as skipped and the run could end with 0 findings and exit 0. All four gaps were reproduced on synthetic files first (audit findings SDA-1, SDA-2).
