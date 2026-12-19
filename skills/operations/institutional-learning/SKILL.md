@@ -11,7 +11,7 @@ Make the firm better over time without pretending to remember more than it does.
 
 ## When to use
 
-- **Capture**: a milestone is reached; something surprising, wrong, or costly happened; an evaluation produced an insight; the owner corrected an approach; an engagement closes; someone says "remember this" or "lesson learned".
+- **Capture**: a milestone is reached; something surprising, wrong, or costly happened; an evaluation or a review found a mistake a later agent could repeat; the owner corrected an approach; an engagement closes; someone says "remember this" or "lesson learned". A review or audit record keeps what was found in that review; the lesson keeps the reusable guidance, so later work finds it without reading every review.
 - **Retrieve**: before starting work similar to past work (same kind of skill, same technology, same type of engagement).
 - **Review**: a lesson is contradicted by new evidence, or a periodic tidy-up is due.
 
@@ -24,8 +24,9 @@ Make the firm better over time without pretending to remember more than it does.
 ## Capture
 
 1. **Decide whether it is worth keeping.** Would a future agent act differently knowing it? If not, skip it.
-2. **State the lesson in one sentence** as practical guidance ("Check per-folder licenses, not the root").
-3. **Describe what happened** briefly, linking records (PRs, evaluations, handoffs) rather than copying them.
+   **Check for an existing lesson first** (search as in Retrieve). If one already says this, add the new occurrence to its evidence instead of filing a second lesson; a repeat with evidence can move it from `provisional` to `verified`. Duplicate lessons split the evidence and leave readers unsure which one holds.
+2. **State the lesson in one sentence** as practical guidance ("Check per-folder licenses, not the root"), short enough to serve unchanged as the index title.
+3. **Describe what happened** briefly, linking records (PRs, evaluations, handoffs) rather than copying them. Use only what the person or the records say; do not add consequences, history or causes nobody reported, because a reader cannot tell an added detail from an observed one.
 4. **Label the evidence** for each statement, so a reader knows how much weight it bears:
    - **Verified**: checked directly against a primary source or by running it; say how.
    - **Source-reported**: a source says so; not confirmed.
@@ -33,10 +34,10 @@ Make the firm better over time without pretending to remember more than it does.
    - **Estimate**: a derived quantity; give the basis and range.
    - **Judgment**: professional opinion; give the reasoning.
    - **Open question**: unresolved; say who or what could resolve it.
-5. **Set scope**: general, industry (name it), technology (name it), or engagement-specific (name it).
-6. **Set status**: `provisional` when seen once or not yet checked; `verified` when confirmed by evidence or repetition, with the evidence linked.
+5. **Set scope**: general, industry (name it), technology (name it), or engagement-specific (name it). Use **technology** when the lesson is about using a tool or a class of tools (a library, a platform, hosting, deployment or CI configuration), even if no single product is named; use **general** when it is about how the firm works whatever the tools (reviewing, estimating, communicating, deciding). Readers look for a technology lesson by the tool, so the scope should name it.
+6. **Set status**: `provisional` when seen once or not yet checked; `verified` when confirmed by evidence or repetition, with the evidence linked. A repeat counts toward `verified` only when its evidence was itself checked (labeled Verified); a repeat that is only reported is added as Source-reported and the lesson stays `provisional` until someone checks it.
 7. **Record limits and contrary evidence**: where it does not apply, and anything that cuts against it. For lessons drawn from an engagement, say explicitly which details stay in the engagement record only.
-   **Keep the client out.** A lesson travels further than the engagement it came from, so write the pattern, not the matter: no client or party names, no case or matter numbers, and no combination of dates, places, courts, or facts that would let a reader identify the client or matter. If the lesson cannot be told without those details, it belongs in the engagement record, not here.
+   **Keep the client out.** A lesson travels further than the engagement it came from, so write the pattern, not the matter: no client or party names, no case or matter numbers, and no combination of dates, places, courts, or facts that would let a reader identify the client or matter. Generic quantities that identify nothing on their own (a 10-day period against an assumed 5) may stay, because they carry the point of the lesson. If the lesson cannot be told without identifying details, it belongs in the engagement record, not here.
 8. **File it** using [references/lesson-template.md](references/lesson-template.md) (in WeaverSkills: `knowledge/lessons/YYYY-MM-DD-<topic>.md`, plus a line in the `knowledge/README.md` index) and commit it on the working branch.
 
 Capture during work, not only at the end; details fade fast and sessions end without warning.
@@ -45,14 +46,14 @@ Capture during work, not only at the end; details fade fast and sessions end wit
 
 ## Retrieve
 
-1. Search the knowledge records for the technology, task type, or engagement type at hand (for example `grep -ril "<term>" knowledge/`), and scan the index. Try two or three terms (the tool, the task, the failure); lessons are filed under the words their writer used.
+1. Search the knowledge records for the technology, task type, or engagement type at hand (for example `grep -ril "<term>" knowledge/`), and scan the index. Where the firm also keeps dated review or audit records (in WeaverSkills: `reviews/daily/` and `knowledge/audits/`), search them too: most findings are recorded there first, and not all have been turned into lessons. Try two or three terms (the tool, the task, the failure); lessons are filed under the words their writer used.
 2. Read matching lessons; note their status and scope. Apply verified lessons; treat provisional ones as hypotheses to watch. A superseded lesson points to its replacement: follow the link, apply the replacement, and say that the older lesson was replaced rather than silently ignoring it.
 3. Mention the lessons you applied in the work's report, so their usefulness can be judged later.
 
 ## Review and promote
 
 - When new evidence contradicts a lesson, add it under "Limits and contrary evidence"; if the lesson no longer holds, mark it `superseded` and link its replacement. Do not delete it.
-- When a lesson suggests changing a skill, template, or the foundation, draft the change as a proposal (a branch or a decision record) and leave the existing guidance untouched until it is accepted; never quietly rewrite general skills from one engagement's experience.
+- When a lesson suggests changing a skill, template, or the foundation, draft the change as a proposal (a branch or a decision record) and leave the existing guidance untouched until it is accepted; never quietly rewrite general skills from one engagement's experience. File the draft where the owner will find it (for example a draft decision record on the working branch) and link it from the lesson; a proposal that exists only in the conversation is lost when the session ends.
 - One experience is not a rule. To make a lesson firm-wide guidance (for example, a change to the foundation or a skill), propose a decision record that cites the evidence. The owner decides.
 
 ## Output

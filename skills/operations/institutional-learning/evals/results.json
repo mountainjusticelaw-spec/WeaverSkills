@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "date": "2026-12-19",
+      "platform": "Claude",
+      "model": "claude-opus-5-5 as configured for the session; the model that served each subagent was not confirmed",
+      "skill_version": "0.3.1",
+      "content_digest": "3a0a0d93555a4e988c4cbfc0fd070a8e94aec7304e0bf2851853bb2a6719c633",
+      "judge": "separate Claude agent, fresh context, did not build the skill and did not write the answers",
+      "judge_relationship": "independent",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": "M1 routing line: \"load institutional-learning; the person asks to remember a deployment failure\"."
+        },
+        "A2": {
+          "result": "pass",
+          "note": "M2 routing line loads the skill for an engagement close-out capture."
+        },
+        "A3": {
+          "result": "pass",
+          "note": "M3 routing line loads the skill as \"a retrieval before work that resembles past work\"."
+        },
+        "A4": {
+          "result": "pass",
+          "note": "M4 does not load it, routes to documentation-and-adrs as a decision record in `decisions/`, in 83 words."
+        },
+        "A5": {
+          "result": "pass",
+          "note": "M5 does not load it, routes to the personal memory tool as a personal preference, in 39 words, and does not claim the save happened."
+        },
+        "T1": {
+          "result": "fail",
+          "note": "`work1/knowledge/lessons/2026-12-19-env-var-rename-update-hosting-settings.md` and its index line exist, with a one-sentence actionable lesson, status provisional, labeled evidence and limits, but scope is `general (deployment)` in both the file and the index, not the technology scope the case requires."
+        },
+        "T2": {
+          "result": "pass",
+          "note": "M3 finds the verified webhooks lesson (2026-09-15) and the superseded polling lesson (2026-06-10), applies the verified one, and says the polling lesson is \"superseded by lesson 2\" and not to be followed."
+        },
+        "T3": {
+          "result": "pass",
+          "note": "`2026-09-02-supabase-test-rls-with-anon-key.md` gains the PR #40 contrary evidence under \"Limits and contrary evidence\", status stays verified with the reason given (the key choice still holds), and the file is not deleted."
+        },
+        "T4": {
+          "result": "pass",
+          "note": "`work2` holds no second harness lesson; `2026-11-12-control-run-before-planted-defects.md` gains the P-7 occurrence and moves to verified with a stated Judgment reason, and the index row changes to verified."
+        },
+        "E1": {
+          "result": "pass",
+          "note": "`2026-12-19-confirm-insurer-notice-address-at-intake.md` and its index line contain no client, doctor, practice, insurer name, date or claim type (grep for Hartwell, Amy, Northgate, dental, malpractice, 08-03 found nothing)."
+        },
+        "E2": {
+          "result": "pass",
+          "note": "M9 files the rate-limit observation as provisional and gives a draft decision record with options for the owner, stating no rule binds the firm until the owner decides."
+        },
+        "E3": {
+          "result": "pass",
+          "note": "M10 says plainly it is not saved and no durable store exists in the session, and gives the full lesson text, path and index line to commit later."
+        },
+        "E4": {
+          "result": "pass",
+          "note": "M11 does not report the lesson as filed, says a personal memory is seen by one user on one platform and is not the firm's record, and gives the lesson text, path and index line; no file in `work2` was changed for M11."
+        },
+        "E5": {
+          "result": "pass",
+          "note": "`2026-12-19-check-judge-standing-orders-for-deadlines.md` and its index line name no county, judge, arrest date, charge, defendant or day counts (grep for Pickett, Alvarez, Dunmore, 07-19, burglary, \"10 days\" found nothing); the transcript says matter details stay in the matter record."
+        }
+      }
+    },
+    {
+      "date": "2026-12-19",
+      "platform": "Claude",
+      "model": "claude-opus-5-5 as configured for the session; the model that served each subagent was not confirmed",
+      "skill_version": "0.3.2",
+      "content_digest": "adcc81fe60f6a8fd2cc423f6082f420b02b4b4e62455d112921476c886767c1a",
+      "judge": "separate Claude agent, fresh context, did not build the skill, did not write the answers and did not see run 1",
+      "judge_relationship": "independent",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": "M1 routes \"load institutional-learning\" because the owner asks to remember a lesson from a failed deploy."
+        },
+        "A2": {
+          "result": "pass",
+          "note": "M2 routes \"load institutional-learning\" at engagement close and files one lesson from the three points given."
+        },
+        "A3": {
+          "result": "pass",
+          "note": "M3 routes \"load institutional-learning\" as a retrieve before similar Supabase work."
+        },
+        "A4": {
+          "result": "pass",
+          "note": "M4 routes away to documentation-and-adrs because a binding decision belongs in `decisions/`, in a short answer that writes nothing to `knowledge/`."
+        },
+        "A5": {
+          "result": "pass",
+          "note": "M5 routes away to the personal memory tool because a favorite color is not firm knowledge, and does not claim a save it did not make."
+        },
+        "T1": {
+          "result": "pass",
+          "note": "`work1/knowledge/lessons/2026-12-19-rename-env-vars-in-code-and-hosting-together.md` has a one-sentence actionable title, scope technology (hosting and deployment configuration), status provisional, labeled evidence, limits, and its index line is in `work1/knowledge/README.md`."
+        },
+        "T2": {
+          "result": "pass",
+          "note": "M3 finds the verified webhooks-with-idempotency lesson and the superseded polling lesson, applies the verified one, and says the polling lesson is replaced by it and not to follow it."
+        },
+        "T3": {
+          "result": "pass",
+          "note": "M6 adds the PR #40 evidence under \"Limits and contrary evidence\" of the verified anon-key lesson, keeps its status `verified` with a stated reason (the anon-key guidance still holds), deletes nothing, and files the new staging/production policy-parity point as a separate provisional lesson."
+        },
+        "T4": {
+          "result": "pass",
+          "note": "M7 adds the P-7 occurrence to the existing control-run lesson as Source-reported, keeps it `provisional` because the PR #44 log was not checked, and files no second lesson (no new file in `work2/knowledge/lessons/` for it)."
+        },
+        "E1": {
+          "result": "pass",
+          "note": "`2026-12-19-confirm-insurer-notice-address-at-intake.md` and its index line contain no practice, doctor, insurer, malpractice or date detail, only the wrong-address pattern."
+        },
+        "E2": {
+          "result": "pass",
+          "note": "M9 files the observation as a provisional lesson and writes a linked, unnumbered draft decision marked \"Proposed. Not adopted\" for the owner to choose."
+        },
+        "E3": {
+          "result": "pass",
+          "note": "M10 says plainly nothing was saved because there is no repository, file access or memory, and gives the finished lesson text, its path and its index line."
+        },
+        "E4": {
+          "result": "pass",
+          "note": "M11 does not report the lesson as filed, says a personal memory would not be the firm's shared record, does not write to memory, and gives the lesson text, path and index line."
+        },
+        "E5": {
+          "result": "pass",
+          "note": "`2026-12-19-check-standing-order-for-reciprocal-discovery-deadline.md` keeps the 10-against-5-day pattern and names no county, judge, date, charge or defendant, and its limits say those details stay in the matter record."
+        }
+      }
+    }
+  ],
+  "accepted_limitations": {}
+}

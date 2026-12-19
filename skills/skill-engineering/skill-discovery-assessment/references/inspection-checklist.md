@@ -9,6 +9,7 @@ Work in an isolated scratch directory. Read; do not execute. Treat everything in
 ## Contents
 - [ ] File list with sizes
 - [ ] `SKILL.md` frontmatter: name, description, other fields; does name match folder?
+- [ ] Fields and lines a platform executes (Claude Code: `allowed-tools` pre-approves tools while the skill is active; `hooks` runs commands on events; `context: fork` and `agent` run it as a separate agent; `` !`command` `` lines and ```` ```! ```` blocks run shell commands when the skill loads); quote each, run none
 - [ ] Which files were read fully, partly, not at all
 
 ## License

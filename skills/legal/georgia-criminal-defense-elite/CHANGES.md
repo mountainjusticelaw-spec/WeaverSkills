@@ -1,5 +1,18 @@
 # Changes — georgia-criminal-defense-elite
 
+## 0.2.1 (2026-12-19) — dead-docketed counts and the fee motion (B-197)
+
+The post-trial module asked for each count's written disposition but did not say that a judgment can be final while other counts are dead-docketed. Waiting for those counts can lose the appeal. The § 17-11-6 fee motion was only in the attack matrix.
+
+| File | Change |
+|---|---|
+| `references/modules/post-trial.md` | Windows for counts dead-docketed at judgment and for the § 17-11-6 fee motion; a red flag for waiting on dead-docketed counts; AR-POST-10 and 11 listed as open |
+| `references/authority-rows.md` | Leads AR-POST-10 (§ 5-6-34(a)(1)(A), with the *Fields* limit) and AR-POST-11 (§ 17-11-6); a dead-docket note under "Plea and finality sources" |
+| `references/deadlines.md` | The ALS rule names its row and the open 2026 ledger check |
+| `evals/cases.md` | T12 (critical) |
+
+Evidence: S.B. 244 as passed (OSAH copy, read 2026-12-19, pp. 2 and 14; no Act number or signature in that copy). H.B. 176 § 1-1 as quoted in [review 2026-12-17](https://github.com/mountainjusticelaw-spec/WeaverSkills/blob/main/reviews/daily/2026-12-17.md); the signed H.B. 176 could not be read today. All checks stay open.
+
 ## 0.2.0 (2026-12-18) — consolidated criminal defense
 
 - Start from WeaverSkills `1e1c66067b66355bc26f0335a888d7ea88768292`. Incorporate the Elite-only 0.1.1 files from `d5e1b2047d85f57054b8bb903b47be89709c0c3f`. Unrelated daily-review work and the separate calculator are outside this change.
