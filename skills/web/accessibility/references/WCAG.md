@@ -9,7 +9,7 @@
 | **1.1.1** Non-text Content | All images, icons have text alternatives |
 | **1.2.1** Audio-only/Video-only | Provide transcript or audio description |
 | **1.2.2** Captions | Video with audio has captions |
-| **1.2.3** Audio Description | Video has audio description |
+| **1.2.3** Audio Description or Media Alternative (Prerecorded) | Prerecorded video in synchronized media has audio description or a full text alternative |
 | **1.3.1** Info and Relationships | Information conveyed through presentation is available programmatically |
 | **1.3.2** Meaningful Sequence | Reading order is logical |
 | **1.3.3** Sensory Characteristics | Instructions don't rely solely on shape, color, size, location, orientation, or sound |

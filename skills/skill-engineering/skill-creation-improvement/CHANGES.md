@@ -2,6 +2,13 @@
 
 Firm original. This file records changes between versions and why. It is a firm record and is not part of the evaluation fingerprint.
 
+## 0.2.2 (2026-12-20, daily review)
+
+- **SKILL.md, Create step 4:** write the package as text the model reads; leave out `allowed-tools`, `hooks` and load-time `` !`command` `` lines unless the owner has a recorded reason, and if one is needed set risk class at least moderate and name it in the boundary section. The 2026-12-19 review found that Claude Code acts on these without asking (pre-approved tools, commands on events, shell commands run when the skill loads), and 121 `SKILL.md` files under `imported/` declare `allowed-tools`; the authoring skill still called `allowed-tools` "experimental" and said nothing about the others.
+- **references/authoring-guide.md:** the `allowed-tools` row says what the field does; a paragraph names the other Claude Code fields that the firm validator rejects and the load-time command syntax; the skill-creator source note is re-checked (public `HEAD` `c82f95b`, skill-creator unchanged since 2026-04-20 and still on `evals/evals.json`) and warns that its trigger tester writes into the nearest `.claude/commands/` and its viewer stops whatever process holds its port (BACKLOG B-007).
+- **evals/cases.md:** new critical case E7 (request to add a wide tool grant and a load-time command).
+- **Verification of this change:** structural checks only (`scripts/validate.py`, repository unit tests). No eval case has been run on any version.
+
 ## 0.2.1 (2026-12-10, skill audit fixes)
 
 - **SKILL.md, Create step 4:** set the catalog entry's `risk` class by what the skill can do (higher class when unsure), and for moderate or high skills add the boundary section and critical "boundary" edge case that `foundation/AUTHORIZATION.md` section 5 requires before installation. The validator rejects an entry without `risk`, and the skill gave no guidance (audit finding SCI-1).
