@@ -274,17 +274,18 @@
       "name": "skill-creation-improvement",
       "category": "skill-engineering",
       "path": "skills/skill-engineering/skill-creation-improvement",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-12-10",
+      "updated": "2026-12-20",
       "evidence": [
         "reviews/daily/2026-11-20.md",
-        "knowledge/records/2026-12-10-skill-audit.md"
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-20.md"
       ]
     },
     {
@@ -453,7 +454,7 @@
       "name": "accessibility",
       "category": "web",
       "path": "skills/web/accessibility",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -481,14 +482,15 @@
       "evidence": [
         "skills/web/accessibility/INSPECTION.md",
         "skills/web/accessibility/CHANGES.md",
-        "knowledge/records/2026-12-10-skill-audit.md"
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-20.md"
       ],
       "limitations": [
         "No compliance guarantee; findings without a rendered-page check are labelled unconfirmed",
         "WCAG criterion descriptions are one-line paraphrases; read the W3C text before relying on a criterion",
         "Lighthouse and axe runs need Node.js, Chrome, and network access to npm and the audited site"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-20"
     },
     {
       "name": "core-web-vitals",

@@ -242,7 +242,15 @@ Provide a skip link so keyboard users can bypass repetitive navigation. See the 
 
 ### Target size (2.5.8) — new in 2.2
 
-Interactive targets must be at least **24 × 24 CSS pixels** (AA). Exceptions: inline text links, elements where the browser controls the size, and targets where a 24px circle centered on the bounding box does not overlap another target.
+Pointer targets must be at least **24 × 24 CSS pixels** (AA), except when:
+
+- **Spacing:** an undersized target sits so that a 24 CSS px circle centred on its bounding box intersects no other target and no other undersized target's circle;
+- **Equivalent:** another control on the same page that meets the criterion does the same thing;
+- **Inline:** the target is in a sentence, or its size is otherwise constrained by the line-height of non-target text;
+- **User agent control:** the browser sets the size and the author has not changed it;
+- **Essential:** that presentation is essential or legally required.
+
+A slider, gradient colour picker, or editable area counts as one target. Paraphrased from SC 2.5.8; read the W3C text before relying on an exception.
 
 ```css
 /* ✅ Minimum target size */

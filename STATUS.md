@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-12-19. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
+Last updated: 2026-12-20. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
 
 ## In place
 
@@ -57,6 +57,10 @@ Last updated: 2026-12-19. The tables below describe the current state; dated cha
 **Evaluated skills are recorded (B-003).** Five of the six packages named above are `evaluated` (`security-and-hardening` returned to `structurally-checked` on 2026-12-02 when 0.3.0 failed critical T1 and T2, B-156); they were evaluated on Cursor, model Grok 4.7, judged by an agent that did not build or adapt them. Five packages passed every critical case on their single run. `idea-assessment`'s first run failed critical T1 and T2; a later run the same day passed them, and that later run is the one the status uses. They are not installed. `ga-statute-authority-ledger` 0.1.0 is `evaluated` as of 2026-11-26 (B-093) on the same platform and model; the run does not make any row VERIFIED. `independent-technical-auditor` 1.9.18 is `evaluated` as of 2026-12-02 on Claude, judged by two separate Claude agents (a case judge and an integrity-only judge) in fresh contexts (PR #104). The next evaluation queue is B-050 (`evidence-ingest` and `evidence-ingest-legal`) and B-047.
 
 ## Change log (newest first)
+
+### 2026-12-20
+
+- Daily review (branch `research/daily-skill-review-2026-12-20`, from `main` at `0487bb15`; [record](reviews/daily/2026-12-20.md)): `skill-creation-improvement` 0.2.2 tells authors to leave out `allowed-tools`, `hooks` and load-time commands (new critical case E7); `accessibility` 0.3.2 lists all five WCAG 2.2 target-size exceptions and the full 1.2.3 title, checked against the W3C source; `security-audit` is retained at 0.3.1 although its upstream moved 88 commits, with the re-adaptation designed as B-204; B-007 closed: Anthropic's skill-creator runner and viewer are reference only (optional exporter B-205). No status changed.
 
 ### 2026-12-19
 
