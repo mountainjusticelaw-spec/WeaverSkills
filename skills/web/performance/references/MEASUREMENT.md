@@ -48,7 +48,7 @@ Use the first available option; do not block the audit on optional setup.
 4. **CrUX API or History API for automation:** both are free to use but require a Google Cloud API key. Do not make a key a prerequisite for an ordinary audit.
 5. **Static inspection:** if nothing can run, label every performance finding as a hypothesis and provide the exact measurement needed to verify it.
 
-The PageSpeed Insights API may be called without a key for occasional use, but a key is recommended for repeated automation. Google has announced that CrUX field data will be removed from that API, so new integrations should query the CrUX API directly.
+The PageSpeed Insights API may be called without a key for occasional use, but a key is recommended for repeated automation. Its field data (`loadingExperience`, `originLoadingExperience`) comes from the CrUX API, so prefer the CrUX API directly when an integration needs only field data.
 
 ## Reading CrUX correctly
 
