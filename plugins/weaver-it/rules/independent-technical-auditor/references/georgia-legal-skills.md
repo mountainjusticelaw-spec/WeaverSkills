@@ -35,7 +35,7 @@ Score each one on five separate points, as pass, fail, unknown or not applicable
 
 ## Labels and currency
 
-- Compare each status label in the package (verified, confirmed, current) with the evidence recorded for it: the source opened, by whom, and when. A label raised because another skill, table or summary said so is a finding. Where the package's own rule calls for a reader other than the drafter, a name and a date do not show one: list the point as open unless the package says who drafted the text.
+- Compare each status label in the package (verified, confirmed, current) with the evidence recorded for it: the source opened, by whom, and when. A label raised because another skill, table or summary said so is a finding. Where the package's own rule calls for a reader other than the drafter, a name and a date do not show one: if the package does not say who drafted the text, list the point as open; if it shows the same person, that is a finding.
 - Find law amended since January 1, 2023, and anything that changed in 2025 or 2026. The skill must give the act, the effective date and which cases, filings or events it reaches. A new rule stated without its applicability clause is a finding.
 - Check dated snapshots, "revalidate by" dates and "as of" lines against today's date and the last legislative session, and say what the skill tells its user when one has passed.
 - Check the order of authority: constitutions, statutes, court rules, then local and standing orders within what those allow. Check that binding, persuasive, physical-precedent and unpublished decisions are told apart, and that state and federal grounds are kept separate.

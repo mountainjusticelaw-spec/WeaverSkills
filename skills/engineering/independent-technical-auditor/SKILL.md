@@ -77,7 +77,7 @@ Do this for every finding before it goes in the report:
 
 1. **Restate it** in one sentence: the place, the rule it breaks, what triggers it, and the consequence. Drop it if the restated claim no longer makes sense.
 2. **Look for the best evidence against it:** a safeguard elsewhere, a caller or setting that prevents it, a stated reason for the design, a later version of the text, a smaller consequence. Only evidence you can point to counts; a safeguard you merely suppose does not.
-3. **Record the result:** *held*, with the strongest remaining objection; *lowered*; *rejected*; or *unresolved*, with the fact that would settle it. Held means the attempt failed, not that the finding is proven.
+3. **Record the result:** *held*, with the strongest remaining objection; *lowered*; *rejected*, only on evidence that settles it; or *unresolved*, kept open in the unverified register with the fact that would. Held means the attempt failed, not that the finding is proven.
 
 When the user has agreed to a second reviewer, give it the finding and the pinned target, never your reasoning, and record its result beside yours. A reviewer on the same model is a second look, not independent verification. One pass per finding is enough; repeat it only when the evidence changes. List rejected findings in the appendix, one line each.
 
@@ -110,7 +110,7 @@ Use this order. When the host's instructions set a different order, follow it an
 
 - **Independently Measured:** a fresh observation or measurement the auditor ran.
 - **Source Verified:** direct inspection of accessible source, instructions or metadata.
-- **Developer Reported:** builder claims, CI-reported outcomes or prior results not independently reproduced.
+- **Developer Reported:** builder claims, CI-reported outcomes or prior results not independently reproduced. What a commit message, pull request description, changelog, or status or maturity label claims belongs here; its words, once read, are Source Verified.
 - **Unverified:** required evidence unavailable or insufficient.
 - **Not Applicable:** the requirement does not apply to this target.
 

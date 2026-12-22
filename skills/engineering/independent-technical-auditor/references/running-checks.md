@@ -1,6 +1,6 @@
 # Running, measuring and probing
 
-Read this file before anything is run, measured, probed or queried, and before you answer a request to do so, even one you will refuse. The rules in [SKILL.md](../SKILL.md) govern every check here. They cover proposed tests and closure criteria as well as executed checks.
+Read this file before anything is run, measured, probed or queried, and before you answer a request to do so, even one you will refuse. The rules in [SKILL.md](../SKILL.md) govern every check here.
 
 ## Where checks may run
 
