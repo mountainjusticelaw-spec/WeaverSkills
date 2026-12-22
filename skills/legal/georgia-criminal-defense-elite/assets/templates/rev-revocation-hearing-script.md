@@ -44,7 +44,7 @@ For each State witness:
 20. Cap: "[On this record the maximum confinement the court may order is ____ because ____.]"
 21. Place of service (felony technical-only): "[Because no new felony and no written special condition is found, any time revoked must be served in a probation detention center, boot camp, weekend lockup, local jail, or another community correctional alternative.]"
 22. Ability to pay (pay violations): "[The probationer is presumed to have a significant financial hardship because ____. We ask the court to waive, modify, or convert the balance.]"
-23. Credit: "[We ask that the order credit every day in confinement since the violation date, ____, which is ____ days, excluding no tolled time / excluding ____ tolled days.]" (sentences imposed on/after July 1, 2026)
+23. Credit: "[We ask that the order credit every day in confinement since the violation date, ____, which is ____ days, excluding no tolled time / excluding ____ tolled days.]" (effective date and applicability QUARANTINED — Q-HB535-EFFECTIVE-DATE / Q-HB535-APPLICABILITY; § 3(b) makes § 2 effective July 1, 2026 and states no sentencing-date rule; which sentences it reaches is unresolved; present as advocacy, labeled unresolved)
 24. Moneys: if full revocation — "[Full revocation negates the moneys owed.]"
 25. FO: "[We ask the court to continue first-offender probation without an adjudication.]"
 

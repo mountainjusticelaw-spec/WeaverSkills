@@ -38,10 +38,10 @@ Indigent (<100% FPL)? __  Developmental disability? __  Total & permanent disabi
 Income ____  Expenses ____  Dependents ____  Payments made ____  Bona fide efforts (job search, borrowing) ____
 Request: [ ] waive [ ] modify [ ] convert to community service [ ] Bearden/written willfulness findings.
 
-## 5. Credit computation (sentences imposed on/after July 1, 2026) [REQ — § 42-8-38(c)]
+## 5. Credit computation [REQ — § 42-8-38(c); effective date and applicability QUARANTINED, Q-HB535-EFFECTIVE-DATE / Q-HB535-APPLICABILITY; § 3(b) makes § 2 effective July 1, 2026 and states no sentencing-date rule]
 List actual confinement periods and tolling orders with locators ____. Refer the calculation to counsel or a specialist. Record the result, source and verifier ____.
 Probation time served credited to original sentence: ____.
-Applicability to pre-7/1/2026 days: argue text ("sentence imposed"); flag [U].
+Applicability to any sentence or day: unresolved — argue text ("sentence imposed") as advocacy; flag [U — QUARANTINED].
 
 ## 6. Moneys
 Full revocation → moneys negated (felony § 42-8-36(b)); partial → remain due (felony) / court determines and may reduce (misd. § 42-8-105).

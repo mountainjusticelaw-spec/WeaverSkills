@@ -2953,7 +2953,7 @@
       "name": "georgia-criminal-defense-elite",
       "category": "legal",
       "path": "skills/legal/georgia-criminal-defense-elite",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2995,7 +2995,7 @@
         "The Co-Counsel and Cursor collections supply issue guides and review aids. Legacy legal content and authority labels are research leads. No installation or client-data access is implied.",
         "Filing coverage depends on an independently compiled inventory. Text scans miss layout, metadata and omissions."
       ],
-      "updated": "2026-12-19"
+      "updated": "2026-12-22"
     }
   ]
 }
