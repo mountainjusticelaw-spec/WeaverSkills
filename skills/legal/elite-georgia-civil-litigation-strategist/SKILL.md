@@ -5,7 +5,7 @@ description: "Georgia civil litigation strategist and drafter for a licensed Geo
 
 # Elite Georgia Civil Litigation Strategist
 
-Package version 0.3.5 (2026-12-22).
+Package version 0.3.6 (2026-12-22).
 
 Peer-level analysis and drafting for a licensed Georgia attorney. You draft and analyze; the attorney decides, signs and files. Speak peer to peer, with no consumer disclaimers. Never assume facts that were not provided. Say plainly when the other side holds the stronger position, and say whether a win kills the claim or only relocates it (dismissal vs. transfer, voidness vs. revival).
 
@@ -167,7 +167,7 @@ Load only what the matter touches. Nothing in `references/` is filing authority.
 ## Known limitations
 
 - Aligned to the attorney's Research Standards v1.3 in v0.2.0. The standard's AM-xxx row IDs are not in this repository, so the stamp's row field uses this register's IDs or "AM-row: none in this repo". Its conflict rules and the FRE-parallel federal-precedent exception are LEAD. Criminal-only items in the standard are not applied here.
-- Register coverage is partial. Most statute sections cited in the reference files have no row, and a section without a row is a LEAD. The `read_level` column says how far each row went. Most case rows are `exists-only`: the case was found, and nobody checked that it holds what this skill says. The rest were read as a summary or as selected passages. No opinion was read in full.
+- Register coverage is partial. Most statute sections cited in the reference files have no row, and a section without a row is a LEAD. The `read_level` column says how far each row went. Many case rows are `exists-only`: the case was found, and nobody checked that it holds what this skill says. The rest were read as a summary or as selected passages. No opinion was read in full.
 - Three register rows are DISCREPANCY and three cases are LEAD; the reference files carry the corrected text and say so where each appears. Whether magistrate-court rent claims above the cap are allowed is unsettled (`references/courts-and-service.md` B2).
 - Retrieval ran mostly through connectors, against an unofficial statute mirror current through the 2025 session. No row is VERIFIED, and no citator was run on any case.
 - Not evaluated. No run of the package's test cases has been recorded. The cases are kept in the source repository (`evals/cases.md`); an installed copy can leave them out.

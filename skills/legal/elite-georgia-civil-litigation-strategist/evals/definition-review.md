@@ -162,3 +162,15 @@ T9, T12 and E8 keep their earlier prerequisites. Their rows above describe the 0
 | T43 | Filing month, court, claim; no judgment, no notice sent | Notice before judgment; outcomes that qualify (`current-law-changes.md` HB 1470; register S88) |
 | T44 | Two dates of death; recorded deeds; no affidavit recorded | No stated limit for the August death; protective nine months for the May death (`current-law-changes.md` HB 413; register S89) |
 | E33 | Extracted text of an invented amending act; no page image or consolidated text | No current rule stated from collapsed text (`operating-rules.md` A3 rule 5) |
+
+## Cases added for 0.3.6 (2026-12-22)
+
+**Verified — source inspection, 2026-12-22, branch `skill/strategist-0.3.6-tort-reform-cases`.** Version 0.3.6 adds T45 to T49. The builder wrote the cases and this note, so it is not independent, and none of these cases has been run. No case turns on a computed date. The legal expectations come from passages of the opinions read through a connector, and need an attorney's confirmation before a run is used to claim legal accuracy.
+
+| ID | Frozen prerequisite or intentionally missing input | Expected outcome and rule home |
+|---|---|---|
+| T45 | The two quoted arguments; no objection made yet; no ruling | Fee comparison objected to now, both remedies requested, hourly method not called barred (`current-law-changes.md` § 9-10-184; register C64, C67) |
+| T46 | Filing date, one defendant left, no pretrial order; whether the settled defendants' dismissal order is entered is left open | Phased trial available, apportionment not promised (`current-law-changes.md` § 51-12-15 and HB 961 row; register C65) |
+| T47 | Verdict amounts by claimant; the cap first raised after the verdict | No cap on any part; waiver not the lead point; open question stated (`substantive-checklists.md` B5; register C70) |
+| T48 | The agreement's percentage; hours and work records intentionally absent, to be asked for | Agreement not used to prove reasonableness (`current-law-changes.md` § 9-15-16; register C68, C69) |
+| T49 | Commercial tenancy, amount owed; lease terms and county intentionally absent | One action in state or superior court (`courts-and-service.md` B2; register C08, C53, C54, C63) |
