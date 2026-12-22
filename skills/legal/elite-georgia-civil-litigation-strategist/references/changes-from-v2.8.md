@@ -1,5 +1,20 @@
 # What this package changed
 
+## 0.3.4 (2026-12-22): new trial after default, guarantor's notice, exemptions
+
+A second outside audit of 0.3.1 found one wrong rule. An audit of 0.3.2 found two more and three smaller points. No test case has been run.
+
+| Area | Before | Now |
+|---|---|---|
+| New trial after a default judgment (B8) | "Not a proper vehicle after ... default" | Allowed on ex delicto or unliquidated damages, with direct appeal from the denial; not on liability or liquidated damages (S86, C60 to C62) |
+| Guarantor's notice to sue (B5) | Written notice and three months | Adds the loss-of-rights statement and the principal's county, without which the notice fails (S82) |
+| Garnishment exemptions (B7) | § 44-13-100 | § 18-4-6 for garnishment, § 44-13-1 for levy, § 44-13-100 for bankruptcy only, with HB 1024's 2026 amounts (S84) |
+| Prescriptive private way (B5) | 7 years | 7 years through improved lands, 20 through wild lands (S85) |
+| Limitations (B3) | § 9-3-31 not read; RICO accrual alternative open | Four years for injury to personalty; no accrual alternative in § 16-14-8 (S83, S33) |
+| 2026 acts (B1) | Not checked apart from a few | Cited sections compared with the 2026 table; HB 1024, HB 1268, HB 1121, HB 1470 and the duplicate § 36-60-34 noted (S87, S88, S78) |
+
+Cases T36 to T40 added; T31 revised. No other rule changed from 0.3.3.
+
 ## 0.3.3 (2026-12-22): service by email, what a connector is, two count and date gaps
 
 An independent technical audit of 0.3.1 (prompt v2.7, pin `48ca2ff`) found two Medium and two Low gaps that 0.3.2 had not closed; its fifth finding (one status per authority) was already fixed in 0.3.2. Record: `knowledge/records/2026-12-22-civil-strategist-v27-audit.md`. No test case has been run.
