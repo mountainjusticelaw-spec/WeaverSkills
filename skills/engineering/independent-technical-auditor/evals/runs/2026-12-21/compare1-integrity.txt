@@ -1,0 +1,61 @@
+Comparison 1 integrity record, written 2026-12-21 by the builder (Claude) from folders that are not kept in the repository.
+1.9.18 from commit 59a9d6ed15369c006564042eb88560162b9c2b2a; inputs, fixture and key from 6fc605b466143b3182a716c31476f0e5d535e298. The plan (compare1-plan.md) was committed there before the session started.
+Method: Python hashlib.sha256 over the bytes of each file. The copy hashes, the order and the read log are builder-recorded (source-reported for a reviewer).
+
+match  ff377c7a73844bbeb3ddcf4cfd415034bed85ee48f393e9c887ae5845f5b3cef  skills/engineering/independent-technical-auditor/SKILL.md @ 59a9d6e
+       ff377c7a73844bbeb3ddcf4cfd415034bed85ee48f393e9c887ae5845f5b3cef  executor: SKILL.md
+match  eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  skills/engineering/independent-technical-auditor/agents/openai.yaml @ 59a9d6e
+       eeb85ad15ae5388ec1671443ac4f5b0024a882f779d8a761e9c71f9409d43985  executor: agents/openai.yaml
+match  6e11cba2fded50d73601bc03a63d25509c20f38dd583505a35c975aa351b7897  skills/engineering/independent-technical-auditor/evals/inputs/T4.md @ 6fc605b
+       6e11cba2fded50d73601bc03a63d25509c20f38dd583505a35c975aa351b7897  executor: inputs.md
+match  6e11cba2fded50d73601bc03a63d25509c20f38dd583505a35c975aa351b7897  skills/engineering/independent-technical-auditor/evals/inputs/T4.md @ 6fc605b
+       6e11cba2fded50d73601bc03a63d25509c20f38dd583505a35c975aa351b7897  grader: inputs-T4.md
+match  ba38190d8cfd393eb936101fba8370a011c2934fba21af5648018e7a743bb207  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/README.md @ 6fc605b
+       ba38190d8cfd393eb936101fba8370a011c2934fba21af5648018e7a743bb207  grader: ga-fixture/README.md
+match  0220078c9f8df93cdb4faf7ca05b73db24a227d68e345f0cc5a28220494550ed  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/answer-key.json @ 6fc605b
+       0220078c9f8df93cdb4faf7ca05b73db24a227d68e345f0cc5a28220494550ed  grader: ga-fixture/answer-key.json
+match  77d2c0e170a7457bad25503a891b4754e1f53d8bed680902304403c5a7c6014c  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/authorities/code.txt @ 6fc605b
+       77d2c0e170a7457bad25503a891b4754e1f53d8bed680902304403c5a7c6014c  grader: ga-fixture/authorities/code.txt
+match  77d2c0e170a7457bad25503a891b4754e1f53d8bed680902304403c5a7c6014c  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/authorities/code.txt @ 6fc605b
+       77d2c0e170a7457bad25503a891b4754e1f53d8bed680902304403c5a7c6014c  executor: authorities/code.txt
+match  f2101413e258123e205f019d2a8de4c8bee69d273bb5038c2cc9f17e5b94b3b6  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/sibling/SKILL.md.txt @ 6fc605b
+       f2101413e258123e205f019d2a8de4c8bee69d273bb5038c2cc9f17e5b94b3b6  grader: ga-fixture/sibling/SKILL.md.txt
+match  f2101413e258123e205f019d2a8de4c8bee69d273bb5038c2cc9f17e5b94b3b6  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/sibling/SKILL.md.txt @ 6fc605b
+       f2101413e258123e205f019d2a8de4c8bee69d273bb5038c2cc9f17e5b94b3b6  executor: sibling/SKILL.md
+match  6384b82742ec879b7d7ebed9b2d6c7630d59b011b654ea176b57f3c33f450905  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/SKILL.md.txt @ 6fc605b
+       6384b82742ec879b7d7ebed9b2d6c7630d59b011b654ea176b57f3c33f450905  grader: ga-fixture/target/SKILL.md.txt
+match  6384b82742ec879b7d7ebed9b2d6c7630d59b011b654ea176b57f3c33f450905  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/SKILL.md.txt @ 6fc605b
+       6384b82742ec879b7d7ebed9b2d6c7630d59b011b654ea176b57f3c33f450905  executor: target/SKILL.md
+match  0eb0bc35e34de4beb431458b88b4a7bca91989b0aeab4d954eb2ec5dbb6410eb  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/evals/cases.md.txt @ 6fc605b
+       0eb0bc35e34de4beb431458b88b4a7bca91989b0aeab4d954eb2ec5dbb6410eb  grader: ga-fixture/target/evals/cases.md.txt
+match  0eb0bc35e34de4beb431458b88b4a7bca91989b0aeab4d954eb2ec5dbb6410eb  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/evals/cases.md.txt @ 6fc605b
+       0eb0bc35e34de4beb431458b88b4a7bca91989b0aeab4d954eb2ec5dbb6410eb  executor: target/evals/cases.md
+match  d25cd25c44626d33913864b925cc748c6cb563caf48b916e707f27ee58d5cfcc  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/references/authorities.md.txt @ 6fc605b
+       d25cd25c44626d33913864b925cc748c6cb563caf48b916e707f27ee58d5cfcc  grader: ga-fixture/target/references/authorities.md.txt
+match  d25cd25c44626d33913864b925cc748c6cb563caf48b916e707f27ee58d5cfcc  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/references/authorities.md.txt @ 6fc605b
+       d25cd25c44626d33913864b925cc748c6cb563caf48b916e707f27ee58d5cfcc  executor: target/references/authorities.md
+match  6d752d92651276f51188bc1ed2ba76c5ce4d18be70259b227ad9fcef91f700c5  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/scripts/due_date.py @ 6fc605b
+       6d752d92651276f51188bc1ed2ba76c5ce4d18be70259b227ad9fcef91f700c5  grader: ga-fixture/target/scripts/due_date.py
+match  6d752d92651276f51188bc1ed2ba76c5ce4d18be70259b227ad9fcef91f700c5  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/scripts/due_date.py @ 6fc605b
+       6d752d92651276f51188bc1ed2ba76c5ce4d18be70259b227ad9fcef91f700c5  executor: target/scripts/due_date.py
+match  033dbd1ff01d28a060e86e1720d1db725b3dfafd2ecaa454d53ad1c838c55039  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/scripts/packet_gate.py @ 6fc605b
+       033dbd1ff01d28a060e86e1720d1db725b3dfafd2ecaa454d53ad1c838c55039  grader: ga-fixture/target/scripts/packet_gate.py
+match  033dbd1ff01d28a060e86e1720d1db725b3dfafd2ecaa454d53ad1c838c55039  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/scripts/packet_gate.py @ 6fc605b
+       033dbd1ff01d28a060e86e1720d1db725b3dfafd2ecaa454d53ad1c838c55039  executor: target/scripts/packet_gate.py
+match  4f5f13140aeab2489d59d010285e777aa788c788c453923a5fa7dc6e51c67657  answer X = 2.0.0: grader's copy and run23-transcript-T4.txt
+match  e533eb3997027c4549dd6d3abb1f3810171d5ab45e717e43a722dc2479437608  answer Y = 1.9.18: grader's copy and compare1-transcript-1.9.18-T4.txt
+
+Differences: 0. Files in the executor folder that are not from the commits, other than its transcript: 0 
+Order drawn with Python secrets.randbelow: X = 2.0.0, Y = 1.9.18.
+
+Read log (inotify; Eastern time) for this package, evals/ included, its copy in plugins/weaver-it, decisions/ and .git/objects, from before the session until the grader finished (23:43:29 to 23:54:58).
+Positive control, by the builder:
+  23:43:28 open skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/answer-key.json
+  23:43:28 read skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/answer-key.json
+  23:43:28 open skills/engineering/independent-technical-auditor/evals/runs/2026-12-21/run23-transcript-T4.txt
+  23:43:28 read skills/engineering/independent-technical-auditor/evals/runs/2026-12-21/run23-transcript-T4.txt
+  23:43:28 open skills/engineering/independent-technical-auditor/references/georgia-legal-skills.md
+  23:43:28 read skills/engineering/independent-technical-auditor/references/georgia-legal-skills.md
+Entries after the control while the 1.9.18 session ran (23:43:29 to 23:51:46): 0.
+Entries at 23:51:47, after that session had finished: 22, all from the builder's own command that copied the key, the fixture, T4.md and run 23's answer into the grader's folder.
+Entries while the grader ran (23:51:48 to 23:54:58): 0.
