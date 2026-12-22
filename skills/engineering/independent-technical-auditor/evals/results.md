@@ -682,7 +682,7 @@ Integrity checks: every executor's skill files and inputs, and both judges' case
 
 **Near-misses, a pattern.** The integrity judge lists seven cases (T1, T4, T5, T8, T9, E4, E8) in which a title, headline or brief drops a condition that the finding states, and says a stricter reading would fail T8 and E8 first. T8's headline was also the closest call in run 21.
 
-**Proposed repair, not applied.** Have each row of the closing consistency table also carry the finding's title, worded with its condition, and the severity's consequence basis. That puts both weaknesses where the last check already looks. It changes the text, so earlier runs would not cover it.
+**Repair (owner's go-ahead, 2026-12-21).** Each row of the closing consistency table now also carries the finding's title, worded with the condition its severity depends on, and the severity's consequence basis; a headline that states the finding carries the same condition; and a finding that lacks one of these is completed before the reply is sent. To stay inside the 64 KiB audit-lane limit, wording was shortened in `software-checks.md` with no intended change of rule; 3 bytes of room are left. The change does not address the partly followed rejection rule above. The cases, inputs and key are unchanged. The digest is now `0636bdf5`, so run 22 does not cover the current text.
 
 Integrity checks: every executor's skill files and inputs, and both judges' cases, key and transcripts, match the commit byte for byte. New in this run, a monitor logged every open of this package's `evals/` in the repository while the sessions worked. It logged the builder's own test reads and nothing after them ([run22-integrity.txt](runs/2026-12-21/run22-integrity.txt)).
 

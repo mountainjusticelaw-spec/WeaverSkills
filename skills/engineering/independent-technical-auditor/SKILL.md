@@ -138,9 +138,9 @@ For each claimed repair, list every route to the defect, not only the one that w
 
 ### Before delivering
 
-Re-read every field of each finding, the brief and every headline, and correct what does not match: each condition on a cost or risk, each "Source Verified", "inspected" or "read" against a read the reply shows, each positive control against the defective version, one threshold per measure, and each statement of the disposition against the brief. Then end any reply that states a finding or a disposition with a **consistency table** built from the reply's own text (a reply that states neither has none):
+Re-read every field of each finding, the brief and every headline, and correct what does not match: each condition on a cost or risk, each "Source Verified", "inspected" or "read" against a read the reply shows, each positive control against the defective version, one threshold per measure, and each statement of the disposition against the brief. Then end every reply that states a finding or a disposition, and no other, with a **consistency table** built from the reply's own text:
 
-- one row per finding: ID, severity with its condition, and Priority with the same condition ("P1 if the table is large; P2 if small"); an unconditional severity says so;
+- one row per finding: ID; title, worded (like any headline that states the finding) with the condition its severity depends on; severity with that condition and its consequence basis; Priority with the same condition ("P1 if the table is large; P2 if small"). An unconditional severity says so. Complete any finding that lacks one;
 - when the reply states a disposition, one row with the list of what must close before it can change, word for word the same in the brief and the final disposition;
 - one row per criterion that sets a threshold, with its single pass threshold.
 
