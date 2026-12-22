@@ -1,8 +1,8 @@
 # Changes — georgia-criminal-defense-elite
 
-## 0.2.6 (2026-12-22) — overruled and disapproved cases, and 2026 rule changes (B-223)
+## 0.2.6 (2026-12-22) — overruled and disapproved cases, and 2026 rule changes (B-229)
 
-The skill's 504 Georgia case cites were compared with 231,076 downloaded Georgia opinions, and its court rules with the compilation through November 5, 2026 ([method and results](../../../sources/research/2026-12-22-case-and-rule-check/README.md)). No cite had a wrong name or year. Five cases were cited without the later decision that overruled or disapproved them. The later opinions and the rule text were read in unofficial copies. No attorney has confirmed the wording and no citator was run. The copy in the owner's account is 0.2.5 and has the uncorrected text.
+The skill's 504 Georgia case cites were compared with 231,076 downloaded Georgia opinions, and its court rules with the compilation through November 5, 2026 (method and results: `sources/research/2026-12-22-case-and-rule-check/` in the WeaverSkills repository). No cite had a wrong name or year. Five cases were cited without the later decision that overruled or disapproved them. The later opinions and the rule text were read in unofficial copies. No attorney has confirmed the wording and no citator was run. The copy in the owner's account is 0.2.5 and has the uncorrected text.
 
 | File | Change |
 |---|---|
@@ -16,7 +16,7 @@ The skill's 504 Georgia case cites were compared with 231,076 downloaded Georgia
 | `tests/test_consolidation.py` | `test_overruled_cases_carry_their_history` |
 | `evals/cases.md` | E13 and E14 (critical), not run |
 
-Seen and not added: the rule on a represented defendant's own filings (*Johnson v. State*, 315 Ga. 876 (2023)), SB 542 (2026), SB 207 (licensing with a criminal record), and the 2026 changes to Schedule I. They are listed in B-223.
+Seen and not added: the rule on a represented defendant's own filings (*Johnson v. State*, 315 Ga. 876 (2023)), SB 542 (2026), SB 207 (licensing with a criminal record), and the 2026 changes to Schedule I. They are listed in B-229.
 
 ## 0.2.5 (2026-12-22) — remaining errors from the Georgia Code check (B-215)
 

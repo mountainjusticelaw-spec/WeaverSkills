@@ -39,7 +39,7 @@ Verified: run 2026-12-22. "Found" means the reporter page matches the name and y
 
 *Outlaw*, 311 Ga. 396, n.5, also disapproves language in *Lofton*, 310 Ga. 770. *Lawrence*, 228 Ga. App. 745, looked overruled, but the overruling decision was itself reversed (272 Ga. 639), so only a history note was added.
 
-### Open in `elite-georgia-civil-litigation-strategist` (BACKLOG B-224)
+### Open in `elite-georgia-civil-litigation-strategist` (BACKLOG B-230)
 
 Not edited here, because another branch is changing the same lines.
 
