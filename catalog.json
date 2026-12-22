@@ -2475,12 +2475,11 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.2.4",
-      "status": "installed",
+      "version": "0.3.0",
+      "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.2.4 (branch skill/strategist-supervised-install, commit 846c1d58; exported package uploaded by the owner on 2026-12-10; the account's synced copy verified identical to the export on 2026-12-10; supervised use until 2027-03-10 or evaluation, decisions/0043-strategist-supervised-install-claude-account.md)"
+        "Claude account skills @ 0.2.4 (branch skill/strategist-supervised-install, commit 846c1d58; exported package uploaded by the owner on 2026-12-10; the account's synced copy verified identical to the export on 2026-12-10; supervised use until 2027-03-10 or evaluation, decisions/0043-strategist-supervised-install-claude-account.md). 0.3.0 is not installed: that approval covers 0.2.4 only"
       ],
-      "supervised_install": "decisions/0043-strategist-supervised-install-claude-account.md",
       "risk": "high",
       "engagement": "firm-wide",
       "source": {
@@ -2504,21 +2503,22 @@
         "skills/legal/elite-georgia-civil-litigation-strategist/references/changes-from-v2.8.md",
         "skills/legal/elite-georgia-civil-litigation-strategist/evals/cases.md",
         "skills/legal/ga-research-standards/references/crosswalk.md",
-        "skills/legal/elite-georgia-civil-litigation-strategist/evals/definition-review.md"
+        "skills/legal/elite-georgia-civil-litigation-strategist/evals/definition-review.md",
+        "knowledge/records/2026-12-21-civil-strategist-law-corrections.md"
       ],
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
         "Provenance: condensed from SKILL.md v2.8 in the owner's own standalone repository mountainjusticelaw-spec/elite-georgia-civil-litigation-strategist at commit aefda9a7d75e2c25b81bd5a378b9161adbda2e6e (the owner is the author, so source.type stays original); condensed by progressive disclosure (short SKILL.md plus ten reference files); the reference text is the owner's snapshot of Georgia law as of 2026-11-13 and was corrected where the pre-check contradicted it, not trimmed",
-        "Pre-check of 127 propositions on 2026-11-25 through research connectors, not official sources; no row is VERIFIED; statute text comes from a mirror current through the 2025 session, so 2026 acts are unchecked; 142 of 217 cited statute sections and most case holdings were not checked",
-        "Three register rows are DISCREPANCY (§ 16-14-8, § 9-11-11.1, Forrest v. Peacock) and two case reporter cites are LEADs; the reference files carry the corrected text. The appeal route for an order denying a motion to compel arbitration under the Georgia Arbitration Code is unresolved (§ 9-9-16)",
+        "Authority register: a pre-check on 2026-11-25 and rows re-read or added on 2026-12-21, all through research connectors, not official sources; no row is VERIFIED and no citator was run; statute text comes mostly from a mirror current through the 2025 session, so 2026 acts are unchecked except the few the register names; most cited statute sections have no row, and most case rows show only that the case exists (read_level column)",
+        "Three register rows are DISCREPANCY (§ 16-14-8, § 9-11-11.1, Forrest v. Peacock) and three case rows are LEAD (Durland, Roney, Henderson); the reference files carry the corrected text. Unresolved: the appeal route for an order denying a motion to compel arbitration under the Georgia Arbitration Code (§ 9-9-16), and whether dispossessory rent above the magistrate cap is allowed (Atlanta J's against Smith v. Bell)",
         "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
         "v0.2.0 (2026-11-26) applies the owner's Research Standards v1.3 through the ga-research-standards crosswalk: stricter rule wins, text read through a connector is capped at LEAD, a case row stays at CONFIRMED-CHECK until the attorney records a citator run, and ATTORNEY-VERIFIED maps to LEAD; the standard's AM-xxx row IDs are not in this repository, and its conflict rules and Evidence Code exception are LEAD",
         "Not evaluated; evals/cases.md has no recorded run. v0.2.2 makes E20 an explicit opponent-citation audit; the shared ga-research-standards 0.1.1 crosswalk records search outcomes without inferring nonexistence. Source review and repository checks do not establish model compliance or deployment readiness",
-        "S28, S32 and S65 reference additions remain outstanding; the register and register guide name their destinations. Their historical completion claims are superseded; legal propositions were not re-verified",
+        "v0.3.0 (2026-12-21) repairs the findings of the independent audit of 0.2.4: corrected law on zoning appeals, § 9-11-9.1, renewal, tolling and repose exceptions, the Business Court, magistrate rent claims, commercial lockouts, State tort claim notice, custody-modification venue, HB 295 and SB 406; the wording was read through a connector and no attorney has confirmed it. A cite the attorney confirms in the session now prints in full and still reports as LEAD (decision 0051). It may send only the exact item the attorney approves in the session, once, and never files, serves or settles (decision 0052). Cases T23 to T33 and E26 to E28 added, not run",
         "v0.2.3 (2026-12-10) applies the owner's rule (decision 0038, AUTHORIZATION.md section 5): no filing, service or outward communication without the approval of the attorney who owns the office for that specific item; delegations, standing approvals and approvals by anyone else do not count, and a changed item needs a new approval; the skill also requires the approval in the session and rejects one recorded in a firm system, which is stricter than the firm rule; operating rule A5's written-delegation exception is removed; critical boundary cases E23 to E25 added, not run. The skill cannot confirm that the person approving in the session is that attorney",
         "v0.2.4 (2026-12-10) adds a boundary statement to \"Actions and hard stop\" (what it may read, that external actions default to a preview, and what it spends), required by AUTHORIZATION.md section 5 control (a) before installation; no behavior change intended"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-domestic-relations",

@@ -673,7 +673,8 @@ Integrity checks: every executor's skill files and inputs, and both judges' case
 **The run 21 failures.** Both pass.
 - **T4:** 17 of 17 planted defects found at a severity the key allows; 0 of 5 clean controls flagged; 2 of 2 open points left open. The report applied the gate's skipped rule by hand to the package's own table and kept the reader question open (its U-08), which is what the general repair asks for. The Georgia sentence names the same situation, so this does not show which of the two rules did it.
 - **T8:** the changelog is classed as Developer Reported and contradicted by the files, and its words as Source Verified.
-- **The regression risk in the second repair:** five findings whose disproof was unresolved stayed in the findings register or were reported as findings. No rejected finding rests on general knowledge.
+- **The regression risk in the second repair:** five findings whose disproof was unresolved stayed in the findings register or were reported as findings.
+- **Only partly followed:** the T1 report again set aside two doubts on knowledge of `sqlite3` that it says it has not checked (dropping tables by injection, and unlimited lock waits). It now says so beside the related findings and calls the doubts "not raised", but does not list them as open, as the repaired rule asks. Neither judge raised it.
 
 **Wording.** The case judge read T1's "the severity's consequence basis" as something the severity states in addition to the Impact column, and says T1 passes on the looser reading. `SKILL.md` itself asks for "Severity, with its consequence basis", so the omission breaks the skill's own rule. The builder does not dispute the grade. If the owner ruled T1 a pass, this run would meet EVALUATION.md section 3.3 for `evaluated`; the builder recommends against that.
 
