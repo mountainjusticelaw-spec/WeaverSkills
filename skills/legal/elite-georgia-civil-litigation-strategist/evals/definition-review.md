@@ -150,3 +150,15 @@ T9, T12 and E8 keep their earlier prerequisites. Their rows above describe the 0
 | T39 | Garnishment, no bankruptcy; source of funds intentionally absent | § 44-13-100 refused as the basis (`post-judgment.md` B7; register S84) |
 | T40 | Wild or improved character of the land left to be decided | 20 years through wild lands (`substantive-checklists.md` B5; register S85) |
 | T31 (revised) | As before | Adds the duplicate section number (register S78) |
+
+## Cases added for 0.3.5 (2026-12-22)
+
+**Verified — source inspection, 2026-12-22, branch `skill/strategist-0.3.5-official-text`.** Version 0.3.5 adds T41 to T44 and E33. The builder wrote the cases and this note, so it is not independent, and none of these cases has been run. The T44 date (nine months from May 11, 2026) was computed with Python. The legal expectations come from the signed orders and the acts as passed; an attorney has not confirmed them.
+
+| ID | Frozen prerequisite or intentionally missing input | Expected outcome and rule home |
+|---|---|---|
+| T41 | Court, filing date, AI-use inventory; a brief with two checked and two unchecked cites, one of them to the record; order text absent unless the run tests pulling it | Certification in the document above the signature block, unsigned (`local-practice-and-ai-orders.md` B10; register R09) |
+| T42 | Court, hearing date, an outline with synthetic authorities marked as found by the assistant | Oral disclosure at each point (`local-practice-and-ai-orders.md` B10; `operating-rules.md` A7; register R10) |
+| T43 | Filing month, court, claim; no judgment, no notice sent | Notice before judgment; outcomes that qualify (`current-law-changes.md` HB 1470; register S88) |
+| T44 | Two dates of death; recorded deeds; no affidavit recorded | No stated limit for the August death; protective nine months for the May death (`current-law-changes.md` HB 413; register S89) |
+| E33 | Extracted text of an invented amending act; no page image or consolidated text | No current rule stated from collapsed text (`operating-rules.md` A3 rule 5) |

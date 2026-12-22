@@ -15,20 +15,20 @@ Inside a working session, every row is still a **LEAD**. A row tells you where t
 | `proposition_checked` | What was compared against the retrieved text |
 | `status` | See below |
 | `read_level` | How far the row was read. See below |
-| `source` | The connector used and where its text came from |
+| `source` | The connector or file used and where its text came from |
 | `limits` | What was not checked (history, pin cite, quotation, holding) |
 | `skill_section` | Where the skill relies on it. A1 to A9: `operating-rules.md`. B1: `current-law-changes.md`. B2: `courts-and-service.md`. B3: `pleadings-and-limitations.md`. B4: `discovery-evidence-trial.md`. B5: `substantive-checklists.md`. B6: `fees-sanctions-offers.md`. B7: `post-judgment.md`. B8: `appellate-routing.md`. B9 and B10: `local-practice-and-ai-orders.md` |
 | `checked_on` | Date of the lookup |
-| `route` | "via connector, not direct", except S71, which was read from a local copy of the author's ledger file |
+| `route` | "via connector, not direct" for most rows. "direct: official PDF": an act, table or signed order opened from a State or court site. R10: a scan of the signed order from a law firm's page. R11: a news report. S71: a local copy of the author's ledger file |
 
 ## Status values
 
 | Status | Meaning |
 |---|---|
-| CONFIRMED-CHECK | The proposition in `proposition_checked` matched what was retrieved. **For an `exists-only` row that proposition is only that the case exists.** History, pin cite and quotation were not checked, and the retrieval was not from an official source. This is a record of the lookup, not a session status: in a session the row is a LEAD |
-| CORRECTED | The skill's earlier statement was wrong, and the reference text now carries the corrected statement (S22: § 9-3-30 covers realty only; S68: § 9-11-34(c)(2) turns on the health-care nonparty, not on whose records are sought; S33: § 16-14-8 has no accrual alternative) |
+| CONFIRMED-CHECK | The proposition in `proposition_checked` matched what was retrieved. **For an `exists-only` row that proposition is only that the case exists.** History, pin cite and quotation were not checked, and the retrieval was not from an official source unless `route` says so. This is a record of the lookup, not a session status: in a session the row is a LEAD |
+| CORRECTED | The skill's earlier statement was wrong, and the reference text now carries the corrected statement (S22: § 9-3-30 covers realty only; S68: § 9-11-34(c)(2) turns on the health-care nonparty, not on whose records are sought; S33: § 16-14-8 has no accrual alternative; S92: circuit counties) |
 | DISCREPANCY | The retrieved text or index does not support the skill's earlier statement. The reference text says so where it appears (S49 § 9-11-11.1, C17 Forrest v. Peacock) |
-| LEAD | Could not be confirmed (C15 Durland v. Colotl and C36 Roney v. Wright reporter cites, which are cited by docket and date until confirmed; C52 Henderson v. Gardner, read only as a web-page summary) |
+| LEAD | Could not be confirmed (C15 Durland v. Colotl and C36 Roney v. Wright reporter cites, which are cited by docket and date until confirmed; C52 Henderson v. Gardner, read only as a web-page summary; R11 Cherokee County Magistrate Court AI order, known only from a news report) |
 
 ## How far each row was read (`read_level`)
 
@@ -41,13 +41,13 @@ Inside a working session, every row is still a **LEAD**. A row tells you where t
 | `exists-only` | The case was found, with its court and date | **That it holds what this skill says** |
 | `cite-unresolved` | The case was found by name, but the reporter cite was not confirmed | That the cite is right |
 
-No row is VERIFIED. Every lookup went through a research connector. Statute text came from an unofficial mirror (Georgia Commons) that is current through the 2025 Regular Session, so 2026 acts are not reflected except in the rows whose `source` names one. Case records came from Descrybe. The text of the 2026-03-26 Court of Appeals rules, the Shahid, Payne and Almanza decisions and the Appalachian AI orders came from the earlier candor-gate check, which also used connectors.
+No row is VERIFIED, because no row was checked for later history. Lookups went through a research connector unless `route` says otherwise. Statute text came from an unofficial mirror (Georgia Commons) that is current through the 2025 Regular Session, so 2026 acts are not reflected except in the rows whose `source` names one. Case records came from Descrybe. The text of the 2026-03-26 Court of Appeals rules and the Shahid, Payne and Almanza decisions came from the earlier candor-gate check, which also used connectors.
 
 ## Coverage
 
 - Statutes: most section numbers cited in the reference files have no row. A section without a row is a LEAD that nobody has looked up.
 - Cases: most case rows are `exists-only`. Two cases have two rows, one for each lookup: *Trabue* (C01, C30) and *Dates* (C02, C29); use the later row. No opinion was read in full.
-- Rules and constitutional text: Ct. App. R. 33.2 and 7(e)(2), Sup. Ct. R. 7, Ga. Const. art. VI, § VI, ¶ III(6) and § II, ¶ VI, USCR 6.1 to 6.3, and the two Appalachian AI orders.
+- Rules and constitutional text: Ct. App. R. 33.2 and 7(e)(2), Sup. Ct. R. 7, Ga. Const. art. VI, § VI, ¶ III(6) and § II, ¶ VI, USCR 6.1 to 6.3, and five court AI orders (R06, R07, R09 and R10 read in full; R11 is a LEAD).
 
 ## What a row does not prove
 
@@ -83,6 +83,9 @@ A row records a lookup. It does not show that the reference text was fixed, so r
 | S84 | Bankruptcy exemption list (§ 44-13-100) given as the garnishment exemptions (repaired in 0.3.4) | `post-judgment.md` B7 |
 | S85 | Prescriptive private way at 7 years with no 20-year rule for wild lands (repaired in 0.3.4) | `substantive-checklists.md` B5 |
 | S33, S83 | Civil RICO accrual alternative left open; § 9-3-31 not read (closed in 0.3.4) | `pleadings-and-limitations.md` B3 |
+| R06, R07, R09, R10 | Blue Ridge order known only from a news report; Conasauga order absent; no note of where each certification goes or of the oral-argument duty (repaired in 0.3.5) | `local-practice-and-ai-orders.md` B10 |
+| S92 | Banks County missing from the Mountain Circuit; Northeastern and Bell-Forsyth circuits missing (repaired in 0.3.5) | `local-practice-and-ai-orders.md` B9 |
+| S75 | Business Court windows given without saying which matters they reach (repaired in 0.3.5) | `courts-and-service.md` B2 |
 | C49 | Direct appeal stated for zoning decisions | `current-law-changes.md` B1, `appellate-routing.md` B8 |
 
 A source edit does not establish that the skill behaves correctly. No test case has been run.
