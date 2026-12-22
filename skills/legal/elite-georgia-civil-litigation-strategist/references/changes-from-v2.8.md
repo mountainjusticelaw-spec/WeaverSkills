@@ -18,9 +18,10 @@ An independent audit of 0.2.4 on 2026-12-21 found law that was wrong or incomple
 | HB 295 claim (B1) | § 36-60-64, no deadline | § 36-60-34; the claim is due within the tax year of the events |
 | SB 406 (B1, B5) | Not yet in force; "reportedly" amends § 44-7-50 | § 7 in force for actions filed on or after July 1, 2026; the rest, including § 44-7-50(e), January 1, 2027 |
 | Paste-ready cites (`SKILL.md` item 4, A3 rule 8) | The files did not say when a confirmed cite prints | A cite the attorney confirms in the session prints in full and stays LEAD (attorney-reported) in the audit table (owner decision 0051) |
+| Sending (`SKILL.md`, Boundary; A5) | One line said the skill sends nothing itself; the next rule and case E25 let it send an approved item | It may send the exact item the attorney approves in the session, once (owner decision 0052). It never files, serves or settles |
 | Register | "CONFIRMED-CHECK" on rows where only the case's existence was checked | New `read_level` column, corrected section labels and dates, new rows, and a repair table in `register-guide.md` |
 
-The entry and hard-stop rules are otherwise unchanged. The sections below describe the first version (0.1.0) against v2.8; where they conflict with the table above, the table controls.
+The hard stop is otherwise unchanged. The sections below describe the first version (0.1.0) against v2.8; where they conflict with the table above, the table controls.
 
 # What version 0.1.0 changed from v2.8
 

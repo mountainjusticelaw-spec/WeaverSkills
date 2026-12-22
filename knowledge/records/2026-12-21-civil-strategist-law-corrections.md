@@ -14,7 +14,7 @@ Branch `fix/strategist-law-corrections`, started from `main` at `859cb8a8e84b397
 | F-02 (medium): register gaps never fixed in the text | S28, S32, S45, S50 and S65 are now in the text; the repair table in `register-guide.md` replaces the "outstanding" list | None |
 | F-03 (medium): CONFIRMED-CHECK overstated what was read | New `read_level` column; `SKILL.md` and the guide say most case rows are `exists-only` | Reading those cases (B-097) |
 | F-04 (medium): no rule for printing a confirmed cite | Decision 0051; `SKILL.md` item 4, `operating-rules.md` A3 rule 8; cases T23, E26, E27 | Behavior not tested |
-| F-05 (low): "you send nothing yourself" against "send only on approval" | Not changed | Owner's choice (B-213) |
+| F-05 (low): "you send nothing yourself" against "send only on approval" | Owner chose sending on approval ([decision 0052](../../decisions/0052-strategist-may-send-approved-item.md)); boundary, A5 and E3 aligned; case E28 | Behavior not tested |
 | F-06 (low): unnamed 2024 appellate act | Probable act named as a LEAD (HB 1267 (2024), Act 601) | Read the act |
 | F-07 (low): register dates, section labels, counts | Eight labels and the R06 date corrected; counts that went stale removed from the banners | None |
 | F-08 (low): no version in the package; installed copy points to a missing file | Version line in `SKILL.md`; the evaluation note says an installed copy can leave the cases out | None |
