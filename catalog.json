@@ -2482,9 +2482,9 @@
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
       "version": "0.3.1",
-      "status": "structurally-checked",
+      "status": "installed",
       "installed_in": [
-        "Claude account skills @ 0.3.0 (main 850b113; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0053-strategist-030-supervised-install-claude-account.md). 0.3.1 is not installed: that approval covers 0.3.0 only"
+        "Claude account skills @ 0.3.1 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md)"
       ],
       "risk": "high",
       "engagement": "firm-wide",
@@ -2511,7 +2511,8 @@
         "skills/legal/ga-research-standards/references/crosswalk.md",
         "skills/legal/elite-georgia-civil-litigation-strategist/evals/definition-review.md",
         "knowledge/records/2026-12-21-civil-strategist-law-corrections.md",
-        "sources/research/2026-12-22-verification-tools/README.md"
+        "sources/research/2026-12-22-verification-tools/README.md",
+        "decisions/0054-strategist-031-criminal-025-supervised-install.md"
       ],
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
@@ -2526,7 +2527,8 @@
         "v0.2.4 (2026-12-10) adds a boundary statement to \"Actions and hard stop\" (what it may read, that external actions default to a preview, and what it spends), required by AUTHORIZATION.md section 5 control (a) before installation; no behavior change intended",
         "0.3.1 (2026-12-22): the real-property checklist no longer lists processioning and § 44-4-6 acquiescence as current law (repealed effective July 1, 2014); case T34 added, not run. No other change from 0.3.0"
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-22",
+      "supervised_install": "decisions/0054-strategist-031-criminal-025-supervised-install.md"
     },
     {
       "name": "ga-domestic-relations",
@@ -2965,9 +2967,9 @@
       "category": "legal",
       "path": "skills/legal/georgia-criminal-defense-elite",
       "version": "0.2.5",
-      "status": "structurally-checked",
+      "status": "installed",
       "installed_in": [
-        "Claude account skills @ 0.2.3 (main a1b8200; exported package saved by the owner on 2026-12-21; the account copy verified identical to the export on 2026-12-21; supervised use, decisions/0050-criminal-elite-supervised-install-claude-account.md). 0.2.4 and 0.2.5 are not installed: that approval covers 0.2.3 only"
+        "Claude account skills @ 0.2.5 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md)"
       ],
       "risk": "high",
       "engagement": "firm-wide",
@@ -3000,7 +3002,8 @@
         "skills/legal/georgia-criminal-defense-elite/references/quality-review.md",
         "skills/legal/georgia-criminal-defense-elite/tests/test_consolidation.py",
         "reviews/daily/2026-12-19.md",
-        "sources/research/2026-12-22-verification-tools/README.md"
+        "sources/research/2026-12-22-verification-tools/README.md",
+        "decisions/0054-strategist-031-criminal-025-supervised-install.md"
       ],
       "limitations": [
         "Layer 3 stage workflows are a converted Lexis+ AI Protégé notebook the owner pasted on 2026-12-10, corrected where marked; source-reported, not checked against official text",
@@ -3012,7 +3015,8 @@
         "0.2.4 (2026-12-22): first-degree home invasion restored to the quoted § 17-6-1(a) list; the copy in the owner's account is 0.2.3 and still lacks it",
         "0.2.5 (2026-12-22): § 17-10-3.2 screening restored, § 17-10-1(a)(1)(A) quoted as written, repealed §§ 17-7-210 and -211 marked; read in unofficial text; case E12 added, not run"
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-22",
+      "supervised_install": "decisions/0054-strategist-031-criminal-025-supervised-install.md"
     }
   ]
 }
