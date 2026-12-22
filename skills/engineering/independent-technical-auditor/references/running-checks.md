@@ -28,7 +28,7 @@ Before target imports, test collection, builds, scripts, converters or probes de
 
 State the actual limits and review the tests' side effects. Never execute target code to find out whether containment exists. Isolating a dependency the target talks to (a broker, a database, a fake service) does not contain the target process. The gate covers the target's code and anything derived from it. Trusted tools you chose that only read a copy of the target's data, such as the database engine's own client running a plan or a timing query on a local copy, do not need it.
 
-On a Linux host with the needed privileges, [scripts/contain.sh](../scripts/contain.sh) sets these conditions up, checks each one with its own probe, prints the limits, and only then runs the command. Read its header first. When it refuses, the outcome is Blocked; do not work around it.
+On a Linux host with the needed privileges, [scripts/contain.sh](../scripts/contain.sh) sets these up, probes them from inside, prints the limits, and only then runs the command. It does not search `/usr` or a `--tool` directory for credentials. Read its header first. When it refuses, the outcome is Blocked; do not work around it.
 
 ## Workspace
 

@@ -25,7 +25,8 @@
 #   - It needs Linux, root and util-linux. It writes nothing on the host and deletes nothing there.
 #   - It shares the host's kernel, so it is not a barrier against a kernel exploit. For code you
 #     believe is hostile, use a disposable virtual machine.
-#   - The memory limit is per process, not one total. /usr and each --tool directory stay readable.
+#   - The memory limit is per process, not one total. /usr and each --tool directory stay readable
+#     and are not searched for credentials. Pass only a --tool directory you know holds none.
 #   - Nothing the command writes is kept. The evidence is its output, with stderr merged into stdout.
 #     Treat that output as untrusted text.
 #
@@ -216,6 +217,7 @@ for d in bin sbin lib lib32 lib64 libx32; do
 done
 endpoint=$(find "${exposed[@]}" -xdev \( -type s -o -type p \) -print -quit) || refuse "a readable directory could not be searched for sockets"
 [ -z "$endpoint" ] || refuse "$endpoint is a socket or named pipe that could reach a host program"
+echo "containment exposes: ${exposed[*]} (readable, not searched for credentials)" >&2
 namespaces=(--net --mount --pid --ipc --uts --fork --kill-child)
 # Tried once with a harmless command, so a host that forbids namespaces refuses with 125. Without
 # this, unshare's own status 1 would look like the target's.

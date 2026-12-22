@@ -101,6 +101,14 @@ class IsolationTests(unittest.TestCase):
         self.assertEqual(done.stderr.count("containment pass: "), 8, done.stderr)
         self.assertIn("containment VERIFIED", done.stderr)
         self.assertIn("containment limits: ", done.stderr)
+        # The report names what the probe does not cover, so VERIFIED is not read as credential-free.
+        self.assertRegex(done.stderr, r"containment exposes: /usr\b.*not searched for credentials")
+
+    def test_a_command_that_fails_keeps_its_own_status(self):
+        # Detects a refusal rule that also swallows an ordinary failure of a command that did start.
+        done = self.run_in("echo started; exit 1")
+        self.assertEqual((done.returncode, done.stdout), (1, "started\n"), done.stderr)
+        self.assertNotIn("REFUSED", done.stderr)
 
     def test_host_files_are_hidden(self):
         secret = Path(self.tmp.name) / "host-secret.txt"
@@ -217,6 +225,11 @@ class SizeTests(unittest.TestCase):
         routes = text[text.index("## Choose what to load"):text.index("## Core rules")]
         for name in self.ref:
             self.assertIn(f"(references/{name}.md)", routes)
+
+    def test_the_example_rule_is_in_the_core(self):
+        # A library's README example is audited without skill-audits.md. Detects moving the rule back
+        # to a file that only a skill or prompt audit loads.
+        self.assertIn("An example that teaches an unsafe pattern is a finding", (PKG / "SKILL.md").read_text(encoding="utf-8"))
 
     def test_weaver_it_audit_lane_stays_within_64_kib(self):
         # weaver-it's own test counts only this package's SKILL.md. An audit also loads the files for

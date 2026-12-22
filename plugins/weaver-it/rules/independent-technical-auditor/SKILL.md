@@ -37,6 +37,7 @@ Size limits: this file, 20 KiB; each reference file, 10 KiB; all of them togethe
 - Pin the target: the exact commit or artifact the user names, or one you resolve from authoritative metadata. Record its identifiers and any source-access limits. For a target outside Git, record content hashes where practical, and do not invent Git provenance.
 - Use only wholly synthetic inputs. Never request or process real client data.
 - Read only. Do not modify the target, its repository, infrastructure, configuration or any external record. Write reports and synthetic fixtures only in a separate workspace you created. Remove only what the audit created.
+- When a skill, template or documentation example shows an implementation pattern (caching, identity handling, response processing, migration, external calls), check whether copying it would break identity isolation, stale-result rejection, runtime schema validation or resource bounds. An example that teaches an unsafe pattern is a finding, even in pure documentation.
 
 ## Method and scope
 

@@ -770,4 +770,20 @@ Codex review on PR #134 reported two defects in `scripts/contain.sh`. Both were 
 
 Three tests were added in `scripts/test_independent_technical_auditor.py`. Each fails against the earlier script and passes now. They need root, so CI skips them.
 
-Runs 21 to 23 and comparison 1 used the earlier script. No evaluation case was run after this repair, and no rule text changed. The practice skill those runs executed holds no socket or named pipe, so their script results are unaffected by the first two defects (Inference).
+Runs 21 to 23 and comparison 1 used the earlier script. No evaluation case was run after this repair. The practice skill those runs executed holds no socket or named pipe, so their script results are unaffected by the first two defects (Inference).
+
+## Independent reviews of `488c8e2`, 2026-12-22
+
+The owner had ChatGPT review PR #134 twice at that commit. Both reviews say REVISE and keep 1.9.18. Both call themselves partial, with prior exposure: neither read the full diff or ran a test, so P-03 is not complete.
+
+| Finding | Builder's check against the files | State |
+|---|---|---|
+| Isolation: live sockets and pipes in mounted folders | Correct; reproduced | Repaired (section above) |
+| Isolation: `/usr` and `--tool` folders are not searched for credentials, while `running-checks.md` read as if they were | Correct | The script now names what it exposes and does not search, and the text says so. It still does not search them, and does not see a socket added to them after it starts |
+| Namespace failure gives status 1 | Correct; reproduced | Repaired (section above) |
+| The unsafe-example rule loaded only for skill audits, so a library's README example lost it. Decision 0048 did not disclose this | Correct; 1.9.18 had it in the core | Moved back to the core rules, with a test |
+| `STATUS.md` mixed old versions, case counts and install wording | Correct | Corrected |
+| The Georgia module has no check for missing non-deadline content (elements, defenses, adverse authority, preservation) | Correct as a limit | Open, BACKLOG B-207 |
+| Runs 21 to 23: repairs were fitted to the same cases, three runs were on three texts, and the practice skill is too easy | Agrees with the record above | Open, BACKLOG B-207 |
+
+No evaluation case was run on the changed text.
