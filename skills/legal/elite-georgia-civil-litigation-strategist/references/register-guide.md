@@ -46,7 +46,7 @@ No row is VERIFIED, because no row was checked for later history. Lookups went t
 ## Coverage
 
 - Statutes: most section numbers cited in the reference files have no row. A section without a row is a LEAD that nobody has looked up.
-- Cases: most case rows are `exists-only`. Two cases have two rows, one for each lookup: *Trabue* (C01, C30) and *Dates* (C02, C29); use the later row. No opinion was read in full.
+- Cases: many case rows are `exists-only`. Two cases have two rows, one for each lookup: *Trabue* (C01, C30) and *Dates* (C02, C29); use the later row. No opinion was read in full.
 - Rules and constitutional text: Ct. App. R. 33.2 and 7(e)(2), Sup. Ct. R. 7, Ga. Const. art. VI, § VI, ¶ III(6) and § II, ¶ VI, USCR 6.1 to 6.3, and five court AI orders (R06, R07, R09 and R10 read in full; R11 is a LEAD).
 
 ## What a row does not prove
@@ -86,6 +86,9 @@ A row records a lookup. It does not show that the reference text was fixed, so r
 | R06, R07, R09, R10 | Blue Ridge order known only from a news report; Conasauga order absent; no note of where each certification goes or of the oral-argument duty (repaired in 0.3.5) | `local-practice-and-ai-orders.md` B10 |
 | S92 | Banks County missing from the Mountain Circuit; Northeastern and Bell-Forsyth circuits missing (repaired in 0.3.5) | `local-practice-and-ai-orders.md` B9 |
 | S75 | Business Court windows given without saying which matters they reach (repaired in 0.3.5) | `courts-and-service.md` B2 |
+| C64 to C69 | SB 68 (2025) stated with none of the appellate decisions that have applied it (added in 0.3.6; found by the audit of 2026-12-21) | `current-law-changes.md` B1 |
+| C68, C70 | Med-mal damages cap stated from *Nestlehutt* alone, without the 2026 decisions (added in 0.3.6; same audit) | `substantive-checklists.md` B5 |
+| C08, C63 | No warning that taking possession alone in magistrate court can bar the landlord's rent claim (added in 0.3.6) | `courts-and-service.md` B2 |
 | C49 | Direct appeal stated for zoning decisions | `current-law-changes.md` B1, `appellate-routing.md` B8 |
 
 A source edit does not establish that the skill behaves correctly. No test case has been run.

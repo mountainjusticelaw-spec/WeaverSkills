@@ -1,5 +1,21 @@
 # What this package changed
 
+## 0.3.6 (2026-12-22): decisions applying SB 68, the med-mal cap, and split rent claims
+
+The audit of 2026-12-21 found that the skill stated the 2025 tort-reform act and the medical-malpractice damages cap without the appellate decisions that have since applied them. Each opinion was read in part through a research connector. No attorney has confirmed the wording, no citator was run, and no test case has been run.
+
+| Area | Before | Now |
+|---|---|---|
+| Which cases SB 68 reaches (B1) | "Reaches pending cases unless unconstitutional" | How three decisions applied that line: a trial already held, apportionment in an older case, and an earlier injury (C64 to C66) |
+| Closing argument, § 9-10-184 (B1) | The rule only | Comparisons to an expert's fee or a low hourly wage are improper; per diem argument is not barred by itself; object at once and ask for both remedies (C67) |
+| Fee proof, § 9-15-16 (B1) | "Contingency agreement inadmissible on reasonableness" | What the bar leaves open, and how to prove reasonableness without the agreement (C68, C69) |
+| Three-phase trial, § 51-12-15 (B1) | How to elect it | Injury evidence allowed in phase one; it does not create a right to apportion (C65, C69) |
+| Medical bills, § 51-12-1.1 (B1) | Arising on/after 4/21/2025 | What ordinary discovery still reaches for an earlier injury (C66) |
+| Med-mal cap, § 51-13-1 (B5) | *Nestlehutt*, one line | No cap on any part of a verdict that includes pain and suffering; what stays open (C68, C70) |
+| Magistrate rent claims (B2) | Unsettled cap, protective step | Also: do not split possession from rent (C08, C63) |
+
+Cases T45 to T49 added. No status, approval, sending or filing rule changed from 0.3.5.
+
 ## 0.3.5 (2026-12-22): court AI orders and 2026 acts read from the official files
 
 The signed AI-use orders and the 2026 acts were opened directly, and the amended pages were read as images. No attorney has confirmed the wording, no citator was run, and no test case has been run.
