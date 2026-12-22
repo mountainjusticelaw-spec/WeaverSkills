@@ -2488,7 +2488,7 @@
       "version": "0.3.1",
       "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.2.4 (branch skill/strategist-supervised-install, commit 846c1d58; exported package uploaded by the owner on 2026-12-10; the account's synced copy verified identical to the export on 2026-12-10; supervised use until 2027-03-10 or evaluation, decisions/0043-strategist-supervised-install-claude-account.md). 0.3.0 (approved, decisions/0053-strategist-030-supervised-install-claude-account.md) and 0.3.1 (not approved) are not installed"
+        "Claude account skills @ 0.3.0 (main 850b113; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0053-strategist-030-supervised-install-claude-account.md). 0.3.1 is not installed: that approval covers 0.3.0 only"
       ],
       "risk": "high",
       "engagement": "firm-wide",
