@@ -54,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--role", default="attorney", choices=["attorney", "staff", "system", "evaluator"])
     parser.add_argument("--matter-ids", default="", help="Comma-separated matter IDs this user may access")
     parser.add_argument("--allow-owner-notes", action="store_true")
-    parser.add_argument("--allow-promote", action="store_true", help="Protected capability promote/rollback")
+    parser.add_argument("--allow-promote", action="store_true", help="Explicit fact review or capability promote/rollback")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("init-db", help="Initialize SQLite schema")
@@ -69,6 +69,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--matter-id", required=True)
     p.add_argument("--path", type=Path, required=True)
     p.add_argument("--access-class", default="matter_confidential")
+
+    p = sub.add_parser("approve-fact", help="Record an explicit attorney review of an exact source claim")
+    p.add_argument("--matter-id", required=True)
+    p.add_argument("--prop-id", required=True)
+    p.add_argument("--locator", required=True, help="Exact text locator: line N")
 
     p = sub.add_parser("ingest-authority")
     p.add_argument("--path", type=Path, required=True)
@@ -170,6 +175,15 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         except PermissionError as exc:
             print(json.dumps({"error": "unauthorized_matter", "detail": str(exc)}), file=sys.stderr)
+            return 1
+
+    if args.cmd == "approve-fact":
+        try:
+            review = store.approve_fact(auth, args.matter_id, args.prop_id, locator=args.locator)
+            print(json.dumps(review, indent=2))
+            return 0
+        except (PermissionError, ValueError) as exc:
+            print(json.dumps({"error": "fact_review_rejected", "detail": str(exc)}), file=sys.stderr)
             return 1
 
     if args.cmd == "ingest-authority":

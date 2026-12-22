@@ -59,6 +59,7 @@ def retrieve_matter_bundle(
                 "status": p["status"],
                 "source_id": p["source_id"],
                 "locator": p["locator"],
+                "fact_review": p["fact_review"],
             }
             for p in props
         ],

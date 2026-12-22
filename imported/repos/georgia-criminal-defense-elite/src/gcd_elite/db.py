@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -161,6 +163,35 @@ def utcnow() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
+def _fact_binding(prop: dict, source: dict | None, locator: str) -> dict:
+    """Bind a review to an exact claim and processed UTF-8 source line, not its truth."""
+    match = re.fullmatch(r"line ([1-9][0-9]*)", locator) if isinstance(locator, str) else None
+    if not match or source is None or source["matter_id"] != prop["matter_id"]:
+        raise ValueError("fact review requires a source in this matter and a precise line N locator")
+    text = source.get("text_derivative")
+    if not isinstance(text, str) or source["extraction_status"] != "processed":
+        raise ValueError("fact review requires a completely processed text source")
+    text_hash = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    if text_hash != source["content_hash"]:
+        raise ValueError("stored source text no longer matches its original content hash")
+    lines = text.splitlines()
+    number = int(match[1])
+    if number > len(lines):
+        raise ValueError("fact review locator is outside the source")
+    prefix, separator, statement = lines[number - 1].strip().partition(":")
+    if (not separator or prefix not in {"FACT", "ALLEGED", "DISPUTED", "INFERRED"}
+            or not prop["statement"] or statement.strip() != prop["statement"]):
+        raise ValueError("fact review locator does not contain the exact proposition")
+    return {
+        "prop_id": prop["prop_id"],
+        "matter_id": prop["matter_id"],
+        "statement": prop["statement"],
+        "source_id": prop["source_id"],
+        "source_sha256": text_hash,
+        "locator": locator,
+    }
+
+
 class Store:
     def __init__(self, db_path: Path):
         self.db_path = Path(db_path)
@@ -246,7 +277,75 @@ class Store:
             rows = conn.execute(
                 "SELECT * FROM propositions WHERE matter_id = ?", (matter_id,)
             ).fetchall()
-        return [dict(r) for r in rows]
+            sources = {
+                row["source_id"]: dict(row) for row in conn.execute(
+                    "SELECT * FROM documents WHERE matter_id = ?", (matter_id,)
+                )
+            }
+            reviews = conn.execute(
+                "SELECT actor, detail_json FROM audit_events WHERE matter_id = ? "
+                "AND action = 'approve_fact' ORDER BY rowid", (matter_id,)
+            ).fetchall()
+        approved = {}
+        for event in reviews:
+            try:
+                review = json.loads(event["detail_json"])
+                if (isinstance(review, dict) and isinstance(event["actor"], str)
+                        and event["actor"].strip() and review.get("reviewer") == event["actor"]
+                        and review.get("reviewer_role") == "attorney" and review.get("reviewed_at")):
+                    approved[review.get("prop_id")] = review
+            except (TypeError, ValueError):
+                continue
+        propositions = []
+        for row in rows:
+            prop = dict(row)
+            prop["fact_review"] = None
+            if prop["status"] in {"observed", "admitted", "judicially_found"}:
+                review = approved.get(prop["prop_id"])
+                try:
+                    binding = _fact_binding(prop, sources.get(prop["source_id"]), prop["locator"])
+                    current = review is not None and all(review.get(k) == v for k, v in binding.items())
+                except ValueError:
+                    current = False
+                # Older observed rows and changed records remain visible, but cannot establish facts.
+                prop["status"] = "observed" if current else "alleged"
+                prop["fact_review"] = review if current else None
+            propositions.append(prop)
+        return propositions
+
+    def approve_fact(
+        self, auth: AuthContext, matter_id: str, prop_id: str, *, locator: str
+    ) -> dict[str, Any]:
+        """Record an explicit review in the local AuthContext model; this is not human authentication."""
+        auth.assert_matter_access(matter_id)
+        if not auth.user_id.strip() or auth.role != "attorney" or not auth.allow_promote:
+            raise PermissionError("fact review requires a named attorney and explicit --allow-promote")
+        with self.txn() as conn:
+            row = conn.execute(
+                "SELECT * FROM propositions WHERE matter_id = ? AND prop_id = ?", (matter_id, prop_id)
+            ).fetchone()
+            if row is None:
+                raise ValueError("proposition not found in this matter")
+            prop = dict(row)
+            source_row = conn.execute(
+                "SELECT * FROM documents WHERE matter_id = ? AND source_id = ?",
+                (matter_id, prop["source_id"]),
+            ).fetchone()
+            source = dict(source_row) if source_row else None
+            if source and source["access_classification"] == "owner_only" and not auth.allow_owner_notes:
+                raise PermissionError("fact review requires owner-only source access")
+            review = {
+                **_fact_binding(prop, source, locator),
+                "reviewer": auth.user_id,
+                "reviewer_role": auth.role,
+                "reviewed_at": utcnow(),
+            }
+            conn.execute(
+                "UPDATE propositions SET status = 'observed', locator = ? WHERE matter_id = ? AND prop_id = ?",
+                (locator, matter_id, prop_id),
+            )
+            self.audit(auth.user_id, "approve_fact", matter_id, review, conn)
+        return review
 
     def get_artifacts(self, auth: AuthContext, matter_id: str) -> list[dict[str, Any]]:
         auth.assert_matter_access(matter_id)

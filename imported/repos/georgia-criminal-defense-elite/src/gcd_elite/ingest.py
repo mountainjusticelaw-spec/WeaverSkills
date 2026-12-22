@@ -117,17 +117,18 @@ def ingest_document(
                 text,
             ),
         )
-        # Extract simple proposition lines marked FACT: or ALLEGED:
-        for line in text.splitlines():
+        # Source labels describe claims; only explicit attorney review can establish a fact.
+        for line_number, line in enumerate(text.splitlines(), start=1):
             line = line.strip()
+            locator = f"line {line_number}"
             if line.startswith("FACT:"):
-                _insert_prop(conn, matter_id, line[5:].strip(), "observed", source_id)
+                _insert_prop(conn, matter_id, line[5:].strip(), "alleged", source_id, locator)
             elif line.startswith("ALLEGED:"):
-                _insert_prop(conn, matter_id, line[8:].strip(), "alleged", source_id)
+                _insert_prop(conn, matter_id, line[8:].strip(), "alleged", source_id, locator)
             elif line.startswith("DISPUTED:"):
-                _insert_prop(conn, matter_id, line[9:].strip(), "disputed", source_id)
+                _insert_prop(conn, matter_id, line[9:].strip(), "disputed", source_id, locator)
             elif line.startswith("INFERRED:"):
-                _insert_prop(conn, matter_id, line[9:].strip(), "inferred", source_id)
+                _insert_prop(conn, matter_id, line[9:].strip(), "inferred", source_id, locator)
 
         event = {
             "event_id": str(uuid.uuid4()),
@@ -153,11 +154,13 @@ def ingest_document(
     return event
 
 
-def _insert_prop(conn, matter_id: str, statement: str, status: str, source_id: str) -> None:
+def _insert_prop(
+    conn, matter_id: str, statement: str, status: str, source_id: str, locator: str
+) -> None:
     conn.execute(
         "INSERT INTO propositions(prop_id, matter_id, statement, status, source_id, locator, created_at) "
         "VALUES (?,?,?,?,?,?,?)",
-        (str(uuid.uuid4()), matter_id, statement, status, source_id, "line", utcnow()),
+        (str(uuid.uuid4()), matter_id, statement, status, source_id, locator, utcnow()),
     )
 
 
