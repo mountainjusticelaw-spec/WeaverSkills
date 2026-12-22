@@ -1,5 +1,22 @@
 # What this package changed
 
+## 0.3.5 (2026-12-22): court AI orders and 2026 acts read from the official files
+
+The signed AI-use orders and the 2026 acts were opened directly, and the amended pages were read as images. No attorney has confirmed the wording, no citator was run, and no test case has been run.
+
+| Area | Before | Now |
+|---|---|---|
+| Court AI orders (B10, B4, A5, A7, `SKILL.md`) | Blue Ridge from a news report; no Conasauga order; nothing on where a certification goes | Four orders read in full, with dates, reach and exact wording. Blue Ridge and Conasauga: inside the filing, above the signature block, under penalty of perjury, record cites included. Conasauga: also aloud at oral argument (R06, R07, R09, R10) |
+| Circuit map (B9) | Mountain without Banks; no Northeastern or Bell-Forsyth | Corrected (S92) |
+| Transfer-on-death deeds, HB 413 (B1) | Not mentioned | Recording passes title; the nine-month limit is struck, with a protective date for deaths it may still govern (S89) |
+| ADA website suits, HB 1470 (B1) | One sentence | Which outcomes qualify, and the notice that opens treble damages (S88) |
+| Depositions, judicial sales, special masters, association liens (B1) | One line each | What each act requires (S79, S90, S91) |
+| Business Court windows (B2) | No word on older cases | Applies to matters initiated on/after July 1, 2026; the earlier windows are given (S75) |
+| HB 295 (B1) | Effective date a LEAD | July 1, 2026 in the official summary; the "-64" explained (S78) |
+| Amending acts (A3 rule 5, `SKILL.md` item 8) | Read the consolidated section | Also: extracted text shows struck words as if current. State no deadline from it |
+
+Cases T41 to T44 and E33 added. No status, approval, sending or filing rule changed from 0.3.4.
+
 ## 0.3.4 (2026-12-22): new trial after default, guarantor's notice, exemptions
 
 A second outside audit of 0.3.1 found one wrong rule. An audit of 0.3.2 found two more and three smaller points. No test case has been run.
