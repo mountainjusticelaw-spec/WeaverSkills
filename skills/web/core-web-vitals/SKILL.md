@@ -80,7 +80,13 @@ useEffect(() => {
 }, []);
 
 // ✅ Server-side or static rendering
-// Use SSR, SSG, or streaming to send HTML with content
+// Use SSR, SSG, or streaming to send HTML with content.
+// Next.js App Router: fetch in an async Server Component (app/page.tsx)
+export default async function Page() {
+  const heroText = await fetchHeroText();
+  return <h1>{heroText}</h1>;
+}
+// Next.js Pages Router: getServerSideProps (not available in the App Router)
 export async function getServerSideProps() {
   const heroText = await fetchHeroText();
   return { props: { heroText } };

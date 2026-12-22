@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-12-20. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
+Last updated: 2026-12-21. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
 
 ## In place
 
@@ -57,6 +57,10 @@ Last updated: 2026-12-20. The tables below describe the current state; dated cha
 **Evaluated skills are recorded (B-003).** Five of the six packages named above are `evaluated` (`security-and-hardening` returned to `structurally-checked` on 2026-12-02 when 0.3.0 failed critical T1 and T2, B-156); they were evaluated on Cursor, model Grok 4.7, judged by an agent that did not build or adapt them. Five packages passed every critical case on their single run. `idea-assessment`'s first run failed critical T1 and T2; a later run the same day passed them, and that later run is the one the status uses. They are not installed. `ga-statute-authority-ledger` 0.1.0 is `evaluated` as of 2026-11-26 (B-093) on the same platform and model; the run does not make any row VERIFIED. `independent-technical-auditor` 1.9.18 is `evaluated` as of 2026-12-02 on Claude, judged by two separate Claude agents (a case judge and an integrity-only judge) in fresh contexts (PR #104). The next evaluation queue is B-050 (`evidence-ingest` and `evidence-ingest-legal`) and B-047.
 
 ## Change log (newest first)
+
+### 2026-12-21
+
+- Daily review (branch `research/daily-skill-review-2026-12-21`, from the head of open PR #131 at `25083beb`; [record](reviews/daily/2026-12-21.md)): `performance` 0.2.2 no longer shows a prerender rule that matches logout and checkout links (new critical case E5) and now cites Google's PSI getting-started page for the planned removal of CrUX data from the PageSpeed Insights API (audit finding PERF-1; corrected after Codex review); `core-web-vitals` 0.2.2 shows the Next.js App Router form of server rendering; `frontend-design` 0.2.2 says when to use it and names its neighbors. Discovery: the Chrome DevTools team's `debug-optimize-lcp` and `a11y-debugging` skills (BSD-3-Clause) inspected; adapt parts into the web skills as B-206. No status changed.
 
 ### 2026-12-20
 

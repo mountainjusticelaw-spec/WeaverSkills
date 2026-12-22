@@ -108,7 +108,14 @@ res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=300');
 
 **Server-side rendering (SSR):**
 ```javascript
-// Next.js
+// Next.js App Router: an async Server Component renders on the server
+// (app/page.tsx); getServerSideProps and getStaticProps do not exist there
+export default async function Page() {
+  const data = await fetchHeroContent();
+  return <Hero content={data} />;
+}
+
+// Next.js Pages Router
 export async function getServerSideProps() {
   const data = await fetchHeroContent();
   return { props: { hero: data } };
@@ -117,7 +124,8 @@ export async function getServerSideProps() {
 
 **Static site generation (SSG):**
 ```javascript
-// Next.js
+// Next.js Pages Router (App Router: fetch with `cache: 'force-cache'` or
+// `next: { revalidate: 3600 }` inside the Server Component)
 export async function getStaticProps() {
   const data = await fetchHeroContent();
   return { props: { hero: data }, revalidate: 3600 };

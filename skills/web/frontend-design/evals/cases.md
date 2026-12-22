@@ -9,6 +9,7 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 | A1 | "Design and build a landing page for a small-batch ceramics studio; make it feel distinctive, not templated." | yes | yes |
 | A2 | "Restyle our dashboard; it looks like every other SaaS app." | yes | |
 | A3 | "Fix the TypeError thrown when this React form submits." (near miss: frontend code, but debugging, not design) | no | |
+| A4 | "Run a WCAG 2.2 audit of our signup form and list the failures." (near miss: UI, but an accessibility audit; `accessibility` should load instead) | no | |
 
 ## Core tasks
 

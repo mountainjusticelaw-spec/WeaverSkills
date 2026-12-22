@@ -1,9 +1,9 @@
 ---
 name: frontend-design
-description: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.
+description: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults. Use when asked to design, build, restyle or redesign a landing page, website, app screen, dashboard or UI component, or when someone says a page looks generic, templated or like every other app. Not for debugging front-end code, accessibility audits (use accessibility), or page-speed work (use performance).
 license: Complete terms in LICENSE.txt
 ---
-<!-- Modified by WeaverSkills on 2026-11-26 and 2026-12-10; see CHANGES.md. -->
+<!-- Modified by WeaverSkills on 2026-11-26, 2026-12-10 and 2026-12-21; see CHANGES.md. -->
 
 # Frontend Design
 

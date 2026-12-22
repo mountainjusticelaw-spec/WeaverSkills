@@ -496,7 +496,7 @@
       "name": "core-web-vitals",
       "category": "web",
       "path": "skills/web/core-web-vitals",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -530,15 +530,15 @@
       ],
       "limitations": [
         "Must be installed together with performance (relative links in both directions)",
-        "Browser-version and framework-API claims are time-sensitive (checked 2026-11-25: Speculation Rules support, Next.js 16 image props, Safari 26.2 LCP/INP)"
+        "Browser-version and framework-API claims are time-sensitive (checked 2026-11-25: Speculation Rules support, Safari 26.2 LCP/INP; Next.js image props re-checked 2026-12-21 against current docs; the Speculation Rules eagerness table was not re-checked on 2026-12-21 because the Chrome page could not be fetched)"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-21"
     },
     {
       "name": "performance",
       "category": "web",
       "path": "skills/web/performance",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -576,13 +576,13 @@
         "Budget numbers are starting guardrails, not firm pass/fail policy",
         "Time-sensitive platform claims (browser support, Baseline status, CrUX and PageSpeed Insights API plans); verify before relying on them"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-21"
     },
     {
       "name": "frontend-design",
       "category": "web",
       "path": "skills/web/frontend-design",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -611,9 +611,9 @@
       ],
       "limitations": [
         "Visual quality floor is not an accessibility review; pair with accessibility when needed",
-        "Description says what the skill does but not when to use it; activation not measured"
+        "Activation not measured (cases A1 to A4); the description names when to use it and its neighbors since 0.2.2"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-21"
     },
     {
       "name": "mcp-builder",
