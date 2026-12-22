@@ -1458,7 +1458,7 @@
       "name": "ga-draft-declaration",
       "category": "legal",
       "path": "skills/legal/ga-draft-declaration",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1494,13 +1494,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Georgia's general unsworn-declaration statute, O.C.G.A. § 9-1-1 (Uniform Unsworn Declarations Act), covers only a declarant physically outside the United States; the skill defaults a declarant in the U.S. to a notarized affidavit for Georgia state court unless a specific statute or rule is cited (2026-12-05 review)"
       ],
-      "updated": "2026-12-05"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-draft-motion",
       "category": "legal",
       "path": "skills/legal/ga-draft-motion",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1539,13 +1539,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "USCR 6 text checked against the official PDF dated 2025-03-06; any later edition was not read (2026-12-05 review)"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-draft-note",
       "category": "legal",
       "path": "skills/legal/ga-draft-note",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1584,13 +1584,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Rule Nisi and Notice of Hearing are court or local practice, not USCR requirements; follow the assigned judge's procedure (2026-12-05 review)"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-draft-order",
       "category": "legal",
       "path": "skills/legal/ga-draft-order",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1629,13 +1629,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Statutes checked against Justia/FindLaw editions dated 2021–2025 and 50 U.S.C. § 3931 (2023 U.S. Code); later amendments not checked (2026-12-06 review)"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-fact-check",
       "category": "legal",
       "path": "skills/legal/ga-fact-check",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1672,7 +1672,7 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Appellate citation rules checked against Supreme Court Rule 22 (firm snapshot) and Court of Appeals rules effective 2025-10-09; existence-checked case list does not verify holdings (2026-12-06 review)"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-family-court",
@@ -1763,7 +1763,7 @@
       "name": "ga-file-packet",
       "category": "legal",
       "path": "skills/legal/ga-file-packet",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1802,13 +1802,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "§§ 9-11-3, 9-11-4, 9-11-4.1 and 15-6-11 checked against Justia 2025 and the firm CPA snapshot (2026-12-07 review); county e-filing platforms rest on the 2026-11-17 check; domestic standing orders and portal-generated forms not checked"
       ],
-      "updated": "2026-12-11"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-first-30-days",
       "category": "legal",
       "path": "skills/legal/ga-first-30-days",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1845,7 +1845,7 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Answer timing checked against the 2025 Code text of § 9-11-12 (SB 68, effective 2025-04-21; (a)(2) and (j) read on Justia), the firm § 9-11-4, -15, -55 snapshots and § 15-10-43 (2026-12-07 review); SB 68's § 9(b) application to pending cases is Source-reported from the strategist's reference, not re-read"
       ],
-      "updated": "2026-12-11"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-fulton",
@@ -2106,7 +2106,7 @@
       "name": "ga-pro-se",
       "category": "legal",
       "path": "skills/legal/ga-pro-se",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2141,13 +2141,13 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
       ],
-      "updated": "2026-12-11"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-quality-check",
       "category": "legal",
       "path": "skills/legal/ga-quality-check",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2186,13 +2186,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "format-check.py does not check line numbering or the case number despite the skill's description"
       ],
-      "updated": "2026-12-11"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-schedule-hearing",
       "category": "legal",
       "path": "skills/legal/ga-schedule-hearing",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2227,7 +2227,7 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
       ],
-      "updated": "2026-12-11"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-state-court",
@@ -2274,7 +2274,7 @@
       "name": "ga-statewide-format",
       "category": "legal",
       "path": "skills/legal/ga-statewide-format",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2313,13 +2313,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Applies line-numbered pleading paper and a double margin rule by default (upstream style, not a Georgia requirement); owner decision pending"
       ],
-      "updated": "2026-12-12"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-submit-order",
       "category": "legal",
       "path": "skills/legal/ga-submit-order",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2354,7 +2354,7 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
       ],
-      "updated": "2026-12-12"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-criminal-deadline-sentinel",
@@ -2439,7 +2439,7 @@
       "name": "ga-civil-litigation",
       "category": "legal",
       "path": "skills/legal/ga-civil-litigation",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2469,7 +2469,7 @@
         "Stage checklist (references/stage-checklist.md) is source-reported from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed workbook of the same date; it adds register, stage and transition controls and sets no periods; a four-path date-source order (sourced date, rule calculation, earliest of conflicting dates, or UNKNOWN with escalation) replaces any invented protective date",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-12-15"
+      "updated": "2026-12-21"
     },
     {
       "name": "elite-georgia-civil-litigation-strategist",
@@ -2524,7 +2524,7 @@
       "name": "ga-domestic-relations",
       "category": "legal",
       "path": "skills/legal/ga-domestic-relations",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2554,13 +2554,13 @@
         "Stage checklist (references/stage-checklist.md) is source-reported from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed workbook of the same date; it adds register, stage and transition controls and sets no periods; a four-path date-source order (sourced date, rule calculation, earliest of conflicting dates, or UNKNOWN with escalation) replaces any invented protective date",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-12-14"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-real-property",
       "category": "legal",
       "path": "skills/legal/ga-real-property",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2591,13 +2591,13 @@
         "Federal overlays (bankruptcy stay, CARES Act, servicemember protections) are flagged, not computed",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-12-15"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-estates-trusts",
       "category": "legal",
       "path": "skills/legal/ga-estates-trusts",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2626,13 +2626,13 @@
         "HB 327 (2025) effective date July 1, 2025 is source-reported (Senate Research Office summary); its application to trust reports sent before that date is not settled, so both readings are shown; federal tax deadlines are flags only",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-12-14"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-personal-injury",
       "category": "legal",
       "path": "skills/legal/ga-personal-injury",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2662,13 +2662,13 @@
         "Medicare, Medicaid and ERISA reimbursement and minor-settlement approval rules are flagged, not computed",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-12-15"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-proposed-order-candor-gate",
       "category": "legal",
       "path": "skills/legal/ga-proposed-order-candor-gate",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2709,7 +2709,7 @@
         "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md (54 cases), but no evaluation run is recorded",
         "v0.3.0 (2026-12-10) adds a Boundary section required by AUTHORIZATION.md section 5 control (a) and critical boundary case E22 (what it sends and to whom; unrun), beside the existing E20 (embedded instructions); no script, test or fixture changed. The scripts overwrite an existing output file at the path given, so earlier audit logs survive only if each run names new paths (B-185)"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-research-standards",
@@ -2953,7 +2953,7 @@
       "name": "georgia-criminal-defense-elite",
       "category": "legal",
       "path": "skills/legal/georgia-criminal-defense-elite",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",

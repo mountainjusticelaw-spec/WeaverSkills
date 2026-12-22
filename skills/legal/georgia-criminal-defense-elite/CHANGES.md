@@ -1,5 +1,15 @@
 # Changes — georgia-criminal-defense-elite
 
+## 0.2.3 (2026-12-22) — court orders on AI use (B-208)
+
+The skill drafts motions and proposed orders and reviews filings, and said nothing about court orders on AI use, one of which reaches criminal filings in Pickens, Gilmer and Fannin Counties.
+
+| File | Change |
+|---|---|
+| `references/court-ai-orders.md` | New: the same notice the other drafting and filing skills carry (decision 0049) |
+| `SKILL.md` | Workflow step 4 points to it before anything is filed |
+| `evals/cases.md` | E11 (critical) |
+
 ## 0.2.2 (2026-12-22) — HB 535 dates quarantined
 
 The package stated HB 535's effective dates and applicability as settled: the § 42-8-38(c) revocation credit as "eff. 7/1/2026" and, in one module, "Effective date — RESOLVED"; the trafficking amendments as effective for offenses on or after May 5, 2026; and "sentences imposed on/after July 1, 2026" as the applicability rule. Each rests on the bill as passed and the 2026 legislative summary; the enacted Act (Ga. L. 2026, p. 31) and any transitional provisions have not been examined. The Co-Counsel source records these propositions as "Quarantined by attorney directive 2026-10-30" ([quarantine list](https://github.com/mountainjusticelaw-spec/georgia-criminal-defense-elite/blob/ac89680b0c438a6939fd31e22c768c8e5ba03fb1/skill/georgia-criminal-defense/data/quarantine.json), merged in that repository's PR #22); this package's quarantine list did not carry them. The attack matrix also described the credit as "day-for-day credit from the date the violation was committed"; the quoted § 42-8-38(c) text credits only days served in confinement.
