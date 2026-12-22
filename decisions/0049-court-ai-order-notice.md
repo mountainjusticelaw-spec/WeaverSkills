@@ -31,7 +31,7 @@ Georgia courts have begun to order anyone who uses AI on a filing to disclose or
 - A venue skill used without `ga-statewide-format` or a drafting skill does not show the notice.
 - Discovery requests and responses are not covered by the notice. Whether a court's order reaches papers that are served and not filed is an open question for the attorney.
 - Copies already installed in the owner's Claude account do not change. Updating them is Tier 2.
-- Decision 0048 is on another open branch (pull request #134), and both branches edit `catalog.json`, `BACKLOG.md` and `STATUS.md`. The second to merge reconciles them.
+- Decision 0048 is on another open branch (pull request #134), and both branches edit `catalog.json`, `BACKLOG.md` and `STATUS.md`. A trial merge on 2026-12-21 conflicted only in `STATUS.md`. The second to merge reconciles it.
 
 ## Evidence
 
