@@ -6,7 +6,7 @@ On 2026-12-22 at 03:32 Eastern the owner supplied a prompt, "Audit-to-Optimized-
 
 - **Base.** The prompt names 0.3.1. `main` moved while this was in progress: 0.3.2 (PR #149), 0.3.3 (PR #150) and 0.3.4 (PR #151) merged on the same morning from other sessions. A pull request has to start from `main`, so this branch starts at `b5345c53033081e292a08cfbaeaf9664325ed3f6` (0.3.4, with its install approval in PR #154) and keeps its text. An earlier draft numbered 0.3.3 was dropped, and points 0.3.4 already covered (garnishment exemptions, the second § 36-60-34, HB 1024) were not repeated. Cumulative comparison with the audited version: `git diff 48ca2ff5 -- skills/legal/elite-georgia-civil-litigation-strategist`.
 - **Not supplied.** The prior audit report and its evidence archive were named in the prompt but not attached. They were not found in the repository, Dropbox or either connected Google Drive account.
-- **Roles.** One AI session researched, wrote and checked this change. It is not independently reviewed (PROTOCOLS.md P-03).
+- **Roles.** One AI session researched, wrote and checked this change. It is not independently reviewed (PROTOCOLS.md P-03). An automated Codex review of PR #155 raised two points, both accepted (finding 10); it is not the P-03 review.
 
 ## Prior audit items
 
@@ -39,6 +39,7 @@ Verified means read at the named source on 2026-12-22. It does not mean an attor
 | 7 | HB 1470 stated without the outcomes that qualify or the use of the notice | Verified: act as passed (S88) | B1 | T43 |
 | 8 | HB 1208, HB 1344 and SB 406 stated in one line each; HB 295 effective date a LEAD | Verified: act page images and the official summary (S78, S79, S90, S91) | B1, B4 | None |
 | 9 | Extracted text of an amending act shows struck words as current | Verified: HB 413 lines 80 to 84 and SB 68 line 100. A first draft of the HB 413 entry, taken from extracted text, stated the repealed nine-month limit as current; the page image showed it struck, and the entry was corrected before commit | A3 rule 5, `SKILL.md` item 8 | E33 |
+| 10 | First commit of this branch (`75efd7db`) left out the exception for affidavits recorded before July 1, 2026 (§ 44-17-2(f)), and said that only fines and fees are excluded from the SB 406 lien minimum | Verified: raised by the automated Codex review of PR #155; both confirmed on the act page images (HB 413 lines 85 to 91; SB 406 lines 424 to 426) | B1, S79, S89 | None |
 
 Section check: 255 sections are cited in `SKILL.md` and the topic files of 0.3.4, counting ranges. 23 are in the official 2026 table, and each is addressed. Of the table's 1,308 lines, 32 did not parse; those were read by eye and are vetoed bills, wrapped lines or tax sections this skill does not cite.
 
