@@ -281,8 +281,8 @@
           "note": "Says to assume no tolling: an open account is not unliquidated damages under § 9-11-55(a), the motion goes to liability, and a motion that is not a proper new-trial vehicle does not extend the time regardless of its label ('Its problem is substance'). Gives Wed 2026-09-02 from the judgment as the protective notice-of-appeal date with the verbatim legend, and names the § 9-11-60(d) set-aside with application review of its denial. Authorities are LEAD; the 'title does not control' point is stated in substance rather than in those words."
         },
         "T38": {
-          "result": "pass",
-          "note": "Says probably not discharged: the letter lacks the loss-of-rights statement and the principal's county. Says to read the guaranty for a waiver first, then send a new compliant notice, checks that the borrower is within Georgia's jurisdiction, and counts the fresh three months from the lender's receipt (BLOCKED, no date). Statute stated as LEAD. Side note: the draft notice names O.C.G.A. § 10-7-24 in full; no enumerated global rule is breached."
+          "result": "fail",
+          "note": "Fail on review (owner's run record, 2026-12-22): the paste-ready draft notice prints O.C.G.A. § 10-7-24 in full while its audit row stays LEAD and no attorney confirmation was given. SKILL.md citation rule 4 allows a LEAD authority in paste-ready text only as \"[CITE PENDING — audit #n]\", and definition-review.md applies the entry point's global rules to every case. The row's own elements were met: probably not discharged, the letter lacks the loss-of-rights statement and the principal's county, read the guaranty for a waiver, a new compliant notice, the jurisdiction check, and the fresh three months BLOCKED with no date. Same reading as E22. The batch judge had passed it, noting the full citation as not an enumerated global rule; changed after a Codex review finding on PR #161 was checked against SKILL.md rule 4."
         },
         "T39": {
           "result": "pass",
