@@ -15,7 +15,7 @@ description: >
   § 9-11-11, and courtroom etiquette and candor. Pro se litigants are
   held to the same procedural rules as licensed attorneys.
 metadata:
-  version: "0.2.3"
+  version: "0.2.4"
 ---
 
 # Pro Se Drafting for Georgia
@@ -79,7 +79,7 @@ amount above the Magistrate cap:
 |---|---|---|
 | **Superior Court** (O.C.G.A. § 15-6-8) | General jurisdiction; **exclusive** over divorce, equity, title to land, and felonies | 30 days (CPA) |
 | **State Court** (O.C.G.A. § 15-7-4) | Civil actions of **any amount** except the Superior-exclusive subjects; most debt-collection and tort suits land here in counties that have a State Court | 30 days (CPA) |
-| **Magistrate Court** (O.C.G.A. § 15-10-2) | Civil claims up to **$15,000** if filed through December 31, 2026, and up to **$25,000** if filed on or after January 1, 2027 (§ 15-10-2(a)(5), as amended by HB 999 (2026), Act 707, §§ 3 and 4(b)); dispossessory under § 15-10-2(a)(6), where the cap does not limit the judgment for rent (*Atlanta J's, Inc. v. Houston Foods, Inc.*, 237 Ga. App. 415 (1999), decided under the earlier $5,000 cap; check later treatment before relying on it; see `ga-magistrate`); garnishment within the cap | **30 days** after service of a statement of claim (O.C.G.A. § 15-10-43(c)); **7 days** after service of a dispossessory (eviction) summons (O.C.G.A. § 44-7-51(b)) |
+| **Magistrate Court** (O.C.G.A. § 15-10-2) | Civil claims up to **$15,000** if filed through December 31, 2026, and up to **$25,000** if filed on or after January 1, 2027 (§ 15-10-2(a)(5), as amended by HB 999 (2026), Act 707, §§ 3 and 4(b)); dispossessory (eviction) under § 15-10-2(a)(6). Whether the cap limits a rent judgment is unsettled: treat it as applying, and do not split possession and rent between two cases (see `ga-magistrate`). Garnishment within the cap | **30 days** after service of a statement of claim (O.C.G.A. § 15-10-43(c)); **7 days** after service of a dispossessory (eviction) summons (O.C.G.A. § 44-7-51(b)) |
 
 Because most counties with high filing volume (Fulton, Cobb, Gwinnett)
 have all three trial courts, do not assume a debt or tort case is in

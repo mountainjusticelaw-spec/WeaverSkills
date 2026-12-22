@@ -16,7 +16,7 @@ description: >
   Standing Case Management Orders. Layers on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Fulton County Trial Courts (Atlanta Judicial Circuit)
@@ -57,7 +57,9 @@ Act 707, §§ 3 and 4(b)).
 - **Magistrate Court of Fulton County** — civil cap of **$15,000** for cases
   filed through December 31, 2026 and **$25,000** for cases filed on or
   after January 1, 2027 (O.C.G.A. § 15-10-2(a)(5), as amended by HB 999), plus dispossessory and distress
-  proceedings under (a)(6), which states no dollar cap. The court's
+  proceedings under (a)(6). Paragraph (6) states no dollar cap, but
+  whether the (a)(5) cap limits a rent judgment is unsettled: plan as
+  if it does (see `ga-magistrate`). The court's
   landlord and tenant pamphlets say it **requires e-filing** through
   Odyssey eFileGA and that the clerk's office (Suite TG-100) has public
   access terminals for e-filing free of charge. Whether it still takes
