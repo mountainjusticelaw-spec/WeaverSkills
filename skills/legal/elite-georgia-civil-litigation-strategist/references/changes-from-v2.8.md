@@ -1,5 +1,9 @@
 # What this package changed
 
+## 0.3.1 (2026-12-22): repealed boundary statutes
+
+The firm's Georgia Code check of 2026-12-22 found that the real-property checklist (B5) listed processioning (§ 44-4-1 et seq.) and boundary by acquiescence (§ 44-4-6) as current law. HB 790 repealed the article effective July 1, 2014 (register S80). The entry now names both as former law, leaves the effect on lines completed before the repeal open, and separates the oral-agreement route (C59). Case T34 added, not run. No other law or rule changed from 0.3.0.
+
 ## 0.3.0 (2026-12-21): audit repairs and the attorney-confirmed cite rule
 
 An independent audit of 0.2.4 on 2026-12-21 found law that was wrong or incomplete, a register that overstated what had been read, and no rule for what happens to a "[CITE PENDING]" placeholder after the attorney confirms the cite. Text was read through a research connector that day, not at an official source. Every repaired entry is tagged [RC] and is still a LEAD in a session.

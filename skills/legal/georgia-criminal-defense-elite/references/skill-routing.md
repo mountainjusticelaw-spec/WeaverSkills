@@ -11,7 +11,7 @@ Use this package for all overlapping work. The former Co-Counsel (`georgia-crimi
 | General case strategy | broad criminal-defense language | — | — | — | — | explicit Georgia criminal posture + a named case type |
 | Draft a suppression motion | — | — | "motion", "suppress", "brief" | — | — | Draft mode + a suppression ground |
 | DUI fact pattern | — | — | — | any DUI fact | — | DUI **and** a second dimension (ALS, refusal, prior acts, blood, trial) |
-| Sentence exposure | — | — | — | — | "exposure", "how much time" | exposure **plus** recidivist / sentencing-statute / First Offender screening (Part A's "§ 17-10-3.2" could not be found in the Code; row AR-SENT-05) |
+| Sentence exposure | — | — | — | — | "exposure", "how much time" | exposure **plus** recidivist / sentencing-statute / First Offender screening, and the § 17-10-3.2 repeat-misdemeanor felony for Title 16 Chapter 5 or 6 misdemeanors (row AR-SENT-05) |
 | Trial-day objection | — | trial mechanics | — | — | — | Objection or Preserve mode |
 | Post-conviction | — | — | — | — | — | MNT, appeal, or record-relief mode |
 

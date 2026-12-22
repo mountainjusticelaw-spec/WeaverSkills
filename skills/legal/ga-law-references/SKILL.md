@@ -17,7 +17,7 @@ description: >
   cites into this corpus for rule numbers, statute sections, and case
   authorities.
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Georgia Law References
@@ -188,7 +188,11 @@ open source for the operative text.
   tools), "in lieu of" § 44-13-1 "for purposes of bankruptcy"; Georgia
   has **opted out** of the federal bankruptcy exemptions
   (§ 44-13-100(b)). Do not use this list against a levy or
-  garnishment outside bankruptcy.
+  garnishment outside bankruptcy. **The bundled text is out of date:**
+  HB 1024 (2026), Act 480, raised the (a)(1) residence amounts to
+  $50,000 and $100,000 from July 1, 2026 (the March 2024 snapshot shows
+  $21,500 and $43,000). Subsection (c) extends the article to intestate
+  insolvent estates with a living widow or child.
 
 ### Family law (Title 19)
 

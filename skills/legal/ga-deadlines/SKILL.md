@@ -17,7 +17,7 @@ description: >
   weekends and holidays, and maps named civil rules and statutes of
   limitation to days plus authority via the bundled calendar script.
 metadata:
-  version: "0.3.1"
+  version: "0.3.4"
 ---
 
 # Georgia Case Deadlines
@@ -98,19 +98,18 @@ settled here; verify before relying on the extra days.
 
 O.C.G.A. § 1-4-1(a) recognizes the federal public holidays as
 designated on **January 1, 2022**, plus the days the Governor
-proclaims. Each year the Governor publishes the schedule of days state
-offices close (up to 13, per the firm's record of the statute text; 13
-in 2026), at georgia.gov.
+proclaims. The Governor's days must include at least one of January 19,
+April 26 or June 3, **or a suitable date in lieu of them** (§ 1-4-1(a)(2)).
+State offices close "a minimum of 13 days" and "not more than 13 days"
+a year (§ 1-4-1(b)). The Governor publishes each year's schedule at
+georgia.gov.
 
-> **WeaverSkills note (0.3.0, 2026-12-04).** Upstream said the statute
-> fixes "exactly thirteen" days and requires one of January 19, April 26
-> or June 3 among the proclaimed days. The firm's reading of § 1-4-1 in
-> the General Assembly's 2025 supplement (recorded in
-> `skills/operations/docket-calendar/references/authority.md`) records no
-> such anchor dates, and the 2026 schedule put the spring "State
-> Holiday" on Good Friday, April 3 (georgia.gov "Georgia State Holidays
-> 2026", read 2026-12-04). Do not assume the spring holiday falls in late
-> April.
+> **WeaverSkills note (corrected in 0.3.4, 2026-12-22).** Because the
+> Governor may use a substitute date, the spring "State Holiday" has no
+> fixed date: in 2026 it was Good Friday, April 3 (georgia.gov "Georgia
+> State Holidays 2026", read 2026-12-04). Do not assume it falls in late
+> April. Versions 0.3.0 to 0.3.3 wrongly said the statute has no such
+> anchor dates and allows "up to 13" days; no computed deadline changed.
 
 ### Predictable-rule holidays (auto-computed by the script)
 

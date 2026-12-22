@@ -13,11 +13,11 @@ description: >
   motions (new trial § 5-5-40, JNOV § 9-11-50(b), appeal § 5-6-38),
   the post-2016 garnishment regime (O.C.G.A. §§ 18-4-1 to 18-4-90)
   and the defendant's claim (§ 18-4-15), exemptions from levy
-  (§ 44-13-1; the § 44-13-100 list applies only in bankruptcy),
+  (§ 44-13-1; the § 44-13-100 list is for bankruptcy),
   federal-benefit protection in bank accounts, and judgment dormancy
   and revival under §§ 9-12-60 and 9-12-61.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Georgia Post-Judgment Procedure
@@ -268,11 +268,17 @@ lieu of the exemption provided in Code Section 44-13-1 ... for
 purposes of bankruptcy," and § 44-13-100(b) opts Georgia out of the
 federal exemptions in 11 U.S.C. § 522(d). Do **not** assert the
 § 44-13-100 list against a levy or garnishment outside a bankruptcy
-case. The bankruptcy list (amounts in the snapshot; verify current
-figures):
+case. One narrow extension: § 44-13-100(c) applies the article's
+exemptions and protections to an **intestate insolvent estate** where
+the intestate left a living widow or child. The bankruptcy list (verify
+current figures):
 
-- **Residence** — $21,500 ($43,000 where title is in one spouse who
-  is a debtor) — (a)(1).
+- **Residence** — **$50,000** from July 1, 2026 ($100,000 where title is
+  in one of two spouses who is a debtor and it is the primary residence
+  of both) — (a)(1), as amended by HB 1024 (2026), Act 480. Before that
+  date: $21,500 and $43,000. The amount in force on the petition date
+  controls (11 U.S.C. § 522(b)(3)(A); confirm). HB 1024 did not amend
+  the $21,500 residence figure in § 44-13-1 above.
 - **Benefits** — Social Security, unemployment, public assistance,
   veterans', disability, and (as reasonably necessary) alimony,
   support, pension and IRA payments — (a)(2); retirement funds not yet

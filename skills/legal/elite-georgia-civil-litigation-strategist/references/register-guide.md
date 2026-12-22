@@ -75,6 +75,7 @@ A row records a lookup. It does not show that the reference text was fixed, so r
 | S77, R08 | Custody-modification venue stated without § 19-9-23's current text | `substantive-checklists.md` B5 |
 | S78 | HB 295 cited as § 36-60-64 with no deadline | `current-law-changes.md` B1 |
 | S79 | SB 406 § 7 listed as not yet in force | `current-law-changes.md` B1 |
+| S80, C59 | Processioning and § 44-4-6 acquiescence listed as current law (repaired in 0.3.1, not found by the audit) | `substantive-checklists.md` B5 |
 | C49 | Direct appeal stated for zoning decisions | `current-law-changes.md` B1, `appellate-routing.md` B8 |
 
 A source edit does not establish that the skill behaves correctly. No test case has been run.

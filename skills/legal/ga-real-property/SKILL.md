@@ -95,6 +95,7 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 
 ## Changelog
 
+- 0.1.5 (2026-12-22): the boundary line of the workbench no longer lists processioning and acquiescence as current remedies; the article was repealed effective July 1, 2014.
 - 0.1.4 (2026-12-21): new section "Court orders on AI use" and critical case E9 (decision 0049, B-208).
 - 0.1.3 (2026-12-15, daily review): the SB 406 flag now says what § 44-7-50(e) does (a court-records motion; no change to the periods in the table seen) and what is still unread; E6 updated, E8 added.
 - 0.1.2 (2026-12-14, daily review): § 44-7-50 notice to vacate or pay (three business days; only for leases entered into or renewed on or after July 1, 2024; posted in a sealed envelope plus any methods the lease requires, corrected after Codex review on PR #124) added as the first landlord-tenant row, with the SB 406 (2026) flag for filings on or after 2027-01-01; § 44-7-56(b)(1) pinpointed; lien copy-to-owner and § 9-3-30 rows relabeled Source-reported; filing, recording and sending now need the owner's own approval of the item (decision 0038, B-176); eval cases T6, E5, E6 and E7 added.
