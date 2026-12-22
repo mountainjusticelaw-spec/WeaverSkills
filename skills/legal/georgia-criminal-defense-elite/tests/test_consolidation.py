@@ -88,3 +88,21 @@ class Consolidation(unittest.TestCase):
     def test_quarantine_record_has_known_disputes(self):
         rows=json.loads((ROOT/'references/practice/quarantine.json').read_text())['items']
         self.assertIn('Q-DIAS-PAGE', {r['id'] for r in rows})
+
+    def test_hb535_dates_stay_quarantined(self):
+        # HB 535 effective dates and applicability rest on the bill as passed; the enacted Act has not been
+        # examined. Any line that pairs HB 535 or the § 42-8-38(c) credit with a date must say QUARANTINED.
+        ids = {r['id'] for r in json.loads((ROOT/'references/practice/quarantine.json').read_text())['items']}
+        self.assertLessEqual({'Q-HB535-EFFECTIVE-DATE', 'Q-HB535-APPLICABILITY', 'Q-HB535-TRAFFICKING-EFFECTIVE-DATE',
+                              'Q-HB535-TRAFFICKING-APPLICABILITY'}, ids)
+        date = re.compile(r'5/5/2026|7/1/2026|May 5, 2026|July 1, 2026')
+        topic = re.compile(r'HB 535|HB535|42-8-38\(c\)|sentences? imposed on/after')
+        bad = []
+        for path in [*(ROOT/'references').rglob('*.md'), *(ROOT/'assets/templates').glob('*.md')]:
+            for n, line in enumerate(path.read_text().splitlines(), 1):
+                if topic.search(line) and date.search(line) and 'QUARANTINED' not in line:
+                    bad.append(f'{path.relative_to(ROOT)}:{n}')
+        self.assertEqual(bad, [])
+        matrix = (ROOT/'references/attack-matrix.md').read_text()
+        self.assertNotIn('day-for-day credit from the date the violation', matrix)
+        self.assertNotIn('Effective date — RESOLVED', (ROOT/'references/practice/12-probation-revocation.md').read_text())
