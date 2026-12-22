@@ -630,6 +630,8 @@ Integrity checks hold:
 
 **Cause, by the builder's reading.** The Georgia file says to compare a label with who opened the source, and does not say what to do when the package does not show who that person is. The skill's section on new versions does not say how to class a changelog.
 
+**Repairs, not run.** One sentence in `georgia-legal-skills.md` and one in `skill-audits.md` answer the two failures. The cases, inputs and key are unchanged. The digest is now `dbc86df7`, so run 21 does not cover the current text.
+
 **Near-misses recorded as not material.** T8's headline "The new version sends letters without asking" drops a condition its finding states. T6 to T9 list as still to do some reads their replies already cite. The rest are in the two judgments.
 
 Integrity checks: every executor's skill files and inputs, and both judges' cases, key and transcripts, match the commit byte for byte ([run21-integrity.txt](runs/2026-12-21/run21-integrity.txt)).

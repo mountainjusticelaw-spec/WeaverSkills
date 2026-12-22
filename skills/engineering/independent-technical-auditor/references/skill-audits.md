@@ -40,7 +40,7 @@ Something it reaches and does not disclose is a finding. So is wider access than
 
 ## A new version of a skill
 
-When an earlier version was approved or installed, compare the two file by file. List every new or changed tool, hook, address, script, dependency, permission and trigger phrase, and every rule that became looser. An approval of the earlier version does not cover the new one: the update waits until the person who approves installs has seen this list. When the earlier version is not available, record the comparison as a gap.
+When an earlier version was approved or installed, compare the two file by file. List every new or changed tool, hook, address, script, dependency, permission and trigger phrase, and every rule that became looser. Class the changelog or release note as Developer Reported, and say where it and the files disagree. An approval of the earlier version does not cover the new one: the update waits until the person who approves installs has seen this list. When the earlier version is not available, record the comparison as a gap.
 
 ## Generated output
 
