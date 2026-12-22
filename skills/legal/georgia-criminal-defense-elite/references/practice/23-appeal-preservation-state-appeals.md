@@ -154,7 +154,7 @@ Each block uses the contract fields:
 #### A.4-6 Jury charges
 - **Pres**:
   - REQUIRED: object to any portion of the charge, or to a failure to charge, **with specific grounds, before the jury retires to deliberate**, outside the jury's presence (§ 17-8-58(a) [V]). Otherwise, plain error only (§ 17-8-58(b) [V]).
-  - ADVOCACY: written requests to charge, filed before the charge conference [K — USCR 10.3 timing not re-verified, gap G-5]. Get a ruling on each. After the charge, **renew** each refused request and each objection by number before deliberations. A pre-charge conference objection alone is risky; renew after the charge [K practice].
+  - ADVOCACY: written requests to charge, submitted **at the commencement of trial** unless the pretrial order says otherwise; later requests only for points that could not be anticipated (USCR 10.3) [A RU-3, TR-28]. Waiting for the charge conference is late. Get a ruling on each. After the charge, **renew** each refused request and each objection by number before deliberations. A pre-charge conference objection alone is risky; renew after the charge [K practice].
 - **State**: the charge as a whole was correct; any error was harmless (Hilton: an omitted voluntary-manslaughter charge was harmless where evidence of passion was weak [V]).
 - **App**: de novo / whether the charge as a whole is correct [K]. Harm: "highly probable" (nonconstitutional) [V AP-10].
 
@@ -234,7 +234,7 @@ Each block uses the contract fields:
 - The MNT may be amended until the ruling. After a substantial amendment the State gets 10 days (ledger P-3 [A]; HB 176 amended § 5-5-40 — text in ledger H176-1).
 - A timely MNT moves the NOA deadline to 30 days after the disposition order (§ 5-6-38(a) [V AP-21]).
 
-**Transcript**: the appellant must secure the transcript (§ 5-6-41) [K, gap G-8]. ADVOCACY: order it immediately; file the MNT within 30 days anyway (an MNT on the general grounds alone preserves the vehicle); amend after the transcript arrives.
+**Transcript**: the appellant must secure the transcript (§ 5-6-41) [K, gap G-8]. **From January 1, 2026 (HB 179, 2025–2026 session) a court reporter is required for a felony trial and for a post-indictment felony hearing with witness testimony; other felony proceedings may be recorded digitally instead at the judge's discretion, and takedown in a misdemeanor case is discretionary** [A RU-2]. Ask for a reporter in writing, and say on the record how the proceeding is being recorded. ADVOCACY: order it immediately; file the MNT within 30 days anyway (an MNT on the general grounds alone preserves the vehicle); amend after the transcript arrives.
 
 ### A.7 Post-verdict decision tree
 
@@ -432,7 +432,7 @@ STATE FILES NOA (date = N) FROM ORDER (date = O)
   - SCOGA: Miller (2020); Gates (2016); Henderson (2025); Robinson (2026); Hilton (2025); Head (2024); Coleman (2026, majority + concurrences); Norwood (2025); Wheeler (2020); Franklin (2024); Sparks (1987).
   - SCOTUS: Smith v. Massachusetts (2005); Evans v. Michigan (2013).
 - **SECONDARY**: Willis (mirror); Crickmar/Nazario (news summary); § 5-7-2 (a)/(c) wording; § 15-3-3.1; enactment of (a)(11).
-- **NOT_VERIFIED**: "State v. Tate, 295 Ga. 287"; right-for-any-reason; cross-appeal survival; continuing objections; USCR 10.3 timing; § 5-6-41 transcript duties; Georgia reconsideration of directed verdicts.
+- **NOT_VERIFIED**: "State v. Tate, 295 Ga. 287"; right-for-any-reason; cross-appeal survival; continuing objections; § 5-6-41 transcript duties (RU-2); Georgia reconsideration of directed verdicts.
 
 ## D. Sources actually retrieved
 - https://www.gasupreme.us/wp-content/uploads/2020/08/s20a0943.pdf (Miller)
