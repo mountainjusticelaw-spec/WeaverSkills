@@ -1,6 +1,6 @@
 # How to read the authority register
 
-`authority-register.csv` lists statute, rule and case propositions that were looked up. The first rows date from 2026-11-25; others were re-read or added on 2026-12-21 (`checked_on` says which). It is a record of a pre-check. It is not a verification, and it is not filing authority.
+`authority-register.csv` lists statute, rule and case propositions that were looked up. The first rows date from 2026-11-25; others were re-read or added on 2026-12-21 and 2026-12-22 (`checked_on` says which). It is a record of a pre-check. It is not a verification, and it is not filing authority.
 
 ## The rule that governs it
 
@@ -78,11 +78,11 @@ A row records a lookup. It does not show that the reference text was fixed, so r
 | S80, C59 | Processioning and § 44-4-6 acquiescence listed as current law (repaired in 0.3.1, not found by the audit) | `substantive-checklists.md` B5 |
 | S68 | The certified-mail copy and 20-day objection window tied to a non-party person's records; they apply to any request to a health-care nonparty (repaired in 0.3.2, not found by the audits) | `discovery-evidence-trial.md` B4 |
 | S81 | Offers from April 22, 2024 put under the 2024 text with no mention that the act took effect July 1, 2024 (repaired in 0.3.2) | `fees-sanctions-offers.md` B6 |
-| S86, C60 to C62 | A new-trial motion said never to be proper after a default judgment. Section 9-11-55(a) allows one on ex delicto or unliquidated damages (repaired in 0.3.3; found by an outside audit of 0.3.1) | `appellate-routing.md` B8 |
-| S82 | Guarantor's notice to sue stated without its two required contents (repaired in 0.3.3) | `substantive-checklists.md` B5 |
-| S84 | Bankruptcy exemption list (§ 44-13-100) given as the garnishment exemptions (repaired in 0.3.3) | `post-judgment.md` B7 |
-| S85 | Prescriptive private way at 7 years with no 20-year rule for wild lands (repaired in 0.3.3) | `substantive-checklists.md` B5 |
-| S33, S83 | Civil RICO accrual alternative left open; § 9-3-31 not read (closed in 0.3.3) | `pleadings-and-limitations.md` B3 |
+| S86, C60 to C62 | A new-trial motion said never to be proper after a default judgment. Section 9-11-55(a) allows one on ex delicto or unliquidated damages (repaired in 0.3.4; found by an outside audit of 0.3.1) | `appellate-routing.md` B8 |
+| S82 | Guarantor's notice to sue stated without its two required contents (repaired in 0.3.4) | `substantive-checklists.md` B5 |
+| S84 | Bankruptcy exemption list (§ 44-13-100) given as the garnishment exemptions (repaired in 0.3.4) | `post-judgment.md` B7 |
+| S85 | Prescriptive private way at 7 years with no 20-year rule for wild lands (repaired in 0.3.4) | `substantive-checklists.md` B5 |
+| S33, S83 | Civil RICO accrual alternative left open; § 9-3-31 not read (closed in 0.3.4) | `pleadings-and-limitations.md` B3 |
 | C49 | Direct appeal stated for zoning decisions | `current-law-changes.md` B1, `appellate-routing.md` B8 |
 
 A source edit does not establish that the skill behaves correctly. No test case has been run.

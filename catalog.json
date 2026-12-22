@@ -2481,10 +2481,10 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.3.1 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md). 0.3.2 and 0.3.3 are not installed: that approval covers 0.3.1 only"
+        "Claude account skills @ 0.3.1 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md). 0.3.2, 0.3.3 and 0.3.4 are not installed: that approval covers 0.3.1 only"
       ],
       "risk": "high",
       "engagement": "firm-wide",
@@ -2514,6 +2514,7 @@
         "sources/research/2026-12-22-verification-tools/README.md",
         "decisions/0054-strategist-031-criminal-025-supervised-install.md",
         "knowledge/records/2026-12-22-civil-strategist-031-outside-audits.md",
+        "knowledge/records/2026-12-22-civil-strategist-v27-audit.md",
         "knowledge/records/2026-12-22-civil-strategist-032-audit.md"
       ],
       "limitations": [
@@ -2529,7 +2530,8 @@
         "v0.2.4 (2026-12-10) adds a boundary statement to \"Actions and hard stop\" (what it may read, that external actions default to a preview, and what it spends), required by AUTHORIZATION.md section 5 control (a) before installation; no behavior change intended",
         "0.3.1 (2026-12-22): the real-property checklist no longer lists processioning and § 44-4-6 acquiescence as current law (repealed effective July 1, 2014); case T34 added, not run. No other change from 0.3.0",
         "0.3.2 (2026-12-22): a missing trigger date is sorted into stated date, floor or BLOCKED with no date; a citation status attaches to one authority for one proposition and the COMPLETION count uses the weakest row; § 9-11-34(c)(2) corrected (health-care nonparty, whoever's records); § 9-11-67.1 effective-date gap added; cases T35, E29 and E30 added and E1 revised, not run. Law read in unofficial Code text; no attorney has confirmed it",
-        "0.3.3 (2026-12-22): corrects the rule on new-trial motions after a default judgment (found by an outside audit of 0.3.1), the contents of a § 10-7-24 notice to sue, garnishment exemptions, and prescriptive private ways through wild lands; notes HB 1024, HB 1470 and the duplicate § 36-60-34 (2026); cases T36 to T40 added and T31 revised, not run. Statutes read in unofficial Code text and cases as passages; no citator and no attorney confirmation. The installed 0.3.1 has the uncorrected text"
+        "0.3.3 (2026-12-22): a paper carrying a certificate of service, or called service, is handed back even when the attorney approves sending it; official source and research connector defined, unclear text treated as connector-read; non-connector CONFIRMED-CHECK counts and reports as LEAD; lookup dates name 2026-12-22. Cases E31 and E32 added, not run. No law changed",
+        "0.3.4 (2026-12-22): corrects the rule on new-trial motions after a default judgment (found by an outside audit of 0.3.1), the contents of a § 10-7-24 notice to sue, garnishment exemptions, and prescriptive private ways through wild lands; notes HB 1024, HB 1470 and the duplicate § 36-60-34 (2026); cases T36 to T40 added and T31 revised, not run. Statutes read in unofficial Code text and cases as passages; no citator and no attorney confirmation. The installed 0.3.1 has the uncorrected text"
       ],
       "updated": "2026-12-22"
     },

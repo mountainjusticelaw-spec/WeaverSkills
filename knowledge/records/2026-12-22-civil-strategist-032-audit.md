@@ -1,4 +1,4 @@
-# Audit of the civil strategist 0.3.2, a second outside audit of 0.3.1, and the 0.3.3 draft
+# Audit of the civil strategist 0.3.2, a second outside audit of 0.3.1, and the 0.3.4 draft
 
 ## Request and revision
 
@@ -8,7 +8,7 @@ The session applied the prompt, read-only, to 0.3.2 at `099c722b9a97eac5f79a653b
 
 ## Findings and dispositions
 
-| Finding | Severity | Found by | Result (2026-12-22) | 0.3.3 |
+| Finding | Severity | Found by | Result (2026-12-22) | 0.3.4 |
 |---|---|---|---|---|
 | GCS-01: a new-trial motion said never to be proper after a default judgment (`appellate-routing.md` line 16) | High | Outside review | Verified in the text of § 9-11-55(a) and *Nova Group*, 258 Ga. 7 (1988); its limit verified in the remand opinion, 187 Ga. App. 403 (1988). The self-review had read this file in full and missed it. The review also cites *Granite Loan Solutions v. King*, 334 Ga. App. 305 (2015), division 2; the case was found, but the passages retrieved did not include that division, so it is not relied on | Corrected (S86, C60 to C62; cases T36, T37) |
 | F-01: § 10-7-24 notice without its two required contents | Medium | Self-review | Verified in the section's text | Corrected (S82; T38) |
@@ -23,9 +23,13 @@ The outside review's patch, prompts, fixtures and grading criteria were not supp
 
 The 230 Code sections cited in `SKILL.md` and the topic files were compared with the Office of Legislative Counsel's 2026 table of changed sections. Source-reported: the copy read is hosted on SlideShare and was transcribed by a web-page reading tool, so a row could be missing. 19 of the 230 are listed. HB 1024 is the only one whose substance the skill lacked.
 
+## Numbering
+
+This draft was first numbered 0.3.3 and B-219. A parallel session's 0.3.3 (B-219, the v2.7 audit repairs) merged first in PR #150, so this one was renumbered to 0.3.4 and B-220 and merged with that text on 2026-12-22. The two change different things: 0.3.3 changes wording and counting rules, 0.3.4 changes law. The branch keeps its old name.
+
 ## Not done
 
 - No test case, activation test or with-and-without-skill comparison was run. Each is metered and needs the owner's approval.
 - No citator was run and no attorney has confirmed the law.
 - The owner's account still holds 0.3.1, which contains GCS-01, F-01, F-02, F-03 and the § 9-11-34(c)(2) error corrected in 0.3.2. Replacing it needs a new approval.
-- Other short checklists in the skill were not compared line by line with the firm's specialist skills. F-02 shows why that is worth doing (B-219).
+- Other short checklists in the skill were not compared line by line with the firm's specialist skills. F-02 shows why that is worth doing (B-220).

@@ -1,6 +1,6 @@
 # What this package changed
 
-## 0.3.3 (2026-12-22): new trial after default, guarantor's notice, exemptions
+## 0.3.4 (2026-12-22): new trial after default, guarantor's notice, exemptions
 
 A second outside audit of 0.3.1 found one wrong rule. An audit of 0.3.2 found two more and three smaller points. No test case has been run.
 
@@ -13,7 +13,20 @@ A second outside audit of 0.3.1 found one wrong rule. An audit of 0.3.2 found tw
 | Limitations (B3) | § 9-3-31 not read; RICO accrual alternative open | Four years for injury to personalty; no accrual alternative in § 16-14-8 (S83, S33) |
 | 2026 acts (B1) | Not checked apart from a few | Cited sections compared with the 2026 table; HB 1024, HB 1268, HB 1121, HB 1470 and the duplicate § 36-60-34 noted (S87, S88, S78) |
 
-Cases T36 to T40 added; T31 revised. No other rule changed from 0.3.2.
+Cases T36 to T40 added; T31 revised. No other rule changed from 0.3.3.
+
+## 0.3.3 (2026-12-22): service by email, what a connector is, two count and date gaps
+
+An independent technical audit of 0.3.1 (prompt v2.7, pin `48ca2ff`) found two Medium and two Low gaps that 0.3.2 had not closed; its fifth finding (one status per authority) was already fixed in 0.3.2. Record: `knowledge/records/2026-12-22-civil-strategist-v27-audit.md`. No test case has been run.
+
+| Area | Before | Now |
+|---|---|---|
+| Send versus serve (`SKILL.md` Boundary; A5) | The skill may send an approved item but never serve; nothing said whether emailing a paper with a certificate of service is a send or service | A paper that carries a certificate of service, or that the attorney or the request calls service, is service however it goes: hand it back |
+| Research connector (`SKILL.md` item 11; A3) | VERIFIED needed text "opened at an official or primary source", not "through a research connector", with neither term defined | Official source: the issuing body's own page or file, read whole at its own address. Everything else, including a search or fetch tool's summary, is a connector. When unclear, treat it as connector text |
+| COMPLETION count (A3.14) and crosswalk (A3 rule 12) | CONFIRMED–CHECK from non-connector text had no counting line and no mapping | It counts and reports as LEAD |
+| Lookup dates (`register-guide.md`; operating-rules header) | Named 2026-11-25 and 2026-12-21 only | Add 2026-12-22, the date of S80, C59, S68 and S81 |
+
+Cases E31 and E32 added. No law or rule changed from 0.3.2.
 
 ## 0.3.2 (2026-12-22): missing triggers, one status per proposition, health-care records
 
