@@ -1,6 +1,8 @@
 # Verification tools survey and Georgia Code check: 2026-12-22
 
-Owner request (2026-12-22): search GitHub and similar sites by keyword for repositories useful for more verification or improvement. Done by Claude (Opus 5.6) in a cloud session. Draft for owner review; nothing here is an owner decision. Evidence labels: [foundation/OPERATING.md](../../../foundation/OPERATING.md) section 9. The earlier survey of auditor-type projects is on the branch of PR #134; projects read there are not repeated.
+Owner request (2026-12-22): search GitHub and similar sites by keyword for repositories useful for more verification or improvement. Done by Claude (Opus 5.6) in a cloud session. Nothing here is an owner decision. Evidence labels: [foundation/OPERATING.md](../../../foundation/OPERATING.md) section 9. The earlier survey of auditor-type projects is on the branch of PR #134; projects read there are not repeated.
+
+**Corrected the same day.** The first version of the script counted a quotation as word for word when it left out words of the section (found by Codex review on PR #141 and reproduced). The quotation counts below are from the repaired script. The repair also exposed error 6.
 
 ## Contents
 
@@ -8,6 +10,7 @@ Owner request (2026-12-22): search GitHub and similar sites by keyword for repos
 |---|---|
 | `README.md` | Method, results, project table, limits |
 | `check_code.py` | The Georgia Code comparison used below. Usage is in its docstring. It is a research script, not a validator check and not part of CI |
+| `test_check_code.py` | Three tests of the quotation count. CI does not run them |
 
 ## Result
 
@@ -29,8 +32,9 @@ python3 -I sources/research/2026-12-22-verification-tools/check_code.py ocga-cod
 | Different sections cited | 659 | 555 |
 | Active in the 2025 Code | 632 | 536 |
 | Not active or absent | 27 | 19 |
-| Quotations of eight or more words that match the cited section word for word | 155 | 193 |
-| Close but different | 3 | 2 |
+| Quotations of eight or more words that match the cited section word for word | 154 | 192 |
+| Close but different | 4 | 3 |
+| Not placed: under 60% of the words found in a section cited on that line | 197 | 177 |
 
 Every row that was not active was read in context. Most are correct as written: history or "former" cites, sections already marked repealed, and sections created in 2026, which the data does not hold. `§ 14-1-1` is one of those: HB 1185 (2026) enacted it.
 
@@ -43,6 +47,7 @@ Every row that was not active was read in context. Most are correct as written: 
 | 3 | `georgia-criminal-defense-elite` 0.2.3 `references/modules/sentencing.md` line 19, `references/authority-rows.md` AR-SENT-05, `references/skill-routing.md` line 14 | Say no § 17-10-3.2 exists and not to cite it. Six other files in the same skill describe it as the 2026 repeat-misdemeanor felony. Judgment: a sentencing task that follows the module can miss the exposure | HB 1075 as passed (legis.ga.gov document 249064) adds § 17-10-3.2. Act 717 and the July 1, 2026 date are Source-reported | Yes |
 | 4 | `ga-consumer-debt` `SKILL.md` line 89 | Cites § 7-3-29 for void loans. It was redesignated § 7-3-50 and rewritten in 2020 (SB 462); under § 7-3-50(c) the contract is void when the lender is guilty under (a) or (b). The 2020 Act also changed the short title to Georgia Installment Loan Act | Code file; Justia 2024 chapter page; Department of Banking and Finance guidance of January 27, 2021 | No |
 | 5 | `georgia-criminal-defense-elite` `references/practice/12-probation-revocation.md` line 24 | A quotation of § 17-10-1(a)(1)(A) marked as read is not word for word: "violation of the rules" for "has violated any of the rules" | Code file | Yes |
+| 6 | `georgia-criminal-defense-elite` `references/practice/19-statements-identification-arrest-competency.md` line 355 | The quoted list of offenses bailable only by a superior court judge, § 17-6-1(a), leaves out "(5.1) Home invasion in the first degree" with no sign of an omission. The line is marked as read from the 2025 text | Code file; Justia 2018 and 2022 Code pages | Yes |
 
 Open leads that can now be closed: `§ 42-8-170?` in `11-sentencing-collateral.md` line 52 (the Program and Treatment Completion Certificate is in §§ 42-2-5.2, 42-3-2 and 51-1-54), and §§ 17-7-210 and -211, "NOT-LOCATED" in guide 20 (repealed effective January 1, 1995).
 
@@ -57,7 +62,7 @@ Section titles that describe a different subject from the section text: §§ 7-3
 - The data is unofficial and stops at the 2025 session. A 2026 act can add or change any section it holds. Confirm against the official Code before relying on a result.
 - The firm's Descrybe lookups return Georgia Commons text (see the strategist's authority register), so agreement between the two is not independent confirmation.
 - The check does not test whether a section supports the sentence that cites it, and it does not cover cases, court rules or federal law.
-- Quotations with under 60% of their words matched are left out of the counts, so the script does not show how many quotations it could not place.
+- Quotations not placed were not reviewed one by one. The group holds quotations from cases, rules and bills on lines that also cite a section, and can also hold a statute quotation that is badly wrong.
 
 ## Method
 
