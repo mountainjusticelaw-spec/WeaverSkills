@@ -24,7 +24,7 @@ The three-day addition is not applied unless the caller passes authority `ocga-9
 
 ## Holidays
 
-O.C.G.A. § 1-4-1, read from the 2025 supplement PDF published by the General Assembly (`t1-3-(v3)-pdf.pdf`, pages for Chapter 4), recognizes federal public and legal holidays designated as of January 1, 2022, and days the Governor proclaims. The Governor specifies which days state offices close, up to 13 days. The section text does not list December 24.
+O.C.G.A. § 1-4-1, read from the 2025 supplement PDF published by the General Assembly (`t1-3-(v3)-pdf.pdf`, pages for Chapter 4), recognizes federal public and legal holidays designated as of January 1, 2022, and days the Governor proclaims. Subsection (a)(2) says the Governor "shall include at least one of the following dates: January 19, April 26, or June 3, or a suitable date in lieu thereof". Subsection (b) has the Governor close state offices "a minimum of 13 days throughout the year and not more than 13 days" and specify the days. Because a substitute date is allowed, none of the three dates is a holiday until the year's schedule says so. The section text does not list December 24. (Corrected 2026-12-22: this paragraph left out the three dates and said "up to 13 days".)
 
 Justia's editor's note under § 1-4-1 still describes the federal list as of January 1, 1984, and that note omits Juneteenth. Do not use the editor's note as the holiday list. Do not treat 5 U.S.C. § 6103(b), which moves a Saturday or Sunday federal holiday for federal employees' pay and leave, as a Georgia court rule. The caller supplies observed days and Governor-proclaimed days.
 

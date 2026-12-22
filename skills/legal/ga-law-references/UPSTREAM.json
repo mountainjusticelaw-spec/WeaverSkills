@@ -124,16 +124,20 @@
     "plugins/ga-court-docs/skills/ga-law-references/references/ucc-model"
   ],
   "local": {
-    "recorded": "2026-12-11",
+    "recorded": "2026-12-22",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "c6d684b6256b8d86b6d55487080d5ee8b79e81e4220ba491dc4f7619a323995f"
+        "sha256": "173285ba6a660488939dd38e6bb00e537a9369b9a5c8bdf643680152d14ab150"
       },
       "references/court-rules/uniform-magistrate-court-rules.md": {
         "status": "modified",
         "sha256": "e3c69190b0ffec85124e53a5fe3983fe5b09a3cc8282a57bc60d3b622d461cb8"
+      },
+      "references/ga-statutes-debt/title-44-ch-13-exemptions.md": {
+        "status": "modified",
+        "sha256": "60fe09ca3053f1567471166add7927d61e6fba2a8ce0c428a3588117db5bc34f"
       }
     }
   }

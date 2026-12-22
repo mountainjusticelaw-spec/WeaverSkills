@@ -628,7 +628,9 @@ class GeorgiaDraftingTextTests(unittest.TestCase):
         self.assertIn("§ 9-11-4(d)", text)  # waiver of service
         self.assertIn("certified process servers", text)  # what § 9-11-4.1 is
         self.assertIn("§ 44-13-1", text)  # exemption outside bankruptcy
-        self.assertIn("bankruptcy-only", text)
+        # Detects the § 44-13-100 list presented as a general exemption. "bankruptcy-only" was
+        # inaccurate: subsection (c) also reaches some intestate insolvent estates.
+        self.assertIn("Do not use this list against a levy or\n  garnishment on a living debtor outside bankruptcy", text)
         self.assertIn("$217.50", text)  # § 18-4-5(a)(2)(B)
         # Earlier text: "§ 9-11-4.1 service by mail / waiver", the 30x federal
         # minimum wage formula, and Social Security listed in § 18-4-6.
