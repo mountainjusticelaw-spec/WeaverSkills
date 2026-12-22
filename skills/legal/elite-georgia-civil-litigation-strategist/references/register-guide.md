@@ -1,10 +1,10 @@
 # How to read the authority register
 
-`authority-register.csv` lists 127 propositions that were looked up on 2026-11-25 (72 statute, 7 rule and 48 case rows). It is a record of a pre-check. It is not a verification, and it is not filing authority.
+`authority-register.csv` lists statute, rule and case propositions that were looked up. The first rows date from 2026-11-25; others were re-read or added on 2026-12-21 (`checked_on` says which). It is a record of a pre-check. It is not a verification, and it is not filing authority.
 
 ## The rule that governs it
 
-Inside a working session, every row is still a **LEAD**. A row tells you where to look and what was found last time. Before an authority reaches paste-ready text, pull it again in that session and give it a status under `SKILL.md`.
+Inside a working session, every row is still a **LEAD**. A row tells you where to look and what was found last time. Before an authority reaches paste-ready text, pull it again in that session and give it a status under `SKILL.md`, or have the attorney confirm it there (`SKILL.md` item 4).
 
 ## Columns
 
@@ -14,28 +14,40 @@ Inside a working session, every row is still a **LEAD**. A row tells you where t
 | `authority` | The cite as the skill states it |
 | `proposition_checked` | What was compared against the retrieved text |
 | `status` | See below |
+| `read_level` | How far the row was read. See below |
 | `source` | The connector used and where its text came from |
 | `limits` | What was not checked (history, pin cite, quotation, holding) |
-| `skill_section` | Where the skill relies on it (B1 to B10 are the section numbers of the earlier long version) |
+| `skill_section` | Where the skill relies on it. A1 to A9: `operating-rules.md`. B1: `current-law-changes.md`. B2: `courts-and-service.md`. B3: `pleadings-and-limitations.md`. B4: `discovery-evidence-trial.md`. B5: `substantive-checklists.md`. B6: `fees-sanctions-offers.md`. B7: `post-judgment.md`. B8: `appellate-routing.md`. B9 and B10: `local-practice-and-ai-orders.md` |
 | `checked_on` | Date of the lookup |
-| `route` | Always "via connector, not direct" |
+| `route` | "via connector, not direct", except S71, which was read from a local copy of the author's ledger file |
 
 ## Status values
 
 | Status | Meaning |
 |---|---|
-| CONFIRMED-CHECK | Text or case record was retrieved and the proposition matched. History, pin cite and quotation were not checked, and the retrieval was not from an official source. 121 rows |
-| CORRECTED | The skill's earlier statement was wrong, and the reference text now carries the corrected statement. 1 row (§ 9-3-30 covers realty only) |
-| DISCREPANCY | The retrieved text or index does not support the skill's earlier statement. The reference text says so where it appears. 3 rows (§ 16-14-8, § 9-11-11.1, Forrest v. Peacock) |
-| LEAD | Could not be confirmed. 2 rows (Durland v. Colotl and Roney v. Wright reporter cites; cite by docket and date until confirmed) |
+| CONFIRMED-CHECK | The proposition in `proposition_checked` matched what was retrieved. **For an `exists-only` row that proposition is only that the case exists.** History, pin cite and quotation were not checked, and the retrieval was not from an official source. This is a record of the lookup, not a session status: in a session the row is a LEAD |
+| CORRECTED | The skill's earlier statement was wrong, and the reference text now carries the corrected statement (S22: § 9-3-30 covers realty only) |
+| DISCREPANCY | The retrieved text or index does not support the skill's earlier statement. The reference text says so where it appears (S33 § 16-14-8, S49 § 9-11-11.1, C17 Forrest v. Peacock) |
+| LEAD | Could not be confirmed (C15 Durland v. Colotl and C36 Roney v. Wright reporter cites, which are cited by docket and date until confirmed; C52 Henderson v. Gardner, read only as a web-page summary) |
 
-No row is VERIFIED. Every lookup went through a research connector. Statute text came from an unofficial mirror (Georgia Commons) that is current through the 2025 Regular Session, so 2026 acts are not reflected. Case records came from Descrybe. The text of the 2026-03-26 Court of Appeals rules, the Shahid, Payne and Almanza decisions and the Appalachian AI orders came from the earlier candor-gate check, which also used connectors.
+## How far each row was read (`read_level`)
+
+| Value | What was done | What it does not show |
+|---|---|---|
+| `text-read` | The part of the statute, rule or constitutional text named in the row was read | Anything the `limits` field lists as not read |
+| `excerpt-read` | Only excerpts of a court order were read | The rest of the order |
+| `passages-read` | Selected passages of the opinion were read | The whole opinion, or its precedential weight |
+| `summary-read` | A summary of the opinion was read | That the opinion's own words support the point |
+| `exists-only` | The case was found, with its court and date | **That it holds what this skill says** |
+| `cite-unresolved` | The case was found by name, but the reporter cite was not confirmed | That the cite is right |
+
+No row is VERIFIED. Every lookup went through a research connector. Statute text came from an unofficial mirror (Georgia Commons) that is current through the 2025 Regular Session, so 2026 acts are not reflected except in the rows whose `source` names one. Case records came from Descrybe. The text of the 2026-03-26 Court of Appeals rules, the Shahid, Payne and Almanza decisions and the Appalachian AI orders came from the earlier candor-gate check, which also used connectors.
 
 ## Coverage
 
-- Statutes: 75 of the 217 section numbers cited in the reference files have a row. The other 142 are LEADs.
-- Cases: 48 case rows. 30 are existence and cite only. 18 go further (summary-level read; for Shahid, Almanza and Payne, passages or a quote were checked). No opinion was read in full here.
-- Rules and constitutional text: 7 rows (Ct. App. R. 33.2 and 7(e)(2), Sup. Ct. R. 7, Ga. Const. art. VI § VI ¶ III(6), USCR 6.1 to 6.3, and the two Appalachian AI orders).
+- Statutes: most section numbers cited in the reference files have no row. A section without a row is a LEAD that nobody has looked up.
+- Cases: most case rows are `exists-only`. Two cases have two rows, one for each lookup: *Trabue* (C01, C30) and *Dates* (C02, C29); use the later row. No opinion was read in full.
+- Rules and constitutional text: Ct. App. R. 33.2 and 7(e)(2), Sup. Ct. R. 7, Ga. Const. art. VI, § VI, ¶ III(6) and § II, ¶ VI, USCR 6.1 to 6.3, and the two Appalachian AI orders.
 
 ## What a row does not prove
 
@@ -43,21 +55,29 @@ No row is VERIFIED. Every lookup went through a research connector. Statute text
 - That a quotation or pin cite is accurate.
 - That an act effective on a later Jan. 1 or July 1 has not changed the text.
 - That the retrieval matched the official Code. A mirror can lag or differ.
-- That a case holds what the skill says. Only summary-level reads were done outside the three decisions noted above.
+- That a case holds what the skill says, unless its `read_level` is `passages-read` or `summary-read`, and then only as far as that level goes.
 
-## Reference repair accounting
+## Reference repairs
 
-A historical lookup status does not establish that the corresponding reference was repaired. The `status`, `source`, and `checked_on` fields below remain records of the 2026-11-25 lookup; the `limits` field separately records outstanding reference edits.
+A row records a lookup. It does not show that the reference text was fixed, so repairs are listed here. The findings came from the independent audit of version 0.2.4 on 2026-12-21; text was read through a research connector on that date, and each repaired entry carries the [RC] tag. No attorney has confirmed the new wording yet.
 
-**Verified — repository text only, 2026-12-01:** local source comparison at commit `0dcd10fa1e8f137c69456bf959cb385a21c9ef75` found that the three claimed additions below were absent from their named destinations. The earlier “added in the reference” claims are superseded. This correction changes repair accounting only; current law, the underlying propositions, and model behavior were not rechecked.
+| Rows | What the reference said before 0.3.0 | Repaired in |
+|---|---|---|
+| S28 | § 9-3-99 tolling with no six-year cap | `pleadings-and-limitations.md` B3 |
+| S32 | Ten-year product repose with no exceptions | `pleadings-and-limitations.md` B3 |
+| S45 | State tort claim notice without its contents, delivery and attachment rules; "90 days" for "more than 90 days" | `substantive-checklists.md` B5 |
+| S50 | § 9-11-9.1 extension without counsel's own affidavit, the 90-day retention limit or the no-extension rule | `pleadings-and-limitations.md` B3 |
+| S65 | "CPA does not apply" in magistrate court with no exceptions | `courts-and-service.md` B2 |
+| C21, C50 to C52 | Late service said to turn renewal on diligence in the first action | `pleadings-and-limitations.md` B3 |
+| S74 to S76 | Business Court amounts reversed; transfer windows missing | `courts-and-service.md` B2 |
+| C08, C53 to C55 | Dispossessory rent stated as uncapped | `courts-and-service.md` B2, now marked unsettled |
+| C17, C56 to C58 | Commercial lockout rule resting on a reversed case | `substantive-checklists.md` B5 |
+| S77, R08 | Custody-modification venue stated without § 19-9-23's current text | `substantive-checklists.md` B5 |
+| S78 | HB 295 cited as § 36-60-64 with no deadline | `current-law-changes.md` B1 |
+| S79 | SB 406 § 7 listed as not yet in force | `current-law-changes.md` B1 |
+| C49 | Direct appeal stated for zoning decisions | `current-law-changes.md` B1, `appellate-routing.md` B8 |
 
-| Row | Claimed addition | Named destination | Repair state in this correction |
-|---|---|---|---|
-| S28 | Six-year cap associated with crime-victim tolling | [pleadings-and-limitations.md](pleadings-and-limitations.md), B3, Limitations / crime-victim tolling | OUTSTANDING; the destination names § 9-3-99 without the cap |
-| S32 | Product-liability repose exceptions | [pleadings-and-limitations.md](pleadings-and-limitations.md), B3, Limitations / product-liability repose | OUTSTANDING; the destination retains the short ten-year repose statement |
-| S65 | Exceptions to the magistrate-court CPA exclusion | [courts-and-service.md](courts-and-service.md), B2, Magistrate | OUTSTANDING; the destination states “CPA does not apply” without the exceptions |
-
-Completion of any of these additions requires attorney-verified wording and a repair record naming the destination section and exact revision containing the edit. A source edit does not establish behavioral verification.
+A source edit does not establish that the skill behaves correctly. No test case has been run.
 
 ## The author's earlier ledger
 
@@ -67,5 +87,5 @@ Completion of any of these additions requires attorney-verified wording and a re
 
 1. Pull the official text (legis.ga.gov, gasupreme.us, gaappeals.gov, georgiacourts.gov) or the opinion.
 2. Confirm the proposition, then check later history in a citator.
-3. Update the row with the date, the tool and what was and was not checked. Mark it VERIFIED only when the official text was pulled in that session.
+3. Update the row with the date, the tool, the `read_level` and what was and was not checked. Mark it VERIFIED only when the official text was pulled in that session.
 4. If the proposition fails, mark it FAILED and correct the reference text in the same change.

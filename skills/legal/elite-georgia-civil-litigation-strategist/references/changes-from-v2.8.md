@@ -1,4 +1,28 @@
-# What this version changed from v2.8
+# What this package changed
+
+## 0.3.0 (2026-12-21): audit repairs and the attorney-confirmed cite rule
+
+An independent audit of 0.2.4 on 2026-12-21 found law that was wrong or incomplete, a register that overstated what had been read, and no rule for what happens to a "[CITE PENDING]" placeholder after the attorney confirms the cite. Text was read through a research connector that day, not at an official source. Every repaired entry is tagged [RC] and is still a LEAD in a session.
+
+| Area | Before | Now |
+|---|---|---|
+| Zoning appeals (B1, B8) | Direct appeal under § 5-6-34(a)(14) | Application for a parcel-specific decision, after *Sockwell Corners* (Ga. June 2, 2026) |
+| Malpractice affidavit (B3) | 45 days if limitations expires within 10 days | All three conditions, counsel's own affidavit, the 90-day retention limit, no extension without consent, and the renewal bar |
+| Renewal after late service (B3) | Turned on diligence in the first action | Not a defense in the renewed action (*Hobbs*, *Robinson*), unless a court has already ordered the first action dismissed (*Sharpe*) |
+| Crime-victim tolling; product repose (B3) | No cap; no exceptions | Six-year cap; the § 51-1-11(c) exceptions and duty to warn |
+| Business Court (B2) | $1M generally, $500k for real property | $1M for commercial real property, $500k otherwise; the entry and objection windows |
+| Magistrate court (B2) | Rent uncapped; CPA never applies | Rent above the cap marked unsettled with a protective step; two CPA exceptions |
+| Lockouts (B5) | One rule for residential and commercial, resting on *Forrest v. Peacock* | Separate rules; *Forrest* removed as authority because it was reversed |
+| State tort claim notice (B5) | 90 days | Contents, delivery, attachment to the complaint, and more than 90 days |
+| Custody-modification venue (B5) | "Legal custodian's county" | § 19-9-23's current text and Ga. Const. art. VI, § II, ¶ VI |
+| HB 295 claim (B1) | § 36-60-64, no deadline | § 36-60-34; the claim is due within the tax year of the events |
+| SB 406 (B1, B5) | Not yet in force; "reportedly" amends § 44-7-50 | § 7 in force for actions filed on or after July 1, 2026; the rest, including § 44-7-50(e), January 1, 2027 |
+| Paste-ready cites (`SKILL.md` item 4, A3 rule 8) | The files did not say when a confirmed cite prints | A cite the attorney confirms in the session prints in full and stays LEAD (attorney-reported) in the audit table (owner decision 0051) |
+| Register | "CONFIRMED-CHECK" on rows where only the case's existence was checked | New `read_level` column, corrected section labels and dates, new rows, and a repair table in `register-guide.md` |
+
+The entry and hard-stop rules are otherwise unchanged. The sections below describe the first version (0.1.0) against v2.8; where they conflict with the table above, the table controls.
+
+# What version 0.1.0 changed from v2.8
 
 Source: `SKILL.md` v2.8 in the author's repository `elite-georgia-civil-litigation-strategist` (255 lines, about 96 KB, standalone commit `aefda9a`). This version splits it into a short `SKILL.md` and ten reference files, and corrects every statement that the 2026-11-25 pre-check contradicted. Section numbers A1 to A9 and B1 to B10 in the reference files are the earlier numbering.
 

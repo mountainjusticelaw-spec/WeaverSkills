@@ -4,7 +4,7 @@
 >
 > **Law as of:** the author's snapshot of Nov. 13, 2026, with a partial pre-check on 2026-11-25 (statute text from a mirror current through the 2025 Regular Session; 2026 acts not checked; retrieval through connectors, not direct). Every entry below is a LEAD until you pull it in the session that relies on it.
 >
-> **Register findings for this file:** 16 rows CONFIRMED-CHECK in `authority-register.csv`, plus 0 with a problem (CORRECTED, DISCREPANCY or LEAD). No row with a problem was found for this file.
+> **Register findings for this file:** `authority-register.csv` lists what was looked up, how far each row was read (`read_level`) and what was not checked. No row for this file is CORRECTED, DISCREPANCY or LEAD.
 >
 > Tags: [V-P] author read primary text · [V-S] author read secondary text · [K] professional knowledge · [LEAD] not checked by the author · [⚠] unsettled. Tags record what the author found on Nov. 13, 2026. They tell you where to look, never what you verified.
 
