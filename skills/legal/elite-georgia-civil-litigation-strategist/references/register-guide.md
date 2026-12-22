@@ -26,7 +26,7 @@ Inside a working session, every row is still a **LEAD**. A row tells you where t
 | Status | Meaning |
 |---|---|
 | CONFIRMED-CHECK | The proposition in `proposition_checked` matched what was retrieved. **For an `exists-only` row that proposition is only that the case exists.** History, pin cite and quotation were not checked, and the retrieval was not from an official source. This is a record of the lookup, not a session status: in a session the row is a LEAD |
-| CORRECTED | The skill's earlier statement was wrong, and the reference text now carries the corrected statement (S22: § 9-3-30 covers realty only) |
+| CORRECTED | The skill's earlier statement was wrong, and the reference text now carries the corrected statement (S22: § 9-3-30 covers realty only; S68: § 9-11-34(c)(2) turns on the health-care nonparty, not on whose records are sought) |
 | DISCREPANCY | The retrieved text or index does not support the skill's earlier statement. The reference text says so where it appears (S33 § 16-14-8, S49 § 9-11-11.1, C17 Forrest v. Peacock) |
 | LEAD | Could not be confirmed (C15 Durland v. Colotl and C36 Roney v. Wright reporter cites, which are cited by docket and date until confirmed; C52 Henderson v. Gardner, read only as a web-page summary) |
 
@@ -76,6 +76,8 @@ A row records a lookup. It does not show that the reference text was fixed, so r
 | S78 | HB 295 cited as § 36-60-64 with no deadline | `current-law-changes.md` B1 |
 | S79 | SB 406 § 7 listed as not yet in force | `current-law-changes.md` B1 |
 | S80, C59 | Processioning and § 44-4-6 acquiescence listed as current law (repaired in 0.3.1, not found by the audit) | `substantive-checklists.md` B5 |
+| S68 | The certified-mail copy and 20-day objection window tied to a non-party person's records; they apply to any request to a health-care nonparty (repaired in 0.3.2, not found by the audits) | `discovery-evidence-trial.md` B4 |
+| S81 | Offers from April 22, 2024 put under the 2024 text with no mention that the act took effect July 1, 2024 (repaired in 0.3.2) | `fees-sanctions-offers.md` B6 |
 | C49 | Direct appeal stated for zoning decisions | `current-law-changes.md` B1, `appellate-routing.md` B8 |
 
 A source edit does not establish that the skill behaves correctly. No test case has been run.

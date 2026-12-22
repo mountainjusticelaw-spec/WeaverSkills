@@ -10,7 +10,7 @@ Record the prospective client's goal in their own words. Identify the court, mat
 
 For read-only notice monitoring, quote the operative language, identify its source, compare any express date to the authoritative Clio calendar and report FOUND, MISMATCH or MISSING with a verification step. For a relative or rule-based deadline report NEEDS ATTORNEY COMPUTATION and quote the trigger. Preserve both sources when notices conflict. Keep monitoring read-only.
 
-When the attorney separately requests a calculation, identify the forum, relief, service method and date, triggering document and page, governing version, order, counting convention and applicable holidays. Show the starting event, count, raw date, any adjustment and its legal basis. Use the Strategist's tentative-date legend. Missing trigger or controlling rule means the computation remains open. Distinguish the court's date from an internal protective target. Flag any inconsistent date for review.
+When the attorney separately requests a calculation, identify the forum, relief, service method and date, triggering document and page, governing version, order, counting convention and applicable holidays. Show the starting event, count, raw date, any adjustment and its legal basis. Use the Strategist's tentative-date legend. Missing trigger or controlling rule means the computation remains open; a protective or floor date under the Strategist's Deadlines rules may be shown, and it does not close the computation. Distinguish the court's date from an internal protective target. Flag any inconsistent date for review.
 
 ## Case plan and execution
 

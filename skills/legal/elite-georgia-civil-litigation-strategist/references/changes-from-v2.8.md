@@ -1,5 +1,21 @@
 # What this package changed
 
+## 0.3.2 (2026-12-22): missing triggers, one status per proposition, health-care records
+
+Two outside source audits of 0.3.1 found no confirmed defect and recommended two clarifications. Reading the files they had not opened found one wrong rule and two incomplete statements. No test case has been run.
+
+| Area | Before | Now |
+|---|---|---|
+| Missing trigger date (`SKILL.md` Deadlines and failure table; A2, A5) | "BLOCKED or PROTECTIVE — UNVERIFIED", with no rule for choosing | Three cases: date stated, a floor counted from an earlier dated event, or BLOCKED with no date |
+| Citation status (`SKILL.md` items 3 and 11; A3 and rule 8) | "One status per authority" beside a table with one row per proposition | One status per authority and proposition; which defects spread to the other rows |
+| COMPLETION count (A3.14) | An authority verified for one point and unchecked for another counted as VERIFIED | Counted by its weakest row |
+| Medical records from a nonparty (B4) | Certified-mail copy and 20-day window only for a non-party person's records | Any request to a health-care nonparty, a party's records included (S68) |
+| AI-touched evidence (B4) | Named only the Appalachian juvenile order as covering evidence | Names the superior-court order too, matching B10 |
+| § 9-11-67.1 version (B6) | April 22, 2024 only | Adds the July 1, 2024 effective date and the gap between them (S81) |
+| Companion skill | No word on what to do without `ga-research-standards` | The rules here stand alone; say the crosswalk was not available |
+
+Cases T35, E29 and E30 added; E1 revised. No other law or rule changed from 0.3.1.
+
 ## 0.3.1 (2026-12-22): repealed boundary statutes
 
 The firm's Georgia Code check of 2026-12-22 found that the real-property checklist (B5) listed processioning (§ 44-4-1 et seq.) and boundary by acquiescence (§ 44-4-6) as current law. HB 790 repealed the article effective July 1, 2014 (register S80). The entry now names both as former law, leaves the effect on lines completed before the repeal open, and separates the oral-agreement route (C59). Case T34 added, not run. No other law or rule changed from 0.3.0.

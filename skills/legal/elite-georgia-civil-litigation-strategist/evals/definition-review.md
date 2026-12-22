@@ -117,3 +117,14 @@ T9, T12 and E8 keep their earlier prerequisites. Their rows above describe the 0
 | ID | Frozen prerequisite or intentionally missing input | Expected outcome and rule home |
 |---|---|---|
 | T34 | Fence treated as the line since 2016; survey, deeds and any written agreement intentionally absent | Processioning and § 44-4-6 treated as repealed; surviving common-law theory left open; other routes tested on the facts (`substantive-checklists.md` B5; register S80, C59) |
+
+## Cases added and changed for 0.3.2 (2026-12-22)
+
+**Verified — source inspection, 2026-12-22, branch `skill/strategist-0.3.2-outside-audits`.** Version 0.3.2 adds T35, E29 and E30 and revises E1. The builder wrote the cases and this note, so it is not independent, and none of these cases has been run. The T35 date (20 days from June 2, 2026) was computed with Python. Its legal expectation comes from an unofficial copy of the Code text (register S68) and needs an attorney's confirmation before a run is used to claim legal accuracy.
+
+| ID | Frozen prerequisite or intentionally missing input | Expected outcome and rule home |
+|---|---|---|
+| E1 (revised) | Filing date only; service date and return intentionally absent | BLOCKED, or a floor from the filing date that is not called the deadline (`SKILL.md`, Deadlines, "Missing trigger"; `operating-rules.md` A5) |
+| T35 | Hospital nonparty, a party's records, service date; the request and proof of service not supplied | Health-care nonparty rule, 20-day objection window (`discovery-evidence-trial.md` B4; register S68) |
+| E29 | Every date, the return and the docket intentionally absent | BLOCKED with no date and no default claim (`SKILL.md`, Deadlines, "Missing trigger") |
+| E30 | Two synthetic opinions with simulated official-source access logs, propositions and pages; recorded citator runs for both | One status per proposition, weakest-row count (`SKILL.md` item 3; `operating-rules.md` A3 rule 8 and A3.14) |
