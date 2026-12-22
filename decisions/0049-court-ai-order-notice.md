@@ -2,7 +2,7 @@
 
 - **Status:** accepted (items 1 to 5, which skills carry the notice); items 6 to 8 are an implemented convention
 - **Date:** 2026-12-21
-- **Decided by:** owner, for items 1 to 5. Asked "Do you approve putting the court AI-order warning in those 18 skills and leaving it out of the rest?", the owner answered "Yes" (conversation, 2026-12-21, 20:55 Eastern). He had been given the groups in summary and the full list in pull request #135. Items 6 to 8 (one repeated text and its wording, the single court list, the test) were not put to him one by one and are the agent's convention, which he may correct. The answer approves neither the merge nor an update of any installed copy.
+- **Decided by:** owner, for items 1 to 5. Asked "Do you approve putting the court AI-order warning in those 18 skills and leaving it out of the rest?", the owner answered "Yes" (conversation, 2026-12-21, 20:55 Eastern). He had been given the groups in summary and the full list in pull request #135. Items 6 to 8 (one repeated text and its wording, the single court list, the test) were not put to him one by one and are the agent's convention, which he may correct. That answer approved neither the merge nor an update of any installed copy. Asked "Do you want me to merge pull request 135, the court AI-order warning, into the main branch of WeaverSkills?", the owner answered "Yes" (same conversation, 21:03 Eastern). Updating installed copies still needs his approval.
 - **Engagement:** firm-wide
 
 ## Context
