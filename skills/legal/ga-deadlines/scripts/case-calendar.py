@@ -39,7 +39,7 @@ Examples:
 NOTE ON HOLIDAYS: O.C.G.A. § 1-4-1 recognizes the federal public
 holidays designated as of January 1, 2022, and the days the Governor
 proclaims; the Governor's yearly schedule (published at georgia.gov)
-names the days state offices close, 13 a year (§ 1-4-1(b)). A built-in day cannot be
+names the 13 days state offices close. A built-in day cannot be
 reopened if a year's schedule omits it (for example the day after
 Thanksgiving); check the schedule. The predictable days are computed
 here, including the day after Thanksgiving, which is a holiday only
@@ -51,9 +51,9 @@ NOT computed:
     (2026: Good Friday, April 3).
 Pass each such day, and any local court closure, with --holiday
 YYYY-MM-DD; check every computed date against that year's schedule.
-The Governor's days must include January 19, April 26 or June 3, "or a
-suitable date in lieu thereof" (§ 1-4-1(a)(2)), so the spring date can
-move. (WeaverSkills 0.3.4 corrects the 0.3.0 note on this point.)
+(WeaverSkills 0.3.4: § 1-4-1(a)(2) requires at least one of January 19,
+April 26 or June 3 "or a suitable date in lieu thereof", so none of the
+three is a fixed holiday and none is computed here.)
 """
 
 import argparse

@@ -30,11 +30,11 @@
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "9f2b2f42fd8eef7a2a60d8d0b414a4a3ef77ca5ad68e050ff993651811a2731f"
+        "sha256": "e982b9c08292dc0f6cdbb6f8f5556b2843cf4c1effa6c7c2695b394bde88e75b"
       },
       "scripts/case-calendar.py": {
         "status": "modified",
-        "sha256": "6f8bbca452a31e2f067b544378a13168500dd2fedca04aa6acd62f9f2389be4e"
+        "sha256": "0498d60cacc9db56dfa0797e9318030433c1ed4940b32bd2bc61a26c013957a8"
       }
     }
   }

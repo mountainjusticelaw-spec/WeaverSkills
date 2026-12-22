@@ -65,15 +65,15 @@ An outside AI reviewer (not the author; the owner supplied its report on 2026-12
 
 | Finding | Checked | Action |
 |---|---|---|
-| F-01: an incomplete § 17-6-1(a) quotation passed as word for word | Confirmed | Script repaired in PR #142; "(5.1) Home invasion in the first degree" restored in `georgia-criminal-defense-elite` 0.2.4 |
-| F-02: `ga-domestic-relations` omits § 19-13-3(e), the additional 30 days when a party avoids service | Confirmed | Added in 0.2.3 |
+| F-01: an incomplete § 17-6-1(a) quotation passed as word for word | Confirmed | Script repaired in PR #142; "(5.1) Home invasion in the first degree" restored in `georgia-criminal-defense-elite` 0.2.4 (PR #144) |
+| F-02: `ga-domestic-relations` omits § 19-13-3(e), the additional 30 days when a party avoids service | Confirmed | Added in 0.2.3 (PR #144) |
 | F-03: citations without "§" or "O.C.G.A." skipped; an example date counted | Confirmed; the recount gives the reviewer's 716 active sections | Script and counts corrected here |
-| F-04: `ga-deadlines` misdescribes § 1-4-1 | Confirmed. The firm's own 0.3.0 change had removed correct text | Corrected in 0.3.4 and in `docket-calendar` |
-| F-05: `ga-post-judgment` says the § 44-13-100 list applies only in bankruptcy | Confirmed, § 44-13-100(c) | Corrected in 0.3.1 |
+| F-04: `ga-deadlines` misdescribes § 1-4-1 | Confirmed. The firm's own 0.3.0 change had removed correct text | Corrected in 0.3.4 and in `docket-calendar` (PR #144) |
+| F-05: `ga-post-judgment` says the § 44-13-100 list applies only in bankruptcy | Confirmed, § 44-13-100(c) | Corrected in 0.3.1 (PR #144) |
 
-**Found while checking F-05, not reported by the reviewer:** `ga-post-judgment` gave the bankruptcy residence exemption as $21,500 and $43,000. HB 1024 (2026), Act 480, raised it to $50,000 and $100,000 from July 1, 2026 (act read as passed through Descrybe; confirmed by the [U.S. Bankruptcy Court, M.D. Ga., notice of June 12, 2026](https://www.gamb.uscourts.gov/USCourts/node/968)). The Code file stops at the 2025 session and could not show this. Other 2026 amendments may be missing from the firm's skills in the same way (Open question).
+**Found while checking F-05, not reported by the reviewer:** `ga-post-judgment` gave the bankruptcy residence exemption as $21,500 and $43,000. HB 1024 (2026), Act 480, raised it to $50,000 and $100,000 from July 1, 2026, corrected in PR #144 (act read as passed through Descrybe; confirmed by the [U.S. Bankruptcy Court, M.D. Ga., notice of June 12, 2026](https://www.gamb.uscourts.gov/USCourts/node/968)). The Code file stops at the 2025 session and could not show this. Other 2026 amendments may be missing from the firm's skills in the same way (Open question).
 
-Errors 2 to 6 above are corrected on branch `fix/code-check-corrections` (BACKLOG B-215). Error 1 is in an account-only skill.
+Errors 2 to 5 above are corrected on branch `fix/code-check-corrections` (BACKLOG B-215) and error 6 in PR #144. Error 1 is in an account-only skill: a corrected version was sent to the owner on a review card on 2026-12-22, and only he can save it.
 
 ## Limits
 

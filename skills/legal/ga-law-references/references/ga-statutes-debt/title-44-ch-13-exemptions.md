@@ -17,6 +17,8 @@ Source: https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-13-100/
 
 _Current as of March 28, 2024._
 
+_(WeaverSkills note, 2026-12-22: paragraph (a)(1) below is out of date. HB 1024 (2026), Act 480, effective July 1, 2026, raised $21,500.00 to $50,000.00 and $43,000.00 to $100,000.00 and added inflation adjustments beginning July 1, 2031. Text: https://www.legis.ga.gov/api/legislation/document/20252026/247118. The snapshot text is unchanged.)_
+
 (a) In lieu of the exemption provided in Code Section 44-13-1, any debtor who is a natural person may exempt, pursuant to this article, for purposes of bankruptcy, the following property:
 
 (1) The debtor's aggregate interest, not to exceed $21,500.00 in value, in real property or personal property that the debtor or a dependent of the debtor uses as a residence, in a cooperative that owns property that the debtor or a dependent of the debtor uses as a residence, or in a burial plot for the debtor or a dependent of the debtor. In the event title to property used for the exemption provided under this paragraph is in one of two spouses who is a debtor, the amount of the exemption hereunder shall be $43,000.00;

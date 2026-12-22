@@ -203,8 +203,7 @@
         "sources/research/2026-11-26-docket-calendar/README.md",
         "knowledge/records/2026-12-10-skill-audit.md",
         "reviews/daily/2026-12-15.md",
-        "reviews/daily/2026-12-17.md",
-        "sources/research/2026-12-22-verification-tools/README.md"
+        "reviews/daily/2026-12-17.md"
       ],
       "limitations": [
         "Draft only: every count is UNVERIFIED-LAW until a person verifies it; it writes to no calendar, Clio or Dropbox and sends nothing",
@@ -213,7 +212,7 @@
         "Whether O.C.G.A. § 9-11-6(e) adds three days after service through an e-filing portal is unsettled (Speckhals, 320 Ga. 523 (2024), certiorari denied); both clocks are shown and the shorter one is the protective date",
         "Overlaps georgia-obligation-register-draft; which one the office uses is an owner decision",
         "Not evaluated",
-        "2026-12-22: the § 1-4-1 note in references/authority.md corrected (three named dates or a substitute; 13 closing days); no count changes"
+        "0.1.4 (2026-12-22): § 1-4-1 note corrected from the 2025 supplement; script unchanged"
       ],
       "updated": "2026-12-22"
     },
@@ -1403,8 +1402,7 @@
         "scripts/test_ga_court_docs.py",
         "knowledge/records/2026-12-10-skill-audit.md",
         "reviews/daily/2026-12-15.md",
-        "reviews/daily/2026-12-18.md",
-        "sources/research/2026-12-22-verification-tools/README.md"
+        "reviews/daily/2026-12-18.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1415,7 +1413,7 @@
         "0.3.0 (2026-12-04): amended-pleading rule restated to the Georgia text and the 45-day defendant discovery rules clarified; holiday statements corrected against the 2026 schedule; not evaluated",
         "0.3.2 (2026-12-15): warns that the three added days are not safe to use after service through an e-filing portal (Speckhals, 320 Ga. 523 (2024)); no date computation changed; not evaluated",
         "0.3.3 (2026-12-18): --as-of sets the date the status line counts from, and the line names it; deadline computation unchanged; not evaluated",
-        "0.3.4 (2026-12-22): § 1-4-1 described as written (reverses a wrong 0.3.0 correction); no deadline computation changed; not evaluated"
+        "0.3.4 (2026-12-22): § 1-4-1 restated from the 2025 supplement; deadline computation unchanged; not evaluated"
       ],
       "updated": "2026-12-22"
     },
@@ -2013,8 +2011,7 @@
       "evidence": [
         "skills/legal/ga-law-references/INSPECTION.md",
         "skills/legal/ga-law-references/CHANGES.md",
-        "knowledge/records/2026-12-10-skill-audit.md",
-        "sources/research/2026-12-22-verification-tools/README.md"
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -2023,7 +2020,7 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Statute snapshot labeled current as of 2024-03-28; court rules from a third-party mirror; USCR 5 text missing",
         "Authority index for service (§§ 9-11-4(d), 9-11-4.1), default and set-aside (§§ 9-11-55, 9-11-60), magistrate court (§§ 15-10-2, -41, -43), garnishment (§§ 18-4-4 to 18-4-6, -10, -15, -20) and exemptions (§§ 44-13-1, 44-13-100) checked 2026-12-09 against the firm snapshots, FindLaw text current to March 2024 and federal sources; the key cases, limitation periods, Title 19 and the FBPA pointers not re-checked",
-        "0.3.3 (2026-12-22): index notes that the bundled § 44-13-100 text predates HB 1024 (2026); the snapshot itself is unchanged"
+        "0.3.3 (2026-12-22): the § 44-13-100 snapshot carries a note that HB 1024 (2026) changed paragraph (a)(1); other snapshot sections amended after March 2024 are not marked"
       ],
       "updated": "2026-12-22"
     },
@@ -2099,8 +2096,7 @@
       },
       "evidence": [
         "skills/legal/ga-post-judgment/INSPECTION.md",
-        "skills/legal/ga-post-judgment/CHANGES.md",
-        "sources/research/2026-12-22-verification-tools/README.md"
+        "skills/legal/ga-post-judgment/CHANGES.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -2108,7 +2104,7 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Default, set-aside, garnishment (Title 18 ch. 4), exemptions (§§ 44-13-1, 44-13-100) and dormancy (§§ 9-12-60, -61) checked 2026-12-09 against firm snapshots, FindLaw text current to March 2024, Justia 2025 and federal sources; amendments after March 2024 and the Bowen v. Savoy holding (source-reported) not read in full; the child-support and alimony exceptions to federal-benefit protection (42 U.S.C. § 659, 31 C.F.R. § 212.4) are source-reported, not read",
-        "0.3.1 (2026-12-22): § 44-13-100(a)(1) residence amounts updated for HB 1024 (2026) and the (c) intestate-estate extension added; not evaluated"
+        "0.3.1 (2026-12-22): § 44-13-100(a)(1) residence amounts updated for HB 1024 (2026), Act 480, effective July 1, 2026; which pending cases the new amounts reach is not settled here; other 2026 acts not searched; not evaluated"
       ],
       "updated": "2026-12-22"
     },
@@ -2557,8 +2553,7 @@
         "skills/legal/ga-domestic-relations/references/deadlines.md",
         "skills/legal/ga-domestic-relations/evals/cases.md",
         "knowledge/records/2026-12-10-skill-audit.md",
-        "reviews/daily/2026-12-14.md",
-        "sources/research/2026-12-22-verification-tools/README.md"
+        "reviews/daily/2026-12-14.md"
       ],
       "limitations": [
         "Georgia divorce, custody, child support, legitimation, modification and family violence orders only; every date is PROPOSED until an attorney confirms it",
@@ -2566,7 +2561,7 @@
         "Child support work follows the guidelines in effect from 2026-01-01; the official calculator still computes the figures",
         "Stage checklist (references/stage-checklist.md) is source-reported from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed workbook of the same date; it adds register, stage and transition controls and sets no periods; a four-path date-source order (sourced date, rule calculation, earliest of conflicting dates, or UNKNOWN with escalation) replaces any invented protective date",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic",
-        "0.2.3 (2026-12-22): § 19-13-3(e) exception added to the 30-day family violence hearing rule; case T11 added, not run"
+        "0.2.3 (2026-12-22): § 19-13-3(e) added to the family violence hearing row (Source-reported); eval case T3 updated, not run"
       ],
       "updated": "2026-12-22"
     },
@@ -2969,10 +2964,10 @@
       "name": "georgia-criminal-defense-elite",
       "category": "legal",
       "path": "skills/legal/georgia-criminal-defense-elite",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.2.3 (main a1b8200; exported package saved by the owner on 2026-12-21; the account copy verified identical to the export on 2026-12-21; supervised use, decisions/0050-criminal-elite-supervised-install-claude-account.md). 0.2.4 is not installed: that approval covers 0.2.3 only"
+        "Claude account skills @ 0.2.3 (main a1b8200; exported package saved by the owner on 2026-12-21; the account copy verified identical to the export on 2026-12-21; supervised use, decisions/0050-criminal-elite-supervised-install-claude-account.md). 0.2.4 and 0.2.5 are not installed: that approval covers 0.2.3 only"
       ],
       "risk": "high",
       "engagement": "firm-wide",
@@ -3014,7 +3009,8 @@
         "The specialist analyzers it hands work to exist only in the owner's account, not in this repository",
         "The Co-Counsel and Cursor collections supply issue guides and review aids. Legacy legal content and authority labels are research leads. No client-data access is implied.",
         "Filing coverage depends on an independently compiled inventory. Text scans miss layout, metadata and omissions.",
-        "0.2.4 (2026-12-22): first-degree home invasion restored to the quoted § 17-6-1(a) list, § 17-10-3.2 screening restored, § 17-10-1(a)(1)(A) quoted as written, repealed §§ 17-7-210 and -211 marked; read in unofficial text; case E12 added, not run"
+        "0.2.4 (2026-12-22): first-degree home invasion restored to the quoted § 17-6-1(a) list; the copy in the owner's account is 0.2.3 and still lacks it",
+        "0.2.5 (2026-12-22): § 17-10-3.2 screening restored, § 17-10-1(a)(1)(A) quoted as written, repealed §§ 17-7-210 and -211 marked; read in unofficial text; case E12 added, not run"
       ],
       "updated": "2026-12-22"
     }

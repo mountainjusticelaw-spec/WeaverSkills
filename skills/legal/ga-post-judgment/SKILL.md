@@ -13,7 +13,7 @@ description: >
   motions (new trial § 5-5-40, JNOV § 9-11-50(b), appeal § 5-6-38),
   the post-2016 garnishment regime (O.C.G.A. §§ 18-4-1 to 18-4-90)
   and the defendant's claim (§ 18-4-15), exemptions from levy
-  (§ 44-13-1; the § 44-13-100 list is for bankruptcy),
+  (§ 44-13-1; the § 44-13-100 list applies only in bankruptcy),
   federal-benefit protection in bank accounts, and judgment dormancy
   and revival under §§ 9-12-60 and 9-12-61.
 metadata:
@@ -263,22 +263,27 @@ property (text current to March 2024 in the firm's snapshot). The
 procedure for having property set apart is in the same chapter; read
 it before relying on the exemption.
 
-**In bankruptcy only**, **§ 44-13-100(a)** gives the longer list "in
+**In bankruptcy**, **§ 44-13-100(a)** gives the longer list "in
 lieu of the exemption provided in Code Section 44-13-1 ... for
 purposes of bankruptcy," and § 44-13-100(b) opts Georgia out of the
 federal exemptions in 11 U.S.C. § 522(d). Do **not** assert the
-§ 44-13-100 list against a levy or garnishment outside a bankruptcy
-case. One narrow extension: § 44-13-100(c) applies the article's
-exemptions and protections to an **intestate insolvent estate** where
-the intestate left a living widow or child. The bankruptcy list (verify
-current figures):
+§ 44-13-100 list against a levy or garnishment on a living debtor
+outside a bankruptcy case. One other use: § 44-13-100(c) extends "the
+exemptions and protections contained in this article" to **intestate
+insolvent estates** "where there is a living widow or child of the
+intestate"; that is an estate question for the attorney.
 
-- **Residence** — **$50,000** from July 1, 2026 ($100,000 where title is
-  in one of two spouses who is a debtor and it is the primary residence
-  of both) — (a)(1), as amended by HB 1024 (2026), Act 480. Before that
-  date: $21,500 and $43,000. The amount in force on the petition date
-  controls (11 U.S.C. § 522(b)(3)(A); confirm). HB 1024 did not amend
-  the $21,500 residence figure in § 44-13-1 above.
+The list follows. The residence amounts are current from July 1, 2026;
+the other amounts are from the March 2024 snapshot, and HB 1024 did not
+change them:
+
+- **Residence** — **$50,000**, or **$100,000** where title is in one of
+  two spouses who is a debtor and the property is the primary residence
+  of both — (a)(1)(A), as amended by HB 1024 (2026), Act 480, effective
+  July 1, 2026, with yearly inflation adjustments beginning July 1,
+  2031. Before that date the amounts were $21,500 and $43,000. The Act
+  does not say which pending cases the new amounts reach: for a petition
+  filed before July 1, 2026, the attorney confirms which amounts apply.
 - **Benefits** — Social Security, unemployment, public assistance,
   veterans', disability, and (as reasonably necessary) alimony,
   support, pension and IRA payments — (a)(2); retirement funds not yet

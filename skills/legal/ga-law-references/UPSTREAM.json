@@ -129,11 +129,15 @@
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "c96086899bf19942eaa1f5f245875debc6feed0c4ede3cd5b02c6322e8cc21de"
+        "sha256": "173285ba6a660488939dd38e6bb00e537a9369b9a5c8bdf643680152d14ab150"
       },
       "references/court-rules/uniform-magistrate-court-rules.md": {
         "status": "modified",
         "sha256": "e3c69190b0ffec85124e53a5fe3983fe5b09a3cc8282a57bc60d3b622d461cb8"
+      },
+      "references/ga-statutes-debt/title-44-ch-13-exemptions.md": {
+        "status": "modified",
+        "sha256": "60fe09ca3053f1567471166add7927d61e6fba2a8ce0c428a3588117db5bc34f"
       }
     }
   }
