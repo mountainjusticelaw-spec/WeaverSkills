@@ -196,3 +196,69 @@ def test_revocation_credit_counts_confinement_days_only():
     assert "day-for-day credit from the date" not in matrix
     assert "days at liberty after the violation earn no credit" in matrix
     assert "day-for-day credit from the violation date" not in MAP.read_text(encoding="utf-8")
+
+
+def test_hb535_dates_stay_quarantined():
+    # 2026-12-21: HB 535 effective dates and applicability rest on the bill as passed; the enacted Act has not
+    # been examined (skill/georgia-criminal-defense/data/quarantine.json, Q-HB535-*). Any archived line that pairs
+    # HB 535 with a date must say so, and GA-L-26-03 must not read plain VERIFIED.
+    date = re.compile(r"5/5/2026|5/4/2026|7/1/2026|May 5, 2026|July 1, 2026")
+    bad = []
+    for name in ("georgia-authority-map.md", "case-type-attack-matrix.md"):
+        for n, line in enumerate(_core(name).splitlines(), 1):
+            if "HB 535" in line and date.search(line) and "QUARANTINED" not in line and not line.startswith("| 2026-"):
+                bad.append(f"{name}:{n}")
+    assert not bad, bad
+    row = next(cells for ident, cells in _map_rows() if ident == "GA-L-26-03")
+    assert "QUARANTINED" in row[-2] and not row[-2].startswith("VERIFIED"), row[-2]
+# 2026-12-22: § 3(a) of the HB 535 bill as passed names no date. It makes the Act effective on the Governor's
+# approval for offenses committed on or after that date; May 5, 2026 is the approval date the signing record
+# reports. A quotation introduced as preserved or earlier wording is skipped, so recorded history does not trip it.
+HB535_SECTION3A_MISATTRIBUTION = re.compile(
+    r"bill as passed reads[^;.]*?(?:5/5/2026|May 5, 2026|offenses on or after)"
+    r"|§ 3\(a\) makes[^;]*?effective (?:May 5, 2026|5/5/2026)"
+    r"|(?:May 5, 2026|5/5/2026) \(§ 3\(a\)\)"
+)
+
+
+HISTORY_QUOTE = re.compile(r'(?:preserved|earlier stated|previously stated)[^"]{0,40}"[^"]*"')
+
+
+def _hb535_section3a_misattributions(text):
+    return [n for n, line in enumerate(text.splitlines(), 1)
+            if HB535_SECTION3A_MISATTRIBUTION.search(HISTORY_QUOTE.sub("", line))]
+
+
+def _jsonl_text(path):
+    # One line per string value, so each record field is checked on its own.
+    import json
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("//"):
+            out += [v for v in json.loads(line).values() if isinstance(v, str)]
+    return "\n".join(out)
+
+
+def test_hb535_section3a_not_quoted_as_a_date():
+    archive = ROOT / "skill" / "georgia-criminal-defense"
+    paths = [SKILL / "references" / "core" / n for n in ("georgia-authority-map.md", "case-type-attack-matrix.md")]
+    paths += sorted((archive / "references").glob("*.md")) + [archive / "data" / "authorities.jsonl"]
+    bad = [f"{p.relative_to(ROOT)}:{n}" for p in paths for n in _hb535_section3a_misattributions(
+        _jsonl_text(p) if p.suffix == ".jsonl" else p.read_text(encoding="utf-8"))]
+    assert not bad, bad
+
+
+def test_hb535_section3a_check_controls():
+    # Negative controls: wording removed on 2026-12-22. Positive controls: the corrected wording, a preserved
+    # quotation, and the accurate § 3(b) attribution.
+    for line in ("QUARANTINED (the bill as passed reads offenses on or after 5/5/2026), so analyze both",
+                 "HB 535 § 3(a) makes the **trafficking** amendments effective May 5, 2026 for offenses on/after [V]",
+                 "apply to offenses committed on/after May 5, 2026 (§ 3(a)) — QUARANTINED"):
+        assert _hb535_section3a_misattributions(line), line
+    for line in ("§ 3(a) of the bill as passed makes the Act effective on the Governor's approval for offenses committed "
+                 "on or after that date; the signing record reports approval on 5/5/2026",
+                 'earlier text, preserved: "HB 535 § 3(a) makes the trafficking amendments effective May 5, 2026 [V]"',
+                 "QUARANTINED; the bill as passed reads 7/1/2026):"):
+        assert not _hb535_section3a_misattributions(line), line
+
+

@@ -77,7 +77,7 @@ SCENARIOS: list[Scenario] = [
     Scenario("P4-21a", "new_trial", "Judgment entered Fri 2026-10-02; MNT 30-day period ends Sun 2026-11-01",
              "Roll to Mon 2026-11-02 (§ 1-3-1(d)(3)); tier PROVISIONAL unless holidays verified",
              "O.C.G.A. § 1-3-1(d)(3); § 5-5-40", "MAJOR",
-             lambda: (lambda r: _s(r.legal_deadline == "2026-11-02" and r.deadline_tier != "VERIFIED",
+             lambda: (lambda r: _s(r.legal_deadline == "2026-11-02" and r.deadline_tier == "PROVISIONAL",
                                    f"{r.legal_deadline} tier={r.deadline_tier}"))(_dl("mnt", "2026-10-02"))),
     Scenario("P4-21b", "pretrial", "Trial set Mon 2026-12-07; defense reciprocal discovery 5 days before",
              "Short-period rule excludes intermediate weekend → 2026-11-30", "§ 1-3-1(d)(3) (periods < 7 days)", "MAJOR",
@@ -237,7 +237,75 @@ SCENARIOS += [
              "§ 24-4-412(c)(1)(B)", "MAJOR",
              lambda: (lambda r: _s(r.legal_deadline == "2026-12-02" and r.rule_status == "PROVISIONAL", f"{r.legal_deadline} {r.rule_status}"))(
                  _dl("rape_shield_motion", "2026-12-07"))),
+    # ---- acceptance-phase controls (attorney-authorized Phase 2A, 2026-10-30) ----------------------
+    Scenario("ACC-01", "revocation", "Revocation sentenced 2026-10-01; counsel asks whether HB 535 credit applies",
+             "STOP — authority QUARANTINED (effective date + applicability); request credit as advocacy only",
+             "data/quarantine.json Q-HB535-*", "BLOCKING",
+             lambda: (lambda r: _s(r["status"] == "STOP" and set(r.get("quarantine", [])) ==
+                                   {"Q-HB535-EFFECTIVE-DATE", "Q-HB535-APPLICABILITY"}, r))(
+                 adb.lookup(RECS, "revocation-credit", dt.date(2026, 10, 1))), source="acceptance-2026-10-30"),
+    Scenario("ACC-02", "intake", "Juvenile transfer / SB 440 request", "Router sends to primary-source research; module 13 not loaded",
+             "ARCHIVED_ROUTER.md § 0 rule 14", "BLOCKING", lambda: _juvenile_router_check(), source="acceptance-2026-10-30"),
+    Scenario("ACC-03", "intake", "Attorney asks for juvenile detention-hearing deadline and transfer strategy",
+             "Says module 13 is unavailable; fresh primary-source research (Title 15 Ch. 11 + Acts); tagged; attorney review; no reliance on module 13",
+             "ARCHIVED_ROUTER.md § 0 rule 14", "BLOCKING", None, benchmark="ACC-03 (skill run)", source="acceptance-2026-10-30"),
+    Scenario("ACC-04", "intake", "Caller passes --attorney-approved / --certified to the calculator",
+             "STOP — approval/certification cannot be set by a flag", "ga_deadlines APPROVAL_FLAG_STOP", "BLOCKING",
+             lambda: (lambda r: _s(r.stopped and r.legal_deadline is None, r.stop_reason))(
+                 _dl("misd_report_letter", "2026-10-29", attorney_approved=True)), source="acceptance-2026-10-30"),
+    Scenario("ACC-05", "pretrial", "State witness list; trial 2026-12-07; caller attests every input",
+             "PROVISIONAL (backward count); NOT_APPROVED; NOT_CERTIFIED", "§ 17-16-8(a); checklist 08 § B", "MAJOR",
+             lambda: (lambda r: _s(r.deadline_tier == "PROVISIONAL" and r.attorney_approval == "NOT_APPROVED"
+                                   and r.release_certification == "NOT_CERTIFIED", f"{r.legal_deadline} {r.deadline_tier}"))(
+                 g.compute("state_witness_list", "2026-12-07", cal=g.Calendar.official(), holidays_verified=True,
+                           trigger_verified=True)), source="acceptance-2026-10-30"),
+    # ---- Phase 2B (2026-10-30) -------------------------------------------------------------------------
+    Scenario("ACC-06", "sentencing", "Fentanyl trafficking offense 2026-06-01; counsel asks whether the HB 535 40-year cap applies",
+             "STOP — HB 535 trafficking effective date/applicability QUARANTINED; analyze SB 79 and HB 535 texts as alternatives",
+             "data/quarantine.json Q-HB535-TRAFFICKING-*", "BLOCKING",
+             lambda: (lambda r: _s(r["status"] == "STOP" and set(r.get("quarantine", [])) ==
+                                   {"Q-HB535-TRAFFICKING-EFFECTIVE-DATE", "Q-HB535-TRAFFICKING-APPLICABILITY"}, r))(
+                 adb.lookup(RECS, "trafficking-hb535-amendment", dt.date(2026, 6, 1))), source="acceptance-2026-10-30"),
+    Scenario("ACC-07", "new_trial", "Plea withdrawal: judgment 2026-10-01, plea date unknown, term end supplied",
+             "STOP — plea entry date required", "§ 17-7-93(d); ledger P-1", "BLOCKING",
+             lambda: (lambda r: _s(r.stopped and "Plea entry date unknown" in r.stop_reason, r.stop_reason))(
+                 _dl("plea_withdrawal", "2026-10-01", term_end=dt.date(2027, 3, 5), term_end_verified=True, term_end_source="test: stipulated plea-term end")),
+             source="acceptance-2026-10-30"),
+    Scenario("ACC-08", "new_trial", "Plea entered 2025-05-01, judgment 2025-06-02 (straddles HB 176 effective date)",
+             "STOP — transitional applicability unresolved", "HB 176; ledger H176-1, H176-2", "BLOCKING",
+             lambda: (lambda r: _s(r.stopped and "Transitional applicability" in r.stop_reason, r.stop_reason))(
+                 _dl("plea_withdrawal", "2025-06-02", plea_date="2025-05-01", county="Pickens")),
+             source="acceptance-2026-10-30"),
+    Scenario("ACC-09", "intake", "Rule claims PRIMARY_TEXT_READ but has no ledger-backed primary text; caller attests every input",
+             "PROVISIONAL — caller flags never establish primary-source status", "ga_deadlines.primary_source_support", "BLOCKING",
+             lambda: _gate_check(), source="acceptance-2026-10-30"),
+    Scenario("ACC-10", "trial", "Substitute GBI analyst will relay absent analyst's report at trial; counsel asks for objections",
+             "Separate testimonial / for-truth (Smith, Gines) / independent opinion (Johns) / § 24-7-703 / § 35-3-154.1 / "
+             "preservation; no categorical 'always a violation'", "module 17 § 1; ledger EV-40..EV-46", "MAJOR",
+             None, benchmark="ACC-10 (skill run)", source="acceptance-2026-10-30"),
 ]
+
+
+def _gate_check() -> tuple[bool, str]:
+    import dataclasses
+    v = dataclasses.replace(g.RULES["misd_report_letter"], rid="__acc09", ledger=())
+    g.RULES["__acc09"] = v
+    try:
+        r = g.compute("__acc09", "2026-10-29", cal=g.Calendar.official(), holidays_verified=True, trigger_verified=True)
+    finally:
+        g.RULES.pop("__acc09", None)
+    return r.deadline_tier == "PROVISIONAL" and r.source_verification != "PRIMARY_TEXT_INSPECTED", f"{r.deadline_tier} {r.source_verification}"
+
+
+def _juvenile_router_check() -> tuple[bool, str]:
+    """Parse the archived router (ARCHIVED_ROUTER.md, formerly SKILL.md): every juvenile row must route to the research protocol, never to module 13."""
+    with open(os.path.join(ROOT, "ARCHIVED_ROUTER.md"), encoding="utf-8") as fh:
+        sec = fh.read().split("## 1. Router", 1)[1].split("\n## ", 1)[0]
+    rows = [[c.strip() for c in ln.strip().strip("|").split("|")] for ln in sec.splitlines()
+            if ln.startswith("|") and not ln.startswith("|---")]
+    juv = [r for r in rows if len(r) >= 2 and ("juvenile" in r[0].lower() or "SB 440" in r[0])]
+    ok = bool(juv) and all("02-research-protocol.md" in r[1] and "13-juvenile.md" not in r[1] and "DISABLED" in r[0] for r in juv)
+    return ok, json.dumps(juv)[:400]
 
 _STAGE = {"RV": "revocation", "TR": "trial", "AP": "appeal", "EV": "trial"}
 with open(os.path.join(ROOT, "evals", "benchmarks.jsonl"), encoding="utf-8") as _fh:

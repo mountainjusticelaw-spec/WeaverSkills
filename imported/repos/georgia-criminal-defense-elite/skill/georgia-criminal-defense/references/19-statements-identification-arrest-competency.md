@@ -30,7 +30,7 @@ Research cutoff: Oct 30, 2026. Prepared Oct 30, 2026. No client information used
 
 ## E.1 Trigger
 - The State intends to offer any statement by the accused: a custodial interview, a jail call to an agent, a roadside admission, a DUI test refusal, field sobriety test (FST) performance or refusal, or a statement to a probation officer.
-- The client is a juvenile, was impaired or injured, invoked counsel or silence, or was promised anything or threatened.
+- The client is a juvenile (juvenile: SKILL.md rule 14 — module 13 disabled; fresh primary-source research), was impaired or injured, invoked counsel or silence, or was promised anything or threatened.
 
 ## E.2 Legal questions
 1. Was the statement voluntary under O.C.G.A. § 24-8-824, meaning not induced by a hope of benefit (reduced punishment) or a fear of injury?
@@ -38,7 +38,7 @@ Research cutoff: Oct 30, 2026. Prepared Oct 30, 2026. No client information used
 3. Custody plus interrogation: were Miranda warnings required, and was any waiver knowing, intelligent and voluntary?
 4. Did the client unambiguously invoke counsel or silence, and did police stop questioning (Edwards)?
 5. Does Ga. Const. art. I, § I, ¶ XVI cover the compelled act (breath, preliminary breath test, FSTs), and is refusal evidence admissible?
-6. Juvenile: does the Riley/West nine-factor waiver analysis apply?
+6. Juvenile (rule 14): does the Riley/West nine-factor waiver analysis apply?
 
 ## E.3 Governing law (with status)
 
@@ -95,8 +95,8 @@ Research cutoff: Oct 30, 2026. Prepared Oct 30, 2026. No client information used
 
 **No Miranda-type warning required before a breath test: State v. Turnquest, 305 Ga. 758 (2019).** Quoted in Ga. App. opinions: "neither the Georgia right against compelled self-incrimination, the Georgia right to due process, nor a Georgia statute prohibiting compelled self-incrimination requires law enforcement to provide similar warnings to persons arrested for DUI before asking them to submit to a breath test." Status: **PRIMARY-EXTRACT** (quoted in a Court of Appeals opinion).
 
-**Juveniles: Riley v. State, 237 Ga. 124, 128 (226 SE2d 922) (1976).**
-- Riley text (CourtListener snippet): "the question of a voluntary and knowing waiver depends on the totality of the circumstances and the state has a heavy burden in showing that the juvenile did understand and waive his rights."
+**Juveniles (rule 14): Riley v. State, 237 Ga. 124, 128 (226 SE2d 922) (1976).**
+- Riley text (rule 14) (CourtListener snippet): "the question of a voluntary and knowing waiver depends on the totality of the circumstances and the state has a heavy burden in showing that the juvenile did understand and waive his rights."
 - The nine West factors, as quoted by J.E.W. v. State, 256 Ga. 464 (SCOGA) from Crawford v. State, 240 Ga. 321, 324: "(1) age of the accused; (2) education of the accused; (3) knowledge of the accused as to both the substance of the charge . . . and the nature of his rights to consult with an attorney and remain silent; (4) whether the accused is held incommunicado or allowed to consult with relatives, friends or an attorney; (5) whether the accused was interrogated before or after formal charges had been filed; (6) methods used in interrogations; (7) length of interrogations; (8) whether vel non the accused refused to voluntarily give statements on prior occasions; and (9) whether the accused has repudiated an extrajudicial statement at a later date."
 - Riley rejected a per se rule excluding statements taken outside a parent's presence (per J.E.W.).
 - Status: **PRIMARY-EXTRACT.** No recent (2023–2026) SCOGA application was retrieved.
@@ -109,7 +109,7 @@ Research cutoff: Oct 30, 2026. Prepared Oct 30, 2026. No client information used
 - Custody indicators: formal arrest; handcuffs; locked room; officer statements about freedom to leave; duration; number of officers.
 - Impairment (intoxication, injury, medication), education, IQ, language.
 - DUI: what was requested (PBT/alco-sensor, FSTs, evidentiary breath, blood); refusal words; implied-consent notice version read; whether a blood warrant was obtained.
-- Juvenile: age, schooling, parent contact, prior statements, any later repudiation (Riley factors 1–9).
+- Juvenile (rule 14): age, schooling, parent contact, prior statements, any later repudiation (Riley factors 1–9).
 
 ## E.5 Procedural deadlines and timing
 - Motions to suppress and Jackson-Denno requests are pretrial motions. § 17-7-110 (as quoted by SCOGA in S25A0041, 2025): "All pretrial motions, including demurrers and special pleas, shall be filed within ten days after the date of arraignment, unless the time for filing is extended by the court." (PRIMARY-EXTRACT.)
@@ -118,14 +118,14 @@ Research cutoff: Oct 30, 2026. Prepared Oct 30, 2026. No client information used
 
 ## E.6 Burdens and standard of proof
 - § 24-8-824 voluntariness: the State, by a preponderance (Short/Henderson). PRIMARY-FULL.
-- Juvenile waiver: the State carries a "heavy burden" (Riley). PRIMARY-EXTRACT.
+- Juvenile waiver (rule 14): the State carries a "heavy burden" (Riley). PRIMARY-EXTRACT.
 - Miranda waiver and federal due-process voluntariness: State, preponderance. Georgia formulation for the waiver specifically: KNOWN-NOT-REVERIFIED (Henderson is cited only for § 24-8-824).
 - Paragraph XVI compulsion: totality of the circumstances (Olevik). The defendant must offer evidence beyond the bare notice language (Olevik affirmed because "Olevik offered the trial court no evidence in support of his claim beyond the mere language of the statute") — PRIMARY-EXTRACT (CourtListener summary of Olevik text).
 
 ## E.7 Evidence needed
 - Video/audio, transcripts, Miranda and waiver forms, CAD/radio logs, booking times, jail logs, the implied-consent card version, body-cam, any recorded promise.
 - Officer testimony at the Jackson-Denno hearing. Defense testimony is optional (weigh the risks).
-- Juvenile: school records, parent contact logs.
+- Juvenile (rule 14): school records, parent contact logs.
 
 ## E.8 Analytical method
 1. Custody (Hayes/Acosta reasonable-person test) → interrogation → warnings → waiver.
@@ -133,7 +133,7 @@ Research cutoff: Oct 30, 2026. Prepared Oct 30, 2026. No client information used
 3. § 24-8-824: identify the inducement. Is it a promise about punishment (charges, sentence)? Not a collateral benefit (§ 24-8-825)? Did it actually induce the statement (Short/Budhani)?
 4. Fear of injury: threats or coercion (Lynch, via Short).
 5. Paragraph XVI: identify the act requested (breath, PBT, FSTs). Was there a refusal? Is refusal evidence offered? (Elliott/Ammons.)
-6. Juveniles: walk all nine Riley factors.
+6. Juveniles (rule 14): walk all nine Riley factors.
 7. Remedy and fruits: physical fruits of a voluntary unwarned statement may survive (Hayes).
 
 ## E.9 Exceptions
@@ -153,7 +153,7 @@ Research cutoff: Oct 30, 2026. Prepared Oct 30, 2026. No client information used
 - Use the recording to force de novo review on appeal (the Short/Leverette standard).
 - On invocation, show that context made the request clear to a reasonable officer.
 - DUI: Elliott (evidentiary breath) and Ammons (PBT/FSTs) bar refusal evidence. Seek a limiting instruction or exclusion. For blood, preserve the Paragraph XVI and Fourth Amendment arguments separately.
-- Juveniles: the Riley "heavy burden"; build every factor into the record.
+- Juveniles (rule 14): the Riley "heavy burden"; build every factor into the record.
 
 ## E.12 Remedies
 - Exclusion of the statement from the case-in-chief (Burns/Taylor; § 24-8-824).
@@ -192,7 +192,7 @@ Research cutoff: Oct 30, 2026. Prepared Oct 30, 2026. No client information used
 ## E.16 Attorney escalation
 - Blood-test refusal evidence (open question post-Ammons/Randall).
 - Any case where the only inculpatory evidence is the statement.
-- Juvenile interrogations.
+- Juvenile interrogations (rule 14).
 - Confirm Ammons and Leverette reporter citations, and current treatment, by citator before filing.
 
 ---
@@ -404,7 +404,7 @@ Arrest (with or without a warrant); detention without first appearance; bond den
 - **§ 16-3-3:** "A person shall not be found guilty of a crime when, at the time of the act, omission, or negligence constituting the crime, the person, because of mental disease, injury, or congenital deficiency, acted as he did because of a delusional compulsion as to such act which overmastered his will to resist committing the crime." **PRIMARY-FULL** (2022 text; same in S25A0633).
 - **Burden:** "In Georgia, a defendant is presumed to be sane and a defendant asserting an insanity defense has the burden to prove by a preponderance of the evidence that he was insane at the time the crime was committed." (Bowman v. State, 306 Ga. 97, 100 (2019), quoted in SCOGA S25A0633 (Oct. 2025); also Jackson v. State, 301 Ga. 878, 881 (2017), quoted in Painter (S26A0382, Apr. 2026).) **PRIMARY-EXTRACT** (gasupreme snippets of 2025–2026 SCOGA opinions).
 - **Jury charge review:** a properly preserved refusal-to-charge claim is reviewed de novo (Eubanks v. State, 317 Ga. 563, 581 (2023), quoted in S25A0633). **PRIMARY-EXTRACT.**
-- **§ 17-7-131 (as amended by HB 123, 2025; HB 123 enrolled text, PRIMARY-FULL with the strike-through caveat):**
+- **§ 17-7-131 (as amended by HB 123, 2025; HB 123 bill text, PRIMARY-FULL with the strike-through caveat (§ 0 bill-text caveat). The earlier label "enrolled text" is withdrawn (2026-10-30, Phase 2C): no LC number, version suffix, or URL was recorded, so whether the enrolled Act, the as-passed version, or another draft was read is not established; enacted/codified text not compared):**
   - (b)(1) verdict options: "Guilty; Not guilty; Not guilty by reason of insanity at the time of the crime; Guilty but mentally ill at the time of the crime, but the finding of guilty but mentally ill shall be made only in felony cases; or Guilty but with intellectual disability, but the finding of intellectual disability shall be made only in felony cases."
   - GBMI and GBID pleas "shall not be accepted until the defendant has undergone examination by a licensed psychologist or psychiatrist and the court has examined the psychological or psychiatric reports, held a hearing on the issue of the defendant's mental condition, and is satisfied that there is a factual basis…"
   - An NGRI bench adjudication requires the same examination and hearing, plus satisfaction that the defendant "was insane at the time of the crime according to the criteria … in Code Section 16-3-2 or 16-3-3."
@@ -494,7 +494,7 @@ Release on the arrest-timing violation (time-limited). Bail with conditions. Int
 | § 17-6-1(d) 10-day hearing | PRIMARY-EXTRACT |
 | § 17-6-1(e)(1) four findings | PRIMARY-EXTRACT |
 | § 17-6-1(e)(2)–(3), (f)(2) details | SECONDARY |
-| SB 63 (2024): (e)(4), (f)(1), (i); § 17-6-12 bail-restricted list; § 17-6-15 cash-bond cap | PRIMARY-FULL (enrolled bill) |
+| SB 63 (2024): (e)(4), (f)(1), (i); § 17-6-12 bail-restricted list; § 17-6-15 cash-bond cap | PRIMARY-FULL (bill text; version read not recorded — earlier label "enrolled bill" withdrawn 2026-10-30). Enactment status: Act 507, effective July 1, 2024 [A — user-supplied research 2026-10-30, Georgia General Assembly site; not independently inspected] |
 | SB 79 (2025) amended §§ 17-6-1, 17-6-12 | PRIMARY-FULL (Leg. Counsel summary); specific text not verified |
 | HB 1131 (2026) amended § 17-6-15 | PRIMARY-FULL (summary only) |
 | Ayala burden allocation | PRIMARY-EXTRACT |

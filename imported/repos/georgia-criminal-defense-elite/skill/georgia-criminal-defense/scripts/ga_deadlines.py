@@ -3,11 +3,26 @@
 ga_deadlines.py — Georgia criminal-practice deadline calculator (stdlib only).
 
 Three output tiers (never conflate them):
-  VERIFIED     legal deadline: rule text verified [V], trigger date verified by
-               counsel, and a holiday/closure file that covers every year the
-               computation touches AND lists every weekday fixed § 1-4-1(a)(1) date.
-  PROVISIONAL  calculation awaiting verification of the rule, trigger, or calendar.
+  PRIMARY_SOURCE_CHECKED  forward-counted date whose rule is PRIMARY_TEXT_READ AND linked (Rule.ledger) to
+               authority-ledger rows that themselves register as PRIMARY_TEXT_READ and are not
+               quarantined (primary_source_support; no citator review), with the caller
+               ATTESTING that the trigger date and a holiday/closure file covering every
+               year touched (listing every weekday fixed § 1-4-1(a)(1) date) were checked.
+  PROVISIONAL  calculation awaiting verification of the rule, trigger, calendar, counting
+               convention (every backward count), or tolling.
   TARGET       internal target date (earlier than the deadline) for firm workflow.
+
+No tier is a verified, attorney-approved, final, or certified deadline (acceptance-phase
+control, Oct 30, 2026). Every result reports four SEPARATE dimensions:
+  arithmetic_status      COMPUTED | STOPPED — the date arithmetic ran on valid inputs.
+  source_verification    PRIMARY_TEXT_INSPECTED | TEXT_INSPECTED_OPERATIVE_VERSION_UNCONFIRMED (Phase 2E) |
+                         TEXT_REPORTED_READ_NOT_INSPECTED | NOT_PRIMARY_VERIFIED — the rule's source status.
+  inputs_attested_by_caller  what the caller asserted with --trigger-verified / --holidays-verified.
+                         Caller flags are attestations about INPUTS only; they never establish
+                         legal authority, attorney approval, or certification.
+  attorney_approval      always NOT_APPROVED — this tool cannot record approval; any request to
+                         mark a result approved or certified STOPS.
+  release_certification  always NOT_CERTIFIED.
 
 The calculator STOPS (exit code 2) instead of guessing when required inputs are
 missing or invalid (court terms, plea date, court type, bad dates, unknown county...).
@@ -70,12 +85,14 @@ POSSIBLE_HOLIDAY_WARNING = ("possible holiday — not assumed; deadline may be o
                             "if officially a holiday")
 
 # ---------------------------------------------------------------------------
-# Rule registry. status: VERIFIED | ANNOTATION | KNOWN | UNVERIFIED
-#   VERIFIED   statute/opinion text read this cycle (see references/00-authority-ledger.md)
+# Rule registry. status: PRIMARY_TEXT_READ | ANNOTATION | KNOWN | UNVERIFIED
+#   PRIMARY_TEXT_READ statute/opinion text read this cycle (see references/00-authority-ledger.md);
+#              NOT citator-checked and NOT attorney-approved (label was "VERIFIED" before Oct 30, 2026)
 #   ANNOTATION verified only via annotation/official summary
 #   KNOWN      stable rule not re-verified this cycle
 #   UNVERIFIED conflicting or unconfirmed
-# Only VERIFIED rules can ever yield a VERIFIED legal deadline.
+# Only PRIMARY_TEXT_READ rules can reach the PRIMARY_SOURCE_CHECKED tier; nothing reaches "verified".
+# quarantine: ids from data/quarantine.json — a rule carrying any id always STOPs.
 # duty: "defense" | "state" | "mixed" — who must act (drives state_duty_latest for backward rules).
 # ---------------------------------------------------------------------------
 
@@ -96,6 +113,8 @@ class Rule:
     version_basis: str | None = None    # which date selects the version, e.g. "judgment_date" (Murphy rule)
     pre_version_note: str | None = None  # what governs before effective_from
     duty: str = "defense"
+    quarantine: tuple = ()               # data/quarantine.json ids; non-empty → STOP
+    ledger: tuple = ()                   # ledger row ids whose primary text supports the rule (PRIMARY_TEXT_READ gate)
 
 
 RULES: dict[str, Rule] = {
@@ -129,7 +148,7 @@ RULES: dict[str, Rule] = {
         Rule("noa_after_application_granted", "Notice of appeal after discretionary application granted", 10, "days",
              "after", "entry of order granting the application", "O.C.G.A. § 5-6-35(g)", "ANNOTATION",
              notes=("§ 5-6-35(g) 10-day NOA requirement confirmed by independent reviewer (D14) against 2020 Justia text — "
-                    "re-read current text before treating as VERIFIED.",)),
+                    "re-read current text before treating as PRIMARY_TEXT_READ.",)),
         Rule("pretrial_motions", "Pretrial motions, demurrers, special pleas", 10, "days", "after",
              "arraignment, or FILING of the written waiver of arraignment",
              "O.C.G.A. § 17-7-110", "ANNOTATION",
@@ -152,31 +171,33 @@ RULES: dict[str, Rule] = {
                     "Backward period under 7 days: whether § 1-3-1(d)(3) weekend/holiday exclusion applies to a backward count is "
                     "UNRESOLVED — this engine applies the exclusion (earlier, defense-conservative date). File earlier.")),
         Rule("lab_report_objection", "Defense written objection to state crime-laboratory report (§ 35-3-154.1) — demand analyst testimony",
-             10, "days", "before", "trial", "O.C.G.A. § 35-3-154.1(e)", "VERIFIED",
+             10, "days", "before", "trial", "O.C.G.A. § 35-3-154.1(e)", "PRIMARY_TEXT_READ",
              notes=("Failure to object may forfeit confrontation (notice-and-demand statute cited in Melendez-Diaz).",
                     "If objection made and analyst unavailable, continuance is mandatory.",
-                    "Smith v. Arizona applied: Watkins v. State, S24A1187 (Ga. Feb. 18, 2025).",
+                    "Smith v. Arizona applied: Watkins v. State, S24A1187 (Ga. Feb. 18, 2025) (overruled in part by Gines v. State, 324 Ga. 46 (2026): testimonial element required separately).",
                     "Scope: § 35-3-154.1 covers reports of the STATE crime laboratory. Do not assume it reaches local, "
-                    "private, or hospital labs — confirm scope; confrontation objections to other reports proceed separately.")),
+                    "private, or hospital labs — confirm scope; confrontation objections to other reports proceed separately."), ledger=("C-5",)),
         Rule("state_witness_list", "State's witness list", 10, "days", "before", "trial",
-             "O.C.G.A. § 17-16-8(a)", "VERIFIED", duty="state"),
+             "O.C.G.A. § 17-16-8(a)", "PRIMARY_TEXT_READ", duty="state", ledger=("C-4",)),
         Rule("defense_witness_list_latest", "Defense witness list — outer limit", 5, "days", "before", "trial",
-             "O.C.G.A. § 17-16-8(a)", "VERIFIED",
-             notes=("Also due within 10 days after State's compliance — whichever is EARLIER binds in practice; compute both.",)),
+             "O.C.G.A. § 17-16-8(a)", "PRIMARY_TEXT_READ",
+             notes=("Also due within 10 days after State's compliance — whichever is EARLIER binds in practice; compute both.",), ledger=("C-4",)),
         Rule("alibi_demand", "State's alibi demand (to trigger defense duty)", 10, "days", "after", "arraignment",
-             "O.C.G.A. § 17-16-5(a)", "VERIFIED", notes=("Or at such time as the court permits.",)),
+             "O.C.G.A. § 17-16-5(a)", "PRIMARY_TEXT_READ", notes=("Or at such time as the court permits.",), ledger=("C-4",)),
         Rule("uscr_31_notices", "Notices due 10 days before trial (child hearsay; insanity/mental illness/ID; victim's acts of violence)",
-             10, "days", "before", "trial", "USCR 31.1, 31.5, 31.6", "VERIFIED", duty="mixed",
-             notes=("Insanity/mental-illness and victim-violence notices are DEFENSE duties.",
-                    "Judge may shorten or lengthen.")),
+             10, "days", "before", "trial", "USCR 31.1, 31.5, 31.6", "ANNOTATION", duty="mixed",
+             notes=("Status lowered PRIMARY_TEXT_READ -> ANNOTATION 2026-10-30 (Phase 2B): ledger C-9 covers 31.1 only; "
+                    "C-11 (31.5) is V/U; no ledger row records the 31.6 text. Re-read the current USCR before relying.",
+                    "Insanity/mental-illness and victim-violence notices are DEFENSE duties.",
+                    "Judge may shorten or lengthen."), ledger=("C-9", "C-11", "C-14", "C-15")),
         Rule("als_request", "ALS hearing request or interlock election", 30, "days", "after",
              "notice of suspension (DDS 1205 served) — NOT necessarily arrest date",
-             "O.C.G.A. § 40-5-67.1(g)(1); § 40-5-64.1(c)", "VERIFIED",
+             "O.C.G.A. § 40-5-67.1(g)(1); § 40-5-64.1(c)", "PRIMARY_TEXT_READ",
              notes=("If only the arrest date is known, confirm service date of the 1205 before relying.",
-                    "Regular-mail DDS notice is deemed received 3 days after mailing (§ 40-5-67.1(f)(2)) — use --notice-mailed.")),
+                    "Regular-mail DDS notice is deemed received 3 days after mailing (§ 40-5-67.1(f)(2)) — use --notice-mailed."), ledger=("D-1",)),
         Rule("misd_report_letter", "Misdemeanor probationer's 10-day reporting window after warning letter",
              10, "days", "after", "mailing of first-class warning letter",
-             "O.C.G.A. § 42-8-102(f)(3)(A)(iv)-(v)", "VERIFIED"),
+             "O.C.G.A. § 42-8-102(f)(3)(A)(iv)-(v)", "PRIMARY_TEXT_READ", ledger=("PR-2",)),
         Rule("et_hearing_request", "Request hearing on DCS early-termination/BID order", 30, "days", "after",
              "court's receipt of DCS termination order", "O.C.G.A. § 17-10-1(a)(1)(B); § 42-8-37",
              "ANNOTATION"),
@@ -185,15 +206,15 @@ RULES: dict[str, Rule] = {
              "ANNOTATION"),
         Rule("habeas_felony", "Habeas corpus — felony (non-death)", 4, "years", "after",
              "conviction final (conclusion of direct review or expiry of time to seek it) — or alternative trigger",
-             "O.C.G.A. § 9-14-42(c)", "VERIFIED", requires=("death_no",),
+             "O.C.G.A. § 9-14-42(c)", "PRIMARY_TEXT_READ", requires=("death_no",),
              notes=("Triggers (c)(1) finality; (c)(2) removal of unconstitutional state impediment; (c)(3) new retroactive "
                     "right recognized by SCOTUS/SCOGA; (c)(4) facts discoverable with due diligence. Compute each.",
                     "Statute has NO 'latest of' language (unlike 28 U.S.C. § 2244(d)) — do not assume the latest trigger controls.",
-                    "Initial petition is filed on clerk receipt — no mailbox rule (Roberts v. Cooper, 286 Ga. 657 (2010)).")),
+                    "Initial petition is filed on clerk receipt — no mailbox rule (Roberts v. Cooper, 286 Ga. 657 (2010))."), ledger=("H-1",)),
         Rule("habeas_misdemeanor", "Habeas corpus — misdemeanor (non-traffic)", 1, "years", "after",
-             "conviction final — or alternative trigger (c)(2)-(4)", "O.C.G.A. § 9-14-42(c)", "VERIFIED",
+             "conviction final — or alternative trigger (c)(2)-(4)", "O.C.G.A. § 9-14-42(c)", "PRIMARY_TEXT_READ",
              requires=("traffic_no",),
-             notes=("Statute has NO 'latest of' language — compute each applicable trigger and flag conflicts.",)),
+             notes=("Statute has NO 'latest of' language — compute each applicable trigger and flag conflicts.",), ledger=("H-1",)),
         Rule("habeas_traffic", "Habeas corpus — traffic-offense conviction", 180, "days", "after",
              "conviction final", "O.C.G.A. § 40-13-33", "UNVERIFIED", requires=("traffic_yes",),
              notes=("Jurisdictional: untimely petition divests the court of jurisdiction.",
@@ -282,7 +303,7 @@ def certain_holidays(year: int) -> dict[dt.date, str]:
 
 
 def required_holidays(year: int) -> set[dt.date]:
-    """Weekday fixed § 1-4-1(a)(1) dates a holiday file must list to support a VERIFIED tier (m-4)."""
+    """Weekday fixed § 1-4-1(a)(1) dates a holiday file must list to support the PRIMARY_SOURCE_CHECKED tier (m-4)."""
     return {d for d in certain_holidays(year) if d.weekday() < 5}
 
 
@@ -374,6 +395,13 @@ class Result:
     raw_date: str | None = None
     legal_deadline: str | None = None
     deadline_tier: str = "PROVISIONAL"
+    arithmetic_status: str = "NOT_RUN"
+    source_verification: str = "NOT_PRIMARY_VERIFIED"
+    source_basis: dict = field(default_factory=dict)
+    term_end_status: str | None = None
+    inputs_attested_by_caller: dict = field(default_factory=dict)
+    attorney_approval: str = "NOT_APPROVED"
+    release_certification: str = "NOT_CERTIFIED"
     internal_target: str | None = None
     stopped: bool = False
     stop_reason: str | None = None
@@ -476,7 +504,7 @@ class Calendar:
 
 
 def holiday_coverage_gaps(cal: Calendar, years) -> list[str]:
-    """m-4: reasons a holiday calendar cannot support a VERIFIED tier for these years."""
+    """m-4: reasons a holiday calendar cannot support the PRIMARY_SOURCE_CHECKED tier for these years."""
     if cal.mode == "conservative":
         return ["built-in conservative calendar (no verified holiday file)"]
     gaps = []
@@ -528,6 +556,132 @@ AMENDED_JUDGMENT_STOP = {
 }
 
 
+APPROVAL_FLAG_STOP = ("Attorney approval / certification cannot be established by a caller-supplied flag. This tool "
+                      "never marks a deadline approved, final, or certified; the attorney approves outside the tool "
+                      "(checklist 08). Rerun without the flag.")
+NOT_APPROVED_WARNING = ("NOT attorney-approved and NOT certified: arithmetic only, subject to attorney review before any "
+                        "calendar entry or filing decision. Caller verification flags attest inputs only.")
+QUARANTINE_PATH = os.path.join(DATA_DIR, "quarantine.json")
+
+
+def _quarantine_reason(r: "Rule") -> str:
+    """STOP text for a rule linked to quarantine items. Fails closed: unknown ids or an unreadable file still STOP."""
+    try:
+        with open(QUARANTINE_PATH, encoding="utf-8") as fh:
+            items = {i["id"]: i for i in json.load(fh)["items"]}
+    except (OSError, ValueError, KeyError):
+        items = {}
+    parts = [f"{q}: {items[q]['action']}" if q in items else f"{q}: (quarantine record unavailable — treat as quarantined)"
+             for q in r.quarantine]
+    return (f"Rule '{r.rid}' depends on QUARANTINED authority — no deadline computed. " + " | ".join(parts) +
+            " State the missing/disputed authority and a conservative protective-filing recommendation for attorney review.")
+
+
+LEDGER_PATH = os.path.join(DATA_DIR, "..", "references", "00-authority-ledger.md")
+_LEDGER_CACHE: dict | None = None
+
+
+def _ledger_rows() -> dict:
+    """proposition_id -> parsed ledger row (scripts/ledger_to_register.py). Empty dict if unreadable (fails closed)."""
+    global _LEDGER_CACHE
+    if _LEDGER_CACHE is None:
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location(
+                "_l2r", os.path.join(os.path.dirname(os.path.abspath(__file__)), "ledger_to_register.py"))
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            with open(LEDGER_PATH, encoding="utf-8") as fh:
+                _LEDGER_CACHE = {row["proposition_id"]: row for row in mod.parse(fh.read())}
+        except (OSError, ImportError, AttributeError, ValueError):
+            _LEDGER_CACHE = {}
+    return _LEDGER_CACHE
+
+
+PROVENANCE_PATH = os.path.join(DATA_DIR, "provenance.json")
+_PROVENANCE_CACHE: dict | None = None
+
+
+def _provenance() -> dict:
+    """ledger id -> list of provenance records (data/provenance.json). Empty if unreadable (fails closed)."""
+    global _PROVENANCE_CACHE
+    if _PROVENANCE_CACHE is None:
+        out: dict = {}
+        try:
+            with open(PROVENANCE_PATH, encoding="utf-8") as fh:
+                for rec in json.load(fh)["records"]:
+                    for lid in rec.get("ledger_ids", []):
+                        out.setdefault(lid, []).append(rec)
+        except (OSError, ValueError, KeyError):
+            out = {}
+        _PROVENANCE_CACHE = out
+    return _PROVENANCE_CACHE
+
+
+DETERMINATIONS = ("source_located", "text_previously_reported_read", "primary_text_directly_inspected",
+                  "operative_version_confirmed", "applicability_verified", "subsequent_treatment_checked",
+                  "attorney_approval")
+
+
+def provenance_determinations(r: "Rule") -> dict:
+    """Per ledger row: each provenance determination reported separately (never collapsed into one flag)."""
+    prov = _provenance()
+    out = {}
+    for lid in r.ledger:
+        recs = prov.get(lid, [])
+        out[lid] = ({k: recs[0].get(k, {}).get("status") for k in DETERMINATIONS} if len(recs) == 1
+                    else {"error": "no provenance record" if not recs else f"{len(recs)} provenance records (conflict)"})
+    return out
+
+
+def primary_source_support(r: "Rule") -> tuple[bool, list[str]]:
+    """PRIMARY_SOURCE_CHECKED gate (Phase 2C). ALL must hold, else the result stays PROVISIONAL:
+      * rule status PRIMARY_TEXT_READ and at least one linked ledger row;
+      * every linked ledger row registers as primary text (weakest-component rule) and is not quarantined;
+      * every linked row has exactly ONE provenance record (data/provenance.json) showing the primary text was
+        DIRECTLY INSPECTED with a recorded document version and pinpoint, and the operative version CONFIRMED.
+    A ledger label ("reported read") is not enough, and caller flags never satisfy this gate. Attorney approval
+    is a separate gate this tool never sets."""
+    if r.status != "PRIMARY_TEXT_READ":
+        return False, [f"rule status is {r.status}"]
+    if not r.ledger:
+        return False, ["no ledger row links the rule to primary text"]
+    rows = _ledger_rows()
+    try:
+        with open(QUARANTINE_PATH, encoding="utf-8") as fh:
+            qled = {lid for i in json.load(fh)["items"] for lid in i["ledger"]}
+    except (OSError, ValueError, KeyError):
+        return False, ["quarantine file unreadable — fail closed"]
+    prov = _provenance()
+    problems = []
+    for lid in r.ledger:
+        row = rows.get(lid)
+        if row is None:
+            problems.append(f"ledger row {lid} not found")
+        elif row.get("source_status") != "PRIMARY_TEXT_READ":
+            problems.append(f"ledger row {lid} is {row.get('verification_status')} (tag {row.get('tag')!r})")
+        if lid in qled:
+            problems.append(f"ledger row {lid} is QUARANTINED")
+        recs = prov.get(lid, [])
+        if not recs:
+            problems.append(f"no provenance record for {lid}")
+            continue
+        if len(recs) > 1:
+            problems.append(f"conflicting provenance records for {lid} ({', '.join(x.get('id', '?') for x in recs)})")
+            continue
+        rec = recs[0]
+        insp = rec.get("primary_text_directly_inspected", {})
+        if insp.get("status") != "INSPECTED":
+            problems.append(f"primary text for {lid} not directly inspected in an auditable record "
+                            "(ledger label = previously reported read only)")
+        elif not insp.get("pinpoint") or not insp.get("document_version"):
+            problems.append(f"provenance for {lid} lacks a pinpoint or document version")
+        if rec.get("operative_version_confirmed", {}).get("status") != "CONFIRMED":
+            problems.append(f"operative version for {lid} not confirmed")
+        if rec.get("quarantine_ids"):
+            problems.append(f"provenance for {lid} lists quarantine {rec['quarantine_ids']}")
+    return (not problems), problems
+
 def compute(rule_id: str, trigger: str | None, *, cal: Calendar,
             holidays_verified: bool = False, trigger_verified: bool = False,
             target_business_days: int = 5, tolled_days: int = 0,
@@ -536,20 +690,47 @@ def compute(rule_id: str, trigger: str | None, *, cal: Calendar,
             traffic: str | None = None, death_sentence: str | None = None,
             mailbox_date: str | None = None, plea_date=None, county: str | None = None,
             court: str | None = None, indictment_date=None, leave_granted: bool = False,
-            capital: bool | None = None, notice_mailed: bool = False) -> Result:
+            capital: bool | None = None, notice_mailed: bool = False,
+            attorney_approved: bool = False, certified: bool = False,
+            term_end_verified: bool = False, term_end_source: str | None = None) -> Result:
     if rule_id not in RULES:
         raise KeyError(f"Unknown rule '{rule_id}'. Use --list.")
     r = RULES[rule_id]
     res = Result(rule=r.rid, label=r.label, authority=r.authority, rule_status=r.status,
                  trigger=r.trigger, trigger_date=trigger, notes=list(r.notes), holiday_mode=cal.mode)
+    ok, problems = primary_source_support(r)
+    if ok:
+        res.source_verification = "PRIMARY_TEXT_INSPECTED"
+    elif r.status == "PRIMARY_TEXT_READ":
+        dets_ = provenance_determinations(r)
+        if r.ledger and all(d.get("primary_text_directly_inspected") == "INSPECTED" for d in dets_.values()):
+            # Phase 2E: text inspected (bill as passed / slip / excerpt / unofficial compilation) but the
+            # operative official version is not confirmed — still not top tier.
+            res.source_verification = "TEXT_INSPECTED_OPERATIVE_VERSION_UNCONFIRMED"
+        else:
+            res.source_verification = "TEXT_REPORTED_READ_NOT_INSPECTED"
+    else:
+        res.source_verification = "NOT_PRIMARY_VERIFIED"
+    res.source_basis = {"ledger": list(r.ledger), "problems": problems,
+                        "determinations": provenance_determinations(r)}
+    res.inputs_attested_by_caller = {"trigger_date": bool(trigger_verified), "holiday_calendar": bool(holidays_verified)}
+    if term_end_verified:
+        res.inputs_attested_by_caller["plea_term_end"] = True
+        res.inputs_attested_by_caller["plea_term_end_source"] = (term_end_source or "").strip() or None
     try:
+        if attorney_approved or certified:
+            raise _Stop(APPROVAL_FLAG_STOP)
+        if r.quarantine:
+            raise _Stop(_quarantine_reason(r))
         _compute(r, res, trigger, cal=cal, holidays_verified=holidays_verified,
                  trigger_verified=trigger_verified, target_business_days=target_business_days,
                  tolled_days=tolled_days, court_terms=court_terms, amended_judgment=amended_judgment,
                  term_end=term_end, traffic=traffic, death_sentence=death_sentence,
                  mailbox_date=mailbox_date, plea_date=plea_date, county=county, court=court,
                  indictment_date=indictment_date, leave_granted=leave_granted, capital=capital,
-                 notice_mailed=notice_mailed)
+                 notice_mailed=notice_mailed, term_end_verified=term_end_verified,
+                 term_end_source=term_end_source)
+        res.arithmetic_status = "COMPUTED"
     except _Stop as e:
         res.stopped, res.stop_reason = True, str(e)
         res.legal_deadline = res.internal_target = res.state_duty_latest = None
@@ -557,13 +738,19 @@ def compute(rule_id: str, trigger: str | None, *, cal: Calendar,
     except KeyError as e:  # unknown county etc.
         res.stopped, res.stop_reason = True, str(e.args[0]) if e.args else "Unknown key."
         res.legal_deadline = res.internal_target = res.state_duty_latest = None
+    if res.stopped:
+        res.arithmetic_status = "STOPPED"
+        res.deadline_tier = "PROVISIONAL"
+    else:
+        res.warnings.append(NOT_APPROVED_WARNING)
+    res.attorney_approval, res.release_certification = "NOT_APPROVED", "NOT_CERTIFIED"
     return res
 
 
 def _compute(r: Rule, res: Result, trigger, *, cal: Calendar, holidays_verified, trigger_verified,
              target_business_days, tolled_days, court_terms, amended_judgment, term_end, traffic,
              death_sentence, mailbox_date, plea_date, county, court, indictment_date, leave_granted,
-             capital, notice_mailed) -> None:
+             capital, notice_mailed, term_end_verified=False, term_end_source=None) -> None:
     for name, v in (("target business days", target_business_days), ("tolled days", tolled_days)):
         if not isinstance(v, int) or isinstance(v, bool) or v < 0:
             raise _Stop(f"Invalid {name} {v!r} — must be a non-negative integer.")
@@ -589,7 +776,7 @@ def _compute(r: Rule, res: Result, trigger, *, cal: Calendar, holidays_verified,
 
     # ---- term-of-court inputs ------------------------------------------------------------
     if r.rid == "plea_withdrawal":
-        te = _plea_term_end(res, t, te, plea_date, county)
+        te = _plea_term_end(res, t, te, plea_date, county, term_end_verified, term_end_source)
     elif r.rid == "arrest_of_judgment" and te is None and county:
         te = term_end_for(county, t)
         res.warnings.append(f"Term end {te.isoformat()} derived from § 15-6-3 statutory terms for the term "
@@ -664,7 +851,7 @@ def _compute(r: Rule, res: Result, trigger, *, cal: Calendar, holidays_verified,
         raw, leap_adj = add_years(base, r.amount if not backward else -r.amount)
         if leap_adj:
             res.warnings.append("Leap-day trigger: anniversary moved to Feb 28 (earlier, conservative). No verified "
-                                "Georgia rule resolves this — result can never be VERIFIED.")
+                                "Georgia rule resolves this — result is always PROVISIONAL.")
 
     if tolled_days:
         raw = raw + dt.timedelta(days=tolled_days)
@@ -711,8 +898,11 @@ def _compute(r: Rule, res: Result, trigger, *, cal: Calendar, holidays_verified,
     res.internal_target = target.isoformat()
 
     reasons = []
-    if r.status != "VERIFIED":
-        reasons.append(f"rule status is {r.status}")
+    if res.source_verification != "PRIMARY_TEXT_INSPECTED":
+        reasons.append("cited primary text not established by the ledger: " + "; ".join(res.source_basis.get("problems") or ["unknown"]))
+    if backward:
+        reasons.append("backward count — the counting/roll convention for periods measured before an event is not "
+                       "settled or attorney-approved (checklist 08 § B)")
     if not trigger_verified:
         reasons.append("trigger date not verified against the filed/served document")
     if not holidays_verified:
@@ -726,7 +916,7 @@ def _compute(r: Rule, res: Result, trigger, *, cal: Calendar, holidays_verified,
         reasons.append("tolling applied")
     if any("Leap-day" in w for w in res.warnings):
         reasons.append("leap-day anniversary unresolved")
-    res.deadline_tier = "VERIFIED" if not reasons else "PROVISIONAL"
+    res.deadline_tier = "PRIMARY_SOURCE_CHECKED" if not reasons else "PROVISIONAL"
     if reasons:
         res.warnings.append("PROVISIONAL because: " + "; ".join(reasons) + ".")
 
@@ -738,36 +928,72 @@ def _official_gate(cal: Calendar) -> None:
                     f"GA-YYYY.txt read from georgia.gov, or drop --use-official-holidays (conservative mode).")
 
 
-def _plea_term_end(res: Result, t: dt.date, te: dt.date | None, plea_date, county) -> dt.date:
-    """§ 17-7-93(d) (HB 176 § 3-1, enrolled text read): "within 30 days of the entry of such judgment or within the
-    term of court in which such plea was entered, whichever is later". Two independent windows:
+HB176_EFFECTIVE = dt.date(2025, 5, 14)   # ledger H176-1: bill-as-passed text + Clark n.1 [A]; enacted Act not compared
+
+
+def _plea_term_end(res: Result, t: dt.date, te: dt.date | None, plea_date, county,
+                   term_end_verified: bool = False, term_end_source: str | None = None) -> dt.date:
+    """§ 17-7-93(d) (HB 176 § 3-1; text read from the bill as passed, LC 48 1509S/AP — ledger P-1): "within 30 days of
+    the entry of such judgment or within the term of court in which such plea was entered, whichever is later".
+    Two independent windows:
       (1) 30 days from JUDGMENT entry (the rule trigger `t`), and
-      (2) the TERM in which the PLEA was entered (plea date → term end, or an explicit --term-end).
-    The later controls. Plea and judgment in different terms is expected, not an error."""
+      (2) the TERM in which the PLEA was entered (plea date → § 15-6-3 term end, or an attested explicit --term-end).
+    The later controls. Plea and judgment in different terms is expected, not an error.
+    STOPs (Phase 2B, 2026-10-30): plea date unknown; plea before HB 176's effective date with judgment on/after it
+    (transitional applicability unresolved); an explicit term end that is neither the verified § 15-6-3 statutory end
+    for --county nor attested with --term-end-verified."""
     p = _as_date("plea date", plea_date)
-    if p is not None and p > t:
+    if p is None:
+        raise _Stop("Plea entry date unknown — supply --plea-date. § 17-7-93(d) runs from the term in which the PLEA "
+                    "was entered; without the plea date the plea term and transitional applicability cannot be "
+                    "confirmed. No deadline computed.")
+    if p > t:
         raise _Stop(f"Plea date {p.isoformat()} is after the judgment date {t.isoformat()} — check inputs.")
+    if p < HB176_EFFECTIVE <= t:
+        raise _Stop(f"Transitional applicability unresolved: plea entered {p.isoformat()} before HB 176's effective date "
+                    f"({HB176_EFFECTIVE.isoformat()}) but judgment entered {t.isoformat()} on/after it. Whether "
+                    "§ 17-7-93(d)'s later-of rule or the prior term-of-court rule governs has not been resolved (ledger "
+                    "H176-1, H176-2) — attorney decision; file protectively within the EARLIER of 30 days after judgment "
+                    "and the end of the plea term.")
+    statutory = None
+    if county:
+        statutory = term_end_for(county, p)   # KeyError (STOP) for counties without verified § 15-6-3 terms
     if te is None:
-        if p is None:
-            raise _Stop("Need the end of the term in which the PLEA was entered: supply --term-end, or --plea-date "
-                        "with --county to derive it (§ 17-7-93(d)). The 30-day window alone is not the whole rule.")
-        if not county:
-            raise _Stop("Plea date given but no --county/--term-end to locate the plea term.")
-        te = term_end_for(county, p)
+        if statutory is None:
+            raise _Stop("Plea date given but no --county (verified § 15-6-3 terms) or attested --term-end to locate the "
+                        "plea term. Court terms are not guessed.")
+        te = statutory
+        res.term_end_status = "STATUTORY DATA (§ 15-6-3 county table) — local orders not checked"
         res.warnings.append(f"Plea-term end {te.isoformat()} derived from § 15-6-3 statutory terms ({county}) for the "
                             "plea date; local orders may differ — verify.")
         if term_end_for(county, t) != te:
             res.warnings.append(f"Judgment ({t.isoformat()}) was entered in a later term than the plea "
                                 f"({p.isoformat()}); the statute uses the PLEA term — computed accordingly.")
     else:
-        if p is None:
-            res.warnings.append("Plea date not supplied; the explicit --term-end is treated as the end of the PLEA term — verify.")
-        elif te < p:
+        if te < p:
             raise _Stop(f"Term end {te.isoformat()} precedes the plea date {p.isoformat()} — term end must be the "
                         "last day of the term in which the plea was entered.")
-        elif county and term_end_for(county, p) != te:
+        if (te - p).days > 366:
+            # Phase 2D: warning, not STOP — no verified authority fixes a maximum term length (Phase 2C cutoff withdrawn).
+            res.warnings.append(f"CHECK ENTRY: explicit plea-term end {te.isoformat()} is more than a year after the plea "
+                                f"({p.isoformat()}). The § 15-6-3 terms recorded for the verified counties are well under a "
+                                "year, but no verified authority sets a maximum — confirm the term end against § 15-6-3 and "
+                                "the governing order before relying on it.")
+        if te != statutory and not term_end_verified:
+            raise _Stop(f"Explicit plea-term end {te.isoformat()} is not the verified § 15-6-3 statutory term end for a "
+                        "supplied county and was not attested (--term-end-verified). Court terms for unverified counties "
+                        "or local orders are not assumed.")
+        if te != statutory and not (term_end_source or "").strip():
+            raise _Stop("Attested plea-term end has no traceable source: supply --term-end-source (e.g., the local order, "
+                        "standing order, or clerk record relied on). An attestation without evidence is not accepted.")
+        if te != statutory:
+            res.term_end_status = f"CALLER-ATTESTED — NOT LEGALLY VERIFIED (source given: {term_end_source.strip()})"
+        if statutory is not None and statutory != te:
             res.warnings.append(f"Explicit term end {te.isoformat()} differs from the § 15-6-3 statutory end of the "
-                                f"plea term ({term_end_for(county, p).isoformat()}); explicit value used — confirm by local order.")
+                                f"plea term ({statutory.isoformat()}); attested value used — confirm by local order.")
+        elif statutory is None:
+            res.warnings.append("Explicit plea-term end used on the caller's attestation (no verified county data) — "
+                                "confirm against § 15-6-3 and any local order.")
     res.warnings.append("Tolling under § 17-7-93(d) reaches ONLY the statute of limitations and statutory speedy-trial "
                         "demand — NOT any appellate deadline. Calendar the § 5-6-35(a)(5.3) application separately "
                         "(rule plea_appeal_application; appeal_routes.py).")
@@ -859,6 +1085,12 @@ def _fmt(res: Result) -> str:
         lines.append(f"  STOPPED:   {res.stop_reason}")
     else:
         lines.append(f"  Deadline:  {res.legal_deadline}  [{res.deadline_tier}]  (holiday mode: {res.holiday_mode})")
+        if res.term_end_status:
+            lines.append(f"  Term end:  {res.term_end_status}")
+        att = res.inputs_attested_by_caller
+        lines.append(f"  Status:    arithmetic {res.arithmetic_status} · source {res.source_verification} · caller-attested "
+                     f"trigger={'yes' if att.get('trigger_date') else 'no'}, calendar={'yes' if att.get('holiday_calendar') else 'no'}"
+                     f" · attorney {res.attorney_approval} · {res.release_certification}")
         if res.internal_target:
             lines.append(f"  Target:    {res.internal_target}  [TARGET — internal only]")
         if res.state_duty_latest:
@@ -890,6 +1122,9 @@ def main(argv=None) -> int:
     ap.add_argument("--terms", help="comma-separated term start dates YYYY-MM-DD")
     ap.add_argument("--amended-judgment", action="store_true")
     ap.add_argument("--term-end", help="YYYY-MM-DD last day of the relevant term of court")
+    ap.add_argument("--term-end-verified", action="store_true",
+                    help="plea_withdrawal: caller attests the explicit --term-end was checked against § 15-6-3 and local orders")
+    ap.add_argument("--term-end-source", help="plea_withdrawal: the order/record supporting an attested --term-end (required with it)")
     ap.add_argument("--county", help="derive terms/term end from data/court_terms.json (§ 15-6-3); case-insensitive")
     ap.add_argument("--plea-date", help="plea_withdrawal: YYYY-MM-DD date the guilty plea was entered (required)")
     ap.add_argument("--court", choices=["superior", "state"], help="speedy_trial_demand: court (required)")
@@ -902,11 +1137,18 @@ def main(argv=None) -> int:
     ap.add_argument("--death-sentence", choices=["yes", "no"])
     ap.add_argument("--mailbox-date", help="habeas metadata only; never treated as filing date")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--attorney-approved", action="store_true",
+                    help="UNSUPPORTED — always STOPs: attorney approval cannot be set by a flag")
+    ap.add_argument("--certified", action="store_true",
+                    help="UNSUPPORTED — always STOPs: certification cannot be set by a flag")
     a = ap.parse_args(argv)
 
+    if a.attorney_approved or a.certified:
+        return _stop_exit(APPROVAL_FLAG_STOP)
     if a.list:
         for r in RULES.values():
-            print(f"{r.rid:26} {r.amount:>4} {r.unit:5} {r.direction:6} {r.status:10} {r.authority}  — {r.label}")
+            q = f"  [QUARANTINED: {', '.join(r.quarantine)}]" if r.quarantine else ""
+            print(f"{r.rid:26} {r.amount:>4} {r.unit:5} {r.direction:6} {r.status:17} {r.authority}  — {r.label}{q}")
         return 0
     if not a.rule:
         ap.error("--rule required (or --list)")
@@ -932,7 +1174,8 @@ def main(argv=None) -> int:
         res = compute(a.rule, a.trigger, cal=cal, holidays_verified=a.holidays_verified,
                       trigger_verified=a.trigger_verified, target_business_days=a.target_days,
                       tolled_days=a.tolled_days, court_terms=terms, amended_judgment=a.amended_judgment,
-                      term_end=a.term_end, traffic=a.traffic, death_sentence=a.death_sentence,
+                      term_end=a.term_end, term_end_verified=a.term_end_verified, term_end_source=a.term_end_source,
+                      traffic=a.traffic, death_sentence=a.death_sentence,
                       mailbox_date=a.mailbox_date, plea_date=a.plea_date, county=a.county, court=a.court,
                       indictment_date=a.indictment_date, leave_granted=a.leave_granted,
                       capital={"yes": True, "no": False}.get(a.capital), notice_mailed=a.notice_mailed)

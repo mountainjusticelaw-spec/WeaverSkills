@@ -1,5 +1,10 @@
 # 13 — Juvenile Delinquency (Juvenile Code, Title 15, Chapter 11)
 
+> **⛔ OPERATIONALLY DISABLED — DO NOT RELY ON THIS MODULE (attorney directive, Oct 30, 2026; SKILL.md § 0 rule 14).**
+> Nothing below may be used to advise on juvenile jurisdiction, deadlines, transfer, detention, disposition, or strategy. Its content is unverified (`[K]`/`[U]` only; no `[V]` rows) and may be outdated.
+> **For any juvenile request:** tell the attorney this module is unavailable; conduct fresh primary-source research under `references/02-research-protocol.md` (current Title 15, Chapter 11 text and the amending Acts' effective-date and applicability sections, controlling Georgia appellate authority, subsequent treatment); tag every proposition; and require attorney sign-off before any reliance.
+> This is a **temporary operational restriction, not abandonment** of juvenile defense — it remains within the skill's intended scope and will be rebuilt after independent verification and attorney approval.
+
 All `[K]` — Juvenile Code amended frequently; verify the version for the offense date.
 
 ## 1. Jurisdiction

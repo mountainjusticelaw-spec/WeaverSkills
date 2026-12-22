@@ -215,7 +215,7 @@ Full analysis tree: `templates/confrontation-analysis-tree.md`.
 **Governing law.**
 - **[V]** Two elements, both required: **testimonial** (primary purpose to create evidence for prosecution) **and hearsay** (offered for truth) (Gines, 324 Ga. 46, 70–72 (2026)) (EV-40).
 - **[V]** Smith v. Arizona decided only the "for truth" element. It is **not** a bright-line rule against all substitute experts (Gines). Statements in an autopsy report are not established as testimonial in Georgia (Gines).
-- **[V]** A surrogate analyst relaying an absent analyst's results was plain error, and the drug counts were reversed (Watkins, 320 Ga. 862 (2025)) (EV-41).
+- **[V]** A surrogate analyst relaying an absent analyst's results was plain error, and the drug counts were reversed (Watkins, 320 Ga. 862 (2025)) (EV-41). **Overruled in part by Gines, 324 Ga. 46 (2026)** — a violation also requires a separate showing that the statement is testimonial (PE-1; module 17).
 - **[V]** Most unpreserved Smith claims fail on prejudice (Felton). There is no violation where the expert gives an independent opinion and the report is not admitted (Johns) (EV-42).
 - **[V]** A **verified TPO petition** is "quintessentially testimonial" (Mardell, Oct. 27, 2026; Brown, 288 Ga. 404). Statements to **friends or family** right after a shooting are generally not testimonial (Welsch, 2026) (EV-43, EV-44).
 - **[V]** **Carrier business records** are non-testimonial (Gialenios) (EV-45).

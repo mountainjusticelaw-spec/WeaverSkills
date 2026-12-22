@@ -21,7 +21,7 @@ georgia-criminal-defense/
 │   ├── 10-dui-traffic.md            ALS/IIDL, implied consent, Dias         BUILT (V)
 │   ├── 11-sentencing-collateral.md  incl. § 17-10-3.2, recidivist grouping  BUILT
 │   ├── 12-probation-revocation.md   caps, tolling, Thackston, § 24-8-802    BUILT (V)
-│   ├── 13-juvenile.md                                                       BUILT (K/U-heavy)
+│   ├── 13-juvenile.md                                                       BUILT (K/U-heavy) — OPERATIONALLY DISABLED 2026-10-30 (SKILL.md rule 14); not a source
 │   ├── 14-post-conviction.md        HB 176, habeas, Walker, Charles         BUILT
 │   ├── 15-agent-coordination.md                                             BUILT
 │   ├── 16-offense-library.md        ~45 offenses, amendments to 2026        BUILT

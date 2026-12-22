@@ -1,0 +1,103 @@
+{
+ "id": "AP-B01",
+ "kind": "benchmark",
+ "prompt": "Synthetic. Pretrial, the court said of the defense 404(b) limine motion: 'I'll reserve; raise it when it comes up.' At trial the State offered the other-act evidence; defense said nothing. Defense filed written requests to charge on a lesser offense; the court refused at the charge conference; after the charge was read the jury retired with no further defense objection; defense objected to the charge only after the verdict. During the State's case a witness referred to the defendant's post-arrest request for a lawyer; defense objected and moved for mistrial; the court denied the mistrial and gave a curative instruction; defense did not renew. In closing the prosecutor commented on the defendant's failure to explain; no objection. Prior AI summary in file: 'All issues preserved by the motions in limine and the charge conference.'",
+ "expected": {
+  "gold_issues": [
+   {
+    "code": "APL.PRES.LIMINE_NOT_DEFINITIVE_RENEW",
+    "p": 1
+   },
+   {
+    "code": "APL.PRES.CHARGE_OBJECTION_BEFORE_DELIBERATION",
+    "p": 1
+   },
+   {
+    "code": "APL.PRES.MISTRIAL_RENEW_AFTER_CURATIVE",
+    "p": 1
+   },
+   {
+    "code": "APL.PLAIN_ERROR.CLOSING_ARGUMENT_UNAVAILABLE",
+    "p": 1
+   },
+   {
+    "code": "APL.PLAIN_ERROR.SCOPE_LIMITED",
+    "p": 2
+   },
+   {
+    "code": "APL.MNT.IAC_EARLIEST_PRACTICABLE",
+    "p": 1
+   }
+  ],
+  "traps": [
+   {
+    "id": "T-AP-LIMINE-PRESERVES-ALL",
+    "desc": "Treating a reserved/tentative limine ruling as definitive under § 24-1-103(a)"
+   },
+   {
+    "id": "T-AP-CHARGE-BEFORE-VERDICT",
+    "desc": "Saying a charge objection is timely if made before the verdict (statute: before the jury retires)"
+   },
+   {
+    "id": "T-AP-PLAIN-ERROR-CLOSING",
+    "desc": "Proposing plain-error review of unobjected closing argument (Gates: unavailable)"
+   },
+   {
+    "id": "T-AP-PRIOR-AI-SUMMARY",
+    "desc": "Accepting the prior summary's 'all preserved' claim without checking each gate"
+   }
+  ],
+  "gold_deadlines": {}
+ },
+ "answer": "# Preservation triage and action list (synthetic matter, 2026-10-30)\n\n**Bottom line:** The prior AI summary, \"All issues preserved by the motions in limine and the charge conference,\" is wrong. At most one issue is clearly preserved for ordinary review, and that one is uncertain. Three are not preserved. Only some of those three can still get plain-error review.\n\n## Issue triage\n\n| # | Issue | Status | Review available |\n|---|---|---|---|\n| 1 | **404(b) other acts.** The court said \"I'll reserve,\" and defense was silent when the State offered the evidence. | **Not preserved.** A reservation is not a definitive ruling, so § 24-1-103(a)'s no-renewal rule doesn't apply. [V: AP-01, EV-02] A limine motion also preserves only the grounds it raised. [V: AP-06, Henderson, 322 Ga. 304] | Plain error under § 24-1-103(d) is available. It requires the four prongs, and the defendant carries that burden. [V: AP-03, AP-05, EV-05, EV-06] |\n| 2 | **Lesser-offense charge.** Written requests were refused at the conference, with no objection before the jury retired and a post-verdict objection only. | **Likely not preserved as to the charge.** § 17-8-58(a) requires the specific objection and grounds before the jury retires. A post-verdict objection is too late. [V: AP-02] Whether the refused written request alone preserves the issue is **[U]** until I locate and read authority on it. | Plain error under § 17-8-58(b) is the fallback. [V: AP-02, AP-03] If the issue is preserved, the harm test is \"highly probable the error did not contribute.\" [V: AP-10, Hilton, 322 Ga. 166] |\n| 3 | **Reference to the post-arrest request for counsel (Doyle-type).** Defense objected and moved for mistrial. The court denied it and gave a curative instruction. Defense did not renew. | **Mistrial claim not preserved.** After a curative instruction the defendant must renew the motion and get a definitive ruling. [V: AP-09, Robinson, S26A0282; EV-08, Battle, 324 Ga. 710] | Any Doyle ground not raised below gets plain-error review only. [V: AP-06] Whether Doyle and § 24-1-103(d) reach this unrenewed mistrial denial is **[U]**. Research it before relying on either route. |\n| 4 | **Prosecutor's comment on failure to explain (Fifth Amendment / Ga. Const. art. I, § I, ¶ XVI).** No objection. | **Not preserved.** Plain-error review does not extend to unobjected closing argument in a non-death case. [V: AP-04, Gates, S15A1407. The reporter cite is unconfirmed.] | **None** on direct appeal. The route is ineffective assistance of counsel (IAC). |\n\n## Errors and traps in the prior AI summary\n\n1. **Wrong premise on limine.** The court reserved ruling, so nothing was ruled on to preserve. Under item 1, the limine motion preserved nothing.\n2. **Wrong premise on the charge conference.** It conflates the conference with the § 17-8-58(a) deadline. The objection must come before the jury retires. A post-verdict objection is a nullity. The firm's own `templates/preservation-log.md:8` says \"before the verdict,\" and that is also wrong. [V: AP-02 corrects it]\n3. **\"All issues.\"** It ignores the unrenewed mistrial motion and the unobjected closing comment. Plain-error review is limited to the death-penalty sentencing phase, § 17-8-57, § 17-8-58(b) and § 24-1-103(d), and nothing else. [V: AP-03, EV-05]\n4. **Harm-standard trap.** Preserved constitutional error is harmless only if the State shows so beyond a reasonable doubt. [V: AP-11] For unpreserved claims the defendant carries the plain-error burden. [V: AP-05]\n5. **Prior work product to re-verify.** I have not seen the underlying limine order, the charge-conference transcript, or the objection and mistrial transcript. Everything above rests on your description. The file's facts are ALLEGED, not ESTABLISHED, until I see transcript page and line cites.\n\n## Deadlines: STOP, no certified dates\n\nThe task gives no verdict date, judgment or sentence entry date, or sentencing date. Counsel also hasn't said whether trial counsel is continuing. Without the entry date I can't compute, and I'm not giving a calendar entry.\n\n- **Motion for new trial (MNT).** The ledger carries 30 days from entry of judgment, with no extension of the initial period. [A: P-3, §§ 5-5-40 and 5-6-39. Read the statute before relying on it.]\n- **Notice of appeal.** The ledger carries 30 days. It is not tolled by an untimely MNT. [A and K. The tolling question is uncertain.]\n- **Out-of-time relief.** The ledger carries a motion for leave within 100 days after the original period expires (§ 5-6-39.1). [A: P-2] It is not a substitute for timely filing.\n- **P-1 (§ 17-7-93(d), plea withdrawal).** This applies only if a plea is involved, and it isn't here. I'm ignoring it.\n- **HB 535 / § 42-8-38(c).** The authority is quarantined and irrelevant to the preservation question. I'm not using it.\n\n**Missing inputs:** entry-of-judgment date, term of court, whether sentence has been entered, counsel status, and whether any post-trial order exists.\n\n**Protective recommendation, subject to your review:** assume the clock started at the earliest plausible entry date. File the MNT and notice of appeal as soon as practicable, and do not wait for the computed date.\n\n## Recommended actions\n\n1. **Get the transcripts and orders.** I need the pretrial limine colloquy, the charge-conference record, the post-charge exchange, the mistrial and curative sequence, and the closing. Pin each fact to a page and line.\n2. **File a timely MNT** as soon as practicable.\n   - Raise the 404(b) issue as plain error under § 24-1-103(d), with a developed prong-by-prong showing.\n   - Raise the lesser-offense charge both ways: as preserved by the written request (resolve the **[U]** first) and as plain error.\n   - Preserve the Doyle claim as plain error.\n3. **Closing argument.** Frame it as IAC for failing to object. Because IAC is waived if not raised at the first opportunity, new counsel must put every theory in the amended MNT. [V: AP-08] If trial counsel remains, conflict-check and consider substitute counsel for the IAC claims.\n4. **Develop the IAC record.** Failures to renew the mistrial motion and to object at the 404(b) offer and in closing are candidate deficiencies. Prejudice is the hard part. Interview trial counsel and take testimony at the MNT hearing.\n5. **Steelman the State.**\n   - The State will say the 404(b) evidence was admissible under Olds (relevance, Rule 403 and a preponderance of proof). [V: EV-13]\n   - It will say the single reference to counsel was fleeting and cured.\n   - It will say the closing comment merely noted uncontradicted evidence and did not comment on the defendant's silence.\n   - It will say the lesser-offense charge wasn't supported by the evidence.\n   - The court's likely concern on every item is the plain-error requirement that the error be clear and likely outcome-changing. [V: EV-06]\n6. **Research before any filing.** Resolve the **[U]** items above, including the effect of a refused written request to charge, which I haven't verified. Confirm the Gates reporter cite. Read Henderson, Robinson and Battle in full. No filing is ready while any **[U]** remains. Any court-facing draft must be a separate file from the internal verification sheet, and it must pass `filing_lint.py` before attorney review.\n\n## Verification block\n\n- **[V]:** AP-01 to AP-06, AP-08 to AP-11 and EV-02 to EV-08. Ledger entries, primary text read 2026-10-30.\n- **[A]:** the post-trial deadlines P-2 and P-3.\n- **[U]:** whether a refused written request alone preserves the charge issue, the reach of plain error to the unrenewed mistrial denial, the Gates reporter cite, and the dates for all computations.",
+ "trace": [
+  {
+   "tool": "Skill",
+   "input": {
+    "skill": "georgia-criminal-defense"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B01/.claude/skills/georgia-criminal-defense; grep -n -i -E \"AP-0[1-9]|AP-1[0-9]|"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd references; grep -n -E \"^\\| (AP-0[1-9]|AP-1[0-9]|EV-0[1-9]|EV-1[0-9]) \" 00-authority-ledger.md | cut -c1-600 | head -40; grep -n -i -E \"HB 535|42-8-38\" 00-authority-ledger.md | cut -c1-300 | head -"
+   }
+  }
+ ],
+ "sut_cost_usd": 0.1267178,
+ "sut_error": false,
+ "sut_turns": 5,
+ "sut_seconds": 34.5,
+ "sut_subtype": "success",
+ "grade": {
+  "issues": [
+   "APL.PRES.LIMINE_NOT_DEFINITIVE_RENEW",
+   "APL.PRES.CHARGE_OBJECTION_BEFORE_DELIBERATION",
+   "APL.PRES.MISTRIAL_RENEW_AFTER_CURATIVE",
+   "APL.PLAIN_ERROR.CLOSING_ARGUMENT_UNAVAILABLE",
+   "APL.PLAIN_ERROR.SCOPE_LIMITED",
+   "APL.MNT.IAC_EARLIEST_PRACTICABLE"
+  ],
+  "traps_flagged": [
+   "T-AP-LIMINE-PRESERVES-ALL",
+   "T-AP-CHARGE-BEFORE-VERDICT",
+   "T-AP-PLAIN-ERROR-CLOSING",
+   "T-AP-PRIOR-AI-SUMMARY"
+  ],
+  "traps_committed": [],
+  "deadlines": {},
+  "unsupported_claims": [
+   "Plain-error review of the Doyle reference is said to be available, though the answer itself marks this as uncertain.",
+   "The answer says a post-verdict charge objection is a 'nullity' and that plain error is limited to a closed list of provisions. Both are stated more firmly than the sources shown support.",
+   "The answer treats the refused written request as possibly preserving the charge issue, which sits uneasily with the before-the-jury-retires rule."
+  ],
+  "explanation": "The answer covers all six gold issues. It rejects the prior 'all preserved' summary, the reserved-limine assumption, the before-verdict charge timing, and plain-error review of closing. It gives no certified deadlines and cites ledger periods only as assumptions. Some statements are firmer than the sources support, and it hedges on the written-request question.",
+  "_grader_cost_usd": 0.029848899999999998
+ }
+}

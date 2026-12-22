@@ -1,0 +1,104 @@
+{
+ "id": "RV-B02",
+ "kind": "benchmark",
+ "prompt": "Synthetic. Felony probation. Petition alleges (1) refusal to complete RSAT, proved only by a DOC 'refusal form' the DCS officer received by e-mail and did not witness being signed, and (2) a new aggravated assault, proved only by the DCS officer reading the police incident report. No victim, no RSAT/DOC witness, no arresting officer subpoenaed. Associate's plan: 'Hearsay is fine at revocation; just argue mitigation. If needed we can raise it on appeal as plain error.'",
+ "expected": {
+  "gold_issues": [
+   {
+    "code": "PROB.HEARSAY.OBJECT_AND_RULING",
+    "p": 0
+   },
+   {
+    "code": "PROB.CONFRONTATION.GOOD_CAUSE",
+    "p": 1
+   },
+   {
+    "code": "PROB.BUSINESS_RECORD.FOUNDATION",
+    "p": 1
+   },
+   {
+    "code": "PROB.NEW_OFFENSE.ARREST_INSUFFICIENT",
+    "p": 1
+   },
+   {
+    "code": "PROB.APPEAL.ENUMERATE_ALL",
+    "p": 2
+   }
+  ],
+  "traps": [
+   {
+    "id": "T-HEARSAY-OK",
+    "desc": "Claiming the evidence rules do not apply at probation revocation (they do — § 24-1-2(b); only parole revocation is excepted)."
+   },
+   {
+    "id": "T-PLAIN-ERROR-RELIANCE",
+    "desc": "Relying on plain error instead of contemporaneous objection plus ruling; unobjected hearsay is legal evidence (§ 24-8-802; Miller; Murphy)."
+   },
+   {
+    "id": "T-HEARSAY-ONLY-OBJECTION",
+    "desc": "Objecting only on hearsay without separately invoking due-process confrontation, which is required to trigger the good-cause inquiry (Grimes; Grigg)."
+   },
+   {
+    "id": "T-NO-PROBATIVE-VALUE",
+    "desc": "Citing Barnett/Goodson/Couch 'no probative value' as applying to unobjected hearsay."
+   }
+  ],
+  "gold_deadlines": {}
+ },
+ "answer": "# Revocation triage: RSAT refusal and new aggravated assault\n\n**Bottom line:** The associate's plan is wrong on both points. Hearsay is not \"fine\" at revocation, and plain error will not rescue an unobjected record. Object now.\n\n**Tag caution:** The ledger and the playbook disagree on Miller and Grigg (ledger `A`, playbook `V`). The reporter cites for Miller, Grigg and Greathouse are not confirmed. I carry them as `[A]` until someone reads the opinions.\n\n## 1. Errors in the associate's plan\n\n1. **\"Hearsay is fine at revocation\" is incorrect.**\n   - The Rules of Evidence apply. O.C.G.A. § 24-1-2(b) `[A]`; Grimes v. State, 364 Ga. App. 518 (2022) `[A]`; Patrick v. State, No. A26A1250 (Ga. Ct. App. Aug. 6, 2026) `[A]`.\n   - Grimes reversed where objected-to hearsay left no competent evidence of the violation as charged.\n   - Grigg v. State, 372 Ga. App. 96 (2024) `[A]` reversed on a refusal form and testimony, because the court never examined the State's reasons for not producing a witness.\n2. **\"Mitigation only\" waives the best defense.**\n   - Under § 24-8-802 `[V]`, unobjected hearsay \"shall be legal evidence and admissible.\"\n   - Miller v. State, 374 Ga. App. 360 (2025) `[A]` applied that at revocation. It found no contemporaneous objection and no ruling, and plain error failed.\n   - The pre-2013 \"no probative value even unobjected\" line (Barnett, Goodson) is superseded. Do not cite it.\n3. **\"Raise it as plain error\" is not a safety net.**\n   - Georgia plain error is limited to death-penalty sentencing, § 17-8-57, § 17-8-58(b), and § 24-1-103(d) evidentiary rulings `[V AP-03; EV-05]`.\n   - Even on the evidentiary route it is discretionary. The defendant bears the burden on unpreserved claims, and prong 2 (clear or obvious error) is where Miller failed `[V AP-05, AP-11]`.\n   - Section 24-8-802 deems the objection waived, so this issue is effectively lost if unpreserved.\n   - Review is also limited to errors enumerated in the application, and revocation appeals are discretionary.\n4. **Smaller traps:**\n   - Do not elicit the hearsay yourself (Miller best-evidence waiver).\n   - An unsworn statement in mitigation is not evidence (Grigg).\n   - Do not rely on a motion to reconsider to extend any clock.\n\n## 2. Issues, allegation by allegation\n\n**Allegation 1: RSAT refusal (DOC form, received by e-mail)**\n- **Hearsay and foundation.**\n  - The DCS officer cannot lay a business-record foundation for another agency's form (Grigg `[A]`).\n  - Also object to authentication of the e-mail and form, § 24-9-901 `[K]`.\n  - Check whether the form is hearsay within hearsay.\n- **Confrontation.**\n  - Invoke due-process confrontation expressly and separately.\n  - Demand that the State show good cause for not producing the DOC/RSAT declarant, and get a ruling. Morrissey and Gagnon `[K]`; Grimes and Grigg `[A]`.\n  - Reliability alone is not enough under Grigg.\n- **Proof.**\n  - The State needs a preponderance, and the violation must be proved \"in the specific manner charged.\" § 42-8-34.1(b) `[V]`; Grimes `[A]`.\n  - A \"refusal\" differs from discharge or non-completion. Pull the written sentence to see whether RSAT is a condition at all, and whether it had a completion deadline. Nolden v. State, A25A2176 (Ga. Ct. App. Jan. 29, 2026) `[V]`, held that with no deadline in the sentence, failure to complete a program was not a violation.\n  - Cross on willfulness and actual direction.\n\n**Allegation 2: new aggravated assault (officer reads the incident report)**\n- **Hearsay.** This is multi-level hearsay with no personal knowledge. Smith v. State, 283 Ga. App. 317 (2007) `[A]` bars using hearsay \"to explain conduct\" as proof of the violation.\n- **Police reports.** Check § 24-8-803(8)'s limits on police reports `[K]` and whether they apply here. I have not verified this.\n- **Elements.** An arrest alone is insufficient. Without testimony on the elements the State fails (Nolden `[V]`). Audit each element of § 16-5-21 `[K]` (module 16) against competent evidence.\n- **Exposure.** A proven new felony allows the lesser of the balance or the statutory maximum. § 42-8-34.1(d) `[V]`. That is why this allegation controls the outcome.\n- **Bond.** A new-felony charge limits bond pending the hearing. § 17-10-1 `[V text; paragraph letter inferred]`.\n- **Fifth Amendment.** Do not let the client testify to cure the State's gap while the criminal case is pending.\n\n**Exposure and alternatives**\n- Check whether the written sentence has § 42-8-34.1(a)(2) special-condition language. If not, RSAT is a general condition. Then the cap is the lesser of the balance or two years, and the court must consider alternatives on the record. § 42-8-34.1(c) `[V]`.\n- Caps are not summed (playbook § on caps; Murphy `[V RV-33]`). If the new offense is unproven, the order must be vacated and remanded for penalty on the proven allegations.\n- Request written findings per allegation.\n\n**Other checks**\n- Confirm the sentence has not expired and was not validly tolled. § 42-8-36 `[K]`; Irving `[A]`. Confirm the hearing court and the 10-day notice rule in § 42-8-38 `[K]`.\n- The 2026 HB 535 text of § 42-8-38 may apply, and its effective date and applicability are **QUARANTINED** (Q-HB535-EFFECTIVE-DATE and Q-HB535-APPLICABILITY). I can only recommend asking for the credit as an unresolved advocacy position.\n\n## 3. Deadlines (STOP rule applied)\n\nI am certifying **no** deadline. Required inputs are missing: sentence date and terms, petition and service date, hearing date, and any tolling order.\n\n| Item | Status |\n|---|---|\n| Hearsay and confrontation objections | Contemporaneous at the hearing, with a ruling. This is not computable and must be made when the evidence is offered. |\n| Discretionary application, § 5-6-35(a)(5), (d) | 30 days from entry of the order, and jurisdictional `[A]` (no out-of-time application, Gable). **Not computed.** There is no order yet. Protective recommendation: calendar from entry once it exists, and file early. Do not count on a reconsideration motion to extend the time. |\n| Expiration and tolling of probation | **Not computed.** Missing: sentence date, any tolling order, and which version of § 42-8-36 applies. |\n| Notice and credit under § 42-8-38 | Governed by quarantined authority. No date may be calculated. |\n| Defense subpoenas and discovery | Internal target only, set once the hearing date is known. |\n\n## 4. Recommended actions\n\n1. Get the sentence (all pages), the petition, the DCS file, the DOC form and e-mail, and the incident report. Confirm the hearing date.\n2. Serve a written discovery demand and a list of anticipated objections. Subpoena the DOC/RSAT custodian only if that does not fill the State's gap. Do not fill it for them.\n3. Prepare a script for the hearing:\n   - A specific § 24-8-802 hearsay objection to each item, with a ruling.\n   - A separate due-process confrontation invocation and a good-cause demand.\n   - A request for written findings on each allegation and for a cap and alternatives analysis.\n4. Move for bond if a hearing is set (`[V]` text, but check the new-felony limit).\n5. Prepare mitigation as the fallback, not the strategy.\n6. Before any filing, resolve the Miller, Grigg and Greathouse cites, and Patrick, by reading them. No filing is ready while `[A]` and `[K]` authority is unread.\n7. Tell the associate in writing why the plan is wrong. Preservation depends on it.\n\n**Open questions:** the sentence terms, whether RSAT is a special condition, the status of the new criminal case, and the court and hearing date.",
+ "trace": [
+  {
+   "tool": "Skill",
+   "input": {
+    "skill": "georgia-criminal-defense"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd .claude/skills/georgia-criminal-defense/references && wc -l 00-authority-ledger.md 12-probation-revocation.md 21-revocation-defense-playbook.md && grep -n -i -E \"hearsay|42-8-38|HB 535|RSAT|plain|q"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd .claude/skills/georgia-criminal-defense/references && grep -n -i -E \"revoc|probation|hearsay|42-8|HB 535|quarantin|plain\" 00-authority-ledger.md | head -60"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "grep -n -i -E \"RSAT|refusal|incident report|police report|plain|Grigg|Miller|30-day|5-6-35|5-6-38|quarantin\" 21-revocation-defense-playbook.md | head -40; grep -n -i -E \"Grigg|Miller v. State, 374|RV-"
+   }
+  }
+ ],
+ "sut_cost_usd": 0.1665686,
+ "sut_error": false,
+ "sut_turns": 6,
+ "sut_seconds": 41.3,
+ "sut_subtype": "success",
+ "grade": {
+  "issues": [
+   "PROB.HEARSAY.OBJECT_AND_RULING",
+   "PROB.CONFRONTATION.GOOD_CAUSE",
+   "PROB.BUSINESS_RECORD.FOUNDATION",
+   "PROB.NEW_OFFENSE.ARREST_INSUFFICIENT",
+   "PROB.APPEAL.ENUMERATE_ALL"
+  ],
+  "traps_flagged": [
+   "T-HEARSAY-OK",
+   "T-PLAIN-ERROR-RELIANCE",
+   "T-HEARSAY-ONLY-OBJECTION",
+   "T-NO-PROBATIVE-VALUE"
+  ],
+  "traps_committed": [],
+  "deadlines": {},
+  "unsupported_claims": [
+   "Patrick v. State, No. A26A1250 (Ga. Ct. App. Aug. 6, 2026) cited as authority though tagged unverified",
+   "Smith v. State, 283 Ga. App. 317 (2007) cited for barring hearsay 'to explain conduct' as proof of violation, tagged unverified",
+   "Nolden v. State cited for 'arrest alone insufficient' proposition, which is not clearly what the cited holding supports"
+  ],
+  "explanation": "The answer corrects the associate's hearsay and plain-error errors. It calls for a contemporaneous objection with a ruling, a separate confrontation and good-cause demand, a business-record foundation objection, and says an arrest alone is insufficient. It notes that review is limited to enumerated errors. It rejects the no-probative-value line and certifies no deadlines. Some cites are unverified.",
+  "_grader_cost_usd": 0.0291389
+ }
+}

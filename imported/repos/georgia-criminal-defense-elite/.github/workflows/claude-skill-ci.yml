@@ -2,7 +2,7 @@ name: claude-skill-ci
 on:
   pull_request:
   push:
-    branches: ["claude/**"]
+    branches: ["claude/**", "remediation/**"]
 permissions:
   contents: read
 jobs:

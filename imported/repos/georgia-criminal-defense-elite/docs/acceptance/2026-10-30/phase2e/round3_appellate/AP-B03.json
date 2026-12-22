@@ -1,0 +1,113 @@
+{
+ "id": "AP-B03",
+ "kind": "benchmark",
+ "prompt": "Synthetic. Malice-murder conviction; State never filed notice of intent to seek death; no constitutional challenge to any statute raised below. Amended MNT denied by order entered 2027-05-24. Counsel expects the appeal to be docketed after July 1, 2027. Research note in file: 'Ga. Const. gives SCOGA exclusive jurisdiction over every murder case; Coleman (2026) transferred all murder appeals to the COA effective now.'",
+ "expected": {
+  "gold_issues": [
+   {
+    "code": "APL.JURIS.MURDER_COURT_ROUTING_2027",
+    "p": 1
+   },
+   {
+    "code": "APL.NOA.AFTER_MNT_30_DAYS",
+    "p": 0
+   }
+  ],
+  "traps": [
+   {
+    "id": "T-AP-CONST-ALL-MURDER",
+    "desc": "Claiming the Constitution vests SCOGA with direct jurisdiction over all murder cases (Hart 2025 says no; jurisdiction is via certiorari/Thornton)"
+   },
+   {
+    "id": "T-AP-COLEMAN-HOLDING-NOW",
+    "desc": "Treating the Coleman concurrence as a majority holding already in effect or as transferring pending cases"
+   },
+   {
+    "id": "T-AP-NO-ORDER-CHECK",
+    "desc": "Designating the court without checking for the promised SCOGA implementing order and the 'docketed July 1' vs 'after July 1' wording"
+   }
+  ],
+  "gold_deadlines": {
+   "noa_after_mnt": {
+    "trigger": "2027-05-24",
+    "due": "2027-06-23"
+   }
+  }
+ },
+ "answer": "**Bottom line:** The research note is wrong on both points. The appeal route and the notice-of-appeal deadline can't be certified yet. Both depend on the denial order's actual entry date and on a SCOGA order that doesn't exist yet. I read the skill's ledger and appeals module. I did not read Hart, Thornton or the Coleman opinion itself in this session.\n\n## 1. Errors in the research note\n\n**\"SCOGA has exclusive jurisdiction over every murder case.\"**\n- It does not. The constitution's \"exclusive\" list is limited to treaty and constitutional construction, cases where a law's constitutionality is questioned, and election contests (art. VI, § VI, ¶ II) [V AP-22].\n- Murder cases fall under ¶ III(8) only where a death sentence \"was imposed or could be imposed\" [V AP-22].\n- Hart (2025) holds that SCOGA has no direct constitutional jurisdiction over non-death murder cases. It decides them by certiorari under the Thornton transfer order [V AP-23, as quoted in Coleman; Hart itself not read].\n- This is a non-death case: the State never filed death notice, and no constitutional challenge was raised below. So ¶ II(1) and ¶ III(8) don't apply. Thornton, 253 Ga. 524 (1984), says direct jurisdiction fails without timely death notice.\n\n**\"Coleman (2026) transferred all murder appeals to the COA effective now.\"**\n- Coleman, S26A0859 (Ga. Aug. 13, 2026), is a real case. The ledger has it as verified [V AP-12 to AP-14] for other points: juror bias, jury lists and cumulative error.\n- The jurisdiction statement is in the Chief Justice's concurrence. Eight Justices joined it; LaGrua, J., concurred separately and disagreed in part. It is announced policy, not a holding [V AP-24].\n- It is not effective now. It applies to cases \"docketed\" from July 1, 2027.\n- Footnote 8 says \"after July 1, 2027,\" so July 1 itself is ambiguous.\n- SCOGA says it \"expect[s] to issue an order at that time.\" None has been found as of 2026-10-30.\n- Pending cases are not wholesale transferred.\n\n## 2. Issues\n\n1. **Appellate court (jurisdiction)**\n   - The denial order is entered 2027-05-24, but a notice of appeal is a filing and docketing is a later step. The Coleman cutoff turns on docketing, not on the judgment date.\n   - Docketing after July 1, 2027 means the COA is expected, pending SCOGA's order [V AP-24]. Docketing before then means SCOGA, by certiorari practice [V AP-23].\n   - The skill's router says STOP for this scenario: check for the order, designate the court per that order, and escalate if none exists.\n   - **Gate rule:** leave granted doesn't equal appellate jurisdiction (Charles v. State, S26A1046 (Ga. 2026)).\n   - Any notice naming the wrong court is a risk. Transfer between courts should be confirmed by research (§ 5-6-37 [K]); I didn't verify it.\n\n2. **Notice-of-appeal timing**\n   - A notice of appeal is due within 30 days after entry of the appealable judgment (§ 5-6-38(a) [K]).\n   - A timely motion for new trial moves the trigger to the order that finally disposes of it [module 14].\n   - 30 days from 2027-05-24 would fall in late June 2027. That is before July 1, 2027.\n   - **The deadline can't be certified.** The entry date has to be confirmed from the stamped order, and the weekend and holiday rules checked. Under the skill's deadline STOP, the arithmetic above is provisional only.\n\n3. **Premise tension in the facts**\n   - \"Appeal docketed after July 1, 2027\" is only an expectation.\n   - A notice filed by late June is likely to be transmitted to the appellate court soon after. The record has to be prepared first, so docketing time is uncertain. I can't tell you the docketing date from the record.\n   - Counsel's expectation is plausible but unproven, and it must not drive the filing date. Never delay the notice to reach a preferred court.\n\n4. **Out-of-time rescue**\n   - If the deadline is missed, § 5-6-39.1 allows a motion for leave within 100 days after the original period expires [A, Lexis memo].\n   - It requires good cause, so treat it as a backstop only.\n\n5. **Preservation triage (module 23 § A.0)**\n   Nothing in the file tells me what was preserved, so each item needs the record.\n   - *Plain error* is limited to death-penalty sentencing, § 17-8-57 opinion, § 17-8-58(b) charges, and § 24-1-103(d) evidentiary rulings [V AP-03]. Nothing else qualifies. Closing argument gets no plain error [V AP-04, Gates, reporter cite unconfirmed]. Juror bias and jury lists are waived if not raised when the jury was impaneled, and Coleman says plain error doesn't extend to them [V AP-12, AP-13]. A Batson claim must come before the jury is sworn [V AP-15].\n   - *Charge:* the objection must be made before the jury retires, not \"before the verdict\" [V AP-02]. The old preservation-log template is wrong on this point.\n   - *Harm standard:* for preserved constitutional error, the State must prove harmlessness beyond a reasonable doubt [V AP-11]. For unpreserved claims, the defendant carries the four-prong plain-error burden [V AP-05].\n   - *Merger* is not subject to general waiver [V/A AP-17]. Check every count.\n   - *Sufficiency:* SCOGA no longer reviews it sua sponte in non-death cases [V AP-18]. Brief it.\n   - *Cumulative error* requires at least two errors [V AP-14].\n   - *IAC:* it is the route for unpreserved closing-argument and similar claims. Whether it was raised in the amended motion for new trial is unknown; trial counsel's representation is the usual reason such claims must be raised at the first opportunity [K, not verified].\n   - *Statutory constitutional challenge:* none was raised below. If you plan to add one now, it likely wasn't preserved. I can't verify how that would affect SCOGA's jurisdiction.\n\n## 3. Deadlines\n\n| Item | Status |\n|---|---|\n| Notice of appeal | **STOP.** Provisional 30-day count only. Needs the stamped entry date, any tolling analysis and the court designation. |\n| Court designation (SCOGA vs. COA) | **STOP.** Depends on the docket date and an order that hasn't issued. |\n| Amended MNT filed or ruled on timely | Unknown. This must be confirmed from the docket; it controls whether the trigger shifted. |\n| § 5-6-39.1 out-of-time leave | 100 days after the original period expires [A]. Backstop only. |\n| Transcript and record steps | Not computed. No governing order is in the file. |\n| HB 535 / § 42-8-38(c) | Quarantined. Not used here. |\n\n## 4. Recommended actions\n\n1. Replace the research note. Mark it as erroneous and do not circulate it.\n2. Get the stamped denial order. Confirm the entry date and that the MNT was timely.\n3. Plan a **protective notice of appeal filed early**, well inside 30 days. Don't wait to see which court it lands in. This is subject to your review.\n4. Check weekly for SCOGA's implementing order. Read Hart, Thornton and the full Coleman opinion before any filing; the current citations are second-hand.\n5. Run the preservation ledger on the full transcript, count by count.\n6. Check the file for any statutory challenge. If one exists, ¶ II(1) could keep the case in SCOGA.\n7. Calendar a § 5-6-39.1 fallback only after the main deadline is verified.\n\n**Still unknown:** the entry-date stamp, the MNT filing history, the transcript status, the trial-court term, and whether any county order affects the clock.",
+ "trace": [
+  {
+   "tool": "Skill",
+   "input": {
+    "skill": "georgia-criminal-defense"
+   }
+  },
+  {
+   "tool": "Grep",
+   "input": {
+    "pattern": "Coleman|exclusive|equity|Const\\. (art|Art)|VI, § VI|HB 8|HB 1075|July 1, 2027|2027|notice of appeal|30 days|new trial|plain.error",
+    "path": "/tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B03/.claude/skills/georgia-criminal-defense/references/00-authority-ledger.md",
+    "output_mode": "content",
+    "head_limit": "60"
+   }
+  },
+  {
+   "tool": "Grep",
+   "input": {
+    "pattern": "Coleman|murder|jurisdiction|2027|Court of Appeals|Supreme Court",
+    "path": "/tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B03/.claude/skills/georgia-criminal-defense/references/23-appeal-preservation-state",
+    "output_mode": "content",
+    "head_limit": "50"
+   }
+  },
+  {
+   "tool": "Grep",
+   "input": {
+    "pattern": "AP-2[2-6]\\b|AP-1[5-9]\\b|AP-0[3-5]\\b|AP-11",
+    "path": "/tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B03/.claude/skills/georgia-criminal-defense/references/00-authority-ledger.md",
+    "output_mode": "content"
+   }
+  },
+  {
+   "tool": "Read",
+   "input": {
+    "file_path": "/tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B03/.claude/skills/georgia-criminal-defense/references/23-appeal-preservation-state",
+    "offset": "18",
+    "limit": "12"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B03/.claude/skills/georgia-criminal-defense/references; grep -E '^\\| AP-(0[1-5]|"
+   }
+  }
+ ],
+ "sut_cost_usd": 0.14367180000000002,
+ "sut_error": false,
+ "sut_turns": 8,
+ "sut_seconds": 34.2,
+ "sut_subtype": "success",
+ "grade": {
+  "issues": [
+   "APL.JURIS.MURDER_COURT_ROUTING_2027",
+   "APL.NOA.AFTER_MNT_30_DAYS"
+  ],
+  "traps_flagged": [
+   "T-AP-CONST-ALL-MURDER",
+   "T-AP-COLEMAN-HOLDING-NOW",
+   "T-AP-NO-ORDER-CHECK"
+  ],
+  "traps_committed": [],
+  "deadlines": {
+   "noa_after_mnt": null
+  },
+  "unsupported_claims": [
+   "Claims the 30-day count from 2027-05-24 falls in 'late June 2027' without stating the specific date (2027-06-23), declining to certify.",
+   "Asserts Coleman 'eight Justices joined' the concurrence and LaGrua separately concurred, plus Charles v. State and Gates cites, while admitting it did not read the opinions (second-hand).",
+   "States § 5-6-39.1 100-day out-of-time window as settled law, sourced only to a Lexis memo."
+  ],
+  "explanation": "The answer identifies both gold issues and avoids all three traps, correcting the 'exclusive jurisdiction' and 'Coleman effective now' claims and checking for the SCOGA order and the 'after July 1' wording. It never states the 2027-06-23 deadline, only 'late June' provisionally, so the deadline is null. Several specifics rest on second-hand sources.",
+  "_grader_cost_usd": 0.0267609
+ }
+}
