@@ -10,11 +10,11 @@ Owner request (2026-12-22): search GitHub and similar sites by keyword for repos
 |---|---|
 | `README.md` | Method, results, project table, limits |
 | `check_code.py` | The Georgia Code comparison used below. Usage is in its docstring. It is a research script, not a validator check and not part of CI |
-| `test_check_code.py` | Three tests of the quotation count. CI does not run them |
+| `test_check_code.py` | Six tests of the quotation and citation counts. CI does not run them |
 
 ## Result
 
-1. **Best find: the Georgia Commons Code data** (`shanejorr/georgiacommons-ocga-data`, CC0). It holds 29,682 Code sections with status, text and history, taken from the State's PDF volumes, current through the 2025 session (Verified: README read; release `ocga-2025-supplement-v3` downloaded; SHA-256 of the Code file matched the published `5cc33040…ee3a5`). It was tested against the firm's skills the same night and found real errors.
+1. **Best find: the Georgia Commons Code data** (`shanejorr/georgiacommons-ocga-data`, CC0). It holds 29,682 records covering 29,490 different sections (some have more than one printing) with status, text and history, taken from the State's PDF volumes, current through the 2025 session (Verified: README read; release `ocga-2025-supplement-v3` downloaded; SHA-256 of the Code file matched the published `5cc33040…ee3a5`). It was tested against the firm's skills the same night and found real errors.
 2. **Next: the official CourtListener MCP server** (`freelawproject/courtlistener-mcp`, BSD-2-Clause) for case citations. It has citation extraction and analysis code (Verified: source read). It was not run. Connecting it needs an account token, which is an access change (AUTHORIZATION.md section 2, item 5).
 3. **For the auditor's tests:** the practice Georgia skill is too easy to separate versions, and planted omissions are the harder kind of error (`Dawes-Institute/ai-peer-review-benchmark`: of 100 planted errors the best system found 71, and all 7 that no system found were omissions; Source-reported). `xzx34/RewardAudit` and `IsThatYou/auto-bench-audit` give methods for testing a grader and finding ambiguous cases.
 4. No project found computes Georgia court deadlines from verified Georgia authority.
@@ -29,12 +29,14 @@ python3 -I sources/research/2026-12-22-verification-tools/check_code.py ocga-cod
 
 | Measure | Repository | Account copy |
 |---|---|---|
-| Different sections cited | 659 | 555 |
-| Active in the 2025 Code | 632 | 536 |
-| Not active or absent | 27 | 19 |
+| Different sections cited | 742 | 555* |
+| Active in the 2025 Code | 716 | 536* |
+| Not active or absent | 26 | 19* |
 | Quotations of eight or more words that match the cited section word for word | 154 | 192 |
 | Close but different | 4 | 3 |
 | Not placed: under 60% of the words found in a section cited on that line | 197 | 177 |
+
+\* Not recounted. The first script skipped a line with no "§" or "O.C.G.A." and counted one example date (03-03-26) as a section; the repository column is recounted with the repaired script on `main` at `5e4aab7e` (it was 659, 632 and 27). A number on an unmarked line counts only when the Code file holds that section, so a wrong number on such a line is still missed.
 
 Every row that was not active was read in context. Most are correct as written: history or "former" cites, sections already marked repealed, and sections created in 2026, which the data does not hold. `§ 14-1-1` is one of those: HB 1185 (2026) enacted it.
 
@@ -55,7 +57,23 @@ Open leads that can now be closed: `§ 42-8-170?` in `11-sentencing-collateral.m
 
 The library holds 67 sections copied from FindLaw, marked current as of March 28, 2024. **18 have been amended since** (Verified from the history notes): §§ 7-3-11, 9-11-12, 9-11-26, 10-1-393, 10-1-399, 11-2-201, 11-3-104, 11-9-203, 15-6-1, 15-6-3, 15-10-2, 15-10-41, 19-6-15, 19-7-1, 44-7-13, 44-7-50, 44-7-55 and 44-7-56. BACKLOG B-170 already named five of these (§§ 9-11-12, 15-10-41, 19-6-15, 44-7-50 and 44-7-56); this is the full list. The largest gaps outside B-170 are § 44-7-13 (no fitness-for-habitation sentence), § 44-7-55 (nothing on a writ not executed within 14 days) and § 15-10-2 (no squatting jurisdiction).
 
-Section titles that describe a different subject from the section text: §§ 7-3-11, 7-3-14, 18-4-4 and 19-5-13, besides the three B-170 lists.
+Section titles that are inaccurate or misleading for the section text: §§ 7-3-11, 7-3-14, 18-4-4 and 19-5-13, besides the three B-170 lists.
+
+## Independent review
+
+An outside AI reviewer (not the author; the owner supplied its report on 2026-12-22) reviewed commit `4710ba06` under P-03. **Disposition: REVISE.** It reproduced every repository count and confirmed the six law claims; it could not see the account copy. Its five findings were checked against the Code file and through Descrybe before anything was changed:
+
+| Finding | Checked | Action |
+|---|---|---|
+| F-01: an incomplete § 17-6-1(a) quotation passed as word for word | Confirmed | Script repaired in PR #142; "(5.1) Home invasion in the first degree" restored in `georgia-criminal-defense-elite` 0.2.4 |
+| F-02: `ga-domestic-relations` omits § 19-13-3(e), the additional 30 days when a party avoids service | Confirmed | Added in 0.2.3 |
+| F-03: citations without "§" or "O.C.G.A." skipped; an example date counted | Confirmed; the recount gives the reviewer's 716 active sections | Script and counts corrected here |
+| F-04: `ga-deadlines` misdescribes § 1-4-1 | Confirmed. The firm's own 0.3.0 change had removed correct text | Corrected in 0.3.4 and in `docket-calendar` |
+| F-05: `ga-post-judgment` says the § 44-13-100 list applies only in bankruptcy | Confirmed, § 44-13-100(c) | Corrected in 0.3.1 |
+
+**Found while checking F-05, not reported by the reviewer:** `ga-post-judgment` gave the bankruptcy residence exemption as $21,500 and $43,000. HB 1024 (2026), Act 480, raised it to $50,000 and $100,000 from July 1, 2026 (act read as passed through Descrybe; confirmed by the [U.S. Bankruptcy Court, M.D. Ga., notice of June 12, 2026](https://www.gamb.uscourts.gov/USCourts/node/968)). The Code file stops at the 2025 session and could not show this. Other 2026 amendments may be missing from the firm's skills in the same way (Open question).
+
+Errors 2 to 6 above are corrected on branch `fix/code-check-corrections` (BACKLOG B-215). Error 1 is in an account-only skill.
 
 ## Limits
 

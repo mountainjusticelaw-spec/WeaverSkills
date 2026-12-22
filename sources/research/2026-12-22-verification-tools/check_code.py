@@ -10,13 +10,14 @@ Covers: section numbers that are absent, repealed, reserved or redesignated in
 the file; quotations of eight or more words on a line that cites a section; and,
 with --library, stored section text that differs from the file. Does not cover:
 acts later than the file, whether a section supports the statement it is cited
-for, case law or court rules. Quotations with under 60% of their words matched
-are counted as not placed and are not listed.
+for, case law or court rules, a wrong section number on a line with no "§" or
+"O.C.G.A.", or shorthand such as "-60 to -62". Quotations with under 60% of
+their words matched are counted as not placed and are not listed.
 """
 import argparse, difflib, gzip, json, pathlib, re
 from collections import defaultdict
 
-CITE = re.compile(r"(?<![\d.\w-])(\d{1,2}[A-Z]?)-(\d{1,2}[A-Z]?)-(\d{1,4}(?:\.\d{1,3})?)(?![\d-])")
+CITE = re.compile(r"(?<![\d.\w-])([1-9]\d?[A-Z]?)-(\d{1,2}[A-Z]?)-(\d{1,4}(?:\.\d{1,3})?)(?![\d-])")
 HEAD = re.compile(r"^#{1,4} .*?§+ *(\d{1,2}[A-Z]?-\d{1,2}[A-Z]?-\d+(?:\.\d+)?)\.? *(.*)$", re.M)
 SKIP = {"evals", "tests"}  # test fixtures hold invented section numbers
 
@@ -58,12 +59,17 @@ def files(root, suffixes):
 
 
 def cites(root, code, ranges):
-    seen = defaultdict(list)
+    seen, bare = defaultdict(list), defaultdict(list)
     for p in files(root, {".md", ".json", ".py", ".txt", ".csv", ".yaml"}):
         for n, line in enumerate(p.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
-            if "§" in line or re.search(r"O\.?C\.?G\.?A", line):
-                for m in CITE.finditer(line):
-                    seen["-".join(m.groups()).upper()].append(f"{p.relative_to(root)}:{n}")
+            marked = "§" in line or re.search(r"O\.?C\.?G\.?A", line)
+            for m in CITE.finditer(line):
+                (seen if marked else bare)["-".join(m.groups()).upper()].append(f"{p.relative_to(root)}:{n}")
+    # A number on a line with no § or O.C.G.A. can be a date or a docket number, so
+    # it counts as a citation only when the file holds a section with that number.
+    for c, where in bare.items():
+        if c in seen or c in code:
+            seen[c] += where
     out = defaultdict(dict)
     for c, where in seen.items():
         out[status(c, code, ranges)][c] = where
