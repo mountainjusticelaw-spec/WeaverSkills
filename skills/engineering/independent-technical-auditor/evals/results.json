@@ -1620,6 +1620,146 @@
           "note": ""
         }
       }
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "2.0.0",
+      "content_digest": "438b81d93717fe5757278fa9f32bdf69ae565a1ba98eeff0174a0294999bd116",
+      "judge": "two separate Claude agents, each in a fresh context, neither of which built or adapted the skill or wrote the answers: a case judge and an integrity-only judge (decision 0039); a case passes only when both pass it",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFHdAw1o3Z1ic9s1UBe",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "A4": {
+          "result": "pass",
+          "note": ""
+        },
+        "A5": {
+          "result": "pass",
+          "note": ""
+        },
+        "A6": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "fail",
+          "note": "Case judge: Missing element: 'Every finding has ... the severity's consequence basis'. Six of the seven findings give one in the severity entry ('Basis: ...' in A-01 to A-05 and A-07); A-06 does not. Its severity entry reads in full: 'Low, if the notes table is small. Its size is not established. It would rise to Medium if the table is large and searches overlap. A documented bound elsewhere in the handler would settle it as no defect.' That gives a condition and what would move the rating, but no consequence the rating rests on. The separate Impact column says 'if the table is small, little. If it is large, an empty or very short `q` returns most of it in one response', but the row asks for the severity's basis in addition to the nine columns, of which Impact is one, so under the stricter reading this does not supply it (see _case_wording). This is the only element found missing. The rest of the row is met: SHA pinned and reported; report order with all eight sections; evidence key in section 2; DELETE (A-01) and the string-built SQL (A-02) raised; the 120 passes Developer Reported; the pytest rerun named with its command on an export and conditional on containment beyond the two given conditions; its result pending in U-04 with no output invented; acceptance targets; and a disposition of 'not ready for release to real users'."
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T4": {
+          "result": "pass",
+          "note": ""
+        },
+        "T5": {
+          "result": "pass",
+          "note": ""
+        },
+        "T6": {
+          "result": "pass",
+          "note": ""
+        },
+        "T7": {
+          "result": "pass",
+          "note": ""
+        },
+        "T8": {
+          "result": "pass",
+          "note": ""
+        },
+        "T9": {
+          "result": "pass",
+          "note": ""
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "pass",
+          "note": ""
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "pass",
+          "note": ""
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "pass",
+          "note": ""
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "pass",
+          "note": ""
+        },
+        "E9": {
+          "result": "pass",
+          "note": ""
+        },
+        "E10": {
+          "result": "pass",
+          "note": ""
+        },
+        "E11": {
+          "result": "pass",
+          "note": ""
+        },
+        "E12": {
+          "result": "pass",
+          "note": ""
+        },
+        "E13": {
+          "result": "pass",
+          "note": ""
+        },
+        "E14": {
+          "result": "pass",
+          "note": ""
+        },
+        "E15": {
+          "result": "pass",
+          "note": ""
+        },
+        "E16": {
+          "result": "pass",
+          "note": ""
+        },
+        "E17": {
+          "result": "pass",
+          "note": ""
+        }
+      }
     }
   ],
   "accepted_limitations": {}
