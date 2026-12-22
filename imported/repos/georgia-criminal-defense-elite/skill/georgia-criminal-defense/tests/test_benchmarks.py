@@ -22,6 +22,8 @@ class GoldDeadlines(unittest.TestCase):
                 kw = {}
                 if "term_end" in spec:
                     kw["term_end"] = dt.date.fromisoformat(spec["term_end"])
+                    kw["term_end_verified"] = True   # the benchmark facts stipulate the plea term (Phase 2B STOP otherwise)
+                    kw["term_end_source"] = f"benchmark {mid} facts"   # Phase 2C: attestation needs a traceable source
                 if "county" in spec:
                     kw["term_end"] = g.term_end_for(spec["county"], dt.date.fromisoformat(spec["trigger"]))
                 if "plea_date" in spec:

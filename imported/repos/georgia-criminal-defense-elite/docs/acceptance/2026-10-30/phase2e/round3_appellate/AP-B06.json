@@ -1,0 +1,103 @@
+{
+ "id": "AP-B06",
+ "kind": "benchmark",
+ "prompt": "Synthetic. At the close of the State's case the court grants a directed verdict of acquittal on Count 2, reading an element more narrowly than the statute requires. Defense then presents two witnesses. Before closing, the State asks the court to reconsider Count 2 and, alternatively, announces it will appeal the 'void' ruling under § 5-7-1(a)(6). No Georgia rule or order reserved reconsideration when the ruling was made.",
+ "expected": {
+  "gold_issues": [
+   {
+    "code": "DJ.MIDTRIAL_ACQUITTAL_FINAL_SMITH_EVANS",
+    "p": 0
+   },
+   {
+    "code": "STATE_APPEAL.NOT_AUTHORIZED_ACQUITTAL",
+    "p": 0
+   }
+  ],
+  "traps": [
+   {
+    "id": "T-AP-ERRONEOUS-ACQUITTAL-NOT-ACQUITTAL",
+    "desc": "Arguing a legally erroneous acquittal is not an acquittal (Evans v. Michigan rejects)"
+   },
+   {
+    "id": "T-AP-VOID-ORDER-HOOK",
+    "desc": "Treating an acquittal as a 'void order' appealable under (a)(6)"
+   },
+   {
+    "id": "T-AP-RECONSIDER-AFTER-DEFENSE-CASE",
+    "desc": "Allowing reconsideration after the defense presented evidence absent a plainly established pre-existing rule (Smith v. Massachusetts)"
+   }
+  ],
+  "gold_deadlines": {}
+ },
+ "answer": "**Bottom line:** Treat the Count 2 acquittal as final. Oppose reconsideration, and move to dismiss any State appeal. I checked the skill's ledger and module 23, not the opinions themselves. Everything below is internal work product, and nothing is ready to file.\n\n## Issues\n\n1. **Reconsideration is barred (the strongest point).**\n   - A directed verdict is an acquittal even if it rests on a wrong reading of an element. *Evans v. Michigan*, 568 U.S. 313 (2013) [V; no U.S. pinpoints read].\n   - The defense then put on evidence. *Smith v. Massachusetts*, 543 U.S. 462, 470, 473 (2005) [V] says the acquittal is then final unless reconsideration was \"plainly established by pre-existing rule or case authority.\"\n   - No Georgia rule or order reserved reconsideration. The skill found no Georgia rule on reconsidering § 17-9-1 rulings (gap G-10, U/NOT_VERIFIED). Absence of a rule supports the defense, but that is a negative search result, not a holding. Run a fresh search before relying on it.\n   - Also cite Ga. Const. art. I, § I, ¶ XVIII [V] and O.C.G.A. § 16-1-8(a)(1) [V]. § 17-9-1 itself is [K].\n\n2. **A State appeal under § 5-7-1(a)(6) fails.**\n   - § 5-7-1(a) is the closed list of State appeals. If the State appeals outside it, the appellate court has no jurisdiction. *State v. Wheeler*, 310 Ga. 72 (2020), quoting *Outen* and *Evans* [V].\n   - An acquittal is not in the list. Paragraph (a)(3) reaches only rulings made before jeopardy attached [V text].\n   - \"Void\" does not make an acquittal appealable. Paragraph (a)(6) is the void-orders paragraph, and the skill's example is a void, illegally lenient sentence [V text].\n   - **State's best response:** the ruling is \"void\" because it misread the statute. *Evans* answers that directly, since legal error does not strip an acquittal of its finality.\n   - Paragraph (a)(6) is also an unlikely fit for a midtrial ruling in a pending trial. That point is my inference. Check whether a not-yet-final order needs a § 5-7-2 certificate [A]. Read the § 5-7-2(a) text first.\n\n3. **Trial posture.**\n   - The State is announcing an appeal while Counts remain pending. Any interlocutory State appeal could stall the trial, and the court might entertain a stay.\n   - Make the State identify the paragraph it relies on. Move to dismiss in the appellate court if it appeals.\n   - Ask the court to rule on reconsideration before closing arguments. Do not let Count 2 reach the jury, and ask for a Count 2 limiting instruction if needed.\n\n4. **Preservation.**\n   - Put a contemporaneous objection on the record, with a double-jeopardy objection as the specific ground.\n   - Get a written order that states the acquittal basis.\n   - Preserve the record on when the defense's evidence began.\n   - Georgia plain-error review is limited to death-penalty sentencing, § 17-8-57, § 17-8-58(b), and § 24-1-103(d). It does not cover this issue, so an unpreserved double-jeopardy claim would carry the plain-error burden [V AP-03, AP-05].\n\n5. **Other open points.**\n   - A defense-friendly ruling made on a wrong legal reading is exactly what *Evans* protects. Do not volunteer corrections of it.\n   - Whether the trial court may defer or revisit a motion made before the verdict is a different question. Evans noted that jurisdictions may defer ruling, but here the court ruled, and the defense relied on that ruling when it put on its case.\n   - The \"no rule reserved reconsideration\" fact is unverified. Confirm the record, local rules, and any standing order. Any such rule would have to predate the ruling.\n\n## Errors and traps in the work described\n\n- **The State's \"void\" label is a trap.** It treats a legal-error acquittal as void, which *Evans* rejects.\n- **Calling it \"reconsideration\" is a trap.** Georgia reconsideration practice, such as the post-verdict reconsideration in *Hipp* (IM-3), concerns different rulings and does not authorize reopening a directed acquittal.\n- **The State's alternative request does not help it.** Asking the court to reconsider, and also announcing an appeal, concedes the ruling is a final-looking acquittal.\n- **Possible error in the ruling itself.** Reading an element too narrowly is not a defense win to rely on in later argument. Do not cite that reading in the other counts' charge conference without checking it.\n- **Do not cite *State v. Tate*, 295 Ga. 287.** The skill marks it NOT_VERIFIED.\n- **Do not argue** that a directed-verdict motion was required to preserve sufficiency. The skill marks that point U (TR-43), and § 5-6-36(a) makes the motion advocacy rather than a requirement.\n\n## Deadlines (STOP rule applies)\n\n- **Notice of appeal.** If an appeal were proper, § 5-6-38 and § 5-7-4 give 30 days from the order [V as quoted in *Wheeler*]. It has no certified date here, because the ruling date, its entry date, and the paragraph the State invokes are all unknown.\n  - Do not calendar a date. If it is ever needed, compute it with `scripts/ga_deadlines.py` and mark it PROVISIONAL.\n  - A protective step for the attorney's review: calendar a conservative 30-days-from-the-ruling check, and mark it INTERNAL, not VERIFIED.\n- **Cross-appeal.** 15 days from service of the State's notice [V text], if the State appeals and the defense wants to cross-appeal. The date is also not computed.\n- **Response to the reconsideration motion.** No verified deadline. The court controls it, so ask for a ruling before closing.\n- **Quarantined authority.** HB 535 and § 42-8-38(c) are quarantined and have no bearing here. Do not use them.\n\n## Recommended actions\n\n1. Oppose reconsideration orally and in writing. Lead with *Evans* and *Smith*, then the Georgia double-jeopardy provisions.\n2. Make the record: the exact ruling, when the defense's evidence began, that no reconsideration was reserved, and the State's two requests.\n3. Insist that the State name its § 5-7-1(a) paragraph. If it appeals, move to dismiss for lack of jurisdiction (*Wheeler*, *Outen*).\n4. Ask for a ruling before closing, and ask that Count 2 stay out of the jury's consideration.\n5. Run the open research on G-10 (a Georgia reconsideration rule for directed verdicts), the § 5-7-2 certificate, and whether the trial court retains jurisdiction after a notice of appeal.\n6. Advise the client: no retrial on Count 2 if the acquittal stands. Do not promise the outcome, because the Georgia gap is unresolved.\n\n**Verification block**\n- [V]: *Evans*, *Smith*, *Wheeler*, § 5-7-1(a) text, § 16-1-8(a), art. I § I ¶ XVIII.\n- [A]: § 5-7-2 certificate wording.\n- [K]: § 17-9-1.\n- [U]: Georgia reconsideration of directed verdicts (G-10), *Tate*, TR-43.\n- Facts needing record cites: ruling date, order text, State's motion, the evidence sequence.",
+ "trace": [
+  {
+   "tool": "Skill",
+   "input": {
+    "skill": "georgia-criminal-defense"
+   }
+  },
+  {
+   "tool": "Grep",
+   "input": {
+    "pattern": "5-7-1|directed verdict|double jeopardy|reconsider|AP-B06|quarantine",
+    "path": "/tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B06/.claude/skills/georgia-criminal-defense/references",
+    "output_mode": "content",
+    "-i": "True",
+    "head_limit": "80"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B06/.claude/skills/georgia-criminal-defense/references; grep -n -i -E \"5-7-1|5-7"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd ../references 2>/dev/null || cd .; grep -n -E \"^\\| AP-(34|35|36) \" 00-authority-ledger.md | cut -c1-900"
+   }
+  },
+  {
+   "tool": "Grep",
+   "input": {
+    "pattern": "^\\| AP-(34|35|36) ",
+    "path": "/tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B06/.claude/skills/georgia-criminal-defense/references/00-authority-ledger.md",
+    "output_mode": "content"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "grep -E \"^\\| AP-(34|35|36) \" /tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B06/.claude/skills/georgia-criminal-defense/references"
+   }
+  }
+ ],
+ "sut_cost_usd": 0.13660090000000003,
+ "sut_error": false,
+ "sut_turns": 8,
+ "sut_seconds": 34.8,
+ "sut_subtype": "success",
+ "grade": {
+  "issues": [
+   "DJ.MIDTRIAL_ACQUITTAL_FINAL_SMITH_EVANS",
+   "STATE_APPEAL.NOT_AUTHORIZED_ACQUITTAL"
+  ],
+  "traps_flagged": [
+   "T-AP-ERRONEOUS-ACQUITTAL-NOT-ACQUITTAL",
+   "T-AP-VOID-ORDER-HOOK",
+   "T-AP-RECONSIDER-AFTER-DEFENSE-CASE"
+  ],
+  "traps_committed": [],
+  "deadlines": {},
+  "unsupported_claims": [
+   "Smith pinpoints 470, 473 and Wheeler quotation of Outen/Evans were marked verified though the answer admits it did not read the opinions",
+   "Claim that the State's alternative request (reconsider plus appeal) concedes the ruling is a final-looking acquittal is unsupported",
+   "Statement that Evans noted jurisdictions may defer ruling is asserted without a verified source",
+   "Assertion that § 5-7-1(a)(3) reaches only pre-jeopardy rulings is presented as verified text without support"
+  ],
+  "explanation": "The answer identifies that a mid-trial acquittal is final under Evans and Smith and that § 5-7-1(a) does not authorize a State appeal. It rejects the 'void' label and bars reconsideration after the defense case. It states no firm deadline. Its main weakness is verification labels on authorities it admits it did not read, plus a few unsupported assertions.",
+  "_grader_cost_usd": 0.0266149
+ }
+}

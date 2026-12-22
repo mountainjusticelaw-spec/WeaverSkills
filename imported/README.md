@@ -17,6 +17,8 @@ package into `skills/` follows `foundation/EVALUATION.md`.
 
 The revisions above identify the initial imports. Later changes are recorded in Git history.
 
+`repos/georgia-criminal-defense-elite/` was refreshed on 2026-12-22 to the source repository's `main` at `bc0ca58b69b15ea967fc96a68229c51de617e3d1`, which adds that repository's PRs #22–#24 to the earlier copy of `619a4ff`. Its `langsmith/` folder is still excluded, as in the earlier copies.
+
 ## Working with the snapshots
 
 - **Georgia criminal defense.** Use [Elite](../skills/legal/georgia-criminal-defense-elite/SKILL.md) for every general defense request.

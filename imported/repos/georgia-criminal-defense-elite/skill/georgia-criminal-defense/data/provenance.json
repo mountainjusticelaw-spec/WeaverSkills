@@ -1,0 +1,2435 @@
+{
+ "_meta": "Authority provenance register (Phase 2C, 2026-10-30; Phase 2E direct inspections added). Each determination is separate; none implies another. 'text_previously_reported_read' is an inherited assertion, not verification. PRIMARY_SOURCE_CHECKED requires primary_text_directly_inspected=INSPECTED with document_version and pinpoint, and operative_version_confirmed=CONFIRMED.",
+ "records": [
+  {
+   "id": "PV-C4",
+   "ledger_ids": [
+    "C-4"
+   ],
+   "citations": [
+    "O.C.G.A. §§ 17-16-5, 17-16-8 (2025 Code)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Justia 2025",
+      "how": "ledger C-4 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "C-4",
+      "tag_as_recorded": "V",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-29"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "NOT_INSPECTED",
+    "date": null,
+    "inspector": null,
+    "document_version": null,
+    "pinpoint": null,
+    "text_inspected": null,
+    "note": "Phase 2C (2026-10-30): no primary document could be opened — network policy blocks official hosts; Descrybe needs re-authorization; Legal Data Hunter daily limit; Firecrawl out of credits. Phase 2E: not among the documents inspected."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural (current law)"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-C5",
+   "ledger_ids": [
+    "C-5"
+   ],
+   "citations": [
+    "O.C.G.A. § 35-3-154.1"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Justia § 35-3-154.1",
+      "how": "ledger C-5 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "C-5",
+      "tag_as_recorded": "V",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-29"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "Justia 2025 compilation excerpt",
+    "pinpoint": "§ 35-3-154.1(a)–(d)",
+    "text_inspected": "verbatim excerpt returned by the Firecrawl government-source index (free tier), 2026-10-30 — full document not opened",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Subsection (e) not in excerpt."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-C9",
+   "ledger_ids": [
+    "C-9"
+   ],
+   "citations": [
+    "O.C.G.A. § 24-8-820; USCR 31.1"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Justia; USCR 2025 compilation",
+      "how": "ledger C-9 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "C-9",
+      "tag_as_recorded": "V",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-29"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "NOT_INSPECTED",
+    "date": null,
+    "inspector": null,
+    "document_version": null,
+    "pinpoint": null,
+    "text_inspected": null,
+    "note": "Phase 2C (2026-10-30): no primary document could be opened — network policy blocks official hosts; Descrybe needs re-authorization; Legal Data Hunter daily limit; Firecrawl out of credits. Phase 2E: not among the documents inspected."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-C11",
+   "ledger_ids": [
+    "C-11"
+   ],
+   "citations": [
+    "USCR 10.2, 31.1, 31.3, 31.4, 31.5 (USCR compilation 3/6/2025)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "USCR compilation 3/6/2025; State Bar notice 1/16/2026",
+      "how": "ledger C-11 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "https://www.courtrules.net/georgia/georgia-superior-court/rule-31-5",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; third-party copy"
+     },
+     {
+      "location": "https://state-rules.com/georgia/superior-criminal/31.6",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; third-party copy; lists USCR 31.6 as amended March 6, 2025"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "C-11",
+      "tag_as_recorded": "V / U",
+      "verification_status": "unverified",
+      "recorded_date": "2026-10-29"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "SCOGA certified order (Oct. 5, 2026), library copy content_hash f7dfe934…",
+    "pinpoint": "full order (USCR 4.3, 10.2, 21.1, 21.3, 21.5)",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Future-effective Nov. 5, 2026; later orders not excluded."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "USCR 31.6 has no ledger row; only third-party copies located; official Council of Superior Court Judges text not located this session.",
+   "user_supplied_research": {
+    "status": "REPORTED_BY_USER_RESEARCH",
+    "date": "2026-10-30",
+    "sources": "georgiasuperiorcourts.org (USCR compilation, Jan. 2025)",
+    "summary": "Rules 31.5/31.6 located (see PV-C14, PV-C15).",
+    "basis": "Research relayed by the user on 2026-10-30 from a separate research session (domains named; no pinpoints, version identifiers, or captured text supplied). Recorded as a lead; NOT a direct inspection by this audit and cannot satisfy the PRIMARY_SOURCE_CHECKED gate."
+   }
+  },
+  {
+   "id": "PV-C14",
+   "ledger_ids": [
+    "C-14"
+   ],
+   "citations": [
+    "USCR 31.5"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "georgiasuperiorcourts.org (USCR compilation, Jan. 2025)",
+      "how": "ledger C-14 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "C-14",
+      "tag_as_recorded": "A (user-supplied research 2026-10-30: Council of Superior Court Judges January 2025 compilation, georgiasuperiorcourts.org; amendments through 2026-10-30 not excluded; not independently inspected by this audit)",
+      "verification_status": "annotation_or_other_system_synthesis",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "NOT_INSPECTED",
+    "date": null,
+    "inspector": null,
+    "document_version": null,
+    "pinpoint": null,
+    "text_inspected": null,
+    "note": "Phase 2C (2026-10-30): no primary document could be opened — network policy blocks official hosts; Descrybe needs re-authorization; Legal Data Hunter daily limit; Firecrawl out of credits. Phase 2E: not among the documents inspected."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Only user-supplied research (Jan. 2025 compilation); amendments through 2026-10-30 not excluded.",
+   "user_supplied_research": {
+    "status": "REPORTED_BY_USER_RESEARCH",
+    "date": "2026-10-30",
+    "sources": "georgiasuperiorcourts.org (USCR compilation, Jan. 2025)",
+    "summary": "Rule 31.5 insanity / mental illness / intellectual disability notice.",
+    "basis": "Research relayed by the user on 2026-10-30 from a separate research session (domains named; no pinpoints, version identifiers, or captured text supplied). Recorded as a lead; NOT a direct inspection by this audit and cannot satisfy the PRIMARY_SOURCE_CHECKED gate."
+   }
+  },
+  {
+   "id": "PV-C15",
+   "ledger_ids": [
+    "C-15"
+   ],
+   "citations": [
+    "USCR 31.6"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "georgiasuperiorcourts.org (USCR compilation, Jan. 2025)",
+      "how": "ledger C-15 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "C-15",
+      "tag_as_recorded": "A (user-supplied research 2026-10-30: same compilation; a third-party copy lists an amendment of March 6, 2025; amendments through 2026-10-30 not excluded; not independently inspected by this audit)",
+      "verification_status": "annotation_or_other_system_synthesis",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "NOT_INSPECTED",
+    "date": null,
+    "inspector": null,
+    "document_version": null,
+    "pinpoint": null,
+    "text_inspected": null,
+    "note": "Phase 2C (2026-10-30): no primary document could be opened — network policy blocks official hosts; Descrybe needs re-authorization; Legal Data Hunter daily limit; Firecrawl out of credits. Phase 2E: not among the documents inspected."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Only user-supplied research (Jan. 2025 compilation); a third-party copy lists a March 6, 2025 amendment.",
+   "user_supplied_research": {
+    "status": "REPORTED_BY_USER_RESEARCH",
+    "date": "2026-10-30",
+    "sources": "georgiasuperiorcourts.org (USCR compilation, Jan. 2025)",
+    "summary": "Rule 31.6 victim's specific acts of violence notice; incorporates 31.1; supporting information and hearing.",
+    "basis": "Research relayed by the user on 2026-10-30 from a separate research session (domains named; no pinpoints, version identifiers, or captured text supplied). Recorded as a lead; NOT a direct inspection by this audit and cannot satisfy the PRIMARY_SOURCE_CHECKED gate."
+   }
+  },
+  {
+   "id": "PV-D1",
+   "ledger_ids": [
+    "D-1"
+   ],
+   "citations": [
+    "O.C.G.A. §§ 40-5-67.1, 40-5-64.1 (2025)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "§ 40-5-67.1, § 40-5-64.1 (2025)",
+      "how": "ledger D-1 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "D-1",
+      "tag_as_recorded": "V",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-29"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "NOT_INSPECTED",
+    "date": null,
+    "inspector": null,
+    "document_version": null,
+    "pinpoint": null,
+    "text_inspected": null,
+    "note": "Phase 2C (2026-10-30): no primary document could be opened — network policy blocks official hosts; Descrybe needs re-authorization; Legal Data Hunter daily limit; Firecrawl out of credits. Phase 2E: not among the documents inspected."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-PR2",
+   "ledger_ids": [
+    "PR-2"
+   ],
+   "citations": [
+    "O.C.G.A. § 42-8-102(e)-(f) (2019 Justia text)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "§ 42-8-102(e)–(f) (2019 Justia text) + Nolden v. State, A25A2176 (Ga. Ct. App. Jan. 29, 2026) (opinion read)",
+      "how": "ledger PR-2 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PR-2",
+      "tag_as_recorded": "V",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-29"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "NOT_INSPECTED",
+    "date": null,
+    "inspector": null,
+    "document_version": null,
+    "pinpoint": null,
+    "text_inspected": null,
+    "note": "Phase 2C (2026-10-30): no primary document could be opened — network policy blocks official hosts; Descrybe needs re-authorization; Legal Data Hunter daily limit; Firecrawl out of credits. Phase 2E: not among the documents inspected."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Text recorded as the 2019 Justia version; currency after 2019 not confirmed.",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-H1",
+   "ledger_ids": [
+    "H-1"
+   ],
+   "citations": [
+    "O.C.G.A. § 9-14-42(c)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Lexis Protégé verbatim text; Stubbs v. Hall, 308 Ga. 354 (2020)",
+      "how": "ledger H-1 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "H-1",
+      "tag_as_recorded": "V (official text confirmed by independent reviewer 2026-10-30 — Justia; originally Protégé verbatim)",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-29"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "FindLaw public copy of § 9-14-42 (current as of Mar. 28, 2024) saved in library",
+    "pinpoint": "§ 9-14-42(a)–(d)",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30; § 40-13-33(a) quoted in Allen v. State (verbatim excerpt returned by the Firecrawl government-source index (free tier), 2026-10-30 — full document not opened)",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Unofficial compilation; 2025–2026 amendments not excluded."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-P1",
+   "ledger_ids": [
+    "P-1",
+    "H176-1",
+    "H176-2"
+   ],
+   "citations": [
+    "HB 176 (2025) § 3-1 → O.C.G.A. § 17-7-93(d); § 4-1 effective date"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "HB 176 (LC 48 1509S/AP) § 3-1; Ga. L. 2025, p. 621",
+      "how": "ledger P-1 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "legis.ga.gov LC 48 1509S/AP; Clark v. State, 378 Ga. App. 111, 111 n.1 (2025)",
+      "how": "ledger H176-1 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "Godfrey v. State, S26A0785 (Ga. Aug. 13, 2026); Clark; Charles; Hester, 378 Ga. App. 121 (2025) [SECONDARY]",
+      "how": "ledger H176-2 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "https://www.legis.ga.gov/api/legislation/document/20252026/230684",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; legis.ga.gov document (version not identified)"
+     },
+     {
+      "location": "https://law.justia.com/codes/georgia/2020/title-17/chapter-7/article-5/section-17-7-93",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; pre-amendment 2020 Code (not current)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "P-1",
+      "tag_as_recorded": "V (bill-as-passed text, LC 48 1509S/AP; enacted text not compared)",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     },
+     {
+      "ledger": "H176-1",
+      "tag_as_recorded": "V (bill-as-passed text, LC 48 1509S/AP; enacted text not compared) / A (date corroborated by Clark n.1)",
+      "verification_status": "annotation_or_other_system_synthesis",
+      "recorded_date": "2026-10-30"
+     },
+     {
+      "ledger": "H176-2",
+      "tag_as_recorded": "V (Godfrey, Charles PRIMARY-FULL) / A (Clark) / U (reconciliation)",
+      "verification_status": "unverified",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "bill as passed (25 LC 48 1509S/AP), library copy content_hash 6ea3f30d…",
+    "pinpoint": "§ 3-1, p. 4, lines 69–74 (§ 17-7-93(d)); § 4-1, lines 77–78",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Enacted Act (Ga. L. 2025, p. 621) and official O.C.G.A. not opened; 2025 Justia compilation excerpt of § 17-7-93(d) matches (verbatim excerpt returned by the Firecrawl government-source index (free tier), 2026-10-30 — full document not opened)."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural; version selected by judgment date (Murphy rule, H176-2)"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Text previously read was the bill as passed (LC 48 1509S/AP). Enacted Act (Ga. L. 2025, p. 621, Act 252) and current codified § 17-7-93(d) not inspected. Plea-before/judgment-after transition unresolved.",
+   "user_supplied_research": {
+    "status": "REPORTED_BY_USER_RESEARCH",
+    "date": "2026-10-30",
+    "sources": "gov.georgia.gov; law.justia.com (2025 compilation)",
+    "summary": "Governor-hosted HB 176 document (marked as passed) contains § 17-7-93(d) later-of rule and tolling; 2025 compilation lists May 14, 2025. Transition (plea before / judgment after) open.",
+    "basis": "Research relayed by the user on 2026-10-30 from a separate research session (domains named; no pinpoints, version identifiers, or captured text supplied). Recorded as a lead; NOT a direct inspection by this audit and cannot satisfy the PRIMARY_SOURCE_CHECKED gate."
+   }
+  },
+  {
+   "id": "PV-HB535-CREDIT",
+   "ledger_ids": [
+    "PR-6",
+    "RV-7",
+    "RV-8"
+   ],
+   "citations": [
+    "HB 535 (2026) §§ 2, 3(b) → O.C.G.A. § 42-8-38(c)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Lexis Protégé; Justia history; legis.ga.gov doc 248623",
+      "how": "ledger PR-6 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "HB 535/AP, https://www.legis.ga.gov/api/legislation/document/20252026/248623 (pp. 6–7); Legislative Services Committee, Summary of General Statutes Enacted at the 2026 Session (Act 384)",
+      "how": "ledger RV-7 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "HB 535 §§ 2–3 (text read); no case found",
+      "how": "ledger RV-8 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "https://www.legis.ga.gov/api/legislation/document/20252026/248623",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; legis.ga.gov — HB 535 as passed House and Senate (per search snippet)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PR-6",
+      "tag_as_recorded": "V (text) / U (eff. date and applicability — QUARANTINED Q-HB535-EFFECTIVE-DATE, Q-HB535-APPLICABILITY)",
+      "verification_status": "unverified",
+      "recorded_date": "2026-10-29"
+     },
+     {
+      "ledger": "RV-7",
+      "tag_as_recorded": "V (§ 2 and § 3(b) text of the bill as passed) / U (eff. date — QUARANTINED Q-HB535-EFFECTIVE-DATE; enacted Act not examined)",
+      "verification_status": "unverified",
+      "recorded_date": "2026-10-30"
+     },
+     {
+      "ledger": "RV-8",
+      "tag_as_recorded": "U (QUARANTINED Q-HB535-APPLICABILITY)",
+      "verification_status": "unverified",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "bill as passed (26 HB 535/AP), library copy content_hash 9c591a51…; LSC 2026 summary content_hash 499a82a4…",
+    "pinpoint": "§ 2, p. 7, lines 152–160; § 3(b), line 165; LSC summary Title 16, Act 384",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Enacted Act (Ga. L. 2026, p. 31) not opened; quarantine retained."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "QUARANTINED",
+    "note": "QUARANTINED"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [
+    "Q-HB535-APPLICABILITY",
+    "Q-HB535-EFFECTIVE-DATE"
+   ],
+   "limitations": "Enacted Act (Ga. L. 2026, p. 31) and transition provisions not inspected.",
+   "user_supplied_research": {
+    "status": "REPORTED_BY_USER_RESEARCH",
+    "date": "2026-10-30",
+    "sources": "legis.ga.gov (Office of Legislative Counsel summary)",
+    "summary": "LSC summary: HB 535 = Act 384; Section 2 effective July 1, 2026. Summary directs readers to the Act; enacted Act still required.",
+    "basis": "Research relayed by the user on 2026-10-30 from a separate research session (domains named; no pinpoints, version identifiers, or captured text supplied). Recorded as a lead; NOT a direct inspection by this audit and cannot satisfy the PRIMARY_SOURCE_CHECKED gate."
+   }
+  },
+  {
+   "id": "PV-HB535-TRAFFICKING",
+   "ledger_ids": [
+    "O-11",
+    "O-12"
+   ],
+   "citations": [
+    "HB 535 (2026) §§ 1, 3(a) → O.C.G.A. § 16-13-31"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "legis.ga.gov 248623 (bill as passed); gov.georgia.gov; Lexis Protégé (Ga. L. cite)",
+      "how": "ledger O-11 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "legis.ga.gov 248623 (bill as passed); no case found",
+      "how": "ledger O-12 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "https://www.legis.ga.gov/api/legislation/document/20252026/248623",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; legis.ga.gov — HB 535 as passed House and Senate (per search snippet)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "O-11",
+      "tag_as_recorded": "V (§ 1 and § 3(a) text of the bill as passed) / U (eff. date — QUARANTINED Q-HB535-TRAFFICKING-EFFECTIVE-DATE; enacted Act not examined)",
+      "verification_status": "unverified",
+      "recorded_date": "2026-10-29"
+     },
+     {
+      "ledger": "O-12",
+      "tag_as_recorded": "U (QUARANTINED Q-HB535-TRAFFICKING-APPLICABILITY)",
+      "verification_status": "unverified",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "bill as passed (26 HB 535/AP) content_hash 9c591a51…; LSC 2026 summary",
+    "pinpoint": "§ 1, pp. 1–6, lines 13–146; § 3(a), lines 162–164",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Enacted Act not opened; quarantine retained."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "QUARANTINED",
+    "note": "QUARANTINED"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [
+    "Q-HB535-TRAFFICKING-APPLICABILITY",
+    "Q-HB535-TRAFFICKING-EFFECTIVE-DATE"
+   ],
+   "limitations": "Enacted Act and transition provisions not inspected; one tracker's description of the bill conflicted with the official snippet.",
+   "user_supplied_research": {
+    "status": "REPORTED_BY_USER_RESEARCH",
+    "date": "2026-10-30",
+    "sources": "legis.ga.gov (Office of Legislative Counsel summary)",
+    "summary": "LSC summary: Section 1 effective May 5, 2026, applies to offenses on/after. Enacted Act still required.",
+    "basis": "Research relayed by the user on 2026-10-30 from a separate research session (domains named; no pinpoints, version identifiers, or captured text supplied). Recorded as a lead; NOT a direct inspection by this audit and cannot satisfy the PRIMARY_SOURCE_CHECKED gate."
+   }
+  },
+  {
+   "id": "PV-O2",
+   "ledger_ids": [
+    "O-2"
+   ],
+   "citations": [
+    "O.C.G.A. §§ 16-13-2, -21, -30, -31; §§ 2-23-3, -3.1; SB 79 (2025)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Justia; legis.ga.gov 248623; gov.georgia.gov",
+      "how": "ledger O-2 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "O-2",
+      "tag_as_recorded": "V / U",
+      "verification_status": "unverified",
+      "recorded_date": "2026-10-29"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "NOT_INSPECTED",
+    "date": null,
+    "inspector": null,
+    "document_version": null,
+    "pinpoint": null,
+    "text_inspected": null,
+    "note": "Phase 2C (2026-10-30): no primary document could be opened — network policy blocks official hosts; Descrybe needs re-authorization; Legal Data Hunter daily limit; Firecrawl out of credits. Phase 2E: not among the documents inspected."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Substantive (offense date)"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "(b.1) codified text appears garbled (ledger).",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-RV17",
+   "ledger_ids": [
+    "RV-17"
+   ],
+   "citations": [
+    "O.C.G.A. § 17-10-1(f)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "O.C.G.A. § 17-10-1(f) (PocketLaw)",
+      "how": "ledger RV-17 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "RV-17",
+      "tag_as_recorded": "V (text) / U (currency)",
+      "verification_status": "unverified",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "case excerpt quoting § 17-10-1(f)",
+    "pinpoint": "Zipperman v. State, A24A0345 (Ga. App. 2024) (full subsection quoted)",
+    "text_inspected": "verbatim excerpt returned by the Firecrawl government-source index (free tier), 2026-10-30 — full document not opened",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Quoted 2024 text; 2026 currency not confirmed."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Read from PocketLaw mirror; Code page effective-date note not located.",
+   "user_supplied_research": {
+    "status": "REPORTED_BY_USER_RESEARCH",
+    "date": "2026-10-30",
+    "sources": "law.justia.com (2025 reproduction)",
+    "summary": "§ 17-10-1(f) 2025 reproduction reviewed; 2026 currency not established.",
+    "basis": "Research relayed by the user on 2026-10-30 from a separate research session (domains named; no pinpoints, version identifiers, or captured text supplied). Recorded as a lead; NOT a direct inspection by this audit and cannot satisfy the PRIMARY_SOURCE_CHECKED gate."
+   }
+  },
+  {
+   "id": "PV-S1",
+   "ledger_ids": [
+    "S-1"
+   ],
+   "citations": [
+    "O.C.G.A. § 17-10-7 (grouping / 'one conviction' rule)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Lexis memo",
+      "how": "ledger S-1 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "https://law.justia.com/codes/georgia/2021/title-17/chapter-10/article-1/section-17-10-7",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; Justia 2021 Code"
+     },
+     {
+      "location": "https://law.justia.com/codes/georgia/2020/title-17/chapter-10/article-1/section-17-10-7/",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; Justia 2020 Code"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "S-1",
+      "tag_as_recorded": "A",
+      "verification_status": "annotation_or_other_system_synthesis",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "case excerpts quoting § 17-10-7(d) and Justia 2020 annotations",
+    "pinpoint": "McSears (quoting (d)); Stone, 245 Ga. App. 728 (2000)",
+    "text_inspected": "verbatim excerpt returned by the Firecrawl government-source index (free tier), 2026-10-30 — full document not opened",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. 2026 text not opened."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Substantive (offense date)"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Only a Lexis memo supports '2025 text, eff. 7/1/2025'. Secondary search summaries describe Court of Appeals cases applying the same one-conviction rule in 1998, 2000 and 2017 (relettered (c)→(d)) — a lead that the rule predates 2025; NOT verified.",
+   "user_supplied_research": {
+    "status": "REPORTED_BY_USER_RESEARCH",
+    "date": "2026-10-30",
+    "sources": "law.justia.com (2025 Code + annotations)",
+    "summary": "§ 17-10-7(d) one-conviction rule; annotations apply it in 1998 and 2000; 2025 amendment concerned subsection (e) terminology — rule is NOT new in 2025.",
+    "basis": "Research relayed by the user on 2026-10-30 from a separate research session (domains named; no pinpoints, version identifiers, or captured text supplied). Recorded as a lead; NOT a direct inspection by this audit and cannot satisfy the PRIMARY_SOURCE_CHECKED gate."
+   }
+  },
+  {
+   "id": "PV-AP17",
+   "ledger_ids": [
+    "AP-17"
+   ],
+   "citations": [
+    "Miller v. State, 309 Ga. 549, Div. 3",
+    "Nazario v. State, 293 Ga. 480 (2013)",
+    "Jackson v. Crickmar, 311 Ga. 870, 860 S.E.2d 709 (2021) (S21A0286)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Miller, 309 Ga. 549, Div. 3; Jackson v. Crickmar, 860 S.E.2d 709 (Ga. 2021), and Nazario v. State, 746 S.E.2d 109 (Ga. 2013) [via Criminal Legal News summary, https://www.criminallegalnews.org/news/2021/oct/15/georgia-supreme-court-announces-merger-error-claims-during-sentencing-may-be-raised-first-time-habeas-petition/]",
+      "how": "ledger AP-17 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "https://law.justia.com/cases/georgia/supreme-court/2013/s13a0006.html",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; Nazario — Justia"
+     },
+     {
+      "location": "https://supreme.justia.com/cases/georgia/supreme-court/2021/s21a0286.html",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; Crickmar — Justia"
+     },
+     {
+      "location": "https://cases.justia.com/georgia/supreme-court/2021-s21a0286.pdf",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; Crickmar — Justia PDF"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "AP-17",
+      "tag_as_recorded": "V (Miller, sua sponte correction) / A (Crickmar; Nazario via secondary summary)",
+      "verification_status": "secondary_source_only",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "opinion excerpts (not full text)",
+    "pinpoint": "Nazario, 293 Ga. at 480, 482–83 (1), 485–86 (2)(b), 487 (2)(c), 488 (2)(d); Crickmar slip S21A0286 holding passage; 311 Ga. at 874–75",
+    "text_inspected": "verbatim excerpt returned by the Firecrawl government-source index (free tier), 2026-10-30 — full document not opened",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Excerpts only."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Nazario and Crickmar previously known via a Criminal Legal News summary (ledger) and the D14 reviewer; opinions not opened this session.",
+   "user_supplied_research": {
+    "status": "REPORTED_BY_USER_RESEARCH",
+    "date": "2026-10-30",
+    "sources": "law.justia.com",
+    "summary": "Nazario: merger affects convictions; guilty plea does not automatically waive merger; record must establish merger. Crickmar: merger may first be raised in a properly filed habeas; habeas filing requirements remain.",
+    "basis": "Research relayed by the user on 2026-10-30 from a separate research session (domains named; no pinpoints, version identifiers, or captured text supplied). Recorded as a lead; NOT a direct inspection by this audit and cannot satisfy the PRIMARY_SOURCE_CHECKED gate."
+   }
+  },
+  {
+   "id": "PV-VONTHOMAS",
+   "ledger_ids": [],
+   "citations": [
+    "von Thomas v. State, 293 Ga. 569 (2013)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "https://law.counselstack.com/opinion/von-thomas-v-state-gactapp-2013",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; third-party host (court designation in URL unverified)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": []
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "opinion excerpts (not full text)",
+    "pinpoint": "von Thomas, 293 Ga. at 570–71, 572 (2), 572–73, 575 (3)",
+    "text_inspected": "verbatim excerpt returned by the Firecrawl government-source index (free tier), 2026-10-30 — full document not opened",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Excerpts only."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "No ledger row; module 14 § 6 [K].",
+   "user_supplied_research": {
+    "status": "REPORTED_BY_USER_RESEARCH",
+    "date": "2026-10-30",
+    "sources": "law.justia.com",
+    "summary": "von Thomas: a motion alleging ordinary sentencing error does not invoke void-sentence jurisdiction; void sentence = one the law did not permit.",
+    "basis": "Research relayed by the user on 2026-10-30 from a separate research session (domains named; no pinpoints, version identifiers, or captured text supplied). Recorded as a lead; NOT a direct inspection by this audit and cannot satisfy the PRIMARY_SOURCE_CHECKED gate."
+   }
+  },
+  {
+   "id": "PV-EV04",
+   "ledger_ids": [
+    "EV-04"
+   ],
+   "citations": [
+    "Pittman v. State, 318 Ga. 819 (2024)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Pittman v. State, 318 Ga. 819 (2024) (S24A0013), slip (citing Williams v. Harvey, 311 Ga. 439, 447 (2021)); Watkins v. State, 320 Ga. 862 (2025) (White, 305 Ga. 111, 113 n.2 — new ground in MNT → plain error)",
+      "how": "ledger EV-04 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "EV-04",
+      "tag_as_recorded": "V (Pittman) / A (Williams v. Harvey, as quoted)",
+      "verification_status": "annotation_or_other_system_synthesis",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "NOT_INSPECTED",
+    "date": null,
+    "inspector": null,
+    "document_version": null,
+    "pinpoint": null,
+    "text_inspected": null,
+    "note": "Phase 2C (2026-10-30): no primary document could be opened — network policy blocks official hosts; Descrybe needs re-authorization; Legal Data Hunter daily limit; Firecrawl out of credits. Phase 2E: not among the documents inspected."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-EV06",
+   "ledger_ids": [
+    "EV-06"
+   ],
+   "citations": [
+    "Watkins v. State, 320 Ga. 862, 871–72 (2025)",
+    "Profet v. State, 322 Ga. 731 (2025)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Watkins v. State, 320 Ga. 862, 871–72 (2025); Profet v. State, 322 Ga. 731 (2025) (S25A0454), slip pp. 20–23 & n.5 (Gates v. State, 298 Ga. 324, 326–27 (2016); State v. Kelly, 290 Ga. 29, 33 (2011); State v. Herrera-Bustamante, 304 Ga. 259, 264 (2018))",
+      "how": "ledger EV-06 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "EV-06",
+      "tag_as_recorded": "V (Watkins, Profet) / A (Kelly, Gates, Herrera-Bustamante as quoted)",
+      "verification_status": "annotation_or_other_system_synthesis",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "opinion excerpts",
+    "pinpoint": "Brooks (S20A0895) quoting Ross, 296 Ga. 636, 639 (2) n.6 and Gates, 298 Ga. 324, 328–29 (4); Felton slip (S25A0840) quoting Holloway, 320 Ga. 668, 670–71 and Watkins, 320 Ga. 862, 871–72",
+    "text_inspected": "verbatim excerpt returned by the Firecrawl government-source index (free tier), 2026-10-30 — full document not opened",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Excerpts only."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-EV39",
+   "ledger_ids": [
+    "EV-39"
+   ],
+   "citations": [
+    "HB 218 (2024) → O.C.G.A. § 24-8-827"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "HB 218 (LC 48 1228S/AP) — gov.georgia.gov/document/2024-signed-legislation/hb-218/download",
+      "how": "ledger EV-39 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "EV-39",
+      "tag_as_recorded": "V (text of LC 48 1228S/AP obtained from the Governor's 2024 signed-legislation page — labeled \"enrolled\" before 2026-10-30; enacted/codified text not compared) / A (status: in 2024 signed-legislation list) / U (effective date — presumptively July 1, 2024 under the general default; not verified)",
+      "verification_status": "unverified",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "NOT_INSPECTED",
+    "date": null,
+    "inspector": null,
+    "document_version": null,
+    "pinpoint": null,
+    "text_inspected": null,
+    "note": "Phase 2C (2026-10-30): no primary document could be opened — network policy blocks official hosts; Descrybe needs re-authorization; Legal Data Hunter daily limit; Firecrawl out of credits. Phase 2E: not among the documents inspected."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural (evidence)"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Text was LC 48 1228S/AP obtained from the Governor's 2024 signed-legislation page; ledger called it 'enrolled'; effective date [U].",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-EV40",
+   "ledger_ids": [
+    "EV-40"
+   ],
+   "citations": [
+    "Gines v. State, 324 Ga. 46, 70–72 (2026) (S25A1305)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Gines v. State, 324 Ga. 46, 70–72 (2026) (S25A1305, Mar. 12, 2026); applied in Mardell, Dryden (S26A0659), Somerville (S26A0828), Dennis, 324 Ga. 440 (2026)",
+      "how": "ledger EV-40 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "EV-40",
+      "tag_as_recorded": "V",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "slip opinion S25A1305 (decided Mar. 12, 2026), library copy content_hash 7ddb65f4…",
+    "pinpoint": "slip op. pp. 56–63",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Final Copy (324 Ga. 46) not opened."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Constitutional / procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "REPORTED_BY_USER_RESEARCH",
+    "date": "2026-10-30",
+    "sources": "law.justia.com",
+    "summary": "Gines: confrontation requires testimonial AND for-truth; expressly identifies Watkins's description of Smith as overbroad.",
+    "basis": "Research relayed by the user on 2026-10-30 from a separate research session (domains named; no pinpoints, version identifiers, or captured text supplied). Recorded as a lead; NOT a direct inspection by this audit and cannot satisfy the PRIMARY_SOURCE_CHECKED gate."
+   }
+  },
+  {
+   "id": "PV-EV41",
+   "ledger_ids": [
+    "EV-41",
+    "C-6"
+   ],
+   "citations": [
+    "Watkins v. State, 320 Ga. 862 (2025) (S24A1187), Div. 3"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Watkins v. State, 320 Ga. 862 (2025) (S24A1187, Feb. 18, 2025), Div. 3",
+      "how": "ledger EV-41 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "Watkins v. State, S24A1187 (Ga. Feb. 18, 2025)",
+      "how": "ledger C-6 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "EV-41",
+      "tag_as_recorded": "V",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     },
+     {
+      "ledger": "C-6",
+      "tag_as_recorded": "V",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-29"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "Gines slip pp. 60–61 (overruling in part) + Watkins excerpts",
+    "pinpoint": "Gines slip pp. 60–61 & n.15; Watkins slip (S24A1187) Div. 3 excerpt",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30; verbatim excerpt returned by the Firecrawl government-source index (free tier), 2026-10-30 — full document not opened",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Watkins full opinion not opened."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Constitutional / procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "REPORTED_BY_USER_RESEARCH",
+    "date": "2026-10-30",
+    "sources": "law.justia.com",
+    "summary": "Gines clarifies Watkins's characterization of Smith.",
+    "basis": "Research relayed by the user on 2026-10-30 from a separate research session (domains named; no pinpoints, version identifiers, or captured text supplied). Recorded as a lead; NOT a direct inspection by this audit and cannot satisfy the PRIMARY_SOURCE_CHECKED gate."
+   }
+  },
+  {
+   "id": "PV-EV42",
+   "ledger_ids": [
+    "EV-42"
+   ],
+   "citations": [
+    "Johns v. State, 322 Ga. 321 (2025)",
+    "Felton v. State, 322 Ga. 530 (2025)",
+    "Owens v. State, No. S26A0817 (Ga. Oct. 2026)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Felton v. State, 322 Ga. 530 (2025) (S25A0840); Johns v. State, 322 Ga. 321 (2025) (S25A0875); Owens v. State, No. S26A0817 (Ga. Oct. 2026)",
+      "how": "ledger EV-42 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "EV-42",
+      "tag_as_recorded": "V",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "NOT_INSPECTED",
+    "date": null,
+    "inspector": null,
+    "document_version": null,
+    "pinpoint": null,
+    "text_inspected": null,
+    "note": "Phase 2C (2026-10-30): no primary document could be opened — network policy blocks official hosts; Descrybe needs re-authorization; Legal Data Hunter daily limit; Firecrawl out of credits. Phase 2E: not among the documents inspected."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Constitutional / procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-EV46",
+   "ledger_ids": [
+    "EV-46"
+   ],
+   "citations": [
+    "Smith v. Arizona, 602 U.S. 779 (2024) (No. 22-899)",
+    "Crawford v. Washington, 541 U.S. 36 (2004)",
+    "Melendez-Diaz v. Massachusetts, 557 U.S. 305 (2009)",
+    "Bullcoming v. New Mexico, 564 U.S. 647 (2011)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "as listed",
+      "how": "ledger EV-46 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "https://www.supremecourt.gov/docket/docketfiles/html/public/22-899.html",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; official docket page (Smith)"
+     },
+     {
+      "location": "https://supreme.justia.com/cases/federal/us/2023/22-899/",
+      "how": "web search index (WebSearch tool), 2026-10-30, Phase 2C — URL located only; document text NOT opened; Smith — Justia copy"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "EV-46",
+      "tag_as_recorded": "A (quoted in Gines, Watkins, Johns, Evans)",
+      "verification_status": "annotation_or_other_system_synthesis",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "NOT_INSPECTED",
+    "date": null,
+    "inspector": null,
+    "document_version": null,
+    "pinpoint": null,
+    "text_inspected": null,
+    "note": "Phase 2C (2026-10-30): no primary document could be opened — network policy blocks official hosts; Descrybe needs re-authorization; Legal Data Hunter daily limit; Firecrawl out of credits. Phase 2E: not among the documents inspected."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Constitutional"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Ledger records these only 'as quoted by SCOGA'; no SCOTUS opinion text inspected.",
+   "user_supplied_research": {
+    "status": "REPORTED_BY_USER_RESEARCH",
+    "date": "2026-10-30",
+    "sources": "supremecourt.gov materials; law.justia.com",
+    "summary": "Smith v. Arizona opinion text reported reviewed in part.",
+    "basis": "Research relayed by the user on 2026-10-30 from a separate research session (domains named; no pinpoints, version identifiers, or captured text supplied). Recorded as a lead; NOT a direct inspection by this audit and cannot satisfy the PRIMARY_SOURCE_CHECKED gate."
+   }
+  },
+  {
+   "id": "PV-EV47",
+   "ledger_ids": [
+    "EV-47"
+   ],
+   "citations": [
+    "O.C.G.A. § 24-7-702"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "HB 478 (Ga. L. 2022, p. 201) — gov.georgia.gov/document/2022-signed-legislation/hb-478/download; Peavy v. State, 324 Ga. 295 (2026)",
+      "how": "ledger EV-47 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "EV-47",
+      "tag_as_recorded": "V (enrolled HB 478 LC 44 1884S/AP; current (b) quoted verbatim in Peavy) / A (exact current (a), (d), (f) wording — the enrolled PDF's strike-through is not rendered in text extraction; compiler text consistent)",
+      "verification_status": "annotation_or_other_system_synthesis",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "NOT_INSPECTED",
+    "date": null,
+    "inspector": null,
+    "document_version": null,
+    "pinpoint": null,
+    "text_inspected": null,
+    "note": "Phase 2C (2026-10-30): no primary document could be opened — network policy blocks official hosts; Descrybe needs re-authorization; Legal Data Hunter daily limit; Firecrawl out of credits. Phase 2E: not among the documents inspected."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural (evidence)"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-EV51",
+   "ledger_ids": [
+    "EV-51"
+   ],
+   "citations": [
+    "O.C.G.A. §§ 24-7-701, 703–705"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "§§ 24-7-701, 703–705",
+      "how": "ledger EV-51 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "EV-51",
+      "tag_as_recorded": "V (mirror)",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "NOT_INSPECTED",
+    "date": null,
+    "inspector": null,
+    "document_version": null,
+    "pinpoint": null,
+    "text_inspected": null,
+    "note": "Phase 2C (2026-10-30): no primary document could be opened — network policy blocks official hosts; Descrybe needs re-authorization; Legal Data Hunter daily limit; Firecrawl out of credits. Phase 2E: not among the documents inspected."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural (evidence)"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Unofficial mirror.",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-PE1",
+   "ledger_ids": [
+    "PE-1"
+   ],
+   "citations": [
+    "Gines v. State, 324 Ga. 46 (2026) (S25A1305)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Gines v. State, No. S25A1305 (Ga. Mar. 12, 2026), slip op. pp. 56–63; reporter 324 Ga. 46 (pinpoint 70 per Mardell)",
+      "how": "ledger PE-1 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PE-1",
+      "tag_as_recorded": "V (PRIMARY_TEXT_READ — slip opinion read directly from the firm library copy, Dropbox content_hash 7ddb65f4…; operative Final Copy not opened)",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "slip opinion S25A1305, content_hash 7ddb65f4…",
+    "pinpoint": "slip op. pp. 56–63",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. "
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Substantive (confrontation)"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Slip opinion; Final Copy not opened.",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-PE2",
+   "ledger_ids": [
+    "PE-2"
+   ],
+   "citations": [
+    "Mardell v. State, No. S26A0674 (Ga. Oct. 27, 2026)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Mardell v. State, No. S26A0674 (Ga. Oct. 27, 2026), slip op. pp. 9–19",
+      "how": "ledger PE-2 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PE-2",
+      "tag_as_recorded": "V (PRIMARY_TEXT_READ — slip opinion, Dropbox content_hash 038226e3…; subject to Rule 27 modification)",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "slip opinion S26A0674 (decided Oct. 27, 2026), content_hash 038226e3…",
+    "pinpoint": "slip op. pp. 9–19 (Divs. 2–4)",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. "
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Substantive (confrontation)"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Slip opinion subject to Rule 27.",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-PE3",
+   "ledger_ids": [
+    "PE-3"
+   ],
+   "citations": [
+    "SCOGA order Oct. 5, 2026 (USCR 4.3, 10.2, 21)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Supreme Court of Georgia order, In re Uniform Superior Court Rules (Oct. 5, 2026)",
+      "how": "ledger PE-3 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PE-3",
+      "tag_as_recorded": "V (PRIMARY_TEXT_READ — certified minute extract; library copy content_hash f7dfe934…)",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "certified order extract, content_hash f7dfe934…",
+    "pinpoint": "full order",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. "
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural — FUTURE-EFFECTIVE Nov. 5, 2026"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-PE4",
+   "ledger_ids": [
+    "PE-4"
+   ],
+   "citations": [
+    "SCOGA order Jan. 29, 2026 (USCR 36.19)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "SCOGA order, In re USCR (Jan. 29, 2026)",
+      "how": "ledger PE-4 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PE-4",
+      "tag_as_recorded": "V (PRIMARY_TEXT_READ — content_hash ecdab1e0…)",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "certified order extract, content_hash ecdab1e0…",
+    "pinpoint": "full order",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. "
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-PE5",
+   "ledger_ids": [
+    "PE-5"
+   ],
+   "citations": [
+    "SCOGA order Feb. 26, 2026 (USCR 17.1, 25.3, 43.1)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "SCOGA order, In re USCR (Feb. 26, 2026)",
+      "how": "ledger PE-5 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PE-5",
+      "tag_as_recorded": "V (PRIMARY_TEXT_READ — content_hash 5eeeb947…)",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "certified order extract, content_hash 5eeeb947…",
+    "pinpoint": "full order",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. "
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-PE6",
+   "ledger_ids": [
+    "PE-6"
+   ],
+   "citations": [
+    "SCOGA order June 1, 2026 (Sup. Ct. R. 12)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "SCOGA order, In re Rules of the Supreme Court of Georgia (June 1, 2026)",
+      "how": "ledger PE-6 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PE-6",
+      "tag_as_recorded": "V (PRIMARY_TEXT_READ — content_hash 07cef81e…)",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "certified order extract, content_hash 07cef81e…",
+    "pinpoint": "full order",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. "
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-PE7",
+   "ledger_ids": [
+    "PE-7"
+   ],
+   "citations": [
+    "SCOGA order Aug. 5, 2026 (UJCR 24.2, 25)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "SCOGA order, In re Uniform Juvenile Court Rules (Aug. 5, 2026)",
+      "how": "ledger PE-7 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PE-7",
+      "tag_as_recorded": "V (PRIMARY_TEXT_READ — content_hash 31d7dce8…)",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "certified order extract, content_hash 31d7dce8…",
+    "pinpoint": "full order",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. "
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Procedural"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-PE8",
+   "ledger_ids": [
+    "PE-8"
+   ],
+   "citations": [
+    "Appalachian Circuit AI standing orders (2026)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Standing Order Regarding Use of Artificial Intelligence (Weaver, C.J.; Priest, J.; Sosebee, J.) (2026); Juvenile Courts order (Galligan, C.J.) (May 2026)",
+      "how": "ledger PE-8 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PE-8",
+      "tag_as_recorded": "V (PRIMARY_TEXT_READ — order text; signature dates partly illegible in OCR; content_hash 803dd82e… (superior), d117b304… (juvenile))",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "signed standing orders (OCR text), content_hashes 803dd82e… / d117b304…",
+    "pinpoint": "full orders incl. Exhibit A certification",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Signature day/month partly illegible in OCR."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Local — Superior and Juvenile Courts of Pickens, Gilmer, Fannin only"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Later orders not excluded.",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-PE9",
+   "ledger_ids": [
+    "PE-9"
+   ],
+   "citations": [
+    "Appalachian bond standing orders (May 2026)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Revised Order Regarding Bond in Certain Criminal Cases (Weaver, C.J.) (May 2026)",
+      "how": "ledger PE-9 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PE-9",
+      "tag_as_recorded": "V (PRIMARY_TEXT_READ — content_hashes f659073e… (Pickens; duplicate copy identical), a5cb5c56… (Gilmer), af5526eb… (Fannin))",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "signed standing orders, content_hashes f659073e… / a5cb5c56… / af5526eb…",
+    "pinpoint": "full orders",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. "
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Local — Superior Courts of Pickens, Gilmer, Fannin"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "Later orders not excluded.",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-PE10",
+   "ledger_ids": [
+    "PE-10"
+   ],
+   "citations": [
+    "Lindsey designation order (Oct. 16, 2025)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Designation Order, Ninth Judicial Administrative District (Deal, J.) (Oct. 16, 2025)",
+      "how": "ledger PE-10 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "REPORTED",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PE-10",
+      "tag_as_recorded": "V (PRIMARY_TEXT_READ — content_hash a98b9e9e…)",
+      "verification_status": "primary_text_reviewed",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "signed designation order, content_hash a98b9e9e…",
+    "pinpoint": "full order",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. "
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Local — expires Nov. 1, 2026"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-PE11",
+   "ledger_ids": [
+    "PE-11"
+   ],
+   "citations": [
+    "Appalachian case-assignment order (Feb. 1, 2024)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "Standing Order, In re Method of Case Assignment (Feb. 1, 2024)",
+      "how": "ledger PE-11 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PE-11",
+      "tag_as_recorded": "V (text) / U (operative status)",
+      "verification_status": "unverified",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "signed standing order (7 pp.), content_hash 9a4c1a41…",
+    "pinpoint": "full order",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. "
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "NOT_VERIFIED",
+    "note": "Local — operative status unverified"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [],
+   "limitations": "",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  },
+  {
+   "id": "PV-PE15",
+   "ledger_ids": [
+    "PE-15",
+    "DV-6"
+   ],
+   "citations": [
+    "26 HB 1283/AP; LSC 2026 summary (Act 719)"
+   ],
+   "source_located": {
+    "status": "LOCATED",
+    "locations": [
+     {
+      "location": "26 HB 1283/AP (library copy content_hash 5b104676…); LSC Summary of General Statutes 2026 (content_hash 499a82a4…)",
+      "how": "ledger PE-15 source column (as recorded by an earlier session)"
+     },
+     {
+      "location": "HB 1283 (2026)",
+      "how": "ledger DV-6 source column (as recorded by an earlier session)"
+     }
+    ]
+   },
+   "text_previously_reported_read": {
+    "status": "NOT_REPORTED_AS_PRIMARY",
+    "basis": "Assertion by an earlier Claude session/agent recorded in the ledger — not independently re-confirmed (Phase 2C instruction: do not silently inherit).",
+    "ledger_rows": [
+     {
+      "ledger": "PE-15",
+      "tag_as_recorded": "V (bill-as-passed text) / A (LSC summary) / U (enacted Act; QUARANTINED Q-HB1283)",
+      "verification_status": "unverified",
+      "recorded_date": "2026-10-30"
+     },
+     {
+      "ledger": "DV-6",
+      "tag_as_recorded": "U",
+      "verification_status": "unverified",
+      "recorded_date": "2026-10-30"
+     }
+    ]
+   },
+   "primary_text_directly_inspected": {
+    "status": "INSPECTED",
+    "date": "2026-10-30",
+    "inspector": "Claude (Phase 2E audit)",
+    "document_version": "bill as passed (26 HB 1283/AP), content_hash 5b104676…; LSC 2026 summary",
+    "pinpoint": "§§ 2–4, pp. 10–11, lines 218–252",
+    "text_inspected": "WeaverLawOS Dropbox library (LEGAL_INTELLIGENCE / 02_Standing_Orders_Forms) — read by this audit via Dropbox text extraction, 2026-10-30",
+    "note": "Phase 2E direct inspection. Inspection of a bill as passed, a slip opinion, an excerpt, or an unofficial compilation does NOT confirm the operative enacted/official version. Enacted Act not opened; quarantined."
+   },
+   "operative_version_confirmed": {
+    "status": "NOT_CONFIRMED",
+    "note": "Phase 2E: no official enacted Act, official O.C.G.A., Final Copy opinion, or current official rules compilation was opened."
+   },
+   "applicability_verified": {
+    "status": "QUARANTINED",
+    "note": "Procedural (discovery)"
+   },
+   "subsequent_treatment_checked": {
+    "status": "NOT_CHECKED",
+    "citator_report": null
+   },
+   "attorney_approval": {
+    "status": "NOT_APPROVED"
+   },
+   "quarantine_ids": [
+    "Q-HB1283"
+   ],
+   "limitations": "Enacted Act not examined; quarantined.",
+   "user_supplied_research": {
+    "status": "NONE"
+   }
+  }
+ ]
+}

@@ -41,7 +41,7 @@ OUTPUT: habeas worksheet (classification, restraint, trigger, deadline tier, for
 5. Otherwise general (incl. new misdemeanor) → court must consider alternatives; cap = lesser of balance or **2 years** (§ 42-8-34.1(c)) [V]; PDC alternative not capped (Syms) [A].
 6. Misdemeanor: failure to report/pay → alternatives + willfulness → **≤ 120 days** (§ 42-8-102(f)(4)(A); Nolden) [V]; other general → ≤ 2 years [V]. Failure to pay as sole basis → no prehearing warrant; written willfulness findings (§ 42-8-102(f)(2)) [V].
 7. Evidence overlay: hearsay objection + ruling (§ 24-8-802; Miller) [V/A]; confrontation good cause (Grigg) [A]; exclusionary rule inapplicable (Thackston) but § 16-11-67 applies [A].
-8. Credit since violation date (§ 42-8-38(c)) [V].
+8. Credit since violation date (§ 42-8-38(c)) [V text; effective date and applicability QUARANTINED (Q-HB535-EFFECTIVE-DATE, Q-HB535-APPLICABILITY)].
 OUTPUT: exposure memo per allegation + hearing plan.
 
 ## T4. Other-acts evidence regime

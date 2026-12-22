@@ -29,7 +29,7 @@ Order entered (file-stamp date) ____ → discretionary application due ____ (30 
 - [ ] Technical-only felony revocation → PDC / boot camp / weekend lockup / local jail / community alternative (§ 17-10-1(a)(3)(A)), not DOC prison commitment?
 
 ## E. Credit and computation
-- [ ] Sentence imposed on/after 7/1/2026 → order credits each day in confinement since violation date per § 17-10-11, excluding only validly tolled days (§ 42-8-38(c))?
+- [ ] Credit requested → does the order credit each day in confinement since violation date per § 17-10-11, excluding only validly tolled days (§ 42-8-38(c), HB 535)? HB 535 effective date and applicability QUARANTINED (Q-HB535-EFFECTIVE-DATE, Q-HB535-APPLICABILITY) — attorney decides whether an omission is an assignable error (module 12 § 8).
 - [ ] Credit days stated in the order? Matches worksheet (____)?
 - [ ] Time served on probation counted as time served on original sentence?
 - [ ] If PDC ordered: any § 17-10-11(b) exclusion of pretrial credit stated? Contest if unexplained.

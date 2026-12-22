@@ -4,7 +4,7 @@ Classify the remedy by **asserted error + posture + deadline + court**, never by
 
 ## 1. Plea withdrawal (§ 17-7-93, as amended 2025 by HB 176) [A — P-1]
 - **Before judgment**: accused may withdraw a guilty plea as of right and plead not guilty.
-- **After judgment**: motion due by the **later** of (a) 30 days after entry of judgment or (b) end of the term of court in which the plea was entered. Compute both (`ga_deadlines.py --rule plea_withdrawal --term-end …`).
+- **After judgment**: motion due by the **later** of (a) 30 days after entry of judgment or (b) end of the term of court in which the plea was entered [V — bill-as-passed text, ledger P-1]. Compute both: `ga_deadlines.py --rule plea_withdrawal --trigger <judgment entry> --plea-date <plea entry> --county <county with verified § 15-6-3 terms>` (or `--term-end … --term-end-verified --term-end-source "<order/record relied on>"` after checking § 15-6-3 and local orders — the result is labeled CALLER-ATTESTED, never legally verified). The calculator **STOPs** if the judgment-entry date or plea-entry date is unknown, if the plea term is unverified, if the judgment predates May 14, 2025, if the plea predates and the judgment follows May 14, 2025 (transition unresolved), or if an amended/corrected judgment is flagged.
 - The motion **tolls** the limitation period and any statutory speedy-trial demand from the plea date until the motion is resolved.
 - Standard: withdrawal to correct a manifest injustice (involuntary plea, ineffective assistance, breach of plea agreement) [K — confirm post-2025 standard].
 - Superseded line: Schoicket v. State, 312 Ga. 825 (2021) (term-of-court limit) — read with the 2025 amendment [U].

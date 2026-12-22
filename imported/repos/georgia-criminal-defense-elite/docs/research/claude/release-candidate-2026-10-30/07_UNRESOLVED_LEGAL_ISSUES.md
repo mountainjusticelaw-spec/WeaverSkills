@@ -16,6 +16,10 @@ Nothing below may be relied on in court-facing work until resolved. No authority
 | Q-LOMBARDO-VERSION | Lombardo (2000) vs § 17-10-1(a)(1)(A) | Amending Act/date unidentified | Version check for older sentences |
 | Q-COLEMAN-ORDER | Coleman (2026) concurrence | No implementing order | appeal_routes STOPs |
 | Q-HB1283 | HB 1283 (2026) § 17-16-2(d.1) | Enactment unverified | Do not apply |
+| Q-HB535-EFFECTIVE-DATE | HB 535 § 3(b) — § 42-8-38(c) credit effective date (added 2026-10-30, Phase 2A) | Bill-as-passed + LSC summary only | Request credit as advocacy; no date stated as settled |
+| Q-HB535-APPLICABILITY | HB 535 § 2 — credit applicability (added 2026-10-30, Phase 2A) | No construing decision; transition provisions unread | Argue full credit, labeled unresolved |
+| Q-HB535-TRAFFICKING-EFFECTIVE-DATE | HB 535 § 3(a) — § 16-13-31 amendments effective date (added 2026-10-30, Phase 2B) | Bill-as-passed + signing record; Ga. L. cite from Lexis Protégé | Analyze SB 79 and HB 535 texts as alternatives |
+| Q-HB535-TRAFFICKING-APPLICABILITY | HB 535 § 1 — trafficking amendments applicability (added 2026-10-30, Phase 2B) | Transition provisions unread | No applicability rule stated as settled |
 
 ## B. Open legal questions (no controlling authority located)
 1. **P-8** — trial-court jurisdiction to grant plea withdrawal after an application/NOA from the plea judgment is filed; whether § 17-7-93(d) extends jurisdiction past the term; SCOGA reserved whether denial of withdrawal is a "direct appeal from a guilty plea" (Godfrey n.1; Peoples (COA) says no).

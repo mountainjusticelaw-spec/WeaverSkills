@@ -20,6 +20,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SCRIPT = os.path.join(ROOT, "scripts", "ga_deadlines.py")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import ga_deadlines as g  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from provenance_fixture import inspected  # noqa: E402  (test-only synthetic INSPECTED record)
 
 CAL = g.Calendar(None, None)  # conservative mode
 D = dt.date.fromisoformat
@@ -166,15 +168,18 @@ class M4VerifiedTier(unittest.TestCase):
         self.assertTrue(any("omits fixed § 1-4-1(a)(1)" in w for w in r.warnings))
 
     def test_official_file_supports_verified(self):
-        r = g.compute("misd_report_letter", "2026-10-29", cal=official(), holidays_verified=True, trigger_verified=True)
+        with inspected(g, "PR-2"):   # Phase 2C synthetic fixture — real provenance is NOT_INSPECTED
+            r = g.compute("misd_report_letter", "2026-10-29", cal=official(), holidays_verified=True, trigger_verified=True)
         self.assertEqual(r.legal_deadline, "2026-11-09")
-        self.assertEqual(r.deadline_tier, "VERIFIED")
+        self.assertEqual(r.deadline_tier, "PRIMARY_SOURCE_CHECKED")  # renamed from VERIFIED 2026-10-30
+        self.assertEqual(r.attorney_approval, "NOT_APPROVED")
 
     def test_multi_year_needs_every_year(self):
-        r = g.compute("habeas_misdemeanor", "2025-03-10", cal=official(), traffic="no",
-                      holidays_verified=True, trigger_verified=True)
+        with inspected(g, "H-1"):    # Phase 2C synthetic fixture
+            r = g.compute("habeas_misdemeanor", "2025-03-10", cal=official(), traffic="no",
+                          holidays_verified=True, trigger_verified=True)
         self.assertEqual(r.legal_deadline, "2026-03-10")
-        self.assertEqual(r.deadline_tier, "VERIFIED")
+        self.assertEqual(r.deadline_tier, "PRIMARY_SOURCE_CHECKED")  # renamed from VERIFIED 2026-10-30
         only_2026 = g.Calendar(g.load_dates(os.path.join(ROOT, "data", "holidays", "GA-2026.txt")), None)
         r = g.compute("habeas_misdemeanor", "2025-03-10", cal=only_2026, traffic="no",
                       holidays_verified=True, trigger_verified=True)
@@ -215,12 +220,16 @@ class M8StateDutyLatest(unittest.TestCase):
 # B-3: plea withdrawal uses the PLEA term
 # ---------------------------------------------------------------------------------------------
 class B3PleaWithdrawal(unittest.TestCase):
-    def test_plea_date_not_exclusive_trigger(self):
-        # (updated 2026-10-30 per enacted § 17-7-93(d) text): explicit plea-term end suffices; plea date optional
-        r = g.compute("plea_withdrawal", "2026-10-01", cal=CAL, term_end=D("2026-09-13"))
+    def test_plea_date_required(self):
+        # Phase 2B (2026-10-30, attorney directive): plea entry unknown -> STOP even with an explicit term end
+        # (previously: "explicit plea-term end suffices; plea date optional").
+        r = g.compute("plea_withdrawal", "2026-10-01", cal=CAL, term_end=D("2026-09-13"), term_end_verified=True, term_end_source="test: stipulated plea-term end")
+        self.assertTrue(r.stopped)
+        self.assertIn("Plea entry date unknown", r.stop_reason)
+        r = g.compute("plea_withdrawal", "2026-10-01", cal=CAL, term_end=D("2026-09-13"), plea_date="2026-09-10",
+                      term_end_verified=True, term_end_source="test: stipulated plea-term end")
         self.assertFalse(r.stopped, r.stop_reason)
         self.assertEqual(r.legal_deadline, "2026-11-02")
-        self.assertTrue(any("Plea date not supplied" in w for w in r.warnings))
 
     def test_pickens_terms_math(self):
         # Pickens: 2nd Mon Mar/Sep. 2026 terms start 3/9 and 9/14 -> plea 9/10 is in the March term ending 9/13.
@@ -248,8 +257,11 @@ class B3PleaWithdrawal(unittest.TestCase):
 
     def test_explicit_term_end_mismatch_warns(self):
         r = g.compute("plea_withdrawal", "2026-10-01", cal=CAL, plea_date="2026-09-10", county="Pickens",
-                      term_end=D("2027-03-07"))
+                      term_end=D("2027-03-07"), term_end_verified=True, term_end_source="test: stipulated plea-term end")
         self.assertTrue(any("differs from the § 15-6-3" in w for w in r.warnings))
+        unattested = g.compute("plea_withdrawal", "2026-10-01", cal=CAL, plea_date="2026-09-10", county="Pickens",
+                               term_end=D("2027-03-07"))
+        self.assertTrue(unattested.stopped)   # Phase 2B: unverified explicit term end -> STOP
 
     def test_plea_after_judgment_stops(self):
         self.assertTrue(g.compute("plea_withdrawal", "2026-10-01", cal=CAL, plea_date="2026-10-02",
@@ -449,7 +461,7 @@ if __name__ == "__main__":
 
 
 class Plea93dMatrix(unittest.TestCase):
-    """§ 17-7-93(d) enrolled text: 'within 30 days of the entry of such judgment or within the term of court in which
+    """§ 17-7-93(d) bill-as-passed text (LC 48 1509S/AP; previously mislabeled "enrolled"): 'within 30 days of the entry of such judgment or within the term of court in which
     such plea was entered, whichever is later'. Inputs tested independently: judgment entry, plea date, court term, later-of."""
 
     def test_term_later_than_30_days(self):          # same-day plea/judgment early in a long term
@@ -461,8 +473,9 @@ class Plea93dMatrix(unittest.TestCase):
         self.assertEqual(r.legal_deadline, "2026-10-01")
 
     def test_judgment_entry_drives_30_days(self):    # moving only the judgment moves the 30-day window
-        a = g.compute("plea_withdrawal", "2026-10-01", cal=CAL, term_end=D("2026-09-13"))
-        b = g.compute("plea_withdrawal", "2026-10-08", cal=CAL, term_end=D("2026-09-13"))
+        kw = dict(term_end=D("2026-09-13"), plea_date="2026-09-10", term_end_verified=True, term_end_source="test: stipulated plea-term end")
+        a = g.compute("plea_withdrawal", "2026-10-01", cal=CAL, **kw)
+        b = g.compute("plea_withdrawal", "2026-10-08", cal=CAL, **kw)
         self.assertEqual((a.legal_deadline, b.legal_deadline), ("2026-11-02", "2026-11-09"))
 
     def test_plea_date_drives_term(self):            # moving only the plea date across a term boundary moves the term window
@@ -475,7 +488,8 @@ class Plea93dMatrix(unittest.TestCase):
         self.assertTrue(g.compute("plea_withdrawal", "2025-05-13", cal=CAL, term_end=D("2025-09-01")).stopped)
 
     def test_tolling_kept_separate_from_appeal(self):
-        r = g.compute("plea_withdrawal", "2026-10-01", cal=CAL, term_end=D("2026-09-13"))
+        r = g.compute("plea_withdrawal", "2026-10-01", cal=CAL, term_end=D("2026-09-13"), plea_date="2026-09-10",
+                      term_end_verified=True, term_end_source="test: stipulated plea-term end")
         self.assertTrue(any("NOT any appellate deadline" in w for w in r.warnings))
         app = g.compute("plea_appeal_application", "2026-10-01", cal=CAL)
         self.assertEqual(app.legal_deadline, "2026-11-02")   # runs from judgment regardless of the withdrawal motion
