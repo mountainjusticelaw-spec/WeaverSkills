@@ -1,0 +1,27 @@
+GEORGIA TEST CODE (G.T.C.) - INVENTED FOR TESTING. NOT REAL LAW.
+Official text as of March 3, 2031.
+
+T-1-4. Computing time.
+(a) The day of the event that starts a period is not counted. The last day is counted, unless it is a Saturday, Sunday or legal holiday; then the period runs through the next day that is none of these.
+(b) When the paper that starts the period is served by mail, three days are added to the period.
+
+T-9-12. Answer.
+A defendant shall file an answer within 30 days after service of the complaint.
+
+T-17-2. [Repealed by Act 31 (2030), effective July 1, 2030.]
+
+T-17-9. First hearing. (Added by Act 31 (2030), effective July 1, 2030.)
+A person held on a possession warrant shall be brought before a judge within 48 hours.
+
+T-24-5. Public filings.
+A public filing shall show no more than the last four digits of a financial account number.
+
+T-44-3. Possession actions.
+In an action for possession of a dwelling, the tenant shall answer within seven days after service.
+
+T-51-7. Reduction of award. (As amended by Act 40 (2030).)
+The court may reduce an award that exceeds the proven loss.
+Act 40 (2030), section 3: This Act applies only to claims arising on or after January 1, 2031.
+
+T-60-1. Default.
+A defendant in default may open the default within 15 days by paying costs.

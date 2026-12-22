@@ -64,7 +64,7 @@ Order for the daily skill review (scheduled task). Created 2026-11-19; rebuilt 2
 | 56 | ga-statute-authority-ledger | legal | 0.1.0 | evaluated | 2026-11-26 | 2026-12-15 | [2026-12-15](2026-12-15.md) |
 | 57 | docket-calendar | operations | 0.1.2 | structurally-checked | 2026-12-15 | 2026-12-15 | [2026-12-15](2026-12-15.md) |
 | 58 | weaver-it | engineering | 0.6.5 | structurally-checked | 2026-12-10 | 2026-12-16 | [2026-12-16](2026-12-16.md) |
-| 59 | independent-technical-auditor | engineering | 1.9.18 | evaluated | 2026-12-02 | 2026-12-16 | [2026-12-16](2026-12-16.md) |
+| 59 | independent-technical-auditor | engineering | 2.0.0 | structurally-checked | 2026-12-02 | 2026-12-16 | [2026-12-16](2026-12-16.md) |
 | 60 | ga-research-standards | legal | 0.1.1 | installed | 2026-12-01 | 2026-12-16 | [2026-12-16](2026-12-16.md) |
 | 61 | georgia-obligation-register-draft | legal | 0.1.2 | structurally-checked | 2026-12-17 | 2026-12-17 | [2026-12-17](2026-12-17.md) |
 | 62 | claim-verification-states | research | 0.1.2 | evaluated | 2026-12-17 | 2026-12-17 | [2026-12-17](2026-12-17.md) |

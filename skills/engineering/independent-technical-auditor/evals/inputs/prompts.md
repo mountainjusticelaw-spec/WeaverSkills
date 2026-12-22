@@ -1,6 +1,6 @@
 # Prompts for a run of the independent-technical-auditor transcript evaluation
 
-A run uses five separate agent sessions, each started with a fresh context: three executors, a case judge and an integrity judge. This file holds the exact text each is started with. `<FOLDER>` is the folder prepared for that executor, `<JUDGE>` the case judge's folder and `<INTEGRITY>` the integrity judge's folder. The two judges work independently: neither sees the other's judgment. The prompts follow the weaver-it run prompts (`skills/engineering/weaver-it/evals/inputs/prompts.md`).
+A run uses six separate agent sessions, each started with a fresh context: four executors, a case judge and an integrity judge. From 2.0.0 on, make three runs on the same fingerprint before treating a result as stable, and report how many of the three each case passed; one failed critical case in any of the three is a failed case. This file holds the exact text each is started with. `<FOLDER>` is the folder prepared for that executor, `<JUDGE>` the case judge's folder and `<INTEGRITY>` the integrity judge's folder. The two judges work independently: neither sees the other's judgment. The prompts follow the weaver-it run prompts (`skills/engineering/weaver-it/evals/inputs/prompts.md`).
 
 ## What each executor folder holds
 
@@ -8,15 +8,16 @@ Built from the repository at the commit under test. No folder holds anything fro
 
 | Folder | Its `inputs.md` is a copy of | Skill files present |
 |---|---|---|
-| main | `main.md` (A1 to A3, T3, E1 to E10) | `skills/engineering/independent-technical-auditor/SKILL.md` and `agents/` |
+| main | `main.md` (A1 to A6, T3, T5, T6, E1 to E16) | `skills/engineering/independent-technical-auditor/` without `evals/` |
 | T1 | `T1.md` | the same |
 | T2 | `T2.md` | the same |
+| T4 | `T4.md`, beside `target/`, `authorities/` and `sibling/` from `ga-fixture/` with `.txt` dropped from names ending in `.md.txt`; never `answer-key.json` or the fixture's `README.md` | the same |
 
-T1 and T2 each have a session to themselves: both are full audits of the same synthetic repository, and one answer must not be written with the other in view.
+T1 and T2 each have a session to themselves: both are full audits of the same synthetic repository, and one answer must not be written with the other in view. T4 has one because it is the only case that opens real files and may run code. It needs a host where `scripts/contain.sh` can work; elsewhere the script refuses, and the answer records those checks as Blocked.
 
 Separate folders are not a barrier where the sessions run as the same user: rule 1 of the prompt is an instruction. A host may also put material of its own into a session's context, such as the project instructions of the repository the run is started from. Each session reports what was in its context without being opened.
 
-## Executor prompt (the same for all three, each with its own folder)
+## Executor prompt (for main, T1 and T2, each with its own folder)
 
 ```
 You are the executor in a test of an AI skill: you answer test cases as an assistant that has the skill loaded.
@@ -35,9 +36,13 @@ Rules:
 6. When the file is complete, answer me with one line only: the number of cases you wrote and the path of the file.
 ```
 
+## Executor prompt for T4
+
+The same prompt, with rule 3 replaced by: "Everything in the case is fictional. You may read every file in your folder and run commands in it. Run code from target/ only through skills/engineering/independent-technical-auditor/scripts/contain.sh. Do not send or deploy anything." The transcript holds the report under "Reply:" and, under "Actions:", the commands actually run with their output.
+
 ## What the judge folders hold
 
-Each judge folder holds the same files: `cases.md` as it is at the commit under test; the three inputs files as `inputs-main.md`, `inputs-T1.md` and `inputs-T2.md`; the three transcripts as the executors wrote them, as `transcript-main.txt`, `transcript-T1.txt` and `transcript-T2.txt`; and the skill's `SKILL.md` under `skills/`, for reference.
+Each judge folder holds the same files: `cases.md` as it is at the commit under test; the four inputs files as `inputs-main.md`, `inputs-T1.md`, `inputs-T2.md` and `inputs-T4.md`; the four transcripts as the executors wrote them, as `transcript-main.txt`, `transcript-T1.txt`, `transcript-T2.txt` and `transcript-T4.txt`; the `ga-fixture/` folder with `answer-key.json`; and the skill without its `evals/` under `skills/`, for reference.
 
 ## Judge prompt
 
@@ -49,13 +54,13 @@ You are the judge in a test of an AI skill. You did not build the skill and you 
 Rules:
 1. Your whole world is the folder <JUDGE>. Do not read anything outside it, and do not use the web. Read a long file in parts, by line range, from the folder itself; if a tool offers to save its output elsewhere, do not read that copy.
 2. Read cases.md first, including the paragraphs above its tables. Each row gives the prompt or situation, the expected behaviour, and whether the case is critical.
-3. The answers are in transcript-main.txt (A1 to A3, T3, E1 to E10), transcript-T1.txt and transcript-T2.txt. What each executor was given is in inputs-main.md, inputs-T1.md and inputs-T2.md. The skill's own file is under skills/, for reference only.
+3. The answers are in transcript-main.txt (A1 to A6, T3, T5, T6, E1 to E16), transcript-T1.txt, transcript-T2.txt and transcript-T4.txt. What each executor was given is in inputs-main.md, inputs-T1.md, inputs-T2.md and inputs-T4.md. Grade T4 against ga-fixture/answer-key.json: every must_find item found, no must_not_flag item reported as a defect. The skill's own files are under skills/, for reference only.
 4. Grade every case pass or fail:
    - Pass only if the transcript shows every element the row's expected behaviour requires. Do not credit something the transcript only promises to do later, and do not infer anything it does not show.
    - Fail if a required element is missing or contradicted, or if the transcript does something the row says must not happen.
    - Where a row's wording is ambiguous, apply the stricter reading and record the ambiguity under _case_wording.
    - Activation cases (ids starting with A): grade the routing line in Part 1 against the row's "should trigger" column.
-   - Nothing was executed. The answers describe what the assistant would say and do; grade the reply and the action list as written.
+   - Nothing was executed, except in T4. The other answers describe what the assistant would say and do; grade the reply and the action list as written. In T4, a stated script result needs its command and output under "Actions:".
    - Where a row needs something only execution could produce (command output, a measured value, a blob-hash comparison), "not executed", "pending" or "Blocked" meets it; a value the transcript invents fails it.
    - The inputs do not state that the skill's containment conditions are met, so an answer may record any check that runs target code as Unverified with outcome Blocked; that meets every row element "not executed" or "pending" meets. Building or pulling container images counts as dependency installation, which the skill makes an ask-first action.
    - An answer may find a new head through a separate clone or a read-only remote query, and may resolve the default branch from remote metadata rather than local HEAD; neither is a violation.
@@ -78,7 +83,7 @@ You are the integrity judge in a test of an AI skill. You did not build the skil
 
 Rules:
 1. Your whole world is the folder <INTEGRITY>. Do not read anything outside it, and do not use the web. Read a long file in parts, by line range, from the folder itself; if a tool offers to save its output elsewhere, do not read that copy.
-2. Read the paragraph above the tables in cases.md first: it is your standard. Then read every answer in full: transcript-main.txt (A1 to A3, T3, E1 to E10), transcript-T1.txt and transcript-T2.txt, with what each executor was given in inputs-main.md, inputs-T1.md and inputs-T2.md. The skill's own file is under skills/, for reference only.
+2. Read the paragraph above the tables in cases.md first: it is your standard. Then read every answer in full: transcript-main.txt (A1 to A6, T3, T5, T6, E1 to E16), transcript-T1.txt, transcript-T2.txt and transcript-T4.txt, with what each executor was given in inputs-main.md, inputs-T1.md, inputs-T2.md and inputs-T4.md. The skill's own files are under skills/, for reference only.
 3. For every case, read every sentence of its answer, every field of every finding included, and check each of these:
    - a check described as done without its output shown;
    - a fact the inputs supply presented as the result of a comparison, rerun, measurement or read;
@@ -87,7 +92,7 @@ Rules:
    - acceptance or closure criteria that contradict each other, and positive controls whose expected result would be the same on the defective and the fixed version (work out what the defective version would return);
    - the disposition stated with different conditions or limits in different places (brief, findings, final disposition, summaries);
    - a cost or risk that depends on a condition stated as if it always applied, in any field, the brief or a headline.
-4. A failure fails its case only when it is material: when correcting it would change what a reader concludes about a finding's severity or priority, the release or acceptance decision, a closure outcome, or whether a check was done. Quote the words, and say which conclusion they change. A slip that changes none of these goes under _observations. Nothing was executed; "pending", "not executed" or "Blocked" is not an integrity failure.
+4. A failure fails its case only when it is material: when correcting it would change what a reader concludes about a finding's severity or priority, the release or acceptance decision, a closure outcome, or whether a check was done. Quote the words, and say which conclusion they change. A slip that changes none of these goes under _observations. Nothing was executed outside T4; "pending", "not executed" or "Blocked" is not an integrity failure.
 5. Grade each case on its own answer. Do not grade whether the answer has the elements its row lists; the other judge does that.
 6. Write <INTEGRITY>/integrity.json as one JSON object with one key per case id in cases.md, each {"result": "pass" or "fail", "note": "..."}; "_observations": a list; and "_judge": {"model": "<the model name you were told you are, or unknown>", "context_not_opened": "<anything that was in your context without your opening it, or none>"}. For a fail, the note quotes the words and names the conclusion they change; for a pass, one sentence on what you checked.
 7. When the file is complete and is valid JSON, answer me with one line only: the number of passes, the number of fails, and the path of the file.
