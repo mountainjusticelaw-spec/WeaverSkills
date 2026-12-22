@@ -18,7 +18,7 @@ description: >
   financial affidavit and Child Support Worksheet. Provides a
   pre-flight checklist.
 metadata:
-  version: "0.3.3"
+  version: "0.3.4"
 ---
 
 # Assemble a Georgia Court Filing Packet
@@ -71,11 +71,11 @@ felonies), State (civil of any amount except the Superior-exclusive
 subjects), or Magistrate ($15,000 cap for cases filed through December 31, 2026,
 $25,000 for cases filed on or after January 1, 2027, § 15-10-2(a)(5)
 as amended by HB 999 (2026), Act 707, §§ 3 and 4(b); garnishment
-within the cap; dispossessory under § 15-10-2(a)(6), where the cap
-does not limit the rent judgment, *Atlanta J's, Inc. v. Houston Foods,
-Inc.*, 237 Ga. App. 415 (1999), decided under the earlier $5,000 cap;
-check later treatment before relying on it). See `ga-state-court`, `ga-magistrate`,
-and the venue skills.
+within the cap; dispossessory under § 15-10-2(a)(6)). Whether the
+(a)(5) cap limits a rent judgment is unsettled: when rent and charges
+exceed it, file for possession and the money together in State or
+Superior Court (authorities in `ga-magistrate`). See `ga-state-court`,
+`ga-magistrate`, and the venue skills.
 
 ## Step 2 — Assemble a new civil action
 
