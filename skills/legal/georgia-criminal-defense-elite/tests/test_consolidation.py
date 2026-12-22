@@ -13,6 +13,37 @@ import affidavit_graph as graph
 import filing_lint
 
 
+HB535_MAY = re.compile(r'5/5/2026|May 5, 2026')
+HB535_JULY = re.compile(r'7/1/2026|July 1, 2026')
+HB535_JULY_TOPIC = re.compile(r'HB 535|HB535|42-8-38|credit|revocation|sentences? imposed', re.I)
+DECISION_DATE = re.compile(r'\(S\d{2}[A-Z]\d{4}, May 5, 2026\)')
+MISATTRIBUTED = re.compile(r'bill as passed(?: reads)?:?\s*(?:offenses|sentences|May 5|5/5/2026)', re.I)
+
+
+def unqualified_hb535_dates(text, row_scope=False):
+    """Return 'line:segment' for each HB 535 date whose own unit does not carry QUARANTINED.
+
+    The unit is a table cell, so a warning in one cell does not cover a date in another, or the whole row when
+    row_scope is set (the authority ledger, where each row is one authority and its status cell governs the
+    row), or the whole line for a bullet or paragraph. A May 5, 2026 date is checked whatever the topic,
+    because the package's other May 5 dates are decision dates (removed by DECISION_DATE); a July 1, 2026 date
+    only with a credit or HB 535 term, because other 2026 Acts also took effect July 1. A date the text
+    attributes to the bill as passed is always reported: § 3(a) states no date and § 3(b) states no
+    sentencing-date rule. Limit: a warning anywhere in the same unit satisfies the check, so counsel review of
+    the wording is still needed.
+    """
+    hits = []
+    for n, line in enumerate(text.splitlines(), 1):
+        table = line.lstrip().startswith('|')
+        units = line.strip().strip('|').split(' | ') if table and not row_scope else [line]
+        for k, unit in enumerate(units):
+            unit = DECISION_DATE.sub('', unit)
+            dated = HB535_MAY.search(unit) or (HB535_JULY.search(unit) and HB535_JULY_TOPIC.search(unit))
+            if MISATTRIBUTED.search(unit) or (dated and 'QUARANTINED' not in unit):
+                hits.append(f'{n}:{k}')
+    return hits
+
+
 class Consolidation(unittest.TestCase):
     def test_only_one_entry_point(self):
         self.assertEqual(list(ROOT.rglob('SKILL.md')), [ROOT / 'SKILL.md'])
@@ -88,3 +119,42 @@ class Consolidation(unittest.TestCase):
     def test_quarantine_record_has_known_disputes(self):
         rows=json.loads((ROOT/'references/practice/quarantine.json').read_text())['items']
         self.assertIn('Q-DIAS-PAGE', {r['id'] for r in rows})
+
+    def test_hb535_dates_stay_quarantined(self):
+        # HB 535 effective dates and applicability rest on the bill as passed; the enacted Act has not been
+        # examined. Every HB 535 date must carry its quarantine in the same table cell or clause.
+        ids = {r['id'] for r in json.loads((ROOT/'references/practice/quarantine.json').read_text())['items']}
+        self.assertLessEqual({'Q-HB535-EFFECTIVE-DATE', 'Q-HB535-APPLICABILITY', 'Q-HB535-TRAFFICKING-EFFECTIVE-DATE',
+                              'Q-HB535-TRAFFICKING-APPLICABILITY'}, ids)
+        bad = []
+        for path in [*(ROOT/'references').rglob('*.md'), *(ROOT/'assets/templates').glob('*.md')]:
+            row_scope = path.name == '00-authority-ledger.md'
+            bad += [f'{path.relative_to(ROOT)}:{hit}' for hit in unqualified_hb535_dates(path.read_text(), row_scope)]
+        self.assertEqual(bad, [])
+        matrix = (ROOT/'references/attack-matrix.md').read_text()
+        self.assertNotIn('day-for-day credit from the date the violation', matrix)
+        self.assertNotIn('Effective date — RESOLVED', (ROOT/'references/practice/12-probation-revocation.md').read_text())
+
+    def test_hb535_date_check_controls(self):
+        # Negative controls: the two patterns found in review of PR #133 at c98bd22 (a warning in another table
+        # cell; a date with no topic word), and dates attributed to bill text that does not contain them.
+        self.assertTrue(unqualified_hb535_dates(
+            '| **Weight** | HB 535 date is **QUARANTINED** | **recheck.** For offenses on or after 5/5/2026, '
+            "HB 535's garbled (b.1) wording supports a mixture-vs-content argument. |"))
+        self.assertTrue(unqualified_hb535_dates(
+            '- **Interpretive argument [U — unlitigated]**: post-May 5, 2026 text may require 4 g of fentanyl itself.'))
+        self.assertTrue(unqualified_hb535_dates(
+            '23. Credit (QUARANTINED; the bill as passed reads sentences imposed on/after July 1, 2026)'))
+        self.assertTrue(unqualified_hb535_dates('- HB 535 § 3(a) of the bill as passed reads May 5, 2026 (QUARANTINED).'))
+        # A ledger row is governed by its status cell; a guidance table is not.
+        ledger_row = '| RV-8 | Whether HB 535 credit reaches sentences imposed on/after 7/1/2026 | U — QUARANTINED |'
+        self.assertEqual(unqualified_hb535_dates(ledger_row, row_scope=True), [])
+        self.assertTrue(unqualified_hb535_dates(ledger_row))
+        # Positive controls: a qualified alternative analysis, a quoted § 3(b), and an unrelated decision date.
+        self.assertEqual(unqualified_hb535_dates(
+            '- HB 535 § 1 (QUARANTINED): § 3(a) makes the Act effective "upon its approval by the Governor"; the '
+            'May 5, 2026 approval date comes from the signing record; analyze both the SB 79 and HB 535 versions.'), [])
+        self.assertEqual(unqualified_hb535_dates(
+            '| HB 535 § 2 (QUARANTINED; § 3(b) of the bill as passed: "Section 2 of this Act shall become effective on '
+            'July 1, 2026.") | credit |'), [])
+        self.assertEqual(unqualified_hb535_dates('| EV-49 | Peavy v. State, 324 Ga. 295 (2026) (S26A0455, May 5, 2026) |'), [])

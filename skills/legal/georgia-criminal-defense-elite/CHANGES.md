@@ -1,6 +1,6 @@
 # Changes — georgia-criminal-defense-elite
 
-## 0.2.2 (2026-12-21) — court orders on AI use (B-208)
+## 0.2.3 (2026-12-22) — court orders on AI use (B-208)
 
 The skill drafts motions and proposed orders and reviews filings, and said nothing about court orders on AI use, one of which reaches criminal filings in Pickens, Gilmer and Fannin Counties.
 
@@ -9,6 +9,23 @@ The skill drafts motions and proposed orders and reviews filings, and said nothi
 | `references/court-ai-orders.md` | New: the same notice the other drafting and filing skills carry (decision 0049) |
 | `SKILL.md` | Workflow step 4 points to it before anything is filed |
 | `evals/cases.md` | E11 (critical) |
+
+## 0.2.2 (2026-12-22) — HB 535 dates quarantined
+
+The package stated HB 535's effective dates and applicability as settled: the § 42-8-38(c) revocation credit as "eff. 7/1/2026" and, in one module, "Effective date — RESOLVED"; the trafficking amendments as effective for offenses on or after May 5, 2026; and "sentences imposed on/after July 1, 2026" as the applicability rule. Each rests on the bill as passed and the 2026 legislative summary; the enacted Act (Ga. L. 2026, p. 31) and any transitional provisions have not been examined. The Co-Counsel source records these propositions as "Quarantined by attorney directive 2026-10-30" ([quarantine list](https://github.com/mountainjusticelaw-spec/georgia-criminal-defense-elite/blob/ac89680b0c438a6939fd31e22c768c8e5ba03fb1/skill/georgia-criminal-defense/data/quarantine.json), merged in that repository's PR #22); this package's quarantine list did not carry them. The attack matrix also described the credit as "day-for-day credit from the date the violation was committed"; the quoted § 42-8-38(c) text credits only days served in confinement.
+
+Review correction (audit comment on PR #133 at `c98bd22`, findings PR133-F01 and PR133-F02): the bill as passed was checked again on the Governor's signed-legislation copy, pp. 6–7. § 3(a) makes the Act effective "upon its approval by the Governor" for "offenses committed on or after such date" and names no date; May 5, 2026 is the approval date the signing record reports. § 3(b) reads "Section 2 of this Act shall become effective on July 1, 2026." and states no sentencing-date rule. Wording that attributed "offenses on or after 5/5/2026" or "sentences imposed on/after July 1, 2026" to the bill text now separates the bill's words from the unresolved applicability question, and the two residual trafficking cutoffs (the attack matrix's demand cell and the offense library's interpretive-argument bullet) now state the date as quarantined. The regression test is a focused text-pattern check, not semantic verification. It checks each table cell (split on the literal ` | `; each row in the authority ledger, whose status cell governs the row) and, outside tables, each physical line, and reports any date attributed to the bill as passed; a `QUARANTINED` marker anywhere in the same cell or line satisfies it. Its controls include the two patterns the audit found. The `packages` job in `.github/workflows/validate.yml` now runs this package's `tests/` directory; before this change CI did not run it. All four quarantines and the original twelve items are unchanged.
+
+| File | Change |
+|---|---|
+| `references/practice/quarantine.json` | Q-HB535-EFFECTIVE-DATE, Q-HB535-APPLICABILITY, Q-HB535-TRAFFICKING-EFFECTIVE-DATE, Q-HB535-TRAFFICKING-APPLICABILITY |
+| `references/practice/00-authority-ledger.md` | PR-6, O-2, RV-7, RV-8, RV-10 and the open-items notes: dates and applicability marked QUARANTINED; text statuses unchanged |
+| `references/practice/12-probation-revocation.md` | "Effective date — RESOLVED" replaced by a quarantine entry that keeps the history |
+| `references/practice/16-offense-library.md`, `references/attack-matrix.md` | Trafficking date quarantined; analyze both the SB 79 and HB 535 text. Credit restated as days in confinement since the violation, with the wording the Co-Counsel archive adopted on 2026-11-10 ("days at liberty after the violation earn no credit") |
+| `references/practice/21-revocation-defense-playbook.md` and four revocation templates | The "sentences imposed on/after July 1, 2026" rule marked QUARANTINED; credit requested as advocacy, labeled unresolved |
+| `tests/test_consolidation.py` | `test_hb535_dates_stay_quarantined` |
+
+Evidence: source inspection of the Co-Counsel quarantine list at the revision linked above, 2026-12-22 (Verified for what that list says). No authority was re-read and no status was raised. The new test fails on `main` at `59a9d6e` and passes on this change. No evaluation run.
 
 ## 0.2.1 (2026-12-19) — dead-docketed counts and the fee motion (B-197)
 
