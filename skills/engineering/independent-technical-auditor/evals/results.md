@@ -757,3 +757,17 @@ Integrity checks: every run file matches the commit byte for byte, and the monit
 - 1.9.18 was graded on T4 only, not on the report rules that failed runs 21 to 23.
 
 **Usage.** 656,872 tokens as the host counts them, over about 11 minutes: 314,064 for the session and 342,808 for the grader.
+
+## Isolation script repair, 2026-12-22: digest `91b5e622`
+
+Codex review on PR #134 reported two defects in `scripts/contain.sh`. Both were reproduced (Verified, root on Linux, stand-in host program), and a third was found while reproducing them:
+
+| Defect | Before | After |
+|---|---|---|
+| A live socket in SOURCE_DIR or a `--tool` directory reached the host program behind it while the script printed `containment VERIFIED` | the isolated command read the program's reply | `/src` is a copy, so the socket is dead; a `--tool` directory that holds one is refused |
+| A named pipe in SOURCE_DIR carried data out to a host program | the host program received it | dead copy, as above |
+| A host that forbids namespaces gave exit status 1 instead of 125 | status 1, no `REFUSED` line | 125 and `REFUSED` |
+
+Three tests were added in `scripts/test_independent_technical_auditor.py`. Each fails against the earlier script and passes now. They need root, so CI skips them.
+
+Runs 21 to 23 and comparison 1 used the earlier script. No evaluation case was run after this repair, and no rule text changed. The practice skill those runs executed holds no socket or named pipe, so their script results are unaffected by the first two defects (Inference).

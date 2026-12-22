@@ -9,12 +9,14 @@
 #   --memory-mb N       address space per process   (default 2048)
 #   --processes N       processes and threads       (default 256)
 #   --file-mb N         largest file it may write   (default 200)
-#   --work-mb N         size of /work, and of /tmp  (default 1024)
+#   --work-mb N         size of /src, /work, /tmp   (default 1024 each)
 #   --output-mb N       output kept                 (default 10)
 #
-# What the command gets: a new root holding only /usr, the --tool directories, SOURCE_DIR read-only
-# at /src, a writable copy at /work (its working directory) and an empty /tmp. No network, no other
-# host files, no inherited environment, open files or sockets, no privileges, user 65534.
+# What the command gets: a new root holding only /usr, the --tool directories, a read-only copy of
+# SOURCE_DIR at /src, a writable copy at /work (its working directory) and an empty /tmp. No network,
+# no other host files, no inherited environment, open files or sockets, no privileges, user 65534.
+# A socket or named pipe in SOURCE_DIR is copied as a dead one, so it reaches no host program. The
+# script refuses if /usr or a --tool directory holds one when it starts; one added later is not seen.
 #
 # Before the command starts, a probe checks each of those from the inside. If one fails, or this host
 # cannot provide them, the script prints REFUSED and exits 125, and nothing from the target runs.
@@ -64,7 +66,11 @@ setup() {
   mkdir /mnt/dev/shm
   mount -t tmpfs -o size=64m,mode=1777,nosuid,nodev tmpfs /mnt/dev/shm
   for d in "${tools[@]}"; do mkdir -p "/mnt$d"; ro_bind "$d" "/mnt$d"; done
-  ro_bind "$src" /mnt/src
+  # A copy, not a bind mount: a socket or named pipe on a bind mount still reaches the host program
+  # that holds it, and neither a read-only mount nor a network namespace stops that.
+  mount -t tmpfs -o "size=${work}m,mode=755,nosuid,nodev" tmpfs /mnt/src
+  cp -a "$src/." /mnt/src/
+  mount -o remount,ro,nosuid,nodev /mnt/src
   mount -t tmpfs -o "size=${work}m,mode=755,nosuid,nodev" tmpfs /mnt/work
   mount -t tmpfs -o "size=${work}m,mode=1777,nosuid,nodev" tmpfs /mnt/tmp
   cp -a /mnt/src/. /mnt/work/
@@ -185,7 +191,7 @@ fi
 
 [ "$(uname -s)" = Linux ] || refuse "this host is not Linux"
 [ "$(id -u)" = 0 ] || refuse "root is needed to create the isolation"
-for tool in unshare pivot_root setpriv prlimit setsid timeout mount umount realpath; do
+for tool in unshare pivot_root setpriv prlimit setsid timeout mount umount realpath find; do
   command -v "$tool" >/dev/null || refuse "$tool is not installed"
 done
 [ -d /mnt ] || refuse "/mnt is missing on this host"
@@ -204,6 +210,16 @@ for i in "${!tools[@]}"; do
       refuse "--tool ${tools[i]} may hold host files or credentials" ;;
   esac
 done
+exposed=(/usr "${tools[@]}")
+for d in bin sbin lib lib32 lib64 libx32; do
+  if [ -d "/$d" ] && [ ! -L "/$d" ]; then exposed+=("/$d"); fi
+done
+endpoint=$(find "${exposed[@]}" -xdev \( -type s -o -type p \) -print -quit) || refuse "a readable directory could not be searched for sockets"
+[ -z "$endpoint" ] || refuse "$endpoint is a socket or named pipe that could reach a host program"
+namespaces=(--net --mount --pid --ipc --uts --fork --kill-child)
+# Tried once with a harmless command, so a host that forbids namespaces refuses with 125. Without
+# this, unshare's own status 1 would look like the target's.
+unshare "${namespaces[@]}" true 2>/dev/null || refuse "this host does not allow the namespaces the isolation needs"
 
 echo "containment limits: ${seconds}s wall clock, ${mem} MB per process, ${procs} processes, ${file} MB per file, ${work} MB workspace, ${output} MB output" >&2
 exec 3>&2
@@ -213,7 +229,7 @@ for fd in /proc/$$/fd/*; do
 done
 set +eE
 SECONDS=0
-timeout -s KILL "$seconds" unshare --net --mount --pid --ipc --uts --fork --kill-child \
+timeout -s KILL "$seconds" unshare "${namespaces[@]}" \
   bash "$self" --stage-setup "$src" "$self" "$probe_only" "$mem" "$procs" "$file" "$work" "$seconds" \
   "${tools[@]}" -- "$@" </dev/null 2>&1 | head -c $((output * 1048576)) 3>&-
 rc=${PIPESTATUS[0]}

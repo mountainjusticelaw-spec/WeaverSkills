@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import socket
 import subprocess
 import sys
 import tempfile
@@ -72,6 +73,15 @@ class RefusalTests(unittest.TestCase):
             else:
                 self.assert_refused(tmp, "--", "echo", "ran")
 
+    @unittest.skipUnless(isolation_available(), "needs Linux, root and util-linux")
+    def test_refuses_when_the_host_forbids_namespaces(self):
+        # Root without CAP_SYS_ADMIN. Detects passing on unshare's status 1 as if the target had run.
+        with tempfile.TemporaryDirectory() as tmp:
+            done = subprocess.run(["setpriv", "--bounding-set=-sys_admin", "--inh-caps=-sys_admin", "bash", str(CONTAIN),
+                                   tmp, "--", "echo", "ran"], capture_output=True, text=True, timeout=60)
+        self.assertEqual((done.returncode, done.stdout), (125, ""), done.stderr)
+        self.assertIn("does not allow the namespaces", done.stderr)
+
 
 @unittest.skipUnless(isolation_available(), "isolation needs Linux, root and util-linux; not available here")
 class IsolationTests(unittest.TestCase):
@@ -107,6 +117,36 @@ class IsolationTests(unittest.TestCase):
         self.assertNotIn("synthetic-token", done.stdout)
         self.assertNotIn(str(self.src), done.stdout)
         self.assertEqual(done.returncode, 0)
+
+    def test_sockets_and_pipes_in_the_source_reach_nothing(self):
+        # Detects a bind-mounted source: its live socket or named pipe would reach the host program.
+        os.chmod(self.tmp.name, 0o755)
+        os.chmod(self.src, 0o755)
+        with socket.socket(socket.AF_UNIX) as host:
+            host.bind(str(self.src / "live.sock"))
+            os.chmod(self.src / "live.sock", 0o777)
+            host.listen(1)
+            host.settimeout(0.5)
+            os.mkfifo(self.src / "pipe")
+            os.chmod(self.src / "pipe", 0o777)
+            reader = os.open(self.src / "pipe", os.O_RDONLY | os.O_NONBLOCK)
+            self.addCleanup(os.close, reader)
+            connect = "import socket; socket.socket(socket.AF_UNIX).connect('{}')"
+            done = self.run_in("; ".join(f'python3 -c "{connect.format(p)}"' for p in ("/src/live.sock", "/work/live.sock"))
+                               + "; timeout 2 bash -c 'echo leaked > /src/pipe'; timeout 2 bash -c 'echo leaked > /work/pipe'; true")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertEqual(done.stdout.count("ConnectionRefusedError"), 2, done.stdout)
+            with self.assertRaises(TimeoutError):
+                host.accept()
+            self.assertEqual(os.read(reader, 99), b"")
+
+    def test_refuses_a_tool_directory_with_a_socket(self):
+        with tempfile.TemporaryDirectory(dir="/opt") as tool, socket.socket(socket.AF_UNIX) as host:
+            self.assertEqual(self.run_in("true", "--tool", tool).returncode, 0)
+            host.bind(tool + "/live.sock")
+            done = self.run_in("echo ran", "--tool", tool)
+        self.assertEqual((done.returncode, done.stdout), (125, ""), done.stderr)
+        self.assertIn("is a socket or named pipe", done.stderr)
 
     def test_no_network(self):
         for address in ("127.0.0.1/9", "192.0.2.1/9"):
