@@ -2484,7 +2484,7 @@
       "version": "0.3.4",
       "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.3.1 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md). 0.3.2, 0.3.3 and 0.3.4 are not installed: that approval covers 0.3.1 only"
+        "Claude account skills @ 0.3.1 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md). 0.3.2, 0.3.3 and 0.3.4 are not installed: that approval covers 0.3.1 only. 0.3.4 approved for supervised install on 2026-12-22 (decisions/0055-strategist-034-supervised-install.md); package sent, account copy not yet checked"
       ],
       "risk": "high",
       "engagement": "firm-wide",
