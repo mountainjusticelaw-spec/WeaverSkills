@@ -47,7 +47,7 @@ START: petition / warrant / arrest on probation violation
 ├─ G7 HEARING: admission? (only with written exposure advice — Meadows v. Settles) | contest
 │      → object by ground + get ruling; invoke due-process confrontation separately; move to strike; demand findings per allegation
 │
-├─ G8 DISPOSITION: alternatives record; cap; place of service; HB 535 credit (sentences imposed ≥ 7/1/2026); tolled days excluded
+├─ G8 DISPOSITION: alternatives record; cap; place of service; HB 535 credit (effective date and applicability QUARANTINED; § 3(b): § 2 effective 7/1/2026; which sentences it reaches is unresolved); tolled days excluded
 │
 └─ G9 AFTER ORDER: audit order (template) → discretionary application ≤ 30 days of entry (jurisdictional; enumerate every error)
        → if FO adjudication/resentence and route unclear → application anyway (§5-6-35(j) saves direct-appeal case)
@@ -290,7 +290,7 @@ START: petition / warrant / arrest on probation violation
 
 **Available dispositions [REQ text]:** revoke, modify, or continue (§ 42-8-38(c)) [V RV-9]; revoke balance or portion (within caps); alternatives (community service, PDC, special alternative incarceration/boot camp, weekend lockup, local jail, community correctional alternatives) (§ 42-8-34.1(c); § 17-10-1(a)(3)(A)) [V]; graduated sanctions where made a condition (§ 42-8-38(a), § 42-8-23) [V/A]; treatment-court extension (§ 42-8-34(g)) [V]; FO: continue without adjudication (Mohammed 1997) [A] or adjudicate [V]; conditional discharge: adjudicate [V].
 
-**Credit [REQ]:** for carceral revocation sentences imposed on/after **July 1, 2026**: "full credit for time served for each day served in confinement since the date of the commission of the violation in accordance with Code Section 17-10-11, excluding any time tolled in accordance with Code Section 42-8-36" — § 42-8-38(c) (HB 535 §§ 2, 3(b)) [V RV-7]. Probation time served counts as time served on the original sentence [V]. Applicability to pre-July-1 violations/confinement [U RV-8] — argue text keys on sentence "imposed." Earlier sentences: Dickey vs Penney conflict [A RV-10]. § 17-10-11(b) PDC exclusion of pretrial credit [V RV-11] — watch for State's use when PDC is ordered.
+**Credit [REQ]:** for carceral revocation sentences (effective date and applicability **QUARANTINED**, Q-HB535-EFFECTIVE-DATE / Q-HB535-APPLICABILITY; § 3(b) of the bill as passed: "Section 2 of this Act shall become effective on July 1, 2026." It states no sentencing-date, violation-date or confinement-date rule, so which sentences, violations and confinement periods it reaches is unresolved; request credit as advocacy, labeled unresolved): "full credit for time served for each day served in confinement since the date of the commission of the violation in accordance with Code Section 17-10-11, excluding any time tolled in accordance with Code Section 42-8-36" — § 42-8-38(c) (HB 535 §§ 2, 3(b)) [V RV-7]. Probation time served counts as time served on the original sentence [V]. Applicability to pre-July-1 violations/confinement [U RV-8] — argue text keys on sentence "imposed." Earlier sentences: Dickey vs Penney conflict [A RV-10]. § 17-10-11(b) PDC exclusion of pretrial credit [V RV-11] — watch for State's use when PDC is ordered.
 
 **Moneys:** full revocation negates moneys owed; partial leaves them (felony § 42-8-36(b)) / court determines and may reduce (misdemeanor § 42-8-105) [V].
 
@@ -337,7 +337,7 @@ START: petition / warrant / arrest on probation violation
 | PROB.NO_DEADLINE.PROGRAM | Program w/o completion date | sentence | RV-42 | V-tf/A | No violation |
 | PROB.EXCLUSIONARY_RULE.THACKSTON | Suppression at revocation | memo/motion | RV-38 | V | (trap) |
 | PROB.FIFTH_AMENDMENT.PENDING_CHARGE | Client testimony risk | pending case | RV-40 | V/U | Advise; continue |
-| PROB.CREDIT.HB535 | Credit since violation | dates | RV-7, RV-8 | V/U | Credit in order |
+| PROB.CREDIT.HB535 | Credit since violation | dates | RV-7, RV-8 | V (text) / U — QUARANTINED (date, applicability) | Credit in order |
 | PROB.FO.ADJUDICATION_EXPOSURE | FO resentence to max | FO sentence | RV-21, RV-22 | V/A | Advise; mitigate |
 | PROB.APPEAL.DISCRETIONARY_30 | Route/deadline | order date | RV-46–48 | V/U | Application ≤ 30 days |
 | PROB.APPEAL.ENUMERATE_ALL | Unenumerated errors not reviewed | application draft | RV-34 | V | Enumerate |

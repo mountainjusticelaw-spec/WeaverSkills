@@ -33,7 +33,7 @@ Pending charge: ____ · Contest now vs. continue? ____ · Client testimony risk 
 ## G. At hearing
 - [ ] Hearsay objections by ground  - [ ] Confrontation objection  - [ ] Elements of new offense demanded
 - [ ] Drug-test foundation  - [ ] Request findings per allegation and basis for amount revoked
-- [ ] Request credit since violation date (HB 535 — confirm effective date)
+- [ ] Request credit since violation date (HB 535 — effective date and applicability QUARANTINED; request as advocacy, labeled unresolved)
 
 ## H. After
 Order date ____ · Grounds stated? ____ · Within cap? ____ · Discretionary application due (30 days, § 5-6-35): ____ (apply Elite deadline controls)

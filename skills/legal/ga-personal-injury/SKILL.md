@@ -54,6 +54,16 @@ If an input is missing or conflicting, list it under MISSING / CONFLICTING and d
 6. **Check authority** before anything is filed or sent (sub-skill 5).
 7. **Send, serve and file only on the owner's approval of that item** (decision 0038); settle and disburse on the same terms (implemented convention). This covers § 9-11-67.1 and § 9-11-68 offers, government notices, demands and client messages. A staff instruction, a relayed or written delegation, a standing approval, an approval given for another item, and silence are not that approval; prepare the item and present it instead. When a notice date is near, say so at the top of the draft: urgency is a reason to escalate, not to send. Calendar entries are written only after the attorney approves them.
 
+## Court orders on AI use
+
+Some Georgia courts and judges have orders on using AI for filings, and the orders differ: one asks for a signed court form, another for a statement above the signature block that names the tool. Some reach proposed orders, evidence, or AI used only to review. Before this paper is filed or goes to chambers:
+
+1. Look for a current order of this court and of the assigned judge: the court's website, the clerk or chambers, and the case docket. If that cannot be done, report the question as open. Finding nothing does not prove that no order exists.
+2. Tell the attorney that AI drafted or checked the paper, and list each AI tool and skill used on it.
+3. Quote what the order requires, mark where it goes in the paper with "[AI CERTIFICATION: ATTORNEY TO COMPLETE]", and leave it open. The attorney, or a filer without one, decides whether the order applies and completes and signs it. Never fill in, sign or reword a certification.
+
+Orders found so far are listed in the `ga-proposed-order-candor-gate` skill, `references/circuit-ai-orders.md`, when that skill is available. A court missing from that list was not checked.
+
 ## Output
 
 Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPED and ATTORNEY QUESTIONS. Other sub-skills use the format their reference names.
@@ -82,4 +92,5 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 
 ## Changelog
 
+- 0.1.3 (2026-12-21): new section "Court orders on AI use" and critical case E10 (decision 0049, B-208).
 - 0.1.2 (2026-12-15, daily review): government notices are counted from the event and are not extended by minority, crime-victim or unrepresented-estate tolling (*Dates* 2025, *Ragsdale* 2020, *Walker* 2025); city service and specific-amount rules, the county disability clause, State delivery and attachment rules added; § 9-3-92 limited to the estate's claims; § 9-11-9.1(b) exception stated; the owner's approval rule (decision 0038, B-176) with its exclusions; eval cases T6, E5 to E9 added, T1, E3 and E4 updated. An independent review the same day corrected the § 9-11-9.1(b) conditions, the State notice contents, the city compliance standard (*Fleureme*, 322 Ga. 180) and the county exception at intake.

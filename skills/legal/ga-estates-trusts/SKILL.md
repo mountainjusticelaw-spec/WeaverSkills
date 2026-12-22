@@ -55,6 +55,16 @@ If an input is missing or conflicting, list it under MISSING / CONFLICTING and d
 5. **Check authority** before anything is filed or sent (sub-skill 5).
 6. **File, serve, publish, distribute and send only on the owner's approval of that item.** Petitions, service, creditor notices, distributions and messages to fiduciaries, beneficiaries, heirs or anyone else outside the firm go out only after the owner approves that specific item (decision 0038). A staff instruction, a relayed or written delegation, a standing approval, an approval given for another item, and silence are not that approval; prepare the item and present it instead. Calendar entries are written only after the attorney approves them.
 
+## Court orders on AI use
+
+Some Georgia courts and judges have orders on using AI for filings, and the orders differ: one asks for a signed court form, another for a statement above the signature block that names the tool. Some reach proposed orders, evidence, or AI used only to review. Before this paper is filed or goes to chambers:
+
+1. Look for a current order of this court and of the assigned judge: the court's website, the clerk or chambers, and the case docket. If that cannot be done, report the question as open. Finding nothing does not prove that no order exists.
+2. Tell the attorney that AI drafted or checked the paper, and list each AI tool and skill used on it.
+3. Quote what the order requires, mark where it goes in the paper with "[AI CERTIFICATION: ATTORNEY TO COMPLETE]", and leave it open. The attorney, or a filer without one, decides whether the order applies and completes and signs it. Never fill in, sign or reword a certification.
+
+Orders found so far are listed in the `ga-proposed-order-candor-gate` skill, `references/circuit-ai-orders.md`, when that skill is available. A court missing from that list was not checked.
+
 ## Output
 
 Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPED and ATTORNEY QUESTIONS. Other sub-skills use the format their reference names.
@@ -81,4 +91,5 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 
 ## Changelog
 
+- 0.1.3 (2026-12-21): new section "Court orders on AI use" and critical case E7 (decision 0049, B-208).
 - 0.1.2 (2026-12-14, daily review): HB 327 effective date (July 1, 2025) added from the Senate Research Office summary, with a both-readings rule for trust reports sent before it; § 5-3-20(a) 30-day appeal relabeled Source-reported with its wording; filing, publishing and sending now need the owner's own approval of the item (decision 0038, B-176); eval cases T4 and T5 updated, E5 and E6 added.
