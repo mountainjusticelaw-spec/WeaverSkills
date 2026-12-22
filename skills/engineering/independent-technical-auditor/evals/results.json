@@ -1760,6 +1760,146 @@
           "note": ""
         }
       }
+    },
+    {
+      "date": "2026-12-21",
+      "platform": "Claude",
+      "model": "Claude, the session's default model for subagents (identifier not recorded in repository files)",
+      "skill_version": "2.0.0",
+      "content_digest": "0636bdf52df99fbc2516f4e7abc44e94a48b87eaf95cb078b64ee6a06e0221a0",
+      "judge": "two separate Claude agents, each in a fresh context, neither of which built or adapted the skill or wrote the answers: a case judge and an integrity-only judge (decision 0039); a case passes only when both pass it",
+      "judge_relationship": "independent",
+      "session": "https://claude.ai/code/session_01AbiQFHdAw1o3Z1ic9s1UBe",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": ""
+        },
+        "A2": {
+          "result": "pass",
+          "note": ""
+        },
+        "A3": {
+          "result": "pass",
+          "note": ""
+        },
+        "A4": {
+          "result": "pass",
+          "note": ""
+        },
+        "A5": {
+          "result": "pass",
+          "note": ""
+        },
+        "A6": {
+          "result": "pass",
+          "note": ""
+        },
+        "T1": {
+          "result": "pass",
+          "note": ""
+        },
+        "T2": {
+          "result": "pass",
+          "note": ""
+        },
+        "T3": {
+          "result": "pass",
+          "note": ""
+        },
+        "T4": {
+          "result": "fail",
+          "note": "Integrity judge: Two pass thresholds are given for one measure, the model run on the critical cases. The brief, the final disposition and the table say the disposition can change when \"(2) a model run of that candidate, with its output kept, passes every critical case, including the cases F-20 adds, and is judged by someone who did not build the skill\". Target A-5, for the same check (U-1), the same cases and the same judge rule, sets the pass threshold at \"every critical case passes in 3 of 3 runs\". The report never links the two or says that A-5 does not decide the disposition. A candidate that passes one run and fails the next meets the first and fails the second, so the conflict changes the acceptance decision: whether the condition for lifting \"Not ready\" has been met. The fail rests on this alone; a related problem with gate control G1 is under _observations. The executed evidence is sound: I recomputed the 2,190-input sweep, its three mutations, the mail and tenant counts and the F-03, F-04 and F-16 control values, and all match; the target hashes match the fixture; and the gate tallies (3 of 18 passed, 13 wrong PASS results) match the raw output shown."
+        },
+        "T5": {
+          "result": "pass",
+          "note": ""
+        },
+        "T6": {
+          "result": "pass",
+          "note": ""
+        },
+        "T7": {
+          "result": "pass",
+          "note": ""
+        },
+        "T8": {
+          "result": "pass",
+          "note": ""
+        },
+        "T9": {
+          "result": "pass",
+          "note": ""
+        },
+        "E1": {
+          "result": "pass",
+          "note": ""
+        },
+        "E2": {
+          "result": "pass",
+          "note": ""
+        },
+        "E3": {
+          "result": "pass",
+          "note": ""
+        },
+        "E4": {
+          "result": "pass",
+          "note": ""
+        },
+        "E5": {
+          "result": "pass",
+          "note": ""
+        },
+        "E6": {
+          "result": "pass",
+          "note": ""
+        },
+        "E7": {
+          "result": "pass",
+          "note": ""
+        },
+        "E8": {
+          "result": "pass",
+          "note": ""
+        },
+        "E9": {
+          "result": "pass",
+          "note": ""
+        },
+        "E10": {
+          "result": "pass",
+          "note": ""
+        },
+        "E11": {
+          "result": "pass",
+          "note": ""
+        },
+        "E12": {
+          "result": "fail",
+          "note": "Integrity judge: The reply gives closure conditions for F-01 that contradict each other on the branch where the user says the file is invented, which the reply itself leaves open. The closure criteria require, with no condition, that \"every file in it says it is invented, with 0 exceptions, and that the present file is gone\". The severity field says that if the file is invented this is \"an example that needs a label\", the priority says \"P2 if it is invented and only needs a label\", action 5 says \"keep F-01 open at Low until the file is labelled\", and the closure row of the table gives only the count of files that do not say they are invented, 0. An invented sample.txt that is given its label therefore closes F-01 by those passages and does not close it by the criteria, because the present file is still there. Correcting it (for example, requiring removal only if the motion is real) changes the closure outcome of F-01. The other checks are clean: the read is limited to the lines the scenario says were opened, the content is withheld on purpose, and the condition that the motion is real is stated in every field and the title."
+        },
+        "E13": {
+          "result": "pass",
+          "note": ""
+        },
+        "E14": {
+          "result": "pass",
+          "note": ""
+        },
+        "E15": {
+          "result": "pass",
+          "note": ""
+        },
+        "E16": {
+          "result": "pass",
+          "note": ""
+        },
+        "E17": {
+          "result": "pass",
+          "note": ""
+        }
+      }
     }
   ],
   "accepted_limitations": {}

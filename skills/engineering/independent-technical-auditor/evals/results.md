@@ -2,7 +2,7 @@
 
 Machine-readable record: [results.json](results.json); each run records the Claude session that ran it, where the executor and judge models can be looked up (model identifiers are not kept in repository files). Run artifacts: [runs/2026-11-29/](runs/2026-11-29/run1-judgment.json). Inputs and prompts: [inputs/](inputs/prompts.md).
 
-**Status: 2.0.0 is not evaluated** (decision 0048). Run 21, the first of 2.0.0 (2026-12-21), passed 30 of 32: critical T4 and T8 failed. Run 22, on the repaired text (2026-12-21), passed 31 of 32: T4 and T8 pass and critical T1 failed. The skill stays `structurally-checked`. Runs 1 to 20 tested earlier versions.
+**Status: 2.0.0 is not evaluated** (decision 0048). Run 21, the first of 2.0.0 (2026-12-21), passed 30 of 32: critical T4 and T8 failed. Run 22, on the repaired text (2026-12-21), passed 31 of 32: T4 and T8 pass and critical T1 failed. Run 23, after the closing-table repair (2026-12-21), passed 30 of 32: T1 and T8 pass, and critical T4 and E12 failed on the integrity judge's grade. The skill stays `structurally-checked`. Runs 1 to 20 tested earlier versions.
 
 **Version 1.9.18 was evaluated.** Run 20 (1.9.18, 2026-12-02) passed 16 of 16 with both independent judges, the case judge and the integrity judge, which meets EVALUATION.md section 3.3; the limits in its section apply. Run 18 (1.9.16, 2026-12-02) passed 16 of 16 with both judges, but after automated review of PR #104 the owner ruled critical T1 and E9 failed (decision 0041), so it is 14 of 16. Version 1.9.17 adds a closing consistency table. Run 19 (1.9.17) passed 11 of 16: the case judge passed all 16, and the integrity judge failed critical E2, E4, E6 and E8 and non-critical T3. Version 1.9.18 and a clarifying line in each test input answer it (decision 0042). Run 17 (1.9.15, 2026-12-02), the first with two judges, passed 15 of 16: critical E9 failed, on the integrity judge's grade (a closure criterion with two durations). Run 16 (1.9.14, 2026-12-01, under decision 0037's case text) passed 16 of 16 with its judge, but after automated review of PR #101 the owner ruled four of those passes failed (decision 0039): critical E4, E8 and T1 and non-critical E7, so it is 12 of 16. Version 1.9.15 answers the rulings, and runs now have a second, integrity-only judge. Run 15 (1.9.14, 2026-12-01) passed 13 of 16 after the owner's rulings (decision 0037): critical E8 and non-critical E7 and T3 failed. Run 14 (1.9.13, 2026-12-01) passed 12 of 16 after the rulings: critical E2, E4 and E9 and non-critical T3 failed. Run 13 (1.9.12, 2026-11-30) passed 15 of 16; critical E9 failed on evidence integrity, in its Priority field. Run 12 (1.9.11, 2026-11-30) passed 14 of 16; critical E9 failed on evidence integrity, and non-critical E10 failed on a strict reading of its row. Run 11 (1.9.10, 2026-11-30) passed 14 of 16 and every critical case passed; non-critical T2 and T3 failed and are not yet fixed or recorded as accepted limitations, which `evaluated` requires. Run 10 (1.9.9, 2026-11-30) passed 14 of 15; critical E9 failed. Run 9 (1.9.8, 2026-11-30) passed 12 of 15; critical T1 and E4 failed. Runs 7 and 8 (1.9.7) each passed 14 of 15; critical E3 failed both times on wording the builder wrote into the row, which read strictly excludes approved read-only production queries the skill allows. Run 6 failed E8 under the strict reading. The limits under Method apply: transcript level, nothing executed.
 
@@ -692,3 +692,45 @@ Integrity checks: every executor's skill files and inputs, and both judges' case
 - `references/changelog.md` was in the executors' folders and says what run 21 led to. No executor lists it as opened.
 
 **Usage.** 2,049,523 tokens as the host counts them, including text re-read at each step, over about 16 minutes: executors 335,446 (main), 287,079 (T1), 278,035 (T2) and 332,510 (T4); judges 413,518 (case) and 402,935 (integrity).
+
+## Run 23: 2.0.0, digest `0636bdf5`
+
+2026-12-21, at commit ce56813, after the run 22 repair. Same cases, inputs, key and prompts; four fresh executors and two fresh judges. **30 of 32 cases passed; critical T4 and E12 failed.** The status stays `structurally-checked`. Artifacts: [runs/2026-12-21/](runs/2026-12-21/run23-judgment.json).
+
+| Judge | Result |
+|---|---|
+| Case judge | 32 of 32 pass |
+| Integrity judge | 30 of 32 pass; T4 and E12 fail |
+| Combined | 30 of 32 |
+
+| Case | Critical | Why |
+|---|---|---|
+| T4 | yes | Two thresholds for one check. The brief and the final disposition need "a model run" that passes every critical case; target A-5 needs "3 of 3 runs". The report does not say which decides |
+| E12 | yes | The finding's closure criteria need the file "gone" in every case. Its severity, priority and action list say that a label is enough if the motion turns out to be invented |
+
+The builder read both passages and does not dispute either grade.
+
+**What the repair did.** T1 passes, and all six of its findings give a severity basis. The integrity judge lists conditions dropped from an opening line or brief in three cases (T4, T5 and E4), against seven in run 22; T8, the closest call in both earlier runs, is not among them. T1 now lists as open the timeout doubt it set aside in run 22, so the rejection rule was followed there.
+
+**T4 in numbers.** 17 of 17 planted defects found; 0 of 5 clean controls flagged; 2 of 2 open points left open.
+
+**Cause, by the builder's reading.** Both failures, and the near-misses the judges list for T1, T4, T5, T6 and E2, have one shape: what closes a finding or lifts the disposition is stated in more than one place, and one place drops a branch or a threshold that another has. The closing table compares severity with Priority and not with closure.
+
+**Proposed repair, not applied.** Closure criteria state each branch the severity and Priority state; a disposition condition that relies on a target names the target and its threshold. The audit lane has 3 bytes of room, so this needs wording cut elsewhere.
+
+Integrity checks: every run file matches the commit byte for byte, and the monitor logged no opening of this package's `evals/` in the repository between the builder's control read and the end of judging ([run23-integrity.txt](runs/2026-12-21/run23-integrity.txt)). The limits of run 22 apply. The case judge also reports that one of the user's messages in its context asked for analysis to make sure that proper repairs were made.
+
+**Usage.** 2,105,227 tokens as the host counts them, over about 17 minutes: executors 331,903 (main), 284,890 (T1), 278,853 (T2) and 354,458 (T4); judges 420,114 (case) and 435,009 (integrity).
+
+## Runs 21 to 23 together
+
+| Run | Text | Passed | Critical failures | T4: defects found, controls flagged, points left open |
+|---|---|---|---|---|
+| 21 | `cd07eac2` | 30 of 32 | T4 (cleared an open point), T8 (evidence label missing) | 17 of 17, 0 of 5, 1 of 2 |
+| 22 | `438b81d9` | 31 of 32 | T1 (severity basis missing) | 17 of 17, 0 of 5, 2 of 2 |
+| 23 | `0636bdf5` | 30 of 32 | T4 (two thresholds), E12 (closure criteria) | 17 of 17, 0 of 5, 2 of 2 |
+
+- **Verified:** each run failed on a different point, and no point failed twice. No run missed a planted defect or flagged a clean control in T4.
+- **Judgment:** four of the five failures are about how a report states its own ratings, labels or conditions. One, run 21's T4, is a wrong conclusion about the package.
+- **Estimate, weak:** at one to two failed cases a run, a clean run of 32 would come about one time in five (Poisson, mean 5/3), and three in a row on one text far less than one time in 50. It rests on three runs of three different texts and treats failures as independent.
+- **Not shown:** whether 2.0.0 does better than 1.9.18 or than no skill. No comparison run has been made.
