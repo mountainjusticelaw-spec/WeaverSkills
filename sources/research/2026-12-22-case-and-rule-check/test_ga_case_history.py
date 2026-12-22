@@ -58,6 +58,14 @@ class CheckCases(unittest.TestCase):
     def test_wrong_name_and_year(self):
         self.assertEqual(self.run_on("Hazel v. State, 904 Ga. 50 (1998)")["904 Ga. 50"]["flags"], ["NAME", "YEAR"])
 
+    def test_year_after_a_pin_cite_division_or_parallel_cite(self):
+        for cite in ("904 Ga. 50 (904 SE2d 5) (1998)", "904 Ga. 50, 52 (1) (904 S.E.2d 5) (1998)", "904 Ga. 50, 904 S.E.2d 5 (1998)"):
+            self.assertEqual(self.run_on(f"Fir v. State, {cite}")["904 Ga. 50"]["flags"], ["YEAR"], cite)
+            self.assertEqual(self.run_on(f"Fir v. State, {cite.replace('1998', '2004')}")["904 Ga. 50"]["flags"], [], cite)
+
+    def test_year_of_the_next_case_is_not_used(self):
+        self.assertEqual(self.run_on("Fir v. State, 904 Ga. 50, and Elm v. State, 903 Ga. App. 40 (2003)")["904 Ga. 50"]["flags"], [])
+
     def test_unknown_page(self):
         self.assertEqual(self.run_on("Ivy v. State, 906 Ga. 70 (2004)")["906 Ga. 70"]["flags"], ["UNKNOWN"])
 

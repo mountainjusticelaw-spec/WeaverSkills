@@ -32,7 +32,10 @@ import zlib
 
 IN_OPINION = re.compile(r"\b(\d{1,3})\s+Ga\.?\s*(App\.?)?,?\s*(\d{1,4})\b")
 IN_TEXT = re.compile(r"\b(\d{1,3}) (Ga\. App\.|Ga\.) (\d{1,4})(?!\d)")
-YEAR = re.compile(r"[^()]{0,30}\([^()]{0,22}?((?:1[89]|20)\d\d)\)")
+# The year is in the first parenthetical that ends in one, after any pin cite, division or parallel cite.
+YEAR = re.compile(
+    r"(?:(?! v\. )[^();\n]){0,40}(?:\((?![^()]*\b(?:1[89]|20)\d\d\))[^()]*\)(?:(?! v\. )[^();\n]){0,40}){0,5}"
+    r"\([^()]{0,30}?\b((?:1[89]|20)\d\d)\)")
 PAREN = r"\((?:[^()]|\([^()]*\))*\)"
 AFTER = re.compile(
     r"^[^A-Za-z(]{0,40}(?:n\.? ?\d+[ ,]*|\(?[IVX]+\)?[ ,]*|" + PAREN + r"[ ,.;]*|[-–\d, ]+){0,9}[ ,]*\(?"
@@ -167,7 +170,7 @@ def citations(paths):
             with open(name, encoding="utf-8") as handle:
                 text = handle.read()
             for m in IN_TEXT.finditer(text):
-                year = YEAR.match(text[m.end():m.end() + 60])
+                year = YEAR.match(text[m.end():m.end() + 220])
                 lead = text[max(0, m.start() - 220):m.start()].split("\n")[-1]
                 found.setdefault(key(m), []).append((f"{name}:{text.count(chr(10), 0, m.start()) + 1}", lead, year and year[1]))
     return found

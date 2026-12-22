@@ -2,7 +2,7 @@
 
 ## 0.2.6 (2026-12-22) — overruled and disapproved cases, and 2026 rule changes (B-229)
 
-The skill's 504 Georgia case cites were compared with 231,076 downloaded Georgia opinions, and its court rules with the compilation through November 5, 2026 (method and results: `sources/research/2026-12-22-case-and-rule-check/` in the WeaverSkills repository). No cite had a wrong name or year. Five cases were cited without the later decision that overruled or disapproved them. The later opinions and the rule text were read in unofficial copies. No attorney has confirmed the wording and no citator was run. The copy in the owner's account is 0.2.5 and has the uncorrected text.
+The skill's 504 Georgia case cites were compared with 231,076 downloaded Georgia opinions, and its court rules with the compilation through November 5, 2026 (method and results: `sources/research/2026-12-22-case-and-rule-check/` in the WeaverSkills repository). Of the 478 found there, none had a wrong name or year (471 of the 504 give a year); 26 are in neither source. Five cases were cited without the later decision that overruled or disapproved them. The later opinions and the rule text were read in unofficial copies. No attorney has confirmed the wording and no citator was run. The copy in the owner's account is 0.2.5 and has the uncorrected text.
 
 | File | Change |
 |---|---|

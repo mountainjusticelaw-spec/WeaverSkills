@@ -14,18 +14,18 @@ Owner request (2026-12-22, 04:22 Eastern): search GitHub and similar sites by ke
 | File | Purpose |
 |---|---|
 | `ga_case_history.py` | `build`: index the downloaded opinions. `check`: for each Georgia cite in a file or folder, compare the name and year, and list later opinions that call it overruled, disapproved, superseded or similar |
-| `test_ga_case_history.py` | Six offline tests on invented opinions. CI does not run them |
+| `test_ga_case_history.py` | Eight offline tests on invented opinions. CI does not run them |
 
 To repeat: download the dataset's `*.jsonl.gz` files (529 MB for the main one), clone the two `lexifina` case-law repositories with `git clone --filter=blob:none --no-checkout`, then run the two commands in the script's header. Building the index took about two minutes.
 
 ## Case check
 
-Verified: run 2026-12-22. "Found" means the reporter page matches the name and year given. Every flagged row for the first two skills was read.
+Verified: run 2026-12-22. "Found" means the reporter page matches the name and year given. Every flagged row for the first two skills was read. The first version of the script skipped the year when a parallel cite came before it (raised by the automated Codex review of PR #159); it was repaired and all three rows below were run again, with the same counts.
 
 | Skill | Different Georgia cites | Wrong name or year | In neither source | Flagged for later treatment | Needed a correction |
 |---|---|---|---|---|---|
-| `georgia-criminal-defense-elite` 0.2.5 | 504 | 0 | 26, mostly 2025 and 2026 volumes | 56 | 5 |
-| `elite-georgia-civil-litigation-strategist` 0.3.5 (first commit) | 60 | 1, already recorded there as a wrong cite (179 Ga. App. 21) | 1 (324 Ga. 612) | 13 | 1 |
+| `georgia-criminal-defense-elite` 0.2.5 | 504 (471 give a year) | 0 | 26, mostly 2025 and 2026 volumes | 56 | 5 |
+| `elite-georgia-civil-litigation-strategist` 0.3.5 (first commit) | 60 (59 give a year) | 1, already recorded there as a wrong cite (179 Ga. App. 21) | 1 (324 Ga. 612) | 13 | 1 |
 | The other Georgia skills on `main` at `1b4780f7`, together | 50 | 0; the one mismatch is an invented example | 6: three recent cases and three invented examples | 7 | 0; no later treatment affects the point cited |
 
 ### Corrected in `georgia-criminal-defense-elite` 0.2.6
