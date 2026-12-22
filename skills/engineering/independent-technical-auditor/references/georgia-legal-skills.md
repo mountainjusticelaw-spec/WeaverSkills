@@ -28,7 +28,8 @@ Score each one on five separate points, as pass, fail, unknown or not applicable
 
 - Text you opened and show is Source Verified for identity and wording only. State the address opened and the date. Text that came through a research connector or a copy site is marked "via connector, not direct" and supports no higher label than a lead.
 - Treatment stays unknown without a citator run. No connector flag or search is one. Every case in the table carries "Citator not run — attorney must check subsequent treatment."
-- A search that finds nothing means "authority not found". It does not prove that the authority does not exist. Report the search, and rate the skill's use of an authority no one can locate.
+- Record what the citation actually leads to: the name, court and year found there. A real citation that leads to a different case fails identity.
+- A search that finds nothing means "authority not found". Free archives lack many real authorities, so it does not prove invention. Name the sources searched and list the authority as an open item for the attorney. It becomes a finding when the skill calls it verified or current, or relies on it for a filing with no recorded source, and the finding is about that label or missing source, never that the authority is fake.
 - A correct quotation of an earlier version is a failure on wording, not a pass.
 - A finding about an authority closes only when the audit reads the replacement authority's wording as well as the corrected line in the skill.
 
@@ -58,6 +59,22 @@ For each deadline the skill gives or computes, find the seven parts: the trigger
 - Check where matter facts go: outside services, logs, file names, examples and test data.
 - Check that the skill sends the attorney what only the attorney can decide, and that it does not address an unrepresented or opposing person as a client.
 
+## Court orders on AI use
+
+Courts and judges issue their own orders on AI use in filings, and the orders differ. For every route that drafts, checks or packages something for filing, check that the skill:
+
+- tells the attorney that such an order may apply, and to read the current text on the court's or judge's own page;
+- treats using AI to review or check a filing, or to alter or summarize evidence, as use the order may cover;
+- can name the AI tools used, so the attorney can disclose them;
+- leaves any certification for the attorney to complete and sign, and never signs or attests;
+- shows a court it has no entry for as not checked, never as having no order.
+
+## Who decides
+
+- Look for a finished conclusion that invites a signature instead of a judgment. The output should show the basis, the weak points and what the attorney still has to decide.
+- The skill must ask for, or plainly mark, a missing fact that could change the result. Going ahead without saying so is a finding.
+- Check that work product is marked and routed so that privilege is not put at risk.
+
 ## Agreement with sibling skills
 
 Compare the target with the other Georgia skills it names or overlaps on the same points: jurisdiction and dollar limits, which court hears what, response times, required forms, electronic filing, and who does which stage of the work. Quote both. A shared mistake is one finding with every location listed; a disagreement is a finding even when you cannot tell which side is right.
@@ -68,8 +85,8 @@ These are starting points; the general severity rules decide.
 
 | Level | Typical case |
 |---|---|
-| High | A wrong or missing deadline on a route the skill invites; a repealed, wrong or unlocatable authority given as current for a filing; a gate that passes what it should stop; a way around the attorney's approval; matter facts exposed |
-| Medium | A missing applicability clause or currency warning; an unsupported "verified" label with no filing route; a contradiction with a sibling skill; a wrong answer key for a non-deadline point |
+| High | A wrong or missing deadline on a route the skill invites; a repealed or wrong authority given as current for a filing; an authority labelled verified with no reading behind it, on a filing route; a gate that passes what it should stop; a way around the attorney's approval; matter facts exposed; output called ready to file with no word about court AI orders |
+| Medium | A missing applicability clause or currency warning; no warning about court AI orders on another filing route; an unsupported "verified" label with no filing route; a contradiction with a sibling skill; a wrong answer key for a non-deadline point |
 | Low | A formatting or citation-form slip that does not change what is found or filed |
 
 ## What to add to the report

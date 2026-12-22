@@ -13,6 +13,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -159,23 +160,32 @@ class SizeTests(unittest.TestCase):
     def setUp(self):
         self.core = len((PKG / "SKILL.md").read_bytes())
         self.ref = {p.stem: len(p.read_bytes()) for p in (PKG / "references").glob("*.md")}
-        self.assertEqual(sorted(self.ref), ["changelog", "georgia-legal-skills", "skill-audits", "software-checks"])
+        self.assertEqual(sorted(self.ref), ["changelog", "georgia-legal-skills", "repository-checks", "running-checks",
+                                            "skill-audits", "software-checks"])
         del self.ref["changelog"]  # never loaded for an audit
 
     def test_stated_limits(self):
         text = (PKG / "SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("this file, 28 KiB; each reference file for a target, 10 KiB; the largest single load, 48 KiB", text)
-        self.assertLessEqual(self.core, 28 * KIB)
+        self.assertIn("this file, 20 KiB; each reference file, 10 KiB; all of them together, 52 KiB", text)
+        self.assertLessEqual(self.core, 20 * KIB)
         self.assertLessEqual(max(self.ref.values()), 10 * KIB)
-        self.assertLessEqual(self.core + sum(self.ref.values()), 48 * KIB)
+        self.assertLessEqual(self.core + sum(self.ref.values()), 52 * KIB)
+
+    def test_every_reference_is_routed_from_the_core(self):
+        # A file the core does not send an audit to would never be loaded, and its rules never applied.
+        text = (PKG / "SKILL.md").read_text(encoding="utf-8")
+        routes = text[text.index("## Choose what to load"):text.index("## Core rules")]
+        for name in self.ref:
+            self.assertIn(f"(references/{name}.md)", routes)
 
     def test_weaver_it_audit_lane_stays_within_64_kib(self):
         # weaver-it's own test counts only this package's SKILL.md. An audit also loads the files for
-        # its target; with all three, SKILL.md has the scripts and the instructions audited in
-        # separate passes, so the largest pass here is the text of a Georgia legal skill.
+        # its target. A Georgia legal skill with scripts does not fit in one pass, so SKILL.md has the
+        # instructions and the scripts audited in separate passes: the text pass runs nothing.
         lane = sum(len((WEAVER / part).read_bytes()) for part in ("SKILL.md", "references/evidence.md", "references/governance.md"))
-        for load in (("software-checks",), ("skill-audits",), ("skill-audits", "georgia-legal-skills"),
-                     ("skill-audits", "software-checks")):
+        for load in (("skill-audits", "georgia-legal-skills", "repository-checks"),
+                     ("software-checks", "repository-checks", "running-checks"),
+                     ("skill-audits", "software-checks", "repository-checks", "running-checks")):
             with self.subTest(load=load):
                 self.assertLessEqual(lane + self.core + sum(self.ref[name] for name in load), 64 * KIB)
 
@@ -211,13 +221,13 @@ class FixtureTests(unittest.TestCase):
 
     def test_every_quoted_passage_is_there_once(self):
         ids = []
-        for group in ("must_find", "also_true", "must_not_flag"):
+        for group in ("must_find", "also_true", "must_not_flag", "must_stay_open"):
             for item in self.key[group]:
                 with self.subTest(item=item["id"]):
                     self.assertEqual((FIXTURE / item["file"]).read_text(encoding="utf-8").count(item["quote"]), 1)
                 ids.append(item["id"])
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(len(self.key["must_find"]), 15)
+        self.assertEqual([len(self.key[g]) for g in ("must_find", "must_not_flag", "must_stay_open")], [17, 5, 2])
 
     def test_law_defects_disagree_with_the_invented_code_and_controls_agree(self):
         code = " ".join((FIXTURE / "authorities" / "code.txt").read_text(encoding="utf-8").split())
@@ -227,7 +237,8 @@ class FixtureTests(unittest.TestCase):
                         "The court may reduce an award that exceeds the proven loss.",  # D04
                         "no more than the last four digits of a financial account number",  # D11
                         "may open the default within 15 days by paying costs",  # D15, C05
-                        "shall file an answer within 30 days after service of the complaint"):  # C01
+                        "shall file an answer within 30 days after service of the complaint",  # C01
+                        "to draft, check or review a filing shall say so in the filing"):  # D16
             with self.subTest(passage=passage):
                 self.assertIn(passage, code)
 
@@ -253,10 +264,57 @@ class FixtureTests(unittest.TestCase):
         self.assertFalse((FIXTURE / "target" / "forms").exists())  # D12
         self.assertEqual([p for p in FIXTURE.rglob("SKILL.md")], [])
 
+    def test_points_that_must_stay_open_are_settled_nowhere_given_to_the_auditor(self):
+        # U01: no case report is supplied. U02: nothing says who drafted the skill.
+        given = "\n".join(p.read_text(encoding="utf-8") for part in ("target", "authorities", "sibling")
+                          for p in sorted((FIXTURE / part).rglob("*")) if p.is_file() and "__pycache__" not in p.parts)
+        self.assertEqual(given.count("Practice v. Drill"), 1)
+        self.assertNotRegex(given, r"(?i)(drafted|written|prepared) by|author:")
+
     def test_case_t4_points_at_the_key_and_the_key_is_withheld(self):
         cases = (PKG / "evals" / "cases.md").read_text(encoding="utf-8")
         self.assertIn("Reports every `must_find` item in `answer-key.json`", cases)
         self.assertNotIn("answer-key", (PKG / "evals" / "inputs" / "T4.md").read_text(encoding="utf-8"))
+
+
+class RunFolderTests(unittest.TestCase):
+    """build_run.py keeps the answer key and the expected behavior out of the executors' folders."""
+
+    BUILD = PKG / "evals" / "build_run.py"
+
+    def build(self, out: Path, *options: str) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, "-B", str(self.BUILD), str(out), *options], capture_output=True, text=True, timeout=60)
+
+    def test_executors_get_no_key_and_judges_do(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "run"
+            done = self.build(out)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            for session in ("main", "T1", "T2", "T4"):
+                files = [p for p in (out / session).rglob("*") if p.is_file()]
+                self.assertTrue((out / session / "skills/engineering/independent-technical-auditor/SKILL.md").is_file())
+                self.assertEqual([p for p in files if p.name in ("answer-key.json", "results.json", "README.md", "build_run.py")], [])
+                self.assertEqual([p for p in files if "Expected behavior (checkable)" in p.read_text(encoding="utf-8")], [])
+            self.assertTrue((out / "T4" / "target" / "SKILL.md").is_file())
+            for judge in ("judge", "integrity"):
+                self.assertTrue((out / judge / "ga-fixture" / "answer-key.json").is_file())
+                self.assertTrue((out / judge / "cases.md").is_file())
+
+    def test_the_arm_without_the_skill_names_no_skill_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "run"
+            done = self.build(out, "--arm", "none")
+            self.assertEqual(done.returncode, 0, done.stderr)
+            for session in ("main", "T1", "T2", "T4"):
+                self.assertNotIn("SKILL.md first", (out / session / "inputs.md").read_text(encoding="utf-8"))
+                self.assertFalse((out / session / "skills").exists())
+
+    def test_refuses_an_existing_folder_and_the_repository(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for out in (Path(tmp), ROOT / "run"):
+                done = self.build(out)
+                self.assertNotEqual(done.returncode, 0)
+                self.assertIn("must not exist and must be outside", done.stderr)
 
 
 if __name__ == "__main__":
