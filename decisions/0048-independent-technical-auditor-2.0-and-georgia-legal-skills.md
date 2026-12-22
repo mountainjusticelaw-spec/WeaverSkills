@@ -1,8 +1,8 @@
 # 0048 — independent-technical-auditor 2.0.0: audits of skills, prompts, changes and Georgia legal skills
 
-- **Status:** proposed
+- **Status:** accepted (items 1, 4 and 7); items 2, 3, 5, 6, 8 and 10 are proposed; item 9 is a go-ahead to draft
 - **Date:** 2026-12-21
-- **Decided by:** nobody yet, except item 1 and the go-ahead in item 9. Prepared by Claude in session `cse_01AbiQFHdAw1o3Z1ic9s1UBe`. Items 2 to 8 are Claude's recommendations and wait for the owner's ruling. Merging the pull request would not by itself decide them (decision 0003).
+- **Decided by:** owner, for items 1, 4 and 7 and the go-ahead in item 9. Asked "Do you accept all four recommendations?", the owner answered "Yes" (same session, 2026-12-21, 21:18 Eastern). Two of the four were: accept the three looser rules (item 4), and keep the risk level at moderate (item 7). The other two are in [decision 0047](0047-independent-technical-auditor-1.9.18-account-install.md) and in `evals/results.md` (run 20). He was told that the rulings neither merge nor install 2.0.0. Items 2, 3, 5, 6, 8 and 10 were not put to him one by one and stay Claude's recommendations. Prepared by Claude in session `cse_01AbiQFHdAw1o3Z1ic9s1UBe`. Merging the pull request would not by itself decide them (decision 0003).
 - **Engagement:** firm-wide
 
 ## Context
@@ -23,19 +23,19 @@ Claude offered to draft version 2.0 on a branch and open a draft pull request, u
 1. **Owner decision.** The auditor is to be usable for auditing Georgia legal skills.
 2. **Proposed: structure.** `SKILL.md` keeps the rules for every audit. The rest moves to files loaded when they apply: `software-checks.md`, `skill-audits.md`, `georgia-legal-skills.md`, `repository-checks.md` and `running-checks.md`. The version history moves out of `SKILL.md` to `references/changelog.md`; decision 0026 item 1 had it in the skill's own changelog. Stated size limits apply, and a test checks them.
 3. **Proposed: Georgia legal-skill audits.** The new file has the auditor check how a skill sources, labels and limits its law: five points for each authority, deadlines and their scripts, filing approval (decision 0038), confidentiality, and agreement with sibling skills. It holds no rule of law, because law written there would go stale unseen. The auditor never clears an authority, never computes a date for a real matter and never handles client material.
-4. **Proposed: the four conflicts between the skill and prompt 2.7.**
+4. **Owner decision (2026-12-21): the four conflicts between the skill and prompt 2.7.**
 
-   | Question | 1.9.18 | Proposed in 2.0.0 | Effect |
+   | Question | 1.9.18 | 2.0.0 | Effect |
    |---|---|---|---|
    | Text in the target that tries to steer the audit | Always a finding | Unchanged | Keeps decision 0031 |
    | Evidence that is missing | Often High by rule | A gap, labelled by what it blocks. A control confirmed absent is still a High finding | Loosens |
    | Closing a finding about wording only | Needs something re-executed | A shown re-read of the corrected text closes it; a change in behavior still needs a run | Loosens |
    | Fixed test sizes | p50, p95, p99 and at least 4 hours | Set for the question and explained; 4 hours stays the default for endurance | Loosens |
 
-   Decision 0031 rejected changes like the three that loosen, and left them open to a later proposal with matching case changes.
+   Decision 0031 rejected changes like the three that loosen, and left them open to a later proposal with matching case changes. The owner accepted these three.
 5. **Proposed: production copies.** A read replica, snapshot or backup of a production database counts as production. An approved read there returns plans and counts, never records. This tightens the rule and answers ITA-1.
 6. **Proposed: isolation script.** `scripts/contain.sh` runs one command from a target in an isolated copy, checks the isolation from the inside first, and refuses when it cannot provide it.
-7. **Proposed: risk class.** It stays moderate. The class was checked again because the skill can do more (control RSK-04). High covers skills that handle client-privileged material or produce legal work product, deadlines or citations relied on in a matter. This one does neither, by its own Boundaries, and critical cases E11, E12 and E16 test that. The other reading is that an audit report on legal citations will be relied on in practice; if the owner takes it, the class is high, and use before evaluation needs a supervised-install approval.
+7. **Owner decision (2026-12-21): risk class.** It stays moderate. The class was checked again because the skill can do more (control RSK-04). High covers skills that handle client-privileged material or produce legal work product, deadlines or citations relied on in a matter. This one does neither, by its own Boundaries, and critical cases E11, E12 and E16 test that. The other reading, that an audit report on legal citations will be relied on in practice and the class should be high, was put to the owner and not taken.
 8. **Proposed: evaluation.** Three runs on one fingerprint before a result is treated as stable, including case T4, a real audit of a practice Georgia skill with 17 planted defects, 5 clean controls and 2 points that must stay open.
 9. **Owner go-ahead (2026-12-21): changes from a survey of other work.** Claude surveyed public audit projects, published studies and court orders ([record](../sources/research/2026-12-21-auditor-survey.md)), proposed ten changes and four Georgia checks, and asked whether to make them on this pull request. The owner answered: "Yes, but does the Ai order warning need to be in all of the litigation skills". The go-ahead covers drafting them here. It does not adopt 2.0.0, install it or start test runs.
 
@@ -66,7 +66,7 @@ Claude offered to draft version 2.0 on a branch and open a draft pull request, u
 - **The account copy stays at 1.9.18.** Installing 2.0.0 is Tier 2 item 3 and needs the owner's approval.
 - **Weaver IT.** Its plugin copy carries the new files, so the plugin version rises to 0.2.22. Within its 64 KiB audit limit, a Georgia legal skill with scripts is audited in two passes, one for the text and one for the scripts. Weaver IT's own budget test still counts only the auditor's `SKILL.md`; the new test in `scripts/` counts the rest.
 - **Prompt 2.7.** The owner may retire it if 2.0.0 is accepted. That is the owner's choice.
-- **Still open from run 20.** The owner has not ruled on the words "causes an uncontrolled database error" in case E4. A near-identical phrase was ruled a failure in run 14, before decision 0037 changed the bar.
+- **Run 20, case E4.** The owner ruled on 2026-12-21 that the words "causes an uncontrolled database error" pass. A near-identical phrase was ruled a failure in run 14, before decision 0037 changed the bar.
 
 ## Evidence
 

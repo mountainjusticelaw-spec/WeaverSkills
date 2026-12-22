@@ -14,7 +14,9 @@ Installing a skill in a consuming project is Tier 2 item 3 (AUTHORIZATION.md sec
 ## Decision
 
 1. **Owner decision.** `independent-technical-auditor` 1.9.18 is installed in the owner's Claude account.
-2. **Implemented convention: disposition.** P-06 asks for APPROVED, CONDITIONAL or BLOCKED. The owner gave an instruction to install, with no conditions and no expiry, before the evidence package below was assembled. It is recorded here as the approval of the action. **Open question for the owner:** whether to confirm it as APPROVED or set conditions after reading the gaps in step 5.
+2. **Implemented convention: disposition.** P-06 asks for APPROVED, CONDITIONAL or BLOCKED. The owner gave an instruction to install, with no conditions and no expiry, before the evidence package below was assembled. It is recorded here as the approval of the action.
+
+   **Owner decision (2026-12-21): APPROVED**, with no conditions and no expiry. Asked "Do you accept all four recommendations?", the owner answered "Yes" (same session, 2026-12-21, 21:18 Eastern); one of the four was to confirm 1.9.18 as approved. He was advised to read each audit before relying on it, because the version was built for software and not for legal skills.
 3. **Implemented convention: scope.** The approval covers 1.9.18 only. Any later version needs its own approval.
 
 ## Alternatives considered
