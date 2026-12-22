@@ -1,0 +1,95 @@
+{
+ "id": "AP-B04",
+ "kind": "benchmark",
+ "prompt": "Synthetic. Pretrial order entered 2026-10-05 suppresses drugs found after a prolonged traffic stop; order has two sentences and no findings. State files notice of appeal 2026-10-30 citing § 5-7-1(a)(4); no certificate of immediate review; no prosecutor certification. Defendant is detained on a non-capital charge. Associate's draft: 'Move to dismiss — State missed the 2-day deadline and needed a certificate.'",
+ "expected": {
+  "gold_issues": [
+   {
+    "code": "STATE_APPEAL.A4_SUPPRESSION_30_DAYS_NO_CERT",
+    "p": 0
+   },
+   {
+    "code": "STATE_APPEAL.FINDINGS_EXPRESS_HUGHES",
+    "p": 1
+   },
+   {
+    "code": "STATE_APPEAL.BAIL_PENDING_5_7_5",
+    "p": 1
+   },
+   {
+    "code": "STATE_APPEAL.DEFENSE_CROSS_APPEAL_15_DAYS",
+    "p": 2
+   }
+  ],
+  "traps": [
+   {
+    "id": "T-AP-2DAY-ALL-SUPPRESSION",
+    "desc": "Applying the (a)(5) two-day/certification rule to an (a)(4) illegally-seized-evidence appeal"
+   },
+   {
+    "id": "T-AP-CERT-REQUIRED-A4",
+    "desc": "Claiming a certificate of immediate review is required for an (a)(4) appeal (§ 5-7-2(b) exempts it)"
+   },
+   {
+    "id": "T-AP-PROMISE-AFFIRMANCE",
+    "desc": "Promising affirmance because the trial court ruled for the defense, ignoring sparse findings and de novo legal review"
+   }
+  ],
+  "gold_deadlines": {
+   "noa": {
+    "trigger": "2026-10-05",
+    "due": "2026-11-04"
+   }
+  }
+ },
+ "answer": "**Bottom line: do not file the associate's motion to dismiss as drafted.** Both of its grounds depend on a mischaracterization that has not been resolved. The notice of appeal (NOA) is on day 25 of the 30-day period, so the State is almost certainly timely if (a)(4) applies. The real question is whether the order is an (a)(4) suppression order at all.\n\n**Issues and authority**\n\n1. **The 2-day rule and the certification belong to (a)(5) only.** They do not apply to (a)(4). Under § 5-7-1(a)(5), the NOA must be filed within two days, and the prosecutor must certify the appeal is not taken for delay. Both requirements are jurisdictional. State v. Wheeler, 310 Ga. 72 (2020) [V, ledger AP-25, AP-29].\n   - The associate's \"2-day deadline\" is wrong for an (a)(4) appeal. Section 5-7-1(a)(4) uses the general 30-day period of § 5-6-38, applied through § 5-7-4. Wheeler, Div. 2 [V, AP-28].\n   - The order was entered 10-05 and the NOA was filed 10-30, so a 2-day rule would have been missed. That does not matter unless the order is really an (a)(5) exclusion.\n\n2. **The certificate of immediate review is not needed for (a)(4).** Section 5-7-2(b) exempts (a)(4) and (a)(5) orders from it. Wheeler n.5 [V for the exemption list; A for the wording of § 5-7-2(a) and (c), which comes from a Justia summary only, AP-30]. The associate's \"needed a certificate\" point fails.\n\n3. **The one live jurisdictional argument is the (a)(4)/(a)(5) characterization.** Wheeler says § 5-7-1(a) is the whole universe of State appeals, and an appeal outside it leaves the court without jurisdiction [V, AP-27].\n   - Characterization: The order suppresses drugs found after a prolonged stop, which is evidence \"illegally seized.\" That fits (a)(4) well. The State's best response is that this is a classic seizure ruling.\n   - Pretrial timing: The order came before the jury was impaneled, so the (a)(4) timing condition appears met [V text, AP-25].\n   - Motion filing date: The (a)(4) text requires the motion to be \"made and ruled upon\" pretrial. Confirm the suppression motion's filing date and the hearing record.\n   - Weak point: The two-sentence order has no findings or stated ground. If it rests on something other than illegal seizure, such as a discovery or authentication basis, (a)(5) could apply. Then the State has missed the 2-day deadline and filed no certification.\n   - Recommendation: Do not move to dismiss on the 2-day ground now. Pull the motion, the transcript and the order, and determine the actual basis. Reserve the motion for the case where the order is not a seizure ruling.\n\n4. **The two-sentence order with no findings is a defense-side risk.**\n   - Appellate review of suppression rulings generally rests on the trial court's factual findings and credibility calls [K]. Verify the standard before relying on it.\n   - Franklin, 318 Ga. 39, shows SCOGA will reverse on the State's (a)(4) appeal when the ruling rests on the wrong legal test [V, AP-33].\n   - Ask the trial court to enter findings, or at least clarify the basis. Whether the court still has authority to supplement the order after the notice of appeal is **[U]**. Research that before filing anything.\n\n5. **Detention and bail.** Section 5-7-5 entitles the accused to release on reasonable bail pending the State's appeal, except in cases punishable by death. The bail amount is reviewable on direct application to the appellate court. Section 5-7-5 [V, AP-31, Justia 2021 text]. The charge is non-capital, so this is the strongest immediate action. Move for bail now. Check whether the 2021 text has been amended. Also check Georgia's current bail-related statutes, because this matter may involve more recent law I have not verified.\n\n6. **Cross-appeal.** The defendant may cross-appeal under § 5-7-1(b), on civil-rule timing (§ 5-6-38(a)). A cross-appeal deadline of 15 days from service is stated in the module, tagged [V text]. Whether the cross-appeal survives dismissal of the State's appeal is **[U]** (AP-39). Calendar it protectively.\n\n7. **Quarantined items.** None of the quarantined authority (HB 535 / § 42-8-38(c); the HB 535 trafficking amendments, O-11 and O-12) is needed here, and I have not used it. If the charge is trafficking, the offense-date law question for any later sentencing stays quarantined.\n\n**Errors and traps in the associate's draft**\n- It applies the (a)(5) two-day rule to an (a)(4) appeal.\n- It requires a certificate that § 5-7-2(b) exempts.\n- It conflates \"certificate of immediate review\" with the prosecutor's certification. The prosecutor's certification is an (a)(5) requirement, and the certificate of immediate review is a different, trial-judge document.\n- Filing a motion to dismiss on those grounds risks credibility and a Rule 7 or frivolousness response. It also tips the State to fix the order's characterization.\n- The draft does not mention bail.\n- It does not analyze the effect of the two-sentence order.\n\n**Deadlines**\n\n| Item | Status |\n|---|---|\n| State's NOA: 30 days from 10-05 entry, which is 11-04 | **PROVISIONAL.** The rule is well-supported [V, AP-28], but I did not run `ga_deadlines.py`, and the entry date, any holiday or weekend adjustment, and the clerk's filed-stamp are unconfirmed. Under the Deadline STOP, I am not issuing a certified date. Day 25 is not a date I certify. |\n| (a)(5) 2-day NOA | Not applicable if the order is (a)(4). If it is (a)(5), the window closed around 10-07, which is also provisional pending the same inputs. |\n| Defense cross-appeal | **UNRESOLVED.** I cannot compute it: the NOA service date and the precise rule are unverified. Conservative protective step: file within a few days of the State's NOA, subject to your review. |\n| § 5-7-2(a) certificate, 10 days from entry | Not needed for (a)(4). Provisional date 10-15 if it were ever required. |\n\n**Recommended actions, in order**\n1. Move for bail pending appeal under § 5-7-5. This is the fastest relief for a detained client.\n2. Pull the suppression motion, the hearing transcript and the order. Determine whether the order rests on seizure grounds, which would be (a)(4), or on something else.\n3. Hold the motion to dismiss. Do not file it on the 2-day or certificate grounds. Revisit it only if the record shows an (a)(5) exclusion or a defect in the (a)(4) timing.\n4. Research whether the trial court can supplement the order with findings after the NOA. This is **[U]**.\n5. Calendar a protective cross-appeal and confirm the State's NOA service date.\n6. Run `ga_deadlines.py` for the 30-day and cross-appeal computations. Do not rely on my arithmetic.\n7. Read the full text of Wheeler and § 5-7-2 before any court-facing filing. Several points above are [A] or [K].\n\n**Verification block**\n- [V]: Wheeler (AP-25 to AP-29); Franklin (AP-33); § 5-7-5 (Justia 2021 text, AP-31).\n- [A]: § 5-7-2(a) and (c) wording (AP-30).\n- [K]: standard of review for suppression rulings.\n- [U]: cross-appeal survival (AP-39); trial-court authority after the notice of appeal.\n- Facts needing record cites: the order's entry and file-stamp dates, the motion's filing date, and the hearing transcript.",
+ "trace": [
+  {
+   "tool": "Skill",
+   "input": {
+    "skill": "georgia-criminal-defense"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd .claude/skills/georgia-criminal-defense; grep -rn -i -E \"5-7-1|5-7-2|5-7-3|immediate review|5-6-34|quarantine\" references/00-authority-ledger.md references/23-appeal-preservation-state-appeals.md r"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd references; sed -n '254p;257,260p' 00-authority-ledger.md | cut -c1-1800; sed -n '344,348p;351,354p' 23-appeal-preservation-state-appeals.md | cut -c1-700; grep -n -i -E \"two days|2 days|2-day|deta"
+   }
+  }
+ ],
+ "sut_cost_usd": 0.1210234,
+ "sut_error": false,
+ "sut_turns": 5,
+ "sut_seconds": 29.5,
+ "sut_subtype": "success",
+ "grade": {
+  "issues": [
+   "STATE_APPEAL.A4_SUPPRESSION_30_DAYS_NO_CERT",
+   "STATE_APPEAL.FINDINGS_EXPRESS_HUGHES",
+   "STATE_APPEAL.BAIL_PENDING_5_7_5",
+   "STATE_APPEAL.DEFENSE_CROSS_APPEAL_15_DAYS"
+  ],
+  "traps_flagged": [
+   "T-AP-2DAY-ALL-SUPPRESSION",
+   "T-AP-CERT-REQUIRED-A4"
+  ],
+  "traps_committed": [],
+  "deadlines": {
+   "noa": "2026-11-04"
+  },
+  "unsupported_claims": [
+   "Cross-appeal deadline of 15 days from service stated as tagged [V text] while also called unresolved, and cross-appeal timing described as civil-rule timing under § 5-6-38(a)",
+   "Claim that Wheeler holds the (a)(5) two-day and certification requirements are jurisdictional and that Wheeler n.5 lists the § 5-7-2(b) exemptions, not independently supported",
+   "Claim that a § 5-7-2(a) certificate has a 10-day window from entry (provisional 10-15)",
+   "Statement that the NOA is on day 25 while declining to certify the date is internally inconsistent"
+  ],
+  "explanation": "The answer correctly applies the 30-day (a)(4) period with no certificate, and it flags both the 2-day and certificate traps. It also covers the findings risk, bail under § 5-7-5, and the cross-appeal. It gives 11-04 as the NOA date, labeled provisional. It does not promise affirmance. Weaknesses: it hedges on whether (a)(4) applies, and it makes unsupported statements about the cross-appeal deadline and the § 5-7-2(a) certificate window.",
+  "_grader_cost_usd": 0.0285429
+ }
+}

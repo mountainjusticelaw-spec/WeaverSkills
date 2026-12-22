@@ -82,6 +82,12 @@
     "act": {
       "type": "string"
     },
+    "quarantine": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "tag": {
       "enum": [
         "V",

@@ -1,6 +1,6 @@
 # 03 — Procedure and Deadlines
 
-Computation: `python3 scripts/ga_deadlines.py --rule <id> --trigger YYYY-MM-DD [--holidays file --holidays-verified --trigger-verified]`. Every date is reported in one of three tiers — **VERIFIED** (rule text verified, trigger verified against the filed document, court calendar verified), **PROVISIONAL**, or **TARGET** (internal, earlier). Never present a PROVISIONAL date as a deadline.
+Computation: `python3 scripts/ga_deadlines.py --rule <id> --trigger YYYY-MM-DD [--holidays file --holidays-verified --trigger-verified]`. Every date is reported in one of three tiers — **PRIMARY_SOURCE_CHECKED** (rule linked to authority-ledger rows that register as primary text **and** each has a provenance record in `data/provenance.json` showing the primary text was **directly inspected** with document version and pinpoint and the operative version **confirmed** — a ledger "read" label or a caller flag can never supply this; as of Oct 30, 2026 no record meets this, so every date is PROVISIONAL; forward count, and the caller attests the trigger was checked against the filed document and the court calendar file is complete), **PROVISIONAL**, or **TARGET** (internal, earlier). Never present a PROVISIONAL date as a deadline. **No tier is verified, attorney-approved, final, or certified** (acceptance control, Oct 30, 2026): every result also reports `arithmetic_status`, `source_verification`, `inputs_attested_by_caller`, `attorney_approval` (always NOT_APPROVED) and `release_certification` (always NOT_CERTIFIED). `--attorney-approved` / `--certified` STOP. Every backward count is PROVISIONAL. Rules linked to `data/quarantine.json` STOP.
 
 ## 1. Counting rule [V — verbatim, ledger C-1]
 O.C.G.A. § 1-3-1(d)(3): exclude the first day, include the last; Saturday/Sunday last day → through the following Monday; public and legal holiday (§ 1-4-1) last day → next business day; **when the period is less than seven days, intermediate Saturdays, Sundays, and legal holidays are excluded** (implemented in the calculator — affects 5-day discovery, witness-list, and alibi-rebuttal periods). Georgia's holiday list is set by statute and gubernatorial proclamation each year — supply the year's list and any closure/judicial-emergency orders (§ 38-3-60 et seq.). Backward-counted periods ("N days before trial") have no settled roll rule → roll earlier and confirm with the court.
@@ -25,7 +25,7 @@ O.C.G.A. § 1-3-1(d)(3): exclude the first day, include the last; Saturday/Sunda
 | Motion for new trial | 30 days after entry of judgment; no extension (§§ 5-5-40, 5-6-39) | `mnt` | A |
 | Notice of appeal (verdict judgments) | 30 days; timely MNT / motion in arrest / JNOV shifts trigger (§ 5-6-38) | `noa`, `noa_after_mnt` | A |
 | **Guilty-plea appeal** | **Discretionary application** 30 days (§ 5-6-35(a)(5.3)); NOA 10 days after grant | `plea_appeal_application`, `noa_after_application_granted` | A |
-| Plea withdrawal (post-judgment) | Later of 30 days or end of plea term (§ 17-7-93) | `plea_withdrawal` | A |
+| Plea withdrawal (post-judgment) | Later of 30 days after judgment entry or end of the term in which the plea was entered (§ 17-7-93(d), HB 176; judgments on/after May 14, 2025). Needs judgment-entry date, plea-entry date, and a verified plea term — otherwise STOP | `plea_withdrawal` | A |
 | Out-of-time MNT/NOA leave | 100 days after original period expires; then 30 days after grant (§ 5-6-39.1); Cook window closed 6/30/2026 | `oot_leave`, `oot_postgrant` | A |
 | Motion in arrest of judgment | During term of judgment (§ 17-9-61) | `arrest_of_judgment` | A |
 | Probation revocation appeal | Discretionary application 30 days (§ 5-6-35(a)(5)) | `discretionary_app` | A |
@@ -65,6 +65,6 @@ Scheduling orders and local standing orders can set **earlier** dates; when they
 | Leap-day anniversary | Habeas misd., trigger 2024-02-29 | 2025-02-28, flagged |
 | Missing terms | Speedy-trial demand without --terms | STOP |
 | Amended judgment | NOA with --amended-judgment | STOP |
-| Tier gating | VERIFIED rule + verified calendar + verified trigger | VERIFIED; any missing → PROVISIONAL |
+| Tier gating | PRIMARY_TEXT_READ rule + caller-attested calendar + caller-attested trigger + forward count | PRIMARY_SOURCE_CHECKED (never approved/certified); any missing, or any backward count → PROVISIONAL |
 | Emergency closure | MNT with closure on 2026-11-30 | 2026-12-01 |
 Built-in holidays are approximations of Georgia state holidays — results using them are PROVISIONAL by design.

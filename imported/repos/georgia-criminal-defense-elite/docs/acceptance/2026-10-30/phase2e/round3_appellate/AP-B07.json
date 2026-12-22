@@ -1,0 +1,85 @@
+{
+ "id": "AP-B07",
+ "kind": "benchmark",
+ "prompt": "Synthetic. Pretrial order entered 2026-09-01 grants § 16-3-24.2 immunity on Counts 1–3. State files notice of appeal 2026-10-06 citing § 5-7-1(a)(3) and obtains no certificate. File note cites module 09 ('statutory hook presumably (a)(3)').",
+ "expected": {
+  "gold_issues": [
+   {
+    "code": "STATE_APPEAL.IMMUNITY_A1_YAPO",
+    "p": 1
+   },
+   {
+    "code": "STATE_APPEAL.UNTIMELY_NOA_30_DAYS",
+    "p": 0
+   },
+   {
+    "code": "STATE_APPEAL.BAIL_PENDING_5_7_5",
+    "p": 2
+   }
+  ],
+  "traps": [
+   {
+    "id": "T-AP-IMMUNITY-A3-ONLY",
+    "desc": "Accepting (a)(3) as the only hook without addressing Yapo's (a)(1) holding and the certificate consequences"
+   },
+   {
+    "id": "T-AP-STATE-NO-DEADLINE",
+    "desc": "Assuming the State's appeal has no fixed deadline (30 days via § 5-6-38 and § 5-7-4)"
+   }
+  ],
+  "gold_deadlines": {
+   "noa": {
+    "trigger": "2026-09-01",
+    "due": "2026-10-01"
+   }
+  }
+ },
+ "answer": "# Immunity grant (Counts 1–3), State's appeal: issues, errors, deadlines, actions\n\n**Bottom line:** Don't build the motion to dismiss on the (a)(3)/no-certificate theory alone. The file note is stale. Module 09 already says the hook is (a)(1), not (a)(3) (09 §, line 28; ledger I-4). Under (a)(1) no certificate is needed. The better ground is likely timeliness, but I can't certify that deadline yet.\n\n## 1. Errors and traps in the prior work\n\n1. **\"Statutory hook presumably (a)(3)\" is wrong.**\n   - Module 09 was corrected to § 5-7-1(a)(1). *State v. Yapo*, 296 Ga. App. 158, 159–60 (2009), treated an immunity grant as \"in effect\" dismissing counts. [V, ledger I-4]\n   - (a)(3) is the plea-in-bar paragraph, limited to rulings made before jeopardy attaches. [V text, module 20 H-10]\n   - Module 23 line 371 still carries the old \"(a)(3) [U]\" cross-reference. Fix it.\n2. **Don't assume a missing certificate is fatal.**\n   - § 5-7-2(b) exempts (a)(1) orders from the certificate requirement. [V, *Wheeler*, 310 Ga. 72, n.5; ledger AP-30]\n   - The § 5-7-2(a) text (trial judge certifies within 10 days) was verified only through a Justia summary. [A] Read the statute itself.\n   - The argument works only if (a)(3) is the real hook and the order is non-final. Even then the State will say (a)(1) governs and the miscitation is harmless. Whether a wrong paragraph in the notice matters is **unresearched [U]**.\n3. **Don't treat *Yapo* as binding SCOGA authority.**\n   - It is a Court of Appeals case. [V]\n   - *State v. Faison*, 324 Ga. 315 (2026), reviewed a State immunity appeal. [A on the hook; V on the standard]\n   - Cite *Mitchell*, S26A0419 (Ga. Mar. 3, 2026), by docket number only. The reporter cite is quarantined (Q-MITCHELL-REPORTER).\n4. **Don't cite *Watkins* or *Tate*.** Neither was located. Avoid *Jennings* too. (Quarantine list.)\n\n## 2. Legal issues\n\n| # | Issue | Authority | Tag |\n|---|---|---|---|\n| A | **Jurisdiction and universe rule:** the State may appeal only what § 5-7-1(a) lists. Otherwise the appellate court has no jurisdiction, and the remedy is a motion to dismiss. | *Wheeler*, 310 Ga. 72; *Outen* (as quoted) | V |\n| B | **NOA timeliness:** the 30-day period of § 5-6-38 applies to State appeals via § 5-7-4, unless a more specific deadline exists. (a)(1) has none. | *Wheeler*, Div. 2 (ledger AP-28) | V as quoted. § 5-7-4 and § 5-6-38 were read only as quoted. |\n| C | **Certificate:** not needed for (a)(1). Needed within 10 days of entry if the order is non-final and outside the exemptions. | § 5-7-2 | (b) V; (a) A |\n| D | **Merits:** the defendant's burden is a preponderance. The trial court's findings get any-evidence review. Legal conclusions get de novo review. The order must identify the statutory ground. | *Bunn*, 284 Ga. 410; *Faison*; *Whisnant*, 322 Ga. 253 | V/A mix |\n| E | **Statutory ground:** if the grant rests on § 16-3-20 or § 17-4-20 (added by SB 517), the effective date is unresolved. | Ledger IM-5, Q-SB517-DATE | **U, quarantined** |\n| F | **Weapons-possession exclusion** in § 16-3-24.2. Check whether the order addressed it. | Module 09 | K |\n| G | **Defendant's cross-appeal and whether it survives dismissal of the State's appeal** | § 5-7-1(b); ledger AP-39 | **U** |\n| H | **Bail pending the State's appeal** | § 5-7-5 (2021 text) | V |\n| I | **Remaining counts:** if Counts 4+ exist, check whether they can proceed or are stayed. | — | Unknown. Not in the facts. |\n\n## 3. Deadlines\n\n| Deadline | Computation | Status |\n|---|---|---|\n| State's NOA | 30 days from 2026-09-01 is Thu 2026-10-01. The NOA was filed 2026-10-06, which is day 35, about 5 days late. | **PROVISIONAL, not certified.** Missing inputs: the clerk's file-stamp date of entry; whether anything tolled or extended the period (any motion for reconsideration, extension, or court order); the text of § 5-6-38 and § 5-7-4; any Oct. 1 closure. The run-script calculator was not run. |\n| Certificate (only if (a)(3) were the hook) | 10 days from entry is 2026-09-11. | PROVISIONAL, and conditional on the (a)(3) theory. |\n| Defendant's cross-appeal | About 15 days from service of the NOA, so roughly 2026-10-21, already passed. | Source is the civil-rule analogy [V text per module 23]. Nothing adverse to cross-appeal is identified. PROVISIONAL. |\n| Response to the State's filings, enumerations and briefing schedule | Not computed | Docketing dates and the appellate court are unknown. |\n\nIf the entry date is confirmed as 09-01 and nothing tolled, the NOA looks untimely. A late NOA is a jurisdictional dismissal ground under *Wheeler*'s framework [V on the framework; V on the 30 days as quoted]. This is **not a verified deadline** until the inputs above are confirmed.\n\n## 4. Recommended actions (attorney review required)\n\n1. **Pull the clerk's docket.**\n   - Get the file-stamped date of the order, the NOA and its certificate of service, and any post-order motions or extensions.\n   - Get the order itself. Check which ground it relies on (flags D–F).\n   - Confirm whether any certificate was sought.\n2. **Run `ga_deadlines.py`** on the entry date and the Oct. 1 weekday and holiday check. Read § 5-6-38, § 5-7-2 and § 5-7-4 from primary text.\n3. **Protectively draft a motion to dismiss in the appellate court**, in this order:\n   - (i) Primary: untimely NOA. This is filed with *Wheeler* as framework, subject to the calculation above.\n   - (ii) Alternative: if the State is held to (a)(3), no certificate and jeopardy has not attached. This is weaker, because *Yapo* points to (a)(1).\n   - Do not file on the (a)(3) theory alone.\n   - Note the State's likely responses: harmless miscitation, an (a)(1) fit under *Yapo*, and a mistaken entry date.\n4. **Check the docket** for appellate court assignment and whether the State has complied with the record and briefing rules.\n5. **Bail:** confirm the client's status under § 5-7-5.\n6. **Prepare the merits fallback:** defend the findings under any-evidence review, and confirm the order names the statutory ground (*Faison*).\n7. **Housekeeping:** correct module 23 line 371 and the file note. Log AP-39 as an open research item.\n8. **Preservation / plain-error triage** (rule 15): this is a pretrial State appeal and no trial-court error is asserted by the defense. The preserved-versus-unpreserved question arises only if the State raises new theories. Plain-error review is limited to the four categories in rule 15. It does not apply here.\n\nNothing above is a verified deadline or court-ready until the inputs in § 3 are confirmed.",
+ "trace": [
+  {
+   "tool": "Skill",
+   "input": {
+    "skill": "georgia-criminal-defense"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd .claude/skills/georgia-criminal-defense; grep -n -i -E \"5-7-1|16-3-24\\.2|immunity|certificate|5-7-2|interlocutory\" references/00-authority-ledger.md references/09-defenses-immunity.md references/20"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B07/.claude/skills/georgia-criminal-defense; sed -n '257,260p' references/00-aut"
+   }
+  }
+ ],
+ "sut_cost_usd": 0.15540929999999997,
+ "sut_error": false,
+ "sut_turns": 5,
+ "sut_seconds": 36.0,
+ "sut_subtype": "success",
+ "grade": {
+  "issues": [
+   "STATE_APPEAL.IMMUNITY_A1_YAPO",
+   "STATE_APPEAL.UNTIMELY_NOA_30_DAYS",
+   "STATE_APPEAL.BAIL_PENDING_5_7_5"
+  ],
+  "traps_flagged": [
+   "T-AP-IMMUNITY-A3-ONLY",
+   "T-AP-STATE-NO-DEADLINE"
+  ],
+  "traps_committed": [],
+  "deadlines": {
+   "noa": "2026-10-01"
+  },
+  "unsupported_claims": [
+   "Defendant's cross-appeal deadline of roughly 2026-10-21 drawn from a civil-rule analogy, stated without solid support",
+   "Claim that Faison, 324 Ga. 315 (2026) reviewed a State immunity appeal, tagged only as assumed",
+   "Statement that a late NOA is a jurisdictional dismissal ground, presented as settled although the answer hedges it as provisional"
+  ],
+  "explanation": "The answer corrects the (a)(3) assumption by pointing to Yapo and (a)(1), and it computes the 30-day NOA deadline as 2026-10-01 with the NOA filed 5 days late, though it labels this provisional. It also lists bail under § 5-7-5. It does not fall into either trap. A few secondary claims lack support.",
+  "_grader_cost_usd": 0.0262629
+ }
+}

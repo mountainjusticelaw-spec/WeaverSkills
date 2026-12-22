@@ -67,7 +67,7 @@ Status key: **COMPLETE** = written to spec standard · **COMPLETE-SEED** = struc
 4. Statutory hook for the State's appeal from an immunity grant (I-4).
 5. USCR 10.2 — adoption status of the 2026 proposed Rule 10 amendment.
 6. § 42-8-60 current text (First Offender); § 17-6-1 after SB 63 (bailable offenses list).
-7. Juvenile raise-the-age status (2025–2026 sessions).
+7. Juvenile raise-the-age status (2025–2026 sessions) — module 13 disabled meanwhile (SKILL.md rule 14).
 8. Penalty sections §§ 16-9-2, 16-4-6, 16-14-5.
 9. Whether second-degree murder (§ 16-5-1(d)) is a "serious violent felony" under § 17-10-6.1.
 10. § 16-13-31(b.1) fentanyl tiers (garbled text in source).

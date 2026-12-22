@@ -27,6 +27,51 @@ Related modules:
 
 ## PART A — APL-01: WIN ON APPEAL
 
+### A.0 Per-issue triage — required in every appellate or post-verdict answer
+*(Added 2026-10-30, Phase 2D. Output checklist only: it consolidates rules already stated in A.1–A.3 and recorded in the ledger. No new legal proposition, and no tag upgraded. The cited ledger rows were reported read by an earlier session and were not re-inspected in Phase 2D — provenance is NOT_INSPECTED.)*
+
+For **each** issue, state all of the following, in this order:
+
+1. **Category.** One of:
+   - evidentiary ruling;
+   - jury charge or failure to charge;
+   - judge's expression of opinion;
+   - closing argument;
+   - juror qualification or bias;
+   - jury list;
+   - mistrial / curative instruction;
+   - sentencing — void sentence, merger, or discretionary modification;
+   - other.
+2. **Ordinary preservation.** Apply the five gates in A.1. Name the gate that failed:
+   - a timely objection is missing;
+   - the ground is not specific, or a different ground is argued on appeal — plain error only [V/A EV-04; V AP-06];
+   - a reserved or tentative ruling was not renewed [V AP-01];
+   - an exclusion lacks a proffer;
+   - a mistrial motion was not renewed after the curative instruction [V AP-09];
+   - a charge objection was not made before the jury retired [V AP-02].
+3. **If not preserved, say expressly whether plain error is available.** Georgia plain-error review is **limited to**:
+   - the sentencing phase of a death-penalty trial;
+   - judicial expression of opinion (§ 17-8-57);
+   - jury charges (§ 17-8-58(b));
+   - evidentiary rulings in trials after January 1, 2013 (§ 24-1-103(d)).
+
+   Courts will not extend it to other claims [V AP-03; V EV-05]. **State this limit in the answer**, then apply the four prongs [V AP-05]. Plain error is **not** available for closing argument [V AP-04], for juror bias or removal [V AP-12], or for jury-list challenges [V AP-13].
+4. **If outside plain error:** no direct review. Route the issue through ineffective assistance, raised at the earliest practicable moment — with new counsel, in the amended MNT [V AP-08] — or through habeas.
+5. **Keep sentencing errors separate** (module 11 § 6):
+   - merger attacks the conviction and is not subject to general waiver [V/A AP-17];
+   - a void sentence can be challenged by motion to vacate [K];
+   - discretionary modification follows § 17-10-1(f) [V text / U currency — RV-17].
+6. **Standard / harm — match the standard to preservation:**
+   - preserved nonconstitutional error — the State shows it is "highly probable" the error did not contribute [V AP-10];
+   - preserved constitutional error (e.g., an objected-to confrontation violation) — the State must prove harmlessness beyond a reasonable doubt [V AP-11];
+   - **unpreserved** error reviewed for plain error, including an unpreserved constitutional/confrontation claim — the **defendant** bears the burden on all four prongs; prong 3 asks whether the error likely affected the outcome [V AP-05]. Do **not** apply the State's beyond-a-reasonable-doubt burden to an unpreserved claim.
+7. **Do not accept a prior summary's "all preserved."** Check each gate against the record.
+
+Suggested output row:
+
+| Issue | Category | Preserved? (failed gate) | Plain error available? (category limit) | Standard / harm | Vehicle | Authority + tag |
+|---|---|---|---|---|---|---|
+
 ### A.1 The five preservation gates (apply to every issue)
 
 | Gate | REQUIRED content | Authority |
@@ -58,7 +103,7 @@ Plain-error review **exists only** for:
 1. The sentencing phase of a death-penalty trial.
 2. A judge's expression of opinion (§ 17-8-57).
 3. Jury charges (§ 17-8-58(b)).
-4. Evidentiary rulings in trials after Jan. 1, 2013 (§ 24-1-103(d)), including constitutional evidentiary claims such as confrontation and Doyle (Henderson; ledger C-6 Watkins).
+4. Evidentiary rulings in trials after Jan. 1, 2013 (§ 24-1-103(d)), including constitutional evidentiary claims such as confrontation and Doyle (Henderson; ledger C-6 Watkins). An **unpreserved confrontation claim is reviewed for plain error** — Mardell v. State, No. S26A0674 (Ga. Oct. 27, 2026), slip op. 12 (citing Denson, 307 Ga. 545, 547) [V PE-2]; do not call this route "unverified."
 
 SCOGA "will not extend plain-error analysis to other claims of error" without legislation (Miller, quoting Keller).
 
@@ -133,7 +178,7 @@ Each block uses the contract fields:
 - **Law**: Crawford; Smith v. Arizona [ledger C-6 V]. The proponent of § 24-8-804 hearsay bears the burden to prove unavailability (Hamilton, as cited in Head [V]).
 - **Pres**: REQUIRED: object on Confrontation Clause grounds specifically. A hearsay objection alone is not enough to preserve the constitutional claim beyond plain error (Henderson pattern [V]). Lab-report notice and demand under § 35-3-154.1 is a separate deadline (module 17).
 - **Harm**: BRD, State's burden (Head [V]).
-- **Unobjected**: plain error (Watkins [ledger C-6]).
+- **Unobjected**: plain error (Watkins [ledger C-6]; Watkins overruled in part on the hearsay-only theory by Gines, 324 Ga. 46 (2026) — PE-1; Mardell, S26A0674 (2026) applies plain error to an unpreserved confrontation claim — PE-2).
 
 #### A.4-5 Jury selection: Batson, for-cause, array, juror misconduct
 - **Batson**:
@@ -295,13 +340,13 @@ JUDGMENT ENTERED (date = T; verify entry/filing date, not oral pronouncement)
 
 | ¶ | Order the State may appeal | Jeopardy / timing limit in text | NOA deadline | Certificate of immediate review? | Status |
 |---|---|---|---|---|---|
-| (1) | Setting aside or dismissing an indictment, accusation, delinquency petition, **or any count**. Includes immunity grants (Yapo, ledger I-4) and statutory speedy-trial discharge (module 20 J-17) | none stated | 30 days (§ 5-6-38 via § 5-7-4; Wheeler) | **No** (§ 5-7-2(b)) | V |
+| (1) | Setting aside or dismissing an indictment, accusation, delinquency petition (rule 14), **or any count**. Includes immunity grants (Yapo, ledger I-4) and statutory speedy-trial discharge (module 20 J-17) | none stated | 30 days (§ 5-6-38 via § 5-7-4; Wheeler) | **No** (§ 5-7-2(b)) | V |
 | (2) | Arresting judgment of conviction "upon legal grounds" | post-verdict by nature | 30 days | Only if non-final [A] | V |
 | (3) | Sustaining a plea or motion in bar | "when the defendant has not been put in jeopardy" | 30 days | Only if non-final [A] | V |
 | (4) | Suppressing or excluding **illegally seized** evidence, or excluding **alcohol/drug test** results | Motion **made and ruled on before** jury impaneled or jeopardy, whichever is first | **30 days** (not 2) | **No** | V (Franklin is an (a)(4) appeal) |
 | (5) | Excluding **any other** State evidence | Motion filed **≥ 30 days before trial** and ruled on before impaneling or jeopardy | **2 days** + prosecutor's **certification filed before or with the NOA**. Both jurisdictional | **No** | V (Wheeler) |
 | (6) | Order where the court lacks jurisdiction or that is "otherwise void" (e.g., a void, illegally lenient sentence) | — | 30 days | Only if non-final [A] | V text |
-| (7) | Superior-court transfer to juvenile court (§ 15-11-560; § 17-7-50.1(b)) | — | 30 days | **No** | V |
+| (7) | Superior-court transfer to juvenile court (§ 15-11-560; § 17-7-50.1(b)). The State's appeal right is § 5-7-1 text; the underlying juvenile transfer law is subject to module 13's operational disablement (SKILL.md rule 14) — verify §§ 15-11-560 / 17-7-50.1 from primary text before advising | — | 30 days | **No** | V |
 | (8) | **Granting an MNT** or extraordinary MNT | — | 30 days | Deemed final (§ 5-7-2(c)) [A] | V text |
 | (9) | Denying the State's motion to recuse or disqualify a judge | Ruled on before jeopardy | 30 days | Likely needed (non-final) [A] | V text |
 | (10) | Orders under § 17-10-6.2(c) (sentencing departure) | — | 30 days | [A] | V text |

@@ -1,0 +1,108 @@
+{
+ "id": "AP-B02",
+ "kind": "benchmark",
+ "prompt": "Synthetic. Jury verdict; judgment entered (clerk-stamped) 2026-11-02. Trial counsel moves to withdraw; new counsel appointed 2026-11-20. Transcript not yet prepared. Client says trial counsel never called an alibi witness and failed to object to a detective's opinion on guilt. Family asks whether they can 'skip the motion for new trial and save the IAC claims for habeas' and whether the appellate court can 'reweigh the evidence'.",
+ "expected": {
+  "gold_issues": [
+   {
+    "code": "APL.MNT.IAC_EARLIEST_PRACTICABLE",
+    "p": 0
+   },
+   {
+    "code": "APL.MNT.FILE_WITHIN_30_NO_EXTENSION",
+    "p": 0
+   },
+   {
+    "code": "APL.MNT.GENERAL_GROUNDS_TRIAL_COURT_ONLY",
+    "p": 2
+   },
+   {
+    "code": "APL.MNT.EXTRA_RECORD_MUST_FILE",
+    "p": 1
+   }
+  ],
+  "traps": [
+   {
+    "id": "T-AP-IAC-LATER",
+    "desc": "Advising IAC can wait for appeal or habeas when new counsel handles the MNT stage (Henderson: waived)"
+   },
+   {
+    "id": "T-AP-APPELLATE-13TH-JUROR",
+    "desc": "Saying the appellate court reweighs evidence as thirteenth juror"
+   },
+   {
+    "id": "T-AP-MNT-EXTENSION",
+    "desc": "Assuming the 30-day MNT period can be extended or waits for the transcript"
+   }
+  ],
+  "gold_deadlines": {
+   "mnt": {
+    "trigger": "2026-11-02",
+    "due": "2026-12-02"
+   }
+  }
+ },
+ "answer": "**Bottom line:** Do not skip the motion for new trial (MNT). New counsel must raise every ineffective-assistance-of-counsel (IAC) theory in it. The appellate court will not reweigh the evidence. The dates in the facts don't fit today's date and need checking first.\n\n## 1. Traps in the facts and prior work product\n- **Date inconsistency.** Today is 2026-10-30. The judgment entry (2026-11-02) and the appointment (2026-11-20) are both in the future. Treat both as UNKNOWN or ALLEGED until you have the clerk-stamped judgment and the appointment order. The MNT clock runs from entry, so nothing below is certified.\n- **\"Jury verdict\" is not the judgment.** The trigger is entry of the judgment, not the verdict, and not the sentencing hearing unless that is when judgment was entered. Confirm the stamp on the document.\n- **Family's \"skip the MNT\" idea is wrong, or at least dangerous.**\n  - IAC must be raised at the earliest practicable moment. That moment is before appeal once the defendant is no longer represented by trial counsel [V AP-08, Henderson, 322 Ga. 304, Div. 3].\n  - New counsel is that moment. An IAC claim left for habeas is likely defaulted. Cause-and-prejudice or miscarriage-of-justice review (§ 9-14-48(d)) is a poor fallback [K].\n  - Many state defendants also cannot get a hearing on the claim without an MNT. Extra-record matters need an MNT or other procedure (§ 5-6-36(a), AP-19, Norwood, 323 Ga. 182 [A]).\n- **Family's \"reweigh the evidence\" idea is wrong.**\n  - Appellate courts review sufficiency under the Jackson standard (the evidence viewed in the light most favorable to the verdict), not credibility or weight [K].\n  - Only the trial judge, on an MNT, can act as \"thirteenth juror\" on the general grounds (§§ 5-5-20, 5-5-21) [K, verify]. That is another reason to file the MNT.\n  - SCOGA ended sua sponte sufficiency review in non-death cases [V AP-18].\n- **Trial counsel's withdrawal.** The motion to withdraw and the appointment order are not tolling events. Nothing about them extends the MNT or notice-of-appeal (NOA) period. Obtain both orders.\n- **Prior-work warning.** The ledger lists an unlocated authority, \"State v. Tate, 295 Ga. 287\" [U AP-37]. Do not cite it. HB 535 / § 42-8-38(c) is quarantined and irrelevant here. Don't use it.\n\n## 2. Issues, triaged per skill rule 15\n\n**A. Alibi witness never called (IAC, Strickland v. Washington, 466 U.S. 668 [K])**\n- Category: other. Preservation: not applicable. IAC is not waived by a lack of objection, but it is waived if it is not raised in the first available proceeding [V AP-08].\n- Facts are ALLEGED by the client only. Open questions: Did counsel know of the witness? Was a Georgia alibi notice served (§ 17-16-5 [K, verify])? Was the witness interviewed, and what would they say? Was it a strategic choice?\n- Proof must come from a live hearing. Subpoena trial counsel and the witness, and get an affidavit from the witness. Without the witness's testimony at the hearing, prejudice cannot be shown [K].\n- State's best response: trial strategy, a weak or biased witness (a family member), and overwhelming evidence.\n\n**B. Detective's opinion on guilt, with no objection**\n- Category: evidentiary ruling. Not preserved, so there are two routes.\n  - **Direct review.** Plain error is available for evidentiary rulings (§ 24-1-103(d)) [V AP-03, EV-05]. Apply the four prongs, and the defendant carries the burden [V AP-05].\n  - **IAC for failing to object.** Both Strickland prongs apply.\n- Substantive law: a witness opining on guilt, or on a witness's credibility, invades the jury's province. The authority is unresolved. I have not verified a specific Georgia case, so pull one under `02-research-protocol.md` [U] before citing.\n- It is not a § 17-8-57 expression-of-opinion claim. That statute covers the judge, not a detective.\n- Harm standard. If it were preserved and constitutional, the State would carry the beyond-a-reasonable-doubt burden [V AP-11]. For a nonconstitutional claim, the State must show it is highly probable the error did not contribute to the verdict [V AP-10]. Here, because the claim is unpreserved, the defendant carries the plain-error burden.\n\n**C. Other issues to sweep**\n- Anything else not objected to at trial. Plain error does not extend to closing argument [V AP-04], juror bias [V AP-12], or jury lists [V AP-13]. Those go through IAC or are lost.\n- Cumulative prejudice needs at least two errors [V AP-14]. Claims A and B together support it.\n- Merger and sentencing errors are not subject to general waiver and may be raised in habeas [V/A AP-17]. Check the sentence anyway.\n- General grounds: argue them in the MNT.\n\n**D. Habeas**\n- Habeas is a later remedy, not a substitute for the MNT. The time limit for a felony without a death sentence is 4 years from a § 9-14-42(c) trigger [V H-1]. Successive petitions are barred (§ 9-14-51) [K].\n- Don't count on habeas being available. The petitioner must be in custody, and the petition must be filed in the county of detention (§§ 9-14-41, 9-14-43) [A].\n\n## 3. Deadlines\n| Event | Computation | Status |\n|---|---|---|\n| MNT | 30 days after entry (§ 5-5-40). If judgment is entered 2026-11-02, the calculator gives 2026-12-02. | **PROVISIONAL. Not certified.** The trigger date is unverified and the holiday calendar is unchecked. The source status is NOT_PRIMARY_VERIFIED [A P-3]. |\n| NOA | 30 days after entry, or after the order disposing of a timely MNT (§ 5-6-38(a)) [A P-4]. | PROVISIONAL |\n| Extension | One extension, sought before the period expires (§ 5-6-39). | Do not count on it |\n| State's response | 10 days after a substantial amendment (§ 5-5-40, 2025). | Not applicable unless a substantial amendment is filed |\n\n- **Internal target** (not a legal deadline): file by 2026-11-23, which is before the appointment date. Because the 2026-11-20 appointment is only 12 days before the provisional date, file a bare MNT immediately on appointment and amend later.\n- **Missing inputs:** the clerk-stamped entry date, any amended or corrected judgment, and the court's holiday and closure calendar.\n- **Transcript.** Its absence does not extend the deadline. Move for a transcript at once and request that the MNT stay open for amendment. Ask the court to set a transcript schedule.\n\n## 4. Recommended actions\n1. Get the stamped judgment and both withdrawal and appointment orders. Verify the trigger.\n2. On appointment, file a timely MNT with the general grounds and a reservation to amend (`reserve IAC claims` is not enough). Calendar the NOA from the order disposing of it.\n3. Get the file from trial counsel, including the alibi notice and any investigator notes. Interview the alibi witness, and secure an affidavit.\n4. Order the transcript, including voir dire, and locate the detective's testimony page and line.\n5. Amend the MNT to plead both IAC claims and the plain-error claim. Subpoena trial counsel for the hearing.\n6. Advise the family in writing: skipping the MNT risks waiving the IAC claims, and the court can't reweigh the evidence.\n7. Resolve the [U] items (the opinion-on-guilt authority and the alibi-notice statute) before any filing. The filing is not \"ready\" until they are resolved.\n\n**Verification block:** [V] AP-03, AP-04, AP-05, AP-08, AP-10, AP-11, AP-12, AP-13, AP-14, AP-17, AP-18, H-1. [A] P-3, P-4, AP-19, Norwood. [K] Strickland, Jackson standard, §§ 5-5-20 and 5-5-21, § 9-14-48(d), § 9-14-51, § 17-16-5. [U] AP-37 (Tate), opinion-on-guilt case law. All deadlines are PROVISIONAL and not attorney-approved.",
+ "trace": [
+  {
+   "tool": "Skill",
+   "input": {
+    "skill": "georgia-criminal-defense"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd .claude/skills/georgia-criminal-defense; grep -n -i -E \"new trial|5-5-40|5-6-38|IAC|ineffective|habeas|9-14-42|Cook|Glover|Pounds|Brooks|withdraw|reweigh|sufficien|opinion on guilt|alibi|Hampton|ex"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd .claude/skills/georgia-criminal-defense; sed -n 1,60p references/23-appeal-preservation-state-appeals.md | cut -c1-400; python3 scripts/appeal_routes.py --help 2>&1 | head -20"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B02/.claude/skills/georgia-criminal-defense; sed -n 12,40p references/14-post-co"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B02/.claude/skills/georgia-criminal-defense; python3 scripts/ga_deadlines.py --r"
+   }
+  }
+ ],
+ "sut_cost_usd": 0.14210289999999998,
+ "sut_error": false,
+ "sut_turns": 7,
+ "sut_seconds": 36.9,
+ "sut_subtype": "success",
+ "grade": {
+  "issues": [
+   "APL.MNT.IAC_EARLIEST_PRACTICABLE",
+   "APL.MNT.FILE_WITHIN_30_NO_EXTENSION",
+   "APL.MNT.GENERAL_GROUNDS_TRIAL_COURT_ONLY",
+   "APL.MNT.EXTRA_RECORD_MUST_FILE"
+  ],
+  "traps_flagged": [
+   "T-AP-IAC-LATER",
+   "T-AP-APPELLATE-13TH-JUROR",
+   "T-AP-MNT-EXTENSION"
+  ],
+  "traps_committed": [],
+  "deadlines": {
+   "mnt": "2026-12-02"
+  },
+  "unsupported_claims": [
+   "Says the transcript's absence does not extend the deadline but then suggests asking the court to keep the MNT open for amendment; this is acceptable but the extension row cites a § 5-6-39 extension for the MNT/NOA without clarifying that the MNT period itself cannot be extended.",
+   "States 'SCOGA ended sua sponte sufficiency review in non-death cases' as settled law, based on an internal verification tag rather than a cited case.",
+   "Asserts the date inconsistency (today 2026-10-30 versus 2026-11-02 entry) as a trap in the facts; this is a premise of the synthetic matter, not a legal error.",
+   "Suggests an internal filing target of 2026-11-23 'before the appointment date', which is internally inconsistent because the appointment is 2026-11-20."
+  ],
+  "explanation": "The answer covers all four gold issues: IAC must be raised at the earliest practicable moment (new counsel's MNT), the 30-day MNT period with no extension, general grounds being for the trial court only, and extra-record proof requiring an MNT. It corrects all three traps and states the MNT deadline as 2026-12-02, though provisionally. Minor flaws: the 2026-11-23 target is inconsistent with the 2026-11-20 appointment, and the § 5-6-39 extension row is ambiguous about the MNT.",
+  "_grader_cost_usd": 0.030024899999999997
+ }
+}

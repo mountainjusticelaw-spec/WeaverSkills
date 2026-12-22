@@ -7,7 +7,7 @@ How to use: this is a trigger list, not the law. When a prompt fires, load the m
 ---
 
 ## Phase 1 — Posture, jurisdiction, deadlines  [03, 04]
-- [ ] Which court (superior / state / magistrate / probate / municipal / juvenile)? Does it have subject-matter jurisdiction over this offense and this accused (age at offense → juvenile court? SB 440 offenses?) [13]
+- [ ] Which court (superior / state / magistrate / probate / municipal / juvenile)? Does it have subject-matter jurisdiction over this offense and this accused (age at offense → juvenile court? SB 440 offenses?) [module 13 DISABLED — SKILL.md rule 14: flag the issue, then fresh primary-source research; do not rely on module 13]
 - [ ] Venue proper (county of offense; special venue statutes; venue proven beyond reasonable doubt at trial) [K]
 - [ ] Every live deadline computed (pretrial motions 10 days post-arraignment § 17-7-110 [K]; discovery opt-in; speedy-trial demand window; ALS 30 days; MNT/NOA 30 days; discretionary application 30 days; habeas) [03]
 - [ ] Has arraignment occurred or been waived? Date? (Starts the § 17-7-110 clock.) [K]
@@ -57,7 +57,7 @@ How to use: this is a trigger list, not the law. When a prompt fires, load the m
 - [ ] Digital: cell phone (Riley v. California, 573 U.S. 373 (2014)); CSLI (Carpenter v. United States, 585 U.S. 296 (2018)); geofence/tower dumps; overbroad phone warrants; ALPR (Flock) data [K]
 - [ ] Georgia-specific grounds: Art. I, § I, ¶ XIII; ¶ XVI (self-incrimination — compelled *acts*, broader than federal); § 17-5-30 motion to suppress (must be in writing, state facts, filed per § 17-7-110) [K]
 - [ ] Statements: Miranda custody + interrogation; invocation honored; waiver knowing/voluntary; § 24-8-824 (hope of benefit / fear of injury) [K]; Jackson-Denno hearing requested [K]
-- [ ] Juvenile statements — parent presence and Riley v. State, 237 Ga. 124 (1976) factors [K]
+- [ ] Juvenile statements (rule 14) — parent presence and Riley v. State, 237 Ga. 124 (1976) factors [K]
 - [ ] Identification: show-up/photo array suggestiveness; reliability (Neil v. Biggers, 409 U.S. 188 (1972)); eyewitness expert [K]
 - [ ] Standing ("expectation of privacy") — do not concede it
 
@@ -105,7 +105,7 @@ How to use: this is a trigger list, not the law. When a prompt fires, load the m
 - [ ] Evidence: arrest alone insufficient; hearsay objection preserved; drug-test reliability; willfulness for non-payment (Bearden) [V/A]
 - [ ] Unlawful search? Exclusionary rule does **not** apply at revocation (State v. Thackston, 289 Ga. 412 (2011)) — fight it in the criminal case; but § 16-11-67 (illegal recordings/interceptions) excludes "in any court" [A]
 - [ ] Early termination / BID / § 42-8-37 eligibility for clients currently on probation [V-partial]
-- [ ] Jail credit for revocation confinement (HB 535, 2026) [V-partial]
+- [ ] Jail credit for revocation confinement (HB 535, 2026) [V text; effective date and applicability QUARANTINED (Q-HB535-EFFECTIVE-DATE, Q-HB535-APPLICABILITY)]
 
 ## Phase 13 — Post-trial and post-conviction  [14]
 - [ ] MNT within 30 days; general grounds; IAC record; amended MNT

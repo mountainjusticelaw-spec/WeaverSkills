@@ -13,6 +13,8 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 import ga_deadlines as g  # noqa: E402
+sys.path.insert(0, os.path.dirname(__file__))
+from provenance_fixture import inspected  # noqa: E402  (test-only synthetic INSPECTED record)
 ROOT_DIR = os.path.join(os.path.dirname(__file__), "..")
 
 CAL = g.Calendar(None, None)
@@ -93,7 +95,7 @@ class CountyTerms(unittest.TestCase):
         # Gilmer terms 2nd Mon Apr/Oct; judgment 2026-10-20 (Oct term 2026-10-12..2027-04-11);
         # term end Sun 2027-04-11 -> rolled back to Fri 2027-04-09; later than 30-day date -> controls
         te = g.term_end_for("Gilmer", dt.date(2026, 10, 20))
-        r = g.compute("plea_withdrawal", "2026-10-20", cal=CAL, term_end=te, plea_date="2026-10-20")
+        r = g.compute("plea_withdrawal", "2026-10-20", cal=CAL, term_end=te, plea_date="2026-10-20", county="Gilmer")
         self.assertEqual(r.legal_deadline, "2027-04-09")
 
 
@@ -155,11 +157,13 @@ class PostJudgment2025(unittest.TestCase):
 
     def test_plea_withdrawal_term_later(self):
         # judgment 2026-10-29 -> 30 days = 2026-11-30 (Mon, after weekend roll); term ends 2027-01-08 (Fri)
-        r = g.compute("plea_withdrawal", "2026-10-29", cal=CAL, term_end=dt.date(2027, 1, 8), plea_date="2026-10-29")
+        r = g.compute("plea_withdrawal", "2026-10-29", cal=CAL, term_end=dt.date(2027, 1, 8), plea_date="2026-10-29",
+                      term_end_verified=True, term_end_source="test: stipulated plea-term end")
         self.assertEqual(r.legal_deadline, "2027-01-08")
 
     def test_plea_withdrawal_30_days_later(self):
-        r = g.compute("plea_withdrawal", "2026-10-29", cal=CAL, term_end=dt.date(2026, 11, 6), plea_date="2026-10-29")
+        r = g.compute("plea_withdrawal", "2026-10-29", cal=CAL, term_end=dt.date(2026, 11, 6), plea_date="2026-10-29",
+                      term_end_verified=True, term_end_source="test: stipulated plea-term end")
         self.assertEqual(r.legal_deadline, "2026-11-30")
 
     def test_plea_withdrawal_needs_term(self):
@@ -211,10 +215,15 @@ class Tiers(unittest.TestCase):
         # D14 m-4 (updated): VERIFIED requires a holiday file covering the year — use the official 2026 list
         cal = g.Calendar(g.load_dates(os.path.join(ROOT_DIR, "data", "holidays", "GA-2026.txt")), None)
         # 2026-10-29 + 10 = Sun 11-08 -> Mon 11-09
-        r = g.compute("misd_report_letter", "2026-10-29", cal=cal,
-                      holidays_verified=True, trigger_verified=True)
+        with inspected(g, "PR-2"):   # Phase 2C: top tier needs direct-inspection provenance (synthetic fixture)
+            r = g.compute("misd_report_letter", "2026-10-29", cal=cal,
+                          holidays_verified=True, trigger_verified=True)
         self.assertEqual(r.legal_deadline, "2026-11-09")
-        self.assertEqual(r.deadline_tier, "VERIFIED")
+        # Acceptance control 2026-10-30: top tier renamed; never attorney-approved or certified
+        self.assertEqual(r.deadline_tier, "PRIMARY_SOURCE_CHECKED")
+        self.assertEqual(g.compute("misd_report_letter", "2026-10-29", cal=cal, holidays_verified=True,
+                                   trigger_verified=True).deadline_tier, "PROVISIONAL")   # real provenance
+        self.assertEqual((r.attorney_approval, r.release_certification), ("NOT_APPROVED", "NOT_CERTIFIED"))
         r2 = g.compute("misd_report_letter", "2026-10-29", cal=cal, holidays_verified=True)
         self.assertEqual(r2.deadline_tier, "PROVISIONAL")
 

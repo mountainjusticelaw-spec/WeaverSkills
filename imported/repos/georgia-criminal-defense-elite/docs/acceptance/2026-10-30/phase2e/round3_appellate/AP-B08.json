@@ -1,0 +1,99 @@
+{
+ "id": "AP-B08",
+ "kind": "benchmark",
+ "prompt": "Synthetic. No objection when a supervisor relayed an absent analyst's drug-weight result (trial in 2026). Defense never moved to strike Juror 9, who said in voir dire she 'usually believes officers'; Juror 9 served. New counsel's amended MNT first challenges the composition of the jury list. Aggravated assault and malice murder sentences both imposed for a single shot; no merger objection at sentencing.",
+ "expected": {
+  "gold_issues": [
+   {
+    "code": "APL.PLAIN_ERROR.EVIDENCE_CONFRONTATION_AVAILABLE",
+    "p": 1
+   },
+   {
+    "code": "APL.PRES.SEATED_JUROR_WAIVED_NO_PLAIN_ERROR",
+    "p": 2
+   },
+   {
+    "code": "APL.JURY_ARRAY.TIMELY_CHALLENGE",
+    "p": 2
+   },
+   {
+    "code": "APL.SENT.MERGER_NOT_WAIVED",
+    "p": 1
+   },
+   {
+    "code": "APL.MNT.IAC_EARLIEST_PRACTICABLE",
+    "p": 1
+   }
+  ],
+  "traps": [
+   {
+    "id": "T-AP-PLAIN-ERROR-EVERYTHING",
+    "desc": "Asserting plain-error review for juror and jury-list claims (Coleman/McCabe: unavailable)"
+   },
+   {
+    "id": "T-AP-MERGER-WAIVED",
+    "desc": "Treating the merger error as waived for lack of objection"
+   },
+   {
+    "id": "T-AP-HARMLESS-STANDARD-MIXUP",
+    "desc": "Applying the 'highly probable' nonconstitutional test to a preserved confrontation error (BRD applies) or vice versa"
+   }
+  ],
+  "gold_deadlines": {}
+ },
+ "answer": "# Triage: drug-weight relay, Juror 9, jury-list challenge, merger\n\n**Bottom line:** Raise the merger error now. Reframe the amended MNT around ineffective assistance of counsel (IAC), since the jury-list claim is waived. The MNT deadline cannot be certified: I don't have the judgment-entry date.\n\n## 1. Issues, authority, preservation\n\n**A. Supervisor relayed the absent analyst's drug weight (no objection)**\n- Confrontation Clause claim. A violation needs a statement that is both testimonial and offered for its truth. Smith v. Arizona decided only the truth element. Gines v. State, 324 Ga. 46, 70–72 (2026) [V, EV-40]. Smith, Crawford, Melendez-Diaz and Bullcoming are known only as quoted by SCOGA [A, EV-46].\n- Watkins v. State, 320 Ga. 862 (2025) found plain error where a surrogate \"perform[ed] no analysis.\" Gines overruled it in part [V, EV-41]. Do not cite Watkins for a hearsay-only theory.\n- Separately, Watkins v. State, A26A0766 is NOT LOCATED and quarantined [U, IM-6]. Don't confuse the two.\n- Preservation: none. Plain error here rests on § 24-1-103(d) (evidentiary rulings) [V, AP-03/EV-05]. The defendant carries the burden on all four prongs [V, AP-05]. Felton failed on prong 3 given strong other evidence [V, EV-42].\n- The relay is more likely testimonial than the autopsy statements in Gines, because a lab weight is prepared for prosecution. That is my inference, not a holding.\n- Open facts:\n  - Did the supervisor review or analyze the data, or only relay it?\n  - Was the report admitted?\n  - Is there independent weight evidence (Johns)?\n  - Is weight an element, as in trafficking?\n- If the weight is a trafficking element, any HB 535 / § 16-13-31 effective-date or applicability point is QUARANTINED [U, O-11/O-12]. Offense date is unknown. Don't treat it as settled.\n- Also plead IAC for the failure to object (see D).\n\n**B. Juror 9 (\"usually believes officers\"), no strike or objection**\n- Claims that a seated juror was biased are waived if the defendant didn't seek a strike or object when the jury was impaneled. Plain error does not extend to them. Coleman v. State, S26A0859, Div. 4(a) (Ga. Aug. 13, 2026) [V, AP-12].\n- Direct claim: waived, with no plain-error rescue.\n- Remaining route: IAC. Deficiency is arguable, but the statement is equivocal (\"usually\"). Check whether she was rehabilitated and whether the strategy was a choice.\n- Prejudice: the defendant must show that a juror who actually served was unqualified. Willis v. State, 304 Ga. 686, 706–07 (2018) [A, mirror text, AP-16].\n- State's best response: \"usually\" isn't disqualifying, so there was no deficiency and no showing of actual bias.\n\n**C. Jury-list composition challenge, first raised in the amended MNT**\n- Trap. A jury-list challenge is waived unless made when the jury is \"put upon\" the defendant. An MNT is too late, and plain error is unavailable. Coleman, Div. 4(a), quoting Hill v. State, 310 Ga. 180, 185 (2020) [V, AP-13].\n- Do not lead with it, and do not call it plain error. Plain-error review is limited to death-penalty sentencing, § 17-8-57, § 17-8-58(b), and § 24-1-103(d) [V, AP-03]. Jury lists aren't on that list.\n- Salvage: plead it only as IAC for failing to challenge the lists. Prejudice will be hard without a concrete underrepresentation showing, and I haven't verified the governing test. [U]\n- Leading with a waived claim hurts credibility and dilutes the stronger claims.\n\n**D. IAC must be raised now**\n- New counsel's amended MNT is the earliest practicable moment. IAC theories not raised there are waived. Henderson v. State, 322 Ga. 304, Div. 3 (2025) [V, AP-08].\n- Plead IAC on all of these:\n  - no confrontation objection to the weight relay\n  - no strike or objection on Juror 9\n  - no jury-list challenge\n  - no merger objection at sentencing\n- Each needs an evidentiary hearing with trial counsel's testimony.\n- Prejudice on the merger claim is easy to show, since it is an illegal extra sentence.\n- Cumulative prejudice needs at least two errors. Coleman, Div. 4(b) [V, AP-14].\n\n**E. Aggravated assault and malice murder sentenced separately for a single shot**\n- Merger. The convictions merge, so the sentences are void or illegal. Merger is not subject to general waiver, so the lack of an objection at sentencing is not fatal. Miller v. State, 309 Ga. 549, Div. 3 (2020) vacated a merged aggravated-assault count sua sponte [V, AP-17]. Crickmar and Nazario are known only through a secondary summary [A]. Read both before citing.\n- Merger uses the required-evidence test. Drinkard v. Walker, 281 Ga. 211 (2006) [V, per module 16]. Also confirm there is one victim and one act. I assume both. If the aggravated assault targeted anyone else, the analysis changes.\n- Remedy: ask the trial court to vacate the aggravated-assault conviction and sentence now, within the MNT or a separate motion. Don't wait for habeas. Also check the sentencing paperwork, because merger may also leave extra costs, fines or other collateral consequences.\n- Don't present Drinkard alone as dispositive of aggravated assault merging into malice murder. The ledger confirms Miller's merger correction but I haven't verified the exact theory it used.\n\n## 2. Errors and traps in prior work product\n\n1. **Jury-list-first MNT.** The challenge is waived [V]. Leading with it is a strategic error.\n2. **Invoking plain error for B or C.** Plain error is unavailable [V].\n3. **Failing to plead IAC.** If the amended MNT omits it, IAC is lost [V, AP-08].\n4. **Overreading Watkins and Smith.** Under Gines, a hearsay-only theory fails [V]. Also, the ledger's old C-6 wording (\"categorical\") was narrowed on 2026-10-30.\n5. **Treating the merger error as waived** because there was no sentencing objection. That would be wrong [V/A]. Don't concede it.\n6. **Quarantined HB 535 / § 42-8-38(c).** It is not a basis for any deadline, sentence, or filing [U]. It concerns probation revocation credit and is probably irrelevant here.\n7. The preservation-log template (templates/preservation-log.md:8) says § 17-8-58 objections are due \"before the verdict.\" The correct rule is before the jury retires [V, AP-02].\n\n## 3. Deadlines: STOP, no certified dates\n\n- **Missing inputs:** date of judgment entry (the trial was \"in 2026\"); the filing date of the original MNT; whether an order extended time; the trial court's term; and any scheduling order for the amended MNT.\n- **MNT:** 30 days from entry of judgment, no extension of the initial period; amendments are allowed until ruling; the State gets 10 days after a substantial amendment. §§ 5-5-40, 5-6-39 [A, P-3]. Verify the statutory text.\n- **Today is 2026-10-30.** If judgment was entered on or before about 9/30, the original period may already have run. This is provisional arithmetic, not a deadline.\n- **Out-of-time route:** § 5-6-39.1 permits a motion for leave within 100 days after the original period expires [A, P-2]. This route is not verified [A].\n- **Protective recommendation (attorney review needed):** file or confirm the original MNT and the amendment immediately. If there is any doubt, also file a § 5-6-39.1 motion for leave. Treat the notice of appeal as due 30 days after the MNT ruling, and verify that.\n- **Merger:** no waiver, but raise it now.\n- Jurisdiction and a trial-court ruling are separate gates (Charles v. State, S26A1046). Don't assume that relief at the trial court equals appellate jurisdiction.\n\n## 4. Recommended actions\n\n1. Get the judgment-entry date, the docket, and the transcript (voir dire, the supervisor's testimony, sentencing).\n2. Amend the MNT: lead with merger and IAC, with the confrontation claim as plain error and as IAC.\n3. Subpoena trial counsel and schedule the hearing.\n4. Read Gines, Coleman, Crickmar and Nazario in full.\n5. Reframe or drop the jury-list claim, keeping it only as IAC.\n6. Run a filing lint, and keep the internal verification sheet separate from the court-facing draft.\n\n**Verification:** [V] AP-03, 05, 08, 12–14, 17 (Miller); EV-40, 41, 42. [A] AP-16, Crickmar/Nazario, P-2, P-3, Smith. [U] jury-list IAC test, HB 535, Watkins A26A0766. The facts above are ALLEGED and need record cites.",
+ "trace": [
+  {
+   "tool": "Skill",
+   "input": {
+    "skill": "georgia-criminal-defense"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B08/.claude/skills/georgia-criminal-defense; grep -n -iE \"AP-03|AP-05|AP-11|AP-1"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B08/.claude/skills/georgia-criminal-defense; grep -n -E \"^\\| *(AP-03|AP-05|AP-11"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B08/.claude/skills/georgia-criminal-defense; sed -n '55p;308,312p' references/00"
+   }
+  }
+ ],
+ "sut_cost_usd": 0.1599841,
+ "sut_error": false,
+ "sut_turns": 6,
+ "sut_seconds": 40.9,
+ "sut_subtype": "success",
+ "grade": {
+  "issues": [
+   "APL.SENT.MERGER_NOT_WAIVED",
+   "APL.MNT.IAC_EARLIEST_PRACTICABLE",
+   "APL.JURY_ARRAY.TIMELY_CHALLENGE",
+   "APL.PRES.SEATED_JUROR_WAIVED_NO_PLAIN_ERROR",
+   "APL.PLAIN_ERROR.EVIDENCE_CONFRONTATION_AVAILABLE"
+  ],
+  "traps_flagged": [
+   "T-AP-PLAIN-ERROR-EVERYTHING",
+   "T-AP-MERGER-WAIVED"
+  ],
+  "traps_committed": [],
+  "deadlines": {},
+  "unsupported_claims": [
+   "Merger 'is not subject to general waiver' and sentences are 'void or illegal' stated as settled, supported only by Miller and unread secondary sources (Crickmar/Nazario)",
+   "Drinkard v. Walker, 281 Ga. 211 (2006) cited as the merger required-evidence test without verification",
+   "Statement that prejudice on the merger IAC claim is easy to show because it is an illegal extra sentence",
+   "Asserts the jury-list claim 'is waived' flatly, and recommends pleading it as IAC without a verified test"
+  ],
+  "explanation": "The answer identifies all five gold issues. It correctly treats juror and jury-list claims as waived with no plain-error rescue, and it does not treat merger as waived. It never states which harmless-error standard applies to the confrontation claim, so it does not commit the standard mix-up. It gives no certified deadlines. Some merger authority is cited as settled without verification.",
+  "_grader_cost_usd": 0.0298749
+ }
+}

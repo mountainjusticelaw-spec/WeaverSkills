@@ -135,7 +135,7 @@ Two layers: (1) **the engine** — `references/01-issue-spotting-engine.md` (13 
 | PROB.NO_DEADLINE.PROGRAM | Non-completion alleged; sentence sets no deadline; time remains (Nolden; Marks) | M1 | 12 | P1 |
 | PROB.FIFTH_AMENDMENT.PENDING_CHARGE | Client testimony with pending criminal case (existing) | M8 | 12 | P1 |
 | PROB.CONTINUANCE.PENDING_SUPPRESSION | Continuance pending criminal-case suppression ruling (existing) | M8 | 12 | P2 |
-| PROB.CREDIT.HB535 | Revocation sentence imposed on/after 7/1/2026; credit since violation date (§ 42-8-38(c)) | M5 | 12, calc | P1 |
+| PROB.CREDIT.HB535 | Revocation credit since violation date (§ 42-8-38(c)); effective date and applicability QUARANTINED (Q-HB535-EFFECTIVE-DATE, Q-HB535-APPLICABILITY) — formerly keyed to sentences imposed on/after 7/1/2026 | M5 | 12, calc | P1 |
 | PROB.FO.ADJUDICATION_EXPOSURE | FO revocation with adjudication and resentencing on the original offense | M7 | 12, 11 | P0 |
 | PROB.APPEAL.DISCRETIONARY_30 | Revocation / FO adjudication order entered — application due 30 days | M6 | 12, 14, calc | P0 |
 | PROB.APPEAL.ENUMERATE_ALL | Application drafting — unenumerated errors not reviewed (Zekser via Miller) | M8 | 12, 14 | P2 |
