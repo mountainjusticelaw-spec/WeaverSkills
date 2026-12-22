@@ -18,7 +18,7 @@ description: >
   records battleground, affirmative defenses, discovery banks, and
   counterclaims for Georgia debt-defense litigation.
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Georgia Consumer-Debt Defense
@@ -77,16 +77,22 @@ Business Practices Act is the state-law overlay.
   § 10-1-390 et seq. — the state-law vehicle for collection
   misconduct, since Georgia has no mini-FDCPA. See the dedicated
   section below.
-- **Installment Loan Act** (the Georgia Industrial Loan Act),
+- **Installment Loan Act** (formerly the Georgia Industrial Loan Act),
   O.C.G.A. Title 7, Ch. 3 (§ 7-3-1 et seq.) — the **only**
   licensing regime relevant here, and it reaches only **small-
   loan lenders** making consumer loans at or below a statutory
   threshold (currently **$3,000** — verify the exact figure
   against current law, as the cap is amended from time to time),
-  **not** third-party collectors or debt buyers. A loan made by
-  an unlicensed lender subject to the Act is **void**, with
-  forfeiture of principal, interest, and charges under O.C.G.A.
-  § 7-3-29. This matters only where the original obligation is a
+  **not** third-party collectors or debt buyers. Under O.C.G.A.
+  **§ 7-3-50(c)** (until 2020, § 7-3-29) a contract made under the Act
+  is **null and void** when the lender is guilty under (a), willfully
+  making installment loans without a license or an exemption, or under
+  (b), a false application oath or lending while suspended. A lender
+  that fails to comply owes the borrower one penalty of twice the
+  interest and loan fees on the most recent loan, at least $100
+  (§ 7-3-50(d), subject to the defenses in (e), (f) and (h)). Plead the
+  licensing facts; being unlicensed is not by itself the statutory test.
+  This matters only where the original obligation is a
   small-dollar installment loan from a lender that should have
   been licensed — it is not a general debt-buyer defense.
 

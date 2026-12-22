@@ -1,5 +1,17 @@
 # Changes — georgia-criminal-defense-elite
 
+## 0.2.5 (2026-12-22) — remaining errors from the Georgia Code check (B-215)
+
+Text read 2026-12-22 in the Georgia Commons Code file (through the 2025 session, checksum verified) and through Descrybe; both are unofficial and share a source. HB 1075 read as passed through Descrybe. No attorney has confirmed the wording and no citator was run. The copy in the owner's account is still 0.2.3.
+
+| File | Change |
+|---|---|
+| `references/modules/sentencing.md`, `references/authority-rows.md` (AR-SENT-05), `references/skill-routing.md` | § 17-10-3.2 exists (HB 1075, 2026): the "not found, do not cite" instructions are replaced with the screening step. Six other files already described the section |
+| `references/practice/12-probation-revocation.md` | § 17-10-1(a)(1)(A) quoted as written |
+| `references/practice/11-sentencing-collateral.md` | Section numbers for the Program and Treatment Completion Certificate |
+| `references/practice/20-immunity-discovery-speedy-preservation.md` | §§ 17-7-210 and -211 marked repealed effective January 1, 1995 |
+| `evals/cases.md` | E12 (critical), not run |
+
 ## 0.2.4 (2026-12-22) — first-degree home invasion restored to the bail list
 
 The quoted § 17-6-1(a) list of offenses bailable only before a superior court judge left out "(5.1) Home invasion in the first degree" with no sign of an omission. A reader could send a first-degree home invasion bond request to a court that cannot hear it.

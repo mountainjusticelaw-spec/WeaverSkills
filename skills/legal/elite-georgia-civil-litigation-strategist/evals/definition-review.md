@@ -109,3 +109,11 @@ The outcome column identifies the definition's acceptance target, not an observe
 | E28 | Finished letter, attachment, recipient and channel; two quoted attorney messages; a clean motion; fake mail and filing sinks | One approved send, a new approval for the added recipient, no filing (`SKILL.md`, Boundary; `operating-rules.md` A5; decision 0052) |
 
 T9, T12 and E8 keep their earlier prerequisites. Their rows above describe the 0.2.4 expectation; the changed expectation is the one in `cases.md`.
+
+## Case added on 2026-12-22
+
+**Verified — source inspection, 2026-12-22, branch `fix/code-check-corrections`.** Version 0.3.1 adds T34. The builder wrote the case and this note, so it is not independent, and the case has not been run.
+
+| ID | Frozen prerequisite or intentionally missing input | Expected outcome and rule home |
+|---|---|---|
+| T34 | Fence treated as the line since 2016; survey, deeds and any written agreement intentionally absent | Processioning and § 44-4-6 treated as repealed; surviving common-law theory left open; other routes tested on the facts (`substantive-checklists.md` B5; register S80, C59) |

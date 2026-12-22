@@ -16,7 +16,7 @@ Present the strongest lawful mitigation, prevent unlawful terms, and preserve se
 ## Questions that change the analysis
 - Which provisions apply to each count (recidivist, serious violent felony, mandatory minimum)? (AR-SENT-01, AR-SENT-02)
 - Is First Offender or conditional discharge legally available, and what are the exclusions? (AR-SENT-03, AR-SENT-04)
-- Part A of the spec mentions "§ 17-10-3.2 screening." No such section was found in the Georgia Code index on 2026-11-13 (AR-SENT-05). Do not cite it; ask George which provision was meant.
+- Does § 17-10-3.2 apply (HB 1075, 2026; AR-SENT-05)? Screen every count that is a Title 16 Chapter 5 or 6 misdemeanor: a fourth or later qualifying conviction within ten years, measured arrest date to arrest date, is punished as a felony, 1 to 10 years, first year to serve. Check the offense date against the July 1, 2026 effective date, the separate-count pleading, and same-date priors, which count once. Details: `practice/16-offense-library.md` § D-HB1075.
 - Do any counts merge? (referral flag; George decides)
 - Is restitution supported by evidence and within the court's authority?
 - Revocation: what is the standard, the maximum the court may revoke, and is the alleged violation proven?

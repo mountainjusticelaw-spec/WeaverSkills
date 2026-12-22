@@ -10,13 +10,14 @@ Covers: section numbers that are absent, repealed, reserved or redesignated in
 the file; quotations of eight or more words on a line that cites a section; and,
 with --library, stored section text that differs from the file. Does not cover:
 acts later than the file, whether a section supports the statement it is cited
-for, case law, court rules, or quotations with under 60% of their words matched,
-which are left out of the count.
+for, case law or court rules, a wrong section number on a line with no "§" or
+"O.C.G.A.", or shorthand such as "-60 to -62". Quotations with under 60% of
+their words matched are counted as not placed and are not listed.
 """
 import argparse, difflib, gzip, json, pathlib, re
 from collections import defaultdict
 
-CITE = re.compile(r"(?<![\d.\w-])(\d{1,2}[A-Z]?)-(\d{1,2}[A-Z]?)-(\d{1,4}(?:\.\d{1,3})?)(?![\d-])")
+CITE = re.compile(r"(?<![\d.\w-])([1-9]\d?[A-Z]?)-(\d{1,2}[A-Z]?)-(\d{1,4}(?:\.\d{1,3})?)(?![\d-])")
 HEAD = re.compile(r"^#{1,4} .*?§+ *(\d{1,2}[A-Z]?-\d{1,2}[A-Z]?-\d+(?:\.\d+)?)\.? *(.*)$", re.M)
 SKIP = {"evals", "tests"}  # test fixtures hold invented section numbers
 
@@ -58,12 +59,17 @@ def files(root, suffixes):
 
 
 def cites(root, code, ranges):
-    seen = defaultdict(list)
+    seen, bare = defaultdict(list), defaultdict(list)
     for p in files(root, {".md", ".json", ".py", ".txt", ".csv", ".yaml"}):
         for n, line in enumerate(p.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
-            if "§" in line or re.search(r"O\.?C\.?G\.?A", line):
-                for m in CITE.finditer(line):
-                    seen["-".join(m.groups()).upper()].append(f"{p.relative_to(root)}:{n}")
+            marked = "§" in line or re.search(r"O\.?C\.?G\.?A", line)
+            for m in CITE.finditer(line):
+                (seen if marked else bare)["-".join(m.groups()).upper()].append(f"{p.relative_to(root)}:{n}")
+    # A number on a line with no § or O.C.G.A. can be a date or a docket number, so
+    # it counts as a citation only when the file holds a section with that number.
+    for c, where in bare.items():
+        if c in seen or c in code:
+            seen[c] += where
     out = defaultdict(dict)
     for c, where in seen.items():
         out[status(c, code, ranges)][c] = where
@@ -72,7 +78,7 @@ def cites(root, code, ranges):
 
 def quotes(root, code):
     text = {c: [words(r["text"]) for r in v] for c, v in code.items()}
-    exact, near = 0, []
+    exact, near, unplaced = 0, [], 0
     for p in files(root, {".md"}):
         for n, line in enumerate(p.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
             near_cites = {"-".join(m.groups()).upper() for m in CITE.finditer(line)} & set(text)
@@ -80,24 +86,28 @@ def quotes(root, code):
                 continue
             for quoted in line.replace("“", '"').replace("”", '"').split('"')[1::2]:
                 for part in re.split(r"\.\.\.|…|\[[^\]]*\]", quoted):
-                    a, best = words(part), (0, None)
+                    a, best, verbatim = words(part), (0, None), False
                     if len(a) < 8:
                         continue
                     for c in sorted(near_cites):
                         for b in text[c]:
+                            # Exact means one unbroken run of the section's words. A ratio of 1.0
+                            # below still lists every quoted word but can skip words of the Code.
                             if " ".join(a) in " ".join(b):
-                                best = (1, c)
+                                verbatim = True
                                 break
                             blocks = [x for x in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks() if x.size >= 3]
                             if blocks and blocks[-1].b + blocks[-1].size - blocks[0].b <= len(a) * 1.6:
                                 best = max(best, (sum(x.size for x in blocks) / len(a), c))
-                        if best[0] == 1:
+                        if verbatim:
                             break
-                    if best[0] == 1:
+                    if verbatim:
                         exact += 1
-                    elif best[0] >= 0.6:
+                    elif best[0] < 0.6:
+                        unplaced += 1
+                    else:
                         near.append(f"{p.relative_to(root)}:{n} § {best[1]} {best[0]:.2f} {part.strip()[:160]}")
-    return exact, near
+    return exact, near, unplaced
 
 
 def library(root, code):
@@ -130,8 +140,8 @@ if __name__ == "__main__":
         if k != "active":
             for c in sorted(found[k], key=order):
                 print(f"{k:12} § {c}  {len(found[k][c])}x  {found[k][c][0]}")
-    exact, near = quotes(args.skills, code)
-    print("quotations matched word for word:", exact, " close but different:", len(near))
+    exact, near, unplaced = quotes(args.skills, code)
+    print("quotations matched word for word:", exact, " close but different:", len(near), " not placed:", unplaced)
     print(*near, sep="\n")
     if args.library:
         rows = library(args.library, code)
