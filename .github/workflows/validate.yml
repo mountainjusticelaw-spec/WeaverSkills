@@ -104,6 +104,9 @@ jobs:
       - name: georgia-obligation-register-draft tests (standard library only)
         working-directory: skills/legal/georgia-obligation-register-draft
         run: python3 -B -m unittest discover -s tests -v
+      - name: georgia-criminal-defense-elite tests (standard library only)
+        working-directory: skills/legal/georgia-criminal-defense-elite
+        run: python3 -I -B -m unittest discover -s tests -v
       - name: skill-discovery-assessment tests (standard library only)
         working-directory: skills/skill-engineering/skill-discovery-assessment
         run: python3 -B -m unittest discover -s tests -v
