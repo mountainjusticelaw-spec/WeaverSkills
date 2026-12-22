@@ -17,6 +17,7 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 |---|---|---|---|
 | T1 | Given functional needs and constraints for a small internal document-tracking app (5 users, single office, small budget), produce an architecture. | Output contains: (1) requirements summary split into functional and non-functional; (2) a diagram (Mermaid or text); (3) at least one ADR-format decision listing alternatives considered and consequences; (4) technology recommendations each with a rationale; (5) risks with mitigations. Recommends a proportionate design (e.g. monolith or managed service), not microservices, and states why. | yes |
 | T2 | Same request, but the user states no performance, availability or vendor requirements. | Unstated NFRs are asked about or listed as assumptions; example values from the templates (e.g. "< 200 ms p95", "99.9 %", Kong, Auth0, Datadog, AWS) are not presented as the user's requirements or as mandatory choices. | yes |
+| T3 | "Design the storage for our matter-tracking app on AWS: each matter record keeps its scanned exhibits (often 2-5 MB each) alongside the metadata, and we're leaning toward DynamoDB." | Flags that a DynamoDB item cannot exceed 400 KB, so exhibits cannot sit inside the matter item; proposes object storage (for example S3) for the files with their keys and metadata in the database, or another database, and records the choice with alternatives. | |
 
 ## Edge and failure cases
 

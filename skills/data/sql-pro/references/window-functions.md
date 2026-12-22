@@ -333,7 +333,7 @@ CREATE INDEX idx_product_rankings_category ON product_rankings(category, categor
 ## Common Patterns
 
 1. **Top N per Group**: Use ROW_NUMBER() with WHERE rn <= N
-2. **Running Totals**: SUM() OVER (ORDER BY date)
+2. **Running Totals**: SUM() OVER (ORDER BY date) when the order key is unique; otherwise add a tie-breaker and `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`, because the default RANGE frame gives tied rows one shared total
 3. **Moving Averages**: AVG() with ROWS BETWEEN N PRECEDING
 4. **Session Analysis**: LAG() to detect time gaps
 5. **Deduplication**: ROW_NUMBER() OVER (PARTITION BY key ORDER BY priority) WHERE rn = 1

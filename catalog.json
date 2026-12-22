@@ -665,7 +665,7 @@
       "name": "architecture-designer",
       "category": "architecture",
       "path": "skills/architecture/architecture-designer",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -698,13 +698,13 @@
         "Overlaps documentation-and-adrs on ADR writing; routing between them is a judgment (eval case A4)",
         "Upstream moved the package to plugin/skills/architecture-designer at c9bb262; re-pin from that path"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-22"
     },
     {
       "name": "sql-pro",
       "category": "data",
       "path": "skills/data/sql-pro",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -741,13 +741,13 @@
         "Upstream moved the package to plugin/skills/sql-pro; a re-pin must use the new path",
         "Upstream license copyright line names no holder"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-22"
     },
     {
       "name": "greenfield-migration",
       "category": "data",
       "path": "skills/data/greenfield-migration",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -778,10 +778,9 @@
       ],
       "limitations": [
         "Produces plans; production cutover and production data handling need owner approval",
-        "README.md is repository documentation; its global install command is not used",
-        "Runbook template's post-cutover table ends at T+14d while SKILL.md keeps the old system read-only 30-90 days; reconcile in each plan"
+        "README.md is repository documentation; its global install command is not used"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-22"
     },
     {
       "name": "two-axis-code-review",
