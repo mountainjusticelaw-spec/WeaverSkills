@@ -26,7 +26,7 @@ The owner's Claude account holds an earlier edition of this skill: 35 files, no 
 
 - The package replaces the whole skill in the account.
 - Three older general skills stay in the account: `ga-criminal-defense-apex`, `elite-georgia-criminal-trial-strategist` and `elite-criminal-defense-attorney-strategist`. This skill says it controls when one of them also loads. Removing them is a separate owner decision.
-- After the owner confirms the upload: `status: installed`, `installed_in` and `supervised_install` go into `catalog.json`.
+- The owner said "Saved" on 2026-12-21 at 21:12 Eastern. The catalog entry records the installation.
 
 ## Evidence (P-06 steps 1 to 6)
 
@@ -37,4 +37,6 @@ The owner's Claude account holds an earlier edition of this skill: 35 files, no 
 5. **Gaps and risk.** Legal accuracy is unevaluated, and no authority row has all five checks. Four firm skills it names are only partly in the account: `ga-research-standards` is there; `ga-criminal-deadline-sentinel`, `ga-statute-authority-ledger` and `ga-proposed-order-candor-gate` are not, so the list of known court AI orders is not available there and the notice tells the reader to look the order up.
 6. **Effect and reversal.** Sessions on the owner's account can load 0.2.3. To reverse, remove it, or restore the older copy from the account's version history if the account keeps one (not checked).
 
-**Comparison with the account copy (Verified, 2026-12-21).** Every file in the account copy has a counterpart in 0.2.3. Each line that differs was read: all are earlier wordings of text that 0.2.3 revises, so replacing the copy drops no rule found only there.
+**Account copy after the update (Verified, 2026-12-21).** The session's synced account skills hold 131 files, and every one is identical to the exported package. Only the export marker file is absent. The skill also loads in a session with its 0.2.3 text.
+
+**Comparison with the earlier account copy (Verified, 2026-12-21).** Every file in the account copy has a counterpart in 0.2.3. Each line that differs was read: all are earlier wordings of text that 0.2.3 revises, so replacing the copy drops no rule found only there.
