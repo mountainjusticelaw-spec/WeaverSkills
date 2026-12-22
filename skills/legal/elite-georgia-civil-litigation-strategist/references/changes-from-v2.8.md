@@ -1,5 +1,18 @@
 # What this package changed
 
+## 0.3.3 (2026-12-22): service by email, what a connector is, two count and date gaps
+
+An independent technical audit of 0.3.1 (prompt v2.7, pin `48ca2ff`) found two Medium and two Low gaps that 0.3.2 had not closed; its fifth finding (one status per authority) was already fixed in 0.3.2. Record: `knowledge/records/2026-12-22-civil-strategist-v27-audit.md`. No test case has been run.
+
+| Area | Before | Now |
+|---|---|---|
+| Send versus serve (`SKILL.md` Boundary; A5) | The skill may send an approved item but never serve; nothing said whether emailing a paper with a certificate of service is a send or service | A paper that carries a certificate of service, or that the attorney or the request calls service, is service however it goes: hand it back |
+| Research connector (`SKILL.md` item 11; A3) | VERIFIED needed text "opened at an official or primary source", not "through a research connector", with neither term defined | Official source: the issuing body's own page or file, read whole at its own address. Everything else, including a search or fetch tool's summary, is a connector. When unclear, treat it as connector text |
+| COMPLETION count (A3.14) and crosswalk (A3 rule 12) | CONFIRMED–CHECK from non-connector text had no counting line and no mapping | It counts and reports as LEAD |
+| Lookup dates (`register-guide.md`; operating-rules header) | Named 2026-11-25 and 2026-12-21 only | Add 2026-12-22, the date of S80, C59, S68 and S81 |
+
+Cases E31 and E32 added. No law or rule changed from 0.3.2.
+
 ## 0.3.2 (2026-12-22): missing triggers, one status per proposition, health-care records
 
 Two outside source audits of 0.3.1 found no confirmed defect and recommended two clarifications. Reading the files they had not opened found one wrong rule and two incomplete statements. No test case has been run.
