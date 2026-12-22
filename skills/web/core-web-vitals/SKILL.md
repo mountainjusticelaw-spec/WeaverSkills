@@ -80,7 +80,13 @@ useEffect(() => {
 }, []);
 
 // ✅ Server-side or static rendering
-// Use SSR, SSG, or streaming to send HTML with content
+// Use SSR, SSG, or streaming to send HTML with content.
+// Next.js App Router: fetch in an async Server Component (app/page.tsx)
+export default async function Page() {
+  const heroText = await fetchHeroText();
+  return <h1>{heroText}</h1>;
+}
+// Next.js Pages Router: getServerSideProps (not available in the App Router)
 export async function getServerSideProps() {
   const heroText = await fetchHeroText();
   return { props: { heroText } };
@@ -95,8 +101,12 @@ For sites with predictable same-origin journeys, prerendering a likely next page
 <script type="speculationrules">
 {
   "prerender": [{
-    "where": { "href_matches": "/*" },
-    "eagerness": "moderate"
+    "where": { "and": [
+      { "href_matches": "/*" },
+      { "not": { "href_matches": "/logout*" } },
+      { "not": { "href_matches": "/checkout/*" } }
+    ] },
+    "eagerness": "conservative"
   }]
 }
 </script>
@@ -128,7 +138,7 @@ Caveats:
 - [ ] No render-blocking JavaScript in <head>
 - [ ] Fonts don't block text rendering (font-display: swap)
 - [ ] LCP element in initial HTML (not JS-rendered)
-- [ ] Speculation Rules added for likely-next navigations (moderate eagerness)
+- [ ] Speculation Rules added for likely-next navigations, starting at conservative eagerness and widened only after measurement
 ```
 
 ### LCP element identification

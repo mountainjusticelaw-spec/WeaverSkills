@@ -18,7 +18,7 @@ Signed written sentence (all pages) and modifications; petition/warrant/affidavi
 4. Proof problems: hearsay (object — § 24-8-802), elements of any new offense, willfulness, deadlines in sentence, drug-test reliability, ability to pay (Bearden; § 42-8-34(e)(3)).
 5. Alternatives and mitigation; bond at first appearance.
 6. Early termination / BID / modification eligibility.
-7. Post-order: credit (HB 535), 30-day discretionary application.
+7. Post-order: credit request (HB 535 — effective date and applicability QUARANTINED (Q-HB535-EFFECTIVE-DATE, Q-HB535-APPLICABILITY); not a verified entitlement), 30-day discretionary application.
 
 ## Output
 Exposure memo (max per allegation, total), hearing plan, objections list, proposed findings, client advice points (including Fifth Amendment risk if a new charge is pending).

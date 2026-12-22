@@ -1,14 +1,15 @@
 {
  "generated": "2026-10-30T01:11:18-04:00",
- "banner": "RELEASE CANDIDATE \u2014 NOT CERTIFIED. Attorney approval and citator (Shepard's/KeyCite) review have NOT occurred. Every legal proposition requires attorney verification before use.",
+ "reconciled": "2026-10-30 acceptance Phase 2A (remediation/acceptance-2026-10-30): sha256 updated for changed source files and entries added for new files only. No package was built, distributed, or installed; the release-candidate skill.zip built at \"generated\" is superseded and does not contain these files. | 2026-10-30 Phase 2B: sha256 updated for changed source files and entries added for new files only; no package built, distributed, or installed. | 2026-10-30 Phase 2C: sha256 updated for changed source files and entries added for new files only; no package built, distributed, or installed. | 2026-10-30 Phase 2D: sha256 updated for changed source files and entries added for new files only; no package built, distributed, or installed. | 2026-10-30 Phase 2E: sha256 updated for changed source files and entries added for new files only; no package built, distributed, or installed. | 2026-12-19 merge of remediation into main: main retired SKILL.md (PR #20), so the remediation router text is kept as ARCHIVED_ROUTER.md (non-discoverable, do-not-install header) and its entry renamed; sha256 updated for changed files only; no package built, distributed, or installed.",
+ "banner": "RELEASE CANDIDATE — NOT CERTIFIED. Attorney approval and citator (Shepard's/KeyCite) review have NOT occurred. Every legal proposition requires attorney verification before use.",
  "files": [
   {
    "path": "README.md",
-   "sha256": "a4ccbbd60c1b61c3acf58400c02f98cb2fe3af0406ead4fef2e69d1d4e78fdda"
+   "sha256": "333b1965b35c94af04c67c1b2a7c11eda3b4b92215228e8ac3681d32e8caf338"
   },
   {
-   "path": "SKILL.md",
-   "sha256": "d4a52516873d965afe1ead5befb244ddacde8737dc5939b103df9560f8fb31c4"
+   "path": "ARCHIVED_ROUTER.md",
+   "sha256": "f17d05d53bee4b25c11ab77da15cc1272d38fcf5528b48d0f8b8107bcc4892d3"
   },
   {
    "path": "agents/adversarial-review.md",
@@ -24,11 +25,11 @@
   },
   {
    "path": "agents/probation-revocation.md",
-   "sha256": "587ba48491f19f81a33ad90427a383ecc65a0327393450573f3056650ac112b2"
+   "sha256": "49c4ef4abe1f4abd59c485af6e50ff3a6684e16f5f49c59d376a12f3ac6cc918"
   },
   {
    "path": "agents/procedure-deadlines.md",
-   "sha256": "77d7ca67a906cdd4c00d63df63e069506ba7f01950caa35d9caf8dbf19466a50"
+   "sha256": "3ce997f2cf177dc0c6ac5e06f133fc465022f46fcf179c8f58f44a7e74e5b86b"
   },
   {
    "path": "agents/research-motions.md",
@@ -40,15 +41,11 @@
   },
   {
    "path": "data/authorities.jsonl",
-   "sha256": "dcab7d7e7865bee3d2df94cd8ff54ccac602de4c6c81a3c184255ea833f25a42"
+   "sha256": "7b3838bbfa5b03954c2ab5fac0238699c02cf861eb1ee73d1d2efba856b622a1"
   },
   {
    "path": "data/court_terms.json",
    "sha256": "f46f19a7286a50786937b66084a172ab8d66bfb4d8e0135b63081c8788308c7b"
-  },
-  {
-   "path": "data/quarantine.json",
-   "sha256": "a4a684db0a61a732ce811d7b9d67390e0ddf6e8b933fbcafd18d88c05193f8b8"
   },
   {
    "path": "data/holidays/GA-2024.txt",
@@ -63,12 +60,20 @@
    "sha256": "104c129a2b8a0e87a2b132d059119c1a35bbd0930f4ebe8e8064c18e45e333c0"
   },
   {
+   "path": "data/provenance.json",
+   "sha256": "ba9ab160c5d18cd369c85fe9e93dd9fa2aaf23132e980990398e590e00a864a5"
+  },
+  {
+   "path": "data/quarantine.json",
+   "sha256": "565fe6d3bc5bd7e54b91e90997e1f8ff62fa5e645d89b17a3f3dd34af63543cc"
+  },
+  {
    "path": "data/reconciliation/positions.json",
    "sha256": "067c1c5cfcc44957bd1fa63e07a2457478311b87b823b7689d317bf2ab99ed35"
   },
   {
    "path": "evals/benchmarks.jsonl",
-   "sha256": "e4808ded55c166e1232ce3ebf993470680721bd0aad534d0cec35393ff6fffdb"
+   "sha256": "6a3378defbbd44c9186bb35df45fb26cec5d0dd7ffaa917975d30658fcf360fc"
   },
   {
    "path": "evals/sample_run.json",
@@ -76,11 +81,11 @@
   },
   {
    "path": "references/00-authority-ledger.md",
-   "sha256": "07d84465bf406897e28513785cc73a2bfac3e4fd58c6bd710f3bbc1b9560e436"
+   "sha256": "32f215ddc9c0c5562d6d3e71e11fc71888101ea1d58c509cd91e2553216fca6b"
   },
   {
    "path": "references/01-issue-spotting-engine.md",
-   "sha256": "c4348b4b40e358c2562826e67ebba9824961ef8fffd53ea5b751c08f37f6a5e4"
+   "sha256": "ab26b2b080c6d39dc6f820573cd60e5db33e253cf486308f63d68c857c54a49e"
   },
   {
    "path": "references/02-research-protocol.md",
@@ -88,7 +93,7 @@
   },
   {
    "path": "references/03-procedure-deadlines.md",
-   "sha256": "6bd23dca0a7fc94e298bcc3ac22da71e99ed409c59bb36a658b2beebf8bc541a"
+   "sha256": "5fc4323525e8eaa6e7088c624c37fa5d06100a0dfa7a2ae32e8cd3ce0e3dccc9"
   },
   {
    "path": "references/04-charging-instrument.md",
@@ -100,11 +105,11 @@
   },
   {
    "path": "references/06-discovery-brady.md",
-   "sha256": "cdda5e7d12ad7c29fdc399b8b6a77a3e6af87be278aa3d18736c5949eb7e4ec8"
+   "sha256": "b085db70a99e190eabc2bc2cb856b2e36ccf31e2e1e01eb9420f01dad614a921"
   },
   {
    "path": "references/07-suppression.md",
-   "sha256": "b2a873f9cf26402d079acf4cb2de75c68b0b43bbd5a8755e331d0ebad08a9631"
+   "sha256": "5c398450ecaa5f858c89db3428a840d58bfaa6cbf5c8fe8b328db7c1fbf0ec00"
   },
   {
    "path": "references/08-evidence-trial.md",
@@ -120,19 +125,19 @@
   },
   {
    "path": "references/11-sentencing-collateral.md",
-   "sha256": "6462da0d13372d7e167127748f3386ae94d98924926746b1032bee7eee0e5062"
+   "sha256": "3fc07965ce4a813eb214d142594a35ac5e2d8703d95054b0a8bac2c5d3ab4e79"
   },
   {
    "path": "references/12-probation-revocation.md",
-   "sha256": "b25b94f12767c0439b289317c6257771dffc5d3813afd4aa69b3b14bf2bbc7d0"
+   "sha256": "630ab5d70bc2ea3d2361508176d67b7a07776b04fd0236a17db117c434a21544"
   },
   {
    "path": "references/13-juvenile.md",
-   "sha256": "73bef8131f619c687d57d3bf8c05b81dc02cf925ead6806dc908bd86c90e921a"
+   "sha256": "ee8b249eba7d4ef1d3b1c67d0dbe26a43a56161592df553ac1fe47334e587f3a"
   },
   {
    "path": "references/14-post-conviction.md",
-   "sha256": "c48cec6b9af8fc8442e82b2991f1423a6be6979b9b7c54dcca2023846a40f622"
+   "sha256": "50950a5806a726d748c2518b1ce0510ad06b541d27ea228139390e6d4e8c8ddf"
   },
   {
    "path": "references/15-agent-coordination.md",
@@ -140,27 +145,27 @@
   },
   {
    "path": "references/16-offense-library.md",
-   "sha256": "3d3f675a458411c2291955756efd82b5598f496356e383ec5081a1703cb23914"
+   "sha256": "7c471c2634011d9f3975f73b289b548fa6a218ae8b0edf7dfa09930e7371c2f9"
   },
   {
    "path": "references/17-forensics.md",
-   "sha256": "f30a018bc3285560be5e4dddac69219a5ad932afa828e8aaa02f93571df53aa3"
+   "sha256": "f8425ae89cae6e22f48ffb29c1db25906fcab0eebf820fe58e47e9d0f036ebba"
   },
   {
    "path": "references/18-court-intelligence.md",
-   "sha256": "db0ba61690c1c28c382d5671ae7bf0d6a4dc21ba9c6aeb9b678ecc617bc0ddf2"
+   "sha256": "b7a9e51e150fd396884cbda28d63031cdc1b633dd2105303f0cd159d099dc5f8"
   },
   {
    "path": "references/19-statements-identification-arrest-competency.md",
-   "sha256": "c8d1d1584b0aa64f4cf81408158fc2cef8611d9fbff2b6efa4628e4b575bd83b"
+   "sha256": "8b66a05bd11b9be14f34b735c6005b9d1c671729546cd54be627d2acb337f3c3"
   },
   {
    "path": "references/20-immunity-discovery-speedy-preservation.md",
-   "sha256": "01432cad4d44ea9af36b3b36e69b3bfb191e98ba9f42b96c6d0c54dccda375a5"
+   "sha256": "20ef5fe261ce44bc3fc09ec2b5564fe9bf5b3b9dd535a1ab9dfc143e68becd43"
   },
   {
    "path": "references/21-revocation-defense-playbook.md",
-   "sha256": "5074e8735a25e76f8364f2306a592127388dcdc41ba37c6456823e075018ed7c"
+   "sha256": "966ab2940b9f3bbb72b7626c6915bfc50a2663355594e3a36f474fda90e625c0"
   },
   {
    "path": "references/22-trial-strategy-advocacy.md",
@@ -168,11 +173,11 @@
   },
   {
    "path": "references/23-appeal-preservation-state-appeals.md",
-   "sha256": "b4fbbbf87d2511539c82701812ffe3406721a964083210aa924665fb3429f4f4"
+   "sha256": "0cfe0ca614eb33ce57cdea8035ab135463d465ebbce90058e818c38db7a26dac"
   },
   {
    "path": "references/24-evidence-mastery.md",
-   "sha256": "5dee6b0c2e54c8de451df2f8228a701ee6902942734d8016081931656bcfe6cd"
+   "sha256": "f7916e2d80851314b204af80c62c8b7a0f203543b58ea236e37f3d2bbb4e0bf3"
   },
   {
    "path": "schemas/affidavit-assertion.schema.json",
@@ -180,7 +185,7 @@
   },
   {
    "path": "schemas/authority-record.schema.json",
-   "sha256": "74a3eb8300ff1b3bf24f40c1241b6bfd890ae1df3de03416c66061171f008713"
+   "sha256": "433d594c092759c22a7f8070706b79b8ec6031624dd3e975fd437d8a57dc054f"
   },
   {
    "path": "schemas/proposition.schema.json",
@@ -200,7 +205,7 @@
   },
   {
    "path": "scripts/authority_db.py",
-   "sha256": "1e057f83fbe24a88103e66f677d3ea6bfd9b3f56dd26129d570a78ac800b7cd0"
+   "sha256": "94c7e305532ade8868c4839d6ff0d13454f3c12d7a1d5028969f9f99d4d383fc"
   },
   {
    "path": "scripts/build_release.py",
@@ -220,7 +225,7 @@
   },
   {
    "path": "scripts/ga_deadlines.py",
-   "sha256": "f6fb9b15737a73ed38117748c6067caed12b7d317084b65c620f3783e9184be1"
+   "sha256": "abb46340d64611df645d54c4eb1875ec59c7065851fa4c3e59a70d796ca9e831"
   },
   {
    "path": "scripts/immunity_rules.py",
@@ -244,7 +249,7 @@
   },
   {
    "path": "scripts/scenario_harness.py",
-   "sha256": "72a5d8b39c880e887e9e6a0fce267b2ae9e60497a1390e9896675e19fe337539"
+   "sha256": "cf0da8f8d35ee7645cb30e46c35ebeff6d8c36ac81f57391b7ca36644c223108"
   },
   {
    "path": "scripts/schema_validate.py",
@@ -268,11 +273,11 @@
   },
   {
    "path": "spec/D02-competency-taxonomy.md",
-   "sha256": "94e34cf3f6297143c06a5db814ff59a06a1fefc57f35571c814fcc0edcf739a7"
+   "sha256": "c9b2dc15e9a864bcf701d0ca3c4738b2ed497c8b2493dcc98b3ebe50bb956681"
   },
   {
    "path": "spec/D03-issue-encyclopedia.md",
-   "sha256": "8be168ae9fab0c8dcc8e639942875b1b35485f75aeef21c83ad3199a82a0f805"
+   "sha256": "93fdfe5959fd43287d3d99ef31c7d75e9685ae5c38fae893df767ffc58acc0ee"
   },
   {
    "path": "spec/D04-authority-library-spec.md",
@@ -288,7 +293,7 @@
   },
   {
    "path": "spec/D07-decision-trees.md",
-   "sha256": "12e3c25c481df7b6e0d0a78c5f9ba60d8e9152ffde52ec83419c551e45e58979"
+   "sha256": "0f1800f32f850a60489577c3d482eed0b04d5c9e5e39703acbf5c76cf1685f0e"
   },
   {
    "path": "spec/D08-work-product-standards.md",
@@ -312,7 +317,7 @@
   },
   {
    "path": "spec/D13-skill-specification.md",
-   "sha256": "b0b48af3cca5f5cc3fd6d7ab5859b6ba08d4065baeefa5bf501b395b57719544"
+   "sha256": "0673c75f521ca06eb4cd69675dc4edac30aaccd91625059e397e805ca5a37886"
   },
   {
    "path": "spec/D14-adversarial-critique.md",
@@ -320,7 +325,7 @@
   },
   {
    "path": "spec/D15-master-specification.md",
-   "sha256": "2a6097b80958b0d8ce3c1b6a40c5817735360deeec09d5b22305758d014f1e54"
+   "sha256": "a77ca543efa83eb72d0fe4de7123160acfd174f3781174c627ef53cee8befb3d"
   },
   {
    "path": "templates/apl-favorable-order-findings-request.md",
@@ -412,19 +417,19 @@
   },
   {
    "path": "templates/rev-revocation-hearing-script.md",
-   "sha256": "ed371f4a53cf1480a524fc7704285c3a8790a8792408f31fa1fe0c9f1667eb9a"
+   "sha256": "3f6773687ec809bf678b4fa7ff08a134cec1021af663dede62321e1732d42b79"
   },
   {
    "path": "templates/rev-revocation-order-audit-checklist.md",
-   "sha256": "9db5ec6887c9f88a31826d580c621946ae25cfdd8df35608902636703b3c6a6c"
+   "sha256": "e21f3256f4ab423f95e0c9c28a9062f28a64b5a3c9fa361ea5768d1bc32ce70a"
   },
   {
    "path": "templates/rev-sentencing-alternatives-worksheet.md",
-   "sha256": "c6773fb62151ee15f53b11bc668dea585fa3a50d5bc4ce84a79e6aae0dda9dba"
+   "sha256": "3ddca43d26b2b6f1f272324f36d29eb7b9c52631ea145a56ee3f18bd624d26a7"
   },
   {
    "path": "templates/revocation-hearing-workup.md",
-   "sha256": "14459e11b3cdbabef1e83f67360e3eb181121bf699992488fd4f00ed83e72618"
+   "sha256": "fac93d397d20c885949a714f6ac3354ecea34ad117d3e9f90833f23dacc99f62"
   },
   {
    "path": "templates/trl-cause-challenge-record-script.md",
@@ -459,28 +464,52 @@
    "sha256": "8c3717c35f8df12784e2afbe94ea00019fb199694af06e2a59b16a1be4e9e381"
   },
   {
+   "path": "tests/provenance_fixture.py",
+   "sha256": "5388629ef01476233a4ece08f8e42326defcca33ce280db38cff0e6d6317246e"
+  },
+  {
+   "path": "tests/test_acceptance_controls.py",
+   "sha256": "632d0a458be5647cbcbc4077dfc217db2c6d3e0d8b722b89bfdf8d805b4233b5"
+  },
+  {
    "path": "tests/test_authority_db.py",
    "sha256": "372a5f8f0c98bb3ba29660759c46a53f9e0829198315d1d093e2da25d81c9e98"
   },
   {
    "path": "tests/test_benchmarks.py",
-   "sha256": "69d0ef07463a8b83ae7eaa781765496a9a21eeab12dbf7dd2d23bda4dcee431d"
+   "sha256": "72d03bc811b60e6a2cf3751d37a6a38ad284fd10ca80fc579ce9287e008dc836"
   },
   {
    "path": "tests/test_ga_deadlines.py",
-   "sha256": "07816430444215e9f5962a185d573ca050df09fd0fa525bf0f85a6633a5e4897"
+   "sha256": "e00895a37ea3c4a4d7c63c7430a20b295ee71f4b58f67158e19297e20410ff13"
+  },
+  {
+   "path": "tests/test_phase2b_controls.py",
+   "sha256": "fc42c040ca29c7ea6deb0ac63aa625079fc57a91fab1ba2d079b75e6380699cb"
+  },
+  {
+   "path": "tests/test_phase2c_controls.py",
+   "sha256": "fe72deb4a0690d14c744d63080e068f2025de8acc120652c6430aa2912f80c6a"
+  },
+  {
+   "path": "tests/test_phase2d_controls.py",
+   "sha256": "d06cca93f2a02535004d251a07947425a7cc494d20e4d1ec5f16c9b21a62e6bf"
   },
   {
    "path": "tests/test_redteam_calc.py",
-   "sha256": "74933ed7d4141e82f486d742cc9ed05fa46ba12fa496e1e3b43537c409c68546"
+   "sha256": "b3970bf9a0c17ba1b7690c9429feff4f1946b3d6b6d1ff611c10742c5a5c12da"
   },
   {
    "path": "tests/test_v2_hardening.py",
-   "sha256": "955820c57891f2c98a3d08480fd5a9a2e52c23d228a6ba71589fc7d5736f6378"
+   "sha256": "882d8e42896a3e9c557dc8bb7de15e26365a2f0b85517ede15658c9ad9a6d827"
   },
   {
    "path": "tests/test_vol2_tools.py",
    "sha256": "5490831b24f3c40a58749d41721fbd0b68f7f7b37ef7184bca693181bf696d20"
+  },
+  {
+   "path": "tests/test_phase2e_controls.py",
+   "sha256": "54f339abde495fb15bbdadae58fb6c1079d2b2f5bfcea200baffc6e02a0f5a02"
   }
  ]
 }

@@ -13,7 +13,7 @@ description: >
   order + certificate of service; (4) sworn-versus-argued consistency
   between affidavit assertions and motion arguments.
 metadata:
-  version: "0.3.0"
+  version: "0.3.2"
 ---
 
 # Fact-Check Georgia Court Filings
@@ -105,11 +105,15 @@ library guide rather than from memory. Open sources:
   citations, but **Justia 403s automated fetches** — expect to open
   it manually rather than fetch it programmatically.
 
-For live verification, prefer the bundled **CourtListener** and
-**Legal Data Hunter** MCP servers (shipped via the shared federal
-dependency). They can confirm a case exists, surface the reporter
-citation, and check subsequent-history / good-law status without
-scraping paywalled or bot-gated sites.
+For live verification, use a **CourtListener** or **Legal Data
+Hunter** connector if this session has one. Neither is bundled with
+this skill: upstream shipped them through a shared federal dependency
+that WeaverSkills did not import. Confirm the connector responds before
+relying on it. Such a connector can confirm a case exists, surface the
+reporter citation, and check subsequent-history / good-law status
+without scraping paywalled or bot-gated sites. With no source
+available, report the citation as NOT CHECKED (see "Verdicts for
+Pass 1").
 
 ### Georgia citations already checked for existence
 
@@ -289,8 +293,18 @@ Pass 4 (Sworn vs. argued)
   FAIL  Motion ¶ 3 asserts "Plaintiff sent a 30-day notice"; no
         corresponding affidavit paragraph
 
-Summary: 6 PASS / 2 WARN / 4 FAIL — DO NOT FILE until 4 FAILs resolved.
+Summary: 3 PASS / 2 WARN / 4 FAIL — DO NOT FILE until 4 FAILs resolved.
 ```
+
+## Court orders on AI use
+
+Some Georgia courts and judges have orders on using AI for filings, and the orders differ: one asks for a signed court form, another for a statement above the signature block that names the tool. Some reach proposed orders, evidence, or AI used only to review. Before this paper is filed or goes to chambers:
+
+1. Look for a current order of this court and of the assigned judge: the court's website, the clerk or chambers, and the case docket. If that cannot be done, report the question as open. Finding nothing does not prove that no order exists.
+2. Tell the attorney that AI drafted or checked the paper, and list each AI tool and skill used on it.
+3. Quote what the order requires, mark where it goes in the paper with "[AI CERTIFICATION: ATTORNEY TO COMPLETE]", and leave it open. The attorney, or a filer without one, decides whether the order applies and completes and signs it. Never fill in, sign or reword a certification.
+
+Orders found so far are listed in the `ga-proposed-order-candor-gate` skill, `references/circuit-ai-orders.md`, when that skill is available. A court missing from that list was not checked.
 
 ## Composition
 

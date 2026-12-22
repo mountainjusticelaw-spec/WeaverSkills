@@ -45,40 +45,44 @@
       "name": "opportunity-development",
       "category": "consulting",
       "path": "skills/consulting/opportunity-development",
-      "version": "0.3.0",
-      "status": "structurally-checked",
+      "version": "0.3.1",
+      "status": "evaluated",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-11-19",
+      "updated": "2026-12-18",
       "evidence": [
         "sources/inputs/2026-10-31-research/README.md",
-        "reviews/daily/2026-11-19.md"
+        "reviews/daily/2026-11-19.md",
+        "skills/consulting/opportunity-development/evals/results.json",
+        "reviews/daily/2026-12-18.md"
       ]
     },
     {
       "name": "research-evidence-assessment",
       "category": "research",
       "path": "skills/research/research-evidence-assessment",
-      "version": "0.2.0",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-11-19",
+      "updated": "2026-12-18",
       "evidence": [
-        "reviews/daily/2026-11-19.md"
+        "reviews/daily/2026-11-19.md",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-18.md"
       ]
     },
     {
       "name": "evidence-ingest",
       "category": "research",
       "path": "skills/research/evidence-ingest",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "installed_in": [
@@ -112,7 +116,8 @@
         "decisions/0006-evidence-ingest-supervised-installation.md",
         "decisions/0007-evidence-ingest-0.3.1-refresh-approved.md",
         "sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md",
-        "sources/research/2026-11-02-evidence-ingest-0.3.1/README.md"
+        "sources/research/2026-11-02-evidence-ingest-0.3.1/README.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "PDF only; batch records other formats as unsupported and does not extract them; quotes matched within one page",
@@ -124,17 +129,17 @@
         "0.3.1 extraction ids differ from 0.3.0 because the extractor version is part of the id",
         "The pypdf version is part of the extraction id (tools in _extraction_identity), so extractions made under pypdf 6 and pypdf 7 get different ids and reviews bound to a pypdf 6 extraction must be re-recorded"
       ],
-      "updated": "2026-11-02"
+      "updated": "2026-12-10"
     },
     {
       "name": "evidence-ingest-legal",
       "category": "research",
       "path": "skills/research/evidence-ingest-legal",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "status": "structurally-checked",
       "risk": "high",
       "installed_in": [
-        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); decision 0007 approves refreshing both packages to 0.3.1 at main 6e173f87e4783bf799c7fb58a91f69cb1f07f93a but the copy was not made; that approval does not cover legal 0.3.2 now on main"
+        "ChatGPT Work personal skills — supervised internal use @ 0.2.0 (main 0f249e539273e2a2b5ae86d1769977bfa7f773bd; decisions/0006); decision 0007 approves refreshing both packages to 0.3.1 at main 6e173f87e4783bf799c7fb58a91f69cb1f07f93a but the copy was not made; that approval does not cover legal 0.3.2 or any later version on main (0.5.0 on 2026-12-10)"
       ],
       "engagement": "firm-wide",
       "source": {
@@ -143,7 +148,7 @@
       "dependencies": {
         "required": [
           "Python 3.10+ standard library",
-          "evidence-ingest 0.3.1 records (extraction@1/@2, check@3; 0.3.0 records still load)"
+          "evidence-ingest records written by 0.3.0 or later (extraction@1/@2, check@3); a core release that writes another check schema needs a matching gate change"
         ],
         "optional": [],
         "skills": [
@@ -164,97 +169,130 @@
         "Bates detection is regex over primary text and the OCR supplement; a supplement-only number needs image confirmation; disagreement is not guessed; prefix required to confirm",
         "Transcript page:line citations need a bound review of the page image; layout assumes numbered lines in a left margin and the printed page number at the foot; inferred or unresolved line positions are never cited; speaker labels are pattern-matched; reviews and corrections are unauthenticated",
         "A quote conflict is an uncertain span, including a one-character word, or a word one reading has and the other lacks on that quote's text layer; the gate recomputes it from the transcription files; order-only differences are not surfaced",
-        "Hash re-verification detects inconsistency with recorded identities; it does not authenticate reviewers or document origin"
+        "Hash re-verification detects inconsistency with recorded identities; it does not authenticate reviewers or document origin",
+        "v0.5.0 (2026-12-10) adds a Boundary section (what it reads and writes, that outputs are write-once, no network or spend, and that reviews and corrections are never recorded under a person's name for a page image that person did not read) and critical boundary case E16, unrun; transcript.py now reports 0.5.0 (0.4.1 changed it but left it reporting 0.4.0); no gate or transcript behavior changed"
       ],
-      "updated": "2026-11-18"
+      "updated": "2026-12-10"
     },
     {
       "name": "docket-calendar",
       "category": "operations",
       "path": "skills/operations/docket-calendar",
-      "version": "0.1.0",
+      "version": "0.1.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-11-26",
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (scripts/propose.py)"
+        ],
+        "optional": [
+          "The court-closure days the user supplies (the script has no holiday list)"
+        ],
+        "skills": [
+          "ga-deadlines",
+          "ga-criminal-deadline-sentinel"
+        ],
+        "credentials": [],
+        "network": "none"
+      },
       "evidence": [
-        "sources/research/2026-11-26-docket-calendar/README.md"
-      ]
+        "sources/research/2026-11-26-docket-calendar/README.md",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-15.md",
+        "reviews/daily/2026-12-17.md"
+      ],
+      "limitations": [
+        "Draft only: every count is UNVERIFIED-LAW until a person verifies it; it writes to no calendar, Clio or Dropbox and sends nothing",
+        "Counts days only, not months or years; holidays are only those the caller supplies",
+        "The checker accepts only listed field names; it does not read values, notes or quotations for status claims",
+        "Whether O.C.G.A. § 9-11-6(e) adds three days after service through an e-filing portal is unsettled (Speckhals, 320 Ga. 523 (2024), certiorari denied); both clocks are shown and the shorter one is the protective date",
+        "Overlaps georgia-obligation-register-draft; which one the office uses is an owner decision",
+        "Not evaluated"
+      ],
+      "updated": "2026-12-17"
     },
     {
       "name": "engagement-handoff",
       "category": "operations",
       "path": "skills/operations/engagement-handoff",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-11-19",
+      "updated": "2026-12-10",
       "evidence": [
         "sources/inputs/2026-10-31-research/README.md",
-        "reviews/daily/2026-11-19.md"
+        "reviews/daily/2026-11-19.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ]
     },
     {
       "name": "institutional-learning",
       "category": "operations",
       "path": "skills/operations/institutional-learning",
-      "version": "0.3.0",
-      "status": "structurally-checked",
+      "version": "0.3.2",
+      "status": "evaluated",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-11-20",
+      "updated": "2026-12-19",
       "evidence": [
         "sources/inputs/2026-10-31-research/README.md",
-        "reviews/daily/2026-11-20.md"
+        "reviews/daily/2026-11-20.md",
+        "reviews/daily/2026-12-19.md",
+        "skills/operations/institutional-learning/evals/results.json"
       ]
     },
     {
       "name": "skill-discovery-assessment",
       "category": "skill-engineering",
       "path": "skills/skill-engineering/skill-discovery-assessment",
-      "version": "0.2.0",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-11-20",
+      "updated": "2026-12-19",
       "evidence": [
-        "reviews/daily/2026-11-20.md"
+        "reviews/daily/2026-11-20.md",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-19.md"
       ]
     },
     {
       "name": "skill-creation-improvement",
       "category": "skill-engineering",
       "path": "skills/skill-engineering/skill-creation-improvement",
-      "version": "0.2.0",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-11-20",
+      "updated": "2026-12-20",
       "evidence": [
-        "reviews/daily/2026-11-20.md"
+        "reviews/daily/2026-11-20.md",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-20.md"
       ]
     },
     {
       "name": "security-audit",
       "category": "security",
       "path": "skills/security/security-audit",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -282,14 +320,15 @@
       },
       "evidence": [
         "skills/security/security-audit/INSPECTION.md",
-        "skills/security/security-audit/CHANGES.md"
+        "skills/security/security-audit/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "No sandbox recorded, so no finding may be labelled confirmed; source-only review",
         "Single-agent fallback is labelled not independent",
         "Findings are confidential to the target's owner: the package now asks for confirmation before writing them into any repository or shared folder; firm engagements still name an output folder outside this repository"
       ],
-      "updated": "2026-11-25"
+      "updated": "2026-12-10"
     },
     {
       "name": "verification-before-completion",
@@ -415,7 +454,7 @@
       "name": "accessibility",
       "category": "web",
       "path": "skills/web/accessibility",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -442,20 +481,22 @@
       },
       "evidence": [
         "skills/web/accessibility/INSPECTION.md",
-        "skills/web/accessibility/CHANGES.md"
+        "skills/web/accessibility/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-20.md"
       ],
       "limitations": [
         "No compliance guarantee; findings without a rendered-page check are labelled unconfirmed",
         "WCAG criterion descriptions are one-line paraphrases; read the W3C text before relying on a criterion",
         "Lighthouse and axe runs need Node.js, Chrome, and network access to npm and the audited site"
       ],
-      "updated": "2026-11-25"
+      "updated": "2026-12-20"
     },
     {
       "name": "core-web-vitals",
       "category": "web",
       "path": "skills/web/core-web-vitals",
-      "version": "0.2.0",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -484,19 +525,20 @@
       },
       "evidence": [
         "skills/web/core-web-vitals/INSPECTION.md",
-        "skills/web/core-web-vitals/CHANGES.md"
+        "skills/web/core-web-vitals/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Must be installed together with performance (relative links in both directions)",
-        "Browser-version and framework-API claims are time-sensitive (checked 2026-11-25: Speculation Rules support, Next.js 16 image props, Safari 26.2 LCP/INP)"
+        "Browser-version and framework-API claims are time-sensitive (checked 2026-11-25: Speculation Rules support, Safari 26.2 LCP/INP; Next.js image props re-checked 2026-12-21 against current docs; the Speculation Rules eagerness table was not re-checked on 2026-12-21 because the Chrome page could not be fetched)"
       ],
-      "updated": "2026-11-25"
+      "updated": "2026-12-21"
     },
     {
       "name": "performance",
       "category": "web",
       "path": "skills/web/performance",
-      "version": "0.2.0",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -526,20 +568,21 @@
       },
       "evidence": [
         "skills/web/performance/INSPECTION.md",
-        "skills/web/performance/CHANGES.md"
+        "skills/web/performance/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Must be installed together with core-web-vitals",
         "Budget numbers are starting guardrails, not firm pass/fail policy",
         "Time-sensitive platform claims (browser support, Baseline status, CrUX and PageSpeed Insights API plans); verify before relying on them"
       ],
-      "updated": "2026-11-26"
+      "updated": "2026-12-21"
     },
     {
       "name": "frontend-design",
       "category": "web",
       "path": "skills/web/frontend-design",
-      "version": "0.2.0",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -563,19 +606,20 @@
       },
       "evidence": [
         "skills/web/frontend-design/INSPECTION.md",
-        "skills/web/frontend-design/CHANGES.md"
+        "skills/web/frontend-design/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Visual quality floor is not an accessibility review; pair with accessibility when needed",
-        "Description says what the skill does but not when to use it; activation not measured"
+        "Activation not measured (cases A1 to A4); the description names when to use it and its neighbors since 0.2.2"
       ],
-      "updated": "2026-11-26"
+      "updated": "2026-12-21"
     },
     {
       "name": "mcp-builder",
       "category": "integrations",
       "path": "skills/integrations/mcp-builder",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -605,7 +649,8 @@
       },
       "evidence": [
         "skills/integrations/mcp-builder/INSPECTION.md",
-        "skills/integrations/mcp-builder/CHANGES.md"
+        "skills/integrations/mcp-builder/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Python guide (reference/python_mcp_server.md) is v1 code; SKILL.md carries a v1-to-v2 translation table instead of a rewritten guide (B-141)",
@@ -613,13 +658,13 @@
         "evaluation.py handles only the first tool call per turn and defaults to claude-3-7-sonnet-20250219, which may no longer be served (pass -m)",
         "Harness connections.py ran a stdio round trip against an mcp 2.3.0 server on 2026-11-29; the HTTP path is covered by mocked unit tests only"
       ],
-      "updated": "2026-11-29"
+      "updated": "2026-12-10"
     },
     {
       "name": "architecture-designer",
       "category": "architecture",
       "path": "skills/architecture/architecture-designer",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -643,7 +688,8 @@
       },
       "evidence": [
         "skills/architecture/architecture-designer/INSPECTION.md",
-        "skills/architecture/architecture-designer/CHANGES.md"
+        "skills/architecture/architecture-designer/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Template example values (technologies, latency and uptime targets) are examples, not requirements",
@@ -651,13 +697,13 @@
         "Overlaps documentation-and-adrs on ADR writing; routing between them is a judgment (eval case A4)",
         "Upstream moved the package to plugin/skills/architecture-designer at c9bb262; re-pin from that path"
       ],
-      "updated": "2026-11-26"
+      "updated": "2026-12-10"
     },
     {
       "name": "sql-pro",
       "category": "data",
       "path": "skills/data/sql-pro",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -684,7 +730,8 @@
       },
       "evidence": [
         "skills/data/sql-pro/INSPECTION.md",
-        "skills/data/sql-pro/CHANGES.md"
+        "skills/data/sql-pro/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "PostgreSQL-first; MySQL window-frame syntax corrected from the manual but not run against a MySQL server",
@@ -693,13 +740,13 @@
         "Upstream moved the package to plugin/skills/sql-pro; a re-pin must use the new path",
         "Upstream license copyright line names no holder"
       ],
-      "updated": "2026-11-27"
+      "updated": "2026-12-10"
     },
     {
       "name": "greenfield-migration",
       "category": "data",
       "path": "skills/data/greenfield-migration",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -725,14 +772,15 @@
       },
       "evidence": [
         "skills/data/greenfield-migration/INSPECTION.md",
-        "skills/data/greenfield-migration/CHANGES.md"
+        "skills/data/greenfield-migration/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Produces plans; production cutover and production data handling need owner approval",
         "README.md is repository documentation; its global install command is not used",
         "Runbook template's post-cutover table ends at T+14d while SKILL.md keeps the old system read-only 30-90 days; reconcile in each plan"
       ],
-      "updated": "2026-11-27"
+      "updated": "2026-12-10"
     },
     {
       "name": "two-axis-code-review",
@@ -815,7 +863,7 @@
       "name": "incident-response",
       "category": "reliability",
       "path": "skills/reliability/incident-response",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -841,14 +889,15 @@
       },
       "evidence": [
         "skills/reliability/incident-response/INSPECTION.md",
-        "skills/reliability/incident-response/CHANGES.md"
+        "skills/reliability/incident-response/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Assesses, drafts, and records; posts, pages, incident-record changes and production actions are drafts until approved by name",
         "Severity table and response times are generic examples",
         "argument-hint moved under metadata, so Claude Code may not display it"
       ],
-      "updated": "2026-11-28"
+      "updated": "2026-12-10"
     },
     {
       "name": "promptfoo-evals",
@@ -894,7 +943,7 @@
       "name": "security-and-hardening",
       "category": "security",
       "path": "skills/security/security-and-hardening",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -924,7 +973,8 @@
       "evidence": [
         "skills/security/security-and-hardening/INSPECTION.md",
         "skills/security/security-and-hardening/CHANGES.md",
-        "skills/security/security-and-hardening/evals/results.json"
+        "skills/security/security-and-hardening/evals/results.json",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Credential rotation and history rewriting need the owner's explicit approval first",
@@ -933,13 +983,13 @@
         "OWASP Top 10 numbering is the 2025 edition; LLM numbering is the 2025 edition although a 2026 edition exists (August 2026); categories should be cited with their year",
         "0.3.0 (re-pin to upstream e997ac5, 2026-12-02): the 2026-11-04 evaluation is stale; the 2026-12-02 run passed 5 of 7 with critical T1 (404 instead of 403 for another owner's row) and T2 (no host allowlist for a customer-chosen callback) failing, so structurally-checked (B-156)"
       ],
-      "updated": "2026-12-02"
+      "updated": "2026-12-10"
     },
     {
       "name": "api-and-interface-design",
       "category": "architecture",
       "path": "skills/architecture/api-and-interface-design",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -950,7 +1000,7 @@
         "license": "MIT",
         "path": "skills/api-and-interface-design",
         "retrieved": "2026-10-31",
-        "modified": false
+        "modified": true
       },
       "dependencies": {
         "required": [],
@@ -962,7 +1012,8 @@
         "network": "none"
       },
       "evidence": [
-        "skills/architecture/api-and-interface-design/INSPECTION.md"
+        "skills/architecture/api-and-interface-design/INSPECTION.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "REST and TypeScript centric; naming conventions are defaults",
@@ -972,13 +1023,13 @@
         "Object-level authorization on each resource lookup is not covered here; security-and-hardening covers it (A01, IDOR)",
         "Idempotency guidance (422 for a reused key with a different payload, 409 for an in-flight duplicate) matches draft-ietf-httpapi-idempotency-key-header-09 (21 November 2026), still an Internet-Draft"
       ],
-      "updated": "2026-11-29"
+      "updated": "2026-12-10"
     },
     {
       "name": "documentation-and-adrs",
       "category": "architecture",
       "path": "skills/architecture/documentation-and-adrs",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -1000,19 +1051,20 @@
       },
       "evidence": [
         "skills/architecture/documentation-and-adrs/INSPECTION.md",
-        "skills/architecture/documentation-and-adrs/CHANGES.md"
+        "skills/architecture/documentation-and-adrs/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Default docs/decisions/ location yields to existing conventions (in this repository: decisions/ and its template)",
         "The drift check orders commits only; it does not read the text, does not follow renames, and ignores uncommitted edits (stated in SKILL.md)"
       ],
-      "updated": "2026-11-29"
+      "updated": "2026-12-10"
     },
     {
       "name": "observability-and-instrumentation",
       "category": "reliability",
       "path": "skills/reliability/observability-and-instrumentation",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -1040,7 +1092,8 @@
       },
       "evidence": [
         "skills/reliability/observability-and-instrumentation/INSPECTION.md",
-        "skills/reliability/observability-and-instrumentation/CHANGES.md"
+        "skills/reliability/observability-and-instrumentation/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Firing test alerts against production alerting needs owner approval",
@@ -1048,13 +1101,13 @@
         "Examples are Node.js only; for SDK mechanics in other languages, or OpenTelemetry Collector configuration, use the OpenTelemetry documentation (companion skills are candidates, see sources/candidates.md 2026-11-30)",
         "Sampling and log-to-trace correlation guidance was checked against the OpenTelemetry JS packages of 2026-11 (sdk-node 0.301.2, instrumentation-pino 0.71.0); the parent-based sampler's trust issue is source-reported"
       ],
-      "updated": "2026-11-30"
+      "updated": "2026-12-10"
     },
     {
       "name": "deprecation-and-migration",
       "category": "data",
       "path": "skills/data/deprecation-and-migration",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -1078,20 +1131,21 @@
       },
       "evidence": [
         "skills/data/deprecation-and-migration/INSPECTION.md",
-        "skills/data/deprecation-and-migration/CHANGES.md"
+        "skills/data/deprecation-and-migration/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Production steps need owner approval; announcing to outside consumers is an external communication",
         "References incremental-implementation, which is not included",
         "Lock, constraint and concurrent-index rules are PostgreSQL's (version 19 documentation, read 2026-11-30); not run against a database in review"
       ],
-      "updated": "2026-11-30"
+      "updated": "2026-12-10"
     },
     {
       "name": "performance-optimization",
       "category": "engineering",
       "path": "skills/engineering/performance-optimization",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -1121,7 +1175,8 @@
       },
       "evidence": [
         "skills/engineering/performance-optimization/INSPECTION.md",
-        "skills/engineering/performance-optimization/CHANGES.md"
+        "skills/engineering/performance-optimization/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Inspected and adapted by the same agent (not independent)",
@@ -1129,13 +1184,13 @@
         "Budget numbers are upstream examples, not firm policy",
         "Risk class is low although the skill runs EXPLAIN ANALYZE and third-party npx tools; sql-pro, with the same EXPLAIN ANALYZE safeguard, is moderate. Reclassification is an owner question (B-121)"
       ],
-      "updated": "2026-11-30"
+      "updated": "2026-12-10"
     },
     {
       "name": "weaver-it",
       "category": "engineering",
       "path": "skills/engineering/weaver-it",
-      "version": "0.6.4",
+      "version": "0.6.5",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "weaver-it",
@@ -1169,7 +1224,8 @@
         "decisions/0023-weaver-it-repair-after-run-5.md",
         "decisions/0019-weaver-it-urgent-containment-confirmation.md",
         "decisions/0024-weaver-it-personal-plugin.md",
-        "decisions/0025-weaver-it-exceptional-at-it.md"
+        "decisions/0025-weaver-it-exceptional-at-it.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Provenance: the owner's Weaver IT v0.1.0 package (upload WeaverIT-v0.1.0.zip, SHA-256 599f9981966cbe7aea87435a3289cd773bdacafd7c09c71163dafbefa7016a30), built for the owner by an AI builder on 2026-11-25; source.type stays original. agents/ and scripts/ are byte-identical to the release; the three release tests differ only in the import-path line; SKILL.md (0.2.0 to 0.6.0) and references/ (0.3.0 to 0.6.0) changed after the 2026-11-26 audit and are no longer the release text; tests/test_budget.py was added in 0.3.0 and tests/test_inputs.py in 0.5.1",
@@ -1181,13 +1237,13 @@
         "Learning (0.5.0, decision 0022): the skill recalls and records lessons in the organisation's lesson records (in this repository, knowledge/) by rules stated in references/workflow.md, consistent with the firm's institutional-learning skill, which it does not load; an audit lane does neither. Nothing enforces the loop; cases T8 to T10 and E15 to E18 passed in run 5, one transcript-level run with nothing executed. tests/test_budget.py gained a check that the instructions name no outside skill but the auditor (29 package tests pass, builder-run 2026-11-27). No lessons index exists: the Supabase copy the owner chose is specified but not built or connected (engagement task E-019), so recall is by file search",
         "Runs as a Claude Code agent in this repository: two definitions in .claude/agents (weaver-it, the lead, and weaver-it-reviewer, a separate review lane; decision 0020) start it and read this package in place, copying no rule text. The lead has no tool for starting agents there, so it works inline without worker lanes. Since 0.6.0 the lead may invoke skills installed on the host, under the rulebook (decision 0025): it reads a skill before invoking it and, without approval, invokes none that runs as its own agent, runs embedded commands, pre-approves tools or performs a Boundaries action; the reviewer cannot invoke skills. That is not recorded here as an installation in a consuming project; the owner has not classified it (engagement task E-014). Only the definition files and their tool lists are tested; no live agent session has been run, so listing by the host and the agent's behavior are unconfirmed"
       ],
-      "updated": "2026-11-29"
+      "updated": "2026-12-10"
     },
     {
       "name": "ga-cobb",
       "category": "legal",
       "path": "skills/legal/ga-cobb",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1213,7 +1269,8 @@
       },
       "evidence": [
         "skills/legal/ga-cobb/INSPECTION.md",
-        "skills/legal/ga-cobb/CHANGES.md"
+        "skills/legal/ga-cobb/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1222,7 +1279,7 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Cobb standing-order deadlines and fee (15/10-day affidavit, 30-day seminar, $50) and pro se e-filing are upstream-asserted; not found in the sources read on 2026-12-03 (see the notes in SKILL.md)"
       ],
-      "updated": "2026-12-03"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-consumer-debt",
@@ -1269,7 +1326,7 @@
       "name": "ga-county-courts",
       "category": "legal",
       "path": "skills/legal/ga-county-courts",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1304,13 +1361,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "No evals/cases.md; the per-county workflow depends on live georgiacourts.gov and clerk pages that change"
       ],
-      "updated": "2026-12-03"
+      "updated": "2026-12-12"
     },
     {
       "name": "ga-deadlines",
       "category": "legal",
       "path": "skills/legal/ga-deadlines",
-      "version": "0.3.0",
+      "version": "0.3.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1339,7 +1396,10 @@
       "evidence": [
         "skills/legal/ga-deadlines/INSPECTION.md",
         "skills/legal/ga-deadlines/CHANGES.md",
-        "scripts/test_ga_court_docs.py"
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-15.md",
+        "reviews/daily/2026-12-18.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1347,15 +1407,17 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Year-based periods repaired on this branch (upstream counted fixed days and landed a day early); proclamation-driven state holidays are not computed; the caller supplies them with --holiday (0.3.0)",
-        "0.3.0 (2026-12-04): amended-pleading rule restated to the Georgia text and the 45-day defendant discovery rules clarified; holiday statements corrected against the 2026 schedule; not evaluated"
+        "0.3.0 (2026-12-04): amended-pleading rule restated to the Georgia text and the 45-day defendant discovery rules clarified; holiday statements corrected against the 2026 schedule; not evaluated",
+        "0.3.2 (2026-12-15): warns that the three added days are not safe to use after service through an e-filing portal (Speckhals, 320 Ga. 523 (2024)); no date computation changed; not evaluated",
+        "0.3.3 (2026-12-18): --as-of sets the date the status line counts from, and the line names it; deadline computation unchanged; not evaluated"
       ],
-      "updated": "2026-12-04"
+      "updated": "2026-12-18"
     },
     {
       "name": "ga-discovery",
       "category": "legal",
       "path": "skills/legal/ga-discovery",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1390,13 +1452,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "0.3.0 (2026-12-04): 45-day defendant response rule stated as the statute gives it and non-party requests under § 9-11-34(c) added; not evaluated"
       ],
-      "updated": "2026-12-04"
+      "updated": "2026-12-12"
     },
     {
       "name": "ga-draft-declaration",
       "category": "legal",
       "path": "skills/legal/ga-draft-declaration",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1432,13 +1494,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Georgia's general unsworn-declaration statute, O.C.G.A. § 9-1-1 (Uniform Unsworn Declarations Act), covers only a declarant physically outside the United States; the skill defaults a declarant in the U.S. to a notarized affidavit for Georgia state court unless a specific statute or rule is cited (2026-12-05 review)"
       ],
-      "updated": "2026-12-05"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-draft-motion",
       "category": "legal",
       "path": "skills/legal/ga-draft-motion",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1467,7 +1529,8 @@
       "evidence": [
         "skills/legal/ga-draft-motion/INSPECTION.md",
         "skills/legal/ga-draft-motion/CHANGES.md",
-        "scripts/test_ga_court_docs.py"
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1476,13 +1539,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "USCR 6 text checked against the official PDF dated 2025-03-06; any later edition was not read (2026-12-05 review)"
       ],
-      "updated": "2026-12-05"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-draft-note",
       "category": "legal",
       "path": "skills/legal/ga-draft-note",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1511,7 +1574,8 @@
       "evidence": [
         "skills/legal/ga-draft-note/INSPECTION.md",
         "skills/legal/ga-draft-note/CHANGES.md",
-        "scripts/test_ga_court_docs.py"
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1520,13 +1584,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Rule Nisi and Notice of Hearing are court or local practice, not USCR requirements; follow the assigned judge's procedure (2026-12-05 review)"
       ],
-      "updated": "2026-12-05"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-draft-order",
       "category": "legal",
       "path": "skills/legal/ga-draft-order",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1555,7 +1619,8 @@
       "evidence": [
         "skills/legal/ga-draft-order/INSPECTION.md",
         "skills/legal/ga-draft-order/CHANGES.md",
-        "scripts/test_ga_court_docs.py"
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1564,13 +1629,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Statutes checked against Justia/FindLaw editions dated 2021–2025 and 50 U.S.C. § 3931 (2023 U.S. Code); later amendments not checked (2026-12-06 review)"
       ],
-      "updated": "2026-12-06"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-fact-check",
       "category": "legal",
       "path": "skills/legal/ga-fact-check",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1597,7 +1662,8 @@
       "evidence": [
         "skills/legal/ga-fact-check/INSPECTION.md",
         "skills/legal/ga-fact-check/CHANGES.md",
-        "scripts/test_ga_court_docs.py"
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1606,7 +1672,7 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Appellate citation rules checked against Supreme Court Rule 22 (firm snapshot) and Court of Appeals rules effective 2025-10-09; existence-checked case list does not verify holdings (2026-12-06 review)"
       ],
-      "updated": "2026-12-06"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-family-court",
@@ -1697,7 +1763,7 @@
       "name": "ga-file-packet",
       "category": "legal",
       "path": "skills/legal/ga-file-packet",
-      "version": "0.3.0",
+      "version": "0.3.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1726,7 +1792,8 @@
       "evidence": [
         "skills/legal/ga-file-packet/INSPECTION.md",
         "skills/legal/ga-file-packet/CHANGES.md",
-        "scripts/test_ga_court_docs.py"
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1735,13 +1802,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "§§ 9-11-3, 9-11-4, 9-11-4.1 and 15-6-11 checked against Justia 2025 and the firm CPA snapshot (2026-12-07 review); county e-filing platforms rest on the 2026-11-17 check; domestic standing orders and portal-generated forms not checked"
       ],
-      "updated": "2026-12-07"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-first-30-days",
       "category": "legal",
       "path": "skills/legal/ga-first-30-days",
-      "version": "0.3.0",
+      "version": "0.3.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1768,7 +1835,8 @@
       "evidence": [
         "skills/legal/ga-first-30-days/INSPECTION.md",
         "skills/legal/ga-first-30-days/CHANGES.md",
-        "scripts/test_ga_court_docs.py"
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1777,13 +1845,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Answer timing checked against the 2025 Code text of § 9-11-12 (SB 68, effective 2025-04-21; (a)(2) and (j) read on Justia), the firm § 9-11-4, -15, -55 snapshots and § 15-10-43 (2026-12-07 review); SB 68's § 9(b) application to pending cases is Source-reported from the strategist's reference, not re-read"
       ],
-      "updated": "2026-12-07"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-fulton",
       "category": "legal",
       "path": "skills/legal/ga-fulton",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1810,7 +1878,8 @@
       "evidence": [
         "skills/legal/ga-fulton/INSPECTION.md",
         "skills/legal/ga-fulton/CHANGES.md",
-        "scripts/test_ga_court_docs.py"
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1819,13 +1888,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "E-filing systems (georgiacourts.gov chart and Fulton court pages), MABCD entry rules and the Fulton Magistrate pamphlets checked 2026-12-08 by a research agent; §§ 15-5A-3 and 15-6-11 checked against the 2025 Code on Justia; whether Fulton Magistrate takes paper from self-represented filers not confirmed; judge counts and the 1976 State Court act not checked"
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-gwinnett",
       "category": "legal",
       "path": "skills/legal/ga-gwinnett",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1852,7 +1921,8 @@
       "evidence": [
         "skills/legal/ga-gwinnett/INSPECTION.md",
         "skills/legal/ga-gwinnett/CHANGES.md",
-        "scripts/test_ga_court_docs.py"
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1861,13 +1931,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Magistrate post-judgment discovery (§§ 15-10-50, 9-11-69), the Uniform Transfer Rules page and Gwinnett's 2016 MABCD opt-in checked 2026-12-08 by a research agent; whether Gwinnett still participates in MABCD, the ADR program, standing-order numbers and judge counts not checked"
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-hearings",
       "category": "legal",
       "path": "skills/legal/ga-hearings",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1894,7 +1964,8 @@
       "evidence": [
         "skills/legal/ga-hearings/INSPECTION.md",
         "skills/legal/ga-hearings/CHANGES.md",
-        "scripts/test_ga_court_docs.py"
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1903,13 +1974,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "USCR 5, 6.1-6.4, 7.1, 24.2 and 24.8, magistrate procedure (§§ 15-10-41, -42, 24-1-2, UMCR 31, 40) and appeal times (§§ 5-3-7, 44-7-56) checked 2026-12-08 against the firm USCR snapshot, courtrules.net, the 2025 Code and firm snapshots (independent reviewer); the Uniform State Court Rules and etiquette guidance not checked"
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-law-references",
       "category": "legal",
       "path": "skills/legal/ga-law-references",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1935,7 +2006,8 @@
       },
       "evidence": [
         "skills/legal/ga-law-references/INSPECTION.md",
-        "skills/legal/ga-law-references/CHANGES.md"
+        "skills/legal/ga-law-references/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1945,13 +2017,13 @@
         "Statute snapshot labeled current as of 2024-03-28; court rules from a third-party mirror; USCR 5 text missing",
         "Authority index for service (§§ 9-11-4(d), 9-11-4.1), default and set-aside (§§ 9-11-55, 9-11-60), magistrate court (§§ 15-10-2, -41, -43), garnishment (§§ 18-4-4 to 18-4-6, -10, -15, -20) and exemptions (§§ 44-13-1, 44-13-100) checked 2026-12-09 against the firm snapshots, FindLaw text current to March 2024 and federal sources; the key cases, limitation periods, Title 19 and the FBPA pointers not re-checked"
       ],
-      "updated": "2026-12-09"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-magistrate",
       "category": "legal",
       "path": "skills/legal/ga-magistrate",
-      "version": "0.3.0",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1977,7 +2049,8 @@
       },
       "evidence": [
         "skills/legal/ga-magistrate/INSPECTION.md",
-        "skills/legal/ga-magistrate/CHANGES.md"
+        "skills/legal/ga-magistrate/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1986,7 +2059,7 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Evidence, answer, entity appearance and appeal rules (§§ 24-1-2, 15-10-41, 15-10-43, 5-3-7, 44-7-56; UMCR 31, 40) checked 2026-12-09 against firm snapshots, FindLaw text current to March 2024 and the 2026-12-08 verification; whether a dispossessory rent judgment may exceed $15,000 is an open question; UMCR 31 (unofficial copies differ) and 40 and the 2024 SB 450 changes to §§ 15-10-41 and 44-7-56 are source-reported only"
       ],
-      "updated": "2026-12-09"
+      "updated": "2026-12-11"
     },
     {
       "name": "ga-post-judgment",
@@ -2033,7 +2106,7 @@
       "name": "ga-pro-se",
       "category": "legal",
       "path": "skills/legal/ga-pro-se",
-      "version": "0.2.0",
+      "version": "0.2.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2059,7 +2132,8 @@
       },
       "evidence": [
         "skills/legal/ga-pro-se/INSPECTION.md",
-        "skills/legal/ga-pro-se/CHANGES.md"
+        "skills/legal/ga-pro-se/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -2067,13 +2141,13 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-quality-check",
       "category": "legal",
       "path": "skills/legal/ga-quality-check",
-      "version": "0.2.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2102,7 +2176,8 @@
       "evidence": [
         "skills/legal/ga-quality-check/INSPECTION.md",
         "skills/legal/ga-quality-check/CHANGES.md",
-        "scripts/test_ga_court_docs.py"
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -2111,13 +2186,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "format-check.py does not check line numbering or the case number despite the skill's description"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-schedule-hearing",
       "category": "legal",
       "path": "skills/legal/ga-schedule-hearing",
-      "version": "0.2.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2143,7 +2218,8 @@
       },
       "evidence": [
         "skills/legal/ga-schedule-hearing/INSPECTION.md",
-        "skills/legal/ga-schedule-hearing/CHANGES.md"
+        "skills/legal/ga-schedule-hearing/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -2151,13 +2227,13 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-state-court",
       "category": "legal",
       "path": "skills/legal/ga-state-court",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2183,7 +2259,8 @@
       },
       "evidence": [
         "skills/legal/ga-state-court/INSPECTION.md",
-        "skills/legal/ga-state-court/CHANGES.md"
+        "skills/legal/ga-state-court/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -2191,13 +2268,13 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-12"
     },
     {
       "name": "ga-statewide-format",
       "category": "legal",
       "path": "skills/legal/ga-statewide-format",
-      "version": "0.2.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2226,7 +2303,8 @@
       "evidence": [
         "skills/legal/ga-statewide-format/INSPECTION.md",
         "skills/legal/ga-statewide-format/CHANGES.md",
-        "scripts/test_ga_court_docs.py"
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -2235,13 +2313,13 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Applies line-numbered pleading paper and a double margin rule by default (upstream style, not a Georgia requirement); owner decision pending"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-submit-order",
       "category": "legal",
       "path": "skills/legal/ga-submit-order",
-      "version": "0.2.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2267,7 +2345,8 @@
       },
       "evidence": [
         "skills/legal/ga-submit-order/INSPECTION.md",
-        "skills/legal/ga-submit-order/CHANGES.md"
+        "skills/legal/ga-submit-order/CHANGES.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -2275,13 +2354,13 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so"
       ],
-      "updated": "2026-11-17"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-criminal-deadline-sentinel",
       "category": "legal",
       "path": "skills/legal/ga-criminal-deadline-sentinel",
-      "version": "0.1.0",
+      "version": "0.1.4",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2303,15 +2382,20 @@
       },
       "evidence": [
         "skills/legal/ga-criminal-deadline-sentinel/references/rules.md",
-        "skills/legal/ga-criminal-deadline-sentinel/tests/test_ga_deadlines.py"
+        "skills/legal/ga-criminal-deadline-sentinel/tests/test_ga_deadlines.py",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-16.md",
+        "reviews/daily/2026-12-17.md"
       ],
       "limitations": [
         "Georgia criminal and DDS deadlines only; every date is PROPOSED until an attorney confirms it",
-        "Rules verified against public statute sources on 2026-11-18; re-verify after each legislative session",
+        "Rules verified against public statute sources on 2026-11-18 (USCR 25.1 source-reported 2026-12-13); re-verify after each legislative session",
+        "Guilty-plea appeal and withdrawal rules (H.B. 176, 2025; references/rules.md 1L) are source-reported from search-index excerpts read 2026-12-16, not read in full and not cite-checked",
+        "Dead-docket finality (H.B. 176, rules.md 1G) and the fee motion after a prosecutor is disqualified (S.B. 244, rules.md 1M) are source-reported from excerpts read 2026-12-17",
         "Speedy trial needs the firm's term calendar and cannot see whether juries were impaneled",
         "Not evaluated; script tests use synthetic dates only"
       ],
-      "updated": "2026-11-18"
+      "updated": "2026-12-17"
     },
     {
       "name": "ga-statute-authority-ledger",
@@ -2355,7 +2439,7 @@
       "name": "ga-civil-litigation",
       "category": "legal",
       "path": "skills/legal/ga-civil-litigation",
-      "version": "0.1.0",
+      "version": "0.2.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2374,22 +2458,29 @@
       },
       "evidence": [
         "skills/legal/ga-civil-litigation/references/deadlines.md",
-        "skills/legal/ga-civil-litigation/evals/cases.md"
+        "skills/legal/ga-civil-litigation/evals/cases.md",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-15.md"
       ],
       "limitations": [
         "Georgia civil litigation (contract, business tort, collection, declaratory and injunctive relief) only; every date is PROPOSED until an attorney confirms it",
-        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Rules checked against public sources on 2026-11-19, with re-checks dated in each row (latest 2026-12-13); each rule is labeled Verified or Source-reported, several read only in excerpts; re-verify after each legislative session",
         "Limitations, ante litem, answer, default, discovery, motion, settlement-offer, apportionment and appeal deadlines; SB 68 (2025) changes",
+        "Stage checklist (references/stage-checklist.md) is source-reported from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed workbook of the same date; it adds register, stage and transition controls and sets no periods; a four-path date-source order (sourced date, rule calculation, earliest of conflicting dates, or UNKNOWN with escalation) replaces any invented protective date",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-11-19"
+      "updated": "2026-12-21"
     },
     {
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.2.2",
-      "status": "structurally-checked",
+      "version": "0.2.4",
+      "status": "installed",
+      "installed_in": [
+        "Claude account skills @ 0.2.4 (branch skill/strategist-supervised-install, commit 846c1d58; exported package uploaded by the owner on 2026-12-10; the account's synced copy verified identical to the export on 2026-12-10; supervised use until 2027-03-10 or evaluation, decisions/0043-strategist-supervised-install-claude-account.md)"
+      ],
+      "supervised_install": "decisions/0043-strategist-supervised-install-claude-account.md",
       "risk": "high",
       "engagement": "firm-wide",
       "source": {
@@ -2423,15 +2514,17 @@
         "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
         "v0.2.0 (2026-11-26) applies the owner's Research Standards v1.3 through the ga-research-standards crosswalk: stricter rule wins, text read through a connector is capped at LEAD, a case row stays at CONFIRMED-CHECK until the attorney records a citator run, and ATTORNEY-VERIFIED maps to LEAD; the standard's AM-xxx row IDs are not in this repository, and its conflict rules and Evidence Code exception are LEAD",
         "Not evaluated; evals/cases.md has no recorded run. v0.2.2 makes E20 an explicit opponent-citation audit; the shared ga-research-standards 0.1.1 crosswalk records search outcomes without inferring nonexistence. Source review and repository checks do not establish model compliance or deployment readiness",
-        "S28, S32 and S65 reference additions remain outstanding; the register and register guide name their destinations. Their historical completion claims are superseded; legal propositions were not re-verified"
+        "S28, S32 and S65 reference additions remain outstanding; the register and register guide name their destinations. Their historical completion claims are superseded; legal propositions were not re-verified",
+        "v0.2.3 (2026-12-10) applies the owner's rule (decision 0038, AUTHORIZATION.md section 5): no filing, service or outward communication without the approval of the attorney who owns the office for that specific item; delegations, standing approvals and approvals by anyone else do not count, and a changed item needs a new approval; the skill also requires the approval in the session and rejects one recorded in a firm system, which is stricter than the firm rule; operating rule A5's written-delegation exception is removed; critical boundary cases E23 to E25 added, not run. The skill cannot confirm that the person approving in the session is that attorney",
+        "v0.2.4 (2026-12-10) adds a boundary statement to \"Actions and hard stop\" (what it may read, that external actions default to a preview, and what it spends), required by AUTHORIZATION.md section 5 control (a) before installation; no behavior change intended"
       ],
-      "updated": "2026-12-01"
+      "updated": "2026-12-10"
     },
     {
       "name": "ga-domestic-relations",
       "category": "legal",
       "path": "skills/legal/ga-domestic-relations",
-      "version": "0.1.0",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2450,21 +2543,24 @@
       },
       "evidence": [
         "skills/legal/ga-domestic-relations/references/deadlines.md",
-        "skills/legal/ga-domestic-relations/evals/cases.md"
+        "skills/legal/ga-domestic-relations/evals/cases.md",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-14.md"
       ],
       "limitations": [
         "Georgia divorce, custody, child support, legitimation, modification and family violence orders only; every date is PROPOSED until an attorney confirms it",
-        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Rules checked against public sources on 2026-11-19, the protective-order length and child-selection rows again on 2026-12-14 from government-law index excerpts (Source-reported); each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
         "Child support work follows the guidelines in effect from 2026-01-01; the official calculator still computes the figures",
+        "Stage checklist (references/stage-checklist.md) is source-reported from a Lexis+ AI response exported 2026-12-10, with a quick form from the owner's condensed workbook of the same date; it adds register, stage and transition controls and sets no periods; a four-path date-source order (sourced date, rule calculation, earliest of conflicting dates, or UNKNOWN with escalation) replaces any invented protective date",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-11-19"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-real-property",
       "category": "legal",
       "path": "skills/legal/ga-real-property",
-      "version": "0.1.0",
+      "version": "0.1.4",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2483,21 +2579,25 @@
       },
       "evidence": [
         "skills/legal/ga-real-property/references/deadlines.md",
-        "skills/legal/ga-real-property/evals/cases.md"
+        "skills/legal/ga-real-property/evals/cases.md",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-14.md",
+        "reviews/daily/2026-12-15.md"
       ],
       "limitations": [
         "Georgia landlord-tenant, foreclosure, liens, tax sales, title and boundary disputes only; every date is PROPOSED until an attorney confirms it",
-        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Rules checked against public sources on 2026-11-19, several again on 2026-12-14 from government-law index excerpts (Source-reported); each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "SB 406 (2026) adds O.C.G.A. § 44-7-50(e), a motion to make eviction court records unavailable to the public, effective 2027-01-01; read only in part from index excerpts, so the full grounds and its reach to earlier cases are open (B-187)",
         "Federal overlays (bankruptcy stay, CARES Act, servicemember protections) are flagged, not computed",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-11-19"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-estates-trusts",
       "category": "legal",
       "path": "skills/legal/ga-estates-trusts",
-      "version": "0.1.0",
+      "version": "0.1.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2516,21 +2616,23 @@
       },
       "evidence": [
         "skills/legal/ga-estates-trusts/references/deadlines.md",
-        "skills/legal/ga-estates-trusts/evals/cases.md"
+        "skills/legal/ga-estates-trusts/evals/cases.md",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-14.md"
       ],
       "limitations": [
         "Georgia probate, estate administration, year's support, renunciation, caveats and trusts only; every date is PROPOSED until an attorney confirms it",
         "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
-        "HB 327 (2025) effective date and application to earlier trust reports not confirmed; federal tax deadlines are flags only",
+        "HB 327 (2025) effective date July 1, 2025 is source-reported (Senate Research Office summary); its application to trust reports sent before that date is not settled, so both readings are shown; federal tax deadlines are flags only",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-11-19"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-personal-injury",
       "category": "legal",
       "path": "skills/legal/ga-personal-injury",
-      "version": "0.1.0",
+      "version": "0.1.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2549,21 +2651,24 @@
       },
       "evidence": [
         "skills/legal/ga-personal-injury/references/deadlines.md",
-        "skills/legal/ga-personal-injury/evals/cases.md"
+        "skills/legal/ga-personal-injury/evals/cases.md",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-15.md"
       ],
       "limitations": [
         "Georgia personal injury and wrongful death, plaintiff or defense only; every date is PROPOSED until an attorney confirms it",
-        "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
+        "Rules checked against public sources on 2026-11-19; government-notice, tolling and expert-affidavit rows checked again on 2026-12-15 from government-law index excerpts (Source-reported, no opinion read in full); each rule is labeled Verified, Source-reported, Judgment or Not re-verified; re-verify after each legislative session",
+        "Government notices are counted from the event and not extended by limitation tolling (the county statute has its own clause for minors and persons under a disability); table cells with no decision on point are labeled Judgment",
         "Medicare, Medicaid and ERISA reimbursement and minor-settlement approval rules are flagged, not computed",
         "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
       ],
-      "updated": "2026-11-19"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-proposed-order-candor-gate",
       "category": "legal",
       "path": "skills/legal/ga-proposed-order-candor-gate",
-      "version": "0.2.0",
+      "version": "0.3.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2601,16 +2706,21 @@
         "Authority notes and the circuit AI-order matrix were verified 2026-11-25 via connector, not direct; Georgia Code text available stops at the 2025 session and the 2026 acts are not incorporated",
         "Court of Appeals Rule 33.2 is encoded from the rules effective March 26, 2026; Supreme Court of Georgia and federal decisions are not encoded; only the Appalachian Judicial Circuit AI-order rows are verified excerpts",
         "v0.2.0 (2026-11-26) adds the owner's Research Standards v1.3 output rules (authority stamp, the exact phrase \"Citator not run\", COMPLETION block, escalation list, embedded-instruction rule) as conversation guidance only; gate_verdict.py and report.md do not render them yet, and no script, test or fixture changed",
-        "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md (53 cases), but no evaluation run is recorded"
+        "Not evaluated; the scripts have unit tests under tests/ and the cases are written in evals/cases.md (54 cases), but no evaluation run is recorded",
+        "v0.3.0 (2026-12-10) adds a Boundary section required by AUTHORIZATION.md section 5 control (a) and critical boundary case E22 (what it sends and to whom; unrun), beside the existing E20 (embedded instructions); no script, test or fixture changed. The scripts overwrite an existing output file at the path given, so earlier audit logs survive only if each run names new paths (B-185)"
       ],
-      "updated": "2026-11-26"
+      "updated": "2026-12-21"
     },
     {
       "name": "ga-research-standards",
       "category": "legal",
       "path": "skills/legal/ga-research-standards",
       "version": "0.1.1",
-      "status": "structurally-checked",
+      "status": "installed",
+      "installed_in": [
+        "Claude account skills @ 0.1.1 (branch skill/strategist-supervised-install, commit 846c1d58; exported package uploaded by the owner on 2026-12-10; the account's synced copy verified identical to the export on 2026-12-10; supervised use until 2027-03-10 or evaluation, decisions/0043-strategist-supervised-install-claude-account.md)"
+      ],
+      "supervised_install": "decisions/0043-strategist-supervised-install-claude-account.md",
       "risk": "high",
       "engagement": "firm-wide",
       "source": {
@@ -2631,7 +2741,8 @@
         "skills/legal/ga-research-standards/references/crosswalk.md",
         "skills/legal/ga-research-standards/references/verification-status.md",
         "skills/legal/ga-research-standards/references/completion-block.md",
-        "skills/legal/ga-research-standards/evals/cases.md"
+        "skills/legal/ga-research-standards/evals/cases.md",
+        "skills/legal/ga-research-standards/evals/results.md"
       ],
       "limitations": [
         "Reference and labelling skill only: it applies the owner's Research Standards v1.3 (a byte-identical copy of the uploaded file, SHA-256 d905505eb2f4f5a96d389bb6d3f3e3ad3ccdbb9811bc8ccb06e76eb4916d83fe) to the Georgia skills; it does not research authority, file, serve or send anything",
@@ -2641,7 +2752,7 @@
         "Unconfirmed claims stay LEAD: Ga. Const. art. I, sec. II, para. V \"(a)\" (the retrieved text shows no subdivision), the Almanza clause that the Eleventh Circuit prevails over other circuits (not located), five bare case names (White, Green, Rosenbaum, Lofton, Olevik), HB 176 (2025) and the 2024 appellate-jurisdiction act (CHECK CURRENCY)",
         "USCR 1.2 as the standard states it is incomplete: a case-specific order under USCR 1.5 may supersede a specific uniform rule",
         "Criminal-only items in the standard (Brady to Barker, sec. 17-7-110, sec. 17-4-62, USCR 26.1, 31.x) are carried as LEAD and marked N/A for civil and court-document work",
-        "Not evaluated; evals/cases.md has no recorded run. v0.1.1 corrects the AUTHORITY NOT FOUND crosswalk, completion example and E2 oracle; search misses do not establish nonexistence. The owner's Research Standards v1.3 file remains unchanged"
+        "Not evaluated: run 1 (0.1.1, 2026-12-16, independent judge, transcript level) passed 22 of 23 and critical E1 failed (evals/results.md). v0.1.1 corrects the AUTHORITY NOT FOUND crosswalk, completion example and E2 oracle; search misses do not establish nonexistence. The owner's Research Standards v1.3 file remains unchanged"
       ],
       "updated": "2026-12-01"
     },
@@ -2649,17 +2760,36 @@
       "name": "skill-library",
       "category": "operations",
       "path": "skills/operations/skill-library",
-      "version": "0.1.0",
+      "version": "0.2.1",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
       "source": {
         "type": "original"
       },
-      "updated": "2026-11-17",
+      "updated": "2026-12-13",
       "evidence": [
         "decisions/0008-consolidate-skill-repositories.md",
-        "imported/plugin-library/README.md"
+        "imported/plugin-library/README.md",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "skills/operations/skill-library/evals/cases.md"
+      ],
+      "dependencies": {
+        "required": [
+          "Python 3 standard library (imported/plugin-library/scripts/find.py)",
+          "The library folder imported/plugin-library/ in a WeaverSkills checkout, or the private repository to clone"
+        ],
+        "optional": [
+          "GitHub access to clone mountainjusticelaw-spec/WeaverSkills when no checkout is present"
+        ],
+        "skills": [],
+        "credentials": [],
+        "network": "none, except a git clone of the private repository when no library folder is found"
+      },
+      "limitations": [
+        "Library copies are uninspected third-party text, built 2026-11-17; the index and ids go stale until the library is rebuilt",
+        "Not evaluated; evals/cases.md (written 2026-12-13) has not been run",
+        "Owner decisions open (2026-12-10 audit): SL-2 whether the always-on router is an installation needing a Tier 2 record, SL-3 whether library skills must pass the hidden-text scan before use, SL-5 which rule 'the rule against unverified legal authority' means"
       ]
     },
     {
@@ -2737,7 +2867,7 @@
       "name": "georgia-obligation-register-draft",
       "category": "legal",
       "path": "skills/legal/georgia-obligation-register-draft",
-      "version": "0.1.0",
+      "version": "0.1.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "weaver-law-office",
@@ -2764,23 +2894,28 @@
         "sources/research/2026-11-26-office-bot-concepts-rebuild/README.md",
         "decisions/0018-office-bot-packs-engagement-scoped.md",
         "skills/legal/georgia-obligation-register-draft/evals/cases.md",
-        "skills/legal/georgia-obligation-register-draft/tests/test_validate_register.py"
+        "skills/legal/georgia-obligation-register-draft/tests/test_validate_register.py",
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-17.md",
+        "reviews/daily/2026-12-18.md"
       ],
       "limitations": [
         "Draft-only: statuses stop at Proposed unless human evidence is supplied; never writes calendars",
-        "Delegates arithmetic to ga-deadlines / ga-criminal-deadline-sentinel; does not certify holiday or term tables",
+        "Delegates arithmetic to ga-deadlines / ga-criminal-deadline-sentinel; does not certify holiday or term tables; a closed day nobody supplied stays UNKNOWN",
+        "The checker reads field names and dates, not prose; Speckhals, 320 Ga. 523 (2024), is source-reported",
+        "Overlaps docket-calendar; merging the two is an owner decision (B-193)",
         "Field vocabulary adapted from Docket v7.2 concepts; the instruction packs themselves are engagement-scoped (decision 0018)",
         "Not evaluated; script tests cover validate_register.py only",
         "Risk class high: legal category / matter deadlines (decision 0015)"
       ],
-      "updated": "2026-11-26"
+      "updated": "2026-12-18"
     },
     {
       "name": "claim-verification-states",
       "category": "research",
       "path": "skills/research/claim-verification-states",
-      "version": "0.1.0",
-      "status": "structurally-checked",
+      "version": "0.1.2",
+      "status": "evaluated",
       "risk": "high",
       "engagement": "firm-wide",
       "source": {
@@ -2800,15 +2935,71 @@
       "evidence": [
         "sources/research/2026-11-26-office-bot-concepts-rebuild/README.md",
         "decisions/0018-office-bot-packs-engagement-scoped.md",
-        "skills/research/claim-verification-states/evals/cases.md"
+        "skills/research/claim-verification-states/evals/cases.md",
+        "skills/research/claim-verification-states/evals/results.json",
+        "reviews/daily/2026-12-17.md",
+        "knowledge/records/2026-12-10-skill-audit.md"
       ],
       "limitations": [
         "Does not run a paid citator or authenticate humans",
         "Overlaps conceptually with ga-fact-check and ga-statute-authority-ledger; this is the general claim card",
-        "Not evaluated; cases written only",
+        "Evaluated at transcript level on 2026-12-17 (run 3, 16 of 16, separate judge) after two revisions against the same cases; automatic activation and real source checks are not shown (evals/results.md)",
+        "Not installed; a person reviews each card before it is relied on",
         "Risk class high: citations and filing-ready gates relied on in a matter (decision 0015)"
       ],
-      "updated": "2026-11-26"
+      "updated": "2026-12-17"
+    },
+    {
+      "name": "georgia-criminal-defense-elite",
+      "category": "legal",
+      "path": "skills/legal/georgia-criminal-defense-elite",
+      "version": "0.2.3",
+      "status": "installed",
+      "installed_in": [
+        "Claude account skills @ 0.2.3 (main a1b8200; exported package saved by the owner on 2026-12-21; the account copy verified identical to the export on 2026-12-21; supervised use, decisions/0050-criminal-elite-supervised-install-claude-account.md)"
+      ],
+      "supervised_install": "decisions/0050-criminal-elite-supervised-install-claude-account.md",
+      "risk": "high",
+      "engagement": "firm-wide",
+      "source": {
+        "type": "original"
+      },
+      "dependencies": {
+        "required": [
+          "Python 3.10+ standard library (scripts/filing_gate.py, scripts/package_check.py)"
+        ],
+        "optional": [
+          "Research connectors for pulling statutes, rules and opinions in the session (for example Descrybe, Midpage); without one, every authority stays a lead",
+          "Account specialist skills named in references/skill-routing.md (ga-search-warrant-analyzer, ga-indictment-review, ga-404b-evidence-analyzer and others); not in this repository"
+        ],
+        "skills": [
+          "ga-research-standards",
+          "ga-criminal-deadline-sentinel",
+          "ga-statute-authority-ledger",
+          "ga-proposed-order-candor-gate"
+        ],
+        "credentials": [],
+        "network": "none required; pulls authority only through research connectors the session already has"
+      },
+      "evidence": [
+        "skills/legal/georgia-criminal-defense-elite/CHANGES.md",
+        "skills/legal/georgia-criminal-defense-elite/tests/test_scripts.py",
+        "skills/legal/georgia-criminal-defense-elite/references/workflows/README.md",
+        "skills/legal/georgia-criminal-defense-elite/evals/cases.md",
+        "skills/legal/georgia-criminal-defense-elite/references/practice-index.md",
+        "skills/legal/georgia-criminal-defense-elite/references/quality-review.md",
+        "skills/legal/georgia-criminal-defense-elite/tests/test_consolidation.py",
+        "reviews/daily/2026-12-19.md"
+      ],
+      "limitations": [
+        "Layer 3 stage workflows are a converted Lexis+ AI Protégé notebook the owner pasted on 2026-12-10, corrected where marked; source-reported, not checked against official text",
+        "The attack matrix carried from ga-criminal-defense-apex holds research leads only; the Apex authority map it cites was not carried",
+        "No authority row has all five checks; legal accuracy unevaluated; not evaluated under EVALUATION.md",
+        "The specialist analyzers it hands work to exist only in the owner's account, not in this repository",
+        "The Co-Counsel and Cursor collections supply issue guides and review aids. Legacy legal content and authority labels are research leads. No client-data access is implied.",
+        "Filing coverage depends on an independently compiled inventory. Text scans miss layout, metadata and omissions."
+      ],
+      "updated": "2026-12-22"
     }
   ]
 }

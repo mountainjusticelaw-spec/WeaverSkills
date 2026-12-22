@@ -35,6 +35,8 @@ repository rules in foundation/FOUNDATION.md:
   9. A version-pinned Python dependency named in a catalog entry's `dependencies` (for example
      "pypdf>=7.2.0,<8 (...)") has exactly the same specifier in the package's requirements file
      (scripts/requirements.txt or requirements.txt), so the catalog cannot drift from what installs.
+  10. Every name in a catalog entry's `dependencies.skills` is a list of strings naming another
+     skill in catalog.json, so a skill cannot route to a sibling that does not exist.
 
 Requires PyYAML (pip install -r scripts/requirements.txt).
 
@@ -404,7 +406,27 @@ def check_catalog(root: Path, errors: list[str]) -> set[str]:
         for evidence in entry.get("evidence", []) or []:
             if not (root / evidence).exists():
                 errors.append(f"{label}: evidence path '{evidence}' does not exist")
+    check_skill_dependencies(skills, seen_names, errors)
     return catalogued
+
+
+def check_skill_dependencies(skills: list, names: set[str], errors: list[str]) -> None:
+    """Item 10: each `dependencies.skills` name must be another catalogued skill."""
+    for entry in skills:
+        if not isinstance(entry, dict) or not isinstance(entry.get("dependencies"), dict):
+            continue
+        label = f"catalog.json '{entry.get('name')}'"
+        wanted = entry["dependencies"].get("skills")
+        if wanted is None:
+            continue
+        if not isinstance(wanted, list) or not all(isinstance(item, str) for item in wanted):
+            errors.append(f"{label}: dependencies.skills must be a list of strings")
+            continue
+        for dependency in wanted:
+            if dependency == entry.get("name"):
+                errors.append(f"{label}: dependencies.skills names the skill itself")
+            elif dependency not in names:
+                errors.append(f"{label}: dependencies.skills names '{dependency}', which has no catalog.json entry")
 
 
 def check_skill_md(skill_dir: Path, name: str, label: str, errors: list[str]) -> None:

@@ -1,9 +1,9 @@
 ---
 name: frontend-design
-description: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.
+description: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults. Use when asked to design, build, restyle or redesign a landing page, website, app screen, dashboard or UI component, or when someone says a page looks generic, templated or like every other app. Not for debugging front-end code, accessibility audits (use accessibility), or page-speed work (use performance).
 license: Complete terms in LICENSE.txt
 ---
-<!-- Modified by WeaverSkills on 2026-11-26; see CHANGES.md. -->
+<!-- Modified by WeaverSkills on 2026-11-26, 2026-12-10 and 2026-12-21; see CHANGES.md. -->
 
 # Frontend Design
 
@@ -53,7 +53,7 @@ Work in two passes. First, brainstorm a short design plan based on the client's 
 
 Then review that plan against the brief before building: if any part of it reads like the generic default you would produce for any similar page (work through a similar prompt to see if you arrive somewhere similar) rather than a choice made for this specific brief — revise that part, say what you changed and why. Only after you've confirmed the relative uniqueness of your design plan should you start to write the code, following the revised plan.
 
-When writing the code, be careful of structuring your CSS selector specificities. It's easy to generate CSS classes that cancel each other out (especially with a type-based selector like .section and an element-based selector like .cta). This can happen often with padding/margin between sections.
+When writing the code, be careful of structuring your CSS selector specificities. It's easy to generate CSS classes that cancel each other out (especially with an element-based selector like section a and a class selector like .cta). This can happen often with padding/margin between sections.
 
 ## Restraint and self-critique
 

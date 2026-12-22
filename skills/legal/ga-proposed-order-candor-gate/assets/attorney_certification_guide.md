@@ -15,7 +15,7 @@ It does not draft the certification, fill in a court's form, pre-sign, or choose
 
 ## What the attorney does
 
-1. Get the court's own form from the order itself (the Appalachian superior-court order, for example, attaches its Exhibit A) or from the clerk or chambers.
+1. Get the court's own form from the order itself (the Appalachian superior-court order, for example, attaches its Exhibit A) or from the clerk or chambers. Some orders have no form and want a statement in the paper itself, before the signature block; take its wording from the order.
 2. Decide whether AI was used in the way the order describes, counting this gate's review if the order reaches AI used to "review" a filing. That decision is yours; the gate lists the trigger language and stops.
 3. Complete and sign the court's form yourself. A mistake, lack of technical expertise or time pressure is not accepted as a good-faith excuse under the Appalachian order as excerpted.
 4. Record the signature in the ledger (`certification_status: signed_by_attorney`, with the reviewer and the date under `attorney`) and re-run the gate so the audit log reflects it. Recording it does not change the verdict.

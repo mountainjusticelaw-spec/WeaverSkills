@@ -8,13 +8,14 @@ description: >
   "pauper's affidavit Georgia", "I got served and have no attorney".
   Covers the rights and limits of self-representation in Georgia, how
   to read the summons and tell whether the case is in Superior, State,
-  or Magistrate Court, the 30-day answer clock, the pauper's affidavit
+  or Magistrate Court, the 30-day answer clock (7 days for an eviction
+  under O.C.G.A. § 44-7-51(b)), the pauper's affidavit
   for fee waiver under O.C.G.A. § 9-15-2, where to find Georgia
   self-help resources, the pro se signature block under O.C.G.A.
   § 9-11-11, and courtroom etiquette and candor. Pro se litigants are
   held to the same procedural rules as licensed attorneys.
 metadata:
-  version: "0.1.0"
+  version: "0.2.3"
 ---
 
 # Pro Se Drafting for Georgia
@@ -48,9 +49,10 @@ court. But two structural limits matter at the outset:
 2. **Cannot represent others or an entity.** Self-representation
    covers the individual only. A corporation, LLC, or other artificial
    entity generally must appear through a licensed attorney — except in
-   Magistrate Court, where an officer or authorized employee may
-   represent the entity under the informal-procedure rules (O.C.G.A.
-   §§ 15-10-40 through 15-10-53). One spouse cannot file for the other;
+   Magistrate Court, where the entity may designate an officer or
+   full-time employee as its agent to represent it, shown by sworn
+   affidavit or supporting documents (Uniform Magistrate Court Rule 31;
+   see `ga-magistrate`). One spouse cannot file for the other;
    a parent cannot file pro se on behalf of an adult child.
 
 The practical takeaway: a pro se filing must clearly **name the relief
@@ -77,7 +79,7 @@ amount above the Magistrate cap:
 |---|---|---|
 | **Superior Court** (O.C.G.A. § 15-6-8) | General jurisdiction; **exclusive** over divorce, equity, title to land, and felonies | 30 days (CPA) |
 | **State Court** (O.C.G.A. § 15-7-4) | Civil actions of **any amount** except the Superior-exclusive subjects; most debt-collection and tort suits land here in counties that have a State Court | 30 days (CPA) |
-| **Magistrate Court** (O.C.G.A. § 15-10-2) | Civil claims up to **$15,000** (§ 15-10-2(5)); dispossessory (no cap on dispossessory money judgments); garnishment within the cap | Per the magistrate summons (informal procedure) |
+| **Magistrate Court** (O.C.G.A. § 15-10-2) | Civil claims up to **$15,000** if filed through December 31, 2026, and up to **$25,000** if filed on or after January 1, 2027 (§ 15-10-2(a)(5), as amended by HB 999 (2026), Act 707, §§ 3 and 4(b)); dispossessory under § 15-10-2(a)(6), where the cap does not limit the judgment for rent (*Atlanta J's, Inc. v. Houston Foods, Inc.*, 237 Ga. App. 415 (1999), decided under the earlier $5,000 cap; check later treatment before relying on it; see `ga-magistrate`); garnishment within the cap | **30 days** after service of a statement of claim (O.C.G.A. § 15-10-43(c)); **7 days** after service of a dispossessory (eviction) summons (O.C.G.A. § 44-7-51(b)) |
 
 Because most counties with high filing volume (Fulton, Cobb, Gwinnett)
 have all three trial courts, do not assume a debt or tort case is in
@@ -91,6 +93,15 @@ Under O.C.G.A. § 9-11-12(a), the defendant must serve an **answer
 within 30 days** after service of the summons and complaint (except as
 otherwise provided). Count carefully — see `ga-deadlines` for time
 computation and Georgia legal holidays.
+
+> ⚠ **Eviction (dispossessory) is the short fuse.** If the papers are a
+> dispossessory summons and affidavit, the answer is due **within 7
+> days** of actual service, not 30 (O.C.G.A. § 44-7-51(b)); if the
+> seventh day is a Saturday, Sunday or legal holiday, it is due the
+> next day that is not. The answer may be oral or written. The 30-day
+> clock below does not apply. Do not rely on the 15-day open-default
+> window for an eviction without first checking O.C.G.A. §§ 44-7-51
+> and 9-11-55. See `ga-magistrate`.
 
 Two safety valves if the deadline is missed:
 
@@ -117,6 +128,13 @@ by filing a **pauper's affidavit** (affidavit of indigence) under
   the court then holds a hearing and decides whether the affiant is in
   fact unable to pay. If the contest succeeds, the filer must pay
   costs or the matter does not proceed.
+- **If you are not represented by a lawyer**, the clerk does not file
+  a civil action presented with a pauper's affidavit right away: a
+  judge first reviews the complaint and enters an order denying filing
+  if it shows on its face "such a complete absence of any justiciable
+  issue of law or fact" that no relief could be granted; otherwise the
+  judge orders it filed (O.C.G.A. § 9-15-2(d)). An order denying
+  filing is appealable like a dismissal.
 - A fee waiver covers court filing costs; it does not automatically
   pay for a private process server or other out-of-pocket litigation
   expenses — confirm scope with the clerk.
@@ -155,9 +173,11 @@ A pro se plaintiff cannot personally serve their own defendant.
 
 - **Service of process** (the summons + complaint) follows **O.C.G.A.
   § 9-11-4** — personal service, service on an agent, the statutory
-  methods including publication under § 9-11-4(f), or acknowledgment/
-  waiver under § 9-11-4.1. Use the **sheriff** or a court-appointed
-  process server.
+  methods including publication under § 9-11-4(f), or a request that
+  the defendant waive service under § 9-11-4(d). Use the **sheriff**, a
+  **certified process server** under § 9-11-4.1 (where the sheriff of
+  the county of service allows them), or a court-appointed process
+  server.
 - **Service of subsequent papers** follows **O.C.G.A. § 9-11-5**, and
   every filed paper must carry a **certificate of service**. See
   `ga-statewide-format` for the certificate template.
@@ -193,16 +213,31 @@ A pro se plaintiff cannot personally serve their own defendant.
 
 ## Common pro se pitfalls in Georgia
 
-1. **Filing in the wrong court** — putting a debt or tort case in
-   Superior Court when the county's State Court is the right forum, or
-   misjudging the $15,000 Magistrate cap.
-2. **Missing the 30-day answer deadline** and not acting within the
-   15-day open-default-as-of-right window under § 9-11-55(a).
+1. **Filing in the wrong court** — putting a matter within the
+   Superior Court's exclusive jurisdiction (see the table above) in
+   State or Magistrate Court, or misjudging the Magistrate cap
+   ($15,000 for cases filed through December 31, 2026; $25,000 for
+   cases filed on or after January 1, 2027). A debt or tort suit may be filed in either State or Superior
+   Court: State Court's civil jurisdiction is concurrent with the
+   Superior Court's (O.C.G.A. § 15-7-4(a)(2)).
+2. **Missing the answer deadline** — 30 days in most cases, and not
+   acting within the 15-day open-default-as-of-right window under
+   § 9-11-55(a); only **7 days** for an eviction (§ 44-7-51(b)).
 3. **Ignoring requests for admission** — under O.C.G.A. § 9-11-36,
    unanswered requests are **deemed admitted**. See `ga-discovery`.
 4. **Omitting the certificate of service** required by § 9-11-5.
 5. **Paying fees the filer can't afford** instead of filing the
    § 9-15-2 pauper's affidavit with the first paper.
+
+## Court orders on AI use
+
+Some Georgia courts and judges have orders on using AI for filings, and the orders differ: one asks for a signed court form, another for a statement above the signature block that names the tool. Some reach proposed orders, evidence, or AI used only to review. Before this paper is filed or goes to chambers:
+
+1. Look for a current order of this court and of the assigned judge: the court's website, the clerk or chambers, and the case docket. If that cannot be done, report the question as open. Finding nothing does not prove that no order exists.
+2. Tell the attorney that AI drafted or checked the paper, and list each AI tool and skill used on it.
+3. Quote what the order requires, mark where it goes in the paper with "[AI CERTIFICATION: ATTORNEY TO COMPLETE]", and leave it open. The attorney, or a filer without one, decides whether the order applies and completes and signs it. Never fill in, sign or reword a certification.
+
+Orders found so far are listed in the `ga-proposed-order-candor-gate` skill, `references/circuit-ai-orders.md`, when that skill is available. A court missing from that list was not checked.
 
 ## Composition
 

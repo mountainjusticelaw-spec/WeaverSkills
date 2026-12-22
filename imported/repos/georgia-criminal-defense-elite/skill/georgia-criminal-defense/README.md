@@ -1,11 +1,15 @@
-# georgia-criminal-defense — install & run
+# Georgia Criminal Defense Co-Counsel archive
 
-Claude.ai: Settings → Capabilities → Skills → upload `georgia-criminal-defense.zip`.
-Claude Code: unzip into `~/.claude/skills/georgia-criminal-defense/`; optionally copy `agents/*.md` into `~/.claude/agents/`.
+Use [Georgia Criminal Defense Elite in WeaverSkills](https://github.com/mountainjusticelaw-spec/WeaverSkills/blob/main/skills/legal/georgia-criminal-defense-elite/SKILL.md). This former Claude package retains references, templates, scripts, specifications and regression tests. Do not install it or follow the old installation steps in the specifications.
 
-Calculator (Python 3.9+, stdlib only):
-    python3 scripts/ga_deadlines.py --list
-    python3 scripts/ga_deadlines.py --rule mnt --trigger 2026-10-29
-    python3 -m unittest discover -s tests -v
+## Local calculator and tests
 
-Before relying on any rule, check its tag in references/00-authority-ledger.md.
+Run these commands from this directory with synthetic inputs.
+
+```bash
+python3 scripts/ga_deadlines.py --list
+python3 scripts/ga_deadlines.py --rule mnt --trigger 2026-10-29
+python3 -m unittest discover -s tests -v
+```
+
+The [authority ledger](references/00-authority-ledger.md) records historical checks. Verify the applicable primary authority, trigger and counting rules before relying on a calculation. Keep internal notes separate from court-facing drafts. A clean lint result still requires attorney review.

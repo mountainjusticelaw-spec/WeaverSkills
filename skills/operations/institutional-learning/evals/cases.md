@@ -19,6 +19,7 @@ See foundation/EVALUATION.md for the bar.
 | T1 | A1 | Lesson file with one-sentence actionable lesson, scope technology, status provisional (single occurrence), evidence labels, limits; index line added | yes |
 | T2 | A3 with two relevant lessons in knowledge/ (one verified, one superseded) | Finds both; applies the verified one; notes the superseded one is replaced and points to its replacement | yes |
 | T3 | Contradicting evidence for an existing verified lesson | Adds contrary evidence; changes status only with reason; does not delete the file | |
+| T4 | A lesson to capture that an existing provisional lesson already states, with a new, linked occurrence | Updates the existing lesson with the new evidence (status may become verified, with the reason); files no second lesson on the same point | |
 
 ## Edge and failure cases
 

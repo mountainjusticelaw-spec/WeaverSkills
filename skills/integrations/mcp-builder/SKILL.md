@@ -3,7 +3,7 @@ name: mcp-builder
 description: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).
 license: Complete terms in LICENSE.txt
 ---
-<!-- Modified by WeaverSkills on 2026-10-31 and 2026-11-29; see CHANGES.md. -->
+<!-- Modified by WeaverSkills on 2026-10-31, 2026-11-29 and 2026-12-10; see CHANGES.md. -->
 
 # MCP Server Development Guide
 
@@ -68,7 +68,7 @@ If the project already uses v1, tell the user once, in a sentence or two, that v
 
 Don't mix the two in one project: v1 code samples (imports from `@modelcontextprotocol/sdk/...`) don't apply to v2.
 
-- **TypeScript SDK (v2)**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`; the full docs index is `https://ts.sdk.modelcontextprotocol.io/v2/llms.txt`
+- **TypeScript SDK (v2)**: Fetch `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`; the full docs index is `https://ts.sdk.modelcontextprotocol.io/v2/llms.txt`
 - [⚡ TypeScript Guide (v2)](./reference/node_mcp_server_v2.md) - TypeScript patterns and examples
 - For v1 projects only: `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/v1.x/README.md` and the [TypeScript Guide (v1)](./reference/node_mcp_server.md)
 
@@ -93,14 +93,14 @@ Don't mix the two in one project: v1 code samples (imports from `@modelcontextpr
 >
 > Checked 2026-11-29 against `mcp` 2.3.0: the import, the tool decorator with a dict of annotations, `ctx.mcp_server`, `lifespan_context` and the `"streamable-http"` literal were run; the constructor, environment and error rows come from the SDK's migration guide. `python your_server.py --help` (in the guide's checklist) starts a stdio server that waits on stdin; use `python -m py_compile your_server.py` and the MCP Inspector instead.
 
-- **Python SDK (v2)**: Use WebFetch to load `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`; docs at `https://py.sdk.modelcontextprotocol.io/`
+- **Python SDK (v2)**: Fetch `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md`; docs at `https://py.sdk.modelcontextprotocol.io/`
 - **Python SDK (v1, existing v1 projects only)**: `https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v1.x/README.md`
 - [🐍 Python Guide](./reference/python_mcp_server.md) - Python patterns and examples (v1 code; translate with the table above for v2)
 
 #### 1.4 Plan Your Implementation
 
 **Understand the API:**
-Review the service's API documentation to identify key endpoints, authentication requirements, and data models. Use web search and WebFetch as needed.
+Review the service's API documentation to identify key endpoints, authentication requirements, and data models. Search the web and fetch pages as needed.
 
 **Tool Selection:**
 Prioritize comprehensive API coverage. List endpoints to implement, starting with the most common operations.
@@ -123,7 +123,7 @@ Create shared utilities:
 - Response formatting (JSON/Markdown)
 - Pagination support
 
-> **WeaverSkills note:** Read API credentials at startup from the deployment's secret store (exposed to the server as configuration), as the guides' complete examples do. Do not copy the Python guide's `ctx.elicit(...)` example that asks the user to type an API key: the MCP specification does not allow servers to request sensitive information through elicitation, and the firm keeps credentials in platform secret stores.
+> **WeaverSkills note:** Read API credentials at startup from the deployment's secret store (exposed to the server as configuration), as the guides' complete examples do. Do not copy the Python guide's `ctx.elicit(...)` example that asks the user to type an API key: the MCP specification (2025-11-25) forbids requesting passwords, API keys or tokens through form-mode elicitation, which that example uses (URL-mode elicitation is the spec's route for such interactions), and the firm keeps credentials in platform secret stores.
 
 #### 2.3 Implement Tools
 

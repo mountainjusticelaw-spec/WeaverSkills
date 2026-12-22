@@ -28,7 +28,7 @@ Status: module where implemented; ✔ = verified core present; ◐ = partial/K-l
 | 4.1 | Seizure tiers, stop duration (Rodriguez) | L4 | P1 | 07 | ◐ | — |
 | 4.2 | Warrants (four corners, Franks, particularity, digital scope) | L4 | P1 | 07 | ◐ | — |
 | 4.3 | Georgia-only grounds (¶ XVI acts; Gary warrant-reliance bar as narrowed by Mobley — SU-9) | L4 | P1 | 07, 10 | ◐ | — |
-| 4.4 | Statements (Miranda, § 24-8-824 hope of benefit, juveniles) | L4 | P1 | 07 | ◐ | — |
+| 4.4 | Statements (Miranda, § 24-8-824 hope of benefit, juveniles — rule 14) | L4 | P1 | 07 | ◐ | — |
 | 4.5 | Identification (Biggers; Georgia lineup statute) | L3 | P1 | 07, 17 | ◐ | — |
 | **5** | **Disclosure** | | | | | |
 | 5.1 | Brady/Giglio/Napue, Kyles | L3 | P1 | 06 | ◐ | — |
@@ -50,7 +50,7 @@ Status: module where implemented; ✔ = verified core present; ◐ = partial/K-l
 | **11** | **Trial advocacy** (voir dire limits, Batson, openings per USCR 10.2, cross scripts, objections, directed verdict, charges) | L3 | P1 | 08, templates | ◐ | All live strategy calls |
 | **12** | **Sentencing & collateral** (recidivism, SVF, sex-offense splits, First Offender, conditional discharge, immigration, registration, firearms) | L4 | P1 | 11 | ◐ | Immigration advice → immigration counsel |
 | **13** | **Probation & revocation** | L4 | P0 | 12 | ✔ | Admissions; testimony with pending charge |
-| **14** | **Juvenile** (jurisdiction, SB 440, transfer, competency) | L3 | P1 | 13 | ◐ | Transfer hearings |
+| **14** | **Juvenile** (jurisdiction, SB 440, transfer, competency) — module 13 DISABLED (SKILL.md rule 14) | L3 | P1 | 13 (disabled) | ◐ | Transfer hearings |
 | **15** | **Appellate** (routes, standards of review, preservation, enumerations) | L4 | P0 | 14, templates | ✔ | Vehicle selection |
 | **16** | **Record relief** (§ 35-3-37, First Offender retroactive, pardons) | L3 | P2 | 14 | ◐ | — |
 | **17** | **Fact investigation** (timeline reconstruction, witness reliability, gap detection) | L4 | P1 | agents, D6 | ◐ | Investigator tasks |

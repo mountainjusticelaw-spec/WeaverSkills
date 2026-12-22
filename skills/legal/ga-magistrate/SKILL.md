@@ -17,7 +17,7 @@ description: >
   DE NOVO to State or Superior Court, none from a default judgment.
   Layers on top of `ga-statewide-format`.
 metadata:
-  version: "0.3.0"
+  version: "0.3.2"
 ---
 
 # Georgia Magistrate Court (Small Claims) — O.C.G.A. § 15-10-2
@@ -45,14 +45,24 @@ The core grants the bundle cares about:
 - **Civil claims up to the statutory cap (O.C.G.A. § 15-10-2(a)(5))**
   — "the amount demanded or the value of the property claimed does not
   exceed $15,000.00" (text current to March 2024 in the firm's
-  snapshot). Verify the current figure before relying on it.
+  snapshot). **HB 999 (2026), Act 707, § 3 raises the figure to
+  $25,000.00, and § 4(b) applies it "to any actions filed on or after"
+  January 1, 2027.** Use the filing date: $15,000 for a statement of
+  claim filed through December 31, 2026, $25,000 for one filed on or
+  after January 1, 2027. The snapshot does not yet show the change;
+  confirm the published Code text when it appears.
 - **Dispossessory and distress-warrant proceedings (O.C.G.A.
   § 15-10-2(a)(6))** — paragraph (6) states no dollar limit, and a
   judgment against the tenant is "for all rents due and for any other
-  claim relating to the dispute" (§ 44-7-55(a)). Whether a rent
-  judgment above $15,000 may be entered in magistrate court is not
-  settled by this package; confirm before filing there. See
-  `ga-county-courts` for county variations in dispossessory practice.
+  claim relating to the dispute" (§ 44-7-55(a)). The Court of Appeals
+  has held that jurisdiction under paragraph (6) is "separate and
+  independent" from paragraph (5) and that the magistrate court could
+  enter judgment for all amounts due under the lease "regardless of
+  whether such amounts exceeded" the paragraph (5) cap (*Atlanta J's,
+  Inc. v. Houston Foods, Inc.*, 237 Ga. App. 415 (1999), decided when
+  the cap was $5,000). Check later treatment of that decision before
+  relying on it. See `ga-county-courts` for county variations in
+  dispossessory practice.
 - **Garnishment and attachment within the cap** (§ 15-10-2(a)(5)),
   "provided that no prejudgment attachment may be granted."
 
@@ -81,11 +91,12 @@ Court Rules**:
   lawyer.** A corporation, sole proprietorship, partnership or
   unincorporated association may designate an officer or full-time
   employee as its agent; the agent shows that status by sworn
-  affidavit or supporting documents (Uniform Magistrate Court Rule 31;
-  Source-reported: unofficial copies read on 2026-12-09 differ, one
-  reading "Any officer or full-time employee", an older one "Any
-  full-time officer or employee"; read the current official rule
-  before relying on a part-time officer). A hired non-employee cannot
+  affidavit or supporting documents (Uniform Magistrate Court Rule 31,
+  which reads "Any officer or full-time employee" in the Council of
+  Magistrate Court Judges' PDF dated 2022-05-06 on georgiacourts.gov;
+  an older unofficial copy reads "Any full-time officer or employee";
+  confirm the current official rule before relying on a part-time
+  officer). A hired non-employee cannot
   appear for the entity.
 
 Do **not** import a State-Court motion form, a § 9-11-56

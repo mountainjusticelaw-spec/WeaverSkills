@@ -5,9 +5,9 @@ The attorney decides whether to accept the matter.
 ## Step 1 — Urgency screen (first)
 
 - Date of the incident? (2 years for injury; 4 for consortium and property damage.)
-- Could any defendant be a city, county, State agency, school district, hospital authority or federal entity? A city vehicle, road defect, jail, school bus or public hospital is a signal. (City 6 months; county 12 months; State 12 months.)
+- Could any defendant be a city, county, State agency, school district, hospital authority or federal entity? A city vehicle, road defect, jail, school bus or public hospital is a signal. (City 6 months; county 12 months; State 12 months, each from the event. A child client, a pending prosecution or an estate with no representative does not extend these, with one exception: § 36-11-1 gives a minor or a person under a disability 12 months after the disability ends to present a **county** claim. Still present within 12 months of the event, and never tell a family a child's county claim is barred at month 13. See references/deadlines.md section 2.)
 - Has anyone received or sent a § 9-11-67.1 offer? Date of receipt? (Acceptance at least 30 days from receipt.)
-- Suit filed or served? Any criminal case arising from the incident (tolling under § 9-3-99; also a Fifth Amendment issue for a defendant)?
+- Suit filed or served? Any criminal case arising from the incident (limitation tolling under § 9-3-99, never for a government notice; also a Fifth Amendment issue for a defendant)?
 - Is the injured person a minor, incapacitated or deceased? Who has standing to bring each claim?
 
 Anything inside 60 days goes to the attorney the same day with the date computed under sub-skill 1.
@@ -30,11 +30,11 @@ Same-incident clients: representing more than one injured person from one crash 
 | Hospital and provider liens | | | | |
 | Letters of protection | | | | |
 
-Letters of protection and provider financing are discoverable after SB 68 (§ 51-12-1.1); record them accurately.
+Letters of protection and provider financing are discoverable under § 51-12-1.1 (SB 68) for causes arising on or after April 21, 2025; record them accurately either way, and record the accrual date.
 
 ## Step 4 — Intake record
 
-Incident facts with sources (report number, photos, witnesses, video, vehicle data), injuries and treatment chronology, lost income, prior injuries and claims, social media, and the client's goals. Preservation letters to defendants and third parties holding video, vehicle data and electronic logs (trucking) go out early — drafted for attorney approval.
+Incident facts with sources (report number, photos, witnesses, video, vehicle data), injuries and treatment chronology, lost income, prior injuries and claims, social media, and the client's goals. Preservation letters to defendants and third parties holding video, vehicle data and electronic logs (trucking) go out early — drafted for the owner's own approval of each letter (decision 0038).
 
 ## Step 5 — Engagement
 

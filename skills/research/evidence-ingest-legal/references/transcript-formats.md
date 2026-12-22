@@ -1,6 +1,6 @@
 # Transcript record formats
 
-Load this file when writing passages, reviews, corrections, or name variants for `scripts/transcript.py`, or when reading its output. All files are UTF-8 JSON. Version 0.4.0 writes and reads the `@1` schemas below.
+Load this file when writing passages, reviews, corrections, or name variants for `scripts/transcript.py`, or when reading its output. All files are UTF-8 JSON. Versions 0.4.0 to 0.5.0 write and read the `@1` schemas below.
 
 ## Line map — `evidence-ingest-legal/transcript-lines@1`
 

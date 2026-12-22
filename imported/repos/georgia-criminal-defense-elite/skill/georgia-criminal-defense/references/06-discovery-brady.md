@@ -10,7 +10,7 @@
 - Witness statements (§ 17-16-7) — after witness testifies? [K — confirm timing].
 - Alibi (§ 17-16-5) [V]: State's written demand within 10 days after arraignment (or as permitted); defense notice within 10 days of demand or 10 days before trial, **whichever is later**; State's rebuttal within 5 days of notice but no later than 5 days before trial. Notice required even if State already knows (State v. Charbonneau, 281 Ga. 46 (2006)); exclusion for bad faith + prejudice (Huckabee v. State, 287 Ga. 728 (2010)); defendant's own testimony needs no notice (Johnson v. State, 272 Ga. 468 (2000)) [A].
 - Witness lists (§ 17-16-8) [V]: State ≥ 10 days before trial; defense within 10 days after State compliance, no later than 5 days before trial; officers may list work contact info (2023 HB 139).
-- 2026: § 17-16-2(d.1) (HB 1283, eff. July 1, 2026) — Family Justice Center partner records not deemed in State's possession merely by co-location [V].
+- 2026: § 17-16-2(d.1) (HB 1283) — Family Justice Center partner records not deemed in State's possession merely by co-location. **[U — QUARANTINED Q-HB1283; do not apply]** Phase 2E: bill-as-passed text (26 HB 1283/AP § 3; also § 4 adds § 17-16-20(b) for misdemeanors and § 2 extends § 17-5-71(b) sexual-assault evidence retention to 10 years) read directly; the 2026 Legislative Counsel summary lists Act 719, effective July 1, 2026; the enacted Act and any subsequent treatment not examined (ledger DV-6, PE-15). The earlier "[V]" label here was inconsistent with the quarantine and is withdrawn.
 - Lab reports: **object in writing ≥ 10 days before trial** to require the analyst (§ 35-3-154.1(e)) — see module 17.
 
 ## 2. Misdemeanor discovery (§ 17-16-20 et seq.) [K]

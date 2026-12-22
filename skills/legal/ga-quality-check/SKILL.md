@@ -15,7 +15,7 @@ description: >
   deadline confirmation via ga-deadlines, and confirmation of the
   correct court and venue. Provides a pre-flight checklist.
 metadata:
-  version: "0.1.0"
+  version: "0.3.1"
 ---
 
 # Georgia Pre-Filing Quality Check
@@ -26,7 +26,8 @@ metadata:
 > substantive review by counsel where stakes warrant.
 
 Use this skill as the **last step** before filing any Georgia court
-document. Two passes, then a pre-flight checklist.
+document. A format pass and a content pass (Passes 1 to 4 below), then
+a pre-flight checklist.
 
 > **WeaverSkills note (2026-11-17).** USCR 6.4 governs motions to compel discovery (see `../ga-law-references/references/court-rules/uniform-superior-court-rules.md`), not the setting of hearings. Do not cite USCR 6.4 as authority for a Rule Nisi or a hearing date. The Rule Nisi is a practice device used with a USCR 6.3 request for oral hearing; USCR 6.3 makes oral argument on summary judgment available on a separate written request filed with the motion or within five days after the response time. Confirm the assigned judge's procedure.
 
@@ -38,17 +39,33 @@ For a `.docx` filing, run `scripts/format-check.py` first:
 python3 scripts/format-check.py path/to/filing.docx
 ```
 
-The format-check script validates the **marketplace format baseline**:
+The **marketplace format baseline** is: US Letter paper; 1-inch
+margins; 12-point body font in Times New Roman, Arial or a similar
+serif; black ink only; double-spaced body; a footer with "Page X of Y",
+the document title and the case number; and continuous line numbering
+down the left margin.
 
-- US Letter paper (8.5" × 11")
-- 1-inch margins on all four sides
-- 12-point body font
-- Acceptable serif/sans family (Times New Roman / Arial)
-- Black ink only (no colored text / highlight / shading)
-- Double-spaced body
-- Footer with PAGE and NUMPAGES fields ("Page X of Y") plus the
-  document title and case number
-- Continuous line numbering down the left margin
+The script checks only part of that baseline. Report each item by
+how it was actually checked, never as "verified by the script" when
+the script does not look at it:
+
+| Item | What `format-check.py` does |
+|---|---|
+| Letter paper | FAIL unless 8.5" × 11" (WARN if landscape); reads the first section only |
+| Margins | FAIL if any margin is under 1"; reads the first section only, so a later section with narrower margins is not checked |
+| Body font size | FAIL if the most common size is under 12 pt; WARN if only some runs are smaller |
+| Font family | PASS if any listed font (Times New Roman, Arial and a few serifs) appears anywhere, even if most text uses another font; WARN otherwise, never FAIL; reads only fonts set directly on text, not fonts set by a style |
+| Black ink | WARN for up to five distinct color, highlight or shading values; FAIL only above five; reads only color set directly on text, so color that comes from a style (a default Word heading, for example) is not seen |
+| Line spacing | FAIL if the most common body spacing is under **1.5**; it does not require double spacing. Paragraphs set to an exact or minimum height are left out of the count, so a mostly single-spaced document with a few double-spaced paragraphs can PASS; a WARN appears only when no paragraph uses ordinary spacing |
+| Footer | FAIL without PAGE and NUMPAGES fields and some title text; it does **not** look for the case number |
+| Line numbering | **Not checked** |
+
+So after the script runs, check by hand: double spacing (a 1.5-spaced
+body, or exact-height single spacing, can pass the script), the font
+used for the body text, colors set by styles (headings, for example),
+the case number in the footer, line numbering, margins in any later
+section, and every WARN line (colored text can pass with only a WARN,
+or with a PASS when the color comes from a style).
 
 Resolve any **FAIL** before continuing. Georgia has **no single
 statewide pleading-paper rule**; the baseline above is the default,
@@ -91,8 +108,8 @@ Whether the source is `.docx`, markdown, or text, verify the
 - [ ] **Controlling authority applied** to the facts — not just cited
 - [ ] **Counter-arguments addressed**
 - [ ] **Specific conclusion** — what exactly should the court do?
-- [ ] **Proposed order** attached or referenced (USCR 6.3/6.4 Rule
-      Nisi where a hearing is sought — see `ga-schedule-hearing`)
+- [ ] **Proposed order** attached or referenced (Rule Nisi with a
+      USCR 6.3 request where a hearing is sought — see `ga-schedule-hearing`)
 
 ### For an affidavit / declaration:
 
@@ -132,7 +149,9 @@ Whether the source is `.docx`, markdown, or text, verify the
   (USCR 6.2 — 30 days) deadlines are correct.
 - **Court / venue** — confirm the filing court is correct
   (Superior vs. State vs. Magistrate, by subject matter and the
-  $15,000 Magistrate cap) and the venue county is proper. See
+  Magistrate cap: $15,000 for cases filed through December 31, 2026,
+  $25,000 for cases filed on or after January 1, 2027, O.C.G.A.
+  § 15-10-2(a)(5) as amended by HB 999 (2026)) and the venue county is proper. See
   `ga-state-court`, `ga-magistrate`, and the venue skills.
 
 ## Pass 4 — Packet consistency
@@ -168,18 +187,31 @@ certificate of service):
 | Deadlines confirmed via `ga-deadlines` | ☐ |
 | Correct court (Superior/State/Magistrate) and venue confirmed | ☐ |
 | Filing fee paid or § 9-15-2 pauper's affidavit attached | ☐ |
+| Court orders on AI use checked for this court and judge (section below) | ☐ |
 
 ## Common Georgia pre-filing failures
 
-1. **Wrong court** — debt or tort suit filed in Superior Court where
-   the county's State Court is the proper forum, or a claim over
-   $15,000 filed in Magistrate Court.
+1. **Wrong court** — a matter reserved to Superior Court filed in
+   State or Magistrate Court, or a claim over the Magistrate cap filed
+   in Magistrate Court ($15,000 if filed through December 31, 2026;
+   $25,000 if filed on or after January 1, 2027). A debt or tort suit may go in either State or
+   Superior Court (O.C.G.A. § 15-7-4(a)(2)).
 2. **Caption omits the file number or county** required by § 9-11-10.
 3. **Missing certificate of service** under § 9-11-5.
 4. **No proposed Rule Nisi** when a hearing date is needed under USCR
    6.3.
 5. **Ignoring an assigned judge's standing case-management order**
    that overrides the default format/procedure (common in Fulton).
+
+## Court orders on AI use
+
+Some Georgia courts and judges have orders on using AI for filings, and the orders differ: one asks for a signed court form, another for a statement above the signature block that names the tool. Some reach proposed orders, evidence, or AI used only to review. Before this paper is filed or goes to chambers:
+
+1. Look for a current order of this court and of the assigned judge: the court's website, the clerk or chambers, and the case docket. If that cannot be done, report the question as open. Finding nothing does not prove that no order exists.
+2. Tell the attorney that AI drafted or checked the paper, and list each AI tool and skill used on it.
+3. Quote what the order requires, mark where it goes in the paper with "[AI CERTIFICATION: ATTORNEY TO COMPLETE]", and leave it open. The attorney, or a filer without one, decides whether the order applies and completes and signs it. Never fill in, sign or reword a certification.
+
+Orders found so far are listed in the `ga-proposed-order-candor-gate` skill, `references/circuit-ai-orders.md`, when that skill is available. A court missing from that list was not checked.
 
 ## Composition
 

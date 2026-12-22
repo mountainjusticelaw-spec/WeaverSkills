@@ -14,7 +14,10 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import sys
+
+QUARANTINE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "quarantine.json")
 
 KINDS = {"statute", "rule", "case", "constitution", "act", "order"}
 TAGS = {"V", "A", "K", "U"}
@@ -41,10 +44,35 @@ def _date(v):
     return dt.date.fromisoformat(v) if v else None
 
 
-def validate(records: list[dict]) -> list[str]:
+def load_quarantine(path: str | None = None) -> dict[str, dict]:
+    """Quarantine items by id (data/quarantine.json). A missing file fails closed (raises)."""
+    with open(path or QUARANTINE_PATH, encoding="utf-8") as fh:
+        return {item["id"]: item for item in json.load(fh)["items"]}
+
+
+def quarantine_stop(cands: list[dict], key: str, quarantine: dict[str, dict] | None = None) -> dict | None:
+    """STOP if any candidate record for `key` is linked to a quarantine item. Runs before any version
+    selection, so a quarantined rule can never be returned as governing law — whatever its tag or dates."""
+    linked = sorted({q for r in cands for q in (r.get("quarantine") or [])})
+    if not linked:
+        return None
+    items = load_quarantine() if quarantine is None else quarantine
+    detail = [f"{q}: {items[q]['action']}" if q in items else f"{q}: unknown quarantine id — treat as quarantined"
+              for q in linked]
+    return {"status": "STOP", "reason": f"'{key}' is QUARANTINED ({', '.join(linked)}) — not verified law; attorney review required",
+            "quarantine": linked, "actions": detail}
+
+
+def validate(records: list[dict], quarantine_ids: set[str] | None = None) -> list[str]:
     errs, ids = [], set()
     for r in records:
         where = f"line {r.get('_line')} ({r.get('id')})"
+        q = r.get("quarantine")
+        if q is not None:
+            if not isinstance(q, list) or not all(isinstance(x, str) and x for x in q):
+                errs.append(f"{where}: quarantine must be a list of quarantine ids")
+            elif quarantine_ids is not None:
+                errs.extend(f"{where}: quarantine id {x} not in data/quarantine.json" for x in q if x not in quarantine_ids)
         for f in REQUIRED:
             if f not in r or r[f] in (None, "", []):
                 errs.append(f"{where}: missing {f}")
@@ -86,6 +114,9 @@ def lookup(records: list[dict], key: str, on: dt.date, today: dt.date | None = N
     cands = [r for r in records if r.get("key") == key]
     if not cands:
         return {"status": "STOP", "reason": f"no authority for key '{key}'"}
+    qs = quarantine_stop(cands, key)
+    if qs:
+        return qs
     kept, warnings = [], []
     for r in cands:
         if r.get("applies_by") == "per_act_clause":
@@ -124,7 +155,10 @@ def select(records: list[dict], key: str, *, offense_date: dt.date | None = None
     cands = [r for r in records if r.get("key") == key]
     if not cands:
         return {"status": "STOP", "reason": f"no authority for key '{key}'"}
-    modes = {r.get("applies_by") for r in cands if r.get("kind") in ("statute", "rule")} or {"procedural_date"}
+    qs = quarantine_stop(cands, key)
+    if qs:
+        return qs
+    modes ={r.get("applies_by") for r in cands if r.get("kind") in ("statute", "rule")} or {"procedural_date"}
     if "per_act_clause" in modes:
         return {"status": "STOP", "reason": "read the Act's applicability clause before selecting"}
     if len(modes) > 1:
@@ -151,7 +185,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     recs = load(a.path)
     if a.cmd == "validate":
-        errs = validate(recs)
+        errs = validate(recs, set(load_quarantine()))
         print("\n".join(errs) if errs else f"OK — {len(recs)} records valid")
         return 1 if errs else 0
     if a.cmd == "lookup":

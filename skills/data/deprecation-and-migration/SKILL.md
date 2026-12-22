@@ -193,7 +193,7 @@ the old one            the app                  a later, separate deploy
 2. **Dual-write.** App writes both `name` and `full_name` on every insert/update. Deploy.
 3. **Backfill.** Copy `name → full_name` for existing rows, in batches, so you don't lock the table.
 4. **Switch reads.** Point the app at `full_name`, keep writing both. Deploy and bake.
-5. **Contract.** Stop writing `name`, then — in a *separate, later* deploy — drop the column.
+5. **Contract.** If `name` is `NOT NULL` with no default, first drop that constraint (`ALTER TABLE ... ALTER COLUMN name DROP NOT NULL`) or give it a default, in a deploy made while both columns are still written; otherwise every insert fails as soon as the app stops writing `name`. Then stop writing `name`, then — in a *separate, later* deploy — drop the column.
 
 Each step is independently deployable and reversible: if step 4 misbehaves, roll the code back and `full_name` is still being populated. Treat each phase as a thin vertical slice — see the `incremental-implementation` skill (not included in this repository).
 

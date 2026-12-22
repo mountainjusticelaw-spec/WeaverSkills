@@ -18,7 +18,7 @@ knowledge/
 
 ## Rules
 
-- **Label every lesson** with its scope (general, industry, technology, or engagement-specific) and its status: `provisional` (seen once or not yet checked), `verified` (confirmed by evidence or repetition, with the evidence linked), or `superseded` (replaced; link the replacement and keep the file).
+- **Label every lesson** with its scope (general, industry, technology, or engagement-specific) and its status: `provisional` (seen once or not yet checked), `verified` (confirmed by evidence or repetition, with the evidence linked; a repeat counts only when its evidence was checked), or `superseded` (replaced; link the replacement and keep the file).
 - **One experience is not a rule.** A provisional lesson becomes firm-wide guidance only through a decision record that cites the evidence.
 - **Keep contrary evidence.** When a later result disagrees, add it to the lesson rather than deleting the earlier finding.
 - **No confidential client material.** Describe the pattern, not the client facts.
@@ -28,6 +28,7 @@ knowledge/
 
 | Date | Lesson | Scope | Status |
 |---|---|---|---|
+| 2026-12-19 | [Before changing a script's output, search every skill's text for instructions that rely on it](lessons/2026-12-19-search-skill-text-for-dependents.md) | general (skill maintenance) | provisional |
 | 2026-11-28 | [A planted-defect check proves nothing until the unchanged code passes in the same harness](lessons/2026-11-28-mutation-checks-need-a-control-run.md) | general (testing) | provisional |
 | 2026-11-27 | [An evaluation input must hand the executor every value its row asks the answer to state](lessons/2026-11-27-evaluation-inputs-must-supply-what-rows-require.md) | general (skill evaluation) | provisional |
 | 2026-11-27 | [A record number taken on a branch is only safe if something checks it again at merge time](lessons/2026-11-27-record-numbers-collide-across-branches.md) | general (numbered records) | provisional |

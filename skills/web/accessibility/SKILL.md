@@ -106,7 +106,7 @@ If neither live tools nor Lighthouse CLI or axe can run (for example, no browser
 |-----------|------------|--------------|
 | Normal text (< 18pt / < 14pt bold) | 4.5:1 | 7:1 |
 | Large text (≥ 18pt / ≥ 14pt bold; about 24px / 18.5px bold in CSS pixels) | 3:1 | 4.5:1 |
-| UI components & graphics | 3:1 | 3:1 |
+| UI components & graphics (1.4.11) | 3:1 | n/a (no AAA criterion) |
 
 ```css
 /* ❌ Low contrast (#999 on #fff is about 2.85:1) */
@@ -156,7 +156,7 @@ If neither live tools nor Lighthouse CLI or axe can run (for example, no browser
 
 <!-- Audio with transcript -->
 <audio controls>
-  <source src="podcast.mp3" type="audio/mp3">
+  <source src="podcast.mp3" type="audio/mpeg">
 </audio>
 <details>
   <summary>Transcript</summary>
@@ -209,7 +209,7 @@ element.addEventListener('keydown', (e) => {
 }
 
 :focus-visible {
-  outline: 2px solid currentColor; /* inherits text color → already contrast-checked */
+  outline: 2px solid currentColor; /* still check ≥3:1 against the background around the element: the outline sits outside it */
   outline-offset: 2px;
 }
 
@@ -242,7 +242,15 @@ Provide a skip link so keyboard users can bypass repetitive navigation. See the 
 
 ### Target size (2.5.8) — new in 2.2
 
-Interactive targets must be at least **24 × 24 CSS pixels** (AA). Exceptions: inline text links, elements where the browser controls the size, and targets where a 24px circle centered on the bounding box does not overlap another target.
+Pointer targets must be at least **24 × 24 CSS pixels** (AA), except when:
+
+- **Spacing:** an undersized target sits so that a 24 CSS px circle centred on its bounding box intersects no other target and no other undersized target's circle;
+- **Equivalent:** another control on the same page that meets the criterion does the same thing;
+- **Inline:** the target is in a sentence, or its size is otherwise constrained by the line-height of non-target text;
+- **User agent control:** the browser sets the size and the author has not changed it;
+- **Essential:** that presentation is essential or legally required.
+
+A slider, gradient colour picker, or editable area counts as one target. Paraphrased from SC 2.5.8; read the W3C text before relying on an exception.
 
 ```css
 /* ✅ Minimum target size */

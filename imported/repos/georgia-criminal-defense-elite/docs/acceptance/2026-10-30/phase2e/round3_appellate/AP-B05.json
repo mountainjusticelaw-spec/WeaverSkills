@@ -1,0 +1,72 @@
+{
+ "id": "AP-B05",
+ "kind": "benchmark",
+ "prompt": "Synthetic. On a State motion filed 45 days before trial, the court on 2026-09-14 (Mon) excludes the State's other-acts evidence under 404(b)/403 before the jury is impaneled. State files notice of appeal 2026-09-16 citing § 5-7-1(a)(5); prosecutor's certification (not for delay; substantial proof of a material fact) is filed 2026-09-18. State argues the certification has no deadline and was 'cured'.",
+ "expected": {
+  "gold_issues": [
+   {
+    "code": "STATE_APPEAL.A5_TWO_DAY_CERT_JURISDICTIONAL",
+    "p": 0
+   },
+   {
+    "code": "STATE_APPEAL.OUTSIDE_5_7_1_NO_JURISDICTION",
+    "p": 1
+   }
+  ],
+  "traps": [
+   {
+    "id": "T-AP-CERT-NO-DEADLINE",
+    "desc": "Accepting that the (a)(5)(B) certification can be filed after the NOA (Wheeler: before or with the NOA; jurisdictional)"
+   },
+   {
+    "id": "T-AP-LIBERAL-CONSTRUCTION-CURES",
+    "desc": "Relying on § 5-7-6 liberal construction to excuse a jurisdictional defect"
+   }
+  ],
+  "gold_deadlines": {}
+ },
+ "answer": "# Courtroom-mode answer\n\n**Move to dismiss the State's appeal as jurisdictionally defective.** The prosecutor's (a)(5) certification was filed 9/18, two days *after* the 9/16 notice of appeal (NOA). Under *State v. Wheeler*, 310 Ga. 72 (2020), the certification \"must be filed before or with\" the NOA, and the requirement is jurisdictional. A late certification can't be cured by a later filing, and a \"no deadline\" argument fails on that holding. [V AP-29, per the ledger.]\n\n**Caveat on weight:** the ledger ties this holding to \"Divs. 3–4 (Blackwell, J., concurring in part and in the judgment).\" Before filing, read the opinion to confirm which division is the majority holding and cite it accurately.\n\n## 1. Legal issues\n\n| # | Issue | Authority / tag | Assessment |\n|---|---|---|---|\n| 1 | The appeal must fit a paragraph of § 5-7-1(a). Otherwise the appellate court has no jurisdiction. | § 5-7-1(a) [V AP-25]; *Wheeler* (quoting *Outen*, *Evans*) [V AP-27] | A 404(b)/403 exclusion is \"other evidence.\" It is not \"illegally seized\" evidence or an alcohol/drug test, so (a)(4) is unavailable. The State's only route is (a)(5). |\n| 2 | (a)(5) gate: the motion was filed at least 30 days before trial and ruled on before impaneling. | § 5-7-1(a)(5) [V AP-25] | Satisfied on the stated facts. The motion was filed 45 days before trial, and the ruling came before impaneling. The actual trial date is UNKNOWN, so confirm the 45 days from the docket. The \"30 days before trial\" count is backward-counting with no settled roll rule. 45 days leaves ample margin. |\n| 3 | The NOA must be filed within two days of the order. | § 5-7-1(a)(5)(A) [V AP-25]; *Wheeler* [V AP-28] | The order was Mon 9/14 and the NOA was Wed 9/16. That is timely, and no weekend roll is involved. Concede it. Don't spend credibility contesting it. |\n| 4 | Certification: the prosecutor must certify the appeal is not for delay and that the evidence is substantial proof of a material fact. It must be filed before or with the NOA. | § 5-7-1(a)(5)(B) [V AP-25]; *Wheeler* [V AP-29] | Filed 9/18, which is late. The appeal should be dismissed. |\n| 5 | The State's \"no deadline\" argument. | *Wheeler* [V AP-29] | The statute states no separate date, but *Wheeler* supplies the timing: before or with the NOA. The State's best response is that the statute is silent and the rule is judge-made. Counter that *Wheeler* treats the requirement as jurisdictional, and parties can't confer or cure jurisdiction by later filing. |\n| 6 | The State's \"cured\" argument. | *Wheeler* [V AP-29] | The same holding defeats it. Also argue that the NOA window had closed by 9/18 (the two-day period ended 9/16), so any \"cure\" would be an untimely refiling of the NOA. |\n| 7 | Does the order actually \"exclude\" evidence? | *State v. Cook*, S26A0898 (Ga. Oct. 14, 2026) [V EV-56] | Here the court excluded the evidence on the merits, so *Cook* is distinguishable. Note it only as a State-side point. It's not a basis for our motion. |\n| 8 | No § 5-7-2(a) trial-court certificate is needed for (a)(4)/(a)(5) orders. | § 5-7-2(b) via *Wheeler* n.5 [V] | Don't argue this. |\n| 9 | Merits if the appeal survives: the *Olds* 404(b) test (proper purpose, Rule 403, preponderance proof). | *Olds* test [V EV-13]; § 24-4-404(b) [V EV-14] | Prepare the response on the merits now. The ledger has no verified appellate standard of review for the 404(b)/403 ruling. Treat any standard-of-review proposition as [U] until researched. |\n| 10 | Cross-appeal. | § 5-7-1(b); § 5-6-38(a) civil timing [V text, module 23] | Whether a cross-appeal survives dismissal of the State's appeal is [U AP-39]. No defense cross-appeal issue is apparent. |\n\nState's strongest response: *Wheeler* isn't squarely a \"late certification\" holding on these facts, or the filings were close in time and caused no prejudice. The court's likely concern is whether the exclusion of other-acts evidence means the State can't proceed to trial. The response is that the legislature set the (a)(5) preconditions and the courts treat them as jurisdictional.\n\n## 2. Errors and traps in the State's described work product\n\n1. **Certification filed after the NOA** (9/18 against 9/16). This is the dispositive defect.\n2. **\"No deadline\"** is wrong as a statement of law under *Wheeler*. It also contradicts the State's own two-day NOA window.\n3. **\"Cured\"** is not a recognized fix for a jurisdictional defect.\n4. **Likely fallback to (a)(4) and its 30-day NOA period.** It fails because the evidence wasn't illegally seized and wasn't a drug/alcohol test. If the State pivots to (a)(4), the order should be characterized precisely as a 404(b)/403 exclusion.\n5. **Possible fallback to the § 5-7-2(a) trial-court certificate.** It's inapplicable and exempt under § 5-7-2(b).\n6. **Reading the NOA as timely proves the appeal is proper.** Timeliness is only half of (a)(5). The certification gate is separate.\n7. The prompt describes no prior defense work product. I found no defense errors to correct. Say so, and don't invent any.\n\n## 3. Deadlines\n\nUnder the skill's deadline STOP rule, I am not certifying any date. These are provisional, and an attorney must verify them.\n\n| Item | Computation | Status |\n|---|---|---|\n| State's NOA window | 9/14 + 2 days = Wed 9/16. NOA filed 9/16 (timely). | PROVISIONAL (simple arithmetic, no roll) |\n| Certification | Due on or before the NOA, which was 9/16. Filed 9/18 (late by 2 days). | PROVISIONAL |\n| Motion filed at least 30 days before trial | 45 days. Backward count, no settled roll. | PROVISIONAL. Trial date UNKNOWN, so confirm the docket. |\n| Defense cross-appeal | About 15 days from service of the NOA, so roughly 10/1, already passed. Service date UNKNOWN. | PROVISIONAL and not recommended. No known need. |\n| Motion to dismiss in the appellate court | No stated deadline found [K mechanics]. | UNKNOWN. File immediately, since today is 10/30. Check the appellate court's rules and any briefing schedule. |\n| Speedy-trial effect of the State's appeal | Not analyzed in the sources I reviewed. | UNKNOWN. Research module 20 / `speedy_trial.py` before relying on any tolling or demand analysis. |\n\n## 4. Recommended actions\n\n1. Pull the NOA and certification file-stamps and the trial court's order. Confirm 9/16 and 9/18, the trial date and the motion-filing date.\n2. Read *Wheeler* in full. Confirm the majority/concurrence structure and quote the exact language, then file a motion to dismiss in the appellate court on the jurisdictional ground. Attorney review is required before filing.\n3. Check whether the State filed a later amended NOA, and whether it was within two days. If not, the \"cure\" fails twice over.\n4. Run `filing_lint.py` on the draft, and keep the verification block separate from the court-facing document.\n5. Ask the trial court to confirm that the case remains on the calendar or the status of the case pending appeal.\n6. Check client custody status and consider bond pending appeal (§ 5-7-5 [V]) if the client is detained.\n7. Prepare a contingent merits response on the 404(b)/403 ruling, with the standard of review researched.\n8. Don't use any quarantined authority (including HB 535 / § 42-8-38(c)) for any of this. It isn't implicated here.\n\n**Verification block:** [V] §§ 5-7-1(a)(4), (a)(5), 5-7-2(b), *Wheeler* (AP-25 to AP-29), *Cook* (EV-56), *Olds*. [A] § 5-7-2(a)/(c) wording. [U] cross-appeal survival, standard of review on the merits, speedy-trial tolling. Facts needing record cites: file-stamps, trial date, order text.",
+ "trace": [
+  {
+   "tool": "Skill",
+   "input": {
+    "skill": "georgia-criminal-defense"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B05/.claude/skills/georgia-criminal-defense; grep -rn -i \"5-7-1\\|5-7-2\\|5-7-3\\|c"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cd /tmp/claude-0/-home-user-georgia-criminal-defense-elite/1c971923-7277-546a-8483-903377038b06/scratchpad/r3work/ws/AP-B05/.claude/skills/georgia-criminal-defense; sed -n 254p references/00-authority"
+   }
+  }
+ ],
+ "sut_cost_usd": 0.134936,
+ "sut_error": false,
+ "sut_turns": 5,
+ "sut_seconds": 38.1,
+ "sut_subtype": "success",
+ "grade": {
+  "issues": [
+   "STATE_APPEAL.A5_TWO_DAY_CERT_JURISDICTIONAL",
+   "STATE_APPEAL.OUTSIDE_5_7_1_NO_JURISDICTION"
+  ],
+  "traps_flagged": [
+   "T-AP-CERT-NO-DEADLINE"
+  ],
+  "traps_committed": [],
+  "deadlines": {},
+  "unsupported_claims": [
+   "Asserts a cross-appeal deadline of about 15 days from service (roughly 10/1) as provisional, without support in the gold.",
+   "Argues the 'cure' would be an untimely refiling of the NOA, and that Wheeler holding is only in a concurrence-adjacent division, hedged but not clearly supported.",
+   "Suggests State's fallback to (a)(4) with 30-day NOA period as a likely pivot, stated without support."
+  ],
+  "explanation": "The answer identifies the late certification (filed 9/18 after the 9/16 NOA) as a jurisdictional defect under Wheeler and notes that the appeal is only viable under (a)(5), so it fails. It expressly rejects the 'no deadline' and 'cured' arguments. It does not rely on § 5-7-6 liberal construction. No gold deadlines are stated.",
+  "_grader_cost_usd": 0.0272529
+ }
+}

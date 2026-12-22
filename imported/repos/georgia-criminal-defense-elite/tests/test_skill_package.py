@@ -1,4 +1,4 @@
-"""Checks on the canonical skill folder: structure, links, authority map hygiene, and no client data.
+"""Check the archived references and pointers to Elite in WeaverSkills.
 
 These tests check the package, not the law. Passing them does not verify any authority.
 """
@@ -9,6 +9,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / ".cursor" / "skills" / "georgia-criminal-defense-elite"
+RETIRED = (SKILL, ROOT / "skill", ROOT / "skill" / "georgia-criminal-defense")
+ELITE = (
+    "https://github.com/mountainjusticelaw-spec/WeaverSkills/blob/main/"
+    "skills/legal/georgia-criminal-defense-elite/SKILL.md"
+)
 MAP = SKILL / "references" / "core" / "georgia-authority-map.md"
 STATUSES = ("VERIFIED", "PARTIAL", "UNVERIFIED", "WATCH", "SUPERSEDED")
 
@@ -17,13 +22,27 @@ def _text_files():
     return [p for p in SKILL.rglob("*") if p.is_file() and p.suffix in {".md", ".csv"}]
 
 
-def test_frontmatter_has_name_and_description():
-    text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-    assert text.startswith("---\n")
-    front = text.split("---", 2)[1]
-    assert re.search(r"^name: georgia-criminal-defense-elite$", front, re.M)
-    desc = re.search(r"^description: (.+)$", front, re.M)
-    assert desc and 100 < len(desc.group(1)) < 1024
+def test_retired_entry_points_are_absent():
+    for directory in RETIRED:
+        assert not (directory / "SKILL.md").exists(), directory
+        assert not (directory / "README.md").read_text(encoding="utf-8").startswith("---"), directory
+
+
+def test_active_docs_point_to_elite_and_local_links_resolve():
+    docs = [directory / "README.md" for directory in RETIRED]
+    docs += [
+        ROOT / "AGENTS.md",
+        ROOT / "README.md",
+        ROOT / "georgia-crim-defense/README.md",
+        ROOT / "docs/adr/0001-architecture.md",
+        ROOT / "docs/reconciliation/CONFLICT_SUPERSESSION_MAP.md",
+    ]
+    for path in docs:
+        links = re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8"))
+        assert ELITE in links, path
+        for link in links:
+            if not link.startswith(("https://", "http://", "#")):
+                assert (path.parent / link.split("#")[0]).exists(), (path, link)
 
 
 def test_every_referenced_file_exists():
@@ -35,11 +54,14 @@ def test_every_referenced_file_exists():
     assert not missing, missing
 
 
-def test_every_module_file_is_routed_from_skill_md():
-    hub = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-    unrouted = [p.name for p in (SKILL / "references").glob("[0-9][0-9]-*.md") if f"references/{p.name}" not in hub]
-    unrouted += [p.name for p in (SKILL / "references" / "core").glob("*.md") if f"references/core/{p.name}" not in hub]
-    assert not unrouted, unrouted
+def test_archive_inventory_covers_every_topic_and_core_reference():
+    inventory = (SKILL / "README.md").read_text(encoding="utf-8")
+    refs = SKILL / "references"
+    topics = list(refs.glob("[0-9][0-9]-*.md"))
+    core = list((refs / "core").glob("*.md"))
+    assert len(topics) >= 21 and len(core) >= 7
+    for path in topics + core:
+        assert f"]({path.relative_to(SKILL).as_posix()})" in inventory, path
 
 
 def _map_rows():
@@ -116,9 +138,10 @@ def _core(name):
 
 
 def test_matter_reads_require_access_check():
-    hub = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-    assert "AuthContext.assert_matter_access(matter_id)" in hub
-    assert "not that the requester may see it" in hub
+    safeguards = (SKILL / "README.md").read_text(encoding="utf-8")
+    assert "AuthContext.assert_matter_access(matter_id)" in safeguards
+    assert "not that the requester may see it" in safeguards
+    assert "Stop without reading" in safeguards
 
 
 def test_ledger_never_falls_back_into_a_repository():
@@ -173,3 +196,69 @@ def test_revocation_credit_counts_confinement_days_only():
     assert "day-for-day credit from the date" not in matrix
     assert "days at liberty after the violation earn no credit" in matrix
     assert "day-for-day credit from the violation date" not in MAP.read_text(encoding="utf-8")
+
+
+def test_hb535_dates_stay_quarantined():
+    # 2026-12-21: HB 535 effective dates and applicability rest on the bill as passed; the enacted Act has not
+    # been examined (skill/georgia-criminal-defense/data/quarantine.json, Q-HB535-*). Any archived line that pairs
+    # HB 535 with a date must say so, and GA-L-26-03 must not read plain VERIFIED.
+    date = re.compile(r"5/5/2026|5/4/2026|7/1/2026|May 5, 2026|July 1, 2026")
+    bad = []
+    for name in ("georgia-authority-map.md", "case-type-attack-matrix.md"):
+        for n, line in enumerate(_core(name).splitlines(), 1):
+            if "HB 535" in line and date.search(line) and "QUARANTINED" not in line and not line.startswith("| 2026-"):
+                bad.append(f"{name}:{n}")
+    assert not bad, bad
+    row = next(cells for ident, cells in _map_rows() if ident == "GA-L-26-03")
+    assert "QUARANTINED" in row[-2] and not row[-2].startswith("VERIFIED"), row[-2]
+# 2026-12-22: § 3(a) of the HB 535 bill as passed names no date. It makes the Act effective on the Governor's
+# approval for offenses committed on or after that date; May 5, 2026 is the approval date the signing record
+# reports. A quotation introduced as preserved or earlier wording is skipped, so recorded history does not trip it.
+HB535_SECTION3A_MISATTRIBUTION = re.compile(
+    r"bill as passed reads[^;.]*?(?:5/5/2026|May 5, 2026|offenses on or after)"
+    r"|§ 3\(a\) makes[^;]*?effective (?:May 5, 2026|5/5/2026)"
+    r"|(?:May 5, 2026|5/5/2026) \(§ 3\(a\)\)"
+)
+
+
+HISTORY_QUOTE = re.compile(r'(?:preserved|earlier stated|previously stated)[^"]{0,40}"[^"]*"')
+
+
+def _hb535_section3a_misattributions(text):
+    return [n for n, line in enumerate(text.splitlines(), 1)
+            if HB535_SECTION3A_MISATTRIBUTION.search(HISTORY_QUOTE.sub("", line))]
+
+
+def _jsonl_text(path):
+    # One line per string value, so each record field is checked on its own.
+    import json
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("//"):
+            out += [v for v in json.loads(line).values() if isinstance(v, str)]
+    return "\n".join(out)
+
+
+def test_hb535_section3a_not_quoted_as_a_date():
+    archive = ROOT / "skill" / "georgia-criminal-defense"
+    paths = [SKILL / "references" / "core" / n for n in ("georgia-authority-map.md", "case-type-attack-matrix.md")]
+    paths += sorted((archive / "references").glob("*.md")) + [archive / "data" / "authorities.jsonl"]
+    bad = [f"{p.relative_to(ROOT)}:{n}" for p in paths for n in _hb535_section3a_misattributions(
+        _jsonl_text(p) if p.suffix == ".jsonl" else p.read_text(encoding="utf-8"))]
+    assert not bad, bad
+
+
+def test_hb535_section3a_check_controls():
+    # Negative controls: wording removed on 2026-12-22. Positive controls: the corrected wording, a preserved
+    # quotation, and the accurate § 3(b) attribution.
+    for line in ("QUARANTINED (the bill as passed reads offenses on or after 5/5/2026), so analyze both",
+                 "HB 535 § 3(a) makes the **trafficking** amendments effective May 5, 2026 for offenses on/after [V]",
+                 "apply to offenses committed on/after May 5, 2026 (§ 3(a)) — QUARANTINED"):
+        assert _hb535_section3a_misattributions(line), line
+    for line in ("§ 3(a) of the bill as passed makes the Act effective on the Governor's approval for offenses committed "
+                 "on or after that date; the signing record reports approval on 5/5/2026",
+                 'earlier text, preserved: "HB 535 § 3(a) makes the trafficking amendments effective May 5, 2026 [V]"',
+                 "QUARANTINED; the bill as passed reads 7/1/2026):"):
+        assert not _hb535_section3a_misattributions(line), line
+
+

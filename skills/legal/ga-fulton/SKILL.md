@@ -16,7 +16,7 @@ description: >
   Standing Case Management Orders. Layers on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.3.0"
+  version: "0.3.2"
 ---
 
 # Fulton County Trial Courts (Atlanta Judicial Circuit)
@@ -30,8 +30,11 @@ metadata:
 Use this skill in addition to `ga-statewide-format` whenever the case
 is in a Fulton County trial court. The **Atlanta Judicial Circuit** is
 a single-county circuit (Fulton County only). Pick the right court
-first — Georgia splits trial jurisdiction by **subject matter**, not
-by dollar amount.
+first — Georgia splits trial jurisdiction mainly by **subject
+matter**, and Magistrate Court also has a civil cap (O.C.G.A.
+§ 15-10-2(a)(5)): $15,000 for cases filed through December 31, 2026,
+$25,000 for cases filed on or after January 1, 2027 (HB 999 (2026),
+Act 707, §§ 3 and 4(b)).
 
 ## Which Fulton court
 
@@ -51,8 +54,9 @@ by dollar amount.
   amount** with no dollar ceiling (O.C.G.A. § 15-7-4), except the
   superior-exclusive subjects. Most debt-collection and tort suits
   are filed here.
-- **Magistrate Court of Fulton County** — civil cap of **$15,000**
-  (O.C.G.A. § 15-10-2(a)(5)), plus dispossessory and distress
+- **Magistrate Court of Fulton County** — civil cap of **$15,000** for cases
+  filed through December 31, 2026 and **$25,000** for cases filed on or
+  after January 1, 2027 (O.C.G.A. § 15-10-2(a)(5), as amended by HB 999), plus dispossessory and distress
   proceedings under (a)(6), which states no dollar cap. The court's
   landlord and tenant pamphlets say it **requires e-filing** through
   Odyssey eFileGA and that the clerk's office (Suite TG-100) has public
@@ -160,7 +164,7 @@ or address here as **verify-against-current**.
 
 - `ga-statewide-format` — format baseline (O.C.G.A. § 9-11-10 + USCR)
 - `ga-state-court` — State Court of Fulton County practice
-- `ga-magistrate` — Magistrate Court $15,000 / dispossessory mechanics
+- `ga-magistrate` — Magistrate Court cap ($15,000, or $25,000 for cases filed from January 1, 2027) / dispossessory mechanics
 - `ga-family-court` — divorce, equity, and the domestic standing order
 - `ga-consumer-debt` — debt-collection subject-matter bundle
 - `ga-first-30-days` — answer, defenses, counterclaims

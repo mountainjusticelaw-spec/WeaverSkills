@@ -18,7 +18,7 @@ description: >
   marketplace format baseline, line-numbered pleading paper, footer
   conventions, and Georgia citation format.
 metadata:
-  version: "0.1.0"
+  version: "0.3.1"
 ---
 
 # Georgia Statewide Court Document Formatting
@@ -82,15 +82,30 @@ live in the rule text and never drift here.
   papers subsequent to the original complaint, and the **certificate
   of service** (see below).
 - **Uniform Superior Court Rules (USCR)** govern practice in the
-  Superior Courts; the **Uniform State Court Rules** parallel them in
-  the State Courts, and the **Uniform Magistrate Court Rules** govern
-  Magistrate Court. **USCR 36** governs electronic filing.
+  Superior Courts; they also apply in the State Courts except where a
+  **Uniform State Court Rule** provides otherwise, and the **Uniform
+  Magistrate Court Rules** govern Magistrate Court. Within **USCR 36**
+  (filing and processing):
+  - **USCR 36.1** — "to the extent practical", papers are typed or
+    printed **on one side only**, in **blue or black ink**, on
+    **opaque white 8½ × 11 paper** (State Court has its own Rule 36.1;
+    check it for State Court filings);
+  - **USCR 36.3** — the caption states "the *exact* nature of the
+    pleading or the type of complaint";
+  - **USCR 36.4** — every **proposed judgment or order** carries the
+    preparer's printed name, bar number, address, telephone, fax and
+    email; signature pages stay with text of the document where
+    practicable, and a separate signature page must identify the
+    parties, the case number and the document;
+  - **USCR 36.16** — electronic filing.
 
 ## Paper and legibility
 
 Georgia does not impose a single statewide font / margin / spacing
-rule for pleadings. The marketplace applies a clean, e-filing-ready
-baseline **by default**, since no Georgia rule displaces it:
+rule for pleadings. USCR 36.1 fixes only the paper (8½ × 11, opaque
+white), one-sided printing and blue or black ink, "to the extent
+practical". The marketplace applies a clean, e-filing-ready baseline
+**by default** on top of that, since no Georgia rule displaces it:
 
 | Item | Baseline (confirm local rules) |
 |------|--------------------------------|
@@ -105,8 +120,29 @@ baseline **by default**, since no Georgia rule displaces it:
 
 Local rules of a specific court (and a judge's standing order) may add
 page limits on motions and briefs, chambers-copy requirements, and
-exhibit-tabbing conventions. `scripts/format-check.py` validates a
-generated `.docx` against this baseline and flags departures.
+exhibit-tabbing conventions.
+
+`scripts/format-check.py` checks **only part** of this baseline:
+
+- **Line spacing:** fails only a body whose most common spacing is
+  under 1.5, so 1.5 spacing passes; it does not require double
+  spacing, and paragraphs set to an exact or minimum height are left
+  out of the count.
+- **Font size:** resolved through styles and document defaults; fails
+  a most-common body size under 12 pt.
+- **Font family:** passes if any listed font appears anywhere, even
+  if the body uses another; reads only fonts set directly on text.
+- **Color:** reads only color set directly on text (a heading colored
+  by its style is not seen); up to five colors give only a WARN.
+- **Paper and margins:** read from the first section only.
+- **Footer:** needs PAGE and NUMPAGES fields and some title text; it
+  does not look for the case number.
+- **Line numbering:** not checked.
+
+Report each baseline item by how it was actually checked. Check by
+hand: double spacing, the body font, style-set colors, paper and
+margins in any later section, the footer case number, line
+numbering, and every WARN line.
 
 ## Line numbering (pleading paper) — applied BY DEFAULT
 
@@ -378,6 +414,11 @@ pro se:
                                    [Party], Pro Se
 ```
 
+For a **proposed order or judgment**, USCR 36.4 also requires the
+preparer's **fax number** (the rule has no exception for a preparer
+without fax; ask the clerk what to put). A self-represented preparer
+gives the same items without a bar number. See `ga-submit-order`.
+
 There is **no general verification requirement** under § 9-11-11 —
 most pleadings need only the signature, not a notarized verification —
 but certain equitable and extraordinary actions require verification
@@ -475,8 +516,29 @@ For `.docx` generation, use the `docx` npm package. Key points:
 - Apply the `lineNumbers` section property above (omit `start`); set
   it on every section if you use a two-section page-1 layout.
 
-Run `scripts/format-check.py` on the generated `.docx` to validate the
-baseline.
+Run `scripts/format-check.py` on the generated `.docx`, then make the
+hand checks listed under "Paper and legibility": the script covers
+only part of the baseline.
+
+## Platform notes
+
+The `scripts/office/unpack.py`, `pack.py`, `validate.py` and
+`soffice.py` commands in the margin-rule section come from a separate
+docx skill. They are not in this package or in this repository. If the
+session has no such skill, skip those steps and say so: add the margin
+rule with another tool that edits the header XML, or deliver the
+document without it and tell the user. Only `scripts/format-check.py`
+ships with this skill.
+
+## Court orders on AI use
+
+Some Georgia courts and judges have orders on using AI for filings, and the orders differ: one asks for a signed court form, another for a statement above the signature block that names the tool. Some reach proposed orders, evidence, or AI used only to review. Before this paper is filed or goes to chambers:
+
+1. Look for a current order of this court and of the assigned judge: the court's website, the clerk or chambers, and the case docket. If that cannot be done, report the question as open. Finding nothing does not prove that no order exists.
+2. Tell the attorney that AI drafted or checked the paper, and list each AI tool and skill used on it.
+3. Quote what the order requires, mark where it goes in the paper with "[AI CERTIFICATION: ATTORNEY TO COMPLETE]", and leave it open. The attorney, or a filer without one, decides whether the order applies and completes and signs it. Never fill in, sign or reword a certification.
+
+Orders found so far are listed in the `ga-proposed-order-candor-gate` skill, `references/circuit-ai-orders.md`, when that skill is available. A court missing from that list was not checked.
 
 ## Composition
 

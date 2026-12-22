@@ -16,7 +16,7 @@ description: >
   publication, § 9-11-8(c) affirmative defenses, § 9-11-13(a)
   compulsory counterclaims, and § 9-11-15(a) amendment.
 metadata:
-  version: "0.3.0"
+  version: "0.3.3"
 ---
 
 # Georgia — First 30 Days After Service
@@ -93,10 +93,13 @@ first day excluded, last day counted, roll forward off a weekend or
   30-day CPA answer regime applies.
 - **Superior Court** handles general civil plus the subjects reserved
   to it (equity, title to land, divorce). Same 30-day answer.
-- **Magistrate Court** ($15,000 civil cap) runs an **informal**
-  procedure under O.C.G.A. §§ 15-10-40 to 15-10-53 — the CPA and
-  evidence rules are relaxed. The answer is still due **within 30 days
-  after service** of the statement of claim, in writing or orally to
+- **Magistrate Court** (civil cap $15,000 for cases filed through
+  December 31, 2026, $25,000 for cases filed on or after January 1,
+  2027, § 15-10-2(a)(5) as amended by HB 999 (2026)) runs an **informal**
+  procedure under O.C.G.A. §§ 15-10-40 to 15-10-53 — the Civil Practice
+  Act does not apply except as O.C.G.A. § 15-10-42 provides, but the
+  rules of evidence do apply (O.C.G.A. § 24-1-2(b)). The answer is
+  still due **within 30 days after service** of the statement of claim, in writing or orally to
   the judge or clerk; a defendant who waits for a court date is in
   default (§ 15-10-43(c)). A losing party may appeal **de novo** to State or
   Superior Court under O.C.G.A. § 15-10-41(b). See `ga-magistrate`.
@@ -362,6 +365,16 @@ This is the heart of the "first 30 days" stakes:
   fee waiver.
 - **Serve** every subsequent paper on all parties under O.C.G.A.
   § 9-11-5 and include a **certificate of service**.
+
+## Court orders on AI use
+
+Some Georgia courts and judges have orders on using AI for filings, and the orders differ: one asks for a signed court form, another for a statement above the signature block that names the tool. Some reach proposed orders, evidence, or AI used only to review. Before this paper is filed or goes to chambers:
+
+1. Look for a current order of this court and of the assigned judge: the court's website, the clerk or chambers, and the case docket. If that cannot be done, report the question as open. Finding nothing does not prove that no order exists.
+2. Tell the attorney that AI drafted or checked the paper, and list each AI tool and skill used on it.
+3. Quote what the order requires, mark where it goes in the paper with "[AI CERTIFICATION: ATTORNEY TO COMPLETE]", and leave it open. The attorney, or a filer without one, decides whether the order applies and completes and signs it. Never fill in, sign or reword a certification.
+
+Orders found so far are listed in the `ga-proposed-order-candor-gate` skill, `references/circuit-ai-orders.md`, when that skill is available. A court missing from that list was not checked.
 
 ## Composition
 

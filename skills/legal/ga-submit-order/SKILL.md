@@ -8,14 +8,15 @@ description: >
   my order", "transmit order to chambers", "Georgia post-hearing
   order", "draft the order after hearing Georgia". In Georgia an order
   is entered when it is signed by the judge and filed with the clerk
-  (entry equals filing under O.C.G.A. § 9-11-58). Covers preparing the
+  (O.C.G.A. § 9-11-58(b); a final judgment also needs the civil case
+  disposition form). Covers preparing the
   proposed order to conform to the court's oral ruling, transmitting
   it to chambers (e-filing, lead sheet, or Word copy to the staff
   attorney per local practice), circulating to opposing counsel "as to
   form" where required, the certificate of service, and confirming the
   signed and entered order.
 metadata:
-  version: "0.1.0"
+  version: "0.3.1"
 ---
 
 # Post-Hearing Order Submission (Georgia)
@@ -36,12 +37,67 @@ Use this skill after a Georgia court hearing when:
 
 ## Entry of an order in Georgia — O.C.G.A. § 9-11-58
 
-In Georgia, an order or judgment is **entered when it is signed by
-the judge and filed with the clerk** — under **O.C.G.A. § 9-11-58**,
-"entry" means filing. The signed-and-filed date is what starts
-post-judgment clocks (motions, appeals). The proposed order you
-submit is not operative until the judge signs it and it is filed by
-the clerk.
+In Georgia, an order or judgment must be **in writing, signed by the
+judge and filed with the clerk** (O.C.G.A. § 9-11-58(a)), and "unless
+the court otherwise directs, no judgment shall be effective for any
+purpose until the entry of the same" (§ 9-11-58(b)). An oral ruling
+from the bench is **not yet a judgment**: it cannot be appealed, and
+as a rule it cannot be enforced, until it is written, signed and
+filed (*Huffman v. Armenia*, 284 Ga. App. 822 (2007): contempt of an
+oral TRO not yet reduced to writing was error). Do not tell a party
+that compliance can wait for the new order, though. An existing
+written order may already require the conduct, and an oral directive
+that carries out that order can support contempt (*Chatfield v.
+Adkins-Chatfield*, 282 Ga. 190 (2007)); the court may also direct that
+a ruling take effect at once. Check the earlier orders before
+advising. The proposed order you submit is not operative until the
+judge signs it and it is filed.
+
+**Final judgments: the civil case disposition form.** Under
+§ 9-11-58(b), entry of a judgment is the filing of the signed judgment
+"with the fully completed civil case disposition form", and "the
+entry of the judgment shall not be made by the clerk of the court
+until the civil case disposition form is filed." The form (in the
+Judicial Council's format) is filed by the **prevailing party**, or by
+the **plaintiff** if the case is settled, dismissed or otherwise
+disposed of without a prevailing party; it must not disclose the
+amount of a sealed or confidential settlement. USCR 36.10 likewise
+has the clerk file judgments, settlements and dismissals only with
+the form. The requirement does not apply to dispossessory actions
+(Title 44, Chapter 7, Article 3). **Have the form ready with any
+proposed final judgment** you are asked to prepare.
+
+**Which date starts the clocks.** For appeals, "the filing with the
+clerk of a judgment, signed by the judge, constitutes the entry of a
+judgment" (O.C.G.A. § 5-6-31), and the general rule is a notice of
+appeal within 30 days after entry (§ 5-6-38(a)). Cautions before
+counting:
+
+- **Dispossessory judgments: 7 days, not 30.** In a dispossessory
+  action the notice of appeal (or petition for review) must be filed
+  with the trial court clerk "within seven days after the date the
+  judgment was entered" (O.C.G.A. § 44-7-56(b)(1)); see
+  `ga-hearings`.
+- **A motion for new trial or JNOV moves the 30-day clock only if it
+  is a proper vehicle for that ruling.** After a summary judgment it
+  is not: "A motion for new trial is not the proper vehicle to obtain
+  a re-examination of the grant of a summary judgment and a motion so
+  filed has no validity and will not extend the filing date of a
+  notice of appeal" (*Debter v. Stephens*, 297 Ga. 652 (2015)). After
+  a summary judgment, or any ruling without a trial, count from entry
+  of the judgment itself.
+- **Some judgments need an application for discretionary appeal**,
+  not a notice of appeal (for example, many money judgments of
+  $10,000 or less; § 5-6-35).
+
+Verify which route and which period apply before counting. The Court of Appeals has held that
+the disposition-form requirement does not move that date: the
+§ 9-15-14 fee-motion period ran from the § 5-6-31 filing, not from
+the later filing of the form (*Horesh v. DeKinder*, 295 Ga. App. 826
+(2009); see also *GMC Group, Inc. v. Harsco Corp.*, 293 Ga. App. 707
+(2008)). So, as the conservative counting date, calendar
+post-judgment deadlines from the date the signed judgment was filed,
+and never wait for the form before counting. Use `ga-deadlines` for the arithmetic.
 
 ## Cardinal rule — conform the order to the ruling
 
@@ -58,7 +114,14 @@ the oral ruling is ambiguous:
 
 1. **Promptly** (per the court's directive, or within a few days)
    prepare the proposed order in `.docx`. Use `ga-draft-order` for the
-   structure.
+   structure. Under the preparer's signature line, type the preparer's
+   name, Georgia Bar number (a self-represented party omits it),
+   address, telephone, fax and email: USCR 36.4 requires this on "all
+   proposed judgments and orders". Keep the judge's signature on a
+   page with text of the order; if it must stand alone, that page has
+   to identify the parties, case number and document (USCR 36.4). For
+   a final judgment, also prepare the civil case disposition form
+   (above).
 2. **Circulate to opposing counsel "as to form"** where the assigned
    judge's standing order or local practice requires it — opposing
    counsel approves that the language reflects the ruling (not the
@@ -76,9 +139,24 @@ the oral ruling is ambiguous:
 
 ## Transmittal cover email — Word copy to staff attorney
 
+Copy every other party or counsel of record, by mail if a party has no
+email address. Do not send a proposed order to chambers without
+copying the other side: judges "shall neither initiate nor consider ex
+parte communications by interested parties or their attorneys" (USCR
+4.1).
+
+**Before anything is sent.** Transmitting a proposed order to the
+court or emailing other parties is an outward communication. A
+drafting agent prepares the order, the email and the certificate of
+service and presents them for the user's review; it does not send,
+file or e-file anything itself. In the owner's office, only the owner
+can approve sending or filing each such item; a staff instruction, a
+standing or relayed approval, an approval given for a different item,
+or silence does not count, and a changed item needs a new approval.
+
 ```
 To:      [Staff Attorney / Chambers — assigned judge]
-CC:      [Opposing counsel]
+CC:      [Every other party or counsel of record]
 Subject: Proposed Order — [Case Short Title], Case No. [Number]
 
 Dear [Staff Attorney / Chambers]:
@@ -116,6 +194,16 @@ the foot of the proposed order:
                                    Judge, [Superior / State] Court
                                    [Circuit] Judicial Circuit
 
+Prepared and presented by:
+
+___________________________
+[Preparer Name]
+Georgia Bar No. ###### [omit if pro se]
+[Address]
+Tel: [###-###-####]   Fax: [###-###-####]
+Email: [address]
+Attorney for [Party] [or "Pro Se"]
+
 APPROVED AS TO FORM:
 
 ___________________________
@@ -123,6 +211,10 @@ ___________________________
 Georgia Bar No. ######
 Attorney for [Party]
 ```
+
+The "Prepared and presented by" block is what USCR 36.4 requires on
+every proposed order (name, bar number, address, telephone, fax and
+email of the preparer).
 
 "As to form" means opposing counsel agrees the language **reflects
 the ruling**, not that opposing counsel agrees with the substance of
@@ -138,11 +230,16 @@ Once the judge signs and the clerk files (enters) the order:
    interlineate changes before signing.
 3. **Calendar any deadlines** the order imposes (e.g., "Defendant
    shall serve supplemental responses within 14 days") and note that
-   appeal/post-judgment clocks run from entry under O.C.G.A.
-   § 9-11-58.
+   appeal clocks run, and other post-judgment clocks are safest
+   counted, from the date the signed order was filed (O.C.G.A.
+   § 5-6-31; see "Which date starts the clocks" above).
 4. **Serve all parties** with a certificate of service; mail any
    party not on the e-filing system.
-5. **Track compliance** — if the other side does not comply, prepare
+5. **Final judgment:** confirm the civil case disposition form was
+   filed (if you were the prevailing party, or the plaintiff in a
+   settled or dismissed case, it was yours to file); the clerk will not
+   enter the judgment without it.
+6. **Track compliance** — if the other side does not comply, prepare
    the next step (motion to compel, motion for contempt, motion to
    enforce judgment).
 
@@ -168,6 +265,16 @@ Confirm the order resolves every required issue (equitable division,
 support, custody/parenting time, and child support with the worksheet
 attached) and that all pre-judgment standing-order filings are on
 file before the court enters the decree.
+
+## Court orders on AI use
+
+Some Georgia courts and judges have orders on using AI for filings, and the orders differ: one asks for a signed court form, another for a statement above the signature block that names the tool. Some reach proposed orders, evidence, or AI used only to review. Before this paper is filed or goes to chambers:
+
+1. Look for a current order of this court and of the assigned judge: the court's website, the clerk or chambers, and the case docket. If that cannot be done, report the question as open. Finding nothing does not prove that no order exists.
+2. Tell the attorney that AI drafted or checked the paper, and list each AI tool and skill used on it.
+3. Quote what the order requires, mark where it goes in the paper with "[AI CERTIFICATION: ATTORNEY TO COMPLETE]", and leave it open. The attorney, or a filer without one, decides whether the order applies and completes and signs it. Never fill in, sign or reword a certification.
+
+Orders found so far are listed in the `ga-proposed-order-candor-gate` skill, `references/circuit-ai-orders.md`, when that skill is available. A court missing from that list was not checked.
 
 ## Composition
 

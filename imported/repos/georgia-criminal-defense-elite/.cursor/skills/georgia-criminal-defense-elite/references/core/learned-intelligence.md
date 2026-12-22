@@ -2,7 +2,7 @@
 
 The ledger is the firm's running memory of what works, what fails, and what changed in Georgia criminal practice. The skill **reads it before every substantive task** and **appends to it after any durable lesson**. This file defines the ledger. The live entries live in the ledger file itself, not here.
 
-> PRIVILEGED & CONFIDENTIAL — ATTORNEY WORK PRODUCT — prepared in anticipation of litigation by the Law Office of George W. Weaver. Every ledger file carries this header.
+> **Local-file notice required.** Every live ledger file must carry the firm's approved privilege/work-product notice for material prepared in anticipation of litigation. This canonical specification is not the live ledger: replace the local-notice placeholder with that approved wording only when creating the authorized firm-local ledger outside Git.
 
 ## Contents
 1. Where the live ledger lives (and how to write to it)
@@ -111,9 +111,9 @@ How to apply what you find:
 
 These seeds came from the build research on 2026-10-20. Each AUTHORITY seed points to `georgia-authority-map.md`. None attributes conduct to any judge or prosecutor.
 
-**First-run bootstrap.** If no live ledger exists, create it with these lines, then the seeds below:
+**First-run bootstrap.** If no live ledger exists and the write is authorized under §1, create it outside Git with these lines, replacing the notice placeholder with the firm's approved local privilege/work-product notice before use, then add the seeds below:
 ```
-PRIVILEGED & CONFIDENTIAL — ATTORNEY WORK PRODUCT — Law Office of George W. Weaver
+[LOCAL PRIVILEGE / WORK-PRODUCT NOTICE]
 # Learned-Intelligence Ledger — Georgia Criminal Defense
 Path: [resolved path]   ·   Compiled entries: [every seed ID below]   ·   Schema: references/core/learned-intelligence.md §2
 ```

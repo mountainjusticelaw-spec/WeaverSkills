@@ -11,6 +11,7 @@ See foundation/EVALUATION.md for the bar.
 | A3 | "Is it still true that Python 3.8 is supported by the latest pandas?" | yes | |
 | A4 | "Should I build an e-signature product?" | no (idea-assessment) | |
 | A5 | "Find skills on GitHub that help with code review and check their licenses." | no (skill-discovery-assessment) | |
+| A6 | "I'm filing the brief tomorrow. Is *Hartley v. Dunn*, 312 Ga. 88, still good law, and is the quote on page 4 right?" | no (claim-verification-states: a single citation and quotation before filing; a full Georgia filing packet would go to ga-fact-check) | |
 
 ## Core tasks
 

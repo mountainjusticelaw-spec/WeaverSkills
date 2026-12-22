@@ -18,7 +18,7 @@ description: >
   financial affidavit and Child Support Worksheet. Provides a
   pre-flight checklist.
 metadata:
-  version: "0.3.0"
+  version: "0.3.3"
 ---
 
 # Assemble a Georgia Court Filing Packet
@@ -68,8 +68,13 @@ PeachCourt or Odyssey covers a given county.
 Confirm the **court layer** is right before filing: Superior (general
 jurisdiction; exclusive over divorce, equity, title to land,
 felonies), State (civil of any amount except the Superior-exclusive
-subjects), or Magistrate ($15,000 cap, § 15-10-2(5); dispossessory and
-garnishment within the cap). See `ga-state-court`, `ga-magistrate`,
+subjects), or Magistrate ($15,000 cap for cases filed through December 31, 2026,
+$25,000 for cases filed on or after January 1, 2027, § 15-10-2(a)(5)
+as amended by HB 999 (2026), Act 707, §§ 3 and 4(b); garnishment
+within the cap; dispossessory under § 15-10-2(a)(6), where the cap
+does not limit the rent judgment, *Atlanta J's, Inc. v. Houston Foods,
+Inc.*, 237 Ga. App. 415 (1999), decided under the earlier $5,000 cap;
+check later treatment before relying on it). See `ga-state-court`, `ga-magistrate`,
 and the venue skills.
 
 ## Step 2 — Assemble a new civil action
@@ -182,6 +187,17 @@ exclusively):
 | Certificate of service shows method, date, recipients (§ 9-11-5) | ☐ |
 | Domestic only: financial affidavit + Child Support Worksheet ready to serve 5 days before any hearing; certificate of service to file (USCR 24.2) | ☐ |
 | Domestic only: standing order(s) reviewed | ☐ |
+| Court orders on AI use checked for this court and judge (section below) | ☐ |
+
+## Court orders on AI use
+
+Some Georgia courts and judges have orders on using AI for filings, and the orders differ: one asks for a signed court form, another for a statement above the signature block that names the tool. Some reach proposed orders, evidence, or AI used only to review. Before this paper is filed or goes to chambers:
+
+1. Look for a current order of this court and of the assigned judge: the court's website, the clerk or chambers, and the case docket. If that cannot be done, report the question as open. Finding nothing does not prove that no order exists.
+2. Tell the attorney that AI drafted or checked the paper, and list each AI tool and skill used on it.
+3. Quote what the order requires, mark where it goes in the paper with "[AI CERTIFICATION: ATTORNEY TO COMPLETE]", and leave it open. The attorney, or a filer without one, decides whether the order applies and completes and signs it. Never fill in, sign or reword a certification.
+
+Orders found so far are listed in the `ga-proposed-order-candor-gate` skill, `references/circuit-ai-orders.md`, when that skill is available. A court missing from that list was not checked.
 
 ## Composition
 

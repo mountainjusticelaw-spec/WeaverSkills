@@ -11,7 +11,7 @@ Court and county; case number; charging document and filing date; arraignment da
 
 ## Assigned questions
 1. List every live deadline (pretrial motions, discovery, notices, speedy trial, ALS, MNT, NOA, discretionary application, habeas, probation-specific windows).
-2. Compute each with `python3 scripts/ga_deadlines.py` and report tier (VERIFIED / PROVISIONAL / TARGET).
+2. Compute each with `python3 scripts/ga_deadlines.py` and report tier (PRIMARY_SOURCE_CHECKED / PROVISIONAL / TARGET). No tier is attorney-approved or certified; never describe a computed date as verified, final, or certified.
 3. Identify missing inputs that STOP calculation; never estimate around them.
 4. Flag overlapping remedies (e.g., MNT + appeal; plea withdrawal vs. appeal; revocation application vs. MNT) and the order in which they must be filed.
 5. Note judicial emergency orders or local standing orders that could alter dates (state if unknown).

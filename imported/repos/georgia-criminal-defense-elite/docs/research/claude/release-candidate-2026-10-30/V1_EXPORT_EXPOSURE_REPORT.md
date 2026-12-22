@@ -17,4 +17,14 @@
 
 **Remediation done:** removed from v2 and the RC; the guard no longer exempts itself and fails closed without a denylist; the client-derived exception now lives only in a local allowlist outside the repository; the RC and both GitHub branches scan clean.
 
-**Your decisions (08 §D):** (1) delete the two v1 zips from the outputs folder and any downloaded or installed copies (I did not delete them because you directed that working versions be preserved — say the word and I will remove them); (2) assess whether any downstream recipient received them.
+**[SUPERSEDED 2026-10-30 by attorney directive — see "Disposition update" below; original text preserved]** **Your decisions (08 §D):** (1) delete the two v1 zips from the outputs folder and any downloaded or installed copies (I did not delete them because you directed that working versions be preserved — say the word and I will remove them); (2) assess whether any downstream recipient received them.
+
+## Disposition update — 2026-10-30 (attorney directive; supersedes the deletion option above)
+
+Source: `docs/acceptance/2026-10-30/ATTORNEY_AUTHORIZATION_AND_RESTRICTED_INCIDENT.md` (commit `6d314e8`).
+
+- **Status of both v1 ZIPs** (`georgia-criminal-defense-elite-export.zip`, `georgia-criminal-defense.zip`, built Oct 29, 2026): **RETIRED — DO NOT USE — DO NOT REDISTRIBUTE — DO NOT INSTALL.**
+- **Preserve, do not delete.** The originals and any access/distribution evidence are preserved as restricted evidence in an attorney-controlled location **outside GitHub**. The deletion offer above is withdrawn; nothing has been deleted, and no claim is made that any downstream or remote copy was removed.
+- **Not in this repository.** Neither ZIP, no copy or excerpt of the affected file, and no client identifier is or may be placed in GitHub. This report intentionally reproduces no identifiers.
+- **Open (attorney):** inventory recipients, downloads, installations, and retention privately; determine notification or other action after that factual assessment.
+- **Superseded release artifact:** the release-candidate `skill.zip` (sha256 `a108328a8f97872196179ffe41a0911bcd54d20b3751d5ce252d5d784997050d`, built before commit `c8965a7`) does not contain the acceptance-phase restrictions (Module 13 disablement, HB 535 quarantine, deadline certification controls). Treat it as superseded; do not install or distribute it. No replacement package has been built.

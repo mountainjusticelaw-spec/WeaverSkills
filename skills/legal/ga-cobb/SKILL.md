@@ -17,7 +17,7 @@ description: >
   filing). Layer on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.3.0"
+  version: "0.3.2"
 ---
 
 # Cobb County courts (Marietta, Georgia)
@@ -71,16 +71,21 @@ already in force the moment the case is filed**.
 ### Cobb County Magistrate Court
 
 - **32 Waddell Street, Marietta, GA 30090**.
-- **Small claims** up to **$15,000** (O.C.G.A. § 15-10-2(5)).
-- **Dispossessory** (eviction) — the $15,000 cap does **not** apply
+- **Small claims** up to **$15,000** for cases filed through
+  December 31, 2026, and up to **$25,000** for cases filed on or after
+  January 1, 2027 (O.C.G.A. § 15-10-2(a)(5), as amended by HB 999
+  (2026), Act 707, §§ 3 and 4(b)).
+- **Dispossessory** (eviction) — the civil cap does **not** apply
   to a dispossessory money judgment.
 - **Continuing garnishment** — a garnishment runs for **1,095 days**
   once issued.
 - A writ of **fieri facias (FiFa)** issues on default (or after **10
   days** if the case is contested) and is recorded on the **Superior
   Court General Execution Docket (GED)** to become a lien.
-- Procedure is **informal** — the Civil Practice Act and the evidence
-  rules are relaxed (O.C.G.A. §§ 15-10-40 to 15-10-53), parties may
+- Procedure is **informal** (O.C.G.A. §§ 15-10-40 to 15-10-53) — the
+  Civil Practice Act does not apply except as O.C.G.A. § 15-10-42
+  provides, but the rules of evidence do apply (O.C.G.A. § 24-1-2(b);
+  see `ga-hearings`), parties may
   appear pro se, and a corporation may appear through an officer or
   employee.
 - A losing party gets a **de novo appeal** to the State or Superior
@@ -126,7 +131,10 @@ COUNTY / STATE OF GEORGIA"**; everything else is the same.
   matters.
 - For the page setup (US Letter, 1" margins, 12-pt serif,
   double-spacing, line numbering, footer), follow
-  `ga-statewide-format` and O.C.G.A. § 9-11-10.
+  `ga-statewide-format`; these are house defaults, not statutory
+  requirements. O.C.G.A. § 9-11-10(a) governs only the caption
+  (court and county, title of the action, file number, and the
+  pleading's designation).
 
 ## E-filing — PeachCourt (confirm current options)
 
@@ -226,7 +234,11 @@ It also requires, as part of the domestic case:
 
 There is **no business court in Cobb** — Cobb operates accountability
 courts (e.g., drug/mental-health courts) but does not participate in a
-business-case division.
+business-case division. A qualifying commercial case may still belong
+in the **Georgia State-wide Business Court** (O.C.G.A. ch. 15-5A:
+§ 15-5A-3 sets its authority and § 15-5A-4 how a claim comes before
+it, both as in effect from July 1, 2026); read the current text before
+advising on that route.
 
 ## Cobb traps for non-Cobb filers
 

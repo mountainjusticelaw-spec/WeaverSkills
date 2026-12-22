@@ -4,7 +4,7 @@
 |---|---|
 | Document ID | WS-CAT-001 |
 | Document type | Control catalog |
-| Version | 1.0.0 |
+| Version | 2.0.0 |
 | Classification | Internal |
 | Policy owner | Owner |
 | Approver | Owner |
@@ -63,6 +63,7 @@ Read this catalog when changing a governing document, preparing an exception, ap
 | RSK-02 | Moderate- and high-risk skills carry a boundary section and a critical boundary case before installation | AUTHORIZATION.md §5 (a), (b) | Agent | Recording a skill as installed | `SKILL.md`; `evals/cases.md` | Automated (`validate.py`) |
 | RSK-03 | High-risk skills are evaluated, or approved for supervised use, before installation; outputs reviewed; privileged access only under Tier 2 item 9; run records kept in the matter's system | AUTHORIZATION.md §5 (c) to (f) | Owner, Agent | Installing a high-risk skill | `evals/results.json` or `supervised_install`; install decision | Automated (c); Manual (d) to (f) |
 | RSK-04 | The class is re-checked when a skill's capabilities change, and the higher class applies when uncertain | AUTHORIZATION.md §5 | Agent | Capability change | Catalog entry and its stated reason | Manual |
+| RSK-05 | No agent or skill files, serves or sends a filing or communication to anyone outside the owner's office without the owner's own approval of that specific item; staff, delegated, standing and other-item approvals do not count. Research queries, data lookups and messages on GitHub that are not law-office business are outside this control (decision 0044) | AUTHORIZATION.md §5 | Agent, Owner | A filing, service or outward communication that is law-office business is requested or prepared | Owner's approval of the item, recorded in the session or matter system; skill boundary cases | Manual |
 
 ## 5. Skill quality (EVL)
 

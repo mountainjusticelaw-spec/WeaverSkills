@@ -213,9 +213,12 @@ RULES = {
     ),
     "judgment-dormancy": (
         2557, "calendar",  # 7 years
-        "Judgment becomes dormant 7 years after entry unless a writ of "
-        "execution is issued and entered on the GED",
-        "O.C.G.A. § 9-12-60",
+        "Earliest dormancy — 7 years after the judgment if no execution is "
+        "issued and entered on the general execution docket. Each recorded "
+        "execution, levy entry, or entered notice of public enforcement "
+        "effort starts a new 7-year period: rerun with the latest entry as "
+        "--from. Not applicable to child- or spousal-support judgments",
+        "O.C.G.A. § 9-12-60(a), (b), (d)",
     ),
     "revive-dormant-judgment": (
         1096, "calendar",  # 3 years
@@ -227,10 +230,13 @@ RULES = {
     # --- Garnishment (post-2016 chapter) ---
     "garnishment-claim": (
         20, "calendar",
-        "Defendant's claim/challenge to garnishment — file promptly "
-        "(before disbursement/distribution); ~20 days after the "
-        "garnishee's answer is the practical window",
-        "O.C.G.A. §§ 18-4-15, 18-4-93",
+        "Defendant's garnishment claim — NOT a safe deadline. A claim may be "
+        "filed until a judgment is entered, a disbursement order issues, or "
+        "the court distributes the money, whichever is first; with no claim "
+        "or traverse within 20 days after the garnishee's answer is filed, "
+        "the clerk may pay the plaintiff. Use the answer's filing date as "
+        "--from; this date is the latest point, so file at once",
+        "O.C.G.A. §§ 18-4-15(a), (h), 18-4-20(a)",
     ),
 
     # --- FBPA pre-suit demand ---
@@ -495,6 +501,7 @@ def format_result(
     description: Optional[str] = None,
     authority: Optional[str] = None,
     span: Optional[str] = None,
+    as_of: Optional[datetime.date] = None,
 ) -> str:
     direction = "after" if days >= 0 else "before"
     n = abs(days)
@@ -506,14 +513,22 @@ def format_result(
     lines.append(span or f"  {n} {mode} day{'s' if n != 1 else ''} {direction}")
     if authority:
         lines.append(f"  Authority: {authority}")
-    today = datetime.date.today()
-    delta = (deadline - today).days
-    if delta == 0:
-        lines.append("  Status: TODAY")
-    elif delta < 0:
-        lines.append(f"  Status: {abs(delta)} day(s) ago (OVERDUE if not done)")
+    # The status line counts from a reference date. Without --as-of that is the
+    # computer's clock, which misleads when the question is asked as of another day,
+    # so the line always says which date it used and where that date came from.
+    if as_of is None:
+        ref, ref_label = datetime.date.today(), "today, from the computer's clock"
     else:
-        lines.append(f"  Status: {delta} day(s) from today")
+        ref, ref_label = as_of, "--as-of"
+    delta = (deadline - ref).days
+    basis = f"as of {ref.isoformat()} ({ref_label})"
+    if delta == 0:
+        lines.append(f"  Status: DUE ON THE REFERENCE DATE, {basis}")
+    elif delta < 0:
+        lines.append(f"  Status: {abs(delta)} day(s) before the reference date "
+                     f"(OVERDUE if not done), {basis}")
+    else:
+        lines.append(f"  Status: {delta} day(s) away, {basis}")
     return "\n".join(lines)
 
 
@@ -550,7 +565,12 @@ def compute_with_service(start: datetime.date, days: int, mode: str, mail: bool)
     Returns (deadline, applied_mail_bool)."""
     if mail and days > 0:
         if mode == "calendar":
-            return compute_deadline(start, days + 3, mode), True
+            # A period under 7 days becomes 7+ days with the three added and is
+            # then counted in calendar days, which can land EARLIER than the
+            # unextended business-day count. Mail service never shortens a
+            # period, so return the later of the two (WeaverSkills audit fix).
+            return max(compute_deadline(start, days + 3, mode),
+                       compute_deadline(start, days, mode)), True
         # Court-day period: add 3 calendar days, then roll to a court day.
         base = add_court_days(start, days) + datetime.timedelta(days=3)
         while not is_court_day(base):
@@ -578,6 +598,13 @@ def main():
         "response periods only, not process or SOLs)",
     )
     parser.add_argument(
+        "--as-of",
+        dest="as_of",
+        metavar="YYYY-MM-DD",
+        help="Date the status line counts from (default: the computer's date); "
+        "does not change the deadline itself",
+    )
+    parser.add_argument(
         "--holiday",
         action="append",
         default=[],
@@ -587,6 +614,7 @@ def main():
     )
     args = parser.parse_args()
     EXTRA_HOLIDAYS.update(parse_date(h) for h in args.holiday)
+    as_of = parse_date(args.as_of) if args.as_of is not None else None
     if EXTRA_HOLIDAYS:
         holiday_note = ("  Also closed (--holiday): " + ", ".join(
             d.isoformat() for d in sorted(EXTRA_HOLIDAYS))
@@ -603,7 +631,9 @@ def main():
         parser.error("--from is required")
 
     start = parse_date(args.from_date)
-    mail_note = "  +3 days added for service by mail/e-mail (O.C.G.A. § 9-11-6(e))"
+    mail_note = ("  +3 days added for service by mail/e-mail (O.C.G.A. § 9-11-6(e))\n"
+                 "  If the paper came through an e-filing portal, whether the 3 days apply is "
+                 "unsettled:\n  use the date without --mail-service")
 
     if args.rule:
         if args.rule not in RULES:
@@ -618,7 +648,7 @@ def main():
         elif args.rule in MONTH_RULES:
             months = MONTH_RULES[args.rule]
             span = f"  {months} calendar month{'s' if months != 1 else ''} after"
-        print(format_result(start, days, mode, deadline, desc, auth, span))
+        print(format_result(start, days, mode, deadline, desc, auth, span, as_of))
         print(holiday_note)
         if applied:
             print(mail_note)
@@ -633,7 +663,7 @@ def main():
         parser.error("Either --days or --rule is required")
 
     deadline, applied = compute_with_service(start, args.days, args.mode, args.mail_service)
-    print(format_result(start, args.days, args.mode, deadline))
+    print(format_result(start, args.days, args.mode, deadline, as_of=as_of))
     print(holiday_note)
     if applied:
         print(mail_note)

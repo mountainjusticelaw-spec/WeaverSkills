@@ -18,7 +18,7 @@ Build one row per claim, counterclaim or affirmative defense: element, burden, d
 
 ## Client update
 
-Prepare a plain-language draft for the intended client and an internal matter-note sentence. Lead with any pending offer, exact response terms and decision needed. Explain what happened, what it means, what happens next, who must act and what documents are needed. Separate express court dates, proposed dates and estimates. Give the options and practical tradeoffs without assuming the client's choice. Identify the intended private channel and any facts counsel must confirm before sending. Leave settlement, sending, filing and calendar changes to the firm's authorized process.
+Prepare a plain-language draft for the intended client and an internal matter-note sentence. Lead with any pending offer, exact response terms and decision needed. Explain what happened, what it means, what happens next, who must act and what documents are needed. Separate express court dates, proposed dates and estimates. Give the options and practical tradeoffs without assuming the client's choice. Identify the intended private channel and any facts counsel must confirm before sending. Nothing is sent or filed without the attorney's approval of that specific item, given in the session (`operating-rules.md` A5); settlement and calendar changes need the attorney's specific instruction.
 
 ## Authority review
 

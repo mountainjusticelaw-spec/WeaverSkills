@@ -32,7 +32,7 @@ All `[K]` unless noted. Plead federal and Georgia constitutional grounds **separ
 - Two-step interrogation (Missouri v. Seibert, 542 U.S. 600 (2004)).
 - **Georgia voluntariness statute**: confession must be made voluntarily, without being induced by the slightest hope of benefit or remotest fear of injury — § 24-8-824. "Hope of benefit" = hope of lighter punishment (charges, sentence), not collateral benefits. Strong Georgia-specific ground.
 - Georgia constitutional privilege (art. I, § I, ¶ XVI) covers compelled **acts** that are incriminating, not only testimony (Olevik v. State, 302 Ga. 228 (2017)) — basis for refusing breath tests and other compelled acts (module 10).
-- Juveniles: J.D.B. v. North Carolina, 564 U.S. 261 (2011) (age in custody analysis); Georgia Riley v. State, 237 Ga. 124 (1976) nine-factor waiver test.
+- Juveniles (rule 14): J.D.B. v. North Carolina, 564 U.S. 261 (2011) (age in custody analysis); Georgia Riley v. State, 237 Ga. 124 (1976) nine-factor waiver test.
 - Language/interpreter, intoxication, mental illness, deception by police (permitted within limits; false promises regarding punishment implicate § 24-8-824).
 - Statements to probation officers: compelled-statement issues (Minnesota v. Murphy, 465 U.S. 420 (1984)).
 

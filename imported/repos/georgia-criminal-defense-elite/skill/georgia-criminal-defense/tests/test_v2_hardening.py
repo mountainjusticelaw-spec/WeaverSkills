@@ -300,7 +300,8 @@ class DeadlineRuleIntegrity(unittest.TestCase):
         for rid, r in self.g.RULES.items():
             self.assertTrue(r.authority.strip(), rid)
             self.assertTrue(r.trigger.strip(), rid)
-            self.assertIn(r.status, {"VERIFIED", "ANNOTATION", "KNOWN", "PROVISIONAL", "UNVERIFIED"}, rid)
+            # "VERIFIED" retired as a rule status 2026-10-30 (now PRIMARY_TEXT_READ: text read, no citator, no approval)
+            self.assertIn(r.status, {"PRIMARY_TEXT_READ", "ANNOTATION", "KNOWN", "PROVISIONAL", "UNVERIFIED"}, rid)
 
     def test_pre_hb176_plea_judgment_stops(self):
         cal = self.g.Calendar(None, None)

@@ -69,13 +69,17 @@ Preload only resources whose late discovery is visible in the trace. Each preloa
 <script type="speculationrules">
 {
   "prerender": [{
-    "where": { "href_matches": "/*" },
-    "eagerness": "moderate"
+    "where": { "and": [
+      { "href_matches": "/*" },
+      { "not": { "href_matches": "/logout*" } },
+      { "not": { "href_matches": "/checkout/*" } }
+    ] },
+    "eagerness": "conservative"
   }]
 }
 </script>
 ```
-`moderate` waits for a stronger intent signal than eager modes. Measure prediction hit rate, transferred bytes, and server cost; a wrong prerender is roughly an unused navigation. See [core-web-vitals → LCP](../core-web-vitals/SKILL.md#lcp-largest-contentful-paint) for the tradeoffs and the `prerenderingchange` gating needed for analytics.
+A prerender loads the page, so exclude any URL whose load changes state (logout, checkout, one-click actions). Start at `conservative` (pointer or touch down) and widen to `moderate` only after measuring prediction hit rate, transferred bytes, and server cost; a wrong prerender is roughly an unused navigation. See [core-web-vitals → LCP](../core-web-vitals/SKILL.md#lcp-largest-contentful-paint) for the tradeoffs and the `prerenderingchange` gating needed for analytics.
 
 **Defer non-critical CSS:**
 ```html
@@ -134,8 +138,8 @@ debounce(fn, 300);
 ### Format selection
 | Format | Use case | Browser support |
 |--------|----------|-----------------|
-| AVIF | Photos, best compression | 92%+ |
-| WebP | Photos, good fallback | 97%+ |
+| AVIF | Photos, best compression | Current major browsers; keep a fallback for older ones |
+| WebP | Photos, good fallback | Current major browsers |
 | PNG | Graphics with transparency | Universal |
 | SVG | Icons, logos, illustrations | Universal |
 
@@ -339,7 +343,7 @@ function navigate(newView) {
 }
 ```
 
-**Cross-document (MPA-style) — Chrome and Edge 126+, Safari 18.2+; Firefox support partial or absent, so treat it as progressive enhancement and check current support before relying on it:**
+**Cross-document (MPA-style) — Chrome and Edge 126+, Safari 18.2+; Firefox partial from 144, with caniuse (read 2026-12-21) listing full support from 162, so treat it as progressive enhancement and check current support before relying on it:**
 ```css
 /* On both source and destination pages */
 @view-transition { navigation: auto; }
