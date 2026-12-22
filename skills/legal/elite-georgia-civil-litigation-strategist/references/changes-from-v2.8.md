@@ -13,6 +13,8 @@ The signed AI-use orders and the 2026 acts were opened directly, and the amended
 | Depositions, judicial sales, special masters, association liens (B1) | One line each | What each act requires (S79, S90, S91) |
 | Business Court windows (B2) | No word on older cases | Applies to matters initiated on/after July 1, 2026; the earlier windows are given (S75) |
 | HB 295 (B1) | Effective date a LEAD | July 1, 2026 in the official summary; the "-64" explained (S78) |
+| Case holdings (B2 to B6) | Four opinions cited for something they do not say, or without their holding | *Grace Bros.*, *Penny Profit*, *Cooper Tire* and *Long* restated; *Thomas v. Dickson* added (C13, C20, C25, C31, C63). 27 case rows now rest on passages read in the scanned reporters |
+| Other judges' AI orders (B10) | Not mentioned | N.D. Ga., Fulton and DeKalb judges listed as LEADs (R12) |
 | Amending acts (A3 rule 5, `SKILL.md` item 8) | Read the consolidated section | Also: extracted text shows struck words as if current. State no deadline from it |
 
 Cases T41 to T44 and E33 added. No status, approval, sending or filing rule changed from 0.3.4.
