@@ -60,6 +60,7 @@ Last updated: 2026-12-21. The tables below describe the current state; dated cha
 
 ### 2026-12-21
 
+- Court AI-order notice (branch `skill/court-ai-order-notice`, B-208; [decision 0049](decisions/0049-court-ai-order-notice.md), proposed): 18 of the 38 legal skills now tell the reader to look for the court's and the judge's order on AI use before a paper is filed, and leave any certification to the attorney. Two others already had a stricter rule; 18 are left alone, with the reason recorded. `ga-proposed-order-candor-gate` 0.3.1 adds the Cherokee County superior and magistrate court orders as leads. No evaluation case was run and nothing was installed.
 - Daily review (branch `research/daily-skill-review-2026-12-21`, from the head of open PR #131 at `25083beb`; [record](reviews/daily/2026-12-21.md)): `performance` 0.2.2 no longer shows a prerender rule that matches logout and checkout links (new critical case E5) and now cites Google's PSI getting-started page for the planned removal of CrUX data from the PageSpeed Insights API (audit finding PERF-1; corrected after Codex review); `core-web-vitals` 0.2.2 shows the Next.js App Router form of server rendering; `frontend-design` 0.2.2 says when to use it and names its neighbors. Discovery: the Chrome DevTools team's `debug-optimize-lcp` and `a11y-debugging` skills (BSD-3-Clause) inspected; adapt parts into the web skills as B-206. No status changed.
 
 ### 2026-12-20

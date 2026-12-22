@@ -1,5 +1,15 @@
 # Changes — georgia-criminal-defense-elite
 
+## 0.2.2 (2026-12-21) — court orders on AI use (B-208)
+
+The skill drafts motions and proposed orders and reviews filings, and said nothing about court orders on AI use, one of which reaches criminal filings in Pickens, Gilmer and Fannin Counties.
+
+| File | Change |
+|---|---|
+| `references/court-ai-orders.md` | New: the same notice the other drafting and filing skills carry (decision 0049) |
+| `SKILL.md` | Workflow step 4 points to it before anything is filed |
+| `evals/cases.md` | E11 (critical) |
+
 ## 0.2.1 (2026-12-19) — dead-docketed counts and the fee motion (B-197)
 
 The post-trial module asked for each count's written disposition but did not say that a judgment can be final while other counts are dead-docketed. Waiting for those counts can lose the appeal. The § 17-11-6 fee motion was only in the attack matrix.
