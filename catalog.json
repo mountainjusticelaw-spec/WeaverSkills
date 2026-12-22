@@ -2484,7 +2484,7 @@
       "version": "0.3.4",
       "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.3.1 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md). 0.3.2, 0.3.3 and 0.3.4 are not installed: that approval covers 0.3.1 only"
+        "Claude account skills @ 0.3.1 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md). 0.3.2 and 0.3.3 were not installed. The owner approved 0.3.4 in its place on 2026-12-22, supervised use until 2027-03-10 (decisions/0055-strategist-034-supervised-install.md); not recorded as installed until the account copy is checked"
       ],
       "risk": "high",
       "engagement": "firm-wide",
@@ -2515,7 +2515,8 @@
         "decisions/0054-strategist-031-criminal-025-supervised-install.md",
         "knowledge/records/2026-12-22-civil-strategist-031-outside-audits.md",
         "knowledge/records/2026-12-22-civil-strategist-v27-audit.md",
-        "knowledge/records/2026-12-22-civil-strategist-032-audit.md"
+        "knowledge/records/2026-12-22-civil-strategist-032-audit.md",
+        "decisions/0055-strategist-034-supervised-install.md"
       ],
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
