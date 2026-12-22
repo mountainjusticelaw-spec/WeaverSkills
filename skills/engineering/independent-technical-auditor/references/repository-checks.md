@@ -14,7 +14,7 @@ Read this file when the target is in a Git repository, or when the audit covers 
 
 - To inspect another commit, use pinned reads, a separate clone or an exported copy. Never use `git worktree`, a checkout, or anything else that writes to the audited repository's working tree or `.git` metadata.
 - Run git on the audited repository with `git --no-optional-locks` (or `GIT_OPTIONAL_LOCKS=0`), fetch only in the separate clone, and avoid repository hooks, filters and external diff programs.
-- A clone or export does not authorize running the target's code. The containment rule in Boundaries still applies.
+- A clone or export does not authorize running the target's code.
 
 ## Merge and release controls
 
