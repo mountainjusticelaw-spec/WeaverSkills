@@ -25,16 +25,16 @@
   },
   "excluded": [],
   "local": {
-    "recorded": "2026-12-18",
+    "recorded": "2026-12-22",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "1c17ec5bbd58f67519a76e8662644bf8f8a05ac9761e1c9f3e50fd9d3e3df192"
+        "sha256": "e982b9c08292dc0f6cdbb6f8f5556b2843cf4c1effa6c7c2695b394bde88e75b"
       },
       "scripts/case-calendar.py": {
         "status": "modified",
-        "sha256": "c3ca27b9221e3b830b2776cd4245ed5351fda9e0ff423ecb1b0a9f490806bb70"
+        "sha256": "0498d60cacc9db56dfa0797e9318030433c1ed4940b32bd2bc61a26c013957a8"
       }
     }
   }

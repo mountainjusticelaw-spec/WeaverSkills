@@ -95,5 +95,6 @@ The skill and the script use the standard library only. They do not call Clio, D
 
 ## Changelog
 
+- 0.1.4 (2026-12-22): the § 1-4-1 note in `references/authority.md` now states the three named dates, the substitute-date permission and the 13-day closing count, which it had left out or misstated. The script and the eval cases are unchanged. No evaluation was run.
 - 0.1.3 (2026-12-17, daily review): corrects the holiday note, which said nothing placed Washington's Birthday on December 24, 2026; the State's 2026 schedule does (B-165). Eval case E3 rewritten to match. The script is unchanged.
 - 0.1.2 (2026-12-15, daily review): the checker accepts only listed field names (before, `verified_by` or `filed_on` passed); a two-clock row needs a protective date at every tier, with *Speckhals* (2024) recorded; added service days no longer shorten a period under seven days, and both readings are shown; a backward count from service of a paper is refused; Boundary section with the owner's approval rule (decision 0038); commands run from this skill's folder; eval case T3 updated, E13 to E16 added. No evaluation was run.

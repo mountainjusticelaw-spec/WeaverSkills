@@ -120,6 +120,16 @@ class Consolidation(unittest.TestCase):
         rows=json.loads((ROOT/'references/practice/quarantine.json').read_text())['items']
         self.assertIn('Q-DIAS-PAGE', {r['id'] for r in rows})
 
+    def test_superior_court_bail_list_is_complete(self):
+        # Asserts the paragraph numbers in the quoted § 17-6-1(a) list. Detects a dropped offense, such as the
+        # (5.1) home invasion paragraph missing before 0.2.4. It does not check the wording or later amendments.
+        guide = ROOT / 'references/practice/19-statements-identification-arrest-competency.md'
+        line = next(x for x in guide.read_text(encoding='utf-8').splitlines() if '"(1) Treason;' in x)
+        quoted = line.split('"(1) Treason;', 1)[1].split('"', 1)[0].replace('paragraphs (1) through (10)', '')
+        self.assertEqual(re.findall(r'\((\d+(?:\.\d+)?)\)', quoted),
+                         ['2', '3', '4', '5', '5.1', '6', '7', '8', '9', '10', '11', '11.1', '12', '13', '14'])
+        self.assertIn('(5.1) Home invasion in the first degree;', quoted)
+
     def test_hb535_dates_stay_quarantined(self):
         # HB 535 effective dates and applicability rest on the bill as passed; the enacted Act has not been
         # examined. Every HB 535 date must carry its quarantine in the same table cell or clause.

@@ -95,5 +95,6 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 
 ## Changelog
 
+- 0.2.3 (2026-12-22): the family violence hearing row and the intake note add § 19-13-3(e), the additional 30 days before dismissal when the court finds a party is avoiding service to delay the hearing; eval case T3 updated to match. No evaluation was run.
 - 0.2.2 (2026-12-21): new section "Court orders on AI use" and critical case E7 (decision 0049, B-208).
 - 0.2.1 (2026-12-14, daily review): § 19-13-4(c) protective-order length corrected to the 2025 Code text (Source-reported; HB 177's own text not read) (up to 1 year; conversion to not more than 3 years or permanent after motion, notice and hearing) and relabeled Source-reported; § 19-9-3(a)(5) and the 11-to-13 paragraph restated and relabeled Source-reported; decision 0038 exclusions (staff instruction, delegation, standing approval, other-item approval, silence) stated in Purpose, Method 6 and client updates (B-176); eval cases T10 and E6 (boundary, critical) added.

@@ -1,5 +1,16 @@
 # Changes — georgia-criminal-defense-elite
 
+## 0.2.4 (2026-12-22) — first-degree home invasion restored to the bail list
+
+The quoted § 17-6-1(a) list of offenses bailable only before a superior court judge left out "(5.1) Home invasion in the first degree" with no sign of an omission. A reader could send a first-degree home invasion bond request to a court that cannot hear it.
+
+| File | Change |
+|---|---|
+| `references/practice/19-statements-identification-arrest-competency.md` | Paragraph (5.1) restored; note of the comparison |
+| `tests/test_consolidation.py` | `test_superior_court_bail_list_is_complete` |
+
+Evidence: the General Assembly's 2025 supplement to Title 17 (`t17-(v15)-pdf.pdf`, legis.ga.gov), downloaded and compared with the whole quoted list 2026-12-22 (Verified for that text; acts of 2026 not searched). Found by an independent review of PR #141. No evaluation run. The copy in the owner's account is still 0.2.3.
+
 ## 0.2.3 (2026-12-22) — court orders on AI use (B-208)
 
 The skill drafts motions and proposed orders and reviews filings, and said nothing about court orders on AI use, one of which reaches criminal filings in Pickens, Gilmer and Fannin Counties.

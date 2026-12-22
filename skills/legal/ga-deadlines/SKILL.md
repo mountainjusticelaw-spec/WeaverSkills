@@ -17,7 +17,7 @@ description: >
   weekends and holidays, and maps named civil rules and statutes of
   limitation to days plus authority via the bundled calendar script.
 metadata:
-  version: "0.3.1"
+  version: "0.3.4"
 ---
 
 # Georgia Case Deadlines
@@ -98,19 +98,20 @@ settled here; verify before relying on the extra days.
 
 O.C.G.A. § 1-4-1(a) recognizes the federal public holidays as
 designated on **January 1, 2022**, plus the days the Governor
-proclaims. Each year the Governor publishes the schedule of days state
-offices close (up to 13, per the firm's record of the statute text; 13
-in 2026), at georgia.gov.
+proclaims. The Governor must include "at least one of the following
+dates: January 19, April 26, or June 3, or a suitable date in lieu
+thereof" (§ 1-4-1(a)(2)), and closes state offices "a minimum of 13 days
+throughout the year and not more than 13 days" (§ 1-4-1(b)). The yearly
+schedule is published at georgia.gov.
 
-> **WeaverSkills note (0.3.0, 2026-12-04).** Upstream said the statute
-> fixes "exactly thirteen" days and requires one of January 19, April 26
-> or June 3 among the proclaimed days. The firm's reading of § 1-4-1 in
-> the General Assembly's 2025 supplement (recorded in
-> `skills/operations/docket-calendar/references/authority.md`) records no
-> such anchor dates, and the 2026 schedule put the spring "State
-> Holiday" on Good Friday, April 3 (georgia.gov "Georgia State Holidays
-> 2026", read 2026-12-04). Do not assume the spring holiday falls in late
-> April.
+> **WeaverSkills note (0.3.4, 2026-12-22).** The three dates are not
+> fixed holidays, because the statute allows a substitute date: the 2026
+> schedule put the spring "State Holiday" on Good Friday, April 3
+> (georgia.gov "Georgia State Holidays 2026", read 2026-12-04). Do not
+> assume the spring holiday falls in late April; read the year's
+> schedule. Versions 0.3.0 to 0.3.3 said the statute names no such dates
+> and closes offices "up to 13" days. That was wrong; the text above was
+> read in the General Assembly's 2025 supplement.
 
 ### Predictable-rule holidays (auto-computed by the script)
 

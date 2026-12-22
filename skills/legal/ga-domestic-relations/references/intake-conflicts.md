@@ -11,7 +11,7 @@ Ask, privately and without the other spouse or partner present:
 - Is there a protective order, criminal case or bond condition in place (either direction)?
 - What is a safe way to reach you: which phone, which email, can we leave messages, can we mail to your address?
 
-If the person is in immediate danger, direct them to 911. Record the safe-contact instructions at the top of the intake and in the matter system. A family violence petition's hearing must occur within 30 days of filing (§ 19-13-3(c)); compute that date if a petition exists.
+If the person is in immediate danger, direct them to 911. Record the safe-contact instructions at the top of the intake and in the matter system. A family violence petition's hearing must occur within 30 days of filing (§ 19-13-3(c)); compute that date if a petition exists. If the respondent is avoiding service, tell the attorney at once: the court may delay dismissal for an additional 30 days, but only if it finds the avoidance is meant to delay the hearing (§ 19-13-3(e)).
 
 ## Step 2 — Urgency screen
 
