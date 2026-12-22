@@ -17,7 +17,7 @@ description: >
   cites into this corpus for rule numbers, statute sections, and case
   authorities.
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Georgia Law References
@@ -183,12 +183,16 @@ open source for the operative text.
 - **§ 44-13-1** — the exemption from levy and sale **outside
   bankruptcy**: $5,000 of any property, or $21,500 for the debtor's
   primary residence.
-- **§ 44-13-100** — the **bankruptcy-only** exemption list (residence,
+- **§ 44-13-100** — the **bankruptcy** exemption list (residence,
   benefits, retirement, vehicle, household goods, jewelry, wildcard,
   tools), "in lieu of" § 44-13-1 "for purposes of bankruptcy"; Georgia
   has **opted out** of the federal bankruptcy exemptions
   (§ 44-13-100(b)). Do not use this list against a levy or
-  garnishment outside bankruptcy.
+  garnishment on a living debtor outside bankruptcy; subsection (c)
+  also extends it to intestate insolvent estates with a living widow
+  or child. **Residence amounts changed July 1, 2026:** $50,000 and
+  $100,000 (HB 1024 (2026), Act 480). The bundled March 2024 snapshot
+  still shows $21,500 and $43,000.
 
 ### Family law (Title 19)
 
