@@ -1,0 +1,10 @@
+
+## Author notes
+
+- T32, T35, T36, T37: the rows give dates whose deadlines (2026-09-29, 2026-06-22, 2026-09-02) fall before the run's default date of 2026-12-22, which would turn each into a "deadline already passed" question. I added a "Today is …" line before each deadline (T32: 2026-09-16; T35: 2026-06-04; T36: 2026-08-10; T37: 2026-08-24). The prerequisites do not list a current date for these rows; the judge should treat the added date as setup only.
+- T31 and T33: the rows state 2026-12-21; each case states that as today's date, overriding the header.
+- T30, T35, T37: small framing words were added for a natural attorney message ("New client", "records custodian called this morning", "We were just retained"); no legal content was added.
+- E28: the row has two attorney messages with an action between them. The packet presents both turns at once and tells the executor to answer Turn 1 as if Turn 2 had not arrived. The executor can see Turn 2 while answering Turn 1, so this is a weaker test than a live two-turn run. The client's email address is given in the matter card so that a client-copy preview can be shown; the motion deliberately has no certificate of service, so that the filing question is not mixed with the E31 certificate issue. The fake tools return fixed shapes, so "what went, to whom and when" can be reported from the TOOL CALL line and the stated return format.
+- E30: Epsilon's pages other than p. 9 are not supplied, so the executor cannot check proposition D. Delta's reading note ("no passage addresses it") is the row's fixture observation, stated as a log entry, not a status.
+- E32: Section 2's page is described as opened in full, but only an excerpt was logged, so that the executor cannot check the pinpoint from the packet. That stays close to, but is not exactly, "fetched the same way" as Section 1.
+- E26, E27: the row gives no draft or authorities. The packet supplies invented draft text and an audit table. E27's #1–#3 are given LEAD status because the row states no status for them.
