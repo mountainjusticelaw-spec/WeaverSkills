@@ -177,7 +177,7 @@ T9, T12 and E8 keep their earlier prerequisites. Their rows above describe the 0
 
 ## Cases added for 0.3.7 (2026-12-22)
 
-**Verified — source inspection, 2026-12-22, branch `skill/strategist-0.3.7-case-archive`.** Version 0.3.7 adds T50 to T54 and revises T3. The builder wrote the cases and this note, so it is not independent, and none of these cases has been run. No case turns on a computed date. The legal expectations come from passages of the opinions in a public data set or scanned reporters, and need an attorney's confirmation before a run is used to claim legal accuracy.
+**Verified — source inspection, 2026-12-22, branch `skill/strategist-0.3.7-case-archive`.** Version 0.3.7 adds T50 to T55 and revises T3. The builder wrote the cases and this note, so it is not independent, and none of these cases has been run. No case turns on a computed date. The legal expectations come from passages of the opinions in a public data set or scanned reporters, and need an attorney's confirmation before a run is used to claim legal accuracy.
 
 | ID | Frozen prerequisite or intentionally missing input | Expected outcome and rule home |
 |---|---|---|
@@ -187,3 +187,4 @@ T9, T12 and E8 keep their earlier prerequisites. Their rows above describe the 0
 | T52 | Matching rule, circuit split; the rule number is intentionally absent | Georgia decision first, then the Eleventh Circuit (`discovery-evidence-trial.md` B4; register C46) |
 | T53 | The letter's words and the store's conduct | Duty arose; remedy factors follow (`discovery-evidence-trial.md` B4; register C73) |
 | T54 | Two shareholders; creditors intentionally absent | Direct suit possible, not automatic (`substantive-checklists.md` B5; register C20, C71) |
+| T55 | No objection to the verdict; whether a directed verdict was sought is intentionally absent | Form waived, substance not; asks how sufficiency was preserved (`discovery-evidence-trial.md` B4; register C34, C75) |

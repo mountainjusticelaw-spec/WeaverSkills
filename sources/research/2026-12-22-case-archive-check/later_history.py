@@ -9,13 +9,15 @@ local files only and sends nothing.
 
 For each Ga. and Ga. App. citation in the skill's .md and .csv files it prints how many later opinions
 cite that page, the case name they give it, the date of the latest one, and every passage in which
-overruling, disapproving, abrogating or superseding words follow the citation (that is, said OF the
-case, not BY it). FIRST_DATE (YYYY-MM-DD) limits the printed passages to later opinions.
+overruling, disapproving, abrogating or superseding words follow the citation, or the citing court
+uses its own overruling words in the same sentence ("we overrule X", "X is hereby disapproved"). FIRST_DATE (YYYY-MM-DD) limits the printed passages to later opinions.
 
 Limits: this is a word search, not a citator. A printed passage is a lead to read, not a finding: one
 opinion says State v. Almanza was "overruled in part" by a case that keeps its test. Silence is not
 proof that a case is good law. The data set's card records a gap in opinions added in late 2026, and
-federal opinions, statutes that supersede a case, and treatment by name without a cite are not seen.
+federal opinions, statutes that supersede a case, and treatment by name or short-form cite ("254 Ga. at
+376") are not seen. sources/research/2026-12-22-case-and-rule-check/ga_case_history.py, written the same
+day in another session, does the same job with a prepared index; run both.
 """
 import collections
 import gzip
@@ -26,6 +28,10 @@ from pathlib import Path
 
 CITE = re.compile(r"(?<![\d.])(\d{1,3})\s*(Ga\.?\s*App\.?|Ga\.)\s*(\d{1,4})(?![\d-])")
 TREATED = re.compile(r"overrul|disapprov|abrogat|supersed|(?:rev[’']d|reversed|vacated)\b", re.I)
+# The court's own words: "we overrule X" before the cite, "X ... is hereby disapproved" after it.
+VOICE_BEFORE = re.compile(r"\bwe (?:\w+ ){0,3}(?:overrule|disapprove|disavow)\b", re.I)
+VOICE_AFTER = re.compile(r"\b(?:is|are|be) (?:\w+ ){0,3}(?:overruled|disapproved|disavowed)\b|\bno longer (?:be )?followed\b", re.I)
+SENTENCE = re.compile(r"(?<! v)(?<!Ga)(?<!App)(?<!Co)(?<!Inc)(?<!Ct)(?<!St)\. (?=[A-Z])")
 NAME = re.compile(r"([A-Z][\w.,&’' -]{1,70}? v\. [A-Z][\w.,&’'() -]{1,70}?),?\s*$")
 
 
@@ -41,6 +47,11 @@ def treated_after(text, end, reach=230):
     m = TREATED.search(clause)
     # A second reporter cite before the word means the word describes another case.
     return bool(m) and not CITE.search(clause[:m.start()])
+
+
+def voiced(before, after):
+    """The citing court itself overrules or disapproves something in the same sentence as the cite."""
+    return bool(VOICE_BEFORE.search(SENTENCE.split(before)[-1]) or VOICE_AFTER.search(SENTENCE.split(after)[0]))
 
 
 def cites_in(skill):
@@ -73,9 +84,10 @@ def scan(cites, docs, first="0000"):
             nm = NAME.search(before)
             if nm:
                 names[k][re.sub(r"^(?:See|Accord|Cf\.|In|But see|Compare)[ ,]+(?:also |e\.g\., )?", "", nm[1])] += 1
-            flat = re.sub(r"\s+", " ", text[m.end():m.end() + 300])
-            if date >= first and treated_after(flat, 0):
-                notes[k].append((date, d["title"], before[-90:] + m[0] + flat[:200]))
+            flat = re.sub(r"\s+", " ", text[m.end():m.end() + 420])
+            wide = re.sub(r"\s+", " ", text[max(0, m.start() - 420):m.start()])
+            if date >= first and (treated_after(flat, 0) or voiced(wide, flat)):
+                notes[k].append((date, d["title"], before[-90:] + m[0] + flat[:300]))
         for k in seen:
             n[k] += 1
             latest[k] = max(latest.get(k, ("", "")), (date, d["title"]))

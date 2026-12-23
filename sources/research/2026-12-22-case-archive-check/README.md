@@ -6,7 +6,7 @@ Owner request (2026-12-22, 04:34 Eastern): search GitHub and similar sites by ke
 
 1. **Best find: a public copy of Georgia's appellate opinions**, `docketx/us-caselaw-ga` on Hugging Face. It holds 231,076 opinions of the Supreme Court and Court of Appeals, taken from CourtListener, through 2026-12-21, under CC0. The addendum listed it with its source and license unchecked; both are on its card. It works offline, with no account or fee.
 2. **Second: Harvard's Caselaw Access Project archive** (`static.case.law`). Free scanned printed reporters, Georgia Reports to volume 302 and Georgia Appeals Reports to volume 342 (2017). It shows official page breaks, which the first set often lacks.
-3. **Both were used at once** on `elite-georgia-civil-litigation-strategist`. Ten case descriptions were corrected or completed in 0.3.7 ([record](../../../knowledge/records/2026-12-22-civil-strategist-037-case-check.md)).
+3. **Both were used at once** on `elite-georgia-civil-litigation-strategist`. Eleven case descriptions were corrected or completed in 0.3.7 ([record](../../../knowledge/records/2026-12-22-civil-strategist-037-case-check.md)).
 4. **Struck-out text in bills can be caught by script** (`struck_text.py`). It reproduces the HB 413 and SB 68 deletions that plain extraction loses.
 5. **For the test runs:** `edonadei/caliper` runs the same tasks with and without a skill, repeats them and compares. It competes with Inspect and promptfoo from the addendum. Not installed: runs use paid model time.
 
@@ -14,10 +14,10 @@ Owner request (2026-12-22, 04:34 Eastern): search GitHub and similar sites by ke
 
 | File | Purpose |
 |---|---|
-| `later_history.py` | For each Georgia cite in a skill: how many later opinions cite it, the name they give it, and every passage that says it was overruled, disapproved or superseded. Reads local files only |
+| `later_history.py` | For each Georgia cite in a skill: how many later opinions cite it, the name they give it, and every passage that says it was overruled, disapproved or superseded, including in the citing court's own words. Reads local files only |
 | `check_cases.py` | Checks cites against the scanned reporters, official and parallel |
 | `struck_text.py` | Marks deleted text in a born-digital bill PDF |
-| `test_later_history.py`, `test_case_tools.py` | Twelve offline tests. CI does not run them |
+| `test_later_history.py`, `test_case_tools.py` | Fourteen offline tests. CI does not run them |
 
 These are research tools, not validator checks. To rerun the main one, download the `opinions*.jsonl.gz` files of the data set (529 MB) into an empty folder and give the script that folder. It takes about 30 seconds.
 
@@ -27,27 +27,29 @@ Verified: run on 2026-12-22 against the 0.3.7 branch.
 
 | Check | Result |
 |---|---|
-| Georgia cites with an official reporter page | 70. For 67 the case name agrees, in later opinions or in the scanned reporter. 324 Ga. 612 (*Sockwell Corners*) and 380 Ga. App. 157 (*Barker*) have not been cited by page yet. 179 Ga. App. 21 is *Johnson v. State*, which the skill already records as a wrong cite |
-| Later Georgia opinions, through 2026-12-21 | 28 passages with critical words read on the 0.3.6 list. None overrules a case for the point the skill uses |
-| Case rows read against the opinion | 61 of 74 rows now rest on passages; in 0.3.6 it was 20 of 70 |
+| Georgia cites with an official reporter page | 71. For 68 the case name agrees, in later opinions or in the scanned reporter. 324 Ga. 612 (*Sockwell Corners*) and 380 Ga. App. 157 (*Barker*) have not been cited by page yet. 179 Ga. App. 21 is *Johnson v. State*, which the skill already records as a wrong cite |
+| Later Georgia opinions, through 2026-12-21 | 30 passages with critical words read on the 0.3.7 list. One matters: *Curran v. Scharpf*, 290 Ga. 780 (2012), disapproves *Ray v. Stinson*, 254 Ga. 375 (1985), on the point the skill cited it for |
+| Case rows read against the opinion | 62 of 75 rows now rest on passages; in 0.3.6 it was 20 of 70 |
 
-Later treatment found, all now in the register: *Atlanta J's* (overruled on other grounds, already noted), *Alston & Bird* (superseded by statute on single-defendant cases, already noted), *Lau's Corp.* (abrogated on other grounds, two opinions) and *Almanza*.
+Later treatment found, all now in the register: *Ray v. Stinson* (disapproved in part; *Curran* added), *Atlanta J's* (overruled on other grounds, already noted), *Alston & Bird* (superseded by statute on single-defendant cases, already noted), *Lau's Corp.* (abrogated on other grounds, two opinions) and *Almanza*.
+
+**First run missed *Ray*.** The script looked only for words that follow a cite, as in "overruled by". It did not see a court speaking for itself ("the case is hereby disapproved"). It now does, with two tests. PR #159 found *Ray* the same day with a separate script, `ga_case_history.py`; both scripts now agree on this skill.
 
 **A flagged passage is a lead, not a finding.** One 2021 opinion says *Almanza* was "overruled in part" by *Smith v. State*, 309 Ga. 240 (2020). *Smith* keeps *Almanza*'s test and does not use the word "overrule".
 
 ## Other Georgia skills: leads
 
-Every other skill under `skills/legal` was run once. It has 549 different Georgia cites. No wrong case name was found. 35 cites have no later citation, so they were not confirmed this way. These carry later treatment that the skill's text does not mention. None was changed. Except where the table says "read here", the treatment is copied from later opinions and the overruling case was not opened.
+Every other skill under `skills/legal` was run once. It has 549 different Georgia cites. No wrong case name was found. 35 cites have no later citation, so they were not confirmed this way. These carry later treatment that the skill's text on `main` does not mention. The overruling opinions were then read in passages. The changes are in `georgia-criminal-defense-elite` 0.2.6 (PR #159) and 0.2.7 (PR #165, B-233), not here.
 
 | Case | Where | Later treatment, as later opinions state it |
 |---|---|---|
-| *State v. Thornton*, 253 Ga. 524 | criminal defense | Overruled in part on other grounds (*Neal v. State*, 290 Ga. 563; *Elliott v. State*, 305 Ga. 179) |
-| *Johnson v. State*, 259 Ga. 428 | criminal defense | Overruled in part on other grounds (*Wilson v. State*, 277 Ga. 195) |
-| ***Jones v. State*, 272 Ga. 900** | criminal defense | **Division 3 overruled on venue** by *Worthen v. State*, 304 Ga. 862 (2019), read here: jurors may infer the county when a location shown to be in it is close enough to the crime scene. The skill cites *Jones* at 901-903 for the State's burden, which is Division 2, and does not mention *Worthen*. Its directed-verdict script on venue should |
+| *State v. Thornton*, 253 Ga. 524 | criminal defense | **Still binding.** Some later opinions call it overruled by *Neal v. State*, 290 Ga. 563 (2012). *Hart v. State*, 322 Ga. 1 (2025), says *Neal* did not overrule it |
+| *Johnson v. State*, 259 Ga. 428 | criminal defense | Overruled in part by *Wilson v. State*, 277 Ga. 195 (2003): not asking for a hearing on ineffective assistance waives only the hearing, not the claim |
+| ***Jones v. State*, 272 Ga. 900** | criminal defense | **Division 3 overruled on venue** by *Worthen v. State*, 304 Ga. 862 (2019), read here: jurors may infer the county when a location shown to be in it is close enough to the crime scene. The skill cites *Jones* at 901-903 for the State's burden, which is Division 2 |
 | *State v. Porter*, 288 Ga. 524 | criminal defense | Disapproved on other grounds (*Johnson v. State*, 315 Ga. 876) |
 | *Lofton v. State*, 310 Ga. 770, and *Gialenios v. State*, 310 Ga. 869 | criminal defense | Disapproved in part on other grounds (*Outlaw v. State*, 311 Ga. 396) |
 | *Vincent v. State*, 271 Ga. App. 138, and *Wilson v. State*, 292 Ga. App. 540 | criminal defense | Disapproved in *Sentinel Offender Svcs. v. Glover*, 296 Ga. 315 (2014), read here, only so far as they let § 42-8-36 toll sentences in private misdemeanor probation systems. The skill cites both on tolling |
-| *Seals v. State*, 311 Ga. 739 | criminal deadline sentinel | Disapproved on other grounds (*Gonzales v. State*, 315 Ga. 661) |
+| *Seals v. State*, 311 Ga. 739 | criminal deadline sentinel | One statement (740 n.2) disapproved by *Gonzales v. State*, 315 Ga. 661 (2023). A premature notice of appeal can ripen when the open counts are resolved |
 | *Lau's Corp. v. Haskins*, 261 Ga. 491 | five civil skills | Abrogated on other grounds (*Robinson v. Kroger Co.*, 268 Ga. 735) |
 
 ## Projects

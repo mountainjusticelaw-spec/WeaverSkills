@@ -24,6 +24,17 @@ class LaterHistory(unittest.TestCase):
         t = "State v. Almanza, 304 Ga. 553 (820 SE2d 1) (2018); Doe v. Roe, 1 Ga. 2 (1846), overruled by Poe v. Low, 3 Ga. 4."
         self.assertEqual(h.scan(KEYS, [doc(t)])[3][(304, "Ga.", 553)], [])
 
+    def test_the_courts_own_words_are_reported(self):
+        after = ("To the extent that State v. Almanza, 304 Ga. 553, 820 S.E.2d 1 (2018) can be read to say that silence "
+                 "waives every argument, the case is hereby disapproved and should no longer be followed.")
+        before = "Accordingly, we now overrule State v. Almanza, 304 Ga. 553 (820 SE2d 1) (2018). We affirm."
+        for t in (after, before):
+            self.assertEqual(len(h.scan(KEYS, [doc(t)])[3][(304, "Ga.", 553)]), 1, t)
+
+    def test_own_words_in_another_sentence_are_not_reported(self):
+        t = "We overrule Doe v. Roe, 1 Ga. 2 (1846). The test is in State v. Almanza, 304 Ga. 553 (820 SE2d 1) (2018)."
+        self.assertEqual(h.scan(KEYS, [doc(t)])[3][(304, "Ga.", 553)], [])
+
     def test_first_date_limits_passages_not_counts(self):
         t = "State v. Almanza, 304 Ga. 553 (820 SE2d 1) (2018), overruled in part by Smith v. State, 309 Ga. 240."
         n, latest, _, notes = h.scan(KEYS, [doc(t, "2019-05-01")], "2020-01-01")

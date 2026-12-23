@@ -19,7 +19,7 @@ Every Georgia case with an official cite was looked up in a public set of Georgi
 | Bad faith under § 13-6-11 (B5) | "More than negligence" | The *Love* standard, and a traffic violation is not enough by itself (C26) |
 | Other judges' AI orders (B10) | Not mentioned | N.D. Ga., Fulton and DeKalb judges listed as LEADs (R12) |
 
-Reporter cites added for *Tate*, *Omni*, *Durland* and *Roney*. Cases T50 to T54 added; T3 revised, because *Welch v. Pappas Restaurants* is a companion case in the same opinion, not an index error. No status, approval, sending or filing rule changed from 0.3.6.
+Reporter cites added for *Tate*, *Omni*, *Durland* and *Roney*. *Ray v. Stinson* limited to objections of form, because *Curran v. Scharpf* (2012) disapproved the rest. Cases T50 to T55 added; T3 revised, because *Welch v. Pappas Restaurants* is a companion case in the same opinion, not an index error. No status, approval, sending or filing rule changed from 0.3.6.
 
 ## 0.3.6 (2026-12-22): decisions applying SB 68, the med-mal cap, and split rent claims
 

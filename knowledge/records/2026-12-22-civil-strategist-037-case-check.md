@@ -19,6 +19,7 @@ On 2026-12-22 (04:34 Eastern) the owner asked for more searches of GitHub and si
 | C36 | *Roney v. Wright* | Cited for transfer of over-cap counterclaims, which is only background there | Removed for that point |
 | C46 | *State v. Almanza* | Row described a plain-error rule that is not in the opinion; two files said the Eleventh Circuit clause could not be found | Clause quoted at 304 Ga. at 559 (3) |
 | C15 | *Durland v. Colotl* | Cite unconfirmed, no holding | Both stated |
+| C34, C75 | *Ray v. Stinson*; *Curran v. Scharpf* | *Ray* cited for waiver by silence with no mention that *Curran* (2012) disapproved it for substantive challenges | Limited to objections of form; *Curran* added |
 | C18 | *Carmichael* | Holding not read; a companion-case name reported as an index mismatch | Holding stated, companion case explained |
 | C26 | *Love v. McKnight* | "More than negligence" | The Court's standard |
 | C73 | *Fidler v. AIKG* | Absent | A broad preservation letter still triggers the duty |
@@ -32,18 +33,19 @@ Also: 27 rows rest on passages in the scanned reporters and 18 on the public set
 |---|---|
 | `python3 scripts/validate.py` | OK, on the working tree before commit |
 | `python3 -m unittest discover -s scripts -p "test_*.py"` | 414 run, OK, 6 skipped, on the working tree before commit |
-| Research tools' own tests | 12 run, OK |
-| Register | 178 rows, 11 columns each, no repeated ID, checked by script |
+| Research tools' own tests | 14 run, OK |
+| Register | 179 rows, 11 columns each, no repeated ID, checked by script |
 | `check_code.py` on the Georgia Code data | 244 cited sections active, 7 not in the file and 3 reserved. None of the ten comes from this change: they are 2026 acts, former sections, or sections the text calls repealed. Nine quotations match; one could not be placed |
-| Behavioral cases (T50 to T54, T3 and all earlier cases) | **Not run** |
+| Behavioral cases (T50 to T55, T3 and all earlier cases) | **Not run** |
 | Attorney confirmation, citator, independent review | **Not done** |
 
 ## Open points
 
 - *Fidler* (Sept. 29, 2026) and *King v. City of East Point* (May 21, 2026) are recent. Reconsideration and certiorari were not checked.
 - *Otu* does not mention § 5-3-9(e), which lifts the magistrate cap from the reviewing court's own decision. The text says not to rely on that section to save a case filed over the cap.
-- `ga-research-standards` still calls the *Almanza* clause unlocated (B-128, B-223).
-- Ten cases in other skills have later treatment their text does not mention. They are listed in the research folder and were not changed. One affects a live argument: *Worthen v. State*, 304 Ga. 862 (2019), overruled Division 3 of *Jones v. State*, 272 Ga. 900, on proving venue, and `georgia-criminal-defense-elite` does not mention it.
+- `ga-research-standards` still calls the *Almanza* clause unlocated (B-128, B-232).
+- Ten cases in other skills have later treatment their text on `main` does not mention. PR #159 and PR #165 change the two criminal skills. *Lau's Corp.*, cited in five civil skills, is not followed up (B-233).
+- The first push of this change said no later opinion overrules a case for the point the skill uses. That was wrong for *Ray v. Stinson*. The correction and the reason the script missed it are in the research folder.
 
 ## Reversal
 
