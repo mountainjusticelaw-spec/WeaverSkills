@@ -620,7 +620,7 @@
       "name": "mcp-builder",
       "category": "integrations",
       "path": "skills/integrations/mcp-builder",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -656,10 +656,10 @@
       "limitations": [
         "Python guide (reference/python_mcp_server.md) is v1 code; SKILL.md carries a v1-to-v2 translation table instead of a rewritten guide (B-141)",
         "The v1 TypeScript guide and parts of the Python guide (ctx.log_info, ctx.report_progress, ctx.elicit signatures, an unsanitised file resource example) were found outdated by reading, not running",
-        "evaluation.py handles only the first tool call per turn and defaults to claude-3-7-sonnet-20250219, which may no longer be served (pass -m)",
+        "evaluation.py needs -m with a current model ID (no default since 2026-12-24); the v1 TypeScript and the Python guides predate MCP revision 2026-07-28 (no sessions, no initialize handshake, MRTR)",
         "Harness connections.py ran a stdio round trip against an mcp 2.3.0 server on 2026-11-29; the HTTP path is covered by mocked unit tests only"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-24"
     },
     {
       "name": "architecture-designer",
@@ -991,7 +991,7 @@
       "name": "api-and-interface-design",
       "category": "architecture",
       "path": "skills/architecture/api-and-interface-design",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -1020,18 +1020,17 @@
       "limitations": [
         "REST and TypeScript centric; naming conventions are defaults",
         "Reported revision 'around eb07f19' resolves to eb07f19f52c2669f2364897aaa293e2aaddd7b1c; the package is identical at the pinned 8bfcc1f",
-        "Error shape is a custom envelope; RFC 9457 Problem Details (application/problem+json, July 2023) is the IETF standard alternative and is not mentioned",
-        "Pagination shown is page/offset only; cursor or keyset pagination for large or frequently changing lists is not covered",
+        "RFC 9457 Problem Details and cursor pagination are covered in a paragraph each, not worked through end to end",
         "Object-level authorization on each resource lookup is not covered here; security-and-hardening covers it (A01, IDOR)",
         "Idempotency guidance (422 for a reused key with a different payload, 409 for an in-flight duplicate) matches draft-ietf-httpapi-idempotency-key-header-09 (21 November 2026), still an Internet-Draft"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-24"
     },
     {
       "name": "documentation-and-adrs",
       "category": "architecture",
       "path": "skills/architecture/documentation-and-adrs",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -1058,9 +1057,9 @@
       ],
       "limitations": [
         "Default docs/decisions/ location yields to existing conventions (in this repository: decisions/ and its template)",
-        "The drift check orders commits only; it does not read the text, does not follow renames, and ignores uncommitted edits (stated in SKILL.md)"
+        "The drift check orders commits only; it does not read the text, does not follow renames, ignores uncommitted edits, and answers \"can't tell\" in a shallow clone when either commit is the boundary (stated in SKILL.md)"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-24"
     },
     {
       "name": "observability-and-instrumentation",

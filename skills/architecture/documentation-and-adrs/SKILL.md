@@ -276,7 +276,9 @@ code_path=src/rate-limiter.js
 doc_path=docs/rate-limiter.md
 code=$(git log -1 --format=%H -- "$code_path")
 doc=$(git log -1 --format=%H -- "$doc_path")
+shallow=$(git rev-parse --git-path shallow)
 if [ ! -e "$code_path" ] || [ ! -e "$doc_path" ] || [ -z "$code" ] || [ -z "$doc" ]; then echo "can't tell: a path is missing or has no commits (check spelling, renames, untracked files)"
+elif [ -f "$shallow" ] && grep -qx -e "$code" -e "$doc" "$shallow"; then echo "can't tell: shallow boundary commit, older history was not fetched (git fetch --unshallow)"
 elif [ "$code" != "$doc" ] && git merge-base --is-ancestor "$doc" "$code"; then echo "review: code changed after the doc"
 elif git show -M --format= --name-status "$doc" | grep -q "^R100.*[[:space:]]$doc_path\$"; then echo "can't tell: the doc's last commit only renamed it"
 elif [ "$code" = "$doc" ]; then echo "no drift signal: changed in the same commit"
@@ -284,9 +286,9 @@ elif git merge-base --is-ancestor "$code" "$doc"; then echo "no drift signal: do
 else echo "can't tell"; fi
 ```
 
-<!-- WeaverSkills adaptation (2026-11-29; see CHANGES.md): missing-path and empty-history guard, pure-rename check, quoted paths, and verdict wording. -->
+<!-- WeaverSkills adaptation (2026-11-29 and 2026-12-24; see CHANGES.md): missing-path and empty-history guard, shallow-boundary guard (from upstream 98fcd37 and 3ae8214), pure-rename check, quoted paths, and verdict wording. -->
 
-The check orders commits; it does not read the text. "Review" means read the doc against the code changes since the doc's commit (`git diff "$doc" "$code" -- "$code_path"`); many code changes leave a doc accurate. "No drift signal" is not proof the doc is accurate either: any commit that touches the doc counts, including a reformat or a rename combined with small edits, so look at what that commit changed (`git show --stat "$doc"`). Unordered history (divergent branches, a rebase, a shallow clone), a missing path or one with no commits (a typo, an untracked file, the old name of a renamed file), a doc whose last commit only renamed it, and uncommitted edits (`git status -- "$code_path" "$doc_path"`) all mean "can't tell". Say that; never report it as current.
+The check orders commits; it does not read the text. "Review" means read the doc against the code changes since the doc's commit (`git diff "$doc" "$code" -- "$code_path"`); many code changes leave a doc accurate. "No drift signal" is not proof the doc is accurate either: any commit that touches the doc counts, including a reformat or a rename combined with small edits, so look at what that commit changed (`git show --stat "$doc"`). A shallow clone fails at its boundary, where git treats the oldest fetched commit as a root: every path last changed below the cut resolves to that commit, so two such paths compare equal and look like one shared change. The script therefore says "can't tell" when either commit is a boundary commit; when both are newer than the boundary, nothing it reads was cut off and its answer stands. CI checkouts are often shallow by default, so fetch the history (`git fetch --unshallow`) before answering when the answer matters. Unordered history (divergent branches, a rebase), a shallow boundary, a missing path or one with no commits (a typo, an untracked file, the old name of a renamed file), a doc whose last commit only renamed it, and uncommitted edits (`git status -- "$code_path" "$doc_path"`) all mean "can't tell". Say that; never report it as current.
 
 When you correct a doc that has a change log, append a dated entry that says why it changed. Never rewrite or collapse earlier entries: git keeps the old text, but the log is the only record of the reasons.
 
