@@ -97,7 +97,7 @@ START: petition / warrant / arrest on probation violation
 
 **State's strongest response:** tolling order was entered; client was "unavailable" though in custody elsewhere; parole status ended before revocation became effective.
 
-**Defense response:** order missing/after expiry; affidavit unsworn (Wilson v. State, 292 Ga. App. 540 (2008)) [A]; no absconding averment (Campbell, 280 Ga. App. 561 (2006)) [A]; Georgia custody ended tolling by statute; misdemeanor: affidavit omits a § 42-8-105(b) averment or client reported within 10 days.
+**Defense response:** order missing/after expiry; affidavit unsworn (Wilson v. State, 292 Ga. App. 540 (2008), disapproved in part, Sentinel, 296 Ga. 315: give the history, AL-3) [A]; no absconding averment (Campbell, 280 Ga. App. 561 (2006)) [A]; Georgia custody ended tolling by statute; misdemeanor: affidavit omits a § 42-8-105(b) averment or client reported within 10 days.
 
 **Remedies:** dismissal of petition; correction of end date; discharge (FO).
 

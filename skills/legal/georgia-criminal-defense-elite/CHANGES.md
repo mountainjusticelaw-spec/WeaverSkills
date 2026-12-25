@@ -1,5 +1,23 @@
 # Changes — georgia-criminal-defense-elite
 
+## 0.2.6 (2026-12-22) — overruled and disapproved cases, and 2026 rule changes (B-229)
+
+The skill's 504 Georgia case cites were compared with 231,076 downloaded Georgia opinions, and its court rules with the compilation through November 5, 2026 (method and results: `sources/research/2026-12-22-case-and-rule-check/` in the WeaverSkills repository). Of the 478 found there, none had a wrong name or year (471 of the 504 give a year); 26 are in neither source. Five cases were cited without the later decision that overruled or disapproved them. The later opinions and the rule text were read in unofficial copies. No attorney has confirmed the wording and no citator was run. The copy in the owner's account is 0.2.5 and has the uncorrected text.
+
+| File | Change |
+|---|---|
+| `references/practice/16-offense-library.md` | *Barr* is no longer cited for knowledge of drug weight: *Scott v. State*, 295 Ga. 39 (2014), overruled it. Offense date and § 16-13-54.1 stated |
+| `references/practice/22-trial-strategy-advocacy.md`, `04-charging-instrument.md` | Venue may be inferred from closeness: *Worthen*, 304 Ga. 862 (2019), overruled Division 3 of *Jones*. USCR 10.2 as amended |
+| `references/practice/12-probation-revocation.md`, `21-revocation-defense-playbook.md` | *Wilson* and *Vincent* carry their disapproval in *Sentinel*, 296 Ga. 315 (2014); history of *Lawrence* noted |
+| `references/practice/23-appeal-preservation-state-appeals.md` | Requests to charge are due at the commencement of trial (USCR 10.3), not before the charge conference. Reporter and digital-recording rules from January 1, 2026 (HB 179) |
+| `references/practice/07-suppression.md` | *Outlaw* n.5 on which date's law counts for good faith |
+| `references/practice/18-court-intelligence.md` | Rules compilation of November 5, 2026 and the rules it changed |
+| `references/practice/00-authority-ledger.md` | Rows AL-1 to AL-6 and RU-1 to RU-3; six older rows and one open item point to them |
+| `tests/test_consolidation.py` | `test_overruled_cases_carry_their_history` |
+| `evals/cases.md` | E13 and E14 (critical), not run |
+
+Seen and not added: the rule on a represented defendant's own filings (*Johnson v. State*, 315 Ga. 876 (2023)), SB 542 (2026), SB 207 (licensing with a criminal record), and the 2026 changes to Schedule I. They are listed in B-229.
+
 ## 0.2.5 (2026-12-22) — remaining errors from the Georgia Code check (B-215)
 
 Text read 2026-12-22 in the Georgia Commons Code file (through the 2025 session, checksum verified) and through Descrybe; both are unofficial and share a source. HB 1075 read as passed through Descrybe. No attorney has confirmed the wording and no citator was run. The copy in the owner's account is still 0.2.3.
