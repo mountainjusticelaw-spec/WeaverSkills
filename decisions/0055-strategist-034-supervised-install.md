@@ -61,3 +61,4 @@ The installed 0.3.1 contains the errors those versions correct. Decision 0054 co
    - Sessions on the owner's account load the new version.
    - Before the update (2026-12-22), the synced account copy matched the 0.3.1 package at `253a906` with no differing file, so no local edit is lost.
    - To reverse, save an export of 0.3.1 from `253a906`.
+7. **Account copy check (Verified, 2026-12-22).** The synced account copy changed at 04:25 Eastern. `diff -rq` against a fresh export of 0.3.4 from `dd8d5a08` shows no differing file (16 files); only the export marker, which the package leaves out, is absent. Its `SKILL.md` hash is the one in item 1. 0.3.4 is installed.
