@@ -39,7 +39,7 @@ Later treatment found, all now in the register: *Ray v. Stinson* (disapproved in
 
 ## Other Georgia skills: leads
 
-Every other skill under `skills/legal` was run once. It has 549 different Georgia cites. No wrong case name was found. 35 cites have no later citation, so they were not confirmed this way. These carry later treatment that the skill's text on `main` does not mention. The overruling opinions were then read in passages. The changes are in `georgia-criminal-defense-elite` 0.2.6 (PR #159) and 0.2.7 (PR #165, B-233), not here.
+Every other skill under `skills/legal` was run once. It has 549 different Georgia cites. No wrong case name was found. 35 cites have no later citation, so they were not confirmed this way. These carry later treatment that the skill's text did not mention on 2026-12-22, before PR #159. The overruling opinions were then read in passages. The changes are in `georgia-criminal-defense-elite` 0.2.6 (PR #159) and 0.2.7 (PR #165, B-233), not here.
 
 | Case | Where | Later treatment, as later opinions state it |
 |---|---|---|

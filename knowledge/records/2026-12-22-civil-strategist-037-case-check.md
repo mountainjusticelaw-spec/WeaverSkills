@@ -44,7 +44,7 @@ Also: 27 rows rest on passages in the scanned reporters and 18 on the public set
 - *Fidler* (Sept. 29, 2026) and *King v. City of East Point* (May 21, 2026) are recent. Reconsideration and certiorari were not checked.
 - *Otu* does not mention § 5-3-9(e), which lifts the magistrate cap from the reviewing court's own decision. The text says not to rely on that section to save a case filed over the cap.
 - `ga-research-standards` still calls the *Almanza* clause unlocated (B-128, B-232).
-- Ten cases in other skills have later treatment their text on `main` does not mention. PR #159 and PR #165 change the two criminal skills. *Lau's Corp.*, cited in five civil skills, is not followed up (B-233).
+- Ten cases in other skills had later treatment their text did not mention on 2026-12-22. PR #159 (merged 2026-12-25) and PR #165 change the two criminal skills. *Lau's Corp.*, cited in five civil skills, is not followed up (B-233).
 - The first push of this change said no later opinion overrules a case for the point the skill uses. That was wrong for *Ray v. Stinson*. The correction and the reason the script missed it are in the research folder.
 
 ## Reversal

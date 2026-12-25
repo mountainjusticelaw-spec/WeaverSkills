@@ -130,6 +130,19 @@ class Consolidation(unittest.TestCase):
                          ['2', '3', '4', '5', '5.1', '6', '7', '8', '9', '10', '11', '11.1', '12', '13', '14'])
         self.assertIn('(5.1) Home invasion in the first degree;', quoted)
 
+    def test_overruled_cases_carry_their_history(self):
+        # Every line that cites one of these reporter pages must also name the later decision or its ledger row.
+        # Covers only the four cases listed; it does not look for other overruled cases (see the 2026-12-22 case check).
+        later = {'302 Ga. App. 60': ('Scott', 'AL-1'), '292 Ga. App. 540': ('Sentinel', 'AL-3'),
+                 '271 Ga. App. 138': ('Sentinel', 'AL-3'), '226 Ga. App. 387': ('Bliss', 'AL-6')}
+        cited = set()
+        for path in sorted((ROOT / 'references').rglob('*.md')):
+            for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+                for page in (page for page in later if page in line):
+                    cited.add(page)
+                    self.assertTrue(any(name in line for name in later[page]), f'{path.name}:{number} {page}')
+        self.assertEqual(cited, set(later))
+
     def test_hb535_dates_stay_quarantined(self):
         # HB 535 effective dates and applicability rest on the bill as passed; the enacted Act has not been
         # examined. Every HB 535 date must carry its quarantine in the same table cell or clause.
