@@ -41,7 +41,7 @@ Pretrial motions, **expressly including demurrers and special pleas**, are due w
 - Raise by plea in bar/general demurrer pretrial; also bars conviction on lesser included offenses whose limitation has run [K].
 
 ## 5. Venue [K]
-Ga. Const. art. VI, § II, ¶ VI; § 17-2-2 special rules (crimes in transit, uncertain county, homicide). Venue is an element the State proves beyond a reasonable doubt; preserve by motion for directed verdict.
+Ga. Const. art. VI, § II, ¶ VI; § 17-2-2 special rules (crimes in transit, uncertain county, homicide). Venue is an element the State proves beyond a reasonable doubt; preserve by motion for directed verdict. The jury may infer it from closeness to a place shown to be in the county (Worthen v. State, 304 Ga. 862 (2019)) [A AL-2].
 
 ## 6. Joinder and severance [K]
 - Offenses: right to severance when joined solely because of same or similar character; otherwise discretionary considering complexity and whether the jury can parse the evidence (Dingler v. State, 233 Ga. 462 (1975)).

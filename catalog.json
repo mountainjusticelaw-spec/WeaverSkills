@@ -2484,7 +2484,7 @@
       "version": "0.3.6",
       "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.3.4 (main dd8d5a08; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0055-strategist-034-supervised-install.md). It replaced 0.3.1 (decision 0054). 0.3.5 and 0.3.6 are not installed: that approval covers 0.3.4 only"
+        "Claude account skills @ 0.3.4 (main dd8d5a0; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0055-strategist-034-supervised-install.md). 0.3.5 and 0.3.6 are not installed: that approval covers 0.3.4 only"
       ],
       "risk": "high",
       "engagement": "firm-wide",
@@ -2975,10 +2975,10 @@
       "name": "georgia-criminal-defense-elite",
       "category": "legal",
       "path": "skills/legal/georgia-criminal-defense-elite",
-      "version": "0.2.5",
-      "status": "installed",
+      "version": "0.2.6",
+      "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.2.5 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md)"
+        "Claude account skills @ 0.2.5 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md). 0.2.6 is not installed: that approval covers 0.2.5 only"
       ],
       "risk": "high",
       "engagement": "firm-wide",
@@ -3012,7 +3012,8 @@
         "skills/legal/georgia-criminal-defense-elite/tests/test_consolidation.py",
         "reviews/daily/2026-12-19.md",
         "sources/research/2026-12-22-verification-tools/README.md",
-        "decisions/0054-strategist-031-criminal-025-supervised-install.md"
+        "decisions/0054-strategist-031-criminal-025-supervised-install.md",
+        "sources/research/2026-12-22-case-and-rule-check/README.md"
       ],
       "limitations": [
         "Layer 3 stage workflows are a converted Lexis+ AI Protégé notebook the owner pasted on 2026-12-10, corrected where marked; source-reported, not checked against official text",
@@ -3022,10 +3023,10 @@
         "The Co-Counsel and Cursor collections supply issue guides and review aids. Legacy legal content and authority labels are research leads. No client-data access is implied.",
         "Filing coverage depends on an independently compiled inventory. Text scans miss layout, metadata and omissions.",
         "0.2.4 (2026-12-22): first-degree home invasion restored to the quoted § 17-6-1(a) list; the copy in the owner's account is 0.2.3 and still lacks it",
-        "0.2.5 (2026-12-22): § 17-10-3.2 screening restored, § 17-10-1(a)(1)(A) quoted as written, repealed §§ 17-7-210 and -211 marked; read in unofficial text; case E12 added, not run"
+        "0.2.5 (2026-12-22): § 17-10-3.2 screening restored, § 17-10-1(a)(1)(A) quoted as written, repealed §§ 17-7-210 and -211 marked; read in unofficial text; case E12 added, not run",
+        "0.2.6 (2026-12-22): Barr, Jones (Division 3), Wilson, Vincent and Mohammed now carry the later decisions that overruled or disapproved them; charge-request timing and the November 5, 2026 rule amendments corrected; read in unofficial copies, no citator and no attorney confirmation; cases E13 and E14 added, not run. The installed 0.2.5 has the uncorrected text"
       ],
-      "updated": "2026-12-22",
-      "supervised_install": "decisions/0054-strategist-031-criminal-025-supervised-install.md"
+      "updated": "2026-12-22"
     }
   ]
 }
