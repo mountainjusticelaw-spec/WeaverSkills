@@ -46,7 +46,7 @@ Telemetry without a question is noise. Before instrumenting anything:
 
 ## Distributed Tracing
 
-- [ ] OpenTelemetry (or equivalent) preloaded before application code (`--require` for CommonJS, `--import` for ES modules, plus the `@opentelemetry/instrumentation/hook.mjs` loader for ES modules), and spans confirmed to appear
+- [ ] OpenTelemetry (or equivalent) preloaded before application code (`--require` for CommonJS, `--import` for ES modules, plus the `@opentelemetry/instrumentation/hook.mjs` loader for ES modules and for CommonJS apps whose ES-module dependencies import an instrumented library), and spans confirmed to appear
 - [ ] Auto-instrumentation enabled for HTTP, gRPC, and DB clients
 - [ ] Trace context propagated on every outbound call (W3C `traceparent`/`tracestate`) and extracted from every inbound request
 - [ ] Context survives async boundaries — queue messages carry trace metadata

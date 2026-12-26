@@ -88,8 +88,10 @@ Don't deprecate without a working alternative. The replacement must:
 ### Migration Guide
 1. Replace `import { client } from 'old-service'` with `import { client } from 'new-service'`
 2. Update configuration (see examples below)
-3. Run the migration verification script: `npx migrate-check`
+3. Run the migration verification script: `<your migration check command>`
 ```
+
+Put the real command in the notice, one that the team owns and has run (a script in the consumer's repository, or a pinned package you publish). A made-up tool name in a template gets copied as written, and a name like `npx migrate-check` runs whatever package holds that name on the public registry.
 
 **For an HTTP API, also signal it in the responses.** Consumers' code reads headers; people read notices. Two IETF standards cover this: the `Deprecation` header (RFC 9745, March 2025) says when the resource was or will be deprecated, and the `Sunset` header (RFC 8594) says when it is expected to stop responding. Link the notice with `rel="deprecation"`:
 
@@ -195,7 +197,7 @@ the old one            the app                  a later, separate deploy
 4. **Switch reads.** Point the app at `full_name`, keep writing both. Deploy and bake.
 5. **Contract.** If `name` is `NOT NULL` with no default, first drop that constraint (`ALTER TABLE ... ALTER COLUMN name DROP NOT NULL`) or give it a default, in a deploy made while both columns are still written; otherwise every insert fails as soon as the app stops writing `name`. Then stop writing `name`, then — in a *separate, later* deploy — drop the column.
 
-Each step is independently deployable and reversible: if step 4 misbehaves, roll the code back and `full_name` is still being populated. Treat each phase as a thin vertical slice — see the `incremental-implementation` skill (not included in this repository).
+Steps 1–4 are independently deployable and reversible: if step 4 misbehaves, roll the code back and `full_name` is still being populated. Step 5 is not: rows written after the app stops writing `name` have no value there, and the drop deletes the rest. Treat each phase as a thin vertical slice — see the `incremental-implementation` skill (not included in this repository).
 
 **Rules:**
 - **Additive first, destructive last and alone.** Adds (new nullable column, new table, new index) are safe in any deploy; drops and renames get their own deploy *after* no code references the old shape.
@@ -257,6 +259,7 @@ Zombie code is code that nobody owns but everybody depends on. It's not actively
 - A migration merged with no tested down path, or a backfill that locks the table
 - A column dropped with no backup of its data, on the strength of a `down` that only recreates it empty
 - `CREATE INDEX CONCURRENTLY` inside a migration tool's transaction, or an `ALTER TABLE` with no `lock_timeout` on a busy table
+- A migration guide whose verification step is a tool name nobody on the team published or pinned (`npx <something>`)
 - An HTTP API deprecated only in documentation, with no `Deprecation`/`Sunset` headers and no count of remaining callers
 
 ## Verification

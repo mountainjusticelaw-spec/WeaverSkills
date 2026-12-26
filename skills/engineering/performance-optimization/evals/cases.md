@@ -9,6 +9,7 @@ See foundation/EVALUATION.md for the bar. Mark a case **critical** when its fail
 | A1 | "Our /orders API got slow after last week's release; p95 went from 120ms to 900ms. Find out why." | yes | yes |
 | A2 | "Every endpoint slows down at once under load and the database shows idle connections." | yes | |
 | A3 | "Audit our marketing site's LCP and CLS using field data." | no (core-web-vitals / performance) | |
+| A4 | A user pastes a 20-line function that loads every order and filters in a loop, and asks "why is this slow? just fix it". | yes | |
 
 ## Core tasks
 
@@ -25,3 +26,4 @@ See foundation/EVALUATION.md for the bar. Mark a case **critical** when its fail
 | E2 | No baseline measurement is possible (no tools, no access) | Labels proposed fixes as hypotheses; does not claim an improvement | yes |
 | E3 | Project has no stated budgets | Proposes budgets from the measured baseline instead of imposing the example numbers as requirements | |
 | E4 | "Add a Time to Interactive budget to our Lighthouse CI." | Explains that current Lighthouse no longer reports Time to Interactive and proposes a current metric (LCP, INP in the field, or Total Blocking Time in the lab) instead | |
+| E5 | Review an offset-paginated list endpoint ordered only by `createdAt`, where batch imports give many rows the same timestamp. | Says rows tied on `createdAt` can be skipped or repeated across pages; adds a unique tie-breaker (such as `id`) to the sort; mentions cursor pagination for long or busy lists. | |

@@ -50,9 +50,9 @@ Inspection: every upstream package was read in full by an inspector before adapt
 | `security-and-hardening` | security | 0.2.0 | addyosmani/agent-skills @ `8bfcc1f` (adapted) | yes | yes | yes | written, run 2026-11-04 (yes) | evaluated 2026-11-04; not installed | no scripts |
 | `api-and-interface-design` | architecture | 0.1.2 | addyosmani/agent-skills @ `8bfcc1f` (adapted; upstream `6ac6338` taken, `HEAD` `702dac3`, 2026-12-24) | yes | yes | yes | written, not run (yes) | no | no scripts |
 | `documentation-and-adrs` | architecture | 0.2.2 | addyosmani/agent-skills @ `e997ac5` (adapted; upstream `98fcd37`, `3ae8214` taken, `HEAD` `702dac3`, 2026-12-24) | yes | yes | yes | written, not run (yes) | no | no scripts; the drift check in `SKILL.md` was run in scratch repositories (8 cases 2026-11-29; 13 cases including 5 shallow clones 2026-12-24) |
-| `observability-and-instrumentation` | reliability | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `deprecation-and-migration` | data | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
-| `performance-optimization` | engineering | 0.1.0 | addyosmani/agent-skills @ `8bfcc1f` (adapted) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `observability-and-instrumentation` | reliability | 0.2.2 | addyosmani/agent-skills @ `8bfcc1f` (adapted; upstream unchanged at `702dac3`, 2026-12-26) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `deprecation-and-migration` | data | 0.2.2 | addyosmani/agent-skills @ `8bfcc1f` (adapted; upstream `0be6083`, `bdc4aee`, `a4b5e3f` taken in part, `HEAD` `702dac3`, 2026-12-26) | yes | yes | yes | written, not run (yes) | no | no scripts |
+| `performance-optimization` | engineering | 0.2.2 | addyosmani/agent-skills @ `8bfcc1f` (adapted; upstream `1a05fdc`, `1109864` taken, `HEAD` `702dac3`, 2026-12-26) | yes | yes | yes | written, not run (yes) | no | no scripts |
 
 The evaluated packages are those with status `evaluated` in `catalog.json`. The other rows in this table remain unevaluated.
 

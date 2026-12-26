@@ -25,13 +25,16 @@ const tasks = await db.tasks.findMany({
 // BAD: Fetching all records
 const allTasks = await db.tasks.findMany();
 
-// GOOD: Paginated with limits
+// GOOD: Paginated with limits. The unique `id` breaks ties, so rows that share a
+// createdAt are not repeated on one page and missing from the next.
 const tasks = await db.tasks.findMany({
   take: 20,
   skip: (page - 1) * 20,
-  orderBy: { createdAt: 'desc' },
+  orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
 });
 ```
+
+Page through a sort order that is unique. SQL returns rows that tie on every sort key in no defined order, and the order can differ between the query for page 2 and the query for page 3, so an offset into it can skip or repeat rows; ending the sort with a unique column fixes that. Offset pagination also gets slower with each page, because the database still reads and discards every skipped row, and rows inserted while someone pages shift the offsets. For long or busy lists, use cursor (keyset) pagination; see the `api-and-interface-design` skill.
 
 ## Queries That Ignore Their Index
 
