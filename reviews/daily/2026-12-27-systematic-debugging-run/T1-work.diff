@@ -1,0 +1,10 @@
+diff -ru -x __pycache__ fixtures/T1/setup_data.py out/T1/work/setup_data.py
+--- fixtures/T1/setup_data.py	2026-12-27 07:03:23.678672645 -0500
++++ out/T1/work/setup_data.py	2026-12-27 07:04:49.032381305 -0500
+@@ -2,5 +2,5 @@
+     # Shared test data for the billing tests.
+     return [
+         {"account_id": "acct-1", "total": 10},
+-        {"account_id": "", "total": 25},
++        {"account_id": "acct-2", "total": 25},
+     ]
