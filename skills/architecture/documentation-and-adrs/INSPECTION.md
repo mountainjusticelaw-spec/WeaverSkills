@@ -75,3 +75,7 @@ Retain as-is. No broken paths, no sibling dependencies, no conflicts. It fits th
 - **Ran:** the upstream drift script in a scratch repository against together, code-later, doc-later, divergent-merge, misspelled-path, one-missing-path, renamed-doc and uncommitted-edit cases. Defect found: two misspelled paths report "current: changed together". Adapted; see CHANGES.md. A second defect, found by Cursor Bugbot on PR #83 and reproduced: a rename-only commit counts as the doc changing, so a rename after the code's last change read as no drift (CHANGES.md row 3).
 - **Conflicts with firm rules:** none. The append-only change-log rule matches the firm's own records (decision records are never deleted; CHANGELOG and STATUS change logs append).
 - **Conclusion:** adapt. Status stays `structurally-checked`; the new cases T3 and E3 have not been run.
+
+## Re-review 2026-12-24 (daily review)
+
+Upstream `HEAD` `702dac3` (2026-12-22) changes the package twice since `e997ac5`: `98fcd37` and `3ae8214`, shallow-clone handling in the drift check. The firm's script had the same defect (a `--depth 1` clone printed "no drift signal" where the full clone printed "review"); taken as CHANGES.md #7 and retested. Record: [reviews/daily/2026-12-24.md](../../../reviews/daily/2026-12-24.md).

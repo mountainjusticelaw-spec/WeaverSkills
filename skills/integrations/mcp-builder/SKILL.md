@@ -3,7 +3,7 @@ name: mcp-builder
 description: Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).
 license: Complete terms in LICENSE.txt
 ---
-<!-- Modified by WeaverSkills on 2026-10-31, 2026-11-29 and 2026-12-10; see CHANGES.md. -->
+<!-- Modified by WeaverSkills on 2026-10-31, 2026-11-29, 2026-12-10 and 2026-12-24; see CHANGES.md. -->
 
 # MCP Server Development Guide
 
@@ -48,6 +48,8 @@ Key pages to review:
 - Transport mechanisms (streamable HTTP, stdio)
 - Tool, resource, and prompt definitions
 
+> **WeaverSkills note (protocol revision; added 2026-12-24):** The current revision is `2026-07-28` (released 2026-07-28). It removes protocol-level sessions, the `Mcp-Session-Id` header and the `initialize` handshake, adds a required `server/discover` method, and delivers elicitation and sampling inside an `InputRequiredResult` instead of server-initiated requests (spec changelog, `docs/specification/2026-07-28/changelog.mdx` in modelcontextprotocol/modelcontextprotocol). The v2 TypeScript guide serves it; the v1 TypeScript guide and the Python guide predate it. Read the changelog before hand-writing protocol messages.
+
 #### 1.3 Study Framework Documentation
 
 **Recommended stack:**
@@ -67,6 +69,8 @@ The TypeScript SDK has two major versions. Pick one before writing code:
 If the project already uses v1, tell the user once, in a sentence or two, that v2 (`@modelcontextprotocol/server`) is the current stable release, that v1 receives only bug and security fixes, and that `npx @modelcontextprotocol/codemod@latest v1-to-v2 .` migrates the project. Then continue with v1 unless the user asks to migrate.
 
 Don't mix the two in one project: v1 code samples (imports from `@modelcontextprotocol/sdk/...`) don't apply to v2.
+
+When the user does ask to migrate, the SDK's own upgrade guide is the reference for what the codemod cannot rewrite: `https://github.com/modelcontextprotocol/typescript-sdk/tree/main/skills/mcp-typescript-sdk-upgrade-to-v2` (read it; it is not part of this package). Moving to v2 alone still serves only 2025-era clients until the entry point uses `serveStdio(...)` or `createMcpHandler(...)`, as the [v2 guide](./reference/node_mcp_server_v2.md) does.
 
 - **TypeScript SDK (v2)**: Fetch `https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/README.md`; the full docs index is `https://ts.sdk.modelcontextprotocol.io/v2/llms.txt`
 - [⚡ TypeScript Guide (v2)](./reference/node_mcp_server_v2.md) - TypeScript patterns and examples
@@ -123,7 +127,7 @@ Create shared utilities:
 - Response formatting (JSON/Markdown)
 - Pagination support
 
-> **WeaverSkills note:** Read API credentials at startup from the deployment's secret store (exposed to the server as configuration), as the guides' complete examples do. Do not copy the Python guide's `ctx.elicit(...)` example that asks the user to type an API key: the MCP specification (2025-11-25) forbids requesting passwords, API keys or tokens through form-mode elicitation, which that example uses (URL-mode elicitation is the spec's route for such interactions), and the firm keeps credentials in platform secret stores.
+> **WeaverSkills note:** Read API credentials at startup from the deployment's secret store (exposed to the server as configuration), as the guides' complete examples do. Do not copy the Python guide's `ctx.elicit(...)` example that asks the user to type an API key: the MCP specification (2025-11-25, unchanged in 2026-07-28) forbids requesting passwords, API keys, access tokens or payment credentials through form-mode elicitation, which that example uses (URL-mode elicitation is the spec's route for such interactions), and the firm keeps credentials in platform secret stores.
 
 #### 2.3 Implement Tools
 
@@ -191,7 +195,7 @@ After implementing your MCP server, create comprehensive evaluations to test its
 
 **Load [✅ Evaluation Guide](./reference/evaluation.md) for complete evaluation guidelines.**
 
-> **WeaverSkills note (spending and data boundary; applies wherever this skill is used):** Running the harness `scripts/evaluation.py` (described in the Evaluation Guide) is optional. It makes paid Anthropic API calls and sends each question, the model's reasoning, and every tool result your server returns to Anthropic. Run it only when an approved budget already covers the calls or the person responsible for the work has specifically authorized this spend, and only against data authorized to go to that destination: test data or a sandbox account, never production or confidential data unless that disclosure is explicitly authorized. Having an API key available is not authorization. Without both authorizations, write and review the evaluation questions and answers locally and stop before running the harness; report that it was not run. It executes whatever tools the model chooses and does not enforce read-only use: run it against test data or a sandbox account, never production. Supply `ANTHROPIC_API_KEY` and server tokens from the platform secret store; do not type them on the command line (`-e`, `-H`) or write them to files. Its default model (`claude-3-7-sonnet-20250219`) may no longer be served; pass `-m` with a current model.
+> **WeaverSkills note (spending and data boundary; applies wherever this skill is used):** Running the harness `scripts/evaluation.py` (described in the Evaluation Guide) is optional. It makes paid Anthropic API calls and sends each question, the model's reasoning, and every tool result your server returns to Anthropic. Run it only when an approved budget already covers the calls or the person responsible for the work has specifically authorized this spend, and only against data authorized to go to that destination: test data or a sandbox account, never production or confidential data unless that disclosure is explicitly authorized. Having an API key available is not authorization. Without both authorizations, write and review the evaluation questions and answers locally and stop before running the harness; report that it was not run. It executes whatever tools the model chooses and does not enforce read-only use: run it against test data or a sandbox account, never production. Supply `ANTHROPIC_API_KEY` and server tokens from the platform secret store; do not type them on the command line (`-e`, `-H`) or write them to files. It has no default model since 2026-12-24 (the old default, `claude-3-7-sonnet-20250219`, was retired on 2026-02-19): pass `-m` with a current model ID.
 
 #### 4.1 Understand Evaluation Purpose
 

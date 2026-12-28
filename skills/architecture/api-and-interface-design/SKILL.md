@@ -85,6 +85,8 @@ interface APIError {
 
 **Don't mix patterns.** If some endpoints throw, others return null, and others return `{ error }` — the consumer can't predict behavior.
 
+The envelope above is one choice. For an HTTP API with outside consumers, the IETF standard shape is RFC 9457 Problem Details (`Content-Type: application/problem+json`, members `type`, `title`, `status`, `detail`, `instance`, plus your own extension members such as `code`). Prefer it for a new public API; keep an existing project's envelope rather than running two.
+
 ### 3. Validate at Boundaries
 
 Trust internal code. Validate at system edges where external input enters:
@@ -186,7 +188,15 @@ try {
   if (isUniqueViolation(e)) return replayOrReject(tenantId, key);
   throw e;
 }
-const result = await chargeCard(amount);
+let result;
+try {
+  result = await chargeCard(amount);
+} catch (e) {
+  // Declined: a final answer, so record it and let retries replay it.
+  // Anything else (timeout, dropped connection) is unknown: leave it in_progress to be resolved.
+  if (isDeclined(e)) await db.update({ tenantId, key, state: 'failed', response: declinedResponse(e) });
+  throw e;
+}
 await db.update({ tenantId, key, state: 'succeeded', response: result });
 ```
 
@@ -250,6 +260,15 @@ GET /api/tasks?page=1&pageSize=20&sortBy=createdAt&sortOrder=desc
   }
 }
 ```
+
+Page/offset is simple but drifts when items are added or removed between requests (rows are skipped or repeated) and slows down on deep pages. For large or frequently changing lists, return an opaque cursor built from a unique, stable sort key (for example `createdAt` plus `id`) and accept it back:
+
+```typescript
+GET /api/tasks?limit=20&cursor=eyJjcmVhdGVkQXQiOi4uLn0
+{ "data": [...], "pagination": { "nextCursor": "eyJjcmVhdGVkQXQiOi4uLn0" } }  // null on the last page
+```
+
+Treat the cursor as opaque to clients, so its encoding can change without breaking them.
 
 ### Filtering
 
