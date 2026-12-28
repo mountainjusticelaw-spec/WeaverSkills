@@ -124,20 +124,32 @@
     "plugins/ga-court-docs/skills/ga-law-references/references/ucc-model"
   ],
   "local": {
-    "recorded": "2026-12-22",
+    "recorded": "2026-12-28",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "173285ba6a660488939dd38e6bb00e537a9369b9a5c8bdf643680152d14ab150"
+        "sha256": "025ec982249b9a1d70a26d9cebcb67e31107463d261b29babc456061d019c52c"
       },
       "references/court-rules/uniform-magistrate-court-rules.md": {
         "status": "modified",
         "sha256": "e3c69190b0ffec85124e53a5fe3983fe5b09a3cc8282a57bc60d3b622d461cb8"
       },
+      "references/ga-statutes-debt/title-15-courts.md": {
+        "status": "modified",
+        "sha256": "781edc1884e3d54297375679c431df0d2ff8d1c24269a04dc016a8d7cd99f3c7"
+      },
       "references/ga-statutes-debt/title-44-ch-13-exemptions.md": {
         "status": "modified",
         "sha256": "60fe09ca3053f1567471166add7927d61e6fba2a8ce0c428a3588117db5bc34f"
+      },
+      "references/ga-statutes-debt/title-44-ch-7-landlord-tenant.md": {
+        "status": "modified",
+        "sha256": "df85a78f7fb4387bab61bef3d7ecd2c61a8e0755ce11120637829a06f76af02f"
+      },
+      "references/ga-statutes-debt/title-9-ch-11-civil-practice-act.md": {
+        "status": "modified",
+        "sha256": "c44a6765426bd47cc7ff69c4923c5dd71ec17b46c3ea36fb506956dbc3efb9b4"
       }
     }
   }

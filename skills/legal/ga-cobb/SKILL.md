@@ -17,7 +17,7 @@ description: >
   filing). Layer on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Cobb County courts (Marietta, Georgia)
@@ -237,8 +237,17 @@ courts (e.g., drug/mental-health courts) but does not participate in a
 business-case division. A qualifying commercial case may still belong
 in the **Georgia State-wide Business Court** (O.C.G.A. ch. 15-5A:
 § 15-5A-3 sets its authority and § 15-5A-4 how a claim comes before
-it, both as in effect from July 1, 2026); read the current text before
-advising on that route.
+it, both as amended by HB 1185 (2026), Act 460, from July 1, 2026).
+That act adds "internal entity claims" (defined in new § 14-1-1) to
+the court's authority, and bars a defendant from having one
+transferred out when the entity's governing documents require the
+business court or the entity is a public company or a listed kind of
+securities issuer; it extends the period to remove a pending case by
+agreement of all parties from 60 days to one year after filing;
+extends the period for a petition to transfer after service of the
+initial pleading from 60 to 90 days, with 15 days (formerly 30) to
+object; and leaves the 60-day period after a later paper unchanged.
+Read the enrolled act before advising on that route.
 
 ## Cobb traps for non-Cobb filers
 

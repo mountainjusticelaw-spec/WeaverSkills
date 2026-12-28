@@ -485,6 +485,8 @@ Source: https://codes.findlaw.com/ga/title-9-civil-practice/ga-code-sect-9-11-30
 
 _Current as of March 28, 2024._
 
+_(WeaverSkills note, 2026-12-28: paragraph (b)(4) below is out of date. HB 1208 (2026), Act 387, effective July 1, 2026, Section 2, requires a deposition to be recorded by a certified court reporter as defined in Code Section 15-14-22 instead of "by stenographic means", and conducted within this state before a certified court reporter; it struck the references to depositions "taken by nonstenographic means". Section 1 makes the same change to Code Section 9-11-28(a), which is not stored here, and strikes its alternative "as otherwise provided by the rules of the Board of Court Reporting". Text: https://www.legis.ga.gov/api/legislation/document/20252026/248115. The snapshot text is unchanged.)_
+
 (a) _When depositions may be taken._ After commencement of the action, any party may take the testimony of any person, including a party, by deposition upon oral examination. Leave of court, granted with or without notice, must be obtained only if the plaintiff seeks to take a deposition prior to the expiration of 30 days after service of the summons and complaint upon any defendant or service made under subsection (f) of Code Section 9-11-4, except that leave is not required if a defendant has served a notice of taking deposition or otherwise sought discovery or if special notice is given as provided in paragraph (2) of subsection (b) of this Code section. The attendance of witnesses may be compelled by subpoena as provided in Code Section 9-11-45. The deposition of a person confined in a penal institution may be taken only by leave of court on such terms as the court prescribes.
 
 (b) _Notice of examination._

@@ -32,6 +32,8 @@ Source: [Justia, § 1-3-1](https://law.justia.com/codes/georgia/title-1/chapter-
 |---|---|---|---|
 | Year's support, § 53-3-5(c) | Petition filed within 24 months of the date of death | Verified | [Justia](https://law.justia.com/codes/georgia/title-53/chapter-3/section-53-3-5/) |
 
+HB 413 (2026), Act 379, Section 5, effective on the Governor's approval (signed April 22, 2026), revised § 53-3-5 but left the 24-month period in (c) unchanged. It made (a) subject to § 44-17-5(a), which the same act revised: a transfer-on-death deed's grantee beneficiary takes on accepting the interest under § 44-17-2, free of the claims of a spouse married after the deed was signed, and the deed has priority over the estate's unsecured debts unless the property is unredeemed. Check any transfer-on-death deed before listing real estate in a year's-support petition. Verified 2026-12-28 from the act as passed (legis.ga.gov document 20252026/249061), with struck and underlined text marked.
+
 ## 4. Renunciation
 
 | Rule | Period | Label | Source |

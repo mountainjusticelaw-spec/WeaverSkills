@@ -17,7 +17,7 @@ description: >
   period, protective orders, supplementation, motions to compel with
   expenses, and subpoenas.
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Georgia Discovery
@@ -159,6 +159,16 @@ verified against the snapshot in `ga-law-references`.)
   compelled by subpoena (see below).
 - An organization may be deposed through a designated representative
   on described matters (O.C.G.A. § 9-11-30(b)(6)).
+- **Recording, from July 1, 2026.** HB 1208 (2026), Act 387, revised
+  § 9-11-28(a) and § 9-11-30(b)(4): a deposition taken within Georgia
+  must be conducted before, and recorded by, a certified court reporter
+  as defined in § 15-14-22. Sound or video recording may be added; the
+  act struck "stenographic means" and the former alternative of a
+  reporter "as otherwise provided by the rules of the Board of Court
+  Reporting". A deposition by telephone or other remote electronic means
+  still needs the parties' stipulation or a court order, and is taken in
+  Georgia at the place where the deponent answers. Read from the
+  enrolled act as passed (legis.ga.gov), not a consolidated Code text.
 
 ## Protective orders — O.C.G.A. § 9-11-26(c)
 

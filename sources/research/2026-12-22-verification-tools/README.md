@@ -13,6 +13,8 @@ Owner request (2026-12-22): search GitHub and similar sites by keyword for repos
 | `test_check_code.py` | Six tests of the quotation and citation counts. CI does not run them |
 | `check_acts.py` | Added 2026-12-28 (B-224). Lists the Georgia acts of one year from the General Assembly's web service and the sections cited in the skills that they amend; section "2026 acts check" below. Research script, not part of CI |
 | `test_check_acts.py` | Fourteen tests of the act parsing, citation reading and act-name matching. CI does not run them |
+| `act_markup.py` | Added 2026-12-28 (B-224). Prints an act PDF with struck words as `[-...-]` and underlined (inserted) words as `{+...+}`, so the act's changes can be read; needs pdfplumber. Section "Review of the listed rows" below. Research script, not part of CI |
+| `test_act_markup.py` | Five tests of the strike and underline marking, on hand-built character data. CI does not run them |
 
 ## Result
 
@@ -117,6 +119,38 @@ What each act does was not checked here. Notes from reading the act text (Verifi
 - Captions do not always show the sections an act touches. HB 413's caption names mobile sawmills, but the act also rewrites the transfer-on-death deed sections.
 
 Several `ga-law-references` rows sit in stored statute text copied from FindLaw in 2024 (B-170), not in advice. `ga-statute-authority-ledger` lists section numbers in a table of rows to read, so citing a section there without naming the act may be intended.
+
+### Review of the listed rows (2026-12-28)
+
+Done by Claude on branch `fix/2026-acts-citations` from `main` at `c3745552`, for B-224. Each act was read as passed from legis.ga.gov with `act_markup.py`, which shows the struck and underlined text that pdftotext drops (Verified: script run on the downloaded PDFs; its marking of HB 1185 matched the reading recorded in the [scan's README](../2026-12-22-repo-scan/README.md)). What each act changed is stated from that reading; nothing here was checked against a consolidated Code text, and no skill was evaluated.
+
+**Changed (5 skills):**
+
+| Skill (new version) | Section and act | Change |
+|---|---|---|
+| `ga-discovery` 0.3.3 | §§ 9-11-28(a), 9-11-30(b)(4); HB 1208, Act 387, July 1, 2026 | New bullet: a deposition taken within Georgia is conducted before and recorded by a certified court reporter (§ 15-14-22); sound or video may be added; remote depositions still need stipulation or order |
+| `ga-cobb` 0.3.3 | §§ 15-5A-3, 15-5A-4; HB 1185, Act 460, July 1, 2026 | Names the act and states its changes: internal entity claims; removal by agreement 60 days to one year; transfer petition 60 to 90 days; objection 30 to 15 days |
+| `ga-law-references` 0.3.4 | §§ 9-11-30, 15-6-3, 44-7-50; HB 1208, HB 1121 (Act 446), SB 406 (Act 715, January 1, 2027) | Dated notes under the three stored 2024 snapshots that are now out of date; snapshot text unchanged |
+| `georgia-criminal-defense-elite` 0.2.8 | § 16-9-64; HB 447, Act 627, July 1, 2026 | The gift-card row names the act and states the § 16-9-64(f) penalty (1 to 10 years, fine up to $5,000); it had cited only an ID from an authority map that is not in the package |
+| `ga-estates-trusts` 0.1.4 | § 53-3-5; HB 413, Act 379, April 22, 2026 | The 24-month year's-support period is unchanged; (a) is now subject to § 44-17-5(a) on transfer-on-death deeds |
+
+**Not changed (14 rows), with the reason:**
+
+| Section and act | Skills | Reason |
+|---|---|---|
+| § 9-11-30; HB 1208 | `ga-state-court` | Lists § 9-11-30 among the discovery devices and sends the reader to `ga-discovery`, which now carries the change |
+| § 15-5A-3; HB 1185 | `ga-fulton`, `ga-gwinnett` | Cites the section only to say a county business-case division is a different court; no rule from the section is stated |
+| § 15-6-3; HB 1121 | `ga-gwinnett`, `ga-research-standards` | The act changed only paragraph (13), Cordele Circuit; the skills cite Gwinnett terms and speedy-trial terms generally. `ga-research-standards` is also installed (Tier 2 to change) |
+| § 15-10-2; HB 999 | `ga-county-courts` | States no dollar figure and points to `ga-magistrate`, which already states the cap by filing date and names HB 999 |
+| § 16-13-25; HB 382, HB 1329 | `georgia-criminal-defense-elite` | The line quotes a bond statute that refers to Schedule I as a class; the acts add substances to the schedule |
+| §§ 17-10-3.2, 17-10-21, 17-16-2, 17-16-20, 40-6-395; HB 1075, SB 207, HB 1283, HB 1161 | `ga-statute-authority-ledger` | A table of sections still to be read ("LEAD (not citable)"); naming acts there adds nothing, and the skill is `evaluated`, so an edit would make its evidence stale |
+| § 17-16-2; HB 1283 | `ga-criminal-deadline-sentinel` | Cites the opt-in under § 17-16-2, which the act left as it was |
+
+**Leads from the reading, not acted on:**
+
+- HB 1283 (Act 719) adds § 17-16-2(d.1) and § 17-16-20(b): records held only by a partner agency in a Family Justice Center are not in the prosecution's possession, custody or control because of co-location alone. That bears on criminal discovery requests and on any Brady argument based on shared offices. No skill states this yet.
+- SB 207 (Act 628), Section 5-1, changes § 17-10-21 (vacating the sentence of a trafficking-victim defendant): the Georgia Crime Information Center report filed with the petition may be up to ten business days old (formerly three), and the clerk must accept the petition and every later filing in the matter under seal without a court order.
+- HB 1161 (Act 640) adds § 40-6-395(d), sentencing for fleeing certain Department of Public Safety officers at 30 days per mile traveled, and reletters (d) and (e) as (e) and (f). Citations to (a) and (b), the only ones in the skills, are unaffected.
 
 ### Limits of the acts check
 
