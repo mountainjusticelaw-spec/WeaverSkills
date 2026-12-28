@@ -91,5 +91,6 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 
 ## Changelog
 
+- 0.1.4 (2026-12-28): year's-support row notes HB 413 (2026), Act 379: § 53-3-5(c) unchanged; (a) now subject to § 44-17-5(a) on transfer-on-death deeds, and the act's § 44-17-2 changes noted (B-224).
 - 0.1.3 (2026-12-21): new section "Court orders on AI use" and critical case E7 (decision 0049, B-208).
 - 0.1.2 (2026-12-14, daily review): HB 327 effective date (July 1, 2025) added from the Senate Research Office summary, with a both-readings rule for trust reports sent before it; § 5-3-20(a) 30-day appeal relabeled Source-reported with its wording; filing, publishing and sending now need the owner's own approval of the item (decision 0038, B-176); eval cases T4 and T5 updated, E5 and E6 added.

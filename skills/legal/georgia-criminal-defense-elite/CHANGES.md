@@ -1,5 +1,11 @@
 # Changes — georgia-criminal-defense-elite
 
+## 0.2.8 (2026-12-28) — 2026 act named on the gift-card row (B-224)
+
+| File | Change |
+|---|---|
+| `references/attack-matrix.md` | The forgery and card-fraud row now names HB 447 (2026), Act 627, for new § 16-9-64 and states that each offense, including use of a card so obtained under (e), requires intent to defraud, and the 1-to-10-year, $5,000 penalty in § 16-9-64(f). The row cited only GA-L-26-10, an ID in the Apex authority map, which is not in this package. Verified 2026-12-28 from the act as passed (legis.ga.gov document 20252026/249036). |
+
 ## 0.2.7 (2026-12-22) — rest of the later history, read in the later opinions (B-233)
 
 Version 0.2.6 gave some of this history in one closing note. This version puts it on the lines that cite the cases and corrects one entry. Each later opinion was read in passages, in an unofficial public copy. No attorney has confirmed the wording and no citator was run. The copy in the owner's account is 0.2.5.

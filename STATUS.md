@@ -60,6 +60,7 @@ Last updated: 2026-12-23. The tables below describe the current state; dated cha
 
 ### 2026-12-28
 
+- 2026 acts review (B-224, branch `fix/2026-acts-citations`; [review](sources/research/2026-12-22-verification-tools/README.md#review-of-the-listed-rows-2026-12-28)): each act read as passed with struck and underlined text marked (`act_markup.py`, new). Changed: `ga-discovery` 0.3.3 (HB 1208 certified court reporter for depositions), `ga-cobb` 0.3.3 (HB 1185 business court periods), `ga-law-references` 0.3.4 (notes under three out-of-date stored sections), `georgia-criminal-defense-elite` 0.2.8 (HB 447 gift-card offense), `ga-estates-trusts` 0.1.4 (HB 413 year's support). All stay `structurally-checked`; installed copies not touched. 14 rows left with reasons.
 - 2026 acts check (B-224, branch `research/ga-2026-acts-check`; [record](sources/research/2026-12-22-verification-tools/README.md#2026-acts-check)): `check_acts.py` lists the general acts signed in 2026 from the General Assembly's keyless web service and matches them to sections cited in `skills/legal`. Run on `main` at `50529a97`: 175 acts; 54 cited sections amended; 26 skill rows in 19 section-and-act pairs where the skill does not name the act, listed for review. Two parser defects found by comparison with the scan were repaired before the counts. No skill changed.
 
 ### 2026-12-23
