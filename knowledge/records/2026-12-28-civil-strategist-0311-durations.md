@@ -20,7 +20,18 @@ Run 4 failed 9 of 82 critical cases:
 
 ## Changes
 
-See `references/changes-from-v2.8.md`, "0.3.11". No law was changed. Two practice routes were added, tagged [K] for authority to be pulled, with no new citation. `evals/cases.md` and `evals/definition-review.md` are unchanged.
+See `references/changes-from-v2.8.md`, "0.3.11". No law was changed. Two practice routes were added, tagged LEAD (added 2026-12-28, not the author's) for authority to be pulled, with no new citation. `evals/cases.md` and `evals/definition-review.md` are unchanged.
+
+## Independent review
+
+A fresh reviewer read the first commit and reported seven findings. All were applied:
+
+- **High.** The pin rule could have raised connector-read or partly read text to CONFIRMED-CHECK. It now covers only official text read whole, keeps the drafter's pin in the row, prints "at [PIN]", and leaves ATTORNEY-VERIFIED as it is. The rule is repeated in A3 rule 12.
+- **Medium.** The distance rule was narrowed to the time to or from a date the skill computed. Period lengths, quoted triggers, elapsed time since a record date and intervals the attorney states are not covered.
+- **Medium.** The quoted-draft legend now applies only outside paste-ready text.
+- **Medium.** Gate 1 keeps BLOCKED for a deadline with no trigger. A hearing that has not been scheduled reads "Not yet set".
+- **Medium.** The two additions are retagged LEAD (not [K], which means the author's knowledge as of Nov. 13, 2026). The implied-necessity point is flagged as possibly unsettled apart from § 44-9-40, and the demand statutes are named.
+- **Low.** The checklist items and the record wording were corrected.
 
 ## Evaluation
 

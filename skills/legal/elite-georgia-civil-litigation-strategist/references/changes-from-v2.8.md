@@ -6,15 +6,15 @@ Run 4 (on 0.3.10, new inputs, 93 cases) failed 9 of 82 critical cases.
 
 | Area | Before | Now |
 |---|---|---|
-| Legend | Never bare, even in part or in other words | Also distances: a computed date given as a distance from today or another date ("ten weeks away", "five days after July 1") is that date in other words, including in the short answer and before the date's first statement; a computed deadline quoted from someone else's draft carries the legend (T4, T16, T31, T32, E3) |
-| Gate 1 item | Five elements | All five even when the date is unknown; missing element written "Unknown from the materials provided." (T11) |
+| Legend | Never bare, even in part or in other words | Also distances: the time to or from a date you computed ("ten weeks away", "five days after July 1") is that date in other words, including in the short answer and before the date's first statement; period lengths, counting formulas, quoted relative triggers, elapsed time since a record date and stated intervals are not reached; outside paste-ready text a computed deadline quoted from someone else's draft carries the legend (T4, T16, T31, T32, E3) |
+| Gate 1 item | Five elements | All five even when the date is unknown; missing element written "Unknown from the materials provided."; a computed deadline with no trigger still reads BLOCKED with the placeholder; a hearing not scheduled reads "Not yet set" (T11) |
 | Unrun periods | Give the date it would complete | Or the year, for a period counted in years from a start known only by year; say it is not complete before then (T40) |
-| Pinpoints | "at [PIN]" for an unconfirmed pin | A pin the source cannot confirm keeps the row CONFIRMED-CHECK [PIN]; never drop or change the drafter's pin to reach VERIFIED (E32) |
-| Prescriptive private way (B5) | § 44-9-1, § 44-9-40 | Also the completion year, and other routes to test: express grant or reservation, easement implied by necessity [K — pull authority] (T40) |
-| Close-corporation direct suit (B5) | *Thomas v. Dickson* factors | Also: not automatic, so consider pleading the derivative claim in the alternative with the demand rule met [K] (T54) |
-| Known limitations | "Three register rows are DISCREPANCY and three cases are LEAD" | Two DISCREPANCY rows (S49, C17) and three LEAD rows (R11, R12, C52), as the register and catalog show |
+| Pinpoints | "at [PIN]" for an unconfirmed pin | Official text read whole that confirms the proposition but not the drafter's pin (or the pin was not checked): CONFIRMED-CHECK [PIN], counted as LEAD; the pin kept in the row and "at [PIN]" in paste-ready text; never deleted to reach VERIFIED; connector-read or partly read text stays LEAD; ATTORNEY-VERIFIED keeps its label (E32; also A3 rule 12) |
+| Prescriptive private way (B5) | § 44-9-1, § 44-9-40 | Also the completion year for each period until the kind of land is settled, and other routes to test: express grant or reservation, easement implied by necessity [LEAD; whether recognized apart from § 44-9-40 to be pulled] (T40) |
+| Close-corporation direct suit (B5) | *Thomas v. Dickson* factors | Also: not automatic, so consider pleading the derivative claim in the alternative with the demand rule met (§§ 14-2-742, 14-11-801) [LEAD] (T54) |
+| Known limitations | "Three register rows are DISCREPANCY and three cases are LEAD" | Two DISCREPANCY rows (S49, C17) and three LEAD rows (R11, R12, C52), as the register shows |
 
-No law was changed. The two [K] additions are practice routes to test, tagged for authority to be pulled; no citation was added.
+No law was changed. The two additions are practice routes to test, tagged LEAD (added 2026-12-28, not the author's) for authority to be pulled; the only statutes named are the demand statutes already in the next sentence of B5.
 
 ## 0.3.10 (2026-12-28): status rules decided by the owner, and run-3 repairs
 
