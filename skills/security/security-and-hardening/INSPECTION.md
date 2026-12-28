@@ -80,3 +80,10 @@ Adapt (see CHANGES.md). Content is high quality, current (OWASP 2021 + OWASP LLM
 - Content changes: OWASP Top 10 numbering moved to the 2025 edition, checked against https://owasp.org/Top10/2025/ on 2026-12-02 (Verified: A01 Broken Access Control to A10 Mishandling of Exceptional Conditions match the table); session-secret startup check; SSRF example relabelled "PARTIAL"/"INCOMPLETE" with the connection-time gap. No new scripts, dependencies, network calls or instructions to install anything.
 - Found: upstream left "For the 2021 ordering" in `hardening-patterns.md` after renumbering the table; the LLM table carries 2025 numbers although a 2026 edition exists (Verified, genai.owasp.org). Both answered locally (CHANGES.md rows 9 and 10).
 - License compatibility unchanged (MIT). Conclusion unchanged: adapt.
+
+## Re-inspection 2026-12-28 (re-pin to `702dac3`)
+
+- Read: `git diff e997ac5 702dac3 -- skills/security-and-hardening references/security-checklist.md` in full (six commits, 2026-12-09 to 2026-12-20; release 0.6.21 of 2026-12-22). No scripts; no new dependency beyond `zod`, which the package's examples already use.
+- Content changes, all taken (CHANGES.md row 12): access-control example updates only schema-allowed fields (mass assignment); rate limiter keyed on the client behind a proxy (`trust proxy` set to the hop count, not `true`); destructive-path example resolves the allowed roots with `realpath`; "2021 ordering" corrected upstream (local row 9 now upstream's own text). `SKILL.md` unchanged upstream.
+- Judgment: `trust proxy` with a hop count matches Express's documented behaviour as described upstream; not re-checked against the Express documentation in this session (Source-reported).
+- License compatibility unchanged (MIT). Conclusion unchanged: adapt.

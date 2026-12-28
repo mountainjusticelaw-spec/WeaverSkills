@@ -68,3 +68,10 @@ No destructive git commands, no installation, no network fetch of instructions, 
 ## Conclusion
 
 Adapt (see CHANGES.md). The method — separating standards conformance from spec conformance, requiring a citation per finding, and refusing to merge or rerank axes — is sound and distinct from a bug-hunting review. Three small edits make it honest and safe on hosts without sub-agents: a not-independent label, a labelled sequential fallback, and upstream's own anti-recursion guard; the missing sibling reference is replaced with plain text. The name collision needs a lead decision.
+
+## Re-inspection 2026-12-28 (re-pin to `a4351dd`)
+
+- Read: `git diff 4ae2317 a4351dd -- skills/engineering/code-review` in full: two commits, both `SKILL.md` only. `793bb19` (2026-12-03, PR #1532) reviews uncommitted and untracked work with `git diff --merge-base <fixed-point>` and `git ls-files --others --exclude-standard`; `665a2d0` (2026-12-14, PR #1605) drops the 400-word cap on sub-agent reports. `agents/openai.yaml` and `LICENSE` unchanged.
+- Verified in a scratch repository (git 2.43.0): `git diff --merge-base main` on a branch shows committed and uncommitted changes and none of `main`'s later commits; with fixed point `HEAD` it shows only uncommitted changes. Untracked files appear only in the `ls-files` list.
+- Gap found and answered locally (CHANGES.md row 7): upstream's "diff is non-empty" check misses a change made only of untracked files, and the untracked list carries names, not contents.
+- License compatibility unchanged (MIT). Conclusion unchanged: adapt.

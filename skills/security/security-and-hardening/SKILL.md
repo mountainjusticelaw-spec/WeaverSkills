@@ -85,6 +85,8 @@ The rules below are the workflow; a concrete implementation of each lives in [re
 - Parameterize every query. Never build SQL, NoSQL, or shell commands from input strings.
 - Encode output through the framework's auto-escaping. If raw HTML is unavoidable, sanitize with an allowlist sanitizer first.
 - Check **authorization** on every request, not just authentication: the authenticated user must own, or be permitted on, the specific resource (A01:2025, IDOR).
+- When the resource exists but the caller may not act on it, return **403**; return 404 only when the resource does not exist. Answer 404 for another owner's resource only by deliberate choice, where knowing that an id exists is itself sensitive (guessable ids, private records), and then use it on every route of that resource with an identical body, so the two cases cannot be told apart. Say in the code which rule the route follows.
+- Update only the fields the caller may change: parse the body with a schema of allowed fields and pass the parsed value on. Passing the request body through lets a caller set `ownerId` or `role` (mass assignment).
 
 Patterns: [Injection](references/hardening-patterns.md#injection), [XSS](references/hardening-patterns.md#cross-site-scripting-xss), [Access control](references/hardening-patterns.md#broken-access-control).
 
@@ -112,7 +114,7 @@ Patterns: [Schema validation](references/hardening-patterns.md#schema-validation
 
 ### Server-side fetches (SSRF)
 
-Any URL the user influences — webhooks, import-from-URL, image proxies, link previews — can be aimed at internal services. Allowlist scheme and host, resolve **all** DNS records and reject any private or reserved address (loopback, link-local `169.254.169.254`, private, unique-local, for IPv4 and IPv6), and forbid redirects. That check still has a DNS-rebinding TOCTOU gap: for high-risk surfaces, pin the resolved IP or put a filtering agent in front.
+Any URL the user influences — webhooks, import-from-URL, image proxies, link previews — can be aimed at internal services. Allowlist scheme and host. When the host is the customer's choice (webhook callbacks), the allowlist is per customer: the customer registers each callback host, the service verifies that the customer controls it (for example a challenge request the endpoint must answer) before sending to it, and each send goes only to that customer's registered hosts. "Any public host" is not an allowlist. Then, for every host, resolve **all** DNS records and reject any private or reserved address (loopback, link-local `169.254.169.254`, private, unique-local, for IPv4 and IPv6), and forbid redirects. A host written as an IP address (`https://10.0.0.5/`, `https://[::1]/`, or `https://2130706433/`, which URL parsing turns into `127.0.0.1`) is never looked up, so a check that runs only inside a DNS lookup or connection hook never sees it: apply the same address rule to an IP-literal host, or reject literal hosts. That check still has a DNS-rebinding TOCTOU gap: for high-risk surfaces, pin the resolved IP or put a filtering agent in front.
 
 Pattern: [SSRF](references/hardening-patterns.md#server-side-request-forgery-ssrf).
 
@@ -124,7 +126,7 @@ Why the check is weaker than it reads (marker self-attestation, check/use races)
 
 ### Rate limiting
 
-Limit the API generally and auth endpoints strictly (about 10 attempts per 15 minutes). Once more than one process serves traffic, in-memory counters silently become `max × instances`, or never fire on serverless: back the limiter with a shared store.
+Limit the API generally and auth endpoints strictly (about 10 attempts per 15 minutes). Once more than one process serves traffic, in-memory counters silently become `max × instances`, or never fire on serverless: back the limiter with a shared store. Behind a load balancer or proxy, key the limiter on the client address the proxy reports (Express: `trust proxy` set to the number of proxies, never `true`), or every client shares one counter.
 
 Pattern: [Rate limiting](references/hardening-patterns.md#rate-limiting).
 

@@ -381,7 +381,7 @@ After creating your evaluation file, you can use the provided evaluation harness
 
 ## Setup
 
-<!-- Modified by WeaverSkills on 2026-10-31; see CHANGES.md. -->
+<!-- Modified by WeaverSkills on 2026-10-31 and 2026-12-24; see CHANGES.md. -->
 > **Before running the harness:** it makes paid Anthropic API calls and sends questions, model reasoning, and your server's tool results to Anthropic. Run it only under an approved budget or a specific spending authorization from the person responsible for the work, and only with data authorized for that destination (test data or a sandbox account). An available API key is not authorization. Otherwise write the evaluation file and stop before running it.
 
 1. **Install Dependencies**
@@ -432,6 +432,7 @@ For locally-run MCP servers (script launches the server automatically):
 
 ```bash
 python scripts/evaluation.py \
+  -m <current-model-id> \
   -t stdio \
   -c python \
   -a my_mcp_server.py \
@@ -441,6 +442,7 @@ python scripts/evaluation.py \
 With environment variables:
 ```bash
 python scripts/evaluation.py \
+  -m <current-model-id> \
   -t stdio \
   -c python \
   -a my_mcp_server.py \
@@ -455,6 +457,7 @@ For SSE-based MCP servers (you must start the server first):
 
 ```bash
 python scripts/evaluation.py \
+  -m <current-model-id> \
   -t sse \
   -u https://example.com/mcp \
   -H "Authorization: Bearer token123" \
@@ -468,6 +471,7 @@ For HTTP-based MCP servers (you must start the server first):
 
 ```bash
 python scripts/evaluation.py \
+  -m <current-model-id> \
   -t http \
   -u https://example.com/mcp \
   -H "Authorization: Bearer token123" \
@@ -477,7 +481,7 @@ python scripts/evaluation.py \
 ## Command-Line Options
 
 ```
-usage: evaluation.py [-h] [-t {stdio,sse,http}] [-m MODEL] [-c COMMAND]
+usage: evaluation.py [-h] [-t {stdio,sse,http}] -m MODEL [-c COMMAND]
                      [-a ARGS [ARGS ...]] [-e ENV [ENV ...]] [-u URL]
                      [-H HEADERS [HEADERS ...]] [-o OUTPUT]
                      eval_file
@@ -488,7 +492,7 @@ positional arguments:
 optional arguments:
   -h, --help            Show help message
   -t, --transport       Transport type: stdio, sse, or http (default: stdio)
-  -m, --model           Claude model to use (default: claude-3-7-sonnet-20250219)
+  -m, --model           Claude model ID to use (required; no default since 2026-12-24)
   -o, --output          Output file for report (default: print to stdout)
 
 stdio options:
@@ -523,6 +527,7 @@ The evaluation script generates a detailed report including:
 
 ```bash
 python scripts/evaluation.py \
+  -m <current-model-id> \
   -t stdio \
   -c python \
   -a my_server.py \
@@ -564,6 +569,7 @@ export ANTHROPIC_API_KEY=your_api_key
 
 ```bash
 python scripts/evaluation.py \
+  -m <current-model-id> \
   -t stdio \
   -c python \
   -a github_mcp_server.py \
@@ -599,7 +605,7 @@ If many evaluations fail:
 ### Timeout Issues
 
 If tasks are timing out:
-- Use a more capable model (e.g., `claude-3-7-sonnet-20250219`)
+- Use a more capable current model (pass its ID with `-m`)
 - Check if tools are returning too much data
 - Verify pagination is working correctly
 - Consider simplifying complex questions

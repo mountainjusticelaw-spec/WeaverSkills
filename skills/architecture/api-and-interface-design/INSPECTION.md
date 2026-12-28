@@ -65,3 +65,7 @@ Note for users: guidance and examples are REST/TypeScript-centric (camelCase fie
 ## Conclusion
 
 Retain as-is. No broken paths, no conflicts, the only sibling reference resolves within this repository.
+
+## Re-review 2026-12-24 (daily review)
+
+Upstream `HEAD` `702dac3` (2026-12-22) changes the package once since `8bfcc1f`: `6ac6338`, which records a declined charge in the idempotency example. Taken, with the firm's tenant-scoped key (CHANGES.md #3). Two catalog limitations from the 2026-12-10 audit are answered with a paragraph each: RFC 9457 Problem Details and cursor pagination (CHANGES.md #4, #5). The idempotency draft is still an Internet-Draft (`-09`, 2026-11-21, WG Document; datatracker history read through a fetch agent); its text on 409 and 422 was not re-read. Record: [reviews/daily/2026-12-24.md](../../../reviews/daily/2026-12-24.md).

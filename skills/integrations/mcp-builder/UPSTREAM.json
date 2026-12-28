@@ -65,16 +65,20 @@
   },
   "excluded": [],
   "local": {
-    "recorded": "2026-12-10",
+    "recorded": "2026-12-24",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "b8320c01cd5602137a89070a04b27fe14eefc79bd5368431582c098bf96f653d"
+        "sha256": "f9691722b55b7ea737ced2515d98e0e1e45e221dd34416aaeeae0c77669be87d"
       },
       "reference/evaluation.md": {
         "status": "modified",
-        "sha256": "5b7759a36c329097aa722482f96e6fb51fd34bce77390c015069a022b1b76173"
+        "sha256": "217da44947776f09cf3b02707896b93e2acc3d75265f1b656b67260e033b2dad"
+      },
+      "reference/node_mcp_server_v2.md": {
+        "status": "modified",
+        "sha256": "50070cef525d84deb1a8b441180f21e15220266cc8fe8088d1591c29848c9167"
       },
       "scripts/connections.py": {
         "status": "modified",
@@ -82,7 +86,7 @@
       },
       "scripts/evaluation.py": {
         "status": "modified",
-        "sha256": "0bbac06961d78120e0876c436ee99717ed28ceb14f7eba1c5eccd86138a856f0"
+        "sha256": "4544cd251b5761386d2fb453272dc0b5bb5c9444834a8a21fc156bfa2d4f9093"
       },
       "scripts/requirements.txt": {
         "status": "modified",
@@ -90,7 +94,7 @@
       },
       "tests/test_evaluation.py": {
         "status": "added",
-        "sha256": "545bd9348d89d24c311e4b7ffbccfeec508f4c9f503b7fabca35fb3cb953e637"
+        "sha256": "c7e9428a7fc3cf12fa0ba743a349513e4b172fb53fe11703aa55cbee964c9a07"
       }
     }
   }

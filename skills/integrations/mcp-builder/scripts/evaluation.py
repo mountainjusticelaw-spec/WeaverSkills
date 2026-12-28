@@ -2,7 +2,7 @@
 
 This script evaluates MCP servers by running test questions against them using Claude.
 """
-# Modified by WeaverSkills on 2026-12-10; see ../CHANGES.md.
+# Modified by WeaverSkills on 2026-12-10 and 2026-12-24; see ../CHANGES.md.
 
 import argparse
 import asyncio
@@ -249,7 +249,7 @@ TASK_TEMPLATE = """
 async def run_evaluation(
     eval_path: Path,
     connection: Any,
-    model: str = "claude-3-7-sonnet-20250219",
+    model: str,
 ) -> str:
     """Run evaluation with MCP server tools."""
     print("🚀 Starting Evaluation")
@@ -338,19 +338,21 @@ async def main():
         epilog="""
 Examples:
   # Evaluate a local stdio MCP server
-  python evaluation.py -t stdio -c python -a my_server.py eval.xml
+  python evaluation.py -t stdio -m <current-model-id> -c python -a my_server.py eval.xml
 
   # Evaluate an SSE MCP server
-  python evaluation.py -t sse -u https://example.com/mcp -H "Authorization: Bearer token" eval.xml
+  python evaluation.py -t sse -m <current-model-id> -u https://example.com/mcp -H "Authorization: Bearer token" eval.xml
 
   # Evaluate an HTTP MCP server with custom model
-  python evaluation.py -t http -u https://example.com/mcp -m claude-3-5-sonnet-20241022 eval.xml
+  python evaluation.py -t http -u https://example.com/mcp -m <current-model-id> eval.xml
         """,
     )
 
     parser.add_argument("eval_file", type=Path, help="Path to evaluation XML file")
     parser.add_argument("-t", "--transport", choices=["stdio", "sse", "http"], default="stdio", help="Transport type (default: stdio)")
-    parser.add_argument("-m", "--model", default="claude-3-7-sonnet-20250219", help="Claude model to use (default: claude-3-7-sonnet-20250219)")
+    # No default: a hard-coded model ID is retired sooner or later (claude-3-7-sonnet-20250219 was
+    # retired 2026-02-19), and the run then fails only after the server has started.
+    parser.add_argument("-m", "--model", required=True, help="Claude model ID to use (required; pick a current one from the Claude models overview)")
 
     stdio_group = parser.add_argument_group("stdio options")
     stdio_group.add_argument("-c", "--command", help="Command to run MCP server (stdio only)")

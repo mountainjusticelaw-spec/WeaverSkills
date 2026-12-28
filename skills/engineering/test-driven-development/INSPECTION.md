@@ -66,3 +66,7 @@ What was deliberately **not** changed: the Iron Law, mandatory Verify RED / Veri
 ## Conclusion
 
 **Adapt (see CHANGES.md).** Minimal, targeted scoping of deletion and of exception approval; one cross-reference to an unimported skill replaced. Core TDD method preserved. Recommended as the primary TDD skill (see comparison in the inspector's report to the lead).
+
+## Upstream check 2026-12-28
+
+`git diff 2ce8aa15 522986d -- skills/test-driven-development` (obra/superpowers v7.1.0, `HEAD` on 2026-12-28) prints nothing: unchanged upstream since the pin. No change to the package.

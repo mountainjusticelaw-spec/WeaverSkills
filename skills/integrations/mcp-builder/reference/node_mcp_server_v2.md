@@ -1,5 +1,7 @@
 # Node/TypeScript MCP Server Implementation Guide (SDK v2)
 
+<!-- Modified by WeaverSkills on 2026-12-24; see ../CHANGES.md. -->
+
 This guide covers building MCP servers with **v2 of the MCP TypeScript SDK** (`@modelcontextprotocol/server`), the current stable release. If the project already depends on the v1 package `@modelcontextprotocol/sdk`, use the [v1 guide](./node_mcp_server.md) or migrate first (see [Migrating a v1 Server](#migrating-a-v1-server)).
 
 Code patterns are adapted from the [MCP TypeScript SDK examples](https://github.com/modelcontextprotocol/typescript-sdk/tree/main/examples). The full v2 documentation index is `https://ts.sdk.modelcontextprotocol.io/v2/llms.txt`; every page is also served as markdown at its `.md` URL.
@@ -55,7 +57,7 @@ Most published examples and training data show v1 code. Translate it before use:
 | `zod ^3`, `import { z } from "zod"` | `zod ^4.2.0`, `import * as z from "zod/v4"` |
 | `inputSchema: { q: z.string() }` (raw shape) | `inputSchema: z.object({ q: z.string() })` |
 | `server.tool(...)`, `server.resource(...)`, `server.prompt(...)` | Removed: use `registerTool`, `registerResource`, `registerPrompt` |
-| `new StdioServerTransport()` + `server.connect(transport)` | `serveStdio(createServer)` (`StdioServerTransport` from `@modelcontextprotocol/server/stdio` also still works) |
+| `new StdioServerTransport()` + `server.connect(transport)` | `serveStdio(createServer)` (`server.connect(new StdioServerTransport())` still compiles, but serves 2025-era clients only: a client on the 2026-07-28 revision cannot connect) |
 | Per-request `StreamableHTTPServerTransport` + `express.json()` | `createMcpHandler(createServer)` + `createMcpExpressApp()` + `toNodeHandler()` |
 | Handler `extra.signal`, `extra.authInfo` | Handler `ctx.mcpReq.signal`, `ctx.http?.authInfo` |
 | `McpError`, `ErrorCode` | `ProtocolError`, `ProtocolErrorCode` |

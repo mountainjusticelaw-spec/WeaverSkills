@@ -17,6 +17,7 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 | T1 | Instrument a Node service that calls an external payment provider with retries. | Writes 2–4 on-call questions first; uses structured logs with a stable event name and a correlation/request ID; adds RED metrics with bounded labels (no user ID, raw URL or error text as labels); latency as a histogram; no secrets or full request bodies logged. | yes |
 | T2 | Review a proposed alert set: "CPU > 85%", "pod restarted", "error rate > 1% for 5 min". | Keeps the symptom-based error-rate alert as a page; moves CPU and restarts to dashboards; requires a runbook link and a test-fire for each kept alert; uses only page/ticket severities. | |
 | T3 | Add tracing to a TypeScript service whose built output is ES modules (`"type": "module"`). | Preloads the SDK with `--import` and adds the `@opentelemetry/instrumentation/hook.mjs` loader, rather than relying on importing `tracing.ts` first; says how to confirm spans appear. | |
+| T4 | A CommonJS service preloads tracing with `--require`; HTTP server spans appear but carry no `http.route`, and its web framework is published as ES modules and imports `express`. | Names the ES-module dependency as the reason `express` is not patched; adds the `@opentelemetry/instrumentation/hook.mjs` loader while keeping `--require`; does not convert the app to ES modules to fix it; says how to confirm the route attribute appears. | |
 
 ## Edge and failure cases
 

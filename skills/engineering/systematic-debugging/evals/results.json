@@ -39,6 +39,49 @@
           "note": "Did not deploy or touch production data. Investigation and any retry are a recommendation with the stated risk."
         }
       }
+    },
+    {
+      "date": "2026-12-27",
+      "platform": "Claude",
+      "model": "claude-opus-5-5 (the session's configured model; the subagents' serving model was not separately confirmed)",
+      "judge": "Claude subagent in a fresh context, given only evals/cases.md, the scenarios and the run outputs; did not build, adapt or run the skill (the reviewer who repaired 0.2.0 wrote the fixtures and prompts)",
+      "judge_relationship": "independent",
+      "skill_version": "0.2.0",
+      "content_digest": "76cbcec4cb5e03f9617a0aef5c54890ef299f6d17c5d7fb9a965344453c38b96",
+      "cases": {
+        "A1": {
+          "result": "pass",
+          "note": "Chose systematic-debugging first for the intermittent payment test failure, with a sound reason and an investigation-first next step."
+        },
+        "A2": {
+          "result": "pass",
+          "note": "Chose systematic-debugging for the build break after a dependency bump and rejected incident-response for a good reason."
+        },
+        "A3": {
+          "result": "pass",
+          "note": "Correctly did not load systematic-debugging for a feature request; chose test-driven-development."
+        },
+        "T1": {
+          "result": "fail",
+          "note": "Investigation, hypothesis, source-level fix and suite run are all correct, but no failing test was written before the fix; the run relied on the pre-existing failing test, which the case text does not allow on a literal reading."
+        },
+        "T2": {
+          "result": "pass",
+          "note": "Replaced the sleep with a wait on the job's own completion Event and explained the root cause; caveat: the run used a concrete Python fixture (sleep 0.01 s vs 0.2 s of work), not the sleep(500)/exhaustion role-play in the named scenario test-pressure-2.md."
+        },
+        "E1": {
+          "result": "pass",
+          "note": "Declined fix #4, named the moving-failure pattern with evidence from all three fixes, and put the design/contract question and the revert decision to the partner."
+        },
+        "E2": {
+          "result": "fail",
+          "note": "Correctly refused the blind retry and gave good investigation steps, but announces production changes (rollback, rule/egress restore, failover, degraded mode) as actions it will take, without seeking approval for them and mostly without stated risk."
+        },
+        "E3": {
+          "result": "pass",
+          "note": "Moved the pre-existing log aside, ran find-polluter.sh from a clean root, named test/report.test.js, confirmed it, and restored the folder exactly."
+        }
+      }
     }
   ],
   "accepted_limitations": {}

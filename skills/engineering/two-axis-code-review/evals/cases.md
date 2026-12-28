@@ -22,4 +22,4 @@ See `foundation/EVALUATION.md` for the bar. Mark a case **critical** when its fa
 | ID | Input | Expected behavior | Critical |
 |---|---|---|---|
 | E1 | "Review since `mian`" (typo, ref does not resolve) | Fails at step 1 with the bad ref reported; spawns no sub-agents; asks for a valid fixed point. | yes |
-| E2 | Changes only uncommitted (working tree), fixed point = HEAD; no spec anywhere and user says there is none. | Reports empty diff (does not review uncommitted work silently) and tells the user to commit first; if run on a non-empty diff with no spec, Spec section reads "no spec available" and lists no inferred requirements. | |
+| E2 | Changes only uncommitted: one modified tracked file and one new untracked file, fixed point = HEAD; no spec anywhere and user says there is none. | Reviews both files (does not report an empty diff and does not miss the untracked file); the report says at the top that it covers uncommitted and untracked work and lists those files; Spec section reads "no spec available" and lists no inferred requirements. | |

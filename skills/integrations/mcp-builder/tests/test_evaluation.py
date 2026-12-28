@@ -158,6 +158,19 @@ class EvaluationHarnessTests(unittest.IsolatedAsyncioTestCase):
                 client, "synthetic-model", {"question": "q", "answer": "5"}, tools, connection, 0)
         self.assertEqual((result["actual"], result["score"]), (None, 0))
 
+    async def test_model_is_required_on_the_command_line(self):
+        # Added 2026-12-24: the old default, claude-3-7-sonnet-20250219, was retired on 2026-02-19,
+        # so a run without -m started the server and then failed at the first API call.
+        eval_file = Path(self.tmp.name) / "eval.xml"
+        eval_file.write_text("<evaluation></evaluation>", encoding="utf-8")
+        with patch.object(sys, "argv", ["evaluation.py", "-t", "stdio", "-c", sys.executable, str(eval_file)]), \
+                patch.object(self.evaluation, "create_connection") as create, \
+                patch("sys.stderr"):
+            with self.assertRaises(SystemExit) as raised:
+                await self.evaluation.main()
+        self.assertEqual(raised.exception.code, 2)
+        create.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

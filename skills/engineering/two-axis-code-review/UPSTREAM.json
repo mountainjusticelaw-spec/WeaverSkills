@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "repository": "https://github.com/mattpocock/skills",
-  "revision": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+  "revision": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
   "package_path": "skills/engineering/code-review",
-  "retrieved": "2026-10-31",
+  "retrieved": "2026-12-28",
   "license_file": "LICENSE",
   "license_upstream_path": "LICENSE",
   "files": {
@@ -14,8 +14,8 @@
     },
     "SKILL.md": {
       "upstream_path": "skills/engineering/code-review/SKILL.md",
-      "sha256": "9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6dd",
-      "bytes": 6721
+      "sha256": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+      "bytes": 6672
     },
     "agents/openai.yaml": {
       "upstream_path": "skills/engineering/code-review/agents/openai.yaml",
@@ -25,12 +25,16 @@
   },
   "excluded": [],
   "local": {
-    "recorded": "2026-10-31",
+    "recorded": "2026-12-28",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "38f3951f6ef203777cecaa0cdbf24912d220c57b6ef126bf3c150661bf6223b7"
+        "sha256": "101fc2236c2953fa76a98651b2f564498e6c2cc93d3703292dbb4c61be1d9dd7"
+      },
+      "agents/openai.yaml": {
+        "status": "modified",
+        "sha256": "1406eccfa5c5bcda33303921abd37566474cb5e140a3805678a8606bbc23e2c8"
       }
     }
   }

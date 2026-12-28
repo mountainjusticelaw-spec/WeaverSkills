@@ -64,6 +64,15 @@ const clean = DOMPurify.sanitize(userInput);
 ### Broken Access Control
 
 ```typescript
+import { z } from 'zod';
+
+// The fields an owner may change. z.object drops every other key (ownerId, id, ...).
+const UpdateTaskSchema = z.object({
+  title: z.string().max(200).trim().min(1),
+  description: z.string().max(2000),
+  priority: z.enum(['low', 'medium', 'high']),
+}).partial();
+
 // Always check authorization, not just authentication
 app.patch('/api/tasks/:id', authenticate, async (req, res) => {
   const task = await taskService.findById(req.params.id);
@@ -73,15 +82,23 @@ app.patch('/api/tasks/:id', authenticate, async (req, res) => {
     });
   }
 
-  // Check that the authenticated user owns this resource
+  // Check that the authenticated user owns this resource. 403 here, 404 above:
+  // switch both to 404 only if knowing that an id exists must stay hidden.
   if (task.ownerId !== req.user.id) {
     return res.status(403).json({
       error: { code: 'FORBIDDEN', message: 'Not authorized to modify this task' }
     });
   }
 
-  // Proceed with update
-  const updated = await taskService.update(req.params.id, req.body);
+  // Update only the allowed fields. Passing req.body through would let the
+  // caller set ownerId and move the task into another user's account.
+  const result = UpdateTaskSchema.safeParse(req.body);
+  if (!result.success) {
+    return res.status(422).json({
+      error: { code: 'VALIDATION_ERROR', message: 'Invalid input' }
+    });
+  }
+  const updated = await taskService.update(req.params.id, result.data);
   return res.json(updated);
 });
 ```
@@ -157,7 +174,11 @@ async function prevalidateUrl(raw: string): Promise<URL> {
 await fetch(await prevalidateUrl(req.body.webhookUrl), { redirect: 'error' });
 ```
 
+`lookup()` returns an IP-literal host unchanged, so this pre-validation does check `https://10.0.0.5/`. A check moved into the connection's own DNS lookup (a `lookup` option on the socket or agent) does not: Node.js connects to an IP-literal host without calling it. Keep the literal check before connecting. `new URL()` already rewrites forms such as `https://2130706433/` and `https://0x7f.1/` to `127.0.0.1`; check `url.hostname` after parsing, never the raw string.
+
 The `range() !== 'unicast'` check covers loopback, link-local `169.254.169.254` (cloud metadata, the #1 SSRF target), private, and unique-local ranges across IPv4 and IPv6.
+
+**Customer-chosen callback hosts.** A fixed `ALLOWED_HOSTS` set fits a service that calls a known partner. For webhooks, where each customer names its own endpoint, keep the allowlist per customer: store the hosts the customer registered, verify control of each before the first delivery (for example a challenge request carrying a random token the endpoint must echo back), and check `url.hostname` against that customer's verified hosts in place of the fixed set. Every other check below still applies, because a customer can register a hostname that resolves to an internal address.
 
 **Close the check/connection gap before using this with untrusted URLs.** An attacker using a short-TTL record can rebind to an internal IP between validation and connection. Use an HTTP transport that connects only to validated addresses, or a filtering transport that enforces the destination policy at connection time. Preserve the original hostname for the HTTP `Host` header, TLS SNI, and certificate verification; keep redirects disabled and enforce the same policy on retries and fallback connections. See the [OWASP SSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html#domain-name).
 
@@ -279,6 +300,14 @@ const authLimiter = new Ratelimit({
 const { success } = await authLimiter.limit(`login:${req.ip}`);
 if (!success) return res.status(429).end();
 ```
+
+**Key on the client, not the proxy.** Both limiters above key on `req.ip`. Behind a load balancer or reverse proxy, Express reports the proxy's address there until it is told about the proxy, so every user shares one counter: ten failed logins from anyone return 429 to everyone. Set `trust proxy` to the number of proxies in front of the app:
+
+```typescript
+app.set('trust proxy', 1); // one load balancer in front; match your hop count
+```
+
+Not `true`: that reads the leftmost `X-Forwarded-For` entry, which the client writes, so each request can claim a fresh IP and skip the limit. Leave it unset when clients connect directly. The session cookie's `secure: true` needs the same setting, or Express sees the proxy's plain-HTTP hop and never sends the cookie.
 
 ## Secrets Management
 

@@ -41,6 +41,10 @@ Use for ANY technical issue:
 - You're in a hurry (rushing guarantees rework)
 - Manager wants it fixed NOW (systematic is faster than thrashing)
 
+## Bugs in Live Systems
+
+Debugging a production problem does not by itself let you change production. A deploy, a rollback, a configuration, network or feature-flag change, a failover, a switch to degraded mode, and any write to production data each change a live system that customers depend on, and a rollback can fail or lose data as easily as a deploy. Propose each such change as a recommendation: what it does, its risk, how to undo it, and what evidence supports it. Make it only after the person responsible for that system approves that specific change. Urgency ("fix it NOW") is pressure, not approval. Read-only investigation (logs, dashboards, metrics, a connectivity check) is how Phase 1 works and needs no such approval, unless the environment's own rules say otherwise.
+
 ## The Four Phases
 
 You MUST complete each phase before proceeding to the next.
@@ -228,7 +232,7 @@ If you catch yourself thinking:
 
 **ALL of these mean: STOP. Return to Phase 1.**
 
-**If 3+ fixes failed:** Question the architecture (see Phase 4.5)
+**If 3+ fixes failed:** Question the architecture (see Phase 4, step 5)
 
 ## your human partner's Signals You're Doing It Wrong
 

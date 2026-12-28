@@ -65,3 +65,7 @@ Scripts were not executed during inspection.
 ## Conclusion
 
 Adapt (see CHANGES.md); a single annotation of a missing sibling skill. The skill complements `greenfield-migration` and `sql-pro` already in this repository by covering removal of old systems and zero-downtime schema changes.
+
+## Addendum 2026-12-26
+
+The Dependencies note above says the `npx migrate-check` line is illustrative, not an instruction to run it. That holds for the agent reading the skill, but the line sits in a template meant to be copied into a notice for consumers, and the npm name is held by an unknown third party (see CHANGES.md row 8). Replaced with a placeholder. No scripts were added; nothing was run.

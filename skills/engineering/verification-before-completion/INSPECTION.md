@@ -64,3 +64,7 @@ No mandatory subagents, no approval requirements, no destructive steps, no netwo
 ## Upstream check, 2026-12-01 (daily review)
 
 Upstream `main` is at release v7.0.2 (`22f0b463e7a5e579904dd6211a520321035526f7`, 2026-11-03), one commit after the pinned v7.0.1 revision. `skills/verification-before-completion/` is unchanged between the two (Verified: `git diff 2ce8aa15 22f0b46 -- skills/verification-before-completion` in a fresh clone prints nothing). No re-pin is needed.
+
+## Upstream check, 2026-12-27 (daily review)
+
+Upstream `main` is at release v7.1.0 (`522986dabe61efd8bee711a6ffe30df679cf6195`, 2026-12-11). `skills/verification-before-completion/` is still unchanged from the pinned v7.0.1 revision (Verified: `git diff 2ce8aa15 522986d -- skills/verification-before-completion` in a fresh blobless clone prints nothing). No re-pin is needed, and the 2026-11-04 evaluation stays current for this package's fingerprint.
