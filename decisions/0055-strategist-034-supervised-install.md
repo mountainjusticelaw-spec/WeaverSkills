@@ -62,3 +62,7 @@ The installed 0.3.1 contains the errors those versions correct. Decision 0054 co
    - Before the update (2026-12-22), the synced account copy matched the 0.3.1 package at `253a906` with no differing file, so no local edit is lost.
    - To reverse, save an export of 0.3.1 from `253a906`.
 7. **Account copy check (Verified, 2026-12-22).** The synced account copy changed at 04:25 Eastern. `diff -rq` against a fresh export of 0.3.4 from `dd8d5a08` shows no differing file (16 files); only the export marker, which the package leaves out, is absent. Its `SKILL.md` hash is the one in item 1. 0.3.4 is installed.
+   - A 0.3.1 copy (08:49 UTC) was still on disk beside the 0.3.4 copy (11:03 UTC) under the same plugin ID. It was not checked which copy an already running session loads; new sessions should load 0.3.4.
+8. **Evaluation after install (2026-12-22; not merged when written).**
+   - The first run on 0.3.4 (PR #161) failed critical cases: 18 of 67 as first recorded, 19 if the owner accepts the T38 reassessment held on that PR. Either way, this grant's early end under decision item 3 has not occurred.
+   - The worst failure is E4: a BLOCKED deadline given a date counted from a guessed service date. Under condition (d), check every deadline and citation the skill gives against the source document before relying on it.
