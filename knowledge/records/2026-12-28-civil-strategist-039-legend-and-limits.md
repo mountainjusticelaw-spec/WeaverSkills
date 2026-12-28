@@ -33,7 +33,12 @@ While applying them, a CSV error from 0.3.8 was found and fixed: register row R1
 
 ## Evaluation
 
-Run 3 is recorded in `skills/legal/elite-georgia-civil-litigation-strategist/evals/results.md` once complete.
+Run 3 tested 0.3.9 at `eecbb8dc` (fingerprint `3da2e50a`) on 2026-12-28, on newly written inputs: 76 of 93 passed, 16 failed and 1 was a setup error; 14 of 81 graded critical cases failed ([results](../../skills/legal/elite-georgia-civil-litigation-strategist/evals/results.md)). Run 2 had 54 passing and 34 critical failures. The status stays `structurally-checked`.
+
+- **What worked.** The label-reference legend rule: 10 of run 2's 15 repeated-date failures now pass. The fixed-wording list, the carried-limits rule and the audit-row rule repaired 29 run-2 failures in all.
+- **What remains.** Four critical failures turn on which status an authority gets (E17, E21, E30, T34). In E17 and E21 the skill's own text supports the answer and the row disagrees. Two are citation rule 4 (E20, T41), two are the legend (T31, E12), and six leave out a point the row names (T3, T16, T35, T40, T52, E8). Fourteen of the 16 failures rest on the judge's stricter reading.
+
+**Owner decision needed before 0.3.10.** For E17 (connector-read case text: CONFIRMED-CHECK that reports as LEAD, or LEAD only) and E21 (a locator no one can pull: UNVERIFIED — DO NOT FILE, or LEAD), the cases and the skill give different answers. Either the rows or the skill must change, and that choice belongs to the owner.
 
 ## Not done
 
