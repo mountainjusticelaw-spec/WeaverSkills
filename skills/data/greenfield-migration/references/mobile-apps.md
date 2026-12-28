@@ -62,7 +62,7 @@ Some users never update. The backend will serve old app versions for a long time
 
 ## 6. Over-the-air (OTA) updates
 
-Some frameworks can push JavaScript or asset updates without a store release (for example Expo EAS Update, CodePush, or a framework's own OTA channel).
+Some frameworks can push JavaScript or asset updates without a store release (for example Expo EAS Update, a self-hosted CodePush server, or a framework's own OTA channel). Microsoft's hosted CodePush ended with Visual Studio App Center, retired on March 31, 2025; an old app that still points at it needs a new OTA channel planned in, not carried over.
 
 - OTA updates only change the interpreted layer. Native changes (new modules, permissions, SDK upgrades, build configuration) need a store build. Use a runtime-version mechanism so an update never reaches a binary it doesn't fit.
 - OTA is the fastest way to fix a bad change after cutover. Make sure the channel setup and a tested "republish previous update" procedure exist **before** launch.
