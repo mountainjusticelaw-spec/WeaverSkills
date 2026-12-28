@@ -6,16 +6,16 @@ Run 3 (on 0.3.9, new inputs, 93 cases) failed 14 of 81 graded critical cases. In
 
 | Area | Before | Now |
 |---|---|---|
-| Connector-read text (owner decision) | Could be labelled CONFIRMED-CHECK or VERIFIED and "reported as LEAD" | Its status is LEAD in the audit table itself, with what it matched noted in the row |
+| Connector-read text (owner decision) | Could be labelled CONFIRMED-CHECK or VERIFIED and "reported as LEAD" | Its status is LEAD in the audit table itself, with what it matched noted in the row; the status table and A3 status list say so (CONFIRMED-CHECK now requires an official source read whole); item 11 says this package controls over the installed `ga-research-standards` crosswalk where they differ |
 | Source unavailable (owner decision) | UNVERIFIED — DO NOT FILE (A3 rule 10) | LEAD; UNVERIFIED — DO NOT FILE only for a lookup that was tried and failed; a page never read is LEAD |
-| Register status in a session | Prior pre-check; LEAD | Also for REPEALED and DISCREPANCY rows: LEAD in this session, with the register's finding and date beside it |
+| Register status in a session | Prior pre-check; LEAD | Also for DISCREPANCY and CORRECTED rows and recorded repeals or reversals: LEAD in this session, with the register's finding and date beside it; a recorded defect still holds the cite under the hard stop until pulled and cleared |
 | Full cites in paste-ready text | Rule 4 | Each full cite checked against its audit row first; prints only if VERIFIED, official-source CONFIRMED-CHECK, or ATTORNEY-VERIFIED from the attorney's own statement in this session; a file note, log, staff message or partly read source does not qualify |
 | Legend | Never bare, even in part | Also not in other words ("the end of 2026"); each date on its own calendar line with its own legend |
 | Deadline elements | "For each" | For each computed date, not only the first; a shared element may be referred to, never left out |
 | Limits that turn on missing facts | Become a question | Written as a question, in the answer and the action list |
-| Another source's label for an authority's history | Not addressed | Not repeated until the later authority is read; it is named to pull |
+| Another source's label for an authority's history | Not addressed | Reported as that source's description, not as fact, until the later authority is read; it is named to pull |
 | 2026 currency caveat | "In the answer" | In the body, not only in the audit table |
-| Activation | "Say so and stop" | Asked whether the skill applies to an excluded matter: answer no, then what carries over; a related criminal matter is said to be outside the skill |
+| Activation | Another state's or federal-only matter: flag and give what carries over | Asked whether the skill applies to such a matter: answer no, then only what carries over; a related criminal matter is said to be outside the skill (criminal matters themselves: still say so and stop) |
 
 No law was changed or added.
 
