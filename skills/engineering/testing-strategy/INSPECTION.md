@@ -65,3 +65,10 @@ Thin. About 200 words of generic checklist; no method for prioritising by risk, 
 ## Conclusion
 
 Retain as-is. No conflicts requiring change, no broken references, spec-compliant frontmatter. Record its thinness as a limitation; consider replacing with a firm-authored, risk-based testing-strategy skill if usage justifies it.
+
+## Addendum 2026-12-23: text appended to the upstream LICENSE (B-139)
+
+Read today in full (`LICENSE`, 212 lines, sha256 `a6946284…` as pinned). After "END OF TERMS AND CONDITIONS" and the standard appendix, the file ends with eight lines that are not part of the Apache License: "Syntax-file, code seperations,code vault integeted with css definition. Pre-recordec, pre-tested, elements to capture elements into Packeted-User-Relations …". They came from upstream commit `d6c8015c2ff928e707a8119083d19be244a05215` (2026-04-28, "Update LICENSE with syntax-file and code integration (#193)", author Aromal A) and are still present at upstream `HEAD` `cda82fc` (2026-12-18). Plain ASCII; the hidden-text scanner was run on the package (result in the 2026-12-23 daily review).
+
+- Effect on the license (Judgment): none. The terms end at "END OF TERMS AND CONDITIONS"; the added lines grant or restrict nothing and are not instructions to an agent. The package is still Apache-2.0.
+- Handling: the file stays byte-identical to upstream, because `UPSTREAM.json` pins its hash and a license copy should not be edited. Reporting it upstream would be a message on a third-party repository; the daily review does not send one, and whether to report is left in B-139.
