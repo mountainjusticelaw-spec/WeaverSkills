@@ -78,3 +78,7 @@ Decision on authoring material (`CREATION-LOG.md`, `test-academic.md`, `test-pre
 ## Conclusion
 
 **Adapt (see CHANGES.md).** Two namespaced skill references changed to plain names and one broken script invocation fixed. The method is sound, evidence-first, and matches FOUNDATION.md's "address the demonstrated cause". Retained as the primary debugging skill (see comparison in the inspector's report to the lead).
+
+## Re-pin to v7.1.0, 2026-12-27 (daily review)
+
+Read in full at `522986dabe61efd8bee711a6ffe30df679cf6195`: the diff from v7.0.2 for this folder (three files, quoted in CHANGES.md), `find-polluter.sh`, and the `SKILL.md` headings and Supporting Techniques list; `SKILL.md` text elsewhere is unchanged since the 2026-10-31 inspection. LICENSE identical (MIT). No new script, dependency, network call or instruction conflict. The authoring files this record lists (`CREATION-LOG.md`, `test-academic.md`, `test-pressure-1..3.md`) are no longer in the package: upstream deleted them in v7.0.2, and the two scenarios the cases use are now fixtures under `evals/scenarios/` (CHANGES.md #7). `find-polluter.sh` was run for the first time here, in a scratch project with a stub `npm` and in `tests/test_find_polluter.py`, never against a real project.

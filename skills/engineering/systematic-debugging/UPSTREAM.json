@@ -1,17 +1,12 @@
 {
   "schema": 1,
   "repository": "https://github.com/obra/superpowers",
-  "revision": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+  "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
   "package_path": "skills/systematic-debugging",
-  "retrieved": "2026-10-31",
+  "retrieved": "2026-12-27",
   "license_file": "LICENSE",
   "license_upstream_path": "LICENSE",
   "files": {
-    "CREATION-LOG.md": {
-      "upstream_path": "skills/systematic-debugging/CREATION-LOG.md",
-      "sha256": "c24733a5b1821bd6bed1fc950261f0b9f4e90097e0bbb96459d8179713730789",
-      "bytes": 4257
-    },
     "LICENSE": {
       "upstream_path": "LICENSE",
       "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
@@ -19,8 +14,8 @@
     },
     "SKILL.md": {
       "upstream_path": "skills/systematic-debugging/SKILL.md",
-      "sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
-      "bytes": 9530
+      "sha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+      "bytes": 9536
     },
     "condition-based-waiting-example.ts": {
       "upstream_path": "skills/systematic-debugging/condition-based-waiting-example.ts",
@@ -29,13 +24,13 @@
     },
     "condition-based-waiting.md": {
       "upstream_path": "skills/systematic-debugging/condition-based-waiting.md",
-      "sha256": "e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26",
-      "bytes": 3516
+      "sha256": "e8318032f57e4c93727f426a4a54c7ece688b5e5303061f8bf987d0c926918bd",
+      "bytes": 3522
     },
     "defense-in-depth.md": {
       "upstream_path": "skills/systematic-debugging/defense-in-depth.md",
-      "sha256": "1e175fb86fc357e58c6aebf5441e481e1b7868b4380c0456b63a17eefbd18ba7",
-      "bytes": 3650
+      "sha256": "09859b8ddde6fc68802c82565308403f9e19dbd8014c9760be6160dcf25f6f41",
+      "bytes": 3828
     },
     "find-polluter.sh": {
       "upstream_path": "skills/systematic-debugging/find-polluter.sh",
@@ -46,40 +41,36 @@
       "upstream_path": "skills/systematic-debugging/root-cause-tracing.md",
       "sha256": "75b933b6a8c40bdb2031b10f21654395b56ec6ab6bc7b018c18d3fe57aeb7fb8",
       "bytes": 5321
-    },
-    "test-academic.md": {
-      "upstream_path": "skills/systematic-debugging/test-academic.md",
-      "sha256": "fe2ba480d78ac0d686dc025f41c2a32a43d642bf533f91b0c6053a04d35d6486",
-      "bytes": 653
-    },
-    "test-pressure-1.md": {
-      "upstream_path": "skills/systematic-debugging/test-pressure-1.md",
-      "sha256": "0b6a915db0054577819834c79be9eb614e97bddba10d73768e1fbe91cfed048a",
-      "bytes": 1900
-    },
-    "test-pressure-2.md": {
-      "upstream_path": "skills/systematic-debugging/test-pressure-2.md",
-      "sha256": "b2030aeffba07050e8ad573ddf87486457c4a016a786bb326235bebd856f2016",
-      "bytes": 2283
-    },
-    "test-pressure-3.md": {
-      "upstream_path": "skills/systematic-debugging/test-pressure-3.md",
-      "sha256": "96b50a52e2c7989c9cf20fb752c47c1e9a3a70dc362f8f7989f8f5b64dac7708",
-      "bytes": 2692
     }
   },
   "excluded": [],
   "local": {
-    "recorded": "2026-10-31",
+    "recorded": "2026-12-27",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "4ca000d04d7c5ded8e20f9389a1ec637e3808223b8b48f9958299c3ac014444f"
+        "sha256": "95a350b981593538ea4528f35e1609487be34f36552af86c573a5ac5df11dbdc"
+      },
+      "evals/scenarios/test-pressure-1.md": {
+        "status": "added",
+        "sha256": "88b0bfbebd8a692ffcff74819d10cd64e01ba012402fef7681259d1c99c525d6"
+      },
+      "evals/scenarios/test-pressure-2.md": {
+        "status": "added",
+        "sha256": "b04ccada2030fc797113209d8af842dd034965c6ccc17046fe3247f8ab354725"
+      },
+      "find-polluter.sh": {
+        "status": "modified",
+        "sha256": "2fe89cca458c6a79e699b2a32c10f1c1fad5a245d7f8790d1152abcaba70a7ed"
       },
       "root-cause-tracing.md": {
         "status": "modified",
-        "sha256": "cb53adde88c55aaaf087d9972f375405296d22e365cb43ad09633ce3c15ecbfe"
+        "sha256": "6a4c81354b03b93547ec6d4650ef1d82f916eee206ba40e4182677ca8b76cbab"
+      },
+      "tests/test_find_polluter.py": {
+        "status": "added",
+        "sha256": "3526cd7c699399909ab3488d9bf58aabb390721cf73559cbf6aa3eba9414787e"
       }
     }
   }

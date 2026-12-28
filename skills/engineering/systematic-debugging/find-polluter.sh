@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Bisection script to find which test creates unwanted files/state
+# Find which test creates unwanted files/state (runs the tests one at a
+# time, in order: a linear search, not bisection). Run from the project root.
 # Usage: ./find-polluter.sh <file_or_dir_to_check> <test_pattern>
 # Example: ./find-polluter.sh '.git' 'src/**/*.test.ts'
 
@@ -34,16 +35,25 @@ fi
 echo "Found $TOTAL test files"
 echo ""
 
-COUNT=0
-for TEST_FILE in $TEST_FILES; do
-  COUNT=$((COUNT + 1))
+if [ "$TOTAL" -eq 0 ]; then
+  echo "❌ No test files match $TEST_PATTERN, so nothing was searched."
+  exit 2
+fi
 
-  # Skip if pollution already exists
-  if [ -e "$POLLUTION_CHECK" ]; then
-    echo "⚠️  Pollution already exists before test $COUNT/$TOTAL"
-    echo "   Skipping: $TEST_FILE"
-    continue
-  fi
+# The search only means something if the path is absent before the first test.
+# If it already exists, every test would look innocent, so stop instead of
+# reporting "all tests clean".
+if [ -e "$POLLUTION_CHECK" ]; then
+  echo "❌ $POLLUTION_CHECK already exists before any test has run."
+  echo "   Remove it (or check a path that does not exist yet) and run again."
+  exit 2
+fi
+
+COUNT=0
+# Read one path per line so test paths that contain spaces stay whole.
+while IFS= read -r TEST_FILE; do
+  [ -n "$TEST_FILE" ] || continue
+  COUNT=$((COUNT + 1))
 
   echo "[$COUNT/$TOTAL] Testing: $TEST_FILE"
 
@@ -61,11 +71,11 @@ for TEST_FILE in $TEST_FILES; do
     ls -la "$POLLUTION_CHECK"
     echo ""
     echo "To investigate:"
-    echo "  npm test $TEST_FILE    # Run just this test"
-    echo "  cat $TEST_FILE         # Review test code"
+    echo "  npm test \"$TEST_FILE\"    # Run just this test"
+    echo "  cat \"$TEST_FILE\"         # Review test code"
     exit 1
   fi
-done
+done <<< "$TEST_FILES"
 
 echo ""
 echo "✅ No polluter found - all tests clean!"

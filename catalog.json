@@ -372,23 +372,24 @@
       "name": "systematic-debugging",
       "category": "engineering",
       "path": "skills/engineering/systematic-debugging",
-      "version": "0.1.0",
-      "status": "evaluated",
+      "version": "0.2.0",
+      "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
         "url": "https://github.com/obra/superpowers",
-        "revision": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
         "license": "MIT",
         "path": "skills/systematic-debugging",
-        "retrieved": "2026-10-31",
+        "retrieved": "2026-12-27",
         "modified": true
       },
       "dependencies": {
         "required": [],
         "optional": [
-          "bash, find, npm (find-polluter.sh, npm projects only)"
+          "bash, find, npm (find-polluter.sh, npm projects only)",
+          "python3 (the script's regression tests only)"
         ],
         "skills": [
           "test-driven-development",
@@ -401,17 +402,16 @@
         "skills/engineering/systematic-debugging/INSPECTION.md",
         "skills/engineering/systematic-debugging/CHANGES.md",
         "skills/engineering/systematic-debugging/evals/results.json",
-        "reviews/daily/2026-12-01.md"
+        "reviews/daily/2026-12-01.md",
+        "reviews/daily/2026-12-27.md"
       ],
       "limitations": [
         "find-polluter.sh works only with npm and is a linear search, not bisection",
         "TypeScript example is illustrative and not runnable as-is",
-        "Pressure-test prompts reference an outdated upstream path",
-        "find-polluter.sh reports 'No polluter found - all tests clean!' with exit 0 when the checked path already exists before the run (every test is skipped); remove the path first and read the skip warnings",
-        "condition-based-waiting.md calls waitFor with one argument in its Quick Patterns table, but the implementation shown requires a description argument",
-        "Upstream v7.0.2 removed CREATION-LOG.md and the test-*.md scenarios; kept here because evals/cases.md T2 and E2 use them (B-152)"
+        "find-polluter.sh stops with exit status 2, not a result, when the checked path exists before the run or no test file matches; remove the path and check the pattern, then run it again",
+        "Not evaluated at 0.2.0: the 2026-12-27 run failed critical T1 (no new failing test written when the fixture's existing test already failed; the case and SKILL.md Phase 4 disagree, an owner question) and E2 (announced production rollback and failover without approval); E2 was repaired afterwards in SKILL.md and not re-run (B-236)"
       ],
-      "updated": "2026-12-01"
+      "updated": "2026-12-27"
     },
     {
       "name": "test-driven-development",
@@ -1065,7 +1065,7 @@
       "name": "observability-and-instrumentation",
       "category": "reliability",
       "path": "skills/reliability/observability-and-instrumentation",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -1099,16 +1099,16 @@
       "limitations": [
         "Firing test alerts against production alerting needs owner approval",
         "References to shipping-and-launch are to a skill not included",
-        "Examples are Node.js only; for SDK mechanics in other languages, or OpenTelemetry Collector configuration, use the OpenTelemetry documentation (companion skills are candidates, see sources/candidates.md 2026-11-30)",
-        "Sampling and log-to-trace correlation guidance was checked against the OpenTelemetry JS packages of 2026-11 (sdk-node 0.301.2, instrumentation-pino 0.71.0); the parent-based sampler's trust issue is source-reported"
+        "Examples are Node.js only; for SDK mechanics in other languages, current package versions, declarative configuration or OpenTelemetry Collector configuration, the skill points to OllyGarden's OpenTelemetry agent skills (linked, not retrieved; B-151, reviews/daily/2026-12-26.md)",
+        "Sampling, ESM-loading and log-to-trace correlation guidance was checked against the OpenTelemetry JS packages of 2026-12 (sdk-node 0.303.0, instrumentation-pino 0.73.0, opentelemetry-js at a1964c4); the parent-based default sampler was read in the sdk-trace source; nothing was run against a live service"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-26"
     },
     {
       "name": "deprecation-and-migration",
       "category": "data",
       "path": "skills/data/deprecation-and-migration",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "moderate",
       "engagement": "firm-wide",
@@ -1140,13 +1140,13 @@
         "References incremental-implementation, which is not included",
         "Lock, constraint and concurrent-index rules are PostgreSQL's (version 19 documentation, read 2026-11-30); not run against a database in review"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-26"
     },
     {
       "name": "performance-optimization",
       "category": "engineering",
       "path": "skills/engineering/performance-optimization",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
@@ -1185,7 +1185,7 @@
         "Budget numbers are upstream examples, not firm policy",
         "Risk class is low although the skill runs EXPLAIN ANALYZE and third-party npx tools; sql-pro, with the same EXPLAIN ANALYZE safeguard, is moderate. Reclassification is an owner question (B-121)"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-26"
     },
     {
       "name": "weaver-it",
