@@ -517,6 +517,27 @@ class GeorgiaDraftingTextTests(unittest.TestCase):
         self.assertIn("9-11-6(d)", text)  # five days before the hearing
         self.assertIn("9-11-56(c)", text)  # summary judgment: 30 days
 
+    # 2026-12-22, B-214.
+
+    def test_rent_above_the_magistrate_cap_is_stated_as_unsettled(self):
+        # Asserts that each skill says the reach of the § 15-10-2(a)(5) cap over a
+        # dispossessory rent judgment is unsettled. Detects the return of the earlier text,
+        # which said the cap "does not limit" the judgment on the strength of Atlanta J's,
+        # 237 Ga. App. 415 (1999). Smith v. Bell, 346 Ga. App. 152 (2018), treats that case
+        # as implicitly overruled on the cap.
+        for skill in ("ga-magistrate", "ga-file-packet", "ga-pro-se", "ga-fulton",
+                      "ga-gwinnett", "ga-hearings"):
+            with self.subTest(skill=skill):
+                text = re.sub(r"\s+", " ", self.read(skill))
+                self.assertTrue(re.search(r"cap limits (?:the landlord's|a) rent judgment is unsettled", text),
+                                "does not say that the cap on a rent judgment is unsettled")
+                self.assertFalse("cap does not limit" in text, "says the cap does not limit rent")
+        text = re.sub(r"\s+", " ", self.read("ga-magistrate"))
+        for phrase in ("*Smith v. Bell*, 346 Ga. App. 152 (2018)",
+                       # Atlanta J's barred a separate rent claim after a possession-only judgment.
+                       "**Do not split the case.**"):
+            self.assertTrue(phrase in text, f"ga-magistrate does not contain: {phrase}")
+
     def test_fact_check_names_no_bundled_servers_and_counts_add_up(self):
         text = self.read("ga-fact-check")
         # Earlier text: "the bundled **CourtListener**" MCP servers (not imported)

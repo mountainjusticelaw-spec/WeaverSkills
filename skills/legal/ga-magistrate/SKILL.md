@@ -17,7 +17,7 @@ description: >
   DE NOVO to State or Superior Court, none from a default judgment.
   Layers on top of `ga-statewide-format`.
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Georgia Magistrate Court (Small Claims) — O.C.G.A. § 15-10-2
@@ -54,14 +54,36 @@ The core grants the bundle cares about:
 - **Dispossessory and distress-warrant proceedings (O.C.G.A.
   § 15-10-2(a)(6))** — paragraph (6) states no dollar limit, and a
   judgment against the tenant is "for all rents due and for any other
-  claim relating to the dispute" (§ 44-7-55(a)). The Court of Appeals
-  has held that jurisdiction under paragraph (6) is "separate and
-  independent" from paragraph (5) and that the magistrate court could
-  enter judgment for all amounts due under the lease "regardless of
-  whether such amounts exceeded" the paragraph (5) cap (*Atlanta J's,
-  Inc. v. Houston Foods, Inc.*, 237 Ga. App. 415 (1999), decided when
-  the cap was $5,000). Check later treatment of that decision before
-  relying on it. See `ga-county-courts` for county variations in
+  claim relating to the dispute" (§ 44-7-55(a)). **Whether the
+  paragraph (5) cap limits the landlord's rent judgment is unsettled.
+  Plan as if it does: when rent, fees and other charges exceed the
+  cap, file for possession and the money together in State or Superior
+  Court.**
+  - *Cap applies:* *Smith v. Bell*, 346 Ga. App. 152 (2018), says the
+    paragraph (5) limit "also applies to claims brought in magistrate
+    court pursuant to OCGA § 15-10-2 (6)" and treats *Atlanta J's* as
+    implicitly overruled by *Setlock v. Setlock*, 286 Ga. 384 (2010).
+    On that reading, a magistrate rent judgment above the cap may be
+    void.
+  - *Cap does not apply:* *Atlanta J's, Inc. v. Houston Foods, Inc.*,
+    237 Ga. App. 415 (1999), held that a magistrate court could enter
+    judgment for all amounts due under a lease "regardless of whether
+    such amounts exceeded" the cap, then $5,000. *Smith* and *Setlock*
+    decided an occupant's own claims, not a landlord's rent claim. No
+    later decision applying the cap to rent was found.
+  - **Do not split the case.** In *Atlanta J's* the landlord took only
+    possession in magistrate court and sued for the rent elsewhere. Res
+    judicata barred the rent claim, because the landlord could have
+    raised it in the dispossessory case (at 419; pin not checked
+    against the reporter).
+  - *One example:* in *Tate v. Habif*, No. A23A0461 (Ga. Ct. App. Apr.
+    4, 2023), the landlord sought $28,941 in past-due rent and the
+    magistrate court awarded $15,000. The passages read do not say why,
+    and the appeal turned on the tenant's claims.
+
+  These opinions were read in part, through a research connector, on
+  2026-12-22. No citator was run: check later treatment before relying
+  on any of them. See `ga-county-courts` for county variations in
   dispossessory practice.
 - **Garnishment and attachment within the cap** (§ 15-10-2(a)(5)),
   "provided that no prejudgment attachment may be granted."
@@ -200,7 +222,9 @@ supersede the full formal layout — confirm with the clerk.
 
 **Agent behavior:** before drafting, confirm (1) the claim falls
 **within the current § 15-10-2(a)(5) cap** (or is a dispossessory or
-distress matter under (a)(6)), (2) the **answer deadline** (30 days,
+distress matter under (a)(6); if its rent and charges exceed the cap,
+raise State or Superior Court first, as explained under "Jurisdiction
+and the dollar cap"), (2) the **answer deadline** (30 days,
 § 15-10-43; 7 days for dispossessory) and the **appeal window** (30
 days after the judgment is filed or recorded, whichever is first,
 § 5-3-7(b); 7 days from

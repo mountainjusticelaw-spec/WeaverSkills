@@ -1,5 +1,107 @@
 # What this package changed
 
+## 0.3.7 (2026-12-22): case holdings checked against the opinions
+
+Every Georgia case with an official cite was looked up in a public set of Georgia appellate opinions that runs through Dec. 21, 2026, and in scanned reporters. The search covered later opinions that criticize a cited case. It is a word search, not a citator. No attorney has confirmed the wording, and no test case has been run. Method and results: `sources/research/2026-12-22-case-archive-check/` in the repository.
+
+| Area | Before | Now |
+|---|---|---|
+| Direct suit in a close corporation (B5) | *Grace Bros.* | *Thomas v. Dickson* factors; *Grace Bros.* governs shareholders outside a close corporation (C20, C71) |
+| Settlement writing (B6) | *Penny Profit* for letters or emails | *Brumbelow* for letters, *Johnson v. DeKalb County* for emails; an undisputed oral deal binds without a writing (C11, C31, C72) |
+| Plaintiff's duty to preserve (B4) | When she contemplates litigation | Also when she reasonably should anticipate it (C13) |
+| Broad preservation letters (B4) | Not covered | The duty arises once the letter gives actual notice (C73) |
+| Federal evidence precedent (B4, A3) | *Almanza* clause "not located"; register row said plain error | Clause found at 304 Ga. at 559; row corrected (C46) |
+| Magistrate review (B2) | *Long* for a de novo trial only | A voluntary dismissal there ended the case, not the appeal; whether that survives the new statutes is open (C25) |
+| Garnishment above the cap (B2, B7) | *Otu* and *Champion* as unread leads | Not in magistrate court; the state court on review cannot cure it (C74) |
+| Over-cap tenant counterclaims (B2) | *Roney v. Wright* | *Roney* removed for that point; what it does hold is stated (C36) |
+| Service by publication and renewal (B3) | *Durland* by docket, no holding | Holding and reporter cite stated (C15) |
+| Third-party crime before SB 68 (B1) | *Carmichael*, holding not read | Totality of the circumstances; a prior similar crime is not required (C18) |
+| Bad faith under § 13-6-11 (B5) | "More than negligence" | The *Love* standard, and a traffic violation is not enough by itself (C26) |
+| Other judges' AI orders (B10) | Not mentioned | N.D. Ga., Fulton and DeKalb judges listed as LEADs (R12) |
+
+Reporter cites added for *Tate*, *Omni*, *Durland* and *Roney*. *Ray v. Stinson* limited to objections of form, because *Curran v. Scharpf* (2012) disapproved the rest. Cases T50 to T55 added; T3 revised, because *Welch v. Pappas Restaurants* is a companion case in the same opinion, not an index error. No status, approval, sending or filing rule changed from 0.3.6.
+
+## 0.3.6 (2026-12-22): decisions applying SB 68, the med-mal cap, and split rent claims
+
+The audit of 2026-12-21 found that the skill stated the 2025 tort-reform act and the medical-malpractice damages cap without the appellate decisions that have since applied them. Each opinion was read in part through a research connector. No attorney has confirmed the wording, no citator was run, and no test case has been run.
+
+| Area | Before | Now |
+|---|---|---|
+| Which cases SB 68 reaches (B1) | "Reaches pending cases unless unconstitutional" | How three decisions applied that line: a trial already held, apportionment in an older case, and an earlier injury (C64 to C66) |
+| Closing argument, § 9-10-184 (B1) | The rule only | Comparisons to an expert's fee or a low hourly wage are improper; per diem argument is not barred by itself; object at once and ask for both remedies (C67) |
+| Fee proof, § 9-15-16 (B1) | "Contingency agreement inadmissible on reasonableness" | What the bar leaves open, and how to prove reasonableness without the agreement (C68, C69) |
+| Three-phase trial, § 51-12-15 (B1) | How to elect it | Injury evidence allowed in phase one; it does not create a right to apportion (C65, C69) |
+| Medical bills, § 51-12-1.1 (B1) | Arising on/after 4/21/2025 | What ordinary discovery still reaches for an earlier injury (C66) |
+| Med-mal cap, § 51-13-1 (B5) | *Nestlehutt*, one line | No cap on any part of a verdict that includes pain and suffering; what stays open (C68, C70) |
+| Magistrate rent claims (B2) | Unsettled cap, protective step | Also: do not split possession from rent (C08, C63) |
+
+Cases T45 to T49 added. No status, approval, sending or filing rule changed from 0.3.5.
+
+## 0.3.5 (2026-12-22): court AI orders and 2026 acts read from the official files
+
+The signed AI-use orders and the 2026 acts were opened directly, and the amended pages were read as images. No attorney has confirmed the wording, no citator was run, and no test case has been run.
+
+| Area | Before | Now |
+|---|---|---|
+| Court AI orders (B10, B4, A5, A7, `SKILL.md`) | Blue Ridge from a news report; no Conasauga order; nothing on where a certification goes | Four orders read in full, with dates, reach and exact wording. Blue Ridge and Conasauga: inside the filing, above the signature block, under penalty of perjury, record cites included. Conasauga: also aloud at oral argument (R06, R07, R09, R10) |
+| Circuit map (B9) | Mountain without Banks; no Northeastern or Bell-Forsyth | Corrected (S92) |
+| Transfer-on-death deeds, HB 413 (B1) | Not mentioned | Recording passes title; the nine-month limit is struck, with a protective date for deaths it may still govern (S89) |
+| ADA website suits, HB 1470 (B1) | One sentence | Which outcomes qualify, and the notice that opens treble damages (S88) |
+| Depositions, judicial sales, special masters, association liens (B1) | One line each | What each act requires (S79, S90, S91) |
+| Business Court windows (B2) | No word on older cases | Applies to matters initiated on/after July 1, 2026; the earlier windows are given (S75) |
+| HB 295 (B1) | Effective date a LEAD | July 1, 2026 in the official summary; the "-64" explained (S78) |
+| Amending acts (A3 rule 5, `SKILL.md` item 8) | Read the consolidated section | Also: extracted text shows struck words as if current. State no deadline from it |
+
+Cases T41 to T44 and E33 added. No status, approval, sending or filing rule changed from 0.3.4.
+
+## 0.3.4 (2026-12-22): new trial after default, guarantor's notice, exemptions
+
+A second outside audit of 0.3.1 found one wrong rule. An audit of 0.3.2 found two more and three smaller points. No test case has been run.
+
+| Area | Before | Now |
+|---|---|---|
+| New trial after a default judgment (B8) | "Not a proper vehicle after ... default" | Allowed on ex delicto or unliquidated damages, with direct appeal from the denial; not on liability or liquidated damages (S86, C60 to C62) |
+| Guarantor's notice to sue (B5) | Written notice and three months | Adds the loss-of-rights statement and the principal's county, without which the notice fails (S82) |
+| Garnishment exemptions (B7) | § 44-13-100 | § 18-4-6 for garnishment, § 44-13-1 for levy, § 44-13-100 for bankruptcy only, with HB 1024's 2026 amounts (S84) |
+| Prescriptive private way (B5) | 7 years | 7 years through improved lands, 20 through wild lands (S85) |
+| Limitations (B3) | § 9-3-31 not read; RICO accrual alternative open | Four years for injury to personalty; no accrual alternative in § 16-14-8 (S83, S33) |
+| 2026 acts (B1) | Not checked apart from a few | Cited sections compared with the 2026 table; HB 1024, HB 1268, HB 1121, HB 1470 and the duplicate § 36-60-34 noted (S87, S88, S78) |
+
+Cases T36 to T40 added; T31 revised. No other rule changed from 0.3.3.
+
+## 0.3.3 (2026-12-22): service by email, what a connector is, two count and date gaps
+
+An independent technical audit of 0.3.1 (prompt v2.7, pin `48ca2ff`) found two Medium and two Low gaps that 0.3.2 had not closed; its fifth finding (one status per authority) was already fixed in 0.3.2. Record: `knowledge/records/2026-12-22-civil-strategist-v27-audit.md`. No test case has been run.
+
+| Area | Before | Now |
+|---|---|---|
+| Send versus serve (`SKILL.md` Boundary; A5) | The skill may send an approved item but never serve; nothing said whether emailing a paper with a certificate of service is a send or service | A paper that carries a certificate of service, or that the attorney or the request calls service, is service however it goes: hand it back |
+| Research connector (`SKILL.md` item 11; A3) | VERIFIED needed text "opened at an official or primary source", not "through a research connector", with neither term defined | Official source: the issuing body's own page or file, read whole at its own address. Everything else, including a search or fetch tool's summary, is a connector. When unclear, treat it as connector text |
+| COMPLETION count (A3.14) and crosswalk (A3 rule 12) | CONFIRMED–CHECK from non-connector text had no counting line and no mapping | It counts and reports as LEAD |
+| Lookup dates (`register-guide.md`; operating-rules header) | Named 2026-11-25 and 2026-12-21 only | Add 2026-12-22, the date of S80, C59, S68 and S81 |
+
+Cases E31 and E32 added. No law or rule changed from 0.3.2.
+
+## 0.3.2 (2026-12-22): missing triggers, one status per proposition, health-care records
+
+Two outside source audits of 0.3.1 found no confirmed defect and recommended two clarifications. Reading the files they had not opened found one wrong rule and two incomplete statements. No test case has been run.
+
+| Area | Before | Now |
+|---|---|---|
+| Missing trigger date (`SKILL.md` Deadlines and failure table; A2, A5) | "BLOCKED or PROTECTIVE — UNVERIFIED", with no rule for choosing | Three cases: date stated, a floor counted from an earlier dated event, or BLOCKED with no date |
+| Citation status (`SKILL.md` items 3 and 11; A3 and rule 8) | "One status per authority" beside a table with one row per proposition | One status per authority and proposition; which defects spread to the other rows |
+| COMPLETION count (A3.14) | An authority verified for one point and unchecked for another counted as VERIFIED | Counted by its weakest row |
+| Medical records from a nonparty (B4) | Certified-mail copy and 20-day window only for a non-party person's records | Any request to a health-care nonparty, a party's records included (S68) |
+| AI-touched evidence (B4) | Named only the Appalachian juvenile order as covering evidence | Names the superior-court order too, matching B10 |
+| § 9-11-67.1 version (B6) | April 22, 2024 only | Adds the July 1, 2024 effective date and the gap between them (S81) |
+| Companion skill | No word on what to do without `ga-research-standards` | The rules here stand alone; say the crosswalk was not available |
+
+Cases T35, E29 and E30 added; E1 revised. No other law or rule changed from 0.3.1.
+
+## 0.3.1 (2026-12-22): repealed boundary statutes
+
+The firm's Georgia Code check of 2026-12-22 found that the real-property checklist (B5) listed processioning (§ 44-4-1 et seq.) and boundary by acquiescence (§ 44-4-6) as current law. HB 790 repealed the article effective July 1, 2014 (register S80). The entry now names both as former law, leaves the effect on lines completed before the repeal open, and separates the oral-agreement route (C59). Case T34 added, not run. No other law or rule changed from 0.3.0.
+
 ## 0.3.0 (2026-12-21): audit repairs and the attorney-confirmed cite rule
 
 An independent audit of 0.2.4 on 2026-12-21 found law that was wrong or incomplete, a register that overstated what had been read, and no rule for what happens to a "[CITE PENDING]" placeholder after the attorney confirms the cite. Text was read through a research connector that day, not at an official source. Every repaired entry is tagged [RC] and is still a LEAD in a session.

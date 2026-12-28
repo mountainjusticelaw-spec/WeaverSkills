@@ -49,7 +49,7 @@ Tags `[K]` unless marked. Sentencing law = law on the **offense date**; verify e
 | Public benefits/housing | Drug felonies; lifetime registration | Federal/State rules |
 | Voting / jury service | Felony until sentence completed | Ga. Const. art. II, § I, ¶ III |
 | Record | Restriction eligibility | § 35-3-37 (module 14) |
-| Employment | Background checks | Program and Treatment Completion Certificate (§ 42-8-170?) [U] |
+| Employment | Background checks | Program and Treatment Completion Certificate (§§ 42-2-5.2, 42-3-2; effect on negligent-hiring and similar claims, § 51-1-54) [section numbers read 2026-12-22 in the 2025 Code text, unofficial; content U] |
 
 ## 6. Void sentence
 A sentence is void if the court imposed punishment the law does not allow (e.g., exceeds statutory maximum, unauthorized split, failed merger). Void sentences may be corrected at any time — see module 14 for vehicle and limits [U pending ledger].

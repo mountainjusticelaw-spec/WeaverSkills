@@ -27,7 +27,7 @@ Code numbers here are research pointers; run them through sub-skill 5 before the
 ## E. Quiet title, boundary, partition, prescription
 
 - Quiet title: conventional quia timet (Title 23, Chapter 3, Article 3) or quiet title against all the world with a special master (Article 4, § 23-3-60 et seq.); confirm which procedure fits and its current text.
-- Boundary disputes: survey evidence, acquiescence, processioning.
+- Boundary disputes: survey evidence; an oral agreement with possession to the line; prescription. Processioning and the statutory seven-year acquiescence rule (former §§ 44-4-1 to -10) were repealed effective July 1, 2014 (Ga. L. 2014, p. 695, § 4/HB 790): cite them only as former law. Whether a line completed before then, or a common-law form of the rule, still counts is an OPEN QUESTION for the attorney.
 - Prescription: possession facts element by element (public, continuous, exclusive, uninterrupted, peaceable, under a claim of right) and the 20-year or 7-year period.
 - Partition: in kind versus sale; co-owner accounting.
 

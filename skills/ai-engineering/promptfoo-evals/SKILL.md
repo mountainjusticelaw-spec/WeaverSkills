@@ -67,19 +67,31 @@ This boundary travels with the skill. It applies wherever the skill is used, whe
 
 - **Spending.** Running `promptfoo eval` against a hosted model, or with a model-graded assertion (`llm-rubric`, `factuality`, `context-*`, `moderation`, and similar), makes paid provider calls. Run it only when an approved budget already covers those calls or the person responsible for the work has specifically authorized this spend (which providers, roughly how many calls, and a ceiling). CI gates that run evals spend on every run and need a standing budget.
 - **Disclosure.** Those runs send prompts, test variables, source documents, and outputs to each configured target and grader provider. Before sending, confirm the data is authorized for each of those destinations. Confidential, client, or personal data needs explicit authorization naming the data and the destination; otherwise use synthetic or approved test data.
-- **`--no-share` is not a data boundary.** It stops uploading results to Promptfoo's sharing service. It does not stop configured providers from receiving data, and it does not authorize spending. Sharing (`promptfoo share` or `--share`) uploads prompts, variables, and outputs and is a separate disclosure that needs its own authorization.
-- **Without that authorization, stay local.** Write and review the config, prompts, tests, and assertions; run `promptfoo validate config` with the project's installed CLI (not `validate target`, which calls each configured provider to test the connection); and calibrate assertions with the `echo` provider or a local `file://` provider whose code makes no network calls (read it first). Set `PROMPTFOO_DISABLE_TELEMETRY=1` and `PROMPTFOO_DISABLE_UPDATE=1` for these runs; by default the CLI sends usage telemetry (no prompts or outputs) and checks the npm registry for updates. Report that no model-quality result was produced.
+- **`--no-share` is not a data boundary.** It stops uploading results to Promptfoo's sharing service. It does not stop configured providers from receiving data, and it does not authorize spending. Sharing (`promptfoo share` or `--share`) uploads prompts, variables, and outputs and is a separate disclosure that needs its own authorization. Pass `--no-share` to `promptfoo retry` as well: it shares to Promptfoo Cloud automatically when the CLI is logged in to Cloud. To keep sharing off for every command, set `sharing: false` in the config or `PROMPTFOO_DISABLE_SHARING=true` in the environment.
+- **Without that authorization, stay local.** Write and review the config, prompts, tests, and assertions; run `promptfoo validate config` with the project's installed CLI (not `validate target`, which calls each configured provider to test the connection); and calibrate assertions with the `echo` provider or a local `file://` provider whose code makes no network calls (read it first). Set `PROMPTFOO_DISABLE_TELEMETRY=1`, `PROMPTFOO_DISABLE_UPDATE=1` and `PROMPTFOO_DISABLE_SHARING=true` for these runs; by default the CLI sends usage telemetry (no prompts or outputs) and checks the npm registry for updates. Report that no model-quality result was produced.
 
 ## 4. Validate, run, inspect
 
-Use `npx --no -- promptfoo` to run the project's installed CLI, and record its version
-(`npx --no -- promptfoo --version`). The `--no` matters in an agent session: when the
-package is not installed locally and standard input is not a terminal, plain `npx`
-assumes "yes" and downloads and runs the current registry version without asking;
-with `--no` it stops with an error instead. Install or upgrade with a pinned version
-(`npx promptfoo@<x.y.z>`, not `@latest`) only when needed. In the Promptfoo repository, align
-Node with `source ~/.nvm/nvm.sh && nvm use` and use `npm run local --` in place
-of `npx --no -- promptfoo` below.
+Find the CLI that is already installed, use it in place of `npx --no -- promptfoo`
+below, and record its version:
+
+1. In the Promptfoo repository, align Node with `source ~/.nvm/nvm.sh && nvm use`
+   and use `npm run local --`.
+2. In a project that lists `promptfoo` as a dependency (`npm ls promptfoo --depth=0`),
+   use `npx --no -- promptfoo` (`npx --no -- promptfoo --version`).
+3. Otherwise check for a CLI on `PATH` with `promptfoo --version` (an npm global or
+   Homebrew install) and use `promptfoo`. `npx --no` finds an npm global install only
+   under the active npm's own prefix, so it can miss a Homebrew or other-Node install.
+
+The `--no` matters in an agent session: when the package is not installed and standard
+input is not a terminal, plain `npx` assumes "yes" and downloads and runs the current
+registry version without asking; with `--no` it stops with an error instead (it still
+looks the package up in the registry first). Never use plain `npx promptfoo` or
+`npx promptfoo@latest` to check whether the CLI exists. If none is installed, install a
+pinned version (`npx promptfoo@<x.y.z>`, or as a project dev dependency) only when
+needed, and say so. Promptfoo needs Node.js 22.x from 22.22.2, 24.x from 24.15.0, or 26
+or later; check `node --version` first, and use the installed package's `engines.node`
+where it differs.
 
 ```bash
 npx --no -- promptfoo validate config -c path/to/promptfooconfig.yaml

@@ -16,7 +16,7 @@ description: >
   discovery, and the domestic standing order. Layers on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Gwinnett County Trial Courts (Gwinnett Judicial Circuit)
@@ -56,7 +56,9 @@ January 1, 2027 (HB 999 (2026), Act 707, §§ 3 and 4(b)).
   the current bench*). Civil cap of **$15,000** for cases filed
   through December 31, 2026 and **$25,000** for cases filed on or after
   January 1, 2027 (O.C.G.A. § 15-10-2(a)(5), as amended by HB 999); dispossessory and distress proceedings come under
-  (a)(6), which states no dollar cap. **Post-judgment discovery** in
+  (a)(6). Paragraph (6) states no dollar cap, but whether the (a)(5)
+  cap limits a rent judgment is unsettled: plan as if it does (see
+  `ga-magistrate`). **Post-judgment discovery** in
   magistrate court has **no dollar trigger**: the judgment creditor may
   use the statutory post-judgment interrogatories (O.C.G.A.
   § 15-10-50) and, notwithstanding § 15-10-42, the discovery tools of
