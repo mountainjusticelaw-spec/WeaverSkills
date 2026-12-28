@@ -1,5 +1,24 @@
 # What this package changed
 
+## 0.3.10 (2026-12-28): status rules decided by the owner, and run-3 repairs
+
+Run 3 (on 0.3.9, new inputs, 93 cases) failed 14 of 81 graded critical cases. In two (E17, E21) the cases and the skill's own text disagreed; the owner decided on 2026-12-28 that the skill changes to match the cases.
+
+| Area | Before | Now |
+|---|---|---|
+| Connector-read text (owner decision) | Could be labelled CONFIRMED-CHECK or VERIFIED and "reported as LEAD" | Its status is LEAD in the audit table itself, with what it matched noted in the row |
+| Source unavailable (owner decision) | UNVERIFIED — DO NOT FILE (A3 rule 10) | LEAD; UNVERIFIED — DO NOT FILE only for a lookup that was tried and failed; a page never read is LEAD |
+| Register status in a session | Prior pre-check; LEAD | Also for REPEALED and DISCREPANCY rows: LEAD in this session, with the register's finding and date beside it |
+| Full cites in paste-ready text | Rule 4 | Each full cite checked against its audit row first; prints only if VERIFIED, official-source CONFIRMED-CHECK, or ATTORNEY-VERIFIED from the attorney's own statement in this session; a file note, log, staff message or partly read source does not qualify |
+| Legend | Never bare, even in part | Also not in other words ("the end of 2026"); each date on its own calendar line with its own legend |
+| Deadline elements | "For each" | For each computed date, not only the first; a shared element may be referred to, never left out |
+| Limits that turn on missing facts | Become a question | Written as a question, in the answer and the action list |
+| Another source's label for an authority's history | Not addressed | Not repeated until the later authority is read; it is named to pull |
+| 2026 currency caveat | "In the answer" | In the body, not only in the audit table |
+| Activation | "Say so and stop" | Asked whether the skill applies to an excluded matter: answer no, then what carries over; a related criminal matter is said to be outside the skill |
+
+No law was changed or added.
+
 ## 0.3.9 (2026-12-28): repairs from the second evaluation run
 
 Run 2 (on 0.3.8, new inputs, 93 cases) failed 34 of 82 critical cases. Fourteen of them repeated a computed date bare after its first statement (13 failed on that alone); most of the rest left out a limit or a fixed phrase the package already held. 0.3.9 changes how those rules are written, not what the law says.
