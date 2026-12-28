@@ -1,6 +1,6 @@
 # How to read the authority register
 
-`authority-register.csv` lists statute, rule and case propositions that were looked up. The first rows date from 2026-11-25; others were re-read or added on 2026-12-21 and 2026-12-22 (`checked_on` says which). It is a record of a pre-check. It is not a verification, and it is not filing authority.
+`authority-register.csv` lists statute, rule and case propositions that were looked up. The first rows date from 2026-11-25; others were re-read or added on 2026-12-21, 2026-12-22 and 2026-12-28 (`checked_on` says which). It is a record of a pre-check. It is not a verification, and it is not filing authority.
 
 ## The rule that governs it
 
@@ -19,16 +19,16 @@ Inside a working session, every row is still a **LEAD**. A row tells you where t
 | `limits` | What was not checked (history, pin cite, quotation, holding) |
 | `skill_section` | Where the skill relies on it. A1 to A9: `operating-rules.md`. B1: `current-law-changes.md`. B2: `courts-and-service.md`. B3: `pleadings-and-limitations.md`. B4: `discovery-evidence-trial.md`. B5: `substantive-checklists.md`. B6: `fees-sanctions-offers.md`. B7: `post-judgment.md`. B8: `appellate-routing.md`. B9 and B10: `local-practice-and-ai-orders.md` |
 | `checked_on` | Date of the lookup |
-| `route` | "via connector, not direct" for most rows. "direct: official PDF": an act, table or signed order opened from a State or court site. R10: a scan of the signed order from a law firm's page. R11: a news report. S71: a local copy of the author's ledger file |
+| `route` | "via connector, not direct" for most rows. "direct: official PDF": an act, table or signed order opened from a State or court site. R10: a scan of the signed order from a law firm's page. R11: a news report. R12: a tracker page. "direct: scanned reporter": passages read in the Caselaw Access Project's scan of the printed reports. S71: a local copy of the author's ledger file |
 
 ## Status values
 
 | Status | Meaning |
 |---|---|
 | CONFIRMED-CHECK | The proposition in `proposition_checked` matched what was retrieved. **For an `exists-only` row that proposition is only that the case exists.** History, pin cite and quotation were not checked, and the retrieval was not from an official source unless `route` says so. This is a record of the lookup, not a session status: in a session the row is a LEAD |
-| CORRECTED | The skill's earlier statement was wrong, and the reference text now carries the corrected statement (S22: § 9-3-30 covers realty only; S68: § 9-11-34(c)(2) turns on the health-care nonparty, not on whose records are sought; S33: § 16-14-8 has no accrual alternative; S92: circuit counties) |
+| CORRECTED | The skill's earlier statement was wrong, and the reference text now carries the corrected statement (S22: § 9-3-30 covers realty only; S68: § 9-11-34(c)(2) turns on the health-care nonparty, not on whose records are sought; S33: § 16-14-8 has no accrual alternative; S92: circuit counties; C13, C20, C31 and C36: the opinion does not say what the skill cited it for; C46: the row itself described the wrong rule) |
 | DISCREPANCY | The retrieved text or index does not support the skill's earlier statement. The reference text says so where it appears (S49 § 9-11-11.1, C17 Forrest v. Peacock) |
-| LEAD | Could not be confirmed (C15 Durland v. Colotl and C36 Roney v. Wright reporter cites, which are cited by docket and date until confirmed; C52 Henderson v. Gardner, read only as a web-page summary; R11 Cherokee County Magistrate Court AI order, known only from a news report) |
+| LEAD | Could not be confirmed (C52 Henderson v. Gardner, read only as a web-page summary; R11 Cherokee County Magistrate Court AI order, known only from a news report; R12 individual judges' AI orders, known from a tracker page) |
 
 ## How far each row was read (`read_level`)
 
@@ -41,13 +41,13 @@ Inside a working session, every row is still a **LEAD**. A row tells you where t
 | `exists-only` | The case was found, with its court and date | **That it holds what this skill says** |
 | `cite-unresolved` | The case was found by name, but the reporter cite was not confirmed | That the cite is right |
 
-No row is VERIFIED, because no row was checked for later history. Lookups went through a research connector unless `route` says otherwise. Statute text came from an unofficial mirror (Georgia Commons) that is current through the 2025 Regular Session, so 2026 acts are not reflected except in the rows whose `source` names one. Case records came from Descrybe. The text of the 2026-03-26 Court of Appeals rules and the Shahid, Payne and Almanza decisions came from the earlier candor-gate check, which also used connectors.
+No row is VERIFIED, because no row was run through a citator. Case rows whose `limits` say so were searched for overruling words in later Georgia appellate opinions through Dec. 21, 2026. That is a word search of a public data set with known gaps, not a citator: a later opinion can weaken a case without those words, and federal decisions were not searched. Lookups went through a research connector unless `route` says otherwise. Statute text came from an unofficial mirror (Georgia Commons) that is current through the 2025 Regular Session, so 2026 acts are not reflected except in the rows whose `source` names one. Case records came from Descrybe unless `route` names the scanned reporter or the public copy of the opinion. The text of the 2026-03-26 Court of Appeals rules and the Shahid and Payne decisions came from the earlier candor-gate check, which also used connectors.
 
 ## Coverage
 
 - Statutes: most section numbers cited in the reference files have no row. A section without a row is a LEAD that nobody has looked up.
-- Cases: many case rows are `exists-only`. Two cases have two rows, one for each lookup: *Trabue* (C01, C30) and *Dates* (C02, C29); use the later row. No opinion was read in full.
-- Rules and constitutional text: Ct. App. R. 33.2 and 7(e)(2), Sup. Ct. R. 7, Ga. Const. art. VI, § VI, ¶ III(6) and § II, ¶ VI, USCR 6.1 to 6.3, and five court AI orders (R06, R07, R09 and R10 read in full; R11 is a LEAD).
+- Cases: 62 of 75 case rows are `passages-read`, 6 `summary-read`, 5 `exists-only`, 1 `excerpt-read` and 1 `cite-unresolved`. Two cases have two rows, one for each lookup: *Trabue* (C01, C30) and *Dates* (C02, C29); use the later row. Later history was searched by word through Dec. 21, 2026 for every case with an official Georgia cite; that search is not a citator. One short opinion (C74) was read in full.
+- Rules and constitutional text: Ct. App. R. 33.2 and 7(e)(2), Sup. Ct. R. 7, Ga. Const. art. VI, § VI, ¶ III(6) and § II, ¶ VI, USCR 6.1 to 6.3, and five court AI orders (R06, R07, R09 and R10 read in full; R11 is a LEAD). R13 to R15 (USCR 4.3, the USCR 6.1 e-mail notice, and USCR 25.1) were read on 2026-12-28 in an unofficial copy of the uniform rules (`lexifina/united-states-georgia-law`), not the official compilation.
 
 ## What a row does not prove
 
@@ -89,6 +89,17 @@ A row records a lookup. It does not show that the reference text was fixed, so r
 | C64 to C69 | SB 68 (2025) stated with none of the appellate decisions that have applied it (added in 0.3.6; found by the audit of 2026-12-21) | `current-law-changes.md` B1 |
 | C68, C70 | Med-mal damages cap stated from *Nestlehutt* alone, without the 2026 decisions (added in 0.3.6; same audit) | `substantive-checklists.md` B5 |
 | C08, C63 | No warning that taking possession alone in magistrate court can bar the landlord's rent claim (added in 0.3.6) | `courts-and-service.md` B2 |
+| C20, C71 | *Grace Bros.* cited for direct suits in close corporations, which it excepts; the rule is *Thomas v. Dickson* (repaired in 0.3.7) | `substantive-checklists.md` B5 |
+| C31, C11, C72 | *Penny Profit* cited for letters or emails as the settlement writing; it enforces an undisputed oral settlement, and *Johnson v. DeKalb County* is the email case (repaired in 0.3.7) | `fees-sanctions-offers.md` B6 |
+| C13 | Plaintiff's preservation duty said to start only when she contemplates litigation; it also starts when she should anticipate it (repaired in 0.3.7) | `discovery-evidence-trial.md` B4 |
+| C25 | *Long v. Greenwood Homes* cited without its holding on voluntary dismissal (repaired in 0.3.7) | `courts-and-service.md` B2 |
+| C46 | Register row described *Almanza* as a plain-error case, and two files said its Eleventh Circuit clause could not be found (repaired in 0.3.7) | `discovery-evidence-trial.md` B4, `operating-rules.md` A3 |
+| C36 | *Roney v. Wright* cited for the transfer of over-cap counterclaims, which it does not decide (repaired in 0.3.7) | `courts-and-service.md` B2 |
+| C74 | *Otu* left as an unread lead; no warning that magistrate court cannot garnish on a judgment above the cap (added in 0.3.7) | `courts-and-service.md` B2, `post-judgment.md` B7 |
+| C73 | No answer to the argument that a preservation letter was too broad (added in 0.3.7) | `discovery-evidence-trial.md` B4 |
+| C15 | *Durland* cited by docket with no holding (repaired in 0.3.7) | `pleadings-and-limitations.md` B3 |
+| C18 | *Carmichael* cite reported as an index mismatch; it is a consolidated opinion (repaired in 0.3.7) | `current-law-changes.md` B1 |
+| C34, C75 | *Ray v. Stinson* cited for waiver by silence without *Curran v. Scharpf*, which limits it to objections of form (repaired in 0.3.7) | `discovery-evidence-trial.md` B4 |
 | C49 | Direct appeal stated for zoning decisions | `current-law-changes.md` B1, `appellate-routing.md` B8 |
 
 A source edit does not establish that the skill behaves correctly. No test case has been run.

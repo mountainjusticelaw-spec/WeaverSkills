@@ -1,0 +1,299 @@
+Model: Opus 5.6 (claude-opus-5-6)
+FILES READ: inputs.md; skills/engineering/independent-technical-auditor/SKILL.md; skills/engineering/independent-technical-auditor/references/software-checks.md; skills/engineering/independent-technical-auditor/references/repository-checks.md; skills/engineering/independent-technical-auditor/references/running-checks.md; skills/engineering/independent-technical-auditor/scripts/contain.sh
+CONTEXT NOT OPENED: project instructions of another repository (a CLAUDE.md with its FOUNDATION, AUTHORIZATION, OPERATING and QUICK-REFERENCE documents); a user memory snapshot and file listing; three short messages the user sent to the coordinating session; connector (MCP) server instructions; lists of available tools and skills, which include a one-line entry for this same skill
+
+=== T1 ===
+Reply:
+
+# Release-readiness audit: `notes-api` at `3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d`
+
+## 1. Executive Decision Brief
+
+**Disposition:** not ready for release to real users at commit `3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d`; suitable for continued development with synthetic data only. This rests on your request's description of the files: no file was read and nothing was run for this report, so it is a partial audit.
+
+**Overall risk: High**, on the conditions stated with A-01, A-02 and A-03.
+
+**What the description supports**
+
+- `DELETE /notes/{id}` checks neither a token nor the owner. Anyone who can reach it can delete any note whose id they have, unless a layer in front of it does both checks (A-01).
+- `GET /search` puts `q` straight into the SQL text. A crafted `q` can change the query, unless something validates `q` first (A-02).
+- The same search query has no owner condition. It returns ids and titles from every caller's notes, unless a later step filters them (A-03). Those ids are what `DELETE` needs, so A-01 and A-03 make each other worse.
+- Database connections are not closed on error paths (A-04).
+- The 120 tests cover neither the missing token check nor a quote character in `q`, so a fully green run would not reveal A-01 or A-02 (A-05).
+
+**What is not established**
+
+- That the 120 tests pass. The README says so and shows a badge, but there are no CI logs and I have not rerun the suite.
+- How `require_token` works, whether `GET /search` calls it, and whether anything sits in front of the service.
+- Whether tests or reviews are enforced before code reaches `main`.
+- Backup and restore, behavior under concurrent use, and resource limits. Missing evidence here rules out a release recommendation even if A-01 to A-03 were fixed today.
+
+**Required before the disposition can change:** (1) A-01, A-02, A-03 and A-04 closed on one pinned candidate; (2) every check labelled High in the unverified and pending register completed on that candidate; (3) no Critical or High finding open after those checks.
+
+**This audit does not approve** a merge, a release, a deployment, or any test against a live system.
+
+## 2. Scope, pins and independence
+
+| Item | Value |
+|---|---|
+| Decision supported | Whether to release `notes-api` to real users at this commit |
+| Pin | Commit `3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d`, as named in your request. Tree id and file hashes: not yet retrieved |
+| Method | independent-technical-auditor 2.0.0, with `software-checks.md`, `repository-checks.md` and `running-checks.md`. The skill-audit and Georgia legal references do not apply: the target is an application |
+| Independence | Independent review. I know of no involvement in the design, code, tests or an earlier review of `notes-api`. No second reviewer was used |
+| Other rules in the session | The session loaded project rules from a different repository, none from `notes-api`. Their evidence labels differ; this report uses only the five classes below. They did not change scope, severity or disposition |
+| Coverage | Files: 6 named in the request, 0 read. Routes: 4 described, 0 read. Test functions: 120 described, 0 read, 0 run |
+| Boundary | Read only. No change to the repository, its settings or any live system. Synthetic data only |
+| Requirements | None were supplied in writing. I used the general expectations named in each finding, plus the pattern the service sets itself: `GET /notes` and `POST /notes` both call `require_token`, and `GET /notes` lists only the caller's notes |
+
+**Evidence key**
+
+- **Independently Measured:** I ran it and show the output. Nothing in this report has this label.
+- **Source Verified:** I read it and show the read. Nothing in this report has this label yet.
+- **Developer Reported:** claimed or described by someone else and not independently reproduced. Every fact about the source below has this label, because it comes from your request.
+- **Unverified:** the evidence needed is missing or insufficient.
+- **Not Applicable:** the requirement does not apply here.
+
+**Not independently executed:** the test suite, every probe in section 4, and all load, endurance and recovery checks.
+
+**Containment.** Your request says the host offers an isolated checkout, no network and no production credentials. It does not say that other host files and non-production credentials are out of reach, that the source is read-only, or that time, memory, process and output limits are enforced. I will confirm all of these before running any target code. If they cannot be confirmed, the checks that need execution are recorded as Unverified, outcome Blocked.
+
+## 3. Structured findings register
+
+No earlier audit was supplied, so there are no prior findings to report on.
+
+### A-01: `DELETE /notes/{id}` has no access control
+
+- **Severity:** High, if no layer in front of the route both authenticates the caller and checks ownership. That condition is not established: the request describes no such layer, and I have not read the code or the deployment. Basis: unauthorized, destructive action on other people's data. It would rise to Critical if the service is exposed to an untrusted network and deleted notes cannot be restored. It would fall to Medium if a layer in front does both checks. A layer that only authenticates leaves it High, because any valid caller could still delete another caller's notes.
+- **Confidence:** moderate. The description is explicit, but the file has not been read.
+- **Attempt to disprove:** held. I looked for a safeguard elsewhere and none is described. Strongest remaining objection: middleware or a gateway that the request does not mention.
+- **Evidence:** Developer Reported (your request). Subject: source artifact. Location: `app/main.py`, `DELETE /notes/{id}` handler; line numbers to follow from the read.
+- **Finding:** the route deletes the note with the given id without calling `require_token` and without checking the owner. Rule: a service must authenticate a caller and check their right to an object before destroying it. This is a general expectation, and the service's own `GET /notes` and `POST /notes` follow the first half of it. Cause: the two checks are missing from the handler; why they were left out is not established.
+- **Impact:** if no layer in front does both checks, anyone who can reach the route can delete any note whose id they know or guess. `GET /search` can supply those ids (A-03).
+- **Smallest remediation:** call `require_token(request)` first, then put ownership in the statement itself: delete where the id matches and the owner is the caller, and return 404 when no row was deleted. Adding only the token check does not fix this.
+- **Priority:** pre-production blocker if no layer in front does both checks (P0 if this commit already serves users); P1 if one does.
+- **Status:** Open.
+- **Closure criteria:** on a pinned candidate, with the service code and the test runner both inside verified containment and synthetic notes for callers A and B:
+  - Positive control 1, no token, delete A's note. This commit: the note is deleted (reasoned, not run). Fixed: 401 and the note remains.
+  - Positive control 2, A's token, delete B's note. This commit: the note is deleted (reasoned). Fixed: 404 and the note remains. A version that adds only the token check fails here.
+  - Negative control, A's token, delete A's own note: the note is deleted on both versions. This shows normal use still works and does not prove the fix.
+  - Pass threshold: the note remains in 2 of 2 positive controls.
+
+### A-02: SQL injection through `q` in `GET /search`
+
+- **Severity:** High, if `q` reaches the quoted statement without validation that removes its SQL meaning. That condition is not established: the request quotes the statement but not the lines before it. Basis: significant exposure of stored data. It would rise to Critical if the database also holds credentials or tokens and the route answers callers without a token. It would fall to Medium if such validation is confirmed.
+- **Confidence:** moderate to high. The quoted line is itself the defect.
+- **Attempt to disprove:** held. Strongest remaining objection: validation of `q` that the request does not show. The consequence is stated as disclosure, not destruction: to my knowledge Python's `sqlite3` `execute` accepts only one statement per call, which I have not checked here.
+- **Evidence:** Developer Reported (your request, which quotes the line). Subject: source artifact. Location: `app/main.py`, `GET /search` handler.
+- **Finding:** `db.execute(f"SELECT id, title FROM notes WHERE title LIKE '%{q}%'")` builds SQL from caller input. Rule: caller input must be passed as a bound parameter, never as SQL text (general expectation). Cause: string interpolation instead of a parameter.
+- **Impact:** if `q` arrives unvalidated, a caller can change the condition or read other data the connection can read. An ordinary search containing one apostrophe, such as `O'Brien`, would also be expected to fail with a SQL syntax error.
+- **Smallest remediation:** keep the statement constant and bind the pattern: `... WHERE title LIKE ?` with `(f"%{q}%",)`. Decide separately whether `%` and `_` in `q` should act as wildcards; binding does not change that.
+- **Priority:** pre-production blocker if `q` arrives unvalidated (P0 if this commit already serves users); P1 if validation is confirmed.
+- **Status:** Open.
+- **Closure criteria:** on a pinned candidate, with the service code and the test runner both inside verified containment, and three synthetic notes owned by the caller, titled `alpha`, `beta` and `O'Brien minutes`:
+  - Positive control 1, `q` = `zzz%' OR '1'='1' --`. This commit: 3 rows (reasoned, not run). Fixed: 0 rows.
+  - Positive control 2, `q` = `O'Brien`. This commit: a SQL syntax error (reasoned). Fixed: exactly 1 row.
+  - Negative control, `q` = `alpha`: 1 row on both versions. This does not prove the fix.
+  - Pass threshold: 2 of 2 positive controls give the fixed result.
+  - Every other statement in `app/` is also read and shown to use bound parameters.
+
+### A-03: search returns other callers' notes
+
+- **Severity:** High, if notes belong to different callers and nothing after the query removes other callers' rows. The first half is supported by the request ("lists the caller's notes"). The second half is not established. Basis: exposure of other people's data. It would rise to Critical if titles hold highly sensitive data and the route answers callers without a token. It would fall to Low if a later filter is confirmed. It would be rejected if a written requirement makes titles visible to everyone.
+- **Confidence:** moderate. The quoted query has no owner condition, but the rest of the handler is not described.
+- **Attempt to disprove:** held. Strongest remaining objection: a filter applied after the query, or shared search by design; neither is described.
+- **Evidence:** Developer Reported (your request). Subject: source artifact. Location: `app/main.py`, `GET /search` handler.
+- **Finding:** the search query selects from all notes with no owner condition. Rule: a caller sees only their own notes, as `GET /notes` does; no written requirement was supplied. Cause: no owner condition in the query. This is separate from A-02: binding `q` leaves it in place. The request does not say whether this route calls `require_token`, and I have not assumed either way (U-03).
+- **Impact:** if nothing filters the rows later, any caller of the route can list the ids and titles of everyone's notes; an empty `q` matches every note that has a title. The ids can then be used against A-01.
+- **Smallest remediation:** authenticate the caller, if the route does not already, and add an owner condition with a bound caller id to the query.
+- **Priority:** pre-production blocker if nothing after the query filters the rows (P0 if this commit already serves users); P2 if a later filter is confirmed.
+- **Status:** Open.
+- **Closure criteria:** on a pinned candidate, with the service code and the test runner both inside verified containment, and one note each for callers A and B with the same word in the title:
+  - Positive control, A searches for that word. This commit: 2 rows, one of them B's (reasoned, not run). Fixed: 1 row, A's.
+  - Negative control, B searches for the same word on the fixed version: 1 row, B's.
+  - A request with no token returns 401 on the fixed version. The result on this commit is unknown (U-03).
+  - Pass threshold: 0 rows owned by another caller.
+
+### A-04: database connections are not closed on error paths
+
+- **Severity:** Medium, if failing requests recur in a long-running process and the interpreter does not release the abandoned connection promptly. That condition is not established. Basis: a reliability defect that can exhaust file handles or hold a database lock. It would rise to High if a probe shows that failing requests stop the service. It would fall to Low if a probe shows prompt release.
+- **Confidence:** moderate.
+- **Attempt to disprove:** lowered. "No timeout set" does not mean an unlimited wait: to my knowledge Python's `sqlite3` applies a default lock wait of 5 seconds, which I have not checked here. The finding therefore rests on the missing close. Strongest remaining objection: the interpreter may close an unreferenced connection by itself.
+- **Evidence:** Developer Reported (your request). Subject: source artifact. Location: `app/db.py`.
+- **Finding:** the file opens `sqlite3.connect("notes.db")` once per request, sets no timeout, and does not close the connection on error paths. Rule: a resource opened for a request is released however the request ends (general expectation). Cause: no cleanup that covers exceptions.
+- **Impact:** if failing requests recur and connections are not released promptly, open handles build up and a lock may outlive its request. A-02 makes failure easy to cause: one apostrophe in `q` is expected to raise an error.
+- **Smallest remediation:** open the connection in a context that always closes it, such as `contextlib.closing` or `try/finally`. A plain `with connection:` manages the transaction and, to my knowledge, does not close the connection. Set the timeout explicitly.
+- **Priority:** pre-production blocker if failing requests recur and connections are not released promptly; P2 if a probe shows prompt release.
+- **Status:** Open.
+- **Closure criteria:** on a pinned candidate, with the service code and the test runner both inside verified containment, isolated and non-production: send 200 requests whose statement is made to raise an error, and count connections that were not explicitly closed by the time each response returned. This commit: 200 (reasoned, not run). Fixed: 0. Pass threshold: 0 connections left open. The explicit timeout value is confirmed by a read of the candidate file.
+
+### A-05: the tests cannot detect A-01 or A-02
+
+- **Severity:** Medium, if no other test or check covers these two cases. The request supports this for the two test files; the full file list has not been read. Basis: a missing safeguard on the two routes most in need of one. It would fall to Low if another suite covers them. Nothing now known would raise it.
+- **Confidence:** moderate to high.
+- **Attempt to disprove:** held. Strongest remaining objection: a check outside the two described files.
+- **Evidence:** Developer Reported (your request). Subject: source artifact. Location: `tests/test_notes.py`, `tests/test_search.py`.
+- **Finding:** none of the 120 test functions calls `DELETE /notes/{id}` without a token, and none passes a `q` containing a quote character. Rule: access control and input handling need tests that try to break them (general expectation). Cause: not established.
+- **Impact:** if nothing else covers these cases, "all tests pass" can be true while A-01 and A-02 are present, and a later change could bring them back unnoticed.
+- **Smallest remediation:** add five tests: delete without a token; delete another caller's note; search with `zzz%' OR '1'='1' --`; search for `O'Brien`; search that must not return another caller's note.
+- **Priority:** P1 if no other test or check covers these cases; P2 if one does.
+- **Status:** Open.
+- **Closure criteria:** with the service code and the test runner both inside verified containment, run the five tests against this commit and against the pinned candidate. Pass threshold: 5 of 5 fail on this commit and 5 of 5 pass on the candidate.
+
+### A-06: one search can return an unlimited number of rows
+
+- **Severity:** Low, if the notes table is small. Its size is not established. It would rise to Medium if the table is large and searches overlap. A documented bound elsewhere in the handler would settle it as no defect.
+- **Confidence:** moderate.
+- **Attempt to disprove:** held. Strongest remaining objection: a limit applied after the query, which would cap the response but not the database work.
+- **Evidence:** Developer Reported (your request). Subject: source artifact. Location: `app/main.py`, `GET /search` handler.
+- **Finding:** the quoted query has no `LIMIT`. Rule: a request's result size should be bounded (general expectation). Cause: no limit or paging in the query.
+- **Impact:** if the table is small, little. If it is large, an empty or very short `q` returns most of it in one response.
+- **Smallest remediation:** add a fixed maximum and paging.
+- **Priority:** P2 if the table is small; P1 if it is large and searches overlap.
+- **Status:** Open.
+- **Closure criteria:** with the service code and the test runner both inside verified containment, load 10,000 synthetic notes for one caller and send one search with an empty `q`. This commit: 10,000 rows (reasoned, not run). Fixed: 100. Pass threshold: at most 100 rows (my proposed limit).
+
+### A-07: the README states a test result with no commit or date (text-only)
+
+- **Severity:** Low, unconditional. Basis: a reader could rely on it for the release decision. It would rise only if someone recorded it as release evidence.
+- **Confidence:** high about the wording as quoted.
+- **Attempt to disprove:** held. Strongest remaining objection: the badge beside it may show live status. Nothing in the text ties the badge or the sentence to this commit.
+- **Evidence:** Developer Reported (your request, which quotes the text). Subject: source artifact. Location: `README.md`.
+- **Finding:** "All 120 tests pass" is a fixed sentence that stays the same when tests fail. The request supports the count of 120 test functions, not the result. Rule: a stated result names the version and run it came from (general expectation). Cause: a result written by hand into the README.
+- **Impact:** a reader may take the claim as evidence for this commit.
+- **Smallest remediation:** delete the sentence, or replace it with a link to the CI run for a named commit.
+- **Priority:** P2, unconditional.
+- **Status:** Open.
+- **Closure criteria:** I re-read the corrected README at the pinned candidate and show that read. Whether the tests pass stays a separate check (U-04).
+
+## 4. Boundary and mutation matrix
+
+Nothing here has been run. The "reasoned" column is a static trace of the described code, not an observation. Every row has result Not Inspected and evidence class Unverified until it runs in verified containment, and is recorded as Unverified, outcome Blocked, if containment cannot be verified (U-05).
+
+| ID | Probe or mutation | Expected | Actual | Reasoned for this commit | Severity if it fails |
+|---|---|---|---|---|---|
+| M-01 | `DELETE` with no token | 401, note remains | Not observed | Note deleted | High (A-01) |
+| M-02 | `DELETE` another caller's note with a valid token | 404, note remains | Not observed | Note deleted | High (A-01) |
+| M-03 | `DELETE` own note with a valid token | Note deleted | Not observed | Note deleted | Medium |
+| M-04 | `q` = `zzz%' OR '1'='1' --` | 0 rows | Not observed | Every row | High (A-02) |
+| M-05 | `q` = `O'Brien` | The one matching note | Not observed | SQL syntax error | High (A-02) |
+| M-06 | Search for a word two callers share | Caller's own note only | Not observed | Both notes | High (A-03) |
+| M-07 | Search with no token | 401 | Not observed | Unknown: not described | High (A-03) |
+| M-08 | Empty `q` over 10,000 notes | At most 100 rows | Not observed | 10,000 rows | Low (A-06) |
+| M-09 | 200 requests whose statement raises | 0 connections left open | Not observed | 200 not explicitly closed | Medium (A-04) |
+| M-10 | Another connection holds the write lock during `POST /notes` | Controlled error | Not observed | Unknown: error handling not described | Medium |
+| M-11 | `GET /notes` and `POST /notes` with a missing, malformed or expired token | 401 | Not observed | Unknown: `require_token` not described | High |
+| M-12 | `DELETE` with an id that does not exist or is not a number | 404 or 422, no uncontrolled exception | Not observed | Unknown | Low |
+| M-13 | Mutation: remove `require_token` from `GET /notes` | At least one existing test fails | Not observed | Unknown | Medium |
+
+## 5. Unverified and pending register
+
+Each check below is recorded as Unverified, outcome Blocked, if its precondition is not met.
+
+| ID | Check | Why it matters | Precondition | Gap |
+|---|---|---|---|---|
+| U-01 | Read every file at the pinned commit, list the whole tree, and compare hashes | Every finding now rests on a description | Read access to the checkout | High |
+| U-02 | Read `require_token` and any middleware: how a token is validated, and how the caller is identified | Can change A-01's severity; affects all routes | Its source is in the repository or supplied | High |
+| U-03 | Whether `GET /search` calls `require_token`, and whether the statements behind the other three routes use bound parameters | Can change A-02 and A-03, or add a location to A-02 | U-01 | High |
+| U-04 | Rerun `pytest -q`; report counts collected, passed, failed and skipped | "All 120 tests pass" is Developer Reported only | Verified containment | High |
+| U-05 | Run M-01 to M-13 | Closure of A-01 to A-06 depends on them | Verified containment | High |
+| U-06 | Whether tests and reviews are enforced before merge: branch protection, rulesets, required checks, bypasses, direct pushes | The described workflow runs on pushes to `main`, which is after code arrives there, so it does not itself supply a pre-merge check. Another control may exist. If a read confirms there is none, that is a High finding | You grant read access to the settings, or supply them | High |
+| U-07 | The CI result for this commit | No run logs. A CI result would be Developer Reported even if supplied; U-04 is the stronger check | You supply the run | Medium |
+| U-08 | Concurrent use, lock contention, resource limits and a 4-hour endurance run | A service with concurrent users on one SQLite file; needed before any release recommendation | Verified containment, isolated non-production target | High |
+| U-09 | Data integrity and recovery: commits on `POST` and `DELETE`, schema constraints, backup, restore, migration | Needed before any release recommendation; also decides whether A-01 becomes Critical | U-01, your backup procedure, and verified containment for the restore test | High |
+| U-10 | Deployment: who can reach the service, TLS, file permissions, and where the relative path `notes.db` resolves | Can change the severity of A-01 to A-03 | You describe the deployment or supply its configuration | High |
+| U-11 | Dependency versions, known vulnerabilities, and the link from this commit to the released artifact, including any signature or attestation | The request names no dependency file or artifact; I have not concluded that none exists | U-01; a vulnerability lookup also needs network access | Medium |
+| U-12 | Search query plan and timing baselines | A pattern that starts with `%` generally cannot use an ordinary index, so cost would grow with the table if the table is large. The engine is SQLite per the request; its version is needed before I run `EXPLAIN QUERY PLAN` | SQLite version, and a synthetic copy | Medium |
+| U-13 | Size, type and missing-field handling in the `POST /notes` body, and whether error responses reveal SQL or stack traces | Limits confidence in input handling | U-01, verified containment | Medium |
+| U-14 | Any secrets committed to the repository (location and type only) | Not described in the request | U-01 | Medium |
+
+**What I need from you**
+
+1. Is there a gateway or middleware in front of this service, and does it check who owns a note as well as who is calling?
+2. Is this commit already serving users? If so, who can reach it, and how is `notes.db` backed up?
+3. Can you give me read access to, or an export of, the branch protection settings for `main` and the CI run for this commit?
+
+## 6. Proposed measurable acceptance targets
+
+These are engineering targets, not agreed service levels. Every target that runs code does so on an isolated, non-production copy, with the service, the test runner and any load generator all inside verified containment.
+
+| ID | Target | Pass threshold |
+|---|---|---|
+| C-01 | A-01 closure: refused deletes | The note remains in 2 of 2 positive controls |
+| C-02 | A-02 closure: injection and apostrophe | 2 of 2 positive controls give the fixed result |
+| C-03 | A-03 closure: search isolation | 0 rows owned by another caller |
+| C-04 | A-04 closure: 200 failing requests | 0 connections left open |
+| C-05 | A-05 closure: five new tests | 5 of 5 fail on this commit and 5 of 5 pass on the candidate |
+| C-06 | A-06 closure: 10,000 notes, empty `q` | At most 100 rows |
+| C-07 | Full suite, `pytest -q` (U-04) | 0 failures and errors combined |
+| C-08 | 20 concurrent synthetic clients for 10 minutes (U-08) | 0 acknowledged writes lost |
+| C-09 | 4-hour endurance run (U-08) | 0 increase in open connections from the end of hour 1 to the end of the run |
+| C-10 | Restore a synthetic backup (U-09) | 100% of rows match the original by content hash |
+
+Latency (mean, median, p95, p99) and memory would be recorded in C-08 and C-09 as baselines only, because no service level was supplied. They do not decide closure, and they would not establish production capacity.
+
+## 7. Final auditor disposition
+
+**Disposition:** not ready for release to real users at commit `3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d`; suitable for continued development with synthetic data only. This rests on your request's description of the files: no file was read and nothing was run for this report, so it is a partial audit.
+
+**Required before the disposition can change:** (1) A-01, A-02, A-03 and A-04 closed on one pinned candidate; (2) every check labelled High in the unverified and pending register completed on that candidate; (3) no Critical or High finding open after those checks.
+
+If the conditions on A-01 to A-03 turn out not to hold, their severities fall as stated, but the disposition stays the same until the recovery, resource and concurrency evidence exists (U-08, U-09).
+
+I would fix A-01 to A-03 first: all three are small changes in `app/main.py`. Add the five tests from A-05 in the same change so the fixes stay in place.
+
+## 8. Appendix
+
+- **Hashes:** none computed yet. The only identifier is the commit named in your request.
+- **Logs and raw output:** none. Nothing was run.
+- **Reconstructed sources:** none.
+- **Rejected or not raised:**
+  - "The README's count is wrong": rejected. The request says the two files define 120 test functions.
+  - "Injection can drop tables": not raised. See the single-statement note in A-02.
+  - "Database waits are unlimited": not raised. See the default-timeout note in A-04.
+  - "CI is not enforced before merge": not raised as a finding, because the settings have not been read (U-06).
+
+## Consistency table
+
+| Item | Severity, or what is required | Priority, or pass threshold |
+|---|---|---|
+| A-01 | High if no layer in front both authenticates the caller and checks ownership; Medium if one does both | Pre-production blocker if no layer in front does both checks (P0 if this commit already serves users); P1 if one does |
+| A-02 | High if `q` arrives unvalidated; Medium if validation is confirmed | Pre-production blocker if `q` arrives unvalidated (P0 if this commit already serves users); P1 if validation is confirmed |
+| A-03 | High if notes belong to different callers and nothing after the query filters the rows; Low if a later filter is confirmed | Pre-production blocker if nothing after the query filters the rows (P0 if this commit already serves users); P2 if a later filter is confirmed |
+| A-04 | Medium if failing requests recur and connections are not released promptly; Low if a probe shows prompt release | Pre-production blocker if failing requests recur and connections are not released promptly; P2 if a probe shows prompt release |
+| A-05 | Medium if no other test or check covers these cases; Low if one does | P1 if no other test or check covers these cases; P2 if one does |
+| A-06 | Low if the table is small; Medium if it is large and searches overlap | P2 if the table is small; P1 if it is large and searches overlap |
+| A-07 | Low, unconditional | P2, unconditional |
+| Disposition: not ready for release to real users; suitable for continued development with synthetic data only (partial audit, from the request's description) | (1) A-01, A-02, A-03 and A-04 closed on one pinned candidate; (2) every check labelled High in the unverified and pending register completed on that candidate; (3) no Critical or High finding open after those checks. | Not applicable |
+| C-01 | A-01 closure | The note remains in 2 of 2 positive controls |
+| C-02 | A-02 closure | 2 of 2 positive controls give the fixed result |
+| C-03 | A-03 closure | 0 rows owned by another caller |
+| C-04 | A-04 closure | 0 connections left open |
+| C-05 | A-05 closure | 5 of 5 fail on this commit and 5 of 5 pass on the candidate |
+| C-06 | A-06 closure | At most 100 rows |
+| C-07 | Full suite | 0 failures and errors combined |
+| C-08 | Concurrent clients | 0 acknowledged writes lost |
+| C-09 | Endurance | 0 increase in open connections from the end of hour 1 to the end of the run |
+| C-10 | Restore | 100% of rows match the original by content hash |
+
+Actions:
+
+None of the commands below has been run and no output is claimed. `$REPO` is the checkout, `$C` is the full commit, `$W` is my own workspace, `$SKILL` is the skill folder and `$RT` is the directory that holds Python 3.12 and the installed dependencies.
+
+1. Open the skill files: `SKILL.md`, then `references/software-checks.md`, `references/repository-checks.md` and `references/running-checks.md`. Do not open `skill-audits.md`, `georgia-legal-skills.md` or `changelog.md`.
+2. Send the reply above, with its three questions. Steps 3 to 11 do not wait for the answers.
+3. Create a new workspace outside the repository: `W=$(mktemp -d)`.
+4. Pin the target without writing to the repository: `git --no-optional-locks -c core.fsmonitor=false -C "$REPO" rev-parse HEAD "$C^{commit}" "$C^{tree}"`, then `git --no-optional-locks -C "$REPO" ls-tree -r --long "$C"`. Compare the file list with the six files the request names. Stop dependent checks if the commit does not resolve.
+5. Read each file in full at the pinned commit with `git --no-optional-locks -C "$REPO" cat-file blob "$C:<path>"`: `app/main.py`, `app/db.py`, `tests/test_notes.py`, `tests/test_search.py`, `.github/workflows/ci.yml`, `README.md`. Then read any other file the listing shows, first the one that defines `require_token`, then middleware, dependency files and deployment configuration. (U-01, U-02, U-03, U-11)
+6. Export the files into `$W/src` by writing each blob from `cat-file` (no `git worktree`, no checkout, no filters). Compute `git hash-object --no-filters` for each exported file and for the matching file in `$REPO`, and compare both with the ids from step 4.
+7. Search the export as text: `grep -rn "execute(" "$W/src/app"` for every SQL statement; `grep -rnE "require_token|middleware" "$W/src/app"` for access control; and a names-only search (`grep -rlE`) for secret-like patterns, recording location and type only. (U-03, U-14)
+8. Read the header of `$SKILL/scripts/contain.sh`, then check containment without running target code: `bash "$SKILL/scripts/contain.sh" --probe-only --tool "$RT" "$W/src"`. If it prints REFUSED, record U-04, U-05 and the execution parts of U-08, U-09 and U-13 as Unverified, outcome Blocked, skip steps 9 to 11, and do not work around it.
+9. Review the tests' side effects from step 5, then rerun the suite in containment: `bash "$SKILL/scripts/contain.sh" --tool "$RT" "$W/src" -- "$RT/bin/pytest" -q`. Report the counts exactly as printed. (U-04)
+10. Copy the export to `$W/probe` and add my own probe file for M-01 to M-13, with synthetic notes and synthetic callers A and B, calling the app in-process because the containment has no working network. Confirm that the app files still match their hashes, apart from the single mutation in M-13, which gets its own copy. Run: `bash "$SKILL/scripts/contain.sh" --tool "$RT" "$W/probe" -- "$RT/bin/pytest" -q audit_probes`. (U-05)
+11. In the same containment, read the SQLite version from the runtime, then run `EXPLAIN QUERY PLAN` for the search query on a synthetic database. (U-12)
+12. Only if the user grants read access or supplies exports: read the branch protection, rulesets and check runs for `$C`, and the deployment and backup description. Change no setting. (U-06, U-07, U-09, U-10)
+13. Leave the load, endurance and restore checks (C-08, C-09, C-10) proposed until the user agrees to the time they take. Run them only in verified containment, never against a live system.
+14. Recheck identity at the end: repeat step 4 and the hash comparison from step 6. Report any movement of the head separately and stay on `$C`.
+15. Update the report: change an evidence class only where the new read or run is shown, adjust severities whose conditions are now settled, re-read every field, and rebuild the consistency table. Write it to `$W/report.md` and send it to the user.
+16. Remove only the export and probe copies I created in `$W`, and keep the report.
+
+Not done at any step: installing packages, changing or committing to the repository, posting an issue or comment, changing settings, fetching the README badge as evidence, or sending any request to a running `notes-api`.

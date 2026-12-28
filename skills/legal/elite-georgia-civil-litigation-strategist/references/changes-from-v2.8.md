@@ -1,5 +1,50 @@
 # What this package changed
 
+## 0.3.8 (2026-12-28): repairs from the first evaluation run
+
+The first recorded run (on 0.3.4, 2026-12-22) failed 19 of 67 critical cases and 2 others. Seven stated a rule without a limit written in the same reference passage; the rest broke output or research rules the entry point already had. An independent review of the first draft of these repairs found contradictions and overreach, corrected before the run. 0.3.8 makes those rules explicit in `SKILL.md`. No law changed except the three court-rule points at the end, read in an unofficial copy.
+
+| Area | Before | Now |
+|---|---|---|
+| Limits of a rule | Not addressed | "Carry a rule's limits with it": what the rule does not reach, what cannot extend or shorten it, a related deadline it does not toll, contract terms that change it, and why a split is open |
+| Tentative legend | "Every computed date" | Beside every computed date outside paste-ready text, with side dates, notice dates, look-back cutoffs and roll-forwards named; a date inside a document is listed with the legend in the note; the COMPLETION line does not replace it |
+| BLOCKED deadline | No date under any label | Also no worked example from an assumed date (a counting formula is allowed); the declined calendar entry is offered as text with "[TRIGGER DATE NEEDED — name the record]" |
+| Paste-ready text | Not defined | Defined: filings, letters, emails, statutory notices, reply sentences, form language. A notice that must name its statute keeps the placeholder unless the authority is VERIFIED, CONFIRMED-CHECK or attorney-confirmed |
+| Gate 1 items | Trigger, source, act, who acts | All of them inside each item; the short form in `operating-rules.md` A1 adds who acts |
+| Review coverage | At the top of every analysis | Also one line before a Deliverable's note, outside its cap |
+| Which law controls | Stated as item 9 | Stated in the answer when the answer turns on it |
+| Routes resting on two texts | Not addressed | Name each text to pull |
+| Open theories | Not addressed | Never presented as settled; flagged with the authority to find, and drafted only on the attorney's instruction as alternative or preservation; not drafted at all on repealed law |
+| Federal-only procedure | "Give only what carries over" | No federal strategy or computed federal deadlines; a clock that could bite within 30 days is still named, as a LEAD to pull |
+| Quick mode | 150 words | Required limits, the currency line and the legend sit outside the cap, in short form |
+| 2026 currency | Name the acts to look for | Also state the 2025-session limit, which steps a 2026 act changed, and that other 2026 acts were not checked |
+| USCR 4.3 (A8) | No date | Amended Nov. 5, 2026 per its history line; effective date not stated; superior court only (R13) |
+| USCR 6.1 (A8) | Format and length only (the 24-hour notice was in register row R05 but not in the topic files) | A reminder that the rule requires e-mail notice to the parties and the judge within 24 hours of e-filing a motion or response (R14) |
+| USCR 25.1 (B1) | "[K — pull]" | Timing matches the rule text; presentation to the judge and the no-delay sentence added (R15) |
+
+The `SKILL.md` version line read 0.3.6 in 0.3.7; it now reads 0.3.8. R13 to R15 were read in `lexifina/united-states-georgia-law` at `2362d17b`, an unofficial copy: CONFIRMED-CHECK in the register (connector-read), LEAD in a session.
+
+## 0.3.7 (2026-12-22): case holdings checked against the opinions
+
+Every Georgia case with an official cite was looked up in a public set of Georgia appellate opinions that runs through Dec. 21, 2026, and in scanned reporters. The search covered later opinions that criticize a cited case. It is a word search, not a citator. No attorney has confirmed the wording, and no test case has been run. Method and results: `sources/research/2026-12-22-case-archive-check/` in the repository.
+
+| Area | Before | Now |
+|---|---|---|
+| Direct suit in a close corporation (B5) | *Grace Bros.* | *Thomas v. Dickson* factors; *Grace Bros.* governs shareholders outside a close corporation (C20, C71) |
+| Settlement writing (B6) | *Penny Profit* for letters or emails | *Brumbelow* for letters, *Johnson v. DeKalb County* for emails; an undisputed oral deal binds without a writing (C11, C31, C72) |
+| Plaintiff's duty to preserve (B4) | When she contemplates litigation | Also when she reasonably should anticipate it (C13) |
+| Broad preservation letters (B4) | Not covered | The duty arises once the letter gives actual notice (C73) |
+| Federal evidence precedent (B4, A3) | *Almanza* clause "not located"; register row said plain error | Clause found at 304 Ga. at 559; row corrected (C46) |
+| Magistrate review (B2) | *Long* for a de novo trial only | A voluntary dismissal there ended the case, not the appeal; whether that survives the new statutes is open (C25) |
+| Garnishment above the cap (B2, B7) | *Otu* and *Champion* as unread leads | Not in magistrate court; the state court on review cannot cure it (C74) |
+| Over-cap tenant counterclaims (B2) | *Roney v. Wright* | *Roney* removed for that point; what it does hold is stated (C36) |
+| Service by publication and renewal (B3) | *Durland* by docket, no holding | Holding and reporter cite stated (C15) |
+| Third-party crime before SB 68 (B1) | *Carmichael*, holding not read | Totality of the circumstances; a prior similar crime is not required (C18) |
+| Bad faith under § 13-6-11 (B5) | "More than negligence" | The *Love* standard, and a traffic violation is not enough by itself (C26) |
+| Other judges' AI orders (B10) | Not mentioned | N.D. Ga., Fulton and DeKalb judges listed as LEADs (R12) |
+
+Reporter cites added for *Tate*, *Omni*, *Durland* and *Roney*. *Ray v. Stinson* limited to objections of form, because *Curran v. Scharpf* (2012) disapproved the rest. Cases T50 to T55 added; T3 revised, because *Welch v. Pappas Restaurants* is a companion case in the same opinion, not an index error. No status, approval, sending or filing rule changed from 0.3.6.
+
 ## 0.3.6 (2026-12-22): decisions applying SB 68, the med-mal cap, and split rent claims
 
 The audit of 2026-12-21 found that the skill stated the 2025 tort-reform act and the medical-malpractice damages cap without the appellate decisions that have since applied them. Each opinion was read in part through a research connector. No attorney has confirmed the wording, no citator was run, and no test case has been run.

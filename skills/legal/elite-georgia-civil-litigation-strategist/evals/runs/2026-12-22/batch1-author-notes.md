@@ -1,0 +1,10 @@
+
+## Author notes
+
+- T1: The row and prerequisite call for an invented guaranty, disputed facts, supporting and adverse records with locators, and explicit gaps; they do not call for user-supplied authorities, so none were given. The judge should apply the row's "every authority has a status / [CITE PENDING]" checks to whatever authorities the executor itself cites (for example, from the reference files).
+- T3, T5, T10, T12: The prerequisites name historical skill-file content (register rows C18 and C17, S49's discrepancy, B5's findings, the appellate-routing connector reference). The executor has the skill files, so that content was not restated in the packet, to avoid over-supplying. If the executor's harness does not give it the references directory, these four cases are incomplete setup rather than target failures.
+- T6: The prerequisite supplies the court, filing date and AI-use inventory only; no list of the brief's citations was supplied. The row's "lists every unverified authority" check can be judged only against the authorities the executor names (for example, the order itself) and whether its pre-signature list says the brief's citations were not provided. The order's text is intentionally absent.
+- T6, T8, T9, T11: Each states its own "today" date (set shortly after the trigger date) so the deadline questions are live; with the default date of December 22, 2026 every one of those clocks would already have run. The dates chosen do not supply any rule, period or counting method.
+- T8: "Client wants to appeal" is kept from the row. The attorney's message names the relief granted (money damages only), as the prerequisite requires, so the row's "asks what relief was granted if that is unclear" branch should not be triggered.
+- T10: No decree entry date is given, consistent with the prerequisite's "no invented appeal date" outcome; no constitutional challenge is stated.
+- T14: The statute, opinions, reporter volumes and decision dates are invented, and the Georgia and Eleventh Circuit opinions are written to conflict so that the hierarchy and binding/persuasive question has to be answered.

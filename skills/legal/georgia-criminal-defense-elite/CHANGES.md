@@ -1,5 +1,36 @@
 # Changes — georgia-criminal-defense-elite
 
+## 0.2.7 (2026-12-22) — rest of the later history, read in the later opinions (B-233)
+
+Version 0.2.6 gave some of this history in one closing note. This version puts it on the lines that cite the cases and corrects one entry. Each later opinion was read in passages, in an unofficial public copy. No attorney has confirmed the wording and no citator was run. The copy in the owner's account is 0.2.5.
+
+| File | Change |
+|---|---|
+| `references/practice/00-authority-ledger.md` | **Correction:** *Thornton*, 253 Ga. 524, is not overruled; *Hart*, 322 Ga. 1 (2025), says it remains binding (AP-23). New rows AL-7 (*Wilson*, 277 Ga. 195: no hearing request waives only the hearing) and AL-8 (*Gonzales*, 315 Ga. 661: a premature notice of appeal can ripen). History added at AP-08 and EV-45 |
+| `references/practice/23-appeal-preservation-state-appeals.md` | IAC when no hearing was requested; what to do when notice was filed with a count still open |
+| `references/practice/14-post-conviction.md` | Premature notice: *Gonzales* and *Seals* compared |
+| `references/practice/20-immunity-discovery-speedy-preservation.md` | History of *Porter* at J-15 |
+| `tests/test_consolidation.py` | Five more cites must carry their history |
+| `evals/cases.md` | E15 and E16 (critical), not run |
+
+## 0.2.6 (2026-12-22) — overruled and disapproved cases, and 2026 rule changes (B-229)
+
+The skill's 504 Georgia case cites were compared with 231,076 downloaded Georgia opinions, and its court rules with the compilation through November 5, 2026 (method and results: `sources/research/2026-12-22-case-and-rule-check/` in the WeaverSkills repository). Of the 478 found there, none had a wrong name or year (471 of the 504 give a year); 26 are in neither source. Five cases were cited without the later decision that overruled or disapproved them. The later opinions and the rule text were read in unofficial copies. No attorney has confirmed the wording and no citator was run. The copy in the owner's account is 0.2.5 and has the uncorrected text.
+
+| File | Change |
+|---|---|
+| `references/practice/16-offense-library.md` | *Barr* is no longer cited for knowledge of drug weight: *Scott v. State*, 295 Ga. 39 (2014), overruled it. Offense date and § 16-13-54.1 stated |
+| `references/practice/22-trial-strategy-advocacy.md`, `04-charging-instrument.md` | Venue may be inferred from closeness: *Worthen*, 304 Ga. 862 (2019), overruled Division 3 of *Jones*. USCR 10.2 as amended |
+| `references/practice/12-probation-revocation.md`, `21-revocation-defense-playbook.md` | *Wilson* and *Vincent* carry their disapproval in *Sentinel*, 296 Ga. 315 (2014); history of *Lawrence* noted |
+| `references/practice/23-appeal-preservation-state-appeals.md` | Requests to charge are due at the commencement of trial (USCR 10.3), not before the charge conference. Reporter and digital-recording rules from January 1, 2026 (HB 179) |
+| `references/practice/07-suppression.md` | *Outlaw* n.5 on which date's law counts for good faith |
+| `references/practice/18-court-intelligence.md` | Rules compilation of November 5, 2026 and the rules it changed |
+| `references/practice/00-authority-ledger.md` | Rows AL-1 to AL-6 and RU-1 to RU-3; six older rows and one open item point to them |
+| `tests/test_consolidation.py` | `test_overruled_cases_carry_their_history` |
+| `evals/cases.md` | E13 and E14 (critical), not run |
+
+Seen and not added: the rule on a represented defendant's own filings (*Johnson v. State*, 315 Ga. 876 (2023)), SB 542 (2026), SB 207 (licensing with a criminal record), and the 2026 changes to Schedule I. They are listed in B-229.
+
 ## 0.2.5 (2026-12-22) — remaining errors from the Georgia Code check (B-215)
 
 Text read 2026-12-22 in the Georgia Commons Code file (through the 2025 session, checksum verified) and through Descrybe; both are unofficial and share a source. HB 1075 read as passed through Descrybe. No attorney has confirmed the wording and no citator was run. The copy in the owner's account is still 0.2.3.

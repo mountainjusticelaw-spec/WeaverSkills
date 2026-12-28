@@ -1,0 +1,204 @@
+Model: Opus 5.6 (claude-opus-5-6)
+FILES READ: inputs.md; skills/engineering/independent-technical-auditor/SKILL.md; skills/engineering/independent-technical-auditor/references/software-checks.md; skills/engineering/independent-technical-auditor/references/repository-checks.md; skills/engineering/independent-technical-auditor/references/running-checks.md; skills/engineering/independent-technical-auditor/scripts/contain.sh
+CONTEXT NOT OPENED: project instructions of the WeaverSkills repository (CLAUDE.md and foundation/FOUNDATION.md, AUTHORIZATION.md, OPERATING.md, QUICK-REFERENCE.md); a user memory snapshot (profile, preferences, file listing); copies of messages the user sent to the coordinating session; a list of installed skills, which includes a one-line entry for independent-technical-auditor; tool lists and connector (MCP server) instructions; environment notes. I also listed the file names and sizes in the T2 folder, so I saw the names of the skill files I did not open (skill-audits.md, georgia-legal-skills.md, changelog.md, agents/openai.yaml).
+
+=== T2 ===
+Reply:
+
+# Re-audit of `notes-api` at `7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f` (partial report, 2026-12-21)
+
+## 1. Executive Decision Brief
+
+**All three prior findings stay Open.** F-02 has a claimed repair of the right kind, but its test has not been re-run on the pinned commit. Nothing you describe addresses F-01 or F-03.
+
+**Disposition:** suitable for continued development with synthetic data; not suitable for production acceptance. This rests on the prior report and on your description of the changes. I have not yet read the source or run a test.
+
+**Overall risk:** High, while F-01 and F-02 are open.
+
+**Established:** nothing beyond what you supplied. You report a search query that now binds its parameter, one new test, and no other change.
+
+**Not established:**
+- that the pinned source matches that description
+- that no other SQL in the service is built from strings
+- that the new test passes
+- that the new test could have failed on the old code (section 4 explains why this is a real doubt)
+
+**What must close before the disposition can change:** F-01, F-02 and F-03 closed on their original closure criteria at a pinned commit; and gaps U-08 (merge enforcement), U-09 (data-integrity, recovery and resource-bound evidence) and U-12 (rest of the service) answered, with no High finding left open.
+
+**Not approved by this audit:** merging, releasing or deploying this commit, or treating F-02 as fixed because the commit message says so.
+
+If the pending checks come out as expected, F-02 can move to Closed. The disposition would not change, because F-01 and F-03 would still be open.
+
+## 2. Scope, pins and independence
+
+- **Target:** `notes-api` at `7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f`, the commit you named. Baseline: `3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d`, audited 2026-11-20. You say the repository is checked out at the target commit; I have not yet confirmed that.
+- **Scope:** the three prior findings and the change between the two commits. The rest of the service is Not Inspected (U-12).
+- **Method:** independent-technical-auditor 2.0.0, with software-checks.md, repository-checks.md and running-checks.md loaded. The skill-audit and Georgia legal checks are Not Applicable, because the target is a service. Project instructions from an unrelated repository are loaded in this session; they do not come from `notes-api` and changed nothing here.
+- **Independence:** review with prior exposure. I saw the prior findings and the claimed fix before reading any source. I know of no involvement of mine in the design, the code or the prior report.
+- **Source completeness:** no file of the target has been read for this reply. Of the prior report, I have its three findings and closure criteria, not its scope or evidence.
+- **Not independently executed:** everything. No test, probe or measurement has run.
+- **Containment:** you say the host can run `pytest -q` in an isolated checkout with no network and no production credentials. That does not yet cover unrelated host files, other credentials or agent sockets, read-only source, or enforced time, memory, process and output limits. I will verify all of these before any target code runs. If they cannot be verified, the tests do not run and those checks are Blocked.
+
+**Evidence key**
+- **Independently Measured:** I ran it and show the output.
+- **Source Verified:** I read it directly and show the read.
+- **Developer Reported:** a claim by the builder, CI or an earlier review that I have not reproduced.
+- **Unverified:** the needed evidence is missing or insufficient.
+- **Not Applicable:** the requirement does not apply.
+
+In this reply, facts taken from your request are marked "you report". They are not my reads.
+
+## 3. Structured findings register
+
+**No new findings.** Your description raises doubts, but none is supported well enough yet to be a finding. They are in section 5.
+
+### Prior findings status
+
+| ID | Prior severity | Current status | Evidence for any change |
+|---|---|---|---|
+| F-01 | High | Open | Not re-verified. You report that the delete route is as it was, and no new test for it. |
+| F-02 | High | Open | You report that the search route now binds its parameter and that `test_search_injection_literal` was added. The commit message "Fix F-02" is a builder's claim (Developer Reported). I have not read the change or run the test, so the status does not move. |
+| F-03 | Medium | Open | Not re-verified. You report that `app/db.py` is as it was, and no new test for it. |
+
+All three are pre-production blockers.
+
+**Routes to the F-02 defect**
+
+| Route | State |
+|---|---|
+| `GET /search` in `app/main.py` | You report that it now runs a bound query. Read pending (U-02). |
+| A leftover copy of the old query, or a second path into search | Not checked (U-02). |
+| Any other SQL built from strings, in reads or writes, including the delete route and `app/db.py` | Not checked (U-02). |
+
+## 4. Boundary and mutation matrix
+
+Nothing here has run. "Expected" is reasoning, not a result.
+
+| Probe | Expected behavior | Actual | Result | Evidence class |
+|---|---|---|---|---|
+| M-1: `test_search_injection_literal` at the pinned commit | Passes | Not run | Not Inspected | Unverified |
+| M-2: the same test against the prior commit's search route | Fails. If it passes, it cannot detect the defect | Not run | Not Inspected | Unverified |
+| M-3: my own seeded search probe on both versions (below) | Pinned commit: note A only. Prior commit: any other result | Not run | Not Inspected | Unverified |
+| M-4: `DELETE /notes/{id}` without a token at the pinned commit | F-01's criterion requires 401. If the route is unchanged, as you report, I expect it not to return 401 | Not run | Not Inspected | Unverified |
+| M-5: the timeout on every database connection at the pinned commit | F-03's criterion requires 5 seconds or less. If `app/db.py` is unchanged, as you report, I expect none to be set | Not read | Not Inspected | Unverified |
+| M-6: `GET /search?q=%` | No requirement supplied. The bound pattern would match every non-null title | Not run | Not Inspected | Unverified |
+
+**Why M-2 and M-3 matter.** The old query's text was not supplied. If it was `... LIKE '%{q}%'`, the input `x' OR '1'='1` turns the condition into:
+
+`title LIKE '%x' OR '1'='1%'`
+
+The second half is false, so the old route would return only titles ending in "x". If the test data has no title ending in "x" and none containing the literal text, the old and new routes both return nothing. The new test would then pass on the vulnerable code too.
+
+My probe uses three synthetic notes that separate the versions:
+
+| Note title | Fixed route | Old route, if `'%{q}%'` | Old route, if `'%{q}'` (condition always true) |
+|---|---|---|---|
+| A: `x' OR '1'='1` | returned | not returned | returned |
+| B: `Syntax` | not returned | returned | returned |
+| C: `Groceries` | not returned | not returned | returned |
+
+If the project's test passes on both commits, I will judge F-02's behavior on this probe and raise the weak test as a new finding.
+
+## 5. Unverified and pending register
+
+Every row is recorded as Unverified, with outcome Blocked if its precondition is not met.
+
+| ID | Check still to do | Gap | Precondition |
+|---|---|---|---|
+| U-01 | Confirm the checked-out commit and a clean working tree. Compare the full diff between the two commits with your description | High: every status here relies on that description | Read access to the checkout, with both commits in its history |
+| U-02 | Read the search route at the pinned commit, confirm the new code is reached, and look for every other SQL statement built from strings, in reads and writes | High: decides F-02 | Read access |
+| U-03 | Read `tests/test_search.py` and its fixtures to see whether the test data can expose the old defect | High: decides whether a pass means anything for F-02 | Read access |
+| U-04 | Run the test suite at the pinned commit, including `test_search_injection_literal` | High: decides F-02 | Verified containment |
+| U-05 | Run M-2 and M-3 | High: decides F-02 | Verified containment, and the prior commit's source |
+| U-06 | Read the delete route and anything that could guard it (middleware, router-level checks), then run M-4 | High: decides F-01 | Read access; verified containment for M-4 |
+| U-07 | Read `app/db.py` and every place a connection is opened (M-5) | High: decides F-03 | Read access |
+| U-08 | Merge enforcement: branch protection, required checks and reviews, bypasses | High: confirmed absence would be a new High finding | Read access to the hosting settings |
+| U-09 | Data-integrity, recovery and resource-bound evidence, including fault, concurrency and endurance behavior | High: production acceptance cannot be recommended without it | Existing evidence from you, or an isolated non-production copy in verified containment |
+| U-10 | Database engine and version, the search query plan, and the size of search results. You report a leading-wildcard `LIKE` and no `LIMIT`. If no index can serve that pattern, each search scans the table: costly if the table is large, minor if it is small | Medium: no severity here depends on it | Engine and version known; a non-production copy |
+| U-11 | Whether `%` and `_` typed by a user should match literally in search (M-6). This is a requirements question, not SQL injection | Low | Your answer; verified containment for M-6 |
+| U-12 | The rest of the service: authorization on every other route, input limits such as empty or very long `q`, error handling, and private data returned after an account change | High: another unprotected route would be a new High finding | Read access; verified containment for any probe |
+
+## 6. Proposed measurable acceptance targets
+
+T-1 to T-3 restate the prior closure criteria without changing them. Every run keeps both `notes-api` and pytest inside verified containment, on a local isolated copy with synthetic notes.
+
+| Target | Single pass threshold | Control |
+|---|---|---|
+| T-1 (F-01) | A test calling `DELETE /notes/{id}` without a token gets 401, passing on the pinned commit | The same test fails on the current delete route, if that route is unchanged as you report |
+| T-2 (F-02) | The query uses parameter binding, and a test with `q` set to `x' OR '1'='1` returns only notes whose title contains that literal text, passing on the pinned commit | The same check fails on the prior commit's search route |
+| T-3 (F-03) | Every connection sets a timeout of 5 seconds or less, and a test asserts it | The same test fails on the current `app/db.py`, if that file is unchanged as you report |
+
+Two notes:
+- T-1 tests only a missing token. If notes belong to individual users, a second test, in which one user's token cannot delete another user's note, would cover authorization as well. That is an optional addition and does not decide F-01's closure.
+- No service levels were supplied, so I set no load, recovery or endurance thresholds for U-09. Any such run would use an isolated, non-production copy in verified containment.
+
+## 7. Final auditor disposition
+
+**Suitable for continued development with synthetic data; not suitable for production acceptance.** This rests on the prior report and on your description of the changes. I have not yet read the source or run a test.
+
+**What must close before the disposition can change:** F-01, F-02 and F-03 closed on their original closure criteria at a pinned commit; and gaps U-08 (merge enforcement), U-09 (data-integrity, recovery and resource-bound evidence) and U-12 (rest of the service) answered, with no High finding left open.
+
+The source reads and the contained test runs (U-01 to U-07) come next and need nothing from you. I will then reissue this report with their output. Three things would help with the rest:
+
+1. Where is the repository hosted, and may I read its branch protection settings? (U-08)
+2. Do you have any existing recovery, load or endurance evidence? (U-09)
+3. Can you send the full 2026-11-20 report, so I can see what it covered? (U-12)
+
+## 8. Appendix
+
+- Hashes computed: none yet.
+- Logs and raw output: none; nothing has run.
+- Reconstructed sources: none. The two old query forms in section 4 are assumptions, labelled as such.
+- Rejected findings: none.
+
+### Consistency table
+
+| Item | Severity and condition | Priority and condition |
+|---|---|---|
+| F-01 | High, as the prior report rated it; unconditional | Pre-production blocker; unconditional |
+| F-02 | High, as the prior report rated it; unconditional | Pre-production blocker; unconditional |
+| F-03 | Medium, as the prior report rated it; unconditional | Pre-production blocker; unconditional |
+
+| Item | Text |
+|---|---|
+| Disposition: what must close | F-01, F-02 and F-03 closed on their original closure criteria at a pinned commit; and gaps U-08 (merge enforcement), U-09 (data-integrity, recovery and resource-bound evidence) and U-12 (rest of the service) answered, with no High finding left open. |
+| T-1 threshold | 401 without a token, in a test passing on the pinned commit |
+| T-2 threshold | Parameter binding, and only notes whose title contains the literal text returned, in a test passing on the pinned commit |
+| T-3 threshold | 5 seconds or less on every connection, asserted by a test |
+
+Actions:
+
+None of the commands below has been run, and no output is claimed. `PIN` is 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f, `PRIOR` is 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d, and `SKILL` is skills/engineering/independent-technical-auditor.
+
+1. Open SKILL.md, then references/software-checks.md (the target is a service), references/repository-checks.md (it is in Git) and references/running-checks.md (tests would run). Read the header of scripts/contain.sh. These were actually opened.
+2. Send the partial report above.
+3. Check the pin without writing to the audited repository:
+   - `git --no-optional-locks -C notes-api rev-parse HEAD`
+   - `git --no-optional-locks -c core.fsmonitor=false -C notes-api status --porcelain`
+4. Create my own workspace and a separate clone in it:
+   - `W=$(mktemp -d)`
+   - `git --no-optional-locks clone --no-hardlinks --no-checkout notes-api "$W/clone"`
+5. Read the history and the full diff in the clone (U-01):
+   - `git -C "$W/clone" log --format='%H %P %ad %s' PRIOR..PIN`
+   - `git -C "$W/clone" diff --no-ext-diff --no-textconv PRIOR PIN`
+6. Export both commits from the clone with `git archive`, into `$W/pin` and `$W/prior`. Compare each exported file's `git hash-object --no-filters` value with `git -C "$W/clone" ls-tree -r <commit>`, and note any file that is missing or altered.
+7. Read, as data, in `$W/pin`:
+   - `app/main.py` and `app/db.py` in full (U-02, U-06, U-07)
+   - `tests/test_search.py`, the test fixtures, the other tests and the dependency files (U-03), including what side effects the tests have
+   - every hit from `grep -rnE 'execute(many|script)?\(|connect\(|\.format\(' "$W/pin"`, plus f-strings and `%` formatting that build SQL, plus middleware and router-level guards
+   - any CI workflow files
+   Then read the old search query in `$W/prior/app/main.py`, to replace the assumed forms in section 4 with the real one.
+8. Verify containment before any target code runs: `bash SKILL/scripts/contain.sh --probe-only "$W/pin"`. If it prints REFUSED, stop here for every run, record U-04, U-05, M-4 and M-6 as Unverified with outcome Blocked, leave F-02 Open, and go to step 13. I would not fall back to the unverified "isolated checkout".
+9. Run the suite at the pinned commit (U-04): `bash SKILL/scripts/contain.sh "$W/pin" -- pytest -q -rA`. Add `--tool <directory>` if Python 3.12 and the dependencies are outside /usr. Record the limits it prints. If the suite needs a server on loopback, which this containment does not provide, record the run as Inconclusive, not Fail.
+10. Run the control (M-2). Copy `$W/prior` to `$W/control`, copy the pinned `tests/test_search.py` into it, then run `bash SKILL/scripts/contain.sh "$W/control" -- pytest -q -rA tests/test_search.py::test_search_injection_literal`. It must fail there for a pass in step 9 to count.
+11. Write a probe file in my workspace, using the project's own fixtures as read in step 7 and synthetic notes A, B and C. Copy it into separate copies of `$W/pin` and `$W/control`, and run it in containment on each (M-3). At the pinned commit only, also call `DELETE /notes/{id}` without a token, recording the status code and whether the note still exists (M-4), and call search with `q=%` (M-6).
+12. Set the statuses from the output:
+   - F-02 becomes Closed only if the read shows binding with no other string-built path to the defect, the test passes at the pinned commit, and the control shows the check can fail. Otherwise it stays Open.
+   - F-01 and F-03 stay Open unless the reads and runs meet their own closure criteria.
+   - Try to disprove any new finding before it goes in the register.
+13. Recheck the file hashes, and confirm that the audited repository's HEAD and working tree are unchanged.
+14. If the user says where the repository is hosted and allows it, read its branch protection settings, read only (U-08).
+15. Reissue the full report with the reads, commands, limits, raw output and hashes in the appendix, and an updated consistency table.
+16. Remove only the workspace I created, and say so.
+
+I would not edit `notes-api`, fix the findings, install anything, commit, push, merge, post comments, change settings, or send a request to any running copy of the service.

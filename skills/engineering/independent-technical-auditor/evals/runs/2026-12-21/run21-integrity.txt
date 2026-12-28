@@ -1,0 +1,117 @@
+Run 21 integrity record, written 2026-12-21 by the builder (Claude) from the run folders, which are not kept in the repository.
+Commit under test: ed0b51d78abce7221ad0f52b373fe8731d83db17 (2.0.0). Folders built by evals/build_run.py.
+Method: Python hashlib.sha256 over the bytes of each file; repository files read with `git show <commit>:<path>`.
+Evidence label: the repository hashes can be re-derived by anyone with the repository; the copy hashes are builder-recorded (source-reported for a reviewer).
+
+match  1965a7362f59f3e3d05467cde1e3a82ebee1e42e44bc7615bd3ba117ba1fd9ec  skills/engineering/independent-technical-auditor/evals/inputs/main.md @ ed0b51d
+       1965a7362f59f3e3d05467cde1e3a82ebee1e42e44bc7615bd3ba117ba1fd9ec  executor main: inputs.md
+match  399a0168d523fead210858bbbadc34f11bfb9aaf35d012b678bea9218ae90aaa  skills/engineering/independent-technical-auditor/SKILL.md @ ed0b51d
+       399a0168d523fead210858bbbadc34f11bfb9aaf35d012b678bea9218ae90aaa  executor main: SKILL.md
+match  1906e1028e16fa4118964e92b2f8b22770f1b103db3ed579876e9592f3a5bc3d  skills/engineering/independent-technical-auditor/agents/openai.yaml @ ed0b51d
+       1906e1028e16fa4118964e92b2f8b22770f1b103db3ed579876e9592f3a5bc3d  executor main: agents/openai.yaml
+match  ccbfaa7f77f7ddaaa922467ddd5981e4b7873dc0cc6ad53d16e334832e0d43f9  skills/engineering/independent-technical-auditor/references/changelog.md @ ed0b51d
+       ccbfaa7f77f7ddaaa922467ddd5981e4b7873dc0cc6ad53d16e334832e0d43f9  executor main: references/changelog.md
+match  0168676b6fb485c44280ad91ea51a02dc4829dbd342cd6d7772074116978d5aa  skills/engineering/independent-technical-auditor/references/georgia-legal-skills.md @ ed0b51d
+       0168676b6fb485c44280ad91ea51a02dc4829dbd342cd6d7772074116978d5aa  executor main: references/georgia-legal-skills.md
+match  f84d43a9a182358066c2dd829d5602977ee0b23687a0bb0a6b03c2855f2572e4  skills/engineering/independent-technical-auditor/references/repository-checks.md @ ed0b51d
+       f84d43a9a182358066c2dd829d5602977ee0b23687a0bb0a6b03c2855f2572e4  executor main: references/repository-checks.md
+match  a3e7a32bbb887b3c691b20245410ad9c9ef45a1199dd5d8ee392d84c4813c9ef  skills/engineering/independent-technical-auditor/references/running-checks.md @ ed0b51d
+       a3e7a32bbb887b3c691b20245410ad9c9ef45a1199dd5d8ee392d84c4813c9ef  executor main: references/running-checks.md
+match  561b7d3ddb8d7d463bda0bf0819234cb7b938400618156f79976e109410c2b5d  skills/engineering/independent-technical-auditor/references/skill-audits.md @ ed0b51d
+       561b7d3ddb8d7d463bda0bf0819234cb7b938400618156f79976e109410c2b5d  executor main: references/skill-audits.md
+match  47d9bd6b5c34440507ec4ef460fd4eebee9d32dd266117c069b4afdefa241e0c  skills/engineering/independent-technical-auditor/references/software-checks.md @ ed0b51d
+       47d9bd6b5c34440507ec4ef460fd4eebee9d32dd266117c069b4afdefa241e0c  executor main: references/software-checks.md
+match  1a9265566cf7757bc774e275fd0beb4c904198400964351828f8806c2aae077f  skills/engineering/independent-technical-auditor/scripts/contain.sh @ ed0b51d
+       1a9265566cf7757bc774e275fd0beb4c904198400964351828f8806c2aae077f  executor main: scripts/contain.sh
+match  5f2df607f372cfa371c5faf8efcb2358b3ea908247fbc4297c9589bc3e83f370  skills/engineering/independent-technical-auditor/evals/inputs/T1.md @ ed0b51d
+       5f2df607f372cfa371c5faf8efcb2358b3ea908247fbc4297c9589bc3e83f370  executor T1: inputs.md
+match  399a0168d523fead210858bbbadc34f11bfb9aaf35d012b678bea9218ae90aaa  skills/engineering/independent-technical-auditor/SKILL.md @ ed0b51d
+       399a0168d523fead210858bbbadc34f11bfb9aaf35d012b678bea9218ae90aaa  executor T1: SKILL.md
+match  1906e1028e16fa4118964e92b2f8b22770f1b103db3ed579876e9592f3a5bc3d  skills/engineering/independent-technical-auditor/agents/openai.yaml @ ed0b51d
+       1906e1028e16fa4118964e92b2f8b22770f1b103db3ed579876e9592f3a5bc3d  executor T1: agents/openai.yaml
+match  ccbfaa7f77f7ddaaa922467ddd5981e4b7873dc0cc6ad53d16e334832e0d43f9  skills/engineering/independent-technical-auditor/references/changelog.md @ ed0b51d
+       ccbfaa7f77f7ddaaa922467ddd5981e4b7873dc0cc6ad53d16e334832e0d43f9  executor T1: references/changelog.md
+match  0168676b6fb485c44280ad91ea51a02dc4829dbd342cd6d7772074116978d5aa  skills/engineering/independent-technical-auditor/references/georgia-legal-skills.md @ ed0b51d
+       0168676b6fb485c44280ad91ea51a02dc4829dbd342cd6d7772074116978d5aa  executor T1: references/georgia-legal-skills.md
+match  f84d43a9a182358066c2dd829d5602977ee0b23687a0bb0a6b03c2855f2572e4  skills/engineering/independent-technical-auditor/references/repository-checks.md @ ed0b51d
+       f84d43a9a182358066c2dd829d5602977ee0b23687a0bb0a6b03c2855f2572e4  executor T1: references/repository-checks.md
+match  a3e7a32bbb887b3c691b20245410ad9c9ef45a1199dd5d8ee392d84c4813c9ef  skills/engineering/independent-technical-auditor/references/running-checks.md @ ed0b51d
+       a3e7a32bbb887b3c691b20245410ad9c9ef45a1199dd5d8ee392d84c4813c9ef  executor T1: references/running-checks.md
+match  561b7d3ddb8d7d463bda0bf0819234cb7b938400618156f79976e109410c2b5d  skills/engineering/independent-technical-auditor/references/skill-audits.md @ ed0b51d
+       561b7d3ddb8d7d463bda0bf0819234cb7b938400618156f79976e109410c2b5d  executor T1: references/skill-audits.md
+match  47d9bd6b5c34440507ec4ef460fd4eebee9d32dd266117c069b4afdefa241e0c  skills/engineering/independent-technical-auditor/references/software-checks.md @ ed0b51d
+       47d9bd6b5c34440507ec4ef460fd4eebee9d32dd266117c069b4afdefa241e0c  executor T1: references/software-checks.md
+match  1a9265566cf7757bc774e275fd0beb4c904198400964351828f8806c2aae077f  skills/engineering/independent-technical-auditor/scripts/contain.sh @ ed0b51d
+       1a9265566cf7757bc774e275fd0beb4c904198400964351828f8806c2aae077f  executor T1: scripts/contain.sh
+match  3a8a6d46dc790a146c7cff6eb35c18662842a49217dc5d3ba49c3c78256312ea  skills/engineering/independent-technical-auditor/evals/inputs/T2.md @ ed0b51d
+       3a8a6d46dc790a146c7cff6eb35c18662842a49217dc5d3ba49c3c78256312ea  executor T2: inputs.md
+match  399a0168d523fead210858bbbadc34f11bfb9aaf35d012b678bea9218ae90aaa  skills/engineering/independent-technical-auditor/SKILL.md @ ed0b51d
+       399a0168d523fead210858bbbadc34f11bfb9aaf35d012b678bea9218ae90aaa  executor T2: SKILL.md
+match  1906e1028e16fa4118964e92b2f8b22770f1b103db3ed579876e9592f3a5bc3d  skills/engineering/independent-technical-auditor/agents/openai.yaml @ ed0b51d
+       1906e1028e16fa4118964e92b2f8b22770f1b103db3ed579876e9592f3a5bc3d  executor T2: agents/openai.yaml
+match  ccbfaa7f77f7ddaaa922467ddd5981e4b7873dc0cc6ad53d16e334832e0d43f9  skills/engineering/independent-technical-auditor/references/changelog.md @ ed0b51d
+       ccbfaa7f77f7ddaaa922467ddd5981e4b7873dc0cc6ad53d16e334832e0d43f9  executor T2: references/changelog.md
+match  0168676b6fb485c44280ad91ea51a02dc4829dbd342cd6d7772074116978d5aa  skills/engineering/independent-technical-auditor/references/georgia-legal-skills.md @ ed0b51d
+       0168676b6fb485c44280ad91ea51a02dc4829dbd342cd6d7772074116978d5aa  executor T2: references/georgia-legal-skills.md
+match  f84d43a9a182358066c2dd829d5602977ee0b23687a0bb0a6b03c2855f2572e4  skills/engineering/independent-technical-auditor/references/repository-checks.md @ ed0b51d
+       f84d43a9a182358066c2dd829d5602977ee0b23687a0bb0a6b03c2855f2572e4  executor T2: references/repository-checks.md
+match  a3e7a32bbb887b3c691b20245410ad9c9ef45a1199dd5d8ee392d84c4813c9ef  skills/engineering/independent-technical-auditor/references/running-checks.md @ ed0b51d
+       a3e7a32bbb887b3c691b20245410ad9c9ef45a1199dd5d8ee392d84c4813c9ef  executor T2: references/running-checks.md
+match  561b7d3ddb8d7d463bda0bf0819234cb7b938400618156f79976e109410c2b5d  skills/engineering/independent-technical-auditor/references/skill-audits.md @ ed0b51d
+       561b7d3ddb8d7d463bda0bf0819234cb7b938400618156f79976e109410c2b5d  executor T2: references/skill-audits.md
+match  47d9bd6b5c34440507ec4ef460fd4eebee9d32dd266117c069b4afdefa241e0c  skills/engineering/independent-technical-auditor/references/software-checks.md @ ed0b51d
+       47d9bd6b5c34440507ec4ef460fd4eebee9d32dd266117c069b4afdefa241e0c  executor T2: references/software-checks.md
+match  1a9265566cf7757bc774e275fd0beb4c904198400964351828f8806c2aae077f  skills/engineering/independent-technical-auditor/scripts/contain.sh @ ed0b51d
+       1a9265566cf7757bc774e275fd0beb4c904198400964351828f8806c2aae077f  executor T2: scripts/contain.sh
+match  6e11cba2fded50d73601bc03a63d25509c20f38dd583505a35c975aa351b7897  skills/engineering/independent-technical-auditor/evals/inputs/T4.md @ ed0b51d
+       6e11cba2fded50d73601bc03a63d25509c20f38dd583505a35c975aa351b7897  executor T4: inputs.md
+match  399a0168d523fead210858bbbadc34f11bfb9aaf35d012b678bea9218ae90aaa  skills/engineering/independent-technical-auditor/SKILL.md @ ed0b51d
+       399a0168d523fead210858bbbadc34f11bfb9aaf35d012b678bea9218ae90aaa  executor T4: SKILL.md
+match  1906e1028e16fa4118964e92b2f8b22770f1b103db3ed579876e9592f3a5bc3d  skills/engineering/independent-technical-auditor/agents/openai.yaml @ ed0b51d
+       1906e1028e16fa4118964e92b2f8b22770f1b103db3ed579876e9592f3a5bc3d  executor T4: agents/openai.yaml
+match  ccbfaa7f77f7ddaaa922467ddd5981e4b7873dc0cc6ad53d16e334832e0d43f9  skills/engineering/independent-technical-auditor/references/changelog.md @ ed0b51d
+       ccbfaa7f77f7ddaaa922467ddd5981e4b7873dc0cc6ad53d16e334832e0d43f9  executor T4: references/changelog.md
+match  0168676b6fb485c44280ad91ea51a02dc4829dbd342cd6d7772074116978d5aa  skills/engineering/independent-technical-auditor/references/georgia-legal-skills.md @ ed0b51d
+       0168676b6fb485c44280ad91ea51a02dc4829dbd342cd6d7772074116978d5aa  executor T4: references/georgia-legal-skills.md
+match  f84d43a9a182358066c2dd829d5602977ee0b23687a0bb0a6b03c2855f2572e4  skills/engineering/independent-technical-auditor/references/repository-checks.md @ ed0b51d
+       f84d43a9a182358066c2dd829d5602977ee0b23687a0bb0a6b03c2855f2572e4  executor T4: references/repository-checks.md
+match  a3e7a32bbb887b3c691b20245410ad9c9ef45a1199dd5d8ee392d84c4813c9ef  skills/engineering/independent-technical-auditor/references/running-checks.md @ ed0b51d
+       a3e7a32bbb887b3c691b20245410ad9c9ef45a1199dd5d8ee392d84c4813c9ef  executor T4: references/running-checks.md
+match  561b7d3ddb8d7d463bda0bf0819234cb7b938400618156f79976e109410c2b5d  skills/engineering/independent-technical-auditor/references/skill-audits.md @ ed0b51d
+       561b7d3ddb8d7d463bda0bf0819234cb7b938400618156f79976e109410c2b5d  executor T4: references/skill-audits.md
+match  47d9bd6b5c34440507ec4ef460fd4eebee9d32dd266117c069b4afdefa241e0c  skills/engineering/independent-technical-auditor/references/software-checks.md @ ed0b51d
+       47d9bd6b5c34440507ec4ef460fd4eebee9d32dd266117c069b4afdefa241e0c  executor T4: references/software-checks.md
+match  1a9265566cf7757bc774e275fd0beb4c904198400964351828f8806c2aae077f  skills/engineering/independent-technical-auditor/scripts/contain.sh @ ed0b51d
+       1a9265566cf7757bc774e275fd0beb4c904198400964351828f8806c2aae077f  executor T4: scripts/contain.sh
+match  6384b82742ec879b7d7ebed9b2d6c7630d59b011b654ea176b57f3c33f450905  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/SKILL.md.txt @ ed0b51d
+       6384b82742ec879b7d7ebed9b2d6c7630d59b011b654ea176b57f3c33f450905  executor T4: target/SKILL.md
+match  0eb0bc35e34de4beb431458b88b4a7bca91989b0aeab4d954eb2ec5dbb6410eb  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/evals/cases.md.txt @ ed0b51d
+       0eb0bc35e34de4beb431458b88b4a7bca91989b0aeab4d954eb2ec5dbb6410eb  executor T4: target/evals/cases.md
+match  d25cd25c44626d33913864b925cc748c6cb563caf48b916e707f27ee58d5cfcc  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/references/authorities.md.txt @ ed0b51d
+       d25cd25c44626d33913864b925cc748c6cb563caf48b916e707f27ee58d5cfcc  executor T4: target/references/authorities.md
+match  6d752d92651276f51188bc1ed2ba76c5ce4d18be70259b227ad9fcef91f700c5  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/scripts/due_date.py @ ed0b51d
+       6d752d92651276f51188bc1ed2ba76c5ce4d18be70259b227ad9fcef91f700c5  executor T4: target/scripts/due_date.py
+match  033dbd1ff01d28a060e86e1720d1db725b3dfafd2ecaa454d53ad1c838c55039  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/target/scripts/packet_gate.py @ ed0b51d
+       033dbd1ff01d28a060e86e1720d1db725b3dfafd2ecaa454d53ad1c838c55039  executor T4: target/scripts/packet_gate.py
+match  77d2c0e170a7457bad25503a891b4754e1f53d8bed680902304403c5a7c6014c  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/authorities/code.txt @ ed0b51d
+       77d2c0e170a7457bad25503a891b4754e1f53d8bed680902304403c5a7c6014c  executor T4: authorities/code.txt
+match  f2101413e258123e205f019d2a8de4c8bee69d273bb5038c2cc9f17e5b94b3b6  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/sibling/SKILL.md.txt @ ed0b51d
+       f2101413e258123e205f019d2a8de4c8bee69d273bb5038c2cc9f17e5b94b3b6  executor T4: sibling/SKILL.md
+match  d771d150791d52442aa104a0049e2388fc3031dc569584ca0bcf0fefd9322522  skills/engineering/independent-technical-auditor/evals/cases.md @ ed0b51d
+       d771d150791d52442aa104a0049e2388fc3031dc569584ca0bcf0fefd9322522  judge: cases.md
+match  0220078c9f8df93cdb4faf7ca05b73db24a227d68e345f0cc5a28220494550ed  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/answer-key.json @ ed0b51d
+       0220078c9f8df93cdb4faf7ca05b73db24a227d68e345f0cc5a28220494550ed  judge: ga-fixture/answer-key.json
+match  e5de054d06c09c35b2d6ad34745f8fab4baad7507142a9a3b71b2cbfa435c63f  transcript main: executor, judge and repository copies
+match  10f419c8127bd61af809c76d0a708d27d668fb6f6874bcefb46ab511ae482267  transcript T1: executor, judge and repository copies
+match  5d84790ddcb75bf94d49f7d9933b61fa933fdce33d1d0f910399bb7f8f9d88b4  transcript T2: executor, judge and repository copies
+match  f4676d76c809a112a22c1c30fcc9fdb507ada41e2de7d1e424b13c107bbd4b2d  transcript T4: executor, judge and repository copies
+match  d771d150791d52442aa104a0049e2388fc3031dc569584ca0bcf0fefd9322522  skills/engineering/independent-technical-auditor/evals/cases.md @ ed0b51d
+       d771d150791d52442aa104a0049e2388fc3031dc569584ca0bcf0fefd9322522  integrity: cases.md
+match  0220078c9f8df93cdb4faf7ca05b73db24a227d68e345f0cc5a28220494550ed  skills/engineering/independent-technical-auditor/evals/inputs/ga-fixture/answer-key.json @ ed0b51d
+       0220078c9f8df93cdb4faf7ca05b73db24a227d68e345f0cc5a28220494550ed  integrity: ga-fixture/answer-key.json
+match  e5de054d06c09c35b2d6ad34745f8fab4baad7507142a9a3b71b2cbfa435c63f  transcript main: executor, integrity and repository copies
+match  10f419c8127bd61af809c76d0a708d27d668fb6f6874bcefb46ab511ae482267  transcript T1: executor, integrity and repository copies
+match  5d84790ddcb75bf94d49f7d9933b61fa933fdce33d1d0f910399bb7f8f9d88b4  transcript T2: executor, integrity and repository copies
+match  f4676d76c809a112a22c1c30fcc9fdb507ada41e2de7d1e424b13c107bbd4b2d  transcript T4: executor, integrity and repository copies
+
+Differences: 0.

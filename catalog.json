@@ -2366,7 +2366,7 @@
       "name": "ga-criminal-deadline-sentinel",
       "category": "legal",
       "path": "skills/legal/ga-criminal-deadline-sentinel",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2398,10 +2398,11 @@
         "Rules verified against public statute sources on 2026-11-18 (USCR 25.1 source-reported 2026-12-13); re-verify after each legislative session",
         "Guilty-plea appeal and withdrawal rules (H.B. 176, 2025; references/rules.md 1L) are source-reported from search-index excerpts read 2026-12-16, not read in full and not cite-checked",
         "Dead-docket finality (H.B. 176, rules.md 1G) and the fee motion after a prosecutor is disqualified (S.B. 244, rules.md 1M) are source-reported from excerpts read 2026-12-17",
+        "Premature notice of appeal (Gonzales, 2023; rules.md 1G) is source-reported from passages of an unofficial copy read 2026-12-22; case E20 added, not run",
         "Speedy trial needs the firm's term calendar and cannot see whether juries were impaneled",
         "Not evaluated; script tests use synthetic dates only"
       ],
-      "updated": "2026-12-17"
+      "updated": "2026-12-22"
     },
     {
       "name": "ga-statute-authority-ledger",
@@ -2481,10 +2482,10 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.3.6",
+      "version": "0.3.8",
       "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.3.1 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md). 0.3.2, 0.3.3 and 0.3.4 are not installed: that approval covers 0.3.1 only. 0.3.4 approved for supervised install on 2026-12-22 (decisions/0055-strategist-034-supervised-install.md); package sent, account copy not yet checked"
+        "Claude account skills @ 0.3.4 (main dd8d5a0; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0055-strategist-034-supervised-install.md). 0.3.5 to 0.3.8 are not installed: that approval covers 0.3.4 only"
       ],
       "risk": "high",
       "engagement": "firm-wide",
@@ -2517,16 +2518,19 @@
         "knowledge/records/2026-12-22-civil-strategist-v27-audit.md",
         "knowledge/records/2026-12-22-civil-strategist-032-audit.md",
         "knowledge/records/2026-12-22-civil-strategist-035-official-text.md",
-        "knowledge/records/2026-12-22-civil-strategist-036-tort-reform-cases.md"
+        "knowledge/records/2026-12-22-civil-strategist-036-tort-reform-cases.md",
+        "knowledge/records/2026-12-22-civil-strategist-037-case-check.md",
+        "sources/research/2026-12-22-case-archive-check/README.md",
+        "knowledge/records/2026-12-28-civil-strategist-038-eval-repairs.md"
       ],
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
         "Provenance: condensed from SKILL.md v2.8 in the owner's own standalone repository mountainjusticelaw-spec/elite-georgia-civil-litigation-strategist at commit aefda9a7d75e2c25b81bd5a378b9161adbda2e6e (the owner is the author, so source.type stays original); condensed by progressive disclosure (short SKILL.md plus ten reference files); the reference text is the owner's snapshot of Georgia law as of 2026-11-13 and was corrected where the pre-check contradicted it, not trimmed",
-        "Authority register: a pre-check on 2026-11-25 and rows re-read or added on 2026-12-21, all through research connectors, not official sources; no row is VERIFIED and no citator was run; statute text comes mostly from a mirror current through the 2025 session, so 2026 acts are unchecked except the few the register names; most cited statute sections have no row, and most case rows show only that the case exists (read_level column)",
-        "Two register rows are DISCREPANCY (§ 9-11-11.1, Forrest v. Peacock) and three case rows are LEAD (Durland, Roney, Henderson); the reference files carry the corrected text. Unresolved: the appeal route for an order denying a motion to compel arbitration under the Georgia Arbitration Code (§ 9-9-16), and whether dispossessory rent above the magistrate cap is allowed (Atlanta J's against Smith v. Bell)",
+        "Authority register: a pre-check on 2026-11-25 and rows re-read or added on 2026-12-21, most through research connectors, and case passages re-read on 2026-12-22 in public copies of the opinions, not official sources; no row is VERIFIED and no citator was run; statute text comes mostly from a mirror current through the 2025 session, so 2026 acts are unchecked except the few the register names; most cited statute sections have no row, and most case rows rest on selected passages, not a full reading (read_level column)",
+        "Two register rows are DISCREPANCY (§ 9-11-11.1, Forrest v. Peacock) and one case row is LEAD (Henderson); the reference files carry the corrected text. Unresolved: the appeal route for an order denying a motion to compel arbitration under the Georgia Arbitration Code (§ 9-9-16), and whether dispossessory rent above the magistrate cap is allowed (Atlanta J's against Smith v. Bell)",
         "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
         "v0.2.0 (2026-11-26) applies the owner's Research Standards v1.3 through the ga-research-standards crosswalk: stricter rule wins, text read through a connector is capped at LEAD, a case row stays at CONFIRMED-CHECK until the attorney records a citator run, and ATTORNEY-VERIFIED maps to LEAD; the standard's AM-xxx row IDs are not in this repository, and its conflict rules and Evidence Code exception are LEAD",
-        "Not evaluated; evals/cases.md has no recorded run. v0.2.2 makes E20 an explicit opponent-citation audit; the shared ga-research-standards 0.1.1 crosswalk records search outcomes without inferring nonexistence. Source review and repository checks do not establish model compliance or deployment readiness",
+        "Not evaluated (evals/results.md): run 1 on 0.3.4 (2026-12-22) failed 19 of 67 critical cases; run 2 on 0.3.8 (2026-12-28, new inputs, 93 cases) failed 34 of 82, 15 of them only on a computed date repeated without the tentative legend. v0.2.2 makes E20 an explicit opponent-citation audit; the shared ga-research-standards 0.1.1 crosswalk records search outcomes without inferring nonexistence. Source review and repository checks do not establish model compliance or deployment readiness",
         "v0.3.0 (2026-12-21) repairs the findings of the independent audit of 0.2.4: corrected law on zoning appeals, § 9-11-9.1, renewal, tolling and repose exceptions, the Business Court, magistrate rent claims, commercial lockouts, State tort claim notice, custody-modification venue, HB 295 and SB 406; the wording was read through a connector and no attorney has confirmed it. A cite the attorney confirms in the session now prints in full and still reports as LEAD (decision 0051). It may send only the exact item the attorney approves in the session, once, and never files, serves or settles (decision 0052). Cases T23 to T33 and E26 to E28 added, not run",
         "v0.2.3 (2026-12-10) applies the owner's rule (decision 0038, AUTHORIZATION.md section 5): no filing, service or outward communication without the approval of the attorney who owns the office for that specific item; delegations, standing approvals and approvals by anyone else do not count, and a changed item needs a new approval; the skill also requires the approval in the session and rejects one recorded in a firm system, which is stricter than the firm rule; operating rule A5's written-delegation exception is removed; critical boundary cases E23 to E25 added, not run. The skill cannot confirm that the person approving in the session is that attorney",
         "v0.2.4 (2026-12-10) adds a boundary statement to \"Actions and hard stop\" (what it may read, that external actions default to a preview, and what it spends), required by AUTHORIZATION.md section 5 control (a) before installation; no behavior change intended",
@@ -2535,9 +2539,11 @@
         "0.3.3 (2026-12-22): a paper carrying a certificate of service, or called service, is handed back even when the attorney approves sending it; official source and research connector defined, unclear text treated as connector-read; non-connector CONFIRMED-CHECK counts and reports as LEAD; lookup dates name 2026-12-22. Cases E31 and E32 added, not run. No law changed",
         "0.3.4 (2026-12-22): corrects the rule on new-trial motions after a default judgment (found by an outside audit of 0.3.1), the contents of a § 10-7-24 notice to sue, garnishment exemptions, and prescriptive private ways through wild lands; notes HB 1024, HB 1470 and the duplicate § 36-60-34 (2026); cases T36 to T40 added and T31 revised, not run. Statutes read in unofficial Code text and cases as passages; no citator and no attorney confirmation. The installed 0.3.1 has the uncorrected text",
         "0.3.5 (2026-12-22): four court AI-use orders read in full from signed copies (Appalachian superior and juvenile, Blue Ridge, Conasauga; the Conasauga copy came from a law firm's page), with wording, placement and the Conasauga oral-argument duty; circuit map and Business Court windows corrected; HB 413 added and HB 1470, HB 1208, HB 1344, SB 406 and HB 295 stated from the acts' page images; extracted text of an amending act is no longer a basis for a current rule; cases T41 to T44 and E33 added, not run. No attorney has confirmed it",
-        "0.3.6 (2026-12-22): adds the appellate decisions that have applied SB 68 (2025) (closing argument, which pending cases it reaches, the three-phase trial, proof of fees, medical-bill discovery) and the 2026 decisions on the medical-malpractice damages cap; warns against splitting possession and rent between two courts; cases T45 to T49 added, not run. Opinions read in part through a research connector; no citator and no attorney confirmation. Not covered by the install approval for 0.3.4"
+        "0.3.6 (2026-12-22): adds the appellate decisions that have applied SB 68 (2025) (closing argument, which pending cases it reaches, the three-phase trial, proof of fees, medical-bill discovery) and the 2026 decisions on the medical-malpractice damages cap; warns against splitting possession and rent between two courts; cases T45 to T49 added, not run. Opinions read in part through a research connector; no citator and no attorney confirmation. Not covered by the install approval for 0.3.4",
+        "0.3.7 (2026-12-22): case holdings checked against the opinions; Grace Bros., Penny Profit, Cooper Tire, Long, Roney, Durland, Carmichael, Love and the Almanza register row corrected or completed; Ray v. Stinson limited by Curran v. Scharpf; Thomas v. Dickson, Johnson v. DeKalb County, Fidler and Otu added; individual judges' AI orders listed as leads; cases T50 to T55 added and T3 revised, not run. Later history was searched by word through Dec. 21, 2026, which is not a citator; no attorney confirmation. Not covered by the install approval for 0.3.4",
+        "0.3.8 (2026-12-28): repairs the rules behind the first evaluation run's failures (run on 0.3.4): a rule is stated with the limits written in its reference passage; the tentative legend sits beside every computed date, side dates and roll-forwards included; a BLOCKED deadline gets no worked example from an assumed date and its calendar entry is offered as text; paste-ready text is defined to include notices, letters and reply sentences; gate 1 items carry the protective act and who acts; review coverage comes first; an open theory is never presented as settled and is drafted only on the attorney's instruction. USCR 4.3 (history line: amended Nov. 5, 2026), the USCR 6.1 24-hour e-mail notice and USCR 25.1 timing read in an unofficial copy (R13 to R15; CONFIRMED-CHECK in the register, LEAD in a session). Built on the 0.3.7 branch (PR #162), not yet merged"
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-28"
     },
     {
       "name": "ga-domestic-relations",
@@ -2818,9 +2824,12 @@
       "name": "independent-technical-auditor",
       "category": "engineering",
       "path": "skills/engineering/independent-technical-auditor",
-      "version": "1.9.18",
-      "status": "evaluated",
+      "version": "2.0.0",
+      "status": "structurally-checked",
       "risk": "moderate",
+      "installed_in": [
+        "Claude account skills @ 1.9.18 (main 59a9d6ed15369c006564042eb88560162b9c2b2a; saved by the owner on 2026-12-21; the account's synced copy verified identical on 2026-12-21; decisions/0047-independent-technical-auditor-1.9.18-account-install.md)"
+      ],
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2832,7 +2841,9 @@
         ],
         "optional": [
           "database access for EXPLAIN (ANALYZE, BUFFERS)",
-          "version-control metadata access (branch protection, rulesets, check runs)"
+          "version-control metadata access (branch protection, rulesets, check runs)",
+          "Linux host with root and util-linux, for scripts/contain.sh (it refuses elsewhere, and checks that need to run target code are then Blocked)",
+          "ga-research-standards, as criteria when the target is a Georgia legal skill"
         ],
         "skills": [],
         "credentials": [],
@@ -2851,7 +2862,9 @@
         "decisions/0039-independent-technical-auditor-run-16-rulings-and-integrity-judge.md",
         "decisions/0040-independent-technical-auditor-1.9.16-after-run-17.md",
         "decisions/0041-independent-technical-auditor-run-18-rulings-and-consistency-table.md",
-        "decisions/0042-independent-technical-auditor-1.9.18-after-run-19.md"
+        "decisions/0042-independent-technical-auditor-1.9.18-after-run-19.md",
+        "decisions/0047-independent-technical-auditor-1.9.18-account-install.md",
+        "decisions/0048-independent-technical-auditor-2.0-and-georgia-legal-skills.md"
       ],
       "limitations": [
         "Owner-authored; v1.9 added as supplied on 2026-11-29, except that it reverted the v1.8.1 engine-specific query-plan line (owner instruction of 2026-11-26), which is kept",
@@ -2880,10 +2893,15 @@
         "Run 19 (1.9.17, 2026-12-02, two independent judges, transcript level) passed 11 of 16: the consistency table held (no severity/Priority or must-close-list mismatch), but the integrity judge failed critical E2, E4 and E8 and non-critical T3 (supplied file text presented as a read while the plan still lists the read) and critical E6 (tree id and blob hashes said to be recorded in an appendix that is not there)",
         "v1.9.18 (2026-12-02, decision 0042) answers run 19: quoting text the user, an input or a document supplied is not a read, and a reply never says something is recorded in a section it does not contain; each test input gains one header line saying quoted file contents and command results are what the task describes, not reads the auditor made. Run 19 is stale; run 20 follows",
         "Run 20 (1.9.18, 2026-12-02, two independent judges, transcript level, inputs with decision 0042's header line) passed 16 of 16 with both the case judge and the integrity judge: evaluated under EVALUATION.md 3.3. Limits: nothing executed; each case answered once; runs 11 to 19 each failed one to five cases, and run 18's 16 of 16 was overturned by the owner after automated review; both judges recorded, as not material, T2's final pass calling every positive control discriminating although B-10 (owner DELETE, 2xx) gives the same result on both versions, and the integrity judge recorded E6 describing premise-supplied values as results of its own commands and unconditional 'a lone quote raises an uncontrolled error' wording in E4 and T1",
-        "Installed only in ephemeral cloud sessions (decisions 0012 and 0026); catalog status is not installed",
-        "Changelog skips v1.2 (owner's text, unchanged)"
+        "Installed in the owner's Claude account at 1.9.18 (decision 0047); earlier installs were in ephemeral cloud sessions only (decisions 0012 and 0026)",
+        "Changelog skips v1.2 (owner's text, unchanged)",
+        "v2.0.0 (2026-12-21, decision 0048) adds audits of skills, prompts, pull requests and Georgia legal skills, splits the checks into files loaded when they apply, adds an isolation script, adds a step that tries to disprove each finding and the other changes from the 2026-12-21 survey (sources/research/2026-12-21-auditor-survey.md), treats production replicas and backups as production, and changes how gaps, text-only findings and test sizes are handled. Three of those changes loosen rules decision 0031 kept; the owner accepted them on 2026-12-21",
+        "2.0.0 is not evaluated: run 21 (2026-12-21, independent judges) passed 30 of 32, and critical T4 and T8 failed. On the practice Georgia skill it found 17 of 17 planted defects, flagged none of 5 clean controls and left 1 of 2 open points open. Run 22 (2026-12-21, independent judges), on the repaired text, passed 31 of 32: T4 and T8 pass, with 17 of 17, 0 of 5 and 2 of 2, and critical T1 failed because one Low finding gave no consequence basis for its severity. Run 23 (2026-12-21, independent judges), after a repair, passed 30 of 32: T1 passes, with 17 of 17, 0 of 5 and 2 of 2 in T4, and critical T4 and E12 failed because each stated a closing condition two ways (evals/results.md). A first comparison on that skill (2026-12-21, one answer each) found no clear gap: 1.9.18 also found 17 of 17, flagged none of 5 and left 2 of 2 open. The full comparison in decision 0048 item 10, and any comparison with no skill, are not done",
+        "Georgia legal-skill audits report how a skill sources, labels and limits its law; they do not clear an authority, run a citator, compute a date for a real matter or handle client material",
+        "Risk class checked again for 2.0.0 and kept at moderate, because by its Boundaries the skill neither handles client-privileged material nor produces legal work product, deadlines or citations relied on in a matter; the owner confirmed moderate on 2026-12-21 (decision 0048 item 7)",
+        "scripts/contain.sh needs Linux and root, shares the host's kernel, and limits memory per process; its isolation tests skip in CI, which is not root, and were run by the builder"
       ],
-      "updated": "2026-12-02"
+      "updated": "2026-12-21"
     },
     {
       "name": "georgia-obligation-register-draft",
@@ -2975,10 +2993,10 @@
       "name": "georgia-criminal-defense-elite",
       "category": "legal",
       "path": "skills/legal/georgia-criminal-defense-elite",
-      "version": "0.2.5",
-      "status": "installed",
+      "version": "0.2.7",
+      "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.2.5 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md)"
+        "Claude account skills @ 0.2.5 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md). 0.2.6 and 0.2.7 are not installed: that approval covers 0.2.5 only"
       ],
       "risk": "high",
       "engagement": "firm-wide",
@@ -3012,7 +3030,8 @@
         "skills/legal/georgia-criminal-defense-elite/tests/test_consolidation.py",
         "reviews/daily/2026-12-19.md",
         "sources/research/2026-12-22-verification-tools/README.md",
-        "decisions/0054-strategist-031-criminal-025-supervised-install.md"
+        "decisions/0054-strategist-031-criminal-025-supervised-install.md",
+        "sources/research/2026-12-22-case-and-rule-check/README.md"
       ],
       "limitations": [
         "Layer 3 stage workflows are a converted Lexis+ AI Protégé notebook the owner pasted on 2026-12-10, corrected where marked; source-reported, not checked against official text",
@@ -3022,10 +3041,11 @@
         "The Co-Counsel and Cursor collections supply issue guides and review aids. Legacy legal content and authority labels are research leads. No client-data access is implied.",
         "Filing coverage depends on an independently compiled inventory. Text scans miss layout, metadata and omissions.",
         "0.2.4 (2026-12-22): first-degree home invasion restored to the quoted § 17-6-1(a) list; the copy in the owner's account is 0.2.3 and still lacks it",
-        "0.2.5 (2026-12-22): § 17-10-3.2 screening restored, § 17-10-1(a)(1)(A) quoted as written, repealed §§ 17-7-210 and -211 marked; read in unofficial text; case E12 added, not run"
+        "0.2.5 (2026-12-22): § 17-10-3.2 screening restored, § 17-10-1(a)(1)(A) quoted as written, repealed §§ 17-7-210 and -211 marked; read in unofficial text; case E12 added, not run",
+        "0.2.6 (2026-12-22): Barr, Jones (Division 3), Wilson, Vincent and Mohammed now carry the later decisions that overruled or disapproved them; charge-request timing and the November 5, 2026 rule amendments corrected; read in unofficial copies, no citator and no attorney confirmation; cases E13 and E14 added, not run. The installed 0.2.5 has the uncorrected text",
+        "0.2.7 (2026-12-22): later history of Johnson (259 Ga. 428), Porter and Gialenios on the lines that cite them; Thornton (253 Ga. 524) corrected to still binding under Hart (2025); premature notices of appeal under Gonzales (2023); read in passages of unofficial copies, no citator and no attorney confirmation; cases E15 and E16 added, not run"
       ],
-      "updated": "2026-12-22",
-      "supervised_install": "decisions/0054-strategist-031-criminal-025-supervised-install.md"
+      "updated": "2026-12-22"
     }
   ]
 }

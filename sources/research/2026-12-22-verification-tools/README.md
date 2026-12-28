@@ -11,6 +11,8 @@ Owner request (2026-12-22): search GitHub and similar sites by keyword for repos
 | `README.md` | Method, results, project table, limits |
 | `check_code.py` | The Georgia Code comparison used below. Usage is in its docstring. It is a research script, not a validator check and not part of CI |
 | `test_check_code.py` | Six tests of the quotation and citation counts. CI does not run them |
+| `check_acts.py` | Added 2026-12-28 (B-224). Lists the Georgia acts of one year from the General Assembly's web service and the sections cited in the skills that they amend; section "2026 acts check" below. Research script, not part of CI |
+| `test_check_acts.py` | Fourteen tests of the act parsing, citation reading and act-name matching. CI does not run them |
 
 ## Result
 
@@ -58,6 +60,72 @@ Open leads that can now be closed: `§ 42-8-170?` in `11-sentencing-collateral.m
 The library holds 67 sections copied from FindLaw, marked current as of March 28, 2024. **18 have been amended since** (Verified from the history notes): §§ 7-3-11, 9-11-12, 9-11-26, 10-1-393, 10-1-399, 11-2-201, 11-3-104, 11-9-203, 15-6-1, 15-6-3, 15-10-2, 15-10-41, 19-6-15, 19-7-1, 44-7-13, 44-7-50, 44-7-55 and 44-7-56. BACKLOG B-170 already named five of these (§§ 9-11-12, 15-10-41, 19-6-15, 44-7-50 and 44-7-56); this is the full list. The largest gaps outside B-170 are § 44-7-13 (no fitness-for-habitation sentence), § 44-7-55 (nothing on a writ not executed within 14 days) and § 15-10-2 (no squatting jurisdiction).
 
 Section titles that are inaccurate or misleading for the section text: §§ 7-3-11, 7-3-14, 18-4-4 and 19-5-13, besides the three B-170 lists.
+
+## 2026 acts check
+
+Added 2026-12-28 by Claude (BACKLOG B-224), from the method the [second repository scan](../2026-12-22-repo-scan/georgia-legal.md) used once by hand. The Georgia Code data above stops at the 2025 session; this check covers the acts that came after it. Nothing here is an owner decision.
+
+Reproduce (the data folder should be outside the repository; `fetch` needs `pdftotext` and takes about three minutes on a fresh folder):
+
+```
+python3 -I sources/research/2026-12-22-verification-tools/check_acts.py fetch ../ga-acts-2026
+python3 -I sources/research/2026-12-22-verification-tools/check_acts.py check ../ga-acts-2026 skills/legal
+```
+
+**Run on 2026-12-28, `main` at `50529a97` (Verified, ran it).** The service listed 2,241 House and Senate bills in session 1033 (2025-2026). Of these, 175 are general acts the Governor signed in 2026 and did not veto, the same 175 the scan found. All 175 texts downloaded and converted, with no failures. Results:
+
+- **768 different sections** are cited in `skills/legal`.
+- **54 of them** are named, headed or covered by a range in at least one 2026 act. These are the scan's 51 plus §§ 44-17-2, -4 and -5 (HB 413, Act 379, transfer-on-death deeds). The strategist added those three on 2026-12-28 and names the act.
+- **14 rows** are Code revision changes only (HB 1268, Act 723).
+- **59 rows** come from skills that name the act.
+- **26 rows** remain, in 19 section-and-act pairs, where a skill cites a section a substantive 2026 act amends and never names that act anywhere in its files. They are listed below.
+
+The first run of the script found 46 sections. The difference showed two defects, both repaired before these counts:
+- It read citations only on lines with "§" or "O.C.G.A.", which missed table rows and quoted statute text.
+- It misread acts that number their sections "SECTION 2-1." and carry four-digit line numbers (HB 185).
+
+A test now guards each defect. A third defect, "§§ 15-5A-3 and -4" read as one section, was found by the tests and repaired.
+
+### Skills that cite a 2026-amended section without naming the act
+
+These are candidates for review, not findings that the skill is wrong. Most are effective July 1, 2026. Read the enrolled act before changing a skill. The text extraction loses strike-through, so the act text here cannot show what changed; the HB 1185 check in the scan's README is an example. "Line" is the first place the skill cites the section.
+
+| Section | Act | Effective | Skills (first line) |
+|---|---|---|---|
+| § 7-3-4 | HB 945 (Act 478) | 2026-07-01 | `ga-law-references` (references/ga-statutes-debt/title-7-ch-3-installment-loan-act.md:90) |
+| § 9-11-28 | HB 1208 (Act 387) | 2026-07-01 | `ga-law-references` (references/ga-statutes-debt/title-9-ch-11-civil-practice-act.md:504) |
+| § 9-11-30 | HB 1208 (Act 387) | 2026-07-01 | `ga-discovery` (SKILL.md:154); `ga-law-references` (references/ga-statutes-debt/title-9-ch-11-civil-practice-act.md:434); `ga-state-court` (SKILL.md:163) |
+| § 15-5A-3 | HB 1185 (Act 460) | 2026-07-01 | `ga-cobb` (CHANGES.md:15); `ga-fulton` (CHANGES.md:12); `ga-gwinnett` (SKILL.md:84) |
+| § 15-5A-4 | HB 1185 (Act 460) | 2026-07-01 | `ga-cobb` (CHANGES.md:15) |
+| § 15-6-3 | HB 1121 (Act 446) | 2026-07-01 | `ga-gwinnett` (SKILL.md:48); `ga-law-references` (references/ga-statutes-debt/title-15-courts.md:114); `ga-research-standards` (references/crosswalk.md:103) |
+| § 15-10-2 | HB 999 (Act 707) | 2026-07-01 | `ga-county-courts` (CHANGES.md:13) |
+| § 16-9-64 | HB 447 (Act 627) | 2026-07-01 | `georgia-criminal-defense-elite` (references/attack-matrix.md:68) |
+| § 16-13-25 | HB 382 (Act 476) | 2026-07-01 | `georgia-criminal-defense-elite` (references/practice/19-statements-identification-arrest-competency.md:355) |
+| § 16-13-25 | HB 1329 (Act 390) | 2026-05-05 | `georgia-criminal-defense-elite` (same line) |
+| § 17-10-3.2 | HB 1075 (Act 717) | 2026-07-01 | `ga-statute-authority-ledger` (SKILL.md:84) |
+| § 17-10-21 | SB 207 (Act 628) | 2026-07-01 | `ga-statute-authority-ledger` (SKILL.md:84) |
+| § 17-16-2 | HB 1283 (Act 719) | 2026-07-01 | `ga-criminal-deadline-sentinel` (references/clio-work-skill.md:140); `ga-statute-authority-ledger` (SKILL.md:83) |
+| § 17-16-20 | HB 1283 (Act 719) | 2026-07-01 | `ga-statute-authority-ledger` (SKILL.md:83) |
+| § 31-7-12 | HB 659 (Act 385) | 2026-07-01 | `ga-law-references` (references/ga-statutes-debt/title-10-ch-1-fair-business-practices-act.md:216) |
+| § 31-7-12.2 | HB 659 (Act 385) | 2026-07-01 | `ga-law-references` (same line) |
+| § 40-6-395 | HB 1161 (Act 640) | 2026-07-01 | `ga-statute-authority-ledger` (SKILL.md:80) |
+| § 44-7-50 | SB 406 (Act 715) | 2027-01-01 | `ga-law-references` (INSPECTION.md:18; its stored § 44-7-50 text is the 2024 FindLaw copy, without the new subsection (e)) |
+| § 53-3-5 | HB 413 (Act 379) | 2026-04-22 | `ga-estates-trusts` (references/deadlines.md:33) |
+
+What each act does was not checked here. Notes from reading the act text (Verified):
+- SB 406's change to § 44-7-50 is in its Section 8, effective January 1, 2027 under Section 9(a). It adds subsection (e), a motion to make dispossessory records unavailable to the public. B-187 had already recorded this, and the strategist names the act.
+- Captions do not always show the sections an act touches. HB 413's caption names mobile sawmills, but the act also rewrites the transfer-on-death deed sections.
+
+Several `ga-law-references` rows sit in stored statute text copied from FindLaw in 2024 (B-170), not in advice. `ga-statute-authority-ledger` lists section numbers in a table of rows to read, so citing a section there without naming the act may be intended.
+
+### Limits of the acts check
+
+- An act that rewrites a whole chapter or article without naming its sections is not matched. The scan's container matching, which covered this, was not carried over.
+- "-60 to -62" shorthand counts only its two ends.
+- A section number on any line counts, so a date or other number that happens to equal an amended section would be listed. On this run each of the 26 listed rows was read at its first line: all are real citations. `ga-cobb` already says "as in effect from July 1, 2026" and omits only the act's name.
+- Bill or act names are matched anywhere in the skill's Markdown files. A skill that names the act in a different paragraph counts as naming it.
+- The 2026 Special Session (session 1034) and acts signed in 2025 are not included. Run `fetch` with `--session` and `--year` for them.
+- The tests use invented act text. CI does not run them.
 
 ## Independent review
 

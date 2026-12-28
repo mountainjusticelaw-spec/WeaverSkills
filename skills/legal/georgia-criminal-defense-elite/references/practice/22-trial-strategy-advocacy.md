@@ -94,10 +94,10 @@ For **each element** answer, in this order:
 | Field | Content |
 |---|---|
 | Trigger | No witness or exhibit places the act in the county of trial; county-line, transit, digital, or multi-county facts |
-| Governing law | Venue is a jurisdictional fact the State must prove BRD whenever in issue; NG plea puts it in issue; § 17-2-2 special rules incl. (h); jurors' local knowledge cannot supply it [V TR-13] |
+| Governing law | Venue is a jurisdictional fact the State must prove BRD whenever in issue; NG plea puts it in issue; § 17-2-2 special rules incl. (h); jurors' local knowledge cannot supply it [V TR-13]. **But the jury may infer venue from proximity:** Worthen v. State, 304 Ga. 862 (2019), overruled Division 3 of Jones v. State, 272 Ga. 900 (2000), and the cases following it, so evidence that a place near the scene is in the county can be enough [A AL-2] |
 | **Key limit** | Appellate reversal for failure to prove venue **is no bar to retrial** [V TR-13]. Value = leverage and trial-level DV, not a guaranteed end of the case. Effect of a **trial-court** DV on venue for jeopardy purposes: [U] |
 | Strategy | [DISC] Raising venue before the State rests invites a fix; raising it at DV may invite a motion to reopen (reopening law [U TR-43]). Decide timing deliberately; never forgo the DV ground |
-| Remedy / preservation | DV ground stated specifically; request venue charge (SCOGA has "strongly urge[d]" one — TR-13) |
+| Remedy / preservation | DV ground stated specifically; request venue charge (SCOGA has "strongly urge[d]" one — TR-13). Do not rest the ground on "no witness named the county" alone when a nearby place was placed in the county (AL-2) |
 
 #### A.2.6 Identity
 | Field | Content |
@@ -207,7 +207,7 @@ START: count N
 ### B.3 Opening statements
 | Field | Content |
 |---|---|
-| Governing law | **[REQ]** USCR 10.2: defense may open immediately after the State's opening **or** after the State's evidence; restricted to expected proof by legally admissible evidence **or the lack of evidence** [V TR-23]. Refusing to honor the defense's timing choice is error — O'Kelley (death-penalty sentencing phase; error held **harmless**) [V TR-24]. State's opening limited to expected proof by legally admissible evidence [V TR-23] |
+| Governing law | **[REQ]** USCR 10.2 (as amended effective November 5, 2026, RU-1): defense may open immediately after the State's opening **or** after the State's evidence; the court may limit each side's time; restricted to expected proof by legally admissible evidence **or the lack of evidence** [V TR-23]. Refusing to honor the defense's timing choice is error — O'Kelley (death-penalty sentencing phase; error held **harmless**) [V TR-24]. State's opening limited to expected proof by legally admissible evidence [V TR-23] |
 | Preservation | State the election on the record; if refused, object and make a short proffer of what the opening would have said [DISC — proffer helps harm analysis] |
 | Remedy | Error but harmless-error review applies (TR-24) — do not tell a client the refusal "wins" anything |
 | [DISC] Timing choice | Reserving keeps options open (testify? call witnesses?) and avoids promising evidence; opening first frames the State's witnesses for cross. Never promise evidence you may not present — USCR 10.2 limits openings to expected admissible proof |
