@@ -50,6 +50,7 @@ Non-amendable defect on the face of the record or pleadings; must be made during
 
 ## 5A. Finality with dead-docketed counts
 § 5-6-34(a)(1) (as amended by HB 176) defines final judgment to include the situation where fewer than all counts are adjudicated and the rest are dead-docketed [A — Vincent]. → Build a count-disposition/finality matrix before computing any appeal deadline.
+- **Notice filed too early?** It can ripen. In Gonzales v. State, 315 Ga. 661 (2023), two counts were pending when the notice was filed; the trial court then dismissed them, the order was in the record at docketing, and the appeal went forward [A AL-8]. In Seals v. State, 311 Ga. 739 (2021), the order came after the Court of Appeals had dismissed the appeal and was not in the record, and it did not help. So get the written disposition entered and into the record before the appellate court rules. Do not file early on purpose.
 
 ## 6. Void judgments and sentences [A — Lexis memo; K]
 - § 17-9-4: a judgment entered without jurisdiction of the person or subject matter, or void for another cause, is a nullity.

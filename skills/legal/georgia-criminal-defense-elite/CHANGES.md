@@ -1,5 +1,18 @@
 # Changes — georgia-criminal-defense-elite
 
+## 0.2.7 (2026-12-22) — rest of the later history, read in the later opinions (B-233)
+
+Version 0.2.6 gave some of this history in one closing note. This version puts it on the lines that cite the cases and corrects one entry. Each later opinion was read in passages, in an unofficial public copy. No attorney has confirmed the wording and no citator was run. The copy in the owner's account is 0.2.5.
+
+| File | Change |
+|---|---|
+| `references/practice/00-authority-ledger.md` | **Correction:** *Thornton*, 253 Ga. 524, is not overruled; *Hart*, 322 Ga. 1 (2025), says it remains binding (AP-23). New rows AL-7 (*Wilson*, 277 Ga. 195: no hearing request waives only the hearing) and AL-8 (*Gonzales*, 315 Ga. 661: a premature notice of appeal can ripen). History added at AP-08 and EV-45 |
+| `references/practice/23-appeal-preservation-state-appeals.md` | IAC when no hearing was requested; what to do when notice was filed with a count still open |
+| `references/practice/14-post-conviction.md` | Premature notice: *Gonzales* and *Seals* compared |
+| `references/practice/20-immunity-discovery-speedy-preservation.md` | History of *Porter* at J-15 |
+| `tests/test_consolidation.py` | Five more cites must carry their history |
+| `evals/cases.md` | E15 and E16 (critical), not run |
+
 ## 0.2.6 (2026-12-22) — overruled and disapproved cases, and 2026 rule changes (B-229)
 
 The skill's 504 Georgia case cites were compared with 231,076 downloaded Georgia opinions, and its court rules with the compilation through November 5, 2026 (method and results: `sources/research/2026-12-22-case-and-rule-check/` in the WeaverSkills repository). Of the 478 found there, none had a wrong name or year (471 of the 504 give a year); 26 are in neither source. Five cases were cited without the later decision that overruled or disapproved them. The later opinions and the rule text were read in unofficial copies. No attorney has confirmed the wording and no citator was run. The copy in the owner's account is 0.2.5 and has the uncorrected text.

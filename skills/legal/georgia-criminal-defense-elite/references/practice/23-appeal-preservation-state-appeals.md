@@ -187,6 +187,7 @@ Each block uses the contract fields:
 #### A.4-10 Ineffective assistance (IAC)
 - **REQUIRED timing**: raise it "at the earliest practicable moment." That is the MNT stage once trial counsel no longer represents the defendant.
   - **Every** IAC theory must be pleaded in the amended MNT and developed at the hearing.
+  - **No hearing was requested?** The hearing is waived, not the claim: argue IAC on the existing record (Wilson, 277 Ga. 195 (2003)) [A AL-7]. Errors that show in the transcript suit this best; claims that need trial counsel's testimony do not.
   - A different theory first raised on appeal is waived.
   - A later change of counsel does not revive omitted claims (Henderson [V AP-08]).
   - The Johnson exception (trial counsel handled the whole MNT stage, and new counsel arrived only on appeal) gets a remand request, and is narrow.
@@ -246,6 +247,7 @@ JUDGMENT ENTERED (date = T; verify entry/filing date, not oral pronouncement)
 │            NO out-of-time application (V-7). STOP this tree.
 │
 ├─ Is the judgment FINAL? (all counts disposed, or dead-docketed counts per § 5-6-34(a)(1) as amended — V-9 [A])
+│     Notice already filed while a count was open → get a written order on that count into the record at once; the notice can ripen (AL-8 [A]).
 │     NO → interlocutory route only (certificate 10 days, § 5-6-34(b)); escalate.
 │
 ├─ Who represents the defendant after verdict?
