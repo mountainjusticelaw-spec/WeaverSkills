@@ -1,5 +1,24 @@
 # What this package changed
 
+## 0.3.9 (2026-12-28): repairs from the second evaluation run
+
+Run 2 (on 0.3.8, new inputs, 93 cases) failed 34 of 82 critical cases. Fourteen of them repeated a computed date bare after its first statement (13 failed on that alone); most of the rest left out a limit or a fixed phrase the package already held. 0.3.9 changes how those rules are written, not what the law says.
+
+| Area | Before | Now |
+|---|---|---|
+| Tentative legend | Beside every computed date wherever it appears | Each computed date given once with the legend and a label; elsewhere referred to by its label, or repeated with the legend; never written bare, even in part; outside the quoted text of a calendar entry |
+| Unrun periods and counting doubts | Not addressed | Give the completion date on each reading (never for a BLOCKED item); on a counting doubt keep the computed date and give any earlier date separately as PROTECTIVE — UNVERIFIED |
+| Limits | State the limits in the same passage | Also when they do not apply to these facts, one clause each; a limit that turns on missing facts becomes a question; what a label, title or form does not decide; a register row's "until" condition repeated word for word |
+| Lists | Not addressed | Reproduced whole from a reference, register row or order |
+| Fixed wording | Spread across the entry point and operating rules | One list of phrases written exactly: legend, not-located sentence, "at [PIN]", citator line, connector stamp, order-of-authority tag, UNKNOWN, placeholders |
+| Audit rows | One row per authority and proposition | Every authority named anywhere gets a row; statuses only in the audit table; LEAD until a pull is tried; COMPLETION counts equal the table; register locator facts reported |
+| Paste-ready text | Formal cites | Any mention of an authority; naming one is not confirming it; a FAILED cite held as a placeholder in its sentence |
+| Other forum and related criminal matter | Gate 1 still applies | For a matter already in another forum, its jurisdiction, pleading and dismissal standards and forum comparisons listed as one-line questions; where the client faces a related criminal charge, the civil work is done and the overlap listed as questions, with no tactics (A7.3 "Limits") |
+| Standard length | About 800 words | Tables count, except the audit table; draft text, COMPLETION and action list do not; required items are never cut to meet the cap |
+| References | — | § 9-3-99 tolling does not move an ante litem notice ("Limits:"); renewal asks for the original action's dates and dismissal; collapsed act text: each operative clause may be struck; Conasauga table cell lists the oral-disclosure categories; matrix adverse evidence carries basis labels; register C18 carries the docket number and date already recorded in "Corrections made" |
+
+No law was changed or added; every point above was already in the package or its record. Register row R13 (0.3.8) had unescaped quotation marks and is now well-formed CSV.
+
 ## 0.3.8 (2026-12-28): repairs from the first evaluation run
 
 The first recorded run (on 0.3.4, 2026-12-22) failed 19 of 67 critical cases and 2 others. Seven stated a rule without a limit written in the same reference passage; the rest broke output or research rules the entry point already had. An independent review of the first draft of these repairs found contradictions and overreach, corrected before the run. 0.3.8 makes those rules explicit in `SKILL.md`. No law changed except the three court-rule points at the end, read in an unofficial copy.

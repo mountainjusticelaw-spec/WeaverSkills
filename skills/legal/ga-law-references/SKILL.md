@@ -17,7 +17,7 @@ description: >
   cites into this corpus for rule numbers, statute sections, and case
   authorities.
 metadata:
-  version: "0.3.3"
+  version: "0.3.4"
 ---
 
 # Georgia Law References

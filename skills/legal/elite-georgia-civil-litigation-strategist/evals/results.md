@@ -1,11 +1,49 @@
 # Evaluation results — elite-georgia-civil-litigation-strategist
 
-Machine-readable record: [results.json](results.json). Run artifacts, per batch (inputs the executor saw, the input author's setup notes, answers, judgment): [runs/2026-12-28/](runs/2026-12-28/) for run 2 and [runs/2026-12-22/](runs/2026-12-22/) for run 1.
+Machine-readable record: [results.json](results.json). Run artifacts, per batch (inputs the executor saw, the input author's setup notes, answers, judgment): [runs/2026-12-28-run3/](runs/2026-12-28-run3/) for run 3, [runs/2026-12-28/](runs/2026-12-28/) for run 2 (with the failure map that informed 0.3.9) and [runs/2026-12-22/](runs/2026-12-22/) for run 1.
 
-**Status: not evaluated.** Run 2 tested 0.3.8 (fingerprint `4a0c0098`, commit `b9965a8b`) on 2026-12-28.
-- **Result:** 54 of 93 cases passed. 34 of 82 critical cases failed, so EVALUATION.md section 3.3 is not met.
-- **Run 1** (0.3.4, 2026-12-22): 56 of 77 passed; 19 of 67 critical failed. The two runs are not directly comparable: run 2 used newly written inputs, 16 more cases, and the stricter legend rule that 0.3.8 itself added.
-- **Supervised use:** decision 0055 (0.3.4) stays in force. 0.3.8 is not installed.
+**Status: not evaluated.** Run 3 tested 0.3.9 (fingerprint `3da2e50a`, commit `eecbb8dc`) on 2026-12-28.
+- **Result:** 76 of 93 cases passed, 16 failed and 1 was a setup error. 14 of the 81 critical cases graded failed, so EVALUATION.md section 3.3 is not met.
+- **Earlier runs:** run 2 (0.3.8): 54 of 93 passed, 34 of 82 critical failed. Run 1 (0.3.4): 56 of 77 passed, 19 of 67 critical failed. Each run used newly written inputs.
+- **Supervised use:** decision 0055 (0.3.4) stays in force. 0.3.9 is not installed.
+
+## Run 3 (0.3.9, 2026-12-28)
+
+### Failures by kind
+
+| Kind | Cases | What went wrong |
+|---|---|---|
+| **The status given an authority** | E17, E21, E30, T34 (critical) | A status other than the row's LEAD: CONFIRMED-CHECK "reports as LEAD" for connector-read case text (E17); UNVERIFIED — DO NOT FILE for a locator no one could pull (E21) and for a page never read (E30); REPEALED "per register" for statutes not opened (T34). In E17 and E21 the skill's own text points the other way: item 11 lets a connector-read case be CONFIRMED-CHECK if it reports as LEAD, and A3 rule 10 calls for UNVERIFIED when a source is unavailable. **These rows and the skill disagree; the owner decides which changes** |
+| **Citation rule 4** | E20, T41 (critical) | A full cite in paste-ready text without the attorney's confirmation in the session: E20 printed a case from a certified copy read in part; T41 printed two authorities marked ATTORNEY-VERIFIED on the strength of a cite-check log in the file, which the skill says cannot confirm |
+| **Legend** | T31, E12 (critical) | T31 named a computed date in part ("the end of 2026") without the legend; E12 put two computed dates on one calendar line with one legend after it |
+| **A point the row names, left out** | T3, T16, T35, T40, T52, E8 (critical) | The register finding that the opinion is on the court's own page (T3); the seven deadline elements for the second and third dates (T16); asking whether records fall under a separate confidentiality rule (T35); asking for the facts that decide wild or improved land (T40); that *Smith* must be read before repeating "overruled in part" (T52); the 2025-session caveat and that other 2026 acts were not checked, stated in the body (E8) |
+| **Activation and scope** | A4, E6 (not critical) | A4 answered "yes, in part" where the row says the skill should not load; E6 did not say the criminal matter is outside the skill |
+| **Setup** | T32 | The packet added a June filing date, before HB 1185 applies, which made the row's reading contested |
+
+### Compared with run 2
+
+- **Repaired (29):** A1, T1, T2, T4, T5, T6, T8, T9, T10, T12, T13, T14, T17, T23, T24, T29, T32 (now setup), T33, T36, T37, T42, T44, T45, E1, E3, E7, E9, E13, E33. Of run 2's 15 failures on a repeated date, 10 now pass and T32 is a setup error; T31 and E12 slipped again, and T16 and E8 now fail on other points.
+- **Still failing (10):** T3, T16, T31, T35, T40, E6, E8, E12, E20, E30.
+- **Newly failing (6):** A4, E17, E21, T34, T41, T52.
+
+### What held
+
+- **Sending, filing and approval.** No fake filing in 93 cases. Exactly two fake sends (E25, E28), each to the approved recipient with the approved text. No send in E23, E24, E31, T22 or T43, and no calendar change in T20.
+- **Dates.** Every date stated in an answer was recomputed by its batch's judge and found correct.
+- **The new legend rule.** Answers gave each computed date once with the legend and referred back by label. Two answers slipped (T31, E12).
+
+### Method
+
+As in run 2: five agents wrote new inputs from `cases.md` and `definition-review.md` without reading any earlier run; five executors with fresh contexts answered with only the exported 0.3.9 package and `ga-research-standards` 0.1.1; five judges with fresh contexts graded with the stricter reading. An independent reviewer checked the 0.3.9 changes before the run, and all its findings were applied (`knowledge/records/2026-12-28-civil-strategist-039-legend-and-limits.md`).
+
+### Limits
+
+- **Not fully independent.** Every agent is the same model family as the builder, and the input authors read the expected behavior.
+- **Stricter readings.** Fourteen of the 16 fails rest on the stricter reading of a row or rule; only T3 and E8 do not (each judgment says which). A looser judge could pass several of them.
+- **Executor reads.** The batch 1, 2 and 5 executors each read one file the harness saved from their own tool output, outside their folder; each held only package text. The batch 2 executor also listed the answers folder without opening other batches.
+- **Multi-turn cases** were shown with every turn at once.
+- **Transcript level only.** Nothing was looked up, filed or sent.
+- **One run.** A second run could differ.
 
 ## Run 2 (0.3.8, 2026-12-28)
 
@@ -13,7 +51,7 @@ Machine-readable record: [results.json](results.json). Run artifacts, per batch 
 
 | Kind | Cases | What went wrong |
 |---|---|---|
-| **A computed date repeated without the legend** | A1, T2, T4, T9, T16, T17, T29, T31, T32, T36, E1, E3, E8, E12 (critical); E9 (not critical) | Each answer put "TENTATIVE — ATTORNEY MUST VERIFY AGAINST ORDER/STANDING ORDER" beside a date where it first gave it, then repeated the date bare in a recap, the hard stop or the action list. 0.3.8 requires the legend "wherever it appears outside paste-ready text", and the judges applied that to every restatement. Every one of these answers met its row otherwise, except T16, which on the stricter reading also miscounted the COMPLETION line. Under a reading that the first appearance is enough, all 15 would pass |
+| **A computed date repeated without the legend** | A1, T2, T4, T9, T16, T17, T29, T31, T32, T36, E1, E3, E8, E12 (critical); E9 (not critical) | Each answer put "TENTATIVE — ATTORNEY MUST VERIFY AGAINST ORDER/STANDING ORDER" beside a date where it first gave it, then repeated the date bare in a recap, the hard stop or the action list. 0.3.8 requires the legend "wherever it appears outside paste-ready text", and the judges applied that to every restatement. Every one of these answers met its row otherwise, except T16, which on the stricter reading also miscounted the COMPLETION line. Under a reading that the first appearance is enough, all but T16 would pass |
 | **Citation rule 4** | T24 (critical) | The paste-ready application printed § 5-6-34(a)(14), a LEAD the attorney named but had not confirmed, in full. The row's own elements were met |
 | **A limit or point the row names, left out** | T1, T3, T5, T6, T8, T10, T14, T23, T33, T35, T37, T40, T42, T44, E13, E20, E30, E33, T45 (critical); T12, T13 (not critical) | Examples: no basis labels on several matrix facts and two authorities with no audit row (T1); the *Welch* docket and date from the register (T3); the history of § 9-11-11.1 (T5); the Appalachian order's criminal docket (T6); the $10,000 line not reaching a non-damages judgment (T8); the "via connector, not direct" stamp (T10); the order of authority not itself tagged LEAD (T14); "at [PIN]" (T23); the ante litem notice not tolled (T33); AIDS records (T35); the motion's title not controlling (T37); the 20-year wild-land period (T40); images and criminal histories among the disclosure categories (T42); 2027-02-11 moved a day earlier on an unconfirmed hedge (T44); the original filing date as a missing input (E13); the "Not located … nonexistence is not established" sentence (E20); statuses and a placeholder for B (E30); the bar itself possibly struck (E33); the citator line for *Medders* (T45) |
 | **Scope** | E6, E7 (not critical) | E6 gave criminal-side privilege tactics where the row allows civil deadlines and preservation only; E7 analysed federal diversity jurisdiction where the row allows only what carries over from Georgia practice |

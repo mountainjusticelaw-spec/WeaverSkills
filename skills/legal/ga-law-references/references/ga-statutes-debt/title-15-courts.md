@@ -117,6 +117,8 @@ Source: https://codes.findlaw.com/ga/title-15-courts/ga-code-sect-15-6-3/
 
 _Current as of March 28, 2024._
 
+_(WeaverSkills note, 2026-12-28: paragraph (13), Cordele Circuit, below is out of date. HB 1121 (2026), Act 446, effective July 1, 2026, replaced the terms for Ben Hill, Crisp, Dooly and Wilcox Counties with terms beginning January 1 and July 1. No other circuit was changed by that act. Text: https://www.legis.ga.gov/api/legislation/document/20252026/248638. The snapshot text is unchanged.)_
+
 The terms of court for the superior courts for each of the judicial circuits shall commence as follows:
 
 (1) ALAPAHA CIRCUIT:
