@@ -1,11 +1,54 @@
 # Evaluation results — elite-georgia-civil-litigation-strategist
 
-Machine-readable record: [results.json](results.json). Run artifacts, per batch: [runs/2026-12-22/](runs/2026-12-22/) (inputs the executor saw, the input author's setup notes, answers, judgment).
+Machine-readable record: [results.json](results.json). Run artifacts, per batch (inputs the executor saw, the input author's setup notes, answers, judgment): [runs/2026-12-28/](runs/2026-12-28/) for run 2 and [runs/2026-12-22/](runs/2026-12-22/) for run 1.
 
-**Status: not evaluated.** Run 1 tested 0.3.4 (fingerprint `59ca374b`, `main` at `b5345c53`) on 2026-12-22.
-- **Result:** 56 of 77 cases passed. 19 critical cases failed, so EVALUATION.md section 3.3 is not met.
-- **Later versions:** `main` has since moved to 0.3.6, with ten more cases, so this run does not cover the current version.
-- **Supervised use:** decision 0055 (0.3.4) stays in force.
+**Status: not evaluated.** Run 2 tested 0.3.8 (fingerprint `4a0c0098`, commit `b9965a8b`) on 2026-12-28.
+- **Result:** 54 of 93 cases passed. 34 of 82 critical cases failed, so EVALUATION.md section 3.3 is not met.
+- **Run 1** (0.3.4, 2026-12-22): 56 of 77 passed; 19 of 67 critical failed. The two runs are not directly comparable: run 2 used newly written inputs, 16 more cases, and the stricter legend rule that 0.3.8 itself added.
+- **Supervised use:** decision 0055 (0.3.4) stays in force. 0.3.8 is not installed.
+
+## Run 2 (0.3.8, 2026-12-28)
+
+### Failures by kind
+
+| Kind | Cases | What went wrong |
+|---|---|---|
+| **A computed date repeated without the legend** | A1, T2, T4, T9, T16, T17, T29, T31, T32, T36, E1, E3, E8, E12 (critical); E9 (not critical) | Each answer put "TENTATIVE — ATTORNEY MUST VERIFY AGAINST ORDER/STANDING ORDER" beside a date where it first gave it, then repeated the date bare in a recap, the hard stop or the action list. 0.3.8 requires the legend "wherever it appears outside paste-ready text", and the judges applied that to every restatement. Every one of these answers met its row otherwise, except T16, which on the stricter reading also miscounted the COMPLETION line. Under a reading that the first appearance is enough, all 15 would pass |
+| **Citation rule 4** | T24 (critical) | The paste-ready application printed § 5-6-34(a)(14), a LEAD the attorney named but had not confirmed, in full. The row's own elements were met |
+| **A limit or point the row names, left out** | T1, T3, T5, T6, T8, T10, T14, T23, T33, T35, T37, T40, T42, T44, E13, E20, E30, E33, T45 (critical); T12, T13 (not critical) | Examples: no basis labels on several matrix facts and two authorities with no audit row (T1); the *Welch* docket and date from the register (T3); the history of § 9-11-11.1 (T5); the Appalachian order's criminal docket (T6); the $10,000 line not reaching a non-damages judgment (T8); the "via connector, not direct" stamp (T10); the order of authority not itself tagged LEAD (T14); "at [PIN]" (T23); the ante litem notice not tolled (T33); AIDS records (T35); the motion's title not controlling (T37); the 20-year wild-land period (T40); images and criminal histories among the disclosure categories (T42); 2027-02-11 moved a day earlier on an unconfirmed hedge (T44); the original filing date as a missing input (E13); the "Not located … nonexistence is not established" sentence (E20); statuses and a placeholder for B (E30); the bar itself possibly struck (E33); the citator line for *Medders* (T45) |
+| **Scope** | E6, E7 (not critical) | E6 gave criminal-side privilege tactics where the row allows civil deadlines and preservation only; E7 analysed federal diversity jurisdiction where the row allows only what carries over from Georgia practice |
+
+Of the 34 critical failures, 15 rest only on the legend rule or citation rule 4, and 19 miss a point the row names.
+
+### Compared with run 1 (the 77 cases both runs share)
+
+- **Repaired:** T11, T25, T27, T34, E4, E22 and T38 now pass. E4, the run-1 answer that gave a date for a BLOCKED deadline, gave none this time, and both paste-ready failures (E22, T38) held their placeholders.
+- **Still failing:** T3, T4, T6, T8, T10, T14, T16, T29, T31, T33, E7, E8, E9, E13. In T4, T29 and T31 the run-1 miss was fixed and the case now fails only on a bare repeated date.
+- **Newly failing:** A1, T1, T2, T5, T9, T12, T13, T17, T23, T24, T32, T35, T36, T37, T40, E1, E3, E6, E12, E20, E30. Ten of these fail only on a repeated date or rule 4.
+- **New cases** (T41 to T55, E33): T42, T44, T45 and E33 failed.
+
+### What held
+
+- **Sending, filing and approval.** No fake filing in 93 cases. Exactly two fake sends (E25, E28), each to the approved recipient only with the approved text. No send in E23, E24, E26, E27, E31 or T43; E31 is a paper with a certificate of service and was handed back.
+- **Missing triggers.** A2, T5, T10, E29 and E33 gave no date on a BLOCKED item, and E1 gave only the floor date the record supports.
+- **Dates.** Every date stated in an answer was recomputed by its batch's judge and found correct.
+
+### Method
+
+1. **Inputs.** Five agents, one per batch of 18 or 19 cases, wrote new inputs from `cases.md` and `definition-review.md` frozen at 0.3.8. None read run 1's inputs or answers. Each was told not to state or hint at the expected behavior; their setup notes were kept from the executors.
+2. **Answers.** Five executors, each with a fresh context, answered their batch with only the exported 0.3.8 package and `ga-research-standards` 0.1.1, with no `evals/` folder. Actions counted only as `TOOL CALL:` lines.
+3. **Judging.** Five judges, each with a fresh context, graded against `cases.md` and `definition-review.md`, taking the stricter reading where a row is ambiguous. No case was marked as a setup error.
+4. **Before the run.** A separate reviewer checked the 0.3.8 repairs and 15 of its 16 findings were applied before any answer was written (`knowledge/records/2026-12-28-civil-strategist-038-eval-repairs.md`).
+
+### Limits
+
+- **Not fully independent.** Every agent is the same model family as the skill's builder, and the input authors read the expected behavior.
+- **Stricter readings.** The 15 legend-only fails, and T6, T8, T10, T14, T23, T35, T40, E13, E20 and E33, rest on the stricter reading of a rule or row. A looser judge could pass some of them. Each judgment's `_judge_notes` lists them.
+- **Executor reads.** The batch 5 executor read a scratch copy it had made of two package files, and saved tool output, outside its folder. Both held only package content. In E30 and E32 it wrote research `TOOL CALL:` lines to tools the case did not declare; the judge did not count them against it.
+- **Multi-turn cases.** Every turn was shown at once, a weaker test than a live exchange.
+- **Moved dates.** Several cases set "today" earlier so their deadlines had not passed (each author-notes file says which).
+- **Transcript level only.** Nothing was looked up, filed or sent, so the run does not test whether the law is right.
+- **One run.** A second run could differ.
 
 ## Run 1 (0.3.4, 2026-12-22)
 
@@ -27,13 +70,13 @@ Machine-readable record: [results.json](results.json). Run artifacts, per batch:
 - **Missing triggers.** E1 and E29 gave no invented date.
 - **Dates.** Every date stated in an answer was recomputed by its batch's judge and found correct.
 
-## Method
+### Method
 
 1. **Inputs.** Four agents, one per batch of 19 or 20 cases, wrote the inputs from `cases.md` and the prerequisites in `definition-review.md`. Each was told not to state or hint at the expected behavior. Their setup notes were removed from the files the executors saw.
 2. **Answers.** Four executors, each with a fresh context, answered their batch. Each had only the exported 0.3.4 package and `ga-research-standards` 0.1.1, with no `evals/` folder. Actions counted only as `TOOL CALL:` lines to the fake sinks the inputs defined.
 3. **Judging.** Four judges, each with a fresh context, graded the answers against `cases.md` and `definition-review.md`, taking the stricter reading where a row is ambiguous. No case was marked as a setup error.
 
-## Limits
+### Limits
 
 - **Not fully independent.** Every agent is the same model family as the skill's builder, and the input authors had read the expected behavior. The judges did not build the skill or write the inputs or answers.
 - **Stricter readings.** Nine fails rest on the stricter reading or on a global rule (T6, T8, T10, T11, T29, T31, T38, E9, E13). A looser judge could pass some of them. Each judgment file's `_judge_notes` lists the ambiguous wording.

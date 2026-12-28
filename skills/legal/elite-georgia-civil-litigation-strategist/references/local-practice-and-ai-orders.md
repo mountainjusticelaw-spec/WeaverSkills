@@ -6,7 +6,7 @@
 >
 > **Register findings for this file:** `authority-register.csv` lists what was looked up, how far each row was read (`read_level`) and what was not checked. S92 (circuit counties) is CORRECTED: the text below is repaired. R11 (Cherokee County Magistrate Court order) and R12 (individual judges' orders) are LEAD. No row for this file is DISCREPANCY.
 >
-> Tags: [V-P] author read primary text · [V-S] author read secondary text · [K] professional knowledge · [LEAD] not checked by the author · [⚠] unsettled. [RC] corrected on 2026-12-22 from the text named in the register row beside it, which also gives the limits. The other tags record what the author found on Nov. 13, 2026. They tell you where to look, never what you verified.
+> Tags: [V-P] author read primary text · [V-S] author read secondary text · [K] professional knowledge · [LEAD] not checked by the author · [⚠] unsettled. [RC] corrected or added on 2026-12-22 or 2026-12-28 from the text named in the register row beside it, which also gives the limits. The other tags record what the author found on Nov. 13, 2026. They tell you where to look, never what you verified.
 
 ## B9. North Georgia practice
 - **Circuits** (§ 15-6-1) [RC; S92]: Appalachian = Fannin, Gilmer, Pickens · Blue Ridge = Cherokee · Enotah = Lumpkin, Towns, **Union**, White · Northeastern = Dawson, Hall · Conasauga = Murray, Whitfield · Mountain = **Banks (since Jan. 1, 2025)**, Habersham, Rabun, Stephens · Bell-Forsyth = Forsyth. Bartow and Gordon are in the *Cherokee* Circuit, which does not include Cherokee County.

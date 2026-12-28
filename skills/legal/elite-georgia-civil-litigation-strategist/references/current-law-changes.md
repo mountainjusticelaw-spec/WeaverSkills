@@ -6,7 +6,7 @@
 >
 > **Register findings for this file:** `authority-register.csv` lists what was looked up, how far each row was read (`read_level`) and what was not checked. No row for this file is CORRECTED, DISCREPANCY or LEAD.
 >
-> Tags: [V-P] author read primary text · [V-S] author read secondary text · [K] professional knowledge · [LEAD] not checked by the author · [⚠] unsettled. [RC] corrected on 2026-12-21 or 2026-12-22 from text read through a research connector; the register row named beside it gives the source and limits. The other tags record what the author found on Nov. 13, 2026. They tell you where to look, never what you verified.
+> Tags: [V-P] author read primary text · [V-S] author read secondary text · [K] professional knowledge · [LEAD] not checked by the author · [⚠] unsettled. [RC] corrected or added on 2026-12-21, 2026-12-22 or 2026-12-28 from text read through a research connector; the register row named beside it gives the source and limits. The other tags record what the author found on Nov. 13, 2026. They tell you where to look, never what you verified.
 
 ## B1. Current-law delta map and triggers
 
@@ -62,4 +62,4 @@ The standard also asks for every statute or rule amended since Jan. 1, 2023 to c
 4. § 13-6-11 is the plaintiff's damages element — defendants recover it only on an independent counterclaim.
 5. Union County is in the **Enotah** Circuit. A juvenile- or division-specific AI order doesn't bind other courts in the county.
 6. Complaint in equity to set aside a judgment — prohibited (§ 9-11-60(e)).
-7. Recusal: USCR 25.1 — written motion with affidavit within 5 days after learning the grounds and ≥10 days before the hearing or trial, absent good cause [K — pull].
+7. Recusal: USCR 25.1 — written motion with affidavit, filed and presented to the judge within 5 days after the affiant first learned the grounds and ≥10 days before the hearing or trial, absent good cause; in no event may the motion delay the trial or proceeding [RC; R15: matches the rule text read 2026-12-28 in an unofficial copy; pull the official compilation].
