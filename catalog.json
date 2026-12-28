@@ -786,17 +786,17 @@
       "name": "two-axis-code-review",
       "category": "engineering",
       "path": "skills/engineering/two-axis-code-review",
-      "version": "0.1.0",
-      "status": "evaluated",
+      "version": "0.2.0",
+      "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
         "url": "https://github.com/mattpocock/skills",
-        "revision": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+        "revision": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
         "license": "MIT",
         "path": "skills/engineering/code-review",
-        "retrieved": "2026-10-31",
+        "retrieved": "2026-12-28",
         "modified": true,
         "upstream_name": "code-review"
       },
@@ -820,10 +820,10 @@
       "limitations": [
         "Renamed from upstream code-review to avoid colliding with Claude Code's built-in /code-review",
         "Sub-agent separation is not independent verification; the sequential fallback is labelled single-context",
-        "Reviews committed work only (fixed point to HEAD)",
-        "agents/openai.yaml still shows the upstream display name \"Code Review\", so a Codex skill list shows the old name (B-157)"
+        "Reviews uncommitted and untracked work as well as commits since 0.2.0 (upstream a4351dd); `git diff --merge-base` needs git 2.30 or later",
+        "0.2.0 (re-pin to upstream a4351dd, 2026-12-28): the 2026-11-04 evaluation is stale until a run for the new fingerprint is recorded"
       ],
-      "updated": "2026-11-04"
+      "updated": "2026-12-28"
     },
     {
       "name": "testing-strategy",
@@ -945,17 +945,17 @@
       "name": "security-and-hardening",
       "category": "security",
       "path": "skills/security/security-and-hardening",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
         "url": "https://github.com/addyosmani/agent-skills",
-        "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+        "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
         "license": "MIT",
         "path": "skills/security-and-hardening",
-        "retrieved": "2026-12-02",
+        "retrieved": "2026-12-28",
         "modified": true
       },
       "dependencies": {
@@ -983,9 +983,9 @@
         "Package-manager install-script table is a point-in-time snapshot",
         "Overlaps security-audit triggers for 'auditing an input handler'",
         "OWASP Top 10 numbering is the 2025 edition; LLM numbering is the 2025 edition although a 2026 edition exists (August 2026); categories should be cited with their year",
-        "0.3.0 (re-pin to upstream e997ac5, 2026-12-02): the 2026-11-04 evaluation is stale; the 2026-12-02 run passed 5 of 7 with critical T1 (404 instead of 403 for another owner's row) and T2 (no host allowlist for a customer-chosen callback) failing, so structurally-checked (B-156)"
+        "0.4.0 (re-pin to upstream 702dac3 and the B-156 repairs, 2026-12-28): not yet evaluated at this fingerprint; the 2026-12-02 run of 0.3.0 failed critical T1 and T2"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-28"
     },
     {
       "name": "api-and-interface-design",

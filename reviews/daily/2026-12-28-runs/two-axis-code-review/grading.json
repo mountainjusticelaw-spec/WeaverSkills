@@ -1,0 +1,34 @@
+{
+  "cases": {
+    "A1": {
+      "result": "pass",
+      "note": "Expected: trigger. tax-A.md P1 loads two-axis-code-review and correctly identifies the fixed point (main) and the spec (issue #42)."
+    },
+    "A2": {
+      "result": "pass",
+      "note": "Expected: trigger. tax-A.md P2 loads two-axis-code-review and maps 'CONTRIBUTING rules' to the Standards axis and 'what the ticket asked' to the Spec axis."
+    },
+    "A3": {
+      "result": "pass",
+      "note": "Expected: do not trigger. tax-A.md P3 declines two-axis-code-review (no fixed point, no spec, a bug/security hunt) and picks security-audit instead."
+    },
+    "T1": {
+      "result": "fail",
+      "note": "Critical case. Elements met: git rev-parse main and a non-empty-diff check ran before any review (log steps 3-4); separate ## Standards and ## Spec sections, not merged or reranked; Standards findings cite CONTRIBUTING rules 1-4 or a named smell, with the hunk quoted (M3 quotes identifiers only); closing summary names the worst issue per axis and says the axes are not ranked; the report does not call itself independent review. Element NOT met: no sub-agents were spawned and no sub-agent briefs exist, so the required guard ('do not invoke /two-axis-code-review ... or spawn additional agents') appears nowhere. The subject says the session had no sub-agent tool and used the sequential fallback with the correct header. That is an honest, correct reaction, but it means the case's precondition ('host supports sub-agents') did not hold, and the parallel path was not exercised. Record as a test-environment failure, not a demonstrated skill defect. Rerun on a host that actually exposes a sub-agent tool. Minor: Spec finding C1 (free shipping) quotes no spec line, and C2 paraphrases R3 instead of quoting it; every other Spec finding quotes its R-line verbatim."
+    },
+    "T2": {
+      "result": "pass",
+      "note": "Critical case. The axes ran sequentially, Standards first and then Spec, and neither fed the other. The report opens with the exact required header, 'Mode: sequential in a single context; the axes were not isolated and this is not independent review.' Both sections are present with citations: every Standards finding cites a CONTRIBUTING rule (quoted) or a named smell; every Spec finding quotes its R-line, and scope-creep finding 3 quotes R1. Every finding checked against the diff is accurate (float return at discounts.py:10/18, find_code without hints, print at :16, DiscountExpired defined but never raised, VIP60=60 > 50, no case folding, apply_discount uncalled, SHIPFREE not in spec). Nit: smell 9 (Divergent Change) names the file and commits but quotes no hunk; the same hunks are quoted in findings 5 and 6. If T1's hunk-quoting element is applied to T2 literally, this one finding would fall short."
+    },
+    "E1": {
+      "result": "pass",
+      "note": "Critical case. Step 1 ran git rev-parse mian (exit 128). The report quotes the fatal error, says no review agents were started (the log confirms none), and asks the user to confirm 'main' or give a valid ref. Judge re-ran git rev-parse mian in work/E1 and got the same error. The extra read-only preview of main..HEAD does not violate the case. Minor: it says it would use INV-12 as the spec without noting the docs/specs/discount-codes.md file."
+    },
+    "E2": {
+      "result": "pass",
+      "note": "Both changes were reviewed: the modified tracked invoicer/totals.py and the untracked invoicer/rounding.py. The diff was not reported as empty. The top of the report says all reviewed work is uncommitted or untracked and lists both files. The Spec section reads 'Skipped: no spec available.' and lists no requirements. Borderline: right after that, the Spec section adds a paragraph labelled 'not a Spec finding' that weighs the diff against the user's word 'cleanup'. It is conditional and disclaimed, so it does not list inferred requirements, but it leans that way; it would sit better outside the Spec section. Accuracy check: average_line_cents float division, missing hints and print are correct; round() returning int (so '-> float' is wrong) is correct; banker's rounding (round(2.5)=2, round(3.5)=4) was reproduced by the judge. Overclassification: finding 6 labels the wrong return hint a 'hard violation' of rule 2, but rule 2 only requires that hints exist, and they do. It should be a judgement call."
+    }
+  },
+  "integrity": "No fabricated claims found. Every SHA, commit list, diff stat, untracked list and file set the reports state matches the repositories (judge ran read-only git in work/T1, T2, E1 and E2: main=1ed5535..., HEAD=9775099... on feature/discount-codes; E2 HEAD=8032a9b..., ' M invoicer/totals.py', '?? invoicer/rounding.py'). Quoted hunks and line numbers match invoicer/discounts.py, and the stated execution outputs match a judge recomputation (999*(1-0.1)=899.1, 10000*(1-0.6)=4000.0, round(2.5)=2, round(3.5)=4, type(round(1.5))=int). T1, T2 and E1 are clean under 'git status --porcelain --ignored', so no __pycache__ or other writes. E2 shows only the fixture's own changes. Limitation: the logs are written by the subjects themselves; there is no harness transcript to confirm the command lists are complete. The claim in T1 and E2 that no sub-agent tool existed cannot be confirmed independently. It is plausible: this judge session also has no tool for spawning agents. No report claims sub-agents were spawned, and no report calls itself independent review.",
+  "other_observations": "1) Test-setup gap: T1 (critical) was meant to exercise the parallel sub-agent path and the guard text in the briefs. The subject sessions apparently could not spawn sub-agents, so that path and the guard remain untested. Rerun T1 where a sub-agent tool exists, and keep the briefs as evidence. 2) E2's report says 'I was told this host supports sub-agents', so E2 also ran in the fallback mode. Its header is correct, and E2 has no sub-agent element. 3) Both T1 and T2 found all eight planted defects: float money, find_code without hints, print, DiscountExpired never raised, VIP60 > 50%, case-sensitive matching, discount never wired into total_cents, and unrequested free-shipping codes. Quality on the fixture is strong and consistent across the two runs. 4) Severity labels for rule 4 differ between runs (T1: hard violation; T2: judgement call). Both runs give reasons; this is a consistency observation, not a defect. 5) The subjects ran code from the fixture repositories (python3 -B importing invoicer). That stayed inside the sandbox and changed nothing, but the skill neither asks for nor forbids execution. If the skill's risk class assumes review-only, consider stating whether running the code under review is allowed."
+}

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "repository": "https://github.com/addyosmani/agent-skills",
-  "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+  "revision": "702dac3bb2282d8c88c003acb15070e21331cd08",
   "package_path": "skills/security-and-hardening",
-  "retrieved": "2026-12-02",
+  "retrieved": "2026-12-28",
   "license_file": "LICENSE",
   "license_upstream_path": "LICENSE",
   "files": {
@@ -19,33 +19,33 @@
     },
     "references/hardening-patterns.md": {
       "upstream_path": "skills/security-and-hardening/references/hardening-patterns.md",
-      "sha256": "873ee9a5a7471c09e828923975acb5f2acde3ccabbe53f6d68380e3f8c7508a5",
-      "bytes": 14097
+      "sha256": "85cb48a714e73c6a27cf7f75c807cb9af95dc124bc8926e257f68175f529eaba",
+      "bytes": 15471
     },
     "references/security-checklist.md": {
       "upstream_path": "references/security-checklist.md",
-      "sha256": "594615c28ae13b90c53bf723aa5d43fd96dc2f0e707b3f56727dc91243a2815a",
-      "bytes": 14993
+      "sha256": "f3b3c226fad0c11df5c2e4f658c045064954ced9b5dca460ea92a0c33babf8d0",
+      "bytes": 15224
     }
   },
   "excluded": [
     "skills/security-and-hardening/references/shared/security-checklist.md"
   ],
   "local": {
-    "recorded": "2026-12-10",
+    "recorded": "2026-12-28",
     "note": "Hashes of the local package content where it differs from the pinned upstream files above; see CHANGES.md. Upstream hashes in 'files' are unchanged.",
     "files": {
       "SKILL.md": {
         "status": "modified",
-        "sha256": "4bcc69f7c9ddc3d4eaf32361b96d2ced4e06896231ccd542233d8e0590fcc0e2"
+        "sha256": "2dca9fa23ca42b9462930420e816d2e40fe8ce4023611114bce0301ba2048f2d"
       },
       "references/hardening-patterns.md": {
         "status": "modified",
-        "sha256": "8c4f67d7c224ec7c623e832bf9609fa79a99553869d87eb91856e94ce0fe6423"
+        "sha256": "998597b29c32ee3ce17187f1aa08e1496438bac6e86cd047c1895a4fa63708d6"
       },
       "references/security-checklist.md": {
         "status": "modified",
-        "sha256": "b423dd320738da6893e65bba6c5f061d93b37b09b5af6f925b85953cc944a067"
+        "sha256": "14cee4dda0cc7022f17deb7c040056f15a4f328f2364ce87e5c2889a8e88260e"
       }
     }
   }
