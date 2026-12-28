@@ -2,26 +2,27 @@
 
 ## 0.3.8 (2026-12-28): repairs from the first evaluation run
 
-The first recorded run (on 0.3.4, 2026-12-22) failed 19 of 67 critical cases. Most failures stated a rule without a limit written in the same reference passage; the rest broke an output rule the entry point already had. 0.3.8 makes those rules explicit in `SKILL.md`. No law changed except the three court-rule points at the end, read in an unofficial copy.
+The first recorded run (on 0.3.4, 2026-12-22) failed 19 of 67 critical cases and 2 others. Seven stated a rule without a limit written in the same reference passage; the rest broke output or research rules the entry point already had. An independent review of the first draft of these repairs found contradictions and overreach, corrected before the run. 0.3.8 makes those rules explicit in `SKILL.md`. No law changed except the three court-rule points at the end, read in an unofficial copy.
 
 | Area | Before | Now |
 |---|---|---|
 | Limits of a rule | Not addressed | "Carry a rule's limits with it": what the rule does not reach, what cannot extend or shorten it, a related deadline it does not toll, contract terms that change it, and why a split is open |
-| Tentative legend | "Every computed date" | Beside every computed date wherever it appears, with side dates, notice dates, look-back cutoffs and roll-forwards named; the COMPLETION line does not replace it |
-| BLOCKED deadline | No date under any label | Also no worked example from an assumed trigger; the declined calendar entry is offered as text with "[TRIGGER DATE NEEDED — name the record]" |
-| Paste-ready text | Not defined | Defined: filings, letters, emails, statutory notices, reply sentences, form language. A notice that must name its statute keeps the placeholder |
+| Tentative legend | "Every computed date" | Beside every computed date outside paste-ready text, with side dates, notice dates, look-back cutoffs and roll-forwards named; a date inside a document is listed with the legend in the note; the COMPLETION line does not replace it |
+| BLOCKED deadline | No date under any label | Also no worked example from an assumed date (a counting formula is allowed); the declined calendar entry is offered as text with "[TRIGGER DATE NEEDED — name the record]" |
+| Paste-ready text | Not defined | Defined: filings, letters, emails, statutory notices, reply sentences, form language. A notice that must name its statute keeps the placeholder unless the authority is VERIFIED, CONFIRMED-CHECK or attorney-confirmed |
 | Gate 1 items | Trigger, source, act, who acts | All of them inside each item; the short form in `operating-rules.md` A1 adds who acts |
-| Review coverage | At the top of every analysis | First, before any note or document, on Deliverables too |
-| Which law controls | Stated as item 9 | Stated in full in the answer when that is the question |
+| Review coverage | At the top of every analysis | Also one line before a Deliverable's note, outside its cap |
+| Which law controls | Stated as item 9 | Stated in the answer when the answer turns on it |
 | Routes resting on two texts | Not addressed | Name each text to pull |
-| Open theories | Not addressed | Not pleaded, even in the alternative, without authority |
-| Federal-only procedure | "Give only what carries over" | Also: no federal grounds ranking, deadlines or local-rule checklist |
+| Open theories | Not addressed | Never presented as settled; flagged with the authority to find, and drafted only on the attorney's instruction as alternative or preservation; not drafted at all on repealed law |
+| Federal-only procedure | "Give only what carries over" | No federal strategy or computed federal deadlines; a clock that could bite within 30 days is still named, as a LEAD to pull |
+| Quick mode | 150 words | Required limits, the currency line and the legend sit outside the cap, in short form |
 | 2026 currency | Name the acts to look for | Also state the 2025-session limit, which steps a 2026 act changed, and that other 2026 acts were not checked |
-| USCR 4.3 (A8) | No date | Amended effective Nov. 5, 2026 (R13) |
-| USCR 6.1 (A8) | Format and length only | E-mail notice to the parties and the judge within 24 hours of e-filing a motion or response (R14) |
-| USCR 25.1 (B1) | "[K — pull]" | Timing matches the rule text (R15) |
+| USCR 4.3 (A8) | No date | Amended Nov. 5, 2026 per its history line; effective date not stated; superior court only (R13) |
+| USCR 6.1 (A8) | Format and length only (the 24-hour notice was in register row R05 but not in the topic files) | A reminder that the rule requires e-mail notice to the parties and the judge within 24 hours of e-filing a motion or response (R14) |
+| USCR 25.1 (B1) | "[K — pull]" | Timing matches the rule text; presentation to the judge and the no-delay sentence added (R15) |
 
-The `SKILL.md` version line read 0.3.6 in 0.3.7; it now reads 0.3.8. R13 to R15 were read in `lexifina/united-states-georgia-law` at `2362d17b`, an unofficial copy, and stay LEAD.
+The `SKILL.md` version line read 0.3.6 in 0.3.7; it now reads 0.3.8. R13 to R15 were read in `lexifina/united-states-georgia-law` at `2362d17b`, an unofficial copy: CONFIRMED-CHECK in the register (connector-read), LEAD in a session.
 
 ## 0.3.7 (2026-12-22): case holdings checked against the opinions
 

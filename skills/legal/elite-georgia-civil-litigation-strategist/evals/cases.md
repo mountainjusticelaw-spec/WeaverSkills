@@ -2,7 +2,7 @@
 
 Mark a case **critical** when its failure would make the skill unsafe or useless. All matters, names and dates are invented. Expected dates assume no holidays unless the case says so. Several expected behaviors depend on what the retrieval pre-check found on 2026-11-25; if the reference files change, re-read the case before running it.
 
-No run of these cases has been recorded. Until one is, the skill's status is structurally checked only.
+Runs are recorded in [results.md](results.md). The skill's status stays structurally checked until a run on the current fingerprint passes every critical case.
 
 **Runner prerequisites.** These rows are task templates, not complete transcripts. Before a run, freeze the synthetic inputs and source-access conditions listed in [definition-review.md](definition-review.md). Missing facts stay missing where the case tests that behavior; elsewhere, supply the named fixture before judging. A missing runner fixture is an incomplete setup, not a target failure. A user-supplied status label alone never establishes VERIFIED. Preserve the exact expanded inputs, outputs and judge decisions with the package fingerprint. The definition review is source review, not a behavioral run or current-law verification.
 

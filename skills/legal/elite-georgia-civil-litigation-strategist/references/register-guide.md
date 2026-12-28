@@ -1,6 +1,6 @@
 # How to read the authority register
 
-`authority-register.csv` lists statute, rule and case propositions that were looked up. The first rows date from 2026-11-25; others were re-read or added on 2026-12-21 and 2026-12-22 (`checked_on` says which). It is a record of a pre-check. It is not a verification, and it is not filing authority.
+`authority-register.csv` lists statute, rule and case propositions that were looked up. The first rows date from 2026-11-25; others were re-read or added on 2026-12-21, 2026-12-22 and 2026-12-28 (`checked_on` says which). It is a record of a pre-check. It is not a verification, and it is not filing authority.
 
 ## The rule that governs it
 

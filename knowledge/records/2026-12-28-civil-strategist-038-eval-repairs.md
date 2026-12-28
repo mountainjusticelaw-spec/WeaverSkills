@@ -46,14 +46,37 @@ See `references/changes-from-v2.8.md`, section 0.3.8. In `SKILL.md`:
 
 `operating-rules.md` A1's short gate 1 form now includes who acts.
 
+## Independent review of the first draft
+
+A separate agent, which had not written the repairs, reviewed commit `6704d9fc` before any answer was run. It reported 16 findings: 4 High, 5 Medium and 7 Low. All were applied before the run except one: the reviewer suggested letting a reply quote an unverified authority the opponent cites. That suggestion was not adopted, because case E22 requires the placeholder. The reply instead refers to the authority by the placeholder.
+
+| Finding | Fix |
+|---|---|
+| The new self-check contradicted the attorney-confirmation exception | Exception restated in check 16 |
+| The legend was required inside documents | Outside paste-ready text only; a date inside a document is listed with the legend in the note, outside the cap |
+| The open-theory rule barred alternative pleading | Never presented as settled; drafted only on the attorney's instruction as alternative or preservation; not drafted on repealed law |
+| The evaluation bullet in Known limitations was inaccurate | Corrected; the header of `cases.md` updated |
+| R13 said "amended effective" | The history line gives no effective date; superior court only |
+| Quick mode could not hold the new items | Short forms, outside the 150-word cap |
+| The federal-scope rule ignored gate 1 | A clock that could bite within 30 days is still named, as a LEAD |
+| A CONFIRMED-CHECK authority was left out of the notice rule | Added |
+| Coverage on a Deliverable conflicted with the note cap | One line before the note, outside its cap |
+| The BLOCKED rule contradicted E13's conditional formulas | A counting formula without a date is allowed |
+| Examples tracked single cases | Made general |
+| The USCR 6.1 line read as an instruction to send, and ignored R05 | Now a reminder to the attorney, cross-referenced to R05 |
+| USCR 25.1 omitted presentation to the judge and the no-delay sentence | Added |
+| The [RC] legends and register dates stopped at 2026-12-22; A1 lacked "source" | Updated |
+| The catalog did not list 0.3.8 among the versions not installed | Added |
+| The failure breakdown was overstated | 7 of 21 failures traced to omitted limits; the rest to output or research rules |
+
 ## B-230 item 4: court rules
 
-The rules were read on 2026-12-28 in `lexifina/united-states-georgia-law` at `2362d17b`, file `court-rules/superior-court/rules.md`. It is an unofficial copy of the uniform superior court rules, so each row stays LEAD (R13 to R15).
+The rules were read on 2026-12-28 in `lexifina/united-states-georgia-law` at `2362d17b`, file `court-rules/superior-court/rules.md`. It is an unofficial copy of the uniform superior court rules, so each row is CONFIRMED-CHECK in the register (connector-read) and LEAD in a session (R13 to R15).
 
 | Rule | Text found | Skill now |
 |---|---|---|
-| USCR 4.3 | History line: "amended November 5, 2026" | Date stated in A8; what changed was not compared |
-| USCR 6.1 | A party who e-files a motion or response notifies the opposing parties and the assigned judge or designee by e-mail, "contemporaneously but no later than 24 hours after e-filing" | Added to A8 |
+| USCR 4.3 | History line: "amended November 5, 2026", with no effective date | Date stated in A8 for superior court; what changed was not compared |
+| USCR 6.1 | A party who e-files a motion or response notifies the opposing parties and the assigned judge or designee by e-mail, "contemporaneously but no later than 24 hours after e-filing" | A reminder in A8, cross-referenced to R05 (2026-11-25) |
 | USCR 25.1 | Five days after learning the grounds, ten days before the hearing or trial, good-cause exception | Matches; "[K — pull]" replaced by R15 |
 
 ## Evaluation
