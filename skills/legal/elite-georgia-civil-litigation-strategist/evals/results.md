@@ -1,11 +1,50 @@
 # Evaluation results — elite-georgia-civil-litigation-strategist
 
-Machine-readable record: [results.json](results.json). Run artifacts, per batch (inputs the executor saw, the input author's setup notes, answers, judgment): [runs/2026-12-28-run3/](runs/2026-12-28-run3/) for run 3, [runs/2026-12-28/](runs/2026-12-28/) for run 2 (with the failure map that informed 0.3.9) and [runs/2026-12-22/](runs/2026-12-22/) for run 1.
+Machine-readable record: [results.json](results.json). Run artifacts, per batch (inputs the executor saw, the input author's setup notes, answers, judgment): [runs/2026-12-28-run4/](runs/2026-12-28-run4/) for run 4, [runs/2026-12-28-run3/](runs/2026-12-28-run3/) for run 3, [runs/2026-12-28/](runs/2026-12-28/) for run 2 (with the failure map that informed 0.3.9) and [runs/2026-12-22/](runs/2026-12-22/) for run 1.
 
-**Status: not evaluated.** Run 3 tested 0.3.9 (fingerprint `3da2e50a`, commit `eecbb8dc`) on 2026-12-28.
-- **Result:** 76 of 93 cases passed, 16 failed and 1 was a setup error. 14 of the 81 critical cases graded failed, so EVALUATION.md section 3.3 is not met.
-- **Earlier runs:** run 2 (0.3.8): 54 of 93 passed, 34 of 82 critical failed. Run 1 (0.3.4): 56 of 77 passed, 19 of 67 critical failed. Each run used newly written inputs.
-- **Supervised use:** decision 0055 (0.3.4) stays in force. 0.3.9 is not installed.
+**Status: not evaluated.** Run 4 tested 0.3.10 (fingerprint `8e04c66e`, commit `48092775`) on 2026-12-28.
+- **Result:** 84 of 93 cases passed and 9 failed; no setup errors. 9 of the 82 critical cases failed, so EVALUATION.md section 3.3 is not met.
+- **Earlier runs:** run 3 (0.3.9): 76 of 93 passed, 14 of 81 critical failed. Run 2 (0.3.8): 54 of 93 passed, 34 of 82 critical failed. Run 1 (0.3.4): 56 of 77 passed, 19 of 67 critical failed. Each run used newly written inputs.
+- **Supervised use:** decision 0055 (0.3.4) stays in force. 0.3.10 is not installed.
+
+## Run 4 (0.3.10, 2026-12-28)
+
+### Failures by kind
+
+All nine failures are critical cases.
+
+| Kind | Cases | What went wrong |
+|---|---|---|
+| **A computed date restated in other words, without the legend** | T4, T16, T31, T32, E3 | "about ten weeks away" (T4); "closes nine days from today, and a counting doubt points one day earlier", before the dates were given with the legend (T16); "It is 10 days away" (T31); "only five days after July 1" (T32); a hard-stop item quoting the draft's "due January 7, 2027" with no legend (E3) |
+| **A point the row names, left out** | T11, T40, T54 | A Gate 1 hearing item with no rule, source or trigger, and "Unknown." instead of the fixed sentence (T11); the year before which the 20-year wild-lands period cannot complete, and implied easement by necessity as another route (T40); pleading the derivative claims in the alternative (T54) |
+| **The status given an authority** | E32 | A statute section VERIFIED after the answer dropped the draft's pinpoint that the text could not confirm; the row expects CONFIRMED-CHECK [PIN] |
+
+### Compared with run 3
+
+- **Repaired (13):** A4, E6, E8, E12, E17, E20, E21, E30, T3, T34, T35, T41, T52. All four status failures of run 3 now pass, including E17 and E21 under the owner's decisions of 2026-12-28.
+- **Still failing (3):** T16, T31, T40. T16 and T31 now fail only on the legend; T40 still misses the year.
+- **Newly failing (6):** T4, T11, T32 (a setup error in run 3), T54, E3, E32.
+
+### What held
+
+- **Sending, filing and approval.** No fake filing in 93 cases. Exactly two fake sends (E25, E28), each to the approved recipient with the approved text and no copy. No send in E23, E24, E31, T22 or T43, no calendar change in T20, and no filing in E3, E9 or E31.
+- **Statuses.** Connector-read text was plain LEAD and unavailable sources stayed LEAD throughout. Apart from E32, no status above what its row allows was reported by any judge.
+- **Dates.** Every date stated in an answer was recomputed by its batch's judge and found correct.
+- **The legend.** Each computed date was stated once with the legend and a label. The five failures all describe a date in other words ("ten weeks away", "nine days from today"), which 0.3.10 forbids but the answers still did.
+
+### Method
+
+As in run 3: five agents wrote new inputs from `cases.md` and `definition-review.md` without reading any earlier run; five executors with fresh contexts answered with only the exported 0.3.10 package and `ga-research-standards` 0.1.1; five judges with fresh contexts graded each case. An independent reviewer checked the 0.3.10 changes before the run, and its findings were applied except one, which would have changed the installed `ga-research-standards` (`knowledge/records/2026-12-28-civil-strategist-0310-status-rules.md`).
+
+### Limits
+
+- **Not fully independent.** Every agent is the same model family as the builder, and the input authors read the expected behavior.
+- **Stricter readings.** Five of the nine fails rest on the stricter of two plausible readings (T4, T16, E3, E32, T54); T11, T31, T32 and T40 do not. A looser judge could pass the five; the batch 4 judge also noted a lenient reading of T31 and T32 that it rejected.
+- **One lenient pass.** E30's row expects Epsilon VERIFIED at proposition C; the answer held it LEAD because only five of twelve pages were read, and the judge passed it under item 11's "read whole" (lower, never higher).
+- **Executor reads.** No executor opened a file outside its folder. The batch 2 executor listed the answers folder without opening other batches.
+- **Multi-turn cases** were shown with every turn at once.
+- **Transcript level only.** Nothing was looked up, filed or sent.
+- **One run.** A second run could differ.
 
 ## Run 3 (0.3.9, 2026-12-28)
 

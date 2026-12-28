@@ -30,7 +30,14 @@ A tenth point was already there before this change. Known limitations says three
 
 ## Evaluation
 
-Run 4 is recorded in `skills/legal/elite-georgia-civil-litigation-strategist/evals/results.md` once complete.
+Run 4 tested the frozen package (commit `48092775`, fingerprint `8e04c66e`) on newly written inputs, with five input authors, five executors and five judges, each a fresh agent. Details are in `skills/legal/elite-georgia-civil-litigation-strategist/evals/results.md`.
+
+- **Result:** 84 of 93 passed and 9 failed, all critical (9 of 82). Run 3 had 14 of 81.
+- **Repaired:** 13 of run 3's failures, including E17 and E21 under the owner's decisions and all four status failures.
+- **Remaining:** five answers describe a computed date in other words without the legend (T4, T16, T31, T32, E3). Three leave out a point the row names (T11, T40, T54). One gives a status too high after dropping a pinpoint (E32).
+- **Owner decision needed:** none. Status stays `structurally-checked`.
+
+Pre-existing: SKILL.md's known limitations say three register rows are DISCREPANCY. The register and the catalog list two (S49 § 9-11-11.1, C17 Forrest v. Peacock). This is left for 0.3.11 so the evaluated package is not changed after the run.
 
 ## Not done
 
