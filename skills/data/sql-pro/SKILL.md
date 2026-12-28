@@ -11,7 +11,7 @@ metadata:
   role: specialist
   scope: implementation
   output-format: code
-  related-skills: devops-engineer
+  related-skills: performance-optimization, architecture-designer, greenfield-migration, deprecation-and-migration
 ---
 
 # SQL Pro
@@ -21,9 +21,19 @@ metadata:
 1. **Schema Analysis** - Review database structure, indexes, query patterns, performance bottlenecks
 2. **Design** - Create set-based operations using CTEs, window functions, appropriate joins
 3. **Optimize** - Analyze execution plans, implement covering indexes, eliminate table scans
-4. **Verify** - Run `EXPLAIN ANALYZE` and confirm no large table is sequentially scanned to return only a few rows; if query does not meet sub-100ms target, iterate on index selection or query rewrite before proceeding
+4. **Verify** - Run `EXPLAIN ANALYZE` and confirm no large table is sequentially scanned to return only a few rows; if the query does not meet the user's target (sub-100ms is only a default; label it an assumption when the user gives none), iterate on index selection or query rewrite before proceeding
    - _WeaverSkills safeguard:_ `EXPLAIN ANALYZE` executes the statement. Run it only against a development, test, or other non-production database the user has made available, and wrap any `INSERT`, `UPDATE`, or `DELETE` in a transaction that is rolled back. A rollback does not undo everything: sequences still advance, and trigger side effects outside the transaction (external calls, `dblink`) persist. Do not assume database access or credentials; running anything against a production database needs the owner's explicit approval. If no database is available, work from the schema and plans the user supplies and state that performance was not measured.
 5. **Document** - Provide query explanations, index rationale, performance metrics
+
+## Boundary (WeaverSkills)
+
+This skill reads, writes and explains SQL; people decide what runs against real databases.
+
+- **May do without asking:** read the schema, queries, plans and statistics the user supplies; write queries, indexes and migration scripts; run anything against a development or test database the user has made available for this work, built from synthetic or approved data.
+- **Defaults to a preview:** plain `EXPLAIN` (which does not execute the statement) or the script with its expected effect and its undo, rather than running it.
+- **Asks the owner first, naming the statement, its effect and how to reverse it:** any statement against a production or shared database, including `EXPLAIN ANALYZE` (it executes the statement), `CREATE INDEX` (without `CONCURRENTLY` it blocks writes to the table while it builds), `ALTER`, `DROP`, `TRUNCATE`, statistics resets and any DML.
+- **Sends and spends nothing:** no queries to outside services, no paid or metered resources; credentials are never asked for in chat and belong in a secret store.
+- **Never assumes access:** with no database available, say that performance was not measured.
 
 ## Reference Guide
 
@@ -59,11 +69,14 @@ WHERE rn = 1;                           -- latest completed order per customer
 ### Window Function Pattern
 ```sql
 -- Running total and rank within partition — no self-join required
+-- ROWS frame plus a unique tie-breaker: with the default RANGE frame, employees
+-- hired on the same date all get the same total, which includes each other
 SELECT
     department_id,
     employee_id,
     salary,
-    SUM(salary)  OVER (PARTITION BY department_id ORDER BY hire_date) AS running_payroll,
+    SUM(salary)  OVER (PARTITION BY department_id ORDER BY hire_date, employee_id
+                       ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_payroll,
     RANK()       OVER (PARTITION BY department_id ORDER BY salary DESC) AS salary_rank
 FROM employees;
 ```

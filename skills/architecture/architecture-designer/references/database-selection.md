@@ -60,7 +60,7 @@ Best For:
 When to Avoid:
 - Complex queries
 - Relational data
-- Large value sizes (>1MB)
+- Large values (DynamoDB rejects any item over 400 KB; Redis allows large values but they slow every read and replication; keep large objects in object storage and store the key)
 ```
 
 ## Time-Series (TimescaleDB, InfluxDB)
