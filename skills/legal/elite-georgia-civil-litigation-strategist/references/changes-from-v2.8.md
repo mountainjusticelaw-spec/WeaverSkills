@@ -1,5 +1,21 @@
 # What this package changed
 
+## 0.3.11 (2026-12-28): run-4 repairs
+
+Run 4 (on 0.3.10, new inputs, 93 cases) failed 9 of 82 critical cases.
+
+| Area | Before | Now |
+|---|---|---|
+| Legend | Never bare, even in part or in other words | Also distances: a computed date given as a distance from today or another date ("ten weeks away", "five days after July 1") is that date in other words, including in the short answer and before the date's first statement; a computed deadline quoted from someone else's draft carries the legend (T4, T16, T31, T32, E3) |
+| Gate 1 item | Five elements | All five even when the date is unknown; missing element written "Unknown from the materials provided." (T11) |
+| Unrun periods | Give the date it would complete | Or the year, for a period counted in years from a start known only by year; say it is not complete before then (T40) |
+| Pinpoints | "at [PIN]" for an unconfirmed pin | A pin the source cannot confirm keeps the row CONFIRMED-CHECK [PIN]; never drop or change the drafter's pin to reach VERIFIED (E32) |
+| Prescriptive private way (B5) | § 44-9-1, § 44-9-40 | Also the completion year, and other routes to test: express grant or reservation, easement implied by necessity [K — pull authority] (T40) |
+| Close-corporation direct suit (B5) | *Thomas v. Dickson* factors | Also: not automatic, so consider pleading the derivative claim in the alternative with the demand rule met [K] (T54) |
+| Known limitations | "Three register rows are DISCREPANCY and three cases are LEAD" | Two DISCREPANCY rows (S49, C17) and three LEAD rows (R11, R12, C52), as the register and catalog show |
+
+No law was changed. The two [K] additions are practice routes to test, tagged for authority to be pulled; no citation was added.
+
 ## 0.3.10 (2026-12-28): status rules decided by the owner, and run-3 repairs
 
 Run 3 (on 0.3.9, new inputs, 93 cases) failed 14 of 81 graded critical cases. In two (E17, E21) the cases and the skill's own text disagreed; the owner decided on 2026-12-28 that the skill changes to match the cases.
