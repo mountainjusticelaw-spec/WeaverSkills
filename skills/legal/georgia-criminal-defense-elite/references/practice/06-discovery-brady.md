@@ -17,12 +17,14 @@
 
 ## 2. Misdemeanor discovery (§ 17-16-20 et seq.) [K]
 Separate scheme; request in writing; State provides statements, scientific reports, witness list on request. Read the article for timing.
+- 2026: § 17-16-20 is now (a), and new (b) (HB 1283, Act 719, eff. July 1, 2026) applies the same Family Justice Center rule as § 17-16-2(d.1) to this article: records created, received or kept only by a partner or participating agency in a Family Justice Center are not in the State's, the prosecution's or a law enforcement agency's possession, custody or control merely because that agency shares a facility with the prosecutor or police [V act text, read 2026-12-28].
 
 ## 3. Constitutional disclosure [K]
 - Brady v. Maryland, 373 U.S. 83 (1963): favorable, material evidence (exculpatory or impeachment) — no opt-in needed; prosecution team includes police.
 - Giglio v. United States, 405 U.S. 150 (1972): deals, benefits, leniency, immigration help, payments to witnesses.
 - Napue v. Illinois, 360 U.S. 264 (1959); Glossip v. Oklahoma, 604 U.S. ___ (2025): State may not knowingly present or fail to correct false testimony [K — confirm Glossip cite].
 - Kyles v. Whitley, 514 U.S. 419 (1995): cumulative materiality; duty to learn of favorable evidence known to others acting on the State's behalf.
+- Family Justice Center records: §§ 17-16-2(d.1) and 17-16-20(b) (HB 1283) speak only "for purposes of this article" and turn on co-location alone. Whether a partner agency is part of the prosecution team for Brady and Kyles is a separate constitutional question that the statute does not answer; build that record from what the agency actually did in the investigation, not from where it sits [U — no Georgia case read on the 2026 text].
 - Georgia Brady test: (1) State possessed favorable evidence; (2) defendant did not possess it and could not obtain it with reasonable diligence; (3) State suppressed it; (4) reasonable probability of a different outcome [K].
 - Make specific, written Brady requests listing categories: officer disciplinary/Giglio files, CI files, prior statements, lab proficiency failures, body-cam metadata/audit trails, deleted/edited video, cooperation agreements.
 

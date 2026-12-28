@@ -1,5 +1,14 @@
 # Changes — georgia-criminal-defense-elite
 
+## 0.2.9 (2026-12-28) — two more 2026 act changes (B-224 follow-up)
+
+| File | Change |
+|---|---|
+| `references/practice/06-discovery-brady.md` | Misdemeanor discovery: new § 17-16-20(b) (HB 1283, Act 719) carries the Family Justice Center co-location rule that § 17-16-2(d.1) already noted for felonies. Brady section: says the statute governs only "this article" and does not decide whether a partner agency is part of the prosecution team, marked [U]. |
+| `references/practice/14-post-conviction.md` | Record restriction and relief: § 17-10-21 trafficking-victim vacatur as amended by SB 207 (Act 628), Part V, effective July 1, 2026: the GCIC report may be up to ten business days old (formerly three), and the petition and every later filing are sealed without a court order. |
+
+Both verified 2026-12-28 from the acts as passed (legis.ga.gov documents 20252026/249048 and 20252026/249067), read with struck and underlined text marked by `sources/research/2026-12-22-verification-tools/act_markup.py`.
+
 ## 0.2.8 (2026-12-28) — 2026 act named on the gift-card row (B-224)
 
 | File | Change |

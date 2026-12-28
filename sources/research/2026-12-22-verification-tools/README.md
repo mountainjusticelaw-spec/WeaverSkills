@@ -148,9 +148,9 @@ Done by Claude on branch `fix/2026-acts-citations` from `main` at `c3745552`, fo
 
 **Leads from the reading, not acted on:**
 
-- HB 1283 (Act 719) adds § 17-16-2(d.1) and § 17-16-20(b): records held only by a partner agency in a Family Justice Center are not in the prosecution's possession, custody or control because of co-location alone. That bears on criminal discovery requests and on any Brady argument based on shared offices. No skill states this yet.
-- SB 207 (Act 628), Section 5-1, changes § 17-10-21 (vacating the sentence of a trafficking-victim defendant): the Georgia Crime Information Center report filed with the petition may be up to ten business days old (formerly three), and the clerk must accept the petition and every later filing in the matter under seal without a court order.
-- HB 1161 (Act 640) adds § 40-6-395(d), sentencing for fleeing certain Department of Public Safety officers at 30 days per mile traveled, and reletters (d) and (e) as (e) and (f). Citations to (a) and (b), the only ones in the skills, are unaffected.
+- HB 1283 (Act 719) adds § 17-16-2(d.1) and § 17-16-20(b): records held only by a partner agency in a Family Justice Center are not in the prosecution's possession, custody or control because of co-location alone. That bears on criminal discovery requests and on any Brady argument based on shared offices. Correction (2026-12-28, later the same day): `georgia-criminal-defense-elite` already stated (d.1), with the act named; the first note here missed it. It now also carries (b) and the Brady caveat (0.2.9).
+- SB 207 (Act 628), Section 5-1 (now in `georgia-criminal-defense-elite` 0.2.9), changes § 17-10-21 (vacating the sentence of a trafficking-victim defendant): the Georgia Crime Information Center report filed with the petition may be up to ten business days old (formerly three), and the clerk must accept the petition and every later filing in the matter under seal without a court order.
+- HB 1161 (Act 640) adds § 40-6-395(d), sentencing for fleeing certain Department of Public Safety officers at 30 days per mile traveled, and reletters (d) and (e) as (e) and (f). Citations to (a) and (b), the only ones in the skills, are unaffected. `georgia-criminal-defense-elite` already states the 30-days-per-mile rule, with the act named (offense library).
 
 ### Limits of the acts check
 
