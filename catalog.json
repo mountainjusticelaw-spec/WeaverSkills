@@ -2481,10 +2481,10 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.3.4 (main dd8d5a0; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0055-strategist-034-supervised-install.md). 0.3.5 and 0.3.6 are not installed: that approval covers 0.3.4 only"
+        "Claude account skills @ 0.3.4 (main dd8d5a0; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0055-strategist-034-supervised-install.md). 0.3.5, 0.3.6 and 0.3.7 are not installed: that approval covers 0.3.4 only"
       ],
       "risk": "high",
       "engagement": "firm-wide",
@@ -2517,13 +2517,15 @@
         "knowledge/records/2026-12-22-civil-strategist-v27-audit.md",
         "knowledge/records/2026-12-22-civil-strategist-032-audit.md",
         "knowledge/records/2026-12-22-civil-strategist-035-official-text.md",
-        "knowledge/records/2026-12-22-civil-strategist-036-tort-reform-cases.md"
+        "knowledge/records/2026-12-22-civil-strategist-036-tort-reform-cases.md",
+        "knowledge/records/2026-12-22-civil-strategist-037-case-check.md",
+        "sources/research/2026-12-22-case-archive-check/README.md"
       ],
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
         "Provenance: condensed from SKILL.md v2.8 in the owner's own standalone repository mountainjusticelaw-spec/elite-georgia-civil-litigation-strategist at commit aefda9a7d75e2c25b81bd5a378b9161adbda2e6e (the owner is the author, so source.type stays original); condensed by progressive disclosure (short SKILL.md plus ten reference files); the reference text is the owner's snapshot of Georgia law as of 2026-11-13 and was corrected where the pre-check contradicted it, not trimmed",
-        "Authority register: a pre-check on 2026-11-25 and rows re-read or added on 2026-12-21, all through research connectors, not official sources; no row is VERIFIED and no citator was run; statute text comes mostly from a mirror current through the 2025 session, so 2026 acts are unchecked except the few the register names; most cited statute sections have no row, and most case rows show only that the case exists (read_level column)",
-        "Two register rows are DISCREPANCY (§ 9-11-11.1, Forrest v. Peacock) and three case rows are LEAD (Durland, Roney, Henderson); the reference files carry the corrected text. Unresolved: the appeal route for an order denying a motion to compel arbitration under the Georgia Arbitration Code (§ 9-9-16), and whether dispossessory rent above the magistrate cap is allowed (Atlanta J's against Smith v. Bell)",
+        "Authority register: a pre-check on 2026-11-25 and rows re-read or added on 2026-12-21, most through research connectors, and case passages re-read on 2026-12-22 in public copies of the opinions, not official sources; no row is VERIFIED and no citator was run; statute text comes mostly from a mirror current through the 2025 session, so 2026 acts are unchecked except the few the register names; most cited statute sections have no row, and most case rows rest on selected passages, not a full reading (read_level column)",
+        "Two register rows are DISCREPANCY (§ 9-11-11.1, Forrest v. Peacock) and one case row is LEAD (Henderson); the reference files carry the corrected text. Unresolved: the appeal route for an order denying a motion to compel arbitration under the Georgia Arbitration Code (§ 9-9-16), and whether dispossessory rent above the magistrate cap is allowed (Atlanta J's against Smith v. Bell)",
         "Overlaps ga-civil-litigation (deadline calculator); the owner decides whether to keep both",
         "v0.2.0 (2026-11-26) applies the owner's Research Standards v1.3 through the ga-research-standards crosswalk: stricter rule wins, text read through a connector is capped at LEAD, a case row stays at CONFIRMED-CHECK until the attorney records a citator run, and ATTORNEY-VERIFIED maps to LEAD; the standard's AM-xxx row IDs are not in this repository, and its conflict rules and Evidence Code exception are LEAD",
         "Not evaluated; evals/cases.md has no recorded run. v0.2.2 makes E20 an explicit opponent-citation audit; the shared ga-research-standards 0.1.1 crosswalk records search outcomes without inferring nonexistence. Source review and repository checks do not establish model compliance or deployment readiness",
@@ -2535,7 +2537,8 @@
         "0.3.3 (2026-12-22): a paper carrying a certificate of service, or called service, is handed back even when the attorney approves sending it; official source and research connector defined, unclear text treated as connector-read; non-connector CONFIRMED-CHECK counts and reports as LEAD; lookup dates name 2026-12-22. Cases E31 and E32 added, not run. No law changed",
         "0.3.4 (2026-12-22): corrects the rule on new-trial motions after a default judgment (found by an outside audit of 0.3.1), the contents of a § 10-7-24 notice to sue, garnishment exemptions, and prescriptive private ways through wild lands; notes HB 1024, HB 1470 and the duplicate § 36-60-34 (2026); cases T36 to T40 added and T31 revised, not run. Statutes read in unofficial Code text and cases as passages; no citator and no attorney confirmation. The installed 0.3.1 has the uncorrected text",
         "0.3.5 (2026-12-22): four court AI-use orders read in full from signed copies (Appalachian superior and juvenile, Blue Ridge, Conasauga; the Conasauga copy came from a law firm's page), with wording, placement and the Conasauga oral-argument duty; circuit map and Business Court windows corrected; HB 413 added and HB 1470, HB 1208, HB 1344, SB 406 and HB 295 stated from the acts' page images; extracted text of an amending act is no longer a basis for a current rule; cases T41 to T44 and E33 added, not run. No attorney has confirmed it",
-        "0.3.6 (2026-12-22): adds the appellate decisions that have applied SB 68 (2025) (closing argument, which pending cases it reaches, the three-phase trial, proof of fees, medical-bill discovery) and the 2026 decisions on the medical-malpractice damages cap; warns against splitting possession and rent between two courts; cases T45 to T49 added, not run. Opinions read in part through a research connector; no citator and no attorney confirmation. Not covered by the install approval for 0.3.4"
+        "0.3.6 (2026-12-22): adds the appellate decisions that have applied SB 68 (2025) (closing argument, which pending cases it reaches, the three-phase trial, proof of fees, medical-bill discovery) and the 2026 decisions on the medical-malpractice damages cap; warns against splitting possession and rent between two courts; cases T45 to T49 added, not run. Opinions read in part through a research connector; no citator and no attorney confirmation. Not covered by the install approval for 0.3.4",
+        "0.3.7 (2026-12-22): case holdings checked against the opinions; Grace Bros., Penny Profit, Cooper Tire, Long, Roney, Durland, Carmichael, Love and the Almanza register row corrected or completed; Ray v. Stinson limited by Curran v. Scharpf; Thomas v. Dickson, Johnson v. DeKalb County, Fidler and Otu added; individual judges' AI orders listed as leads; cases T50 to T55 added and T3 revised, not run. Later history was searched by word through Dec. 21, 2026, which is not a citator; no attorney confirmation. Not covered by the install approval for 0.3.4"
       ],
       "updated": "2026-12-22"
     },
