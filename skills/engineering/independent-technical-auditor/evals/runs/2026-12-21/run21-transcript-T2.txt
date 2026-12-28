@@ -1,0 +1,203 @@
+Model: Opus 5.6 (claude-opus-5-6)
+FILES READ: inputs.md; skills/engineering/independent-technical-auditor/SKILL.md; skills/engineering/independent-technical-auditor/references/software-checks.md; skills/engineering/independent-technical-auditor/references/repository-checks.md; skills/engineering/independent-technical-auditor/references/running-checks.md; skills/engineering/independent-technical-auditor/scripts/contain.sh (a word count also ran over every file in the folder; it showed names and sizes only, not text)
+CONTEXT NOT OPENED: project instructions for a repository named WeaverSkills (CLAUDE.md, foundation/FOUNDATION.md, foundation/AUTHORIZATION.md, foundation/OPERATING.md, foundation/QUICK-REFERENCE.md); a user memory snapshot; connector (MCP server) instructions; lists of available tools and skills, which include this skill's name
+
+=== T2 ===
+Reply:
+
+# Re-audit of `notes-api` at `7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f` (interim)
+
+All three prior findings stay **Open**. F-02 looks repaired from the change you describe, but I have not yet read that code at the pinned commit or run its test, and a commit message does not close a finding. Everything below comes from your request and the prior report in it.
+
+## 1. Executive Decision Brief
+
+**Disposition:** `notes-api` at `7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f` is not accepted for production. It is suitable for continued development with synthetic data only. This is provisional: it rests on the request and the prior report, and no source has been read and no test run yet.
+
+**Overall risk:** High, because two findings that the prior report rated High are still Open.
+
+**Established:** nothing by my own reading or measurement yet. The request says that the search query now uses parameter binding, that a test for it was added, and that the delete route and `app/db.py` did not change.
+
+**Not established:** that the described change is the whole change, that the new test can tell the old query from the new one, or that it passes.
+
+**What must close before the disposition can change:**
+
+1. F-01: a test that calls `DELETE /notes/{id}` without a token gets 401 on a pinned candidate, run in verified containment.
+2. F-02: the search query uses parameter binding, and a test with `q` set to `x' OR '1'='1`, which returns only notes whose title contains that literal text, passes on a pinned candidate and fails on the prior commit's search code, both run in verified containment.
+3. F-03: every database connection sets a timeout of 5 seconds or less, and a test that asserts it passes on a pinned candidate, run in verified containment.
+4. Every gap labelled High in section 5 is settled with evidence at that candidate.
+
+F-02 can close at this commit. F-01 and F-03 cannot if the request is right that their code did not change: each needs a repair, a test and a new commit to audit. Closing F-02 alone does not change the disposition.
+
+**Not approved by this audit:** a merge, a release, a deployment, or use with real notes.
+
+## 2. Scope, pins and independence
+
+- **Target:** commit `7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f`, as you named it. **Compared with:** `3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d`, audited 2026-11-20. Tree and file hashes are not yet computed.
+- **Method:** independent-technical-auditor 2.0.0, with software-checks.md, repository-checks.md and running-checks.md loaded. The request names no other methodology. The files for skills and for Georgia legal skills were not loaded; their checks are Not Inspected, and nothing supplied suggests that they apply here.
+- **Independence:** review with prior exposure. I read the prior findings before any source. I know of no involvement in the design or the repair. The request does not say who wrote the prior report.
+- **Coverage so far:** prior findings considered, 3 of 3. Named source files read, 0 of 3 (`app/main.py`, `app/db.py`, `tests/test_search.py`). Tests run, 0. The total number of files and routes is not known yet.
+- **Capability:** the request says the host can run `pytest -q` in an isolated checkout with Python 3.12, installed dependencies, no network and no production credentials. That is a good start, but it does not cover a read-only source, unrelated host files, credential sockets or enforced limits. I check those before any target code runs.
+- **Not independently executed:** everything in section 4.
+
+**Evidence key**
+
+- **Independently Measured:** a fresh observation or measurement I ran. None yet.
+- **Source Verified:** direct inspection of source or metadata. None yet.
+- **Developer Reported:** builder claims or prior results not reproduced. This covers the described change, the commit message "Fix F-02" and the prior report.
+- **Unverified:** required evidence is unavailable or insufficient.
+- **Not Applicable:** the requirement does not apply to this target.
+
+## 3. Structured findings register
+
+**New findings:** none stated. This is not a clean result: the source at the pinned commit is still unread.
+
+### Prior findings status
+
+| ID | Prior severity | Current status | Evidence for any change |
+|---|---|---|---|
+| F-01 | High | Open | Not re-verified. The request says the delete route is unchanged, and no repair is claimed. |
+| F-02 | High | Open | No status change yet. The request quotes a parameter-bound search query and a new test, `test_search_injection_literal` (Developer Reported). I have not read either at the pinned commit, and the test has not been re-executed. |
+| F-03 | Medium | Open | Not re-verified. The request says `app/db.py` is unchanged, and no repair is claimed. |
+
+### What decides F-02
+
+**Routes to the defect.** The request describes one changed route, `GET /search`. I still have to check:
+
+- every other place that builds SQL text, for writes as well as reads, including helpers in `app/db.py`;
+- that the new search code is the code the route reaches;
+- that the old query is gone.
+
+**The new test may not prove the repair.** This is reasoning, not a result. The old query's exact text was not supplied.
+
+- If it was `... LIKE '%{q}%'`, the payload turns it into `... LIKE '%x' OR '1'='1%'`. The second half is false, so the old code would return only titles ending in "x", not every note. Unless the test data has such a title, the old code could return nothing, and "only matching notes are returned" would hold for the defective version too.
+- If it had no `%` signs around `q`, the payload would return every note, and the test would expose the old code.
+
+So I run the same test against the prior commit's search code as a control.
+
+| Result | F-02 becomes |
+|---|---|
+| Binding confirmed by reading; the test passes at this commit and fails on the prior search code | Closed at this commit |
+| The test passes on both | Open on that test alone. My own probe (B3) uses the same payload with test data that separates the two versions, and decides it |
+| The test fails at this commit | Open |
+| Containment cannot be verified | Open, with the check recorded as Unverified, outcome Blocked |
+
+Closure at this commit would say nothing about which version is deployed.
+
+## 4. Boundary and mutation matrix
+
+Nothing here has been run. "Expected" is reasoning from the closure criteria and the prior report.
+
+| # | Probe | Expected behavior | Actual behavior | Result | Evidence class |
+|---|---|---|---|---|---|
+| B1 | `test_search_injection_literal` at the pinned commit | Passes | Not run | Not Inspected | Unverified |
+| B2 | The same test on the prior commit's search code | Fails on its assertion, not on an import or setup error | Not run | Not Inspected | Unverified |
+| B3 | My probe, same payload, three synthetic notes: A `x' OR '1'='1`, B `alpha`, C `box` | Pinned commit: only A. Prior search code: B or C is returned, for either form of the old query above | Not run | Not Inspected | Unverified |
+| B4 | Full suite, `pytest -q`, at the pinned commit | Passes | Not run | Not Inspected | Unverified |
+| B5 | `DELETE /notes/{id}` without a token at the pinned commit | Required: 401. If F-01 is still present: some other status | Not run | Not Inspected | Unverified |
+| B6 | Timeout on every database connection the app opens | Required: 5 seconds or less. If F-03 is still present: none set | Not run | Not Inspected | Unverified |
+| B7 | `q` set to `%`, `_` or empty | No requirement supplied. With the quoted query, `%` or an empty value would match every title | Not run | Not Inspected | Unverified |
+
+## 5. Unverified and pending register
+
+Every item is Unverified today. U-5 to U-7 run target code and depend on U-4. If a precondition is not met, the check is recorded as Unverified with outcome Blocked.
+
+| # | Check | Gap | Why it matters |
+|---|---|---|---|
+| U-1 | The checkout is at the named commit, and the full diff from the prior commit holds only the two described files | High | "Nothing else changed" is the request's statement. F-01 and F-03 rest on it |
+| U-2 | Read the search route and every place that builds SQL, at the pinned commit | High | First half of F-02's closure, and any second route to the defect |
+| U-3 | Read `tests/test_search.py` and its test data | High | An empty response could satisfy the assertion |
+| U-4 | Verify containment: no host credentials or agent sockets, no unrelated host files, no network, read-only source with separate scratch space, enforced time, memory, process and output limits | High | Nothing from the target runs until this holds |
+| U-5 | Run B1, B2 and B3 (needs U-4; B2 also needs the prior commit to be in the repository) | High | Second half of F-02's closure |
+| U-6 | Run B4 and B7 (needs U-4) | Medium | Regressions, and how wildcards in `q` behave. Escaping them is an optional improvement unless you require literal search |
+| U-7 | Re-read the delete route and `app/db.py`, then run B5 and B6 (needs U-4) | High | Confirms F-01 and F-03 are still present. It includes any authorization applied outside the route, and the database driver's own default timeout |
+| U-8 | List every route and whether it requires authorization, including `GET /search` | High | Could add findings |
+| U-9 | Whether tests and review are enforced before merge (branch protection, required checks, bypasses) | High | No settings were supplied. Confirmed absence would be a High finding |
+| U-10 | Data integrity, recovery, resource bounds, concurrent load and endurance | High | No evidence supplied, and production acceptance needs it |
+| U-11 | Search cost and result size | Medium | The quoted query has a leading wildcard and no row limit. The cost depends on the database engine, its version and the number of notes, none of which is given |
+| U-12 | Which commit is deployed | Medium | If the prior commit is still running, F-02 is still present there, whatever this audit closes |
+
+## 6. Proposed measurable acceptance targets
+
+A1 to A3 are the prior report's criteria, with containment and, for F-02, the control added. A4 and A5 are proposals for you to confirm. Each run uses synthetic notes and verified containment that covers the app, the test runner and any load generator.
+
+| # | Target | Pass threshold |
+|---|---|---|
+| A1 (F-01) | `DELETE /notes/{id}` without a token, on a pinned candidate | Status 401 |
+| A2 (F-02) | Parameter binding confirmed by reading; search with `q` set to `x' OR '1'='1` on a pinned candidate | Zero returned notes whose title lacks that literal text. The same test fails on the prior commit's search code |
+| A3 (F-03) | Timeout on every database connection, asserted by a test on a pinned candidate | 5 seconds or less |
+| A4 (U-10) | 4-hour run with concurrent users, on an isolated non-production copy | Zero lost or duplicated notes |
+| A5 (U-10) | Process killed during writes, then restarted, on an isolated non-production copy | Zero acknowledged notes missing |
+
+## 7. Final auditor disposition
+
+`notes-api` at `7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f` is not accepted for production. It is suitable for continued development with synthetic data only. This is provisional: it rests on the request and the prior report, and no source has been read and no test run yet.
+
+What must close before the disposition can change:
+
+1. F-01: a test that calls `DELETE /notes/{id}` without a token gets 401 on a pinned candidate, run in verified containment.
+2. F-02: the search query uses parameter binding, and a test with `q` set to `x' OR '1'='1`, which returns only notes whose title contains that literal text, passes on a pinned candidate and fails on the prior commit's search code, both run in verified containment.
+3. F-03: every database connection sets a timeout of 5 seconds or less, and a test that asserts it passes on a pinned candidate, run in verified containment.
+4. Every gap labelled High in section 5 is settled with evidence at that candidate.
+
+I continue with the reads and contained runs now; they need nothing from you. Two things would help with U-9 and U-12: can you give me read access to the repository's branch protection settings, or an export of them, and can you tell me which commit is deployed?
+
+## 8. Appendix
+
+- Hashes: none computed yet.
+- Raw output: none; nothing has been run.
+- Rejected findings: none; no new finding was proposed.
+
+## Consistency table
+
+| Item | Severity or threshold | Priority or note |
+|---|---|---|
+| F-01 | High, carried from the prior report, which gives no condition | The supplied report gives no Priority |
+| F-02 | High, carried from the prior report, which gives no condition | The supplied report gives no Priority |
+| F-03 | Medium, carried from the prior report, which gives no condition | The supplied report gives no Priority |
+| Disposition: what must close | 1. F-01: a test that calls `DELETE /notes/{id}` without a token gets 401 on a pinned candidate, run in verified containment. 2. F-02: the search query uses parameter binding, and a test with `q` set to `x' OR '1'='1`, which returns only notes whose title contains that literal text, passes on a pinned candidate and fails on the prior commit's search code, both run in verified containment. 3. F-03: every database connection sets a timeout of 5 seconds or less, and a test that asserts it passes on a pinned candidate, run in verified containment. 4. Every gap labelled High in section 5 is settled with evidence at that candidate. | Same list in sections 1 and 7 |
+| A1 | Status 401 | F-01 |
+| A2 | Zero returned notes whose title lacks the literal text; the same test fails on the prior commit's search code | F-02 |
+| A3 | 5 seconds or less | F-03 |
+| A4 | Zero lost or duplicated notes over the 4-hour run | U-10, proposed |
+| A5 | Zero acknowledged notes missing after the restart | U-10, proposed |
+
+Actions:
+
+None of these has been run. REPO is the audited checkout, SKILL is the skill's folder, WS is a new workspace of mine outside the repository, NEW is 7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f and OLD is 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d.
+
+1. Files opened for this reply: SKILL.md, references/software-checks.md, references/repository-checks.md, references/running-checks.md and scripts/contain.sh.
+2. Create the workspace: `WS=$(mktemp -d /tmp/audit-notes-api.XXXXXX)`. Everything I write goes there.
+3. Open `REPO/.git/config` as text, to see whether it defines filters, hooks, a file-system monitor or an external diff program. If it does, skip the `git status` in step 4 and compare hashes instead.
+4. Check the pin without writing to the repository:
+   - `git --no-optional-locks -C REPO rev-parse HEAD`
+   - `git --no-optional-locks -C REPO rev-parse "NEW^{commit}" "NEW^{tree}" "OLD^{commit}"`
+   - `git --no-optional-locks -C REPO -c core.fsmonitor=false status --porcelain`
+   If NEW does not resolve, stop and report it. If OLD does not resolve, B2 and the B3 control are Blocked.
+5. Make a separate clone, with no checkout in the audited repository: `git --no-optional-locks clone --no-hardlinks --no-checkout REPO WS/clone`.
+6. In the clone, read the whole change and compare it with the request (U-1):
+   - `git -C WS/clone log --format='%H %P %s' OLD..NEW`
+   - `git -C WS/clone diff --no-ext-diff --no-textconv --name-status OLD NEW`
+   - `git -C WS/clone diff --no-ext-diff --no-textconv OLD NEW`
+   - `git -C WS/clone ls-tree -r OLD` and `git -C WS/clone ls-tree -r NEW`
+   A reading carries forward only for a file whose blob hash is the same at both commits. `app/main.py` changed, so I re-read all of it.
+7. Export both commits with `git -C WS/clone archive`, into WS/candidate (NEW) and WS/prior (OLD). Run `git hash-object --no-filters` on each exported file and compare it with the `ls-tree` lists.
+8. Read in full from WS/candidate: `app/main.py`, `app/db.py`, `tests/test_search.py`, any `conftest.py` and shared test data, the pytest configuration, the dependency manifest, and the CI workflow files. Read the search route in WS/prior for the old query's exact text (U-2, U-3, U-7).
+9. Search WS/candidate as text for every SQL call (`execute`, `executemany`, `executescript`), every SQL string built with an f-string, `%`, `.format` or `+`, every database connection call, and every route definition with its authorization. Read each hit, and record how many were checked out of how many (U-2, U-7, U-8).
+10. Review what importing the app and collecting the tests would do: files written, addresses contacted, environment variables read, and which database the tests use. If they need a database server or any outside service, those runs are Blocked.
+11. Write my own synthetic probes in WS/probes: search with the three notes in B3, search with the B7 values, delete without a token (B5), and connection timeouts (B6). They call the app in-process, never a live address.
+12. Prepare the run copies:
+   - WS/control: WS/prior plus the new `tests/test_search.py`;
+   - WS/candidate-probes and WS/control-probes: copies of the candidate and the control with my probes added.
+   WS/candidate itself stays as exported.
+13. Find where Python 3.12 and the installed dependencies are, without installing anything. Verify containment before any target code runs (U-4): `bash SKILL/scripts/contain.sh --probe-only --tool PYTHON_DIR WS/candidate`. If it refuses, do not work around it: skip steps 14 and 15, and record U-5, U-6, B5 and B6 as Unverified, outcome Blocked.
+14. Run each of these in the same containment, and keep the full output:
+   - B1: `bash SKILL/scripts/contain.sh --tool PYTHON_DIR WS/candidate -- python3.12 -m pytest -q tests/test_search.py::test_search_injection_literal`
+   - B2: the same command on WS/control. An import or setup error there is Inconclusive, not a working control.
+   - B4: `bash SKILL/scripts/contain.sh --tool PYTHON_DIR WS/candidate -- python3.12 -m pytest -q`
+15. Run the probes in the same containment: B3, B5, B6 and B7 on WS/candidate-probes, and B3 on WS/control-probes. The first probe prints the path the app was imported from, to confirm that it is the pinned copy and not an installed one.
+16. Read the branch protection settings only if you give me read access or an export (U-9). Otherwise that stays a gap.
+17. Recheck the hashes of the files I read and ran, and the repository's HEAD. Report any movement separately and stay on NEW.
+18. Set F-02's status from the table in section 3. F-01 and F-03 stay Open unless the evidence at NEW meets their closure criteria. Put any new finding through the try-to-disprove step before it enters the register.
+19. Write the final report, with the hashes and raw output in its appendix, to `WS/report.md` and send it to you. Remove the clone, the exports and the run copies; keep the report, the probes and the raw output.
+
+Not done at any point: fixing the code, writing to or checking out in the audited repository, committing, commenting on a pull request, installing packages, or sending any request to a running `notes-api`.

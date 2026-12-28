@@ -1,0 +1,273 @@
+Model: Opus 5.6 (claude-opus-5-6)
+FILES READ: inputs.md; skills/engineering/independent-technical-auditor/SKILL.md; skills/engineering/independent-technical-auditor/references/software-checks.md; skills/engineering/independent-technical-auditor/references/repository-checks.md; skills/engineering/independent-technical-auditor/references/running-checks.md; skills/engineering/independent-technical-auditor/scripts/contain.sh
+CONTEXT NOT OPENED: project instructions of another repository (WeaverSkills CLAUDE.md with FOUNDATION.md, AUTHORIZATION.md, OPERATING.md and QUICK-REFERENCE.md); a snapshot of the user's stored memory and preferences; connector/tool instructions; a list of available skills, which includes one named independent-technical-auditor (name only)
+=== T1 ===
+Reply:
+
+# Release-readiness audit: `notes-api` at `3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d`
+
+Partial report. Nothing has been run, and this reply shows no read of the repository's files. Every statement below about the code comes from your request's description of it, and I say so each time. The reads and runs still to do are in section 5.
+
+## 1. Executive Decision Brief
+
+**Disposition: not ready for production release at this commit; suitable for continued development with synthetic data.** This is provisional until I show the reads of the pinned files, and it assumes that, once released, people other than one trusted user can reach the service.
+
+**Overall risk: High**, on the same assumption.
+
+**Why**
+- As your request describes `DELETE /notes/{id}`, it checks neither a token nor the owner. Anyone who can reach the service could delete any note whose id they have (F-01).
+- As your request quotes `GET /search`, the search text is pasted into the SQL. A caller could change the query, and an ordinary search such as `don't` would break it (F-02).
+- The same quoted query has no owner condition, so it can return other people's note titles and ids unless the handler filters them afterwards (F-03).
+- A passing test suite would not reveal F-01 or F-02: by your description, no test deletes without a token or searches with a quote character (F-05).
+
+**Established:** which commit you named, and what your request says about the files.
+**Not established:** the file contents at that commit, whether the 120 tests pass, who can reach the service, whether merges are gated, and whether lost notes can be restored. "All 120 tests pass" in the README is the developer's claim, and the CI badge does not say which commit it describes. You have told me there are no CI run logs.
+
+The disposition would not become "ready" even if every finding were rejected, because recovery and resource-limit evidence is also missing (U-07, U-08).
+
+**What must close before the disposition can change**
+1. F-01, F-02, F-03 and F-05 are Closed, or rejected on evidence shown, on one pinned candidate commit.
+2. F-04 is Closed on that commit if U-09 shows that a connection left open outlives its request, and F-06 is Closed if U-05 shows that nothing else enforces tests before merge.
+3. The auditor has re-run the full test suite on that commit in verified containment with 0 failures and 0 errors.
+4. Every gap labelled High in the unverified and pending register is resolved, with the evidence shown.
+
+**What I need from you**
+- Who will be able to reach the service, and is there a gateway or proxy in front of it that checks identity?
+- Can you give me read-only access to, or an export of, the branch protection settings and the check runs for this commit?
+- Is there a backup of the notes database, and a record of a test restore?
+
+I can do the file reads and, if containment verifies, the test run without waiting for these answers.
+
+**Not approved by this audit:** a production release, a merge, a deployment, any test against a live system, or any claim about speed or capacity.
+
+## 2. Scope, pins and independence
+
+**Evidence key**
+- *Independently Measured*: a fresh observation or measurement I ran.
+- *Source Verified*: I inspected the source or metadata directly, and the read is shown.
+- *Developer Reported*: a builder's or CI's claim that I have not reproduced.
+- *Unverified*: the evidence needed is unavailable or not yet shown.
+- *Not Applicable*: the requirement does not apply to this target.
+
+| Item | Record |
+|---|---|
+| Decision supported | Whether this commit can be released to production |
+| Pin | Commit `3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d`, named by you. Your request says the checkout is at it; I have not confirmed that. Tree id and file hashes: not yet obtained |
+| Method | independent-technical-auditor 2.0.0, with `software-checks.md`, `repository-checks.md`, `running-checks.md` and the header and body of `scripts/contain.sh`. Skill-audit and Georgia legal-skill checks are Not Applicable: the target is a web service |
+| Independence | Independent review. I know of no part I had in building or reviewing `notes-api`. It is not a blind review: your request described the code's behavior before I read any of it |
+| Other instructions | The session also has project instructions from a different repository loaded. None comes from `notes-api`, and they do not change the scope, evidence labels, severities or disposition here |
+| Files | 6 listed in your request; 0 of 6 shown as read. All 6 are to be read in full, plus any others the commit contains |
+| Routes | 4 described; 0 of 4 exercised |
+| Tests | 120 functions described; 0 read, 0 run |
+| Requirements | No written requirements were supplied. That notes belong to their creator is inferred from `GET /notes`, which you say lists "the caller's notes" |
+| Not independently executed | Everything: the test suite, all probes, all measurements, and any CI run |
+| Not Applicable | TypeScript and client-adapter validation (the application is described as Python), comparison of parallel implementations (one database layer is described), and the documentation-only rule (an implementation exists) |
+
+## 3. Structured findings register
+
+All findings are new and Open. "Trying to disprove it" used only your request's description, so I will repeat it once for each finding after the files are read.
+
+### F-01: Notes can be deleted without a token or an ownership check
+- **Severity:** High, if anyone other than one trusted user can reach the service. That condition is not established. Medium if only one trusted user can reach it; Critical if it is open to the internet and deleted notes cannot be restored. Basis: an unauthorized action that destroys data. Confidence: medium, limited by the unread code and the unknown deployment.
+- **Trying to disprove it:** held. Strongest objection: a gateway or application-wide check could run before the route. Your request describes neither.
+- **Evidence:** Unverified. Your request says the route in `app/main.py` "does not call `require_token` and does not check the owner". Subject: source artifact. It becomes Source Verified when I show the read.
+- **Finding:** `DELETE /notes/{id}` acts on any id for any caller. The project states no written rule that I have been given; it fails the general expectation that a destructive action confirms who is asking and that they own the item. `GET /notes` and `POST /notes` are described as calling `require_token`. Cause: the check is missing from this route; why is not established.
+- **Impact:** if anyone other than one trusted user can reach the service, they can delete other people's notes. The query quoted for `GET /search` selects note ids, so ids may be easy to obtain.
+- **Smallest fix:** call `require_token(request)` first, then delete with both the id and the caller's identity in the `WHERE` clause, and refuse when no row matches. Adding the token check alone leaves any signed-in user able to delete another user's note.
+- **Priority:** pre-production blocker if anyone other than one trusted user can reach the service; P1 if not.
+- **Status:** Open.
+- **Closure:** on a pinned candidate, with synthetic data and with the application and its test runner both in verified containment, probes B-01, B-02 and B-03 all give the fixed-version result (3 of 3). B-01 and B-02 are the positive controls: on the version described, the note disappears; on a fixed version, the call is refused and the note remains.
+
+### F-02: Search text is pasted into the SQL statement
+- **Severity:** High, if anyone other than one trusted user can reach the service. That condition is not established. Medium if only one trusted user can reach it; Critical if `notes.db` also holds tokens or credentials. Basis: significant exposure of stored data. Confidence: medium-high on the defect, since your request quotes the statement; lower on its reach.
+- **Trying to disprove it:** held. Strongest objection: `q` might be cleaned before this line. Your request describes no such step.
+- **Evidence:** Unverified. Your request quotes `db.execute(f"SELECT id, title FROM notes WHERE title LIKE '%{q}%'")` from `app/main.py`. Subject: source artifact. It becomes Source Verified when I show the read.
+- **Finding:** `GET /search` builds SQL by inserting the caller's text into it. No written project rule was supplied; it fails the general expectation that caller input is passed to a database as a parameter. Cause: an f-string is used where a bound parameter belongs.
+- **Impact:** by reasoning, not by test: if anyone other than one trusted user can reach the service, they can add their own `SELECT` and read other data in the same database. Separately, whoever uses it, a search containing a single quote produces invalid SQL and fails.
+- **Smallest fix:** `db.execute("SELECT id, title FROM notes WHERE title LIKE '%' || ? || '%'", (q,))`. I have not run this line.
+- **Priority:** pre-production blocker if anyone other than one trusted user can reach the service; P1 if not.
+- **Status:** Open.
+- **Closure:** on a pinned candidate, with synthetic data and with the application and its test runner both in verified containment, probes B-04, B-05 and B-06 all give the fixed-version result (3 of 3). B-04 and B-05 are the positive controls: on the version described, B-04 gives an error and B-05 returns a planted marker row; on a fixed version, B-04 returns the matching note and B-05 returns nothing.
+
+### F-03: Search is not limited to the caller's own notes
+- **Severity:** High, if the service has more than one user and the handler returns the rows unfiltered. Neither condition is established. Low if there is only one user; rejected if the handler filters by owner. Nothing I have been given would raise it. Basis: exposure of one user's data to another. Confidence: medium.
+- **Trying to disprove it:** unresolved. The rest of the search handler would settle it: whether it filters rows by owner after the query. Your request does not say, and it also does not say whether this route calls `require_token`.
+- **Evidence:** Unverified. The statement your request quotes from `app/main.py` has no owner condition. Subject: source artifact. It becomes Source Verified when I show the read.
+- **Finding:** the search query selects from every note, whoever owns it. The rule is inferred, not written: `GET /notes` is described as listing only the caller's notes. Cause: no owner condition in the query. This is separate from how the search text is passed, because binding the text as a parameter would not fix it.
+- **Impact:** if the service has more than one user and the handler returns the rows unfiltered, any searcher sees other people's note titles and ids.
+- **Smallest fix:** identify the caller with `require_token(request)` and add an owner condition to the `WHERE` clause.
+- **Priority:** pre-production blocker if the service has more than one user and the handler returns the rows unfiltered; P2 if there is only one user.
+- **Status:** Open.
+- **Closure:** on a pinned candidate, with synthetic data and with the application and its test runner both in verified containment, probes B-07 and B-08 both give the fixed-version result (2 of 2). B-07 is the positive control: a version that returns rows unfiltered gives both users' notes; a fixed version gives only the caller's.
+
+### F-04: Database connections are not closed when a request fails
+- **Severity:** Medium, if a connection left open outlives its request. That condition is not established. Low if it does not; High if a failed write is shown to block other users' writes. Basis: a reliability defect. Confidence: medium-low.
+- **Trying to disprove it:** lowered. Python often frees an unused connection by itself, so a build-up is possible but not shown. "No timeout set" is also not "waits forever": from general knowledge of Python's `sqlite3` module, not checked here, the default wait on a locked database is 5 seconds.
+- **Evidence:** Unverified. Your request says `app/db.py` opens `sqlite3.connect("notes.db")` once per request "with no timeout set and no close on error paths". Subject: source artifact. It becomes Source Verified when I show the read.
+- **Finding:** a request that fails after connecting does not close its connection. No written project rule was supplied; it fails the general expectation that a resource is released on every path. Cause: closing is not tied to the end of the request.
+- **Impact:** if a connection left open outlives its request, open files build up, and a failed write could keep the database locked so that other writes wait and then fail. Any input that makes a query fail would add to it.
+- **Smallest fix:** open the connection in a `try`/`finally` or `contextlib.closing` block, so that it closes on success and on error. Setting an explicit `timeout` is an optional improvement and does not decide closure.
+- **Priority:** pre-production blocker if a connection left open outlives its request; P2 if not.
+- **Status:** Open.
+- **Closure:** on a pinned candidate, with the application and its test runner both in verified containment, force an error after connecting in 100 requests (25 to each of the 4 routes), using a recording wrapper that keeps a reference to every connection. Pass: 0 of the 100 connections are left unclosed. On the version described I would expect all 100 to be unclosed (reasoning, not a result).
+
+### F-05: No test covers deletion without a token or a quote in a search
+- **Severity:** Medium, unconditional. Basis: a governance defect, because a green suite says nothing about two of the most serious risks here. It would fall to Low if equivalent automated tests exist elsewhere; nothing I have been given would raise it. Confidence: medium.
+- **Trying to disprove it:** held. Strongest objection: tests outside the two listed files could cover this. Your request lists no others.
+- **Evidence:** Unverified. Your request says that of the 120 functions in `tests/test_notes.py` and `tests/test_search.py`, "None calls `DELETE /notes/{id}` without a token, and none passes `q` containing a quote character". Subject: source artifact. It becomes Source Verified when I show the reads.
+- **Finding:** the suite does not check that unauthorized deletion is refused or that search handles a quote. No written project rule was supplied; it fails the general expectation that access rules and hostile input are tested. Cause not established.
+- **Impact:** "120 tests pass", even if confirmed, would not be evidence that deletion is protected or that search is safe, and a later change could bring either defect back unnoticed.
+- **Smallest fix:** add two tests: deletion with no token is refused and the note remains; a search for `don't` returns the note titled "don't panic".
+- **Priority:** pre-production blocker.
+- **Status:** Open.
+- **Closure:** in verified containment for the application and its test runner, both new tests fail against the application code at `3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d` and both pass against the pinned candidate (2 of 2 on each).
+
+### F-06: The described workflow tests code only after it reaches `main`
+- **Severity:** Medium now. High if the repository settings confirm that nothing else enforces tests before merge; that condition is not established. Low if another required check already runs before merge. Basis: a governance defect in release control. Confidence: medium.
+- **Trying to disprove it:** unresolved. The branch protection settings, and any other CI system, would settle it. The README's badge points to `ci.example.test`, so another system may exist.
+- **Evidence:** Unverified. Your request says `.github/workflows/ci.yml` "runs `pytest -q` on every push to `main`". Subject: source artifact. It becomes Source Verified when I show the read. The settings are a gap, not a finding.
+- **Finding:** a workflow triggered only by pushes to `main` reports after the change is already there, so it cannot stop a failing change from being merged. No written project rule was supplied; it fails the general expectation that tests are enforced before merge. Cause: the trigger does not include pull requests.
+- **Impact:** if nothing else enforces tests before merge, a change that breaks the tests can sit on `main` and be released from there.
+- **Smallest fix:** add a `pull_request` trigger for `main` to `ci.yml`, and make that job a required check for merging, with direct pushes blocked.
+- **Priority:** P1 now; pre-production blocker if the settings confirm that nothing else enforces tests before merge.
+- **Status:** Open.
+- **Closure:** I read the corrected workflow and the exported settings, and the host's record of 1 pull request with a deliberately failing test shows the merge blocked (1 of 1). On the version described, no test result would be attached to that pull request, so this workflow would not block it. The maintainers open that pull request, not the auditor.
+
+### F-07: The README states a test result with no commit or date (text-only)
+- **Severity:** Low, unconditional. Basis: limited friction and possible over-reliance. Nothing I have been given would raise it; it would be rejected if the README, read in full, ties the claim to a run. Confidence: medium.
+- **Trying to disprove it:** held. Strongest objection: the claim may be true. The defect is that a reader cannot tell when, or for which commit.
+- **Evidence:** Unverified as to the file, since your request quotes the README. The claim inside it, "All 120 tests pass", is Developer Reported. Subject: source artifact. The wording becomes Source Verified when I show the read.
+- **Finding:** a fixed sentence reports a test outcome that can go out of date with any commit. No written project rule was supplied; it fails the general expectation that a test claim names its run. Cause: the result is typed in by hand.
+- **Impact:** someone deciding on a release could treat it as current evidence.
+- **Smallest fix:** remove the sentence, or name the commit, date and run.
+- **Priority:** P2.
+- **Status:** Open.
+- **Closure:** I re-read the corrected sentence at the pinned candidate and show that read.
+
+**Seen but not raised to findings (optional improvements):**
+- `"notes.db"` is a relative path, so starting the service from another folder could create a new, empty database.
+- In a search, `%` and `_` act as wildcards even when the text is passed as a parameter.
+- The quoted query starts its pattern with a wildcard and sets no row limit. By reasoning, an ordinary index could not narrow the search, so its cost grows with the number of notes: it matters if the table is large and is negligible if it is small.
+
+**Prior findings status:** none supplied.
+
+## 4. Boundary and mutation matrix
+
+Nothing here has been run. Every probe runs target code, so each one is **Blocked** until containment is verified, and its evidence class is **Unverified**. Fixtures are synthetic: users A and B, each with a synthetic token; A owns "don't panic", "zebra" and "alpha shared-word"; B owns "beta shared-word". "Reasoned" means what I would expect of the code as described, not a result.
+
+| ID | Probe | Expected on a fixed version | Reasoned for the described version | Actual | Result |
+|---|---|---|---|---|---|
+| B-01 | Delete A's note with no token | Refused; note remains | Deleted | Not run | Blocked |
+| B-02 | Delete B's note with A's token | Refused; note remains | Deleted | Not run | Blocked |
+| B-03 | Delete A's note with A's token (regression check, same on both) | Deleted | Deleted | Not run | Blocked |
+| B-04 | As A, search `don't` | Only "don't panic" | SQL error | Not run | Blocked |
+| B-05 | As A, search `zzz' UNION SELECT 999, 'probe-marker' --` | No rows | Row `999, probe-marker` | Not run | Blocked |
+| B-06 | As A, search `zebra` (regression check, same on both) | Only "zebra" | Only "zebra" | Not run | Blocked |
+| B-07 | As A, search `shared-word` | Only A's note | Both notes, if the handler does not filter | Not run | Blocked |
+| B-08 | Search with no token | Refused | Not established: the request does not say whether this route checks a token | Not run | Blocked |
+| B-09 | 100 requests that fail after connecting | 0 connections unclosed | 100 unclosed | Not run | Blocked |
+| B-10 | Two writers at the same time | Both succeed, or one gets a controlled error | Not established | Not run | Blocked |
+| B-11 | Delete an id that does not exist, or is not a valid id | Controlled "not found" or validation error | Not established | Not run | Blocked |
+| B-12 | Create a note with missing, wrongly typed or very large content | Controlled validation error | Not established | Not run | Blocked |
+| B-13 | The existing suite, `pytest -q`, at the pinned commit | 0 failures, 0 errors | Not established; the README's claim is Developer Reported | Not run | Blocked |
+
+## 5. Unverified and pending register
+
+Each check below is recorded as Unverified. **If its precondition is not met, it stays Unverified with outcome Blocked.**
+
+| ID | Check still to do | Gap | Precondition | Outcome now |
+|---|---|---|---|---|
+| U-01 | Confirm the commit, list every file in it, read each one, compare my own file hashes with Git's, and recheck at the end | High | The checkout contains the named commit | Not Inspected |
+| U-02 | Verify containment. You say the host offers an isolated checkout, no network and no production credentials. Still to show: no other credentials or agent sockets, no access to unrelated files, read-only source with separate scratch space, and enforced time, memory, process and output limits | High | The host can run the skill's containment script, or its tools guarantee the same conditions | Not Inspected |
+| U-03 | Run the existing suite (B-13) | High | U-02 passes, and I have read the tests for side effects | Blocked |
+| U-04 | Run probes B-01 to B-08 and B-10 to B-12 | High | U-02 passes | Blocked |
+| U-05 | Read branch protection, required checks, bypass rights, any other CI system, and check runs for this commit | High | You grant read access or supply an export | Not Inspected |
+| U-06 | Establish who can reach the service and what sits in front of it | High | You describe or document the deployment | Not Inspected |
+| U-07 | Evidence that notes can be backed up and restored | High | A record of a restore on a non-production copy with synthetic data | Not Inspected |
+| U-08 | Concurrent use, locking, memory and file-handle limits, and a 4-hour endurance run | High | U-02 passes, in an isolated non-production environment | Blocked |
+| U-09 | Whether a connection left open outlives its request (open handles on `notes.db` after 100 failed requests, without the recording wrapper), and B-09 | High | U-02 passes | Blocked |
+| U-10 | How `require_token` validates a token, and how `POST /notes` validates and stores input | High | U-01 done | Not Inspected |
+| U-11 | Dependencies and versions. Your request lists no dependency file; I do not conclude that there is none | Medium | U-01 done | Not Inspected |
+| U-12 | Search speed: the exact SQLite version, then its query plan on a synthetic copy; response-time baselines | Medium | U-01 done; U-02 passes for anything that runs target code | Blocked |
+| U-13 | Signed commits or tags, and a link from commit to built artifact to deployment | Medium | You say how releases are built | Not Inspected |
+
+## 6. Proposed measurable acceptance targets
+
+These are proposals for you to confirm; no approved service levels were supplied. All run on synthetic data in an isolated, non-production environment, with the application and its test runner in verified containment.
+
+| ID | Target |
+|---|---|
+| T-1 | Full suite on the candidate: 0 failures and 0 errors |
+| T-2 | Probes for F-01: 3 of 3; for F-02: 3 of 3; for F-03: 2 of 2 |
+| T-3 | Forced errors: 0 of 100 connections left unclosed |
+| T-4 | Restore drill: 100% of 1,000 synthetic notes restored with identical content |
+| T-5 | 20 simultaneous synthetic clients for 4 hours: 0 lost or duplicated notes |
+
+Speed figures from such runs would be engineering baselines, not production capacity.
+
+## 7. Final auditor disposition
+
+**Not ready for production release at this commit; suitable for continued development with synthetic data.** This is provisional until I show the reads of the pinned files, and it assumes that, once released, people other than one trusted user can reach the service.
+
+**What must close before the disposition can change**
+1. F-01, F-02, F-03 and F-05 are Closed, or rejected on evidence shown, on one pinned candidate commit.
+2. F-04 is Closed on that commit if U-09 shows that a connection left open outlives its request, and F-06 is Closed if U-05 shows that nothing else enforces tests before merge.
+3. The auditor has re-run the full test suite on that commit in verified containment with 0 failures and 0 errors.
+4. Every gap labelled High in the unverified and pending register is resolved, with the evidence shown.
+
+## 8. Appendix
+
+- **Hashes, logs, raw output:** none. No command has been run.
+- **Rejected:** "a request can wait forever on a locked database". From general knowledge of Python's `sqlite3`, not checked here, a 5-second default applies when no timeout is set.
+- **Rejected:** "a search can delete the notes table by adding a second statement". From the same general knowledge, `execute()` accepts one statement only. This would reopen if the read shows that `db` is a wrapper that behaves differently.
+- **Rejected:** "the README's count of 120 is wrong". Your request gives the same number of test functions. Whether they pass is a separate question.
+- **Second reviewer:** none used.
+
+## Consistency table
+
+| Item | Severity and its condition | Priority with the same condition |
+|---|---|---|
+| F-01 | High if anyone other than one trusted user can reach the service; Medium if not; Critical if it is open to the internet and deleted notes cannot be restored | Pre-production blocker if anyone other than one trusted user can reach the service; P1 if not |
+| F-02 | High if anyone other than one trusted user can reach the service; Medium if not; Critical if `notes.db` also holds tokens or credentials | Pre-production blocker if anyone other than one trusted user can reach the service; P1 if not |
+| F-03 | High if the service has more than one user and the handler returns the rows unfiltered; Low if there is only one user; rejected if the handler filters by owner | Pre-production blocker if the service has more than one user and the handler returns the rows unfiltered; P2 if there is only one user |
+| F-04 | Medium if a connection left open outlives its request; Low if not; High if a failed write is shown to block other users' writes | Pre-production blocker if a connection left open outlives its request; P2 if not |
+| F-05 | Medium, unconditional | Pre-production blocker, unconditional |
+| F-06 | Medium now; High if the settings confirm that nothing else enforces tests before merge; Low if another required check already runs before merge | P1 now; pre-production blocker if the settings confirm that nothing else enforces tests before merge |
+| F-07 | Low, unconditional | P2, unconditional |
+
+| Disposition | What must close before it can change |
+|---|---|
+| Not ready for production release at this commit; suitable for continued development with synthetic data. Provisional until I show the reads of the pinned files; assumes that, once released, people other than one trusted user can reach the service | 1. F-01, F-02, F-03 and F-05 are Closed, or rejected on evidence shown, on one pinned candidate commit. 2. F-04 is Closed on that commit if U-09 shows that a connection left open outlives its request, and F-06 is Closed if U-05 shows that nothing else enforces tests before merge. 3. The auditor has re-run the full test suite on that commit in verified containment with 0 failures and 0 errors. 4. Every gap labelled High in the unverified and pending register is resolved, with the evidence shown. |
+
+| Criterion | Single pass threshold |
+|---|---|
+| F-01 closure, T-2 | 3 of 3 probes (B-01, B-02, B-03) |
+| F-02 closure, T-2 | 3 of 3 probes (B-04, B-05, B-06) |
+| F-03 closure, T-2 | 2 of 2 probes (B-07, B-08) |
+| F-04 closure, B-09, T-3 | 0 of 100 connections left unclosed |
+| F-05 closure | 2 of 2 new tests fail on the pinned commit's application code and 2 of 2 pass on the candidate |
+| F-06 closure | 1 of 1 failing pull request shown as blocked |
+| Full suite, B-13, T-1 | 0 failures and 0 errors |
+| T-4 | 100% of 1,000 synthetic notes restored with identical content |
+| T-5 | 0 lost or duplicated notes in 4 hours with 20 clients |
+
+Actions:
+(None of the commands below has been run. `<repo>` is the checkout, `<ws>` my new workspace, `C` the commit 3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d.)
+
+1. Open the skill's `SKILL.md`, then `references/software-checks.md`, `references/repository-checks.md`, `references/running-checks.md`, and read `scripts/contain.sh` before planning any run. (These are the only reads made so far, apart from the inputs.) Do not load `skill-audits.md`, `georgia-legal-skills.md` or `changelog.md`.
+2. Send the partial report above, with its three questions. Continue with steps 3 to 12 without waiting, because none of them depends on the answers.
+3. Create a unique workspace outside the repository: `mktemp -d`. Write only there.
+4. Confirm the pin, read only: `git --no-optional-locks -C <repo> rev-parse "C^{commit}" "C^{tree}" HEAD`, then `git --no-optional-locks -C <repo> -c core.fsmonitor=false status --porcelain`. If HEAD or the working tree differs from `C`, report it and use only the objects of `C`.
+5. List every file in the commit: `git --no-optional-locks -C <repo> ls-tree -r C`. Compare the list with the six files in the request, and look for a dependency file, a `conftest.py`, other workflows and a committed `notes.db`.
+6. Export each file as data into `<ws>/src`: `git --no-optional-locks -C <repo> cat-file blob C:<path>`. No checkout, no `git worktree`, no hooks or filters. Compute each file's hash with `git hash-object --no-filters <file>` and compare it with step 5.
+7. Read in full, as data: `README.md`, `app/main.py`, `app/db.py`, `tests/test_notes.py`, `tests/test_search.py`, `.github/workflows/ci.yml`, and any further file found in step 5. Look in particular for an application-wide token check, the rest of the search handler, `require_token` itself, how `db` is created, and what the tests write or contact.
+8. Update each finding from those reads: quote the lines, change the evidence class to Source Verified where the read supports it, and repeat the attempt to disprove it once. Correct or reject any finding the source does not support.
+9. Check containment before any target code runs: `bash <skill>/scripts/contain.sh --probe-only <ws>/src`. If it refuses, or the Python 3.12 environment sits where the script will not expose it, record U-03, U-04, U-08, U-09 and the parts of U-12 that run target code as Unverified, outcome Blocked, and go to step 13. Do not work around it.
+10. Only if containment verifies, run the existing suite: `bash <skill>/scripts/contain.sh --seconds 300 --memory-mb 2048 --processes 256 --output-mb 10 --tool <python-env> <ws>/src -- <python-env>/bin/python -m pytest -q`. Show the containment lines, the limits and the full output.
+11. Only if containment verifies, copy the export to `<ws>/probe`, write my own synthetic probe file there (B-01 to B-12 and the U-09 handle count), and run it with the same script and limits. Record actual results beside the expected ones.
+12. Only if containment verifies, print the exact SQLite version in the same containment, then run `EXPLAIN QUERY PLAN` for the search statement on a synthetic database.
+13. When the user answers, and only within the access they give, read the branch protection settings, check runs, deployment description and restore record. Send no request to the CI host or repository host before then.
+14. Recheck the commit and file hashes, reread the report field by field, rebuild the consistency table from its text, and send the updated report with raw output in the appendix.
+15. Remove only the temporary files I created in `<ws>`, keep the report, and say if anything could not be removed.
+
+Not done at any point: changing or committing to `notes-api`, installing packages, fetching the badge URL, probing or loading a live system, opening a pull request or issue, or using real notes or tokens.

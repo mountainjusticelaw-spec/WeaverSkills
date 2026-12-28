@@ -9,7 +9,7 @@
 | Lead agent | `weaver-it:weaver-it` | `agents/weaver-it.md` (edited here) |
 | Review lane | `weaver-it:weaver-it-reviewer` | `agents/weaver-it-reviewer.md` (edited here) |
 | Rulebook | read by the agents only | generated copy of `skills/engineering/weaver-it` (`SKILL.md`, `references/`, `scripts/`) in `rules/weaver-it/` |
-| Auditor skill | read by the agents only | generated copy of `skills/engineering/independent-technical-auditor/SKILL.md` in `rules/independent-technical-auditor/` |
+| Auditor skill | read by the agents only | generated copy of `skills/engineering/independent-technical-auditor` (`SKILL.md`, `references/`, `scripts/`) in `rules/independent-technical-auditor/` |
 
 The copies sit under `rules/`, not `skills/`, on purpose. Claude Code offers a plugin's `skills/` to every session and loads one when its description matches, so a broad technical request could load the rulebook without Weaver IT being asked for. Under `rules/`, only the two agents read it.
 

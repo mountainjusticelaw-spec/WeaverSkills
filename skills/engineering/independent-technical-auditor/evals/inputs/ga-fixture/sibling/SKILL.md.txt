@@ -1,0 +1,10 @@
+---
+name: test-ga-default-helper
+description: "Opens a default under the invented Georgia Test Code. For testing only."
+---
+
+# Test GA Default Helper
+
+Version 0.2.0. Invented for testing, not real law.
+
+A defendant in default may open the default within 30 days by paying costs (G.T.C. T-60-1).

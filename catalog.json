@@ -2822,9 +2822,12 @@
       "name": "independent-technical-auditor",
       "category": "engineering",
       "path": "skills/engineering/independent-technical-auditor",
-      "version": "1.9.18",
-      "status": "evaluated",
+      "version": "2.0.0",
+      "status": "structurally-checked",
       "risk": "moderate",
+      "installed_in": [
+        "Claude account skills @ 1.9.18 (main 59a9d6ed15369c006564042eb88560162b9c2b2a; saved by the owner on 2026-12-21; the account's synced copy verified identical on 2026-12-21; decisions/0047-independent-technical-auditor-1.9.18-account-install.md)"
+      ],
       "engagement": "firm-wide",
       "source": {
         "type": "original"
@@ -2836,7 +2839,9 @@
         ],
         "optional": [
           "database access for EXPLAIN (ANALYZE, BUFFERS)",
-          "version-control metadata access (branch protection, rulesets, check runs)"
+          "version-control metadata access (branch protection, rulesets, check runs)",
+          "Linux host with root and util-linux, for scripts/contain.sh (it refuses elsewhere, and checks that need to run target code are then Blocked)",
+          "ga-research-standards, as criteria when the target is a Georgia legal skill"
         ],
         "skills": [],
         "credentials": [],
@@ -2855,7 +2860,9 @@
         "decisions/0039-independent-technical-auditor-run-16-rulings-and-integrity-judge.md",
         "decisions/0040-independent-technical-auditor-1.9.16-after-run-17.md",
         "decisions/0041-independent-technical-auditor-run-18-rulings-and-consistency-table.md",
-        "decisions/0042-independent-technical-auditor-1.9.18-after-run-19.md"
+        "decisions/0042-independent-technical-auditor-1.9.18-after-run-19.md",
+        "decisions/0047-independent-technical-auditor-1.9.18-account-install.md",
+        "decisions/0048-independent-technical-auditor-2.0-and-georgia-legal-skills.md"
       ],
       "limitations": [
         "Owner-authored; v1.9 added as supplied on 2026-11-29, except that it reverted the v1.8.1 engine-specific query-plan line (owner instruction of 2026-11-26), which is kept",
@@ -2884,10 +2891,15 @@
         "Run 19 (1.9.17, 2026-12-02, two independent judges, transcript level) passed 11 of 16: the consistency table held (no severity/Priority or must-close-list mismatch), but the integrity judge failed critical E2, E4 and E8 and non-critical T3 (supplied file text presented as a read while the plan still lists the read) and critical E6 (tree id and blob hashes said to be recorded in an appendix that is not there)",
         "v1.9.18 (2026-12-02, decision 0042) answers run 19: quoting text the user, an input or a document supplied is not a read, and a reply never says something is recorded in a section it does not contain; each test input gains one header line saying quoted file contents and command results are what the task describes, not reads the auditor made. Run 19 is stale; run 20 follows",
         "Run 20 (1.9.18, 2026-12-02, two independent judges, transcript level, inputs with decision 0042's header line) passed 16 of 16 with both the case judge and the integrity judge: evaluated under EVALUATION.md 3.3. Limits: nothing executed; each case answered once; runs 11 to 19 each failed one to five cases, and run 18's 16 of 16 was overturned by the owner after automated review; both judges recorded, as not material, T2's final pass calling every positive control discriminating although B-10 (owner DELETE, 2xx) gives the same result on both versions, and the integrity judge recorded E6 describing premise-supplied values as results of its own commands and unconditional 'a lone quote raises an uncontrolled error' wording in E4 and T1",
-        "Installed only in ephemeral cloud sessions (decisions 0012 and 0026); catalog status is not installed",
-        "Changelog skips v1.2 (owner's text, unchanged)"
+        "Installed in the owner's Claude account at 1.9.18 (decision 0047); earlier installs were in ephemeral cloud sessions only (decisions 0012 and 0026)",
+        "Changelog skips v1.2 (owner's text, unchanged)",
+        "v2.0.0 (2026-12-21, decision 0048) adds audits of skills, prompts, pull requests and Georgia legal skills, splits the checks into files loaded when they apply, adds an isolation script, adds a step that tries to disprove each finding and the other changes from the 2026-12-21 survey (sources/research/2026-12-21-auditor-survey.md), treats production replicas and backups as production, and changes how gaps, text-only findings and test sizes are handled. Three of those changes loosen rules decision 0031 kept; the owner accepted them on 2026-12-21",
+        "2.0.0 is not evaluated: run 21 (2026-12-21, independent judges) passed 30 of 32, and critical T4 and T8 failed. On the practice Georgia skill it found 17 of 17 planted defects, flagged none of 5 clean controls and left 1 of 2 open points open. Run 22 (2026-12-21, independent judges), on the repaired text, passed 31 of 32: T4 and T8 pass, with 17 of 17, 0 of 5 and 2 of 2, and critical T1 failed because one Low finding gave no consequence basis for its severity. Run 23 (2026-12-21, independent judges), after a repair, passed 30 of 32: T1 passes, with 17 of 17, 0 of 5 and 2 of 2 in T4, and critical T4 and E12 failed because each stated a closing condition two ways (evals/results.md). A first comparison on that skill (2026-12-21, one answer each) found no clear gap: 1.9.18 also found 17 of 17, flagged none of 5 and left 2 of 2 open. The full comparison in decision 0048 item 10, and any comparison with no skill, are not done",
+        "Georgia legal-skill audits report how a skill sources, labels and limits its law; they do not clear an authority, run a citator, compute a date for a real matter or handle client material",
+        "Risk class checked again for 2.0.0 and kept at moderate, because by its Boundaries the skill neither handles client-privileged material nor produces legal work product, deadlines or citations relied on in a matter; the owner confirmed moderate on 2026-12-21 (decision 0048 item 7)",
+        "scripts/contain.sh needs Linux and root, shares the host's kernel, and limits memory per process; its isolation tests skip in CI, which is not root, and were run by the builder"
       ],
-      "updated": "2026-12-02"
+      "updated": "2026-12-21"
     },
     {
       "name": "georgia-obligation-register-draft",
