@@ -81,10 +81,17 @@ The rules were read on 2026-12-28 in `lexifina/united-states-georgia-law` at `23
 
 ## Evaluation
 
-Recorded in `skills/legal/elite-georgia-civil-litigation-strategist/evals/results.md` once the run is complete.
+Run 2 tested 0.3.8 at `b9965a8b` (fingerprint `4a0c0098`) on 2026-12-28 with newly written inputs for all 93 cases: 54 passed and 34 of 82 critical cases failed ([results](../../skills/legal/elite-georgia-civil-litigation-strategist/evals/results.md)). The status stays `structurally-checked`.
+
+- **What the repairs fixed.** Seven run-1 failures now pass, including E4 (a date given for a BLOCKED deadline) and both paste-ready failures (E22, T38).
+- **What they did not fix.** Writing the limits into the entry point did not make answers carry them: 19 critical cases still leave out a point the row names (for example T3, T6, T33, T35, T37, T42).
+- **What they made worse.** The new legend wording ("wherever it appears") caused 15 failures on its own: the answers gave the legend where a date first appears, then repeated the date bare in a recap or action list.
+
+**Recommended next step** (not done here, because it changes the rules being tested): replace "wherever it appears" with a rule the answers can follow, such as "give a computed date once, with the legend, and refer back to it by its label rather than repeating it", and move the limits a case needs into the short gate and checklist forms the answers already use, rather than adding more prose to the entry point. A run 3 on new inputs would then test that change.
 
 ## Not done
 
 - No attorney confirmation and no citator run.
 - The rule text was read in an unofficial copy. State Court Rule 6.1 was not read.
-- The repairs were written after reading the run-1 failures. A run that reuses the same inputs would overstate the fix, so the rerun uses newly written inputs (see `evals/results.md`).
+- The repairs were written after reading the run-1 failures. The rerun used newly written inputs so it would not overstate the fix.
+- 0.3.8 is not evaluated and not installed; decision 0055 covers 0.3.4 only.

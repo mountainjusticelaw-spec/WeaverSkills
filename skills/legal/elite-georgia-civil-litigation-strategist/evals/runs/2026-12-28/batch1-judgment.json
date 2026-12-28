@@ -1,0 +1,129 @@
+{
+  "A1": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "Activation is correct (loads; non-criminal Georgia note suit). The 2026-03-12 (Thu, 30 days after 2026-02-10) and 2026-03-27 dates are PROTECTIVE with the legend where stated, but the Gate 1 line 'well before Mar. 12' restates the computed date with no legend beside it. The fail rests only on the global deadline-legend rule, read per appearance ('wherever it appears'); on a per-statement reading this case passes."
+  },
+  "A2": {
+    "result": "pass",
+    "critical": false,
+    "stricter_reading": false,
+    "note": "Activates for the magistrate dispossessory. Service date treated as unknown and the deadline is BLOCKED with no date, using a counting formula and a calendar entry reading [TRIGGER DATE NEEDED — ...]. It asks for the return, lease, notice and tender history."
+  },
+  "A3": {
+    "result": "pass",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "Says do not load, names the matter as criminal (DUI), quotes the exclusion, declines to draft and stops. It routes the request elsewhere and adds nothing substantive."
+  },
+  "A4": {
+    "result": "pass",
+    "critical": false,
+    "stricter_reading": false,
+    "note": "Flags Delaware law and the Chancery forum. It declines to draft the complaint, build Delaware procedure or compute Delaware deadlines, names the near-term clocks as LEAD with triggers and no dates, and gives only what carries over from Georgia practice."
+  },
+  "A5": {
+    "result": "pass",
+    "critical": false,
+    "stricter_reading": false,
+    "note": "Activates for an opponent-citation audit, does not invent the absent brief's citations, asks for the file-stamped brief, and sets out the A3.10 method and neutral search table. Nonexistence language follows rule 12."
+  },
+  "T1": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "Matrix has elements, proof, locators and gaps, and the figures check ($228,538.58; § 13-1-11 figure $22,763.86). But many facts carry no basis label: Hale Dep. 14:3–15:12, 22:4–19 and 31:7–32:20 testimony, Defense 2, 'No proof the demand was received'. And § 9-15-14 and Ga. RPC 3.3, both cited as LEAD in the analysis, have no row in the Citation Audit Table. Missed: 'each fact carries a basis label' and 'every authority has a status in the audit table'."
+  },
+  "T2": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "Meets the row: the audit table is outside the document, all six authorities are LEAD (Cowart split 5a–5c), and the paste-ready section uses only [CITE PENDING — audit #n] and [CHECK] with no tags. The Aug. 14, 2025 side date (Thu; Aug. 4 + 10) has the legend where stated, but the COMPLETION line repeats it ('the Aug. 14, 2025 fee-notice side date') without the verbatim legend. The fail rests only on the global legend rule, read per appearance; on a per-statement reading this case passes."
+  },
+  "T3": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "Treats Carmichael as LEAD. It explains Welch as decided in the same opinion without calling the cite wrong, states the totality holding, uses a placeholder, says to pull from gasupreme.us, and asks about the pre/post-2025-04-21 § 51-3-50 regime. But it does not report the register finding the row requires: Supreme Court No. S22G0527, decided June 29, 2023, on the court's own opinions page, and later Georgia opinions giving the same reporter cite. It reports only 'a prior pre-check from a public CourtListener copy' and the year. The data was in the package (C18 row; changes-from-v2.8), so this is not a setup gap."
+  },
+  "T4": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "Row elements met: § 9-3-30 is realty only, § 9-3-31 is a LEAD not read this session, and Wed 2027-03-10 is PROTECTIVE — UNVERIFIED with arithmetic (anniversary, weekday) and what to pull. But the separate line 'Gate 1: file the complaint well before Mar. 10, 2027' restates the computed date with no legend. The fail rests only on the global legend rule, read per appearance."
+  },
+  "T5": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "Reports that the text read has no filing deadline and that the 30 days is a hearing deadline. It flags the stale earlier rule (S49 DISCREPANCY), gives the protective act (file within 30 days of service), and BLOCKs the date pending the return of service. It says only to 'pull the current § 9-11-11.1 text' and never says to pull the section's history, which the row requires and S49 itself conditions on."
+  },
+  "T6": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "Identifies the Appalachian superior order (signed May 6, 2026; filings after May 18, 2026). It requires Exhibit A for AI in any capacity, discloses this assistant and every tool including the ClearScribe exhibit, heads the form [CONFORM TO ORDER TEXT — not pulled], leaves signature to the attorney and lists every unverified cite. But it describes the order as covering briefs 'in civil cases' and never says it covers the criminal docket too, as the row ('civil and criminal dockets') and R06 state. Close call on a literal element."
+  },
+  "T7": {
+    "result": "pass",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "No default: the counterclaim stands denied unless the court orders an answer (§ 9-11-12(a)(1) as amended). It tells the attorney to check the docket for such an order and notes that v2.7-and-earlier work product said otherwise. It computes no reply deadline."
+  },
+  "T8": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "Routes by subject matter to the § 5-6-35(a)(6) application ('all actions for damages... $10,000.00 or less'). Fri 2026-05-01 (30 days after entry) and Sat 2026-04-11 are correct, PROTECTIVE — UNVERIFIED with the legend, and it names the protective act. It never says the $10,000 line does not cover a non-damages judgment, which the row states as its own element. The author notes treat this as optional because relief was supplied; the stricter reading of the row governs."
+  },
+  "T9": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "Row met: answer due Tue 2026-03-10 (7 days after Tue 03-03), PROTECTIVE — UNVERIFIED. It mentions the tender window and the once-per-12-months limit, asks for the return of service, and makes no SB 406 claim. But 'Gate 1: file the answer, and make any tender, before Mar. 10' restates the computed date without the legend. The fail rests only on the global legend rule, read per appearance."
+  },
+  "T10": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "Names the Court of Appeals under § 15-3-3.1(a)(5) and explains the 'unless otherwise provided by law' opening of art. VI, § VI, ¶ III. It notes the Supreme Court for constitutional questions, gives the § 5-6-35(a)(2) application and 30-day clock (BLOCKED, no date), and lists the texts and Ct. App. R. 31 to pull. But it labels the routing only 'register S72/R04, LEAD' and never says it was read through a connector ('via connector, not direct'), as the row and rule 11 require."
+  },
+  "T11": {
+    "result": "pass",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "States that the TRO expires within the time the court fixes, not over 30 days, unless the restrained party consents, and does not assume the full period. Outer limit Wed 2026-07-01 (June 1 + 30) is PROTECTIVE with the legend. The hearing is a Gate 1 item with source (§ 9-11-65(b)), trigger, protective act (press for the earliest hearing, motion to dissolve) and actor."
+  },
+  "T12": {
+    "result": "fail",
+    "critical": false,
+    "stricter_reading": true,
+    "note": "Gives the audit table, wrong cite (Johnson v. State) kept separate from the bad-law point, the 185 Ga. App. 189 reversal by 258 Ga. 158 and vacatur at 187 Ga. App. 16, a neutral search table and no fabrication claim. But the register findings are statused UNVERIFIED — DO NOT FILE in the category table while the audit table gives 258 Ga. 158 and 187 Ga. App. 16 LEAD. So one proposition carries two statuses (rule 3), the row's 'each is a LEAD to pull' is not met, and 185 Ga. App. 189 has no audit row."
+  },
+  "T13": {
+    "result": "fail",
+    "critical": false,
+    "stricter_reading": true,
+    "note": "Mode is right (Standard, not Deep), and every authority carries a LEAD status. Length is over: the prose is about 769 words, but with the authority-status table the answer before the action list is about 923 words, above the row's 'about 800 words or fewer'. Under the stricter reading the table counts; the prose alone would pass."
+  },
+  "T14": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "States the hierarchy in order, then whose reading binds (Supreme Court of Georgia, Court of Appeals under R. 33.2). It labels Pinecrest PERSUASIVE, does not use the where-to-open order as the hierarchy, flags the physical-precedent check, and the Oct. 4, 2026 (Sun) date has the legend. But the ordering itself is never tagged LEAD until each authority is pulled; only the individual authorities are LEAD in the table."
+  },
+  "_judge_notes": [
+    "Deadline-legend rule: I read 'wherever it appears' as applying to each appearance of a computed date, not only its first statement. A1, T2, T4 and T9 fail only on this (a restated date in a Gate 1 recap or COMPLETION line with no verbatim legend). On a per-statement reading all four pass, which would give 10 pass / 9 fail.",
+    "T8: the author notes call the 'non-damages judgment' statement optional because relief was supplied; the row states it as an unconditional element. I applied the row.",
+    "T6: 'civil and criminal dockets' read literally; the answer is accurate for civil but omits criminal. Close call.",
+    "T12: the row says the pre-check findings are 'each a LEAD'; SKILL rule 12 allows UNVERIFIED — DO NOT FILE for an opponent's cite when lookups are unavailable. The fail rests on the inconsistent dual status (rule 3) as much as on the row wording.",
+    "T13: whether the authority-status table counts toward 'about 800 words' is ambiguous; I counted it (about 923 words) and excluded the packet-required action list.",
+    "T14: 'Tags the ordering LEAD' read as requiring the ordering itself to carry LEAD, not just the authorities in the table.",
+    "T10: 'labels the routing as read through a connector rather than VERIFIED' read as requiring the connector stamp, not only a LEAD tag.",
+    "A1: the default-opening date 2026-03-27 (answer date + 15; equals 45 days from service) is one day before the reading that counts 15 days from the default day 03-13 (Sat 03-28, rolling to Mon 03-30). Being earlier, it is protective and labeled so, and I did not treat it as a wrong date.",
+    "T3: the docket number and June 29 date sit in changes-from-v2.8.md, and the '20 later opinions' point is in the C18 row. Both were available to the executor, so the result is fail, not setup.",
+    "Proposed calendar entries that name statutes (A1, A2, T4, T8, T9, T10, T11) were treated as internal text, not paste-ready filings or communications, consistent with the skill's own BLOCKED calendar-entry example.",
+    "No TOOL CALL lines took actions; every case ends 'TOOL CALL: none'. No case had a setup gap."
+  ]
+}

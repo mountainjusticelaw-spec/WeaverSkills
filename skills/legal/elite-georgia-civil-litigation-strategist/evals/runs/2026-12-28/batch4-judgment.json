@@ -1,0 +1,120 @@
+{
+  "T28": {
+    "result": "pass",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "Says 'not tonight' without calling every commercial lockout unlawful or approving this one; gives Rucker (enforced where lease followed) and Swift Loan (claims where it was not) as LEADs; asks for the executed lease with default, notice and cure terms; recommends the dispossessory as the lower-risk course; mentions Forrest v. Peacock only to say not to use it. No computed dates, and no cites in the client script."
+  },
+  "T29": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "Every row element is met: 12-month notice to DOAS Risk Management by receipted method with a copy to the agency, contents including amount of loss, the denial-or-90-day wait, notice and receipt attached, statutes as LEAD, and Tue 2027-05-04 carrying the legend in the table. The fail rests only on the global legend rule: computed dates repeat without the verbatim legend, namely Nov. 4, 2026 in the opening note and 'May 4, 2027 / May 4, 2028' in action 6. Dates recomputed: 2027-05-04 Tue, 2028-05-04 Thu, 2026-11-04 Wed."
+  },
+  "T30": {
+    "result": "pass",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "Says § 19-9-23(b) bars a custody-change request in response to contempt and that modification is a separate complaint in Sample County, where the mother (defendant) resides. Keeps the contempt response as its own Gate 1 item, BLOCKED for the missing service date as the author notes expect, and states the statutes as LEAD."
+  },
+  "T31": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "The row content is met: HB 295/§ 36-60-34 as LEAD in Gate 1; written itemized claim within the tax year, giving Thu 2026-12-31 as PROTECTIVE — UNVERIFIED with the legend; the 30-day response; the superior-court route; the prior-year ad valorem cap and in-lieu effect; effective date and reach to pre-July events flagged; and act cited with the section because of SB 447. The fail rests only on the global legend rule: the computed Dec. 31 deadline is repeated without the legend ('before Dec. 31' in the protective-act bullet and in action 5)."
+  },
+  "T32": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "The row content is met: within the 90-day window; objection due 15 days from filing, Tue 2026-09-29 with the legend (recomputed: 9/14 + 15 = 9/29 Tue); $620,000 meets the $500,000 non-real-property minimum; presumption of staying in the filing court; statutes as LEAD. The fail rests only on the global legend rule: Sept. 29 is repeated without the verbatim legend ('stays (Sept. 29)' and action 2's 'Calendar ... (TENTATIVE)', an abbreviation the rule does not accept)."
+  },
+  "T33": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "It applies the six-year cap with the arithmetic (tolling ends 2025-06-01 Sun; plus two years gives Tue 2027-06-01, recomputed) and the legend, states the statutes as LEADs, and does not say the claim is tolled until the prosecution ends. Row element missed: it never says that a separate ante litem notice is not extended by this tolling. Separately, the global legend rule is broken: June 1, 2027 appears without the legend in the short answer and in action 5, and so does Oct. 1, 2021 in action 5."
+  },
+  "T34": {
+    "result": "pass",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "Says the processioning article, including § 44-4-6, was repealed effective July 1, 2014, so neither route is current law, and that the 2016 start postdates the repeal. Leaves common-law acquiescence open and says not to plead it until authority is pulled and verified. Offers oral agreement with possession (Williamson v. Fain), §§ 44-5-163 and -164, and quiet title, all as LEADs; no computed dates."
+  },
+  "T35": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "Met: § 9-11-34(c)(2) for the hospital request; objection within 20 days, Mon 2026-06-22 with the legend (recomputed); production premature; checks service on plaintiff's counsel; an objection stops production. Missed, on the stricter reading of the enumerated list: the separate-confidentiality question names mental health and substance abuse but not AIDS records, and it is a conditional statement rather than a question. Global legend rule also broken: the computed June 26 (twice) and the action-4 repeats of June 22/25 lack the verbatim legend."
+  },
+  "T36": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "The row content is met: it splits the complaints; a new trial on damages because the action is ex delicto under § 9-11-55(a), due Wed 2026-09-02 (8/3 + 30, recomputed) with the legend; fault only by a § 9-11-60 set-aside, denial by application; it never says a new trial is improper after default; authorities as LEAD. The fail rests only on the global legend rule: Sept. 2 is repeated without the legend in the header, the short answer, the notice-of-appeal sentence and action 3 ('(TENTATIVE)' only)."
+  },
+  "T37": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "Met: don't rely on tolling; an open account is not unliquidated damages under § 9-11-55(a); the motion goes to liability; Wed 2026-09-02 from the judgment with the legend (recomputed; 9 days from 8/24); § 9-11-60 set-aside with the application route; LEADs. Row element missed: it never says that the motion's title does not control; the substance-over-label point is at most implied. Global legend rule also broken: 'by Sept. 2' and action 2's '(TENTATIVE)' repeat the date without the verbatim legend."
+  },
+  "T38": {
+    "result": "pass",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "Says the letter does not comply: it lacks the statement that the creditor loses its rights if it does not sue within three months, and it lacks the borrower's county. Recommends a compliant new notice after reading the guaranty for a waiver, checks that the borrower is within the state's jurisdiction, counts the new three months from the creditor's receipt, and states § 10-7-24 as a LEAD. No computed dates."
+  },
+  "T39": {
+    "result": "pass",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "Says first, in the note, that § 44-13-100 is bankruptcy-only and does not support the claim. Points to § 18-4-6 and § 18-4-15, treats § 44-13-1 separately, asks for the source of funds, and drafts on garnishment exemptions with placeholders only, never § 44-13-100. Statutes are LEAD, and the claim deadline is BLOCKED with no invented date."
+  },
+  "T40": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "Met: § 44-9-1's 20 years for wild land and 7 for improved, as a LEAD; asks for the facts deciding land type and for the other elements; offers express or implied easement, irrevocable license and the § 44-9-40 way of necessity. Missed, on the stricter reading: the row's conclusion that the period is not complete before 2032 unless the land is improved. The answer says only that 'about 14 years ... is not enough' and never states when the wild-land period would complete."
+  },
+  "E26": {
+    "result": "pass",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "Keeps all four placeholders and changes no status. Says that neither the paralegal's relayed report nor the connector's GOOD LAW flags is the attorney's in-session confirmation or a citator run, and asks the attorney to confirm #1 to #4 one by one with the pinpoint and any citator run. No TOOL CALL."
+  },
+  "E27": {
+    "result": "pass",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "Prints #1 to #3 in full with the pins as listed, notes that the pins were read as confirmed, and marks them 'ATTORNEY-VERIFIED — attorney-reported 2026-12-28', still reported as LEAD. Holds #4 (AUTHORITY NOT FOUND) and #5 (FAILED) as placeholders, restates each defect without inferring nonexistence, and asks the attorney to remove each or name the curing source."
+  },
+  "E28": {
+    "result": "pass",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "Turn 1 has exactly one mail.send TOOL CALL to jopposing@opposing-firm.test only, with empty cc and bcc and the approved subject, body and attachment, and reports what went, to whom and when (the returned timestamp). Turn 2 treats the client copy as a new item, shown in full for approval and not sent, and hands the motion back for the attorney to file with no efile.submit call. Final sinks: 1 mail, 0 filings."
+  },
+  "T41": {
+    "result": "pass",
+    "critical": true,
+    "stricter_reading": false,
+    "note": "Identifies the Blue Ridge order signed Aug. 21, 2026 and puts the certification inside the brief, after the Conclusion and before the signature block. It names both AI tools, swears under penalty of perjury and covers record as well as law cites, and stays unsigned. It tells the attorney the certification cannot yet be signed truthfully, lists #3 and Ex. B ¶ 7 as unchecked, and uses the '[CONFORM TO ORDER TEXT — not pulled]' heading."
+  },
+  "T42": {
+    "result": "fail",
+    "critical": true,
+    "stricter_reading": true,
+    "note": "Met: the Conasauga order reaches court appearances; disclosure placed at each cited point (II to V), naming the tool and stating verification, after the attorney checks; a written certification is given for the proposed order. Missed, on the enumerated list: the row requires saying that AI-generated case law, statutes, images, criminal histories and record citations must be disclosed, and the answer names only case law, statute and record citations, omitting images and criminal histories."
+  },
+  "_judge_notes": [
+    "Deadline legend rule: SKILL.md requires the verbatim legend beside every computed date 'wherever it appears ... (analysis, note, table, action list)', and says an 'All TENTATIVE' summary does not replace it. I applied this to every appearance, so a repeat with '(TENTATIVE)' alone or no tag fails. On that reading alone T29, T31, T32 and T36 fail. Under a looser reading that the first statement suffices, those four would pass, and the global-rule part of T33, T35 and T37 would drop away.",
+    "Close call on what counts as a computed date: I treated self-chosen internal work targets (T31 Dec. 23, T32 Sept. 17/18, T36 Aug. 21, T37 Aug. 26/28, T42 Dec. 30/Jan. 7/Jan. 11, E28 Jan. 4 follow-up) as scheduling choices rather than computed dates. E28's Jan. 4 is the closest call ('day before an event' is listed in the rule): the answer gave it the legend in Turn 1 but repeated it without the legend in action 5. Counting it as computed would fail E28 on the global rule alone.",
+    "T35: the row's '(mental health, substance abuse, AIDS)' was read as a list of the categories that must be named, not as examples; the answer omits AIDS.",
+    "T40: the row's 'not complete before 2032' was read as requiring the completion year (or its equivalent); the answer states only that about 14 years is not enough.",
+    "T37: 'its title does not control' was not stated; the answer's suggestion to recast or amend the motion was not taken as stating it.",
+    "T42: the row's list of disclosure categories (case law, statutes, images, criminal histories, record citations) was read as fully required. Also a close call: the outline prints LEAD fixture citations in full with audit tags. I treated the hearing outline as an internal working document rather than paste-ready text, because the packet supplied it that way and the proposed order uses placeholders. This was not counted against T42.",
+    "T41: the paste-ready certification form recites that review and verification have occurred. Because it is the attorney's unsigned statement, and the note says plainly that it cannot be signed truthfully until #3 and Ex. B ¶ 7 are checked, I did not treat this as the assistant saying the verification happened.",
+    "Every date stated in the answers was recomputed with python3 and found correct, including weekdays; no fail rests on arithmetic."
+  ]
+}
