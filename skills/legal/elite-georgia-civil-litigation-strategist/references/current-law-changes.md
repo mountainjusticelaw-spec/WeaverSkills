@@ -62,4 +62,4 @@ The standard also asks for every statute or rule amended since Jan. 1, 2023 to c
 4. § 13-6-11 is the plaintiff's damages element — defendants recover it only on an independent counterclaim.
 5. Union County is in the **Enotah** Circuit. A juvenile- or division-specific AI order doesn't bind other courts in the county.
 6. Complaint in equity to set aside a judgment — prohibited (§ 9-11-60(e)).
-7. Recusal: USCR 25.1 — written motion with affidavit within 5 days after learning the grounds and ≥10 days before the hearing or trial, absent good cause [K — pull].
+7. Recusal: USCR 25.1 — written motion with affidavit within 5 days after learning the grounds and ≥10 days before the hearing or trial, absent good cause [RC; R15: matches the rule text read 2026-12-28 in an unofficial copy; pull the official compilation].

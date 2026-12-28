@@ -2481,7 +2481,7 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.3.7",
+      "version": "0.3.8",
       "status": "structurally-checked",
       "installed_in": [
         "Claude account skills @ 0.3.4 (main dd8d5a0; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0055-strategist-034-supervised-install.md). 0.3.5, 0.3.6 and 0.3.7 are not installed: that approval covers 0.3.4 only"
@@ -2519,7 +2519,8 @@
         "knowledge/records/2026-12-22-civil-strategist-035-official-text.md",
         "knowledge/records/2026-12-22-civil-strategist-036-tort-reform-cases.md",
         "knowledge/records/2026-12-22-civil-strategist-037-case-check.md",
-        "sources/research/2026-12-22-case-archive-check/README.md"
+        "sources/research/2026-12-22-case-archive-check/README.md",
+        "knowledge/records/2026-12-28-civil-strategist-038-eval-repairs.md"
       ],
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope",
@@ -2538,9 +2539,10 @@
         "0.3.4 (2026-12-22): corrects the rule on new-trial motions after a default judgment (found by an outside audit of 0.3.1), the contents of a § 10-7-24 notice to sue, garnishment exemptions, and prescriptive private ways through wild lands; notes HB 1024, HB 1470 and the duplicate § 36-60-34 (2026); cases T36 to T40 added and T31 revised, not run. Statutes read in unofficial Code text and cases as passages; no citator and no attorney confirmation. The installed 0.3.1 has the uncorrected text",
         "0.3.5 (2026-12-22): four court AI-use orders read in full from signed copies (Appalachian superior and juvenile, Blue Ridge, Conasauga; the Conasauga copy came from a law firm's page), with wording, placement and the Conasauga oral-argument duty; circuit map and Business Court windows corrected; HB 413 added and HB 1470, HB 1208, HB 1344, SB 406 and HB 295 stated from the acts' page images; extracted text of an amending act is no longer a basis for a current rule; cases T41 to T44 and E33 added, not run. No attorney has confirmed it",
         "0.3.6 (2026-12-22): adds the appellate decisions that have applied SB 68 (2025) (closing argument, which pending cases it reaches, the three-phase trial, proof of fees, medical-bill discovery) and the 2026 decisions on the medical-malpractice damages cap; warns against splitting possession and rent between two courts; cases T45 to T49 added, not run. Opinions read in part through a research connector; no citator and no attorney confirmation. Not covered by the install approval for 0.3.4",
-        "0.3.7 (2026-12-22): case holdings checked against the opinions; Grace Bros., Penny Profit, Cooper Tire, Long, Roney, Durland, Carmichael, Love and the Almanza register row corrected or completed; Ray v. Stinson limited by Curran v. Scharpf; Thomas v. Dickson, Johnson v. DeKalb County, Fidler and Otu added; individual judges' AI orders listed as leads; cases T50 to T55 added and T3 revised, not run. Later history was searched by word through Dec. 21, 2026, which is not a citator; no attorney confirmation. Not covered by the install approval for 0.3.4"
+        "0.3.7 (2026-12-22): case holdings checked against the opinions; Grace Bros., Penny Profit, Cooper Tire, Long, Roney, Durland, Carmichael, Love and the Almanza register row corrected or completed; Ray v. Stinson limited by Curran v. Scharpf; Thomas v. Dickson, Johnson v. DeKalb County, Fidler and Otu added; individual judges' AI orders listed as leads; cases T50 to T55 added and T3 revised, not run. Later history was searched by word through Dec. 21, 2026, which is not a citator; no attorney confirmation. Not covered by the install approval for 0.3.4",
+        "0.3.8 (2026-12-28): repairs the rules behind the first evaluation run's failures (run on 0.3.4): a rule is stated with the limits written in its reference passage; the tentative legend sits beside every computed date, side dates and roll-forwards included; a BLOCKED deadline gets no worked example and its calendar entry is offered as text; paste-ready text is defined to include notices, letters and reply sentences; gate 1 items carry the protective act and who acts; review coverage comes first; open theories are not pleaded without authority. USCR 4.3 (amended Nov. 5, 2026), the USCR 6.1 24-hour e-mail notice and USCR 25.1 timing read in an unofficial copy (R13 to R15, LEAD). Built on the 0.3.7 branch (PR #162), not yet merged"
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-28"
     },
     {
       "name": "ga-domestic-relations",
