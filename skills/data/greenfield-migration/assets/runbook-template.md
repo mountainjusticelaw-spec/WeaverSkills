@@ -65,10 +65,14 @@ Decision owner: <name>. After any rollback: review within 24h (root cause, plan 
 |---|---|---|---|---|
 | R1 | | | | |
 
-## Post-cutover (T+0 → T+14d)
+## Post-cutover (T+0 → T+30d)
+
+The old system stays read-only through this period and into decommissioning (07-decommission.md keeps it for the agreed 30-90 days); rollback stays available until the Q2 decision.
 
 | # | When | Owner | Check |
 |---|---|---|---|
 | Q1 | T+1h | | Smoke checks repeated with real users |
-| Q2 | Daily | | Reconciliation report |
-| Q3 | T+14d | | Decision: proceed to decommission (07-decommission.md) |
+| Q2 | T+24h to T+72h | | Close watch: extra support on duty; decision recorded on whether rollback is still needed |
+| Q3 | Daily, first week | | Reconciliation report; gate metrics against the 00-brief.md baseline |
+| Q4 | Weekly, to T+30d | | Metrics against the success criteria and "what should get better" outcomes |
+| Q5 | T+30d | | Decision: proceed to decommission (07-decommission.md), with the read-only end date set |

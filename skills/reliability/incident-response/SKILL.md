@@ -4,7 +4,7 @@ description: Run an incident response workflow — triage, communicate, and writ
 metadata:
   argument-hint: "<incident description or alert>"
 ---
-<!-- Modified by WeaverSkills on 2026-10-31, 2026-11-28 and 2026-12-10; see CHANGES.md. -->
+<!-- Modified by WeaverSkills on 2026-10-31, 2026-11-28, 2026-12-10 and 2026-12-23; see CHANGES.md. -->
 
 # Incident Response
 
@@ -69,6 +69,7 @@ Provide clear, factual updates at regular cadence. Include: what's happening, wh
 **Severity:** SEV[1-4] | **Status:** Investigating | Identified | Monitoring | Resolved
 **Impact:** [Who/what is affected]
 **Last Updated:** [Timestamp with time zone, e.g. 14:32 UTC]
+**Next Update:** [Time with time zone, e.g. 15:00 UTC]
 
 ### Current Status
 [What we know now]
@@ -145,6 +146,7 @@ Run one chain per contributing factor that matters. Stop at a condition in the s
 
 If the incident may involve unauthorized access to, or exposure of, systems or data, add these steps to the workflow above:
 
+- Rate severity by the data and access at risk, not only by availability. The table above measures outages, so a suspected exposure of client or personal data with every service still up would wrongly land at SEV3 or SEV4. Use the organization's security severity scale if it has one; otherwise treat it as at least SEV2 until its scope is known, and say that this is the default being applied.
 - Record when and how the incident was discovered, and by whom, in the timeline from the start.
 - Propose that logs, snapshots, and access records be preserved before affected systems are changed. Where containment cannot wait, record each change made and what evidence it may have overwritten.
 - Keep the circle small: draft updates only for the people who need to know, and leave details of the weakness and of affected individuals out of broad channels.
