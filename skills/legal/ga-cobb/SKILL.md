@@ -237,17 +237,24 @@ courts (e.g., drug/mental-health courts) but does not participate in a
 business-case division. A qualifying commercial case may still belong
 in the **Georgia State-wide Business Court** (O.C.G.A. ch. 15-5A:
 § 15-5A-3 sets its authority and § 15-5A-4 how a claim comes before
-it, both as amended by HB 1185 (2026), Act 460, from July 1, 2026).
-That act adds "internal entity claims" (defined in new § 14-1-1) to
-the court's authority, and bars a defendant from having one
-transferred out when the entity's governing documents require the
-business court or the entity is a public company or a listed kind of
-securities issuer; it extends the period to remove a pending case by
-agreement of all parties from 60 days to one year after filing;
-extends the period for a petition to transfer after service of the
+it, both as amended by HB 1185 (2026), Act 460). The act applies to
+claims and proceedings initiated on or after July 1, 2026 (Section 21).
+It adds "internal entity claims" (defined in new § 14-1-1) to the
+court's authority. Such a claim cannot be transferred out on a
+defendant's objection, and the business court may not send it back or
+refuse it, when the entity's governing documents require the business
+court, or the entity is a public company, a private company making a
+Regulation A tier-two offering or a Regulation D sale, or an entity made
+up only of accredited investors (§ 15-5A-4(a)(1)(B), (b)); if filed in superior or state court, such a
+claim comes in by removal under new (a)(4), to which the periods below
+do not apply. For other claims, the period to remove a pending
+case by agreement of all parties goes from 60 days to one year after
+filing, and the period for a petition to transfer after service of the
 initial pleading from 60 to 90 days, with 15 days (formerly 30) to
-object; and leaves the 60-day period after a later paper unchanged.
-Read the enrolled act before advising on that route.
+object; the 60-day period after a later paper, and its 30-day
+objection, are unchanged. New (c) requires the superior or state court
+to certify a transfer or removal on receiving the business court's
+order. Read the enrolled act before advising on that route.
 
 ## Cobb traps for non-Cobb filers
 

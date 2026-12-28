@@ -122,7 +122,7 @@ Several `ga-law-references` rows sit in stored statute text copied from FindLaw 
 
 ### Review of the listed rows (2026-12-28)
 
-Done by Claude on branch `fix/2026-acts-citations` from `main` at `c3745552`, for B-224. Each act was read as passed from legis.ga.gov with `act_markup.py`, which shows the struck and underlined text that pdftotext drops (Verified: script run on the downloaded PDFs; its marking of HB 1185 matched the reading recorded in the [scan's README](../2026-12-22-repo-scan/README.md)). What each act changed is stated from that reading; nothing here was checked against a consolidated Code text, and no skill was evaluated.
+Done by Claude on branch `fix/2026-acts-citations` from `main` at `c3745552`, for B-224. Each act was read as passed from legis.ga.gov with `act_markup.py`, which shows the struck and underlined text that pdftotext drops (Verified: script run on the downloaded PDFs; its marking of HB 1185 matched the reading recorded in the [scan's README](../2026-12-22-repo-scan/README.md)). What each act changed is stated from that reading; nothing here was checked against a consolidated Code text, and no skill was evaluated. A separate agent, given the diff and the marked act texts but not this reasoning, then checked every claim in the edits: it found no wrong number or date, and found omissions in `ga-cobb` (the act applies to claims initiated on or after July 1, 2026; new § 15-5A-4(a)(4), (b) and (c)) and `ga-discovery` ("Unless the court orders otherwise"; the "this state" change), and smaller ones in the notes. Each was re-read in the act and corrected in the same PR (Verified).
 
 **Changed (5 skills):**
 

@@ -4,7 +4,7 @@
 
 | File | Change |
 |---|---|
-| `references/attack-matrix.md` | The forgery and card-fraud row now names HB 447 (2026), Act 627, for new § 16-9-64 and states its elements' common intent to defraud and the 1-to-10-year, $5,000 penalty in § 16-9-64(f). The row cited only GA-L-26-10, an ID in the Apex authority map, which is not in this package. Verified 2026-12-28 from the act as passed (legis.ga.gov document 20252026/249036). |
+| `references/attack-matrix.md` | The forgery and card-fraud row now names HB 447 (2026), Act 627, for new § 16-9-64 and states that each offense, including use of a card so obtained under (e), requires intent to defraud, and the 1-to-10-year, $5,000 penalty in § 16-9-64(f). The row cited only GA-L-26-10, an ID in the Apex authority map, which is not in this package. Verified 2026-12-28 from the act as passed (legis.ga.gov document 20252026/249036). |
 
 ## 0.2.7 (2026-12-22) — rest of the later history, read in the later opinions (B-233)
 

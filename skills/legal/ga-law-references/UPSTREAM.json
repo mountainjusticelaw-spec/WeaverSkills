@@ -145,11 +145,11 @@
       },
       "references/ga-statutes-debt/title-44-ch-7-landlord-tenant.md": {
         "status": "modified",
-        "sha256": "df85a78f7fb4387bab61bef3d7ecd2c61a8e0755ce11120637829a06f76af02f"
+        "sha256": "619754d19a1eb4e44cc1b9dbfeb23ca70fa5b63c30906b8fe9834b7f9ec718a5"
       },
       "references/ga-statutes-debt/title-9-ch-11-civil-practice-act.md": {
         "status": "modified",
-        "sha256": "c44a6765426bd47cc7ff69c4923c5dd71ec17b46c3ea36fb506956dbc3efb9b4"
+        "sha256": "6468be1466f95d563e53b202d15657b51dfc2e2a257fdd90aee52eeb095d2341"
       }
     }
   }
