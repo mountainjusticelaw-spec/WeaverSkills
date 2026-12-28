@@ -372,23 +372,24 @@
       "name": "systematic-debugging",
       "category": "engineering",
       "path": "skills/engineering/systematic-debugging",
-      "version": "0.1.0",
-      "status": "evaluated",
+      "version": "0.2.0",
+      "status": "structurally-checked",
       "risk": "low",
       "engagement": "firm-wide",
       "source": {
         "type": "upstream",
         "url": "https://github.com/obra/superpowers",
-        "revision": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+        "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
         "license": "MIT",
         "path": "skills/systematic-debugging",
-        "retrieved": "2026-10-31",
+        "retrieved": "2026-12-27",
         "modified": true
       },
       "dependencies": {
         "required": [],
         "optional": [
-          "bash, find, npm (find-polluter.sh, npm projects only)"
+          "bash, find, npm (find-polluter.sh, npm projects only)",
+          "python3 (the script's regression tests only)"
         ],
         "skills": [
           "test-driven-development",
@@ -401,17 +402,16 @@
         "skills/engineering/systematic-debugging/INSPECTION.md",
         "skills/engineering/systematic-debugging/CHANGES.md",
         "skills/engineering/systematic-debugging/evals/results.json",
-        "reviews/daily/2026-12-01.md"
+        "reviews/daily/2026-12-01.md",
+        "reviews/daily/2026-12-27.md"
       ],
       "limitations": [
         "find-polluter.sh works only with npm and is a linear search, not bisection",
         "TypeScript example is illustrative and not runnable as-is",
-        "Pressure-test prompts reference an outdated upstream path",
-        "find-polluter.sh reports 'No polluter found - all tests clean!' with exit 0 when the checked path already exists before the run (every test is skipped); remove the path first and read the skip warnings",
-        "condition-based-waiting.md calls waitFor with one argument in its Quick Patterns table, but the implementation shown requires a description argument",
-        "Upstream v7.0.2 removed CREATION-LOG.md and the test-*.md scenarios; kept here because evals/cases.md T2 and E2 use them (B-152)"
+        "find-polluter.sh stops with exit status 2, not a result, when the checked path exists before the run or no test file matches; remove the path and check the pattern, then run it again",
+        "Not evaluated at 0.2.0: the 2026-12-27 run failed critical T1 (no new failing test written when the fixture's existing test already failed; the case and SKILL.md Phase 4 disagree, an owner question) and E2 (announced production rollback and failover without approval); E2 was repaired afterwards in SKILL.md and not re-run (B-236)"
       ],
-      "updated": "2026-12-01"
+      "updated": "2026-12-27"
     },
     {
       "name": "test-driven-development",

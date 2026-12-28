@@ -286,6 +286,24 @@ class ValidatorTests(unittest.TestCase):
         upstream.main(["upstream.py", "record-local", "--dest", str(self.skill), "--date", "2026-10-31"])
         self.assertEqual(self.errors(), [])
 
+    def test_eval_fixture_in_imported_package_is_recorded_by_record_local(self):
+        # EVALUATION.md 3.2: a file under evals/ other than cases.md and the result
+        # records is a local addition; record-local must record it so the
+        # validator accepts the package.
+        self.write_upstream_manifest()
+        (self.skill / "evals").mkdir(exist_ok=True)
+        (self.skill / "evals" / "cases.md").write_text("cases\n", encoding="utf-8")
+        (self.skill / "evals" / "scenarios").mkdir()
+        (self.skill / "evals" / "scenarios" / "s1.md").write_text("Scenario.\n", encoding="utf-8")
+        (self.skill / "CHANGES.md").write_text("evals/scenarios/s1.md: fixture added.\n", encoding="utf-8")
+        self.write_catalog([entry(status="retrieved", source=dict(self.UPSTREAM, modified=True))])
+        self.assert_error("local record missing or out of date for ['evals/scenarios/s1.md']")
+        upstream.main(["upstream.py", "record-local", "--dest", str(self.skill), "--date", "2026-12-27"])
+        recorded = json.loads((self.skill / "UPSTREAM.json").read_text())["local"]["files"]
+        self.assertEqual(recorded["evals/scenarios/s1.md"]["status"], "added")
+        self.assertNotIn("evals/cases.md", recorded)
+        self.assertEqual(self.errors(), [])
+
     def test_local_record_tracks_current_content_and_keeps_upstream_hashes(self):
         manifest = self.write_upstream_manifest()
         (self.skill / "CHANGES.md").write_text("references/guide.md: clarified.\n", encoding="utf-8")

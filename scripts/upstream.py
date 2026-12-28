@@ -43,7 +43,10 @@ from pathlib import Path, PurePosixPath
 MANIFEST = "UPSTREAM.json"
 # Files the firm adds to a package; never part of the upstream comparison.
 FIRM_FILES = {MANIFEST, "INSPECTION.md", "CHANGES.md"}
-FIRM_DIRS = {"evals"}
+# The firm's case and result records under evals/. Any other file there (case
+# fixtures, prompts, run artifacts) is a local addition and is recorded, the same
+# rule scripts/validate.py applies (FIRM_EVAL_FILES there).
+FIRM_EVAL_FILES = {"evals/cases.md", "evals/results.md", "evals/results.json"}
 # Same set as scripts/validate.py PROHIBITED_PACKAGE_PARTS.
 PROHIBITED_PACKAGE_PARTS = {".git", "__pycache__", ".venv", "venv", "node_modules", ".pytest_cache",
                             ".mypy_cache", ".ruff_cache", ".tox", ".DS_Store", "Thumbs.db"}
@@ -143,7 +146,7 @@ def diff(args: argparse.Namespace) -> int:
     known = set(manifest["files"]) | FIRM_FILES
     for path in sorted(dest.rglob("*")):
         rel = path.relative_to(dest).as_posix()
-        if path.is_file() and rel not in known and rel.split("/", 1)[0] not in FIRM_DIRS:
+        if path.is_file() and rel not in known and rel not in FIRM_EVAL_FILES:
             out.extend(difflib.unified_diff([], path.read_text(encoding="utf-8", errors="replace").splitlines(keepends=True),
                                             fromfile="/dev/null (added locally)", tofile=f"local/{rel}"))
     sys.stdout.write("".join(out))
@@ -165,7 +168,7 @@ def local_changes(dest: Path, manifest: dict) -> dict[str, dict]:
     for path in sorted(dest.rglob("*")):
         rel = path.relative_to(dest).as_posix()
         if (path.is_file() and rel not in upstream_files and rel not in FIRM_FILES
-                and rel.split("/", 1)[0] not in FIRM_DIRS
+                and rel not in FIRM_EVAL_FILES
                 and not any(part in PROHIBITED_PACKAGE_PARTS for part in path.relative_to(dest).parts)):
             changes[rel] = {"status": "added", "sha256": sha256(path.read_bytes())}
     return dict(sorted(changes.items()))

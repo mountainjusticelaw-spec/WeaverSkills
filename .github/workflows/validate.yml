@@ -110,6 +110,9 @@ jobs:
       - name: skill-discovery-assessment tests (standard library only)
         working-directory: skills/skill-engineering/skill-discovery-assessment
         run: python3 -B -m unittest discover -s tests -v
+      - name: systematic-debugging find-polluter.sh tests (standard library only)
+        working-directory: skills/engineering/systematic-debugging
+        run: python3 -I -B -m unittest discover -s tests -v
       - name: security-audit validator tests (Node built-in test runner)
         working-directory: skills/security/security-audit
         run: node --test *.test.cjs
