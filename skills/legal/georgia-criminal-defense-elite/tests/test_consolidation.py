@@ -132,9 +132,12 @@ class Consolidation(unittest.TestCase):
 
     def test_overruled_cases_carry_their_history(self):
         # Every line that cites one of these reporter pages must also name the later decision or its ledger row.
-        # Covers only the four cases listed; it does not look for other overruled cases (see the 2026-12-22 case check).
+        # Thornton (253 Ga. 524) is listed because it is wrongly called overruled; its row says so.
+        # Covers only the cases listed; it does not look for other overruled cases (see the 2026-12-22 case check).
         later = {'302 Ga. App. 60': ('Scott', 'AL-1'), '292 Ga. App. 540': ('Sentinel', 'AL-3'),
-                 '271 Ga. App. 138': ('Sentinel', 'AL-3'), '226 Ga. App. 387': ('Bliss', 'AL-6')}
+                 '271 Ga. App. 138': ('Sentinel', 'AL-3'), '226 Ga. App. 387': ('Bliss', 'AL-6'),
+                 '259 Ga. 428': ('Wilson', 'AL-7'), '288 Ga. 524': ('315 Ga. 876',), '310 Ga. 869': ('Outlaw', 'AL-5'),
+                 '311 Ga. 739': ('Gonzales', 'AL-8'), '253 Ga. 524': ('AP-23',)}
         cited = set()
         for path in sorted((ROOT / 'references').rglob('*.md')):
             for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):

@@ -30,7 +30,7 @@ PLUGIN = ROOT / 'plugins' / 'weaver-it'
 # Evaluation cases and runs, tests and other hosts' adapters stay in skills/.
 BUNDLE = {
     'weaver-it': ('SKILL.md', 'references', 'scripts'),
-    'independent-technical-auditor': ('SKILL.md',),
+    'independent-technical-auditor': ('SKILL.md', 'references', 'scripts'),
 }
 JUNK = {'__pycache__', '.DS_Store'}
 BUNDLE_DIR = 'rules'
