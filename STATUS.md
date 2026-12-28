@@ -58,6 +58,10 @@ Last updated: 2026-12-23. The tables below describe the current state; dated cha
 
 ## Change log (newest first)
 
+### 2026-12-28
+
+- 2026 acts check (B-224, branch `research/ga-2026-acts-check`; [record](sources/research/2026-12-22-verification-tools/README.md#2026-acts-check)): `check_acts.py` lists the general acts signed in 2026 from the General Assembly's keyless web service and matches them to sections cited in `skills/legal`. Run on `main` at `50529a97`: 175 acts; 54 cited sections amended; 26 skill rows in 19 section-and-act pairs where the skill does not name the act, listed for review. Two parser defects found by comparison with the scan were repaired before the counts. No skill changed.
+
 ### 2026-12-23
 
 - Daily review (branch `research/daily-skill-review-2026-12-23`, from the head of open PR #164 at `bddc1bd6`; [record](reviews/daily/2026-12-23.md)): `incident-response` 0.3.2 rates a suspected breach by the data at risk, not by uptime, and its status update gains a next-update field (new critical E4, the security-branch boundary case the 2026-12-10 audit left open); `promptfoo-evals` 0.3.1 finds a CLI installed on PATH (for example Homebrew), which `npx --no` misses, and requires `--no-share` on `promptfoo retry`, which shares to Cloud automatically when logged in (new critical E4, E5); `testing-strategy` 0.2.1 plans synthetic test data, never client records, and handles flaky tests (new critical E3, E4). B-139: the stray text in the upstream LICENSE of two packages is recorded and changes no terms; whether to report it upstream is the owner's choice. Discovery: Promptfoo's three Enterprise skills not adopted. No case run; no status changed.
