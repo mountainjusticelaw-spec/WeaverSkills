@@ -60,6 +60,7 @@ Last updated: 2026-12-29. The tables below describe the current state; dated cha
 
 ### 2026-12-29
 
+- `elite-georgia-civil-litigation-strategist` 0.3.14 approved by the owner for supervised install in his Claude account ([decision 0057](decisions/0057-strategist-0314-supervised-install.md); ends 2027-03-10 or on evaluation). Package exported from `main` at `b41a237d` and sent; the account still holds 0.3.4 until the saved copy is checked. Run 8 on this version failed 15 of 82 critical cases, so it is not evaluated. The record compares it with 0.3.13.
 - Daily review (branch `research/daily-skill-review-2026-12-29`, from `main` at `d3aac4c7`; [record](reviews/daily/2026-12-29.md)): `ga-cobb` 0.4.0. Its standing-order terms are rewritten from the Cobb orders on the county's site (affidavit filed 5 days before a hearing, not 15/10; a 14-day U.S. trip exception, not a one-week limit; Family Law Workshop within 45 days; seminar before the final order, $50). Tyler's eFileGA is added as announced for Superior Court from July 13, 2026, and 13 eval cases (not run). `ga-consumer-debt` 0.3.2: § 10-1-401(b) setoff without a time bar, § 9-11-60(d) and (f), and the 30-day petition for review (§ 5-3-7(b)); B-159 done. `ga-county-courts` 0.3.2: the e-filing mandate is stated as attorneys only (§§ 15-6-11, 15-7-5). B-158 done; new B-239 (run the cases) and B-240 (owner question for Cobb Court Administration). An independent review of the diff found 10 issues, all fixed. Statuses unchanged (`structurally-checked`).
 
 ### 2026-12-28
