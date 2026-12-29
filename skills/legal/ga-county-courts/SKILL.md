@@ -17,7 +17,7 @@ description: >
   everywhere; local practice and standing orders vary by circuit.
   Layers on top of `ga-statewide-format`.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Georgia County Courts — Rest-of-State Roll-Up
@@ -56,10 +56,10 @@ steps:
 ### 1. Identify the county's judicial circuit (O.C.G.A. § 15-6-1)
 
 Every county sits in a **judicial circuit**; the Superior Court judges
-are assigned by circuit. There are roughly **50 circuits** (the AOC's
-2024 workload assessment counts **51**), and **the count is in flux —
-the General Assembly amends § 15-6-1 frequently**, splitting and
-adding circuits. **Verify the current circuit for the filing county**
+are assigned by circuit. The 2025 Code text of § 15-6-1 (Justia,
+read 2026-12-29) lists **51 circuits**, after three 2024 acts (HB 158,
+SB 259 and SB 424) amended it; **the count is in flux — the General
+Assembly amends § 15-6-1 frequently**, splitting and adding circuits. **Verify the current circuit for the filing county**
 (and the current circuit count) against § 15-6-1 and the
 georgiacourts.gov directory rather than relying on a memorized list. A
 single-county circuit (e.g., the metro counties) and a multi-county
@@ -68,7 +68,9 @@ circuit are administered differently.
 ### 2. Determine whether the county has a State Court
 
 State Courts exist **only where created by local act**, in **fewer
-than half** of the 159 counties. If the county **has** a State Court,
+than half** of the 159 counties (the statewide e-filing chart read on
+2026-12-29 lists 71 State Courts as active for e-filing; it is a list of
+e-filing courts, not of every court). If the county **has** a State Court,
 civil actions of any amount (except equity / divorce / title-to-land /
 felony) typically file there — see `ga-state-court`. If it **does
 not**, those civil actions file in the county's **Superior Court**
@@ -102,16 +104,20 @@ Magistrate Courts can differ, and some courts accept more than one):
 > chart; check the court's and the vendor's current sign-in
 > instructions before registering. The chart does not name each
 > platform's operator; do not state one without a source.
-> (`ga-file-packet` and `ga-fulton` still carry the upstream
-> "backbone" wording; B-160 tracks it.)
 
 **Always check the current platform for the filing county** at the AOC
 e-filing directory — **https://georgiacourts.gov/efile-court-records**
-— before assembling a packet. Civil e-filing is broadly mandatory in
-the higher courts statewide (the SB407 mandate, effective around
-1/1/2019), but Magistrate e-filing is often **optional**; confirm
-both the platform and whether e-filing is mandatory or permissive for
-the specific court.
+— before assembling a packet. On and after January 1, 2019, civil
+filings by an **attorney** in superior and state courts must be made
+electronically (O.C.G.A. §§ 15-6-11(b)(1) and 15-7-5(b)(1), from
+SB 407 (2018); read 2026-12-29 in the 2025 Code on Justia). The mandate
+does not reach a filing made at the courthouse by "an individual who is
+not an attorney," a pauper's affidavit, or sealed filings
+(§§ 15-6-11(b)(3), 15-7-5(b)(3)), so a self-represented filer may file
+on paper at the clerk's office. Magistrate courts are not on the chart,
+and these two statutes cover superior and state courts only; magistrate
+e-filing is under § 15-10-53 (not re-read here; see `ga-fulton`). Confirm both the platform and whether e-filing is
+mandatory or permissive for the specific court.
 
 ### 5. Pull the local rules and standing orders
 

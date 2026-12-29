@@ -1244,7 +1244,7 @@
       "name": "ga-cobb",
       "category": "legal",
       "path": "skills/legal/ga-cobb",
-      "version": "0.3.3",
+      "version": "0.4.0",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1278,15 +1278,15 @@
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
-        "Cobb standing-order deadlines and fee (15/10-day affidavit, 30-day seminar, $50) and pro se e-filing are upstream-asserted; not found in the sources read on 2026-12-03 (see the notes in SKILL.md)"
+        "Standing-order terms are from the orders on the county's site read 2026-12-29 (Domestic Relations Standing Order revised March 9, 2022; Co-Parenting Seminar order revised May 14, 2024); not confirmed that these are the versions attached at filing today; Tyler e-filing for State Court not shown"
       ],
-      "updated": "2026-12-11"
+      "updated": "2026-12-29"
     },
     {
       "name": "ga-consumer-debt",
       "category": "legal",
       "path": "skills/legal/ga-consumer-debt",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1320,16 +1320,16 @@
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
-        "Case citations resolved on 2026-12-03 but holdings not re-read; § 9-11-60 and § 10-1-401 (FBPA limitations and tolling) not checked against statute text",
-        "0.3.1 (2026-12-22): void-loan rule moved from § 7-3-29 to § 7-3-50 and restated; not evaluated"
+        "0.3.1 (2026-12-22): void-loan rule moved from § 7-3-29 to § 7-3-50 and restated; not evaluated",
+        "Case citations resolved on 2026-12-03 but holdings not re-read; §§ 9-11-60, 10-1-399 and 10-1-401 read in the 2025 Code on 2026-12-29; whether the § 10-1-401(b) setoff reaches a debt-buyer assignee is open"
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-29"
     },
     {
       "name": "ga-county-courts",
       "category": "legal",
       "path": "skills/legal/ga-county-courts",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1364,7 +1364,7 @@
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "No evals/cases.md; the per-county workflow depends on live georgiacourts.gov and clerk pages that change"
       ],
-      "updated": "2026-12-12"
+      "updated": "2026-12-29"
     },
     {
       "name": "ga-deadlines",

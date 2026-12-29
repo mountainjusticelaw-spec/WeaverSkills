@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-12-28. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
+Last updated: 2026-12-29. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
 
 ## In place
 
@@ -57,6 +57,10 @@ Last updated: 2026-12-28. The tables below describe the current state; dated cha
 **Evaluated skills are recorded (B-003).** Three of the six packages named above are `evaluated` (`security-and-hardening` returned to `structurally-checked` on 2026-12-02 when 0.3.0 failed critical T1 and T2, B-156; `systematic-debugging` on 2026-12-27 when 0.2.0 failed critical T1 and E2, B-236; `two-axis-code-review` on 2026-12-28 with its re-pin to 0.2.0, B-238); they were evaluated on Cursor, model Grok 4.7, judged by an agent that did not build or adapt them. Those packages passed every critical case on their single run. `idea-assessment`'s first run failed critical T1 and T2; a later run the same day passed them, and that later run is the one the status uses. They are not installed. `ga-statute-authority-ledger` 0.1.0 is `evaluated` as of 2026-11-26 (B-093) on the same platform and model; the run does not make any row VERIFIED. `independent-technical-auditor` 1.9.18 was `evaluated` on 2026-12-02 on Claude (2.0.0 is not), judged by two separate Claude agents (a case judge and an integrity-only judge) in fresh contexts (PR #104). The next evaluation queue is B-050 (`evidence-ingest` and `evidence-ingest-legal`) and B-047.
 
 ## Change log (newest first)
+
+### 2026-12-29
+
+- Daily review (branch `research/daily-skill-review-2026-12-29`, from `main` at `d3aac4c7`; [record](reviews/daily/2026-12-29.md)): `ga-cobb` 0.4.0. Its standing-order terms are rewritten from the Cobb orders on the county's site (affidavit filed 5 days before a hearing, not 15/10; a 14-day U.S. trip exception, not a one-week limit; Family Law Workshop within 45 days; seminar before the final order, $50). Tyler's eFileGA is added as announced for Superior Court from July 13, 2026, and 13 eval cases (not run). `ga-consumer-debt` 0.3.2: § 10-1-401(b) setoff without a time bar, § 9-11-60(d) and (f), and the 30-day petition for review (§ 5-3-7(b)); B-159 done. `ga-county-courts` 0.3.2: the e-filing mandate is stated as attorneys only (§§ 15-6-11, 15-7-5). B-158 done; new B-239 (run the cases) and B-240 (owner question for Cobb Court Administration). An independent review of the diff found 10 issues, all fixed. Statuses unchanged (`structurally-checked`).
 
 ### 2026-12-28
 

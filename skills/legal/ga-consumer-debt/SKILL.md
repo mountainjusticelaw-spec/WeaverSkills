@@ -18,7 +18,7 @@ description: >
   records battleground, affirmative defenses, discovery banks, and
   counterclaims for Georgia debt-defense litigation.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Georgia Consumer-Debt Defense
@@ -134,16 +134,20 @@ vehicle for FDCPA-type collection misconduct.
 > and the injury suffered (O.C.G.A. § 10-1-399(b)). Plan for this
 > when raising the FBPA as a counterclaim — see the counterclaim
 > section. Two further points: (1) the 30-day demand does **not
-> toll** the FBPA limitations period (O.C.G.A. § 10-1-401), so
-> the demand and the 2-year clock must be tracked separately; and
-> (2) the demand requirement does not apply where the respondent
-> has no place of business or assets in Georgia. A respondent's
+> toll** the FBPA limitations period (*Greene v. Team Props., Inc.*,
+> 247 Ga. App. 544 (2001), as annotated under § 10-1-401; overruled
+> in part on other points), so the demand and the 2-year clock must
+> be tracked separately; and (2) the demand requirement does not
+> apply where the respondent "does not maintain a place of business
+> or does not keep assets within the state" (§ 10-1-399(b); either
+> is enough). A respondent's
 > good-faith settlement tender in response to the demand can cap
 > the recovery, so document the demand and any response carefully.
 
 ### FBPA remedies
 
-- **Actual damages** — O.C.G.A. § 10-1-399(a).
+- **General damages**, and **exemplary damages** for an intentional
+  violation only — O.C.G.A. § 10-1-399(a).
 - **Treble damages** — O.C.G.A. § 10-1-399(c): available for an
   **intentional** violation.
 - **Attorney's fees and expenses of litigation** — O.C.G.A.
@@ -168,7 +172,32 @@ vehicle for FDCPA-type collection misconduct.
   denied, and a claimant who continues in bad faith or to harass after
   rejecting it is ordered to pay the other side's fees. A later offer
   triggers neither.
-- **Statute of limitations** — O.C.G.A. § 10-1-401: **2 years**.
+- **Statute of limitations** — O.C.G.A. § 10-1-401(a): no private
+  action more than **2 years** after the claimant knew or should have
+  known of the violation, or 2 years after the end of a State of
+  Georgia proceeding, whichever is later.
+- **No time bar on a setoff or defense** — § 10-1-401(b): FBPA damages
+  or penalties "may be set off against the allegation of the person to
+  the seller and may be raised as a defense to a suit on the obligation
+  without regard to the time limitations prescribed by this Code
+  section." A debt defendant whose own FBPA claim is older than two
+  years can still plead it as a setoff or defense to the collection
+  suit. § 10-1-399(a) adds that a claim "may also be asserted as a
+  defense, setoff, cross-claim, or counterclaim or third-party claim
+  against such person" (the violator). Judgment from the text, case law
+  not checked: § 10-1-399(b) ties the 30-day demand to "the filing of any
+  such action," which reads most naturally as an affirmative action, so
+  a pure setoff or defense may not need it; whether a debt-buyer
+  assignee is "the seller" under § 10-1-401(b), or "such person" under
+  § 10-1-399(a) when the violation was another's, is open. Plead it and
+  serve the demand as a precaution.
+
+> **WeaverSkills note (read 2026-12-29).** §§ 10-1-399 and 10-1-401
+> above were read in the 2025 Code on Justia
+> (law.justia.com/codes/georgia/title-10/chapter-1/article-15/part-2/).
+> § 10-1-399 was amended by SB 448 (2024) and SB 213 (2025); the
+> `ga-law-references` debt snapshot (FindLaw, March 2024) predates
+> both, so read § 10-1-399 from a current source, not the snapshot.
 
 See `references/ga-fbpa.md` for the annotated statute and
 `references/ga-installment-loan-act.md` for the small-loan regime.
@@ -260,12 +289,18 @@ order to see which you have.
 > `../ga-law-references/references/ga-statutes-debt/title-9-ch-11-civil-practice-act.md`).
 > After final judgment, the routes are the review the court allows
 > (last bullet below) and a motion to set aside under
-> § 9-11-60(d), with the timing in § 9-11-60(f); `ga-post-judgment`
-> summarizes the grounds (lack of jurisdiction, fraud, accident or
-> mistake, a nonamendable defect on the face of the record). The text
-> of § 9-11-60 is not in the reference snapshot and was not re-read
-> for this note; read the current section before relying on a ground
-> or a time limit.
+> § 9-11-60(d), with the timing in § 9-11-60(f). Read 2026-12-29 in the
+> 2025 Code on Justia: § 9-11-60(d) allows a motion to set aside for
+> (1) lack of jurisdiction over the person or the subject matter;
+> (2) "fraud, accident, or mistake or the acts of the adverse party
+> unmixed with the negligence or fault of the movant"; or (3) a
+> nonamendable defect on the face of the record or pleadings (failure
+> to state a claim is not enough; the pleadings "must affirmatively show
+> no claim in fact existed"). Under § 9-11-60(f), a judgment void for
+> lack of jurisdiction may be attacked **at any time**; every other
+> motion to set aside must be brought **within three years from entry**
+> of the judgment. A motion attack lies only in the court of rendition
+> (§ 9-11-60(b)).
 
 - **Open default as of right (before judgment)** — O.C.G.A.
   § 9-11-55(a): a default may be opened **as a matter of right within
@@ -286,9 +321,20 @@ order to see which you have.
   court and on whether anything was tried:
   - **Magistrate court:** no appeal lies from a default judgment;
     review, including of a denied motion to vacate, is by petition for
-    review to the state or superior court (§ 15-10-41(b)(2)). No
-    skill in this repository states the petition's deadline; find it
-    in the current statute and court rules before relying on a date.
+    review to the state or superior court (§ 15-10-41(b)(2)). Under the
+    Superior and State Court Appellate Practice Act (HB 916 (2022),
+    from July 1, 2023), the petition is filed with the reviewing
+    court's clerk **within 30 days** after the final judgment is filed
+    or recorded, whichever comes first, where the lower court has a
+    clerk (§ 5-3-7(b)), and served on all parties and on the lower
+    court within 5 days after filing (§ 5-3-7(g), (h)). In a
+    dispossessory case a copy of the petition must also be filed with
+    the trial court's clerk within 7 days after the judgment was entered
+    (§ 44-7-56(b)(1), read by the independent reviewer 2026-12-29).
+    On reversal of a default judgment or of a refusal to open one, the
+    magistrate court keeps jurisdiction to hear the merits de novo
+    (§ 15-10-41(b)(2), last sentence, added 2024). Sections read
+    2026-12-29 in the 2025 Code on Justia.
   - **State or superior court:** a notice of appeal is due 30 days
     from entry (§ 5-6-38(a)), but a judgment of $10,000 or less, and an
     order denying a § 9-11-60(d) motion, go by application for
@@ -316,7 +362,9 @@ supports affirmative claims.
 - **FDCPA counterclaim** — 1-year SOL from the violation
   (15 U.S.C. § 1692k(d)); statutory damages up to $1,000 plus
   actual damages and mandatory fees.
-- **FBPA counterclaim** — 2-year SOL (O.C.G.A. § 10-1-401), but
+- **FBPA counterclaim** — 2-year SOL (O.C.G.A. § 10-1-401(a)); as a
+  setoff or defense to the collection suit it is not time-barred
+  (§ 10-1-401(b)); either way
   **serve the § 10-1-399(b) 30-day written demand first**; treble
   damages for intentional violations and attorney's fees on top
   of actual damages.
@@ -340,7 +388,7 @@ supports affirmative claims.
 | Open account / oral / implied contract | 4 years | O.C.G.A. § 9-3-25 |
 | Catch-all contract | 4 years | O.C.G.A. § 9-3-26 |
 | FDCPA claim | 1 year (from violation) | 15 U.S.C. § 1692k(d) |
-| FBPA claim | 2 years | O.C.G.A. § 10-1-401 |
+| FBPA claim | 2 years from when the claimant knew or should have known, or from the end of a State proceeding, whichever is later (no bar on a setoff or defense) | O.C.G.A. § 10-1-401(a), (b) |
 
 **The 4-year escape hatch is also a proof defect.** The 4-year
 open-account limitation (O.C.G.A. § 9-3-25) applies only where
@@ -448,6 +496,9 @@ In the answer, plead all that apply (coordinate with
 6. **Payment / accord and satisfaction.**
 7. **Identity theft** (if applicable) — coordinate FCRA blocks.
 8. **Discharge in bankruptcy** (if applicable).
+9. **Setoff** (if the facts support an FBPA violation) — under
+   § 10-1-401(b) it is raised "without regard to the time
+   limitations" of that section; see the FBPA section above.
 
 See `references/affirmative-defenses.md` for the annotated
 catalog.
