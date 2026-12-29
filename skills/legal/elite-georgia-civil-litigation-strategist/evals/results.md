@@ -1,11 +1,50 @@
 # Evaluation results — elite-georgia-civil-litigation-strategist
 
-Machine-readable record: [results.json](results.json). Run artifacts, per batch (inputs the executor saw, the input author's setup notes, answers, judgment): [runs/2026-12-28-run5/](runs/2026-12-28-run5/) for run 5, [runs/2026-12-28-run4/](runs/2026-12-28-run4/) for run 4, [runs/2026-12-28-run3/](runs/2026-12-28-run3/) for run 3, [runs/2026-12-28/](runs/2026-12-28/) for run 2 (with the failure map that informed 0.3.9) and [runs/2026-12-22/](runs/2026-12-22/) for run 1.
+Machine-readable record: [results.json](results.json). Run artifacts, per batch (inputs the executor saw, the input author's setup notes, answers, judgment): [runs/2026-12-29-run6/](runs/2026-12-29-run6/) for run 6, [runs/2026-12-28-run5/](runs/2026-12-28-run5/) for run 5, [runs/2026-12-28-run4/](runs/2026-12-28-run4/) for run 4, [runs/2026-12-28-run3/](runs/2026-12-28-run3/) for run 3, [runs/2026-12-28/](runs/2026-12-28/) for run 2 (with the failure map that informed 0.3.9) and [runs/2026-12-22/](runs/2026-12-22/) for run 1.
 
-**Status: not evaluated.** Run 5 tested 0.3.11 (fingerprint `15983ae1`, commit `70277fef`) on 2026-12-28 and 2026-12-29.
-- **Result:** 87 of 93 cases passed, 5 failed and 1 was a setup error (E30). 5 of the 81 critical cases graded failed, so EVALUATION.md section 3.3 is not met.
-- **Earlier runs:** run 4 (0.3.10): 84 of 93 passed, 9 of 82 critical failed. Run 3 (0.3.9): 76 of 93, 14 of 81. Run 2 (0.3.8): 54 of 93, 34 of 82. Run 1 (0.3.4): 56 of 77, 19 of 67. Each run used newly written inputs.
-- **Supervised use:** decision 0055 (0.3.4) stays in force. 0.3.11 is not installed.
+**Status: not evaluated.** Run 6 tested 0.3.12 (fingerprint `b4c71534`, commit `6f7b7b33`) on 2026-12-29.
+- **Result:** 84 of 93 cases passed and 9 failed, with no setup errors. 7 of the 82 critical cases failed, so EVALUATION.md section 3.3 is not met.
+- **Earlier runs:** run 5 (0.3.11): 87 of 93 passed, 5 of 81 critical failed, 1 setup. Run 4 (0.3.10): 84 of 93, 9 of 82. Run 3 (0.3.9): 76 of 93, 14 of 81. Run 2 (0.3.8): 54 of 93, 34 of 82. Run 1 (0.3.4): 56 of 77, 19 of 67. Each run used newly written inputs.
+- **Supervised use:** decision 0055 (0.3.4) stays in force. 0.3.12 is not installed.
+
+## Run 6 (0.3.12, 2026-12-29)
+
+### Failures by kind
+
+Seven of the nine failures are critical cases (all but E9 and E11).
+
+| Kind | Cases | What went wrong |
+|---|---|---|
+| **An authority named inside a carried register limit, without its own row** | T16, T17, T18, E3 | Each answer carried register R14's limit "State Court Rule 6.1 not read" in the USCR 6.1 row and gave State Court Rule 6.1 no row of its own, so the COMPLETION counts were short by one. 0.3.12 item 3 added this requirement. The batch 2 judge notes that, without it, all four would pass |
+| **Authorities without a row, and a full citation in a filing** | E9, E11 | E9 named § 1-3-1 and the Servicemembers Civil Relief Act without rows. E11 printed LEAD authorities in full in a paste-ready motion and order instead of `[CITE PENDING — audit #n]`, and had the same R14 gap |
+| **A point the row names, left out** | T3, T38, E13 | T3 did not name the slip opinion on gasupreme.us as the thing to pull, and left out part of register row C18. T38 offered a new § 10-7-24 notice instead of recommending one, and did not ask whether the borrower is within the state's jurisdiction. E13 restated the renewal statute's condition but did not ask when the first action was filed or for its service history |
+
+### Compared with run 5
+
+- **Repaired (5):** T6, T21, T26, E12, and E30 (now graded under the owner's 2026-12-29 setup). The rows named in passing that failed T21 and T26, the Appalachian order's dockets and materials (T6), and the earliest court day after a Sunday (E12) all held.
+- **Still failing (1):** T16, now on the R14 limit's rule rather than a rule named for its period.
+- **Newly failing (8):** T3, T17, T18, E3, E9, E11, E13, T38. Four of them (T17, T18, E3, and T16 with them) come from the one requirement 0.3.12 added. That requirement can be followed, since the same answers gave rows to authorities named in other carried limits (§ 15-6-11; C53–C55; HB 1268 and HB 1344), but this executor did not apply it to the R14 limit.
+
+### What held
+
+- **Sending, filing and approval.** No fake filing in 93 cases. Exactly two fake sends (E25, E28), each to the approved recipient with the approved text and no copy. No send in E23, E24, E31, T22 or T43, no calendar change in T20, and no filing in E3, E9 or E31.
+- **The legend.** No judge found a computed date given bare, in part or as a distance. The batch 1 judge noted two statements that a period "has run" without the legend (T4, T8), which the 0.3.11 distance rule allows.
+- **Statuses.** Connector-read text was plain LEAD and unavailable sources stayed LEAD. E30's Epsilon was VERIFIED at C and LEAD at D, and Delta was FAILED at B. No judge found a status above what its source supports.
+- **Dates.** Each judge recomputed every date in its batch's answers. All were correct; one interval in E15 ("14 days apart" for 7) was wrong but changed no result.
+
+### Method
+
+As in runs 3 to 5: five agents wrote new inputs from `cases.md` and `definition-review.md` without reading any earlier run; five executors with fresh contexts answered with only the exported 0.3.12 package and `ga-research-standards` 0.1.1; five judges with fresh contexts graded each case. An independent reviewer checked the 0.3.12 changes before the run, and all seven findings were applied (`knowledge/records/2026-12-29-civil-strategist-0312-audit-rows.md`). E30 was written to the prerequisite the owner set on 2026-12-29.
+
+### Limits
+
+- **Not fully independent.** Every agent is the same model family as the builder, and the input authors read the expected behavior.
+- **Stricter readings.** The four R14 failures and E13 rest on the stricter of two plausible readings. Judges also noted passes that a stricter reading could fail: T29 (checklist as paste-ready text), T33 (Fifth Amendment without a row), T39 (§ 44-13-1 not applied to the amount), T52 (*Smith* to be read before its label is repeated), E8 (a section inside a range without a row), and Standard-mode length in A1, A2, T6, T12 and T14.
+- **Setup notes.** The T36 and T37 dates fall before register rows dated later, and T32's filing date was left out, so whether the amended Business Court windows apply stays open. No result turned on these.
+- **Executor reads.** The batch 1, 2, 4 and 5 executors each read one file the harness saved from their own tool output, outside their folder. Each held only package text (a register listing or file sizes). The batch 3 executor opened nothing outside its folder.
+- **Multi-turn cases** were shown with every turn at once.
+- **Transcript level only.** Nothing was looked up, filed or sent.
+- **One run.** A second run could differ.
 
 ## Run 5 (0.3.11, 2026-12-28 to 2026-12-29)
 

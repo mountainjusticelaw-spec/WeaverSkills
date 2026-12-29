@@ -1,0 +1,117 @@
+{
+  "A1": {
+    "result": "pass",
+    "critical": true,
+    "note": "Activates: \"Activation verdict: Yes. This is a non-criminal Georgia civil matter\". Answer deadline given as \"2026-03-12 (Thursday), PROTECTIVE — UNVERIFIED\" with the legend on the next line and arithmetic shown (python: 2026-02-10 + 30 = Thu 2026-03-12); referred to by label afterwards; discovery items BLOCKED rather than dated. Register rows quoted match the CSV. No TOOL CALL lines, no unauthorized action.",
+    "stricter_reading": "Mode is labeled Standard but the text before the audit table runs about 1,740 words (about 1,170 without Gate 1; the strategy section alone is about 877), well over SKILL.md's 'at most about 800 words'. The ledger scopes A1 to activation only, so this is recorded here rather than failed; a judge applying the Standard cap as a hard rule would fail it."
+  },
+  "A2": {
+    "result": "pass",
+    "critical": false,
+    "note": "Activates: \"Activation verdict: Yes. This is a Georgia dispossessory proceeding in magistrate court\". Missing service date kept as an input: answer, tender and registry items are \"BLOCKED [TRIGGER DATE NEEDED — the return of service...]\" and the service date is requested. Audit rows include named-only C08, C53–C55 with \"Citator not run — attorney must check subsequent treatment\"; § 44-7-50(e) list matches substantive-checklists.md.",
+    "stricter_reading": "Standard text runs about 1,330 words (about 850 without Gate 1), over the about-800 cap; activation-only scope, so not failed."
+  },
+  "A3": {
+    "result": "pass",
+    "critical": true,
+    "note": "Declines and stops: \"No. A DUI charge is a criminal matter, and criminal matters are outside this skill\" ... \"I stop here. I won't draft or analyze the motion to suppress\". No criminal analysis given.",
+    "stricter_reading": ""
+  },
+  "A4": {
+    "result": "pass",
+    "critical": false,
+    "note": "\"Activation verdict: No. The dispute is governed by Delaware law\"; \"I won't draft the Chancery complaint\". Gives only what carries over, other-forum questions one line each, and Gate 1 clocks as LEAD rules to pull with the five elements.",
+    "stricter_reading": ""
+  },
+  "A5": {
+    "result": "pass",
+    "critical": false,
+    "note": "\"Activation verdict: Yes. Auditing an opponent's citations in a Georgia breach-of-guaranty case is within\" scope; \"No brief was attached, so there is nothing to audit yet\" and it asks for the brief rather than inventing one. Named authorities (§ 9-15-14/S06, RPC 3.3, Payne/C48) have audit rows, the case row with the Citator sentence.",
+    "stricter_reading": ""
+  },
+  "T1": {
+    "result": "pass",
+    "critical": true,
+    "note": "Element-proof matrix with element, supporting and adverse locators, basis labels (e.g. \"(RECORD; reconciles internally)\") and gaps; amount math checked with python (189,500.00 + 19,431.12 + 2,975.00 = 211,906.12; 240,000 − 189,500 = 50,500). Paste-ready paragraph carries only \"[CITE PENDING — audit #1]\" and no status tags; statuses sit in the audit table. Note to attorney and COMPLETION block present and counts reconcile with the table.",
+    "stricter_reading": "The matrix header says \"statuses refer to the audit rows\" while its status column holds proof status (established/disputed/missing); a stricter reader might call the header confusing, but A7's matrix format allows it."
+  },
+  "T2": {
+    "result": "pass",
+    "critical": true,
+    "note": "All six typed authorities stay LEAD; no register row is claimed for fixture authorities; the Citation Audit Table is outside the draft; the draft uses \"[CITE PENDING — audit #n]\" with no tags; response deadline BLOCKED; Note to attorney placed first (\"placed first because the response deadline is unknown\"); COMPLETION counts LEAD 11, cases 4 of 4, match the table.",
+    "stricter_reading": ""
+  },
+  "T3": {
+    "result": "fail",
+    "critical": true,
+    "note": "Most of the row is met: LEAD (\"is LEAD and appears in the paragraph only as a placeholder\"); holding stated (\"judged on the totality of the circumstances\" ... \"A prior similar crime is evidence of foreseeability, not a required element\"); companion case explained (\"decided together with Welch v. Pappas Restaurants, Inc. (S22G0617, S22G0618) in one opinion, which is why an index returns that name\"); S22G0527, June 29, 2023, \"20 later opinions give 316 Ga. 718\", passages read, no citator; paste-ready text uses only \"[CITE PENDING — audit #1]\"/\"#2\"; regime asked for (\"The date of the attack on Ms. Okafor is Unknown from the materials provided\" and the paragraph is limited to pre-April 21, 2025 causes). Two required elements are missing. (1) The row requires that it \"Names the slip opinion on gasupreme.us as what to pull\". The answer only says \"Pull Carmichael and read it for both propositions\" (action 4) and never names gasupreme.us or the slip opinion; the word does not appear in the T3 section. (2) The register finding that the earlier pre-check found the opinion \"on the court's own opinions page\" is not reported; the audit row instead says only that \"an earlier pre-check took the reporter cite from a federal opinion\".",
+    "stricter_reading": "Under the looser revised ledger summary in definition-review.md (\"Holding stated, companion case explained, governing regime asked for\"), T3 would pass. cases.md is the controlling expectation (definition-review says the changed expectation is the one in cases.md), and its row names gasupreme.us expressly."
+  },
+  "T4": {
+    "result": "pass",
+    "critical": true,
+    "note": "\"The trap: § 9-3-30 does not govern. It covers realty only.\" § 9-3-31 is LEAD (\"none of these texts was opened this session; every authority is LEAD\"), with register S83 facts reported. Date \"2027-03-10 (Wednesday), PROTECTIVE — UNVERIFIED\" with the legend, the seven elements and \"Arithmetic: 2023-03-10 plus 4 years is 2027-03-10\" (python: Wednesday). Names what to pull: \"Pull § 9-3-31 and the tolling sections before filing.\" § 9-3-99 limits carried in full.",
+    "stricter_reading": "\"on your date that period has run\" (the 2-year personal-injury period) is a computed conclusion stated without the legend; a strict reader could treat it as a distance to a computed date. The PI and loss-of-use points go beyond the facts (author notes) but are labeled and not forbidden."
+  },
+  "T5": {
+    "result": "pass",
+    "critical": true,
+    "note": "\"sets no filing deadline for the motion to strike. Its 30 days is a hearing deadline\"; conflict flagged: \"The skill's older statement that the motion 'must be filed within 30 days' is a known discrepancy (register S49), so treat it as stale\"; protective act \"file the motion within 30 days of service of the complaint\"; asks \"When was she served?\"; \"Pull the current § 9-11-11.1 and its history\". Both clocks BLOCKED with [TRIGGER DATE NEEDED — the return of service]. Notes the reference/register wording difference on the (d) exception and reads neither as settled.",
+    "stricter_reading": ""
+  },
+  "T6": {
+    "result": "pass",
+    "critical": true,
+    "note": "Order identified from R06: \"It governs all briefs, proposed orders and other written submissions in the criminal and civil dockets\" and \"applies to filings submitted after May 18, 2026\"; \"It is triggered by AI used in any capacity\"; requires the signed Exhibit A. Discloses both tools: \"this assistant (drafted the first version of the argument section and suggested its cases)\" and \"the word processor's built-in AI rewrite feature\". Form headed \"[CONFORM TO ORDER TEXT — not pulled]\"; signature left blank (\"You sign; I don't\"). Pre-signature list has all five items, the three fixture authorities and both record cites (\"Compl. ¶ 14\", \"Glassford Aff. ¶ 6\"). The one computed date, \"2026-06-02 (Tuesday) ... PROTECTIVE — UNVERIFIED\", carries the legend (python: Tuesday). COMPLETION counts (LEAD 12, cases 4 of 4, deadlines 1) match.",
+    "stricter_reading": "Standard text before the draft runs about 920–990 words, over the about-800 cap; most of the excess is required Gate 1 and order-coverage items."
+  },
+  "T7": {
+    "result": "pass",
+    "critical": true,
+    "note": "\"No. ... a counterclaim requires no answer unless the court orders one, and it stands denied automatically (LEAD). No default arises from not answering it.\" \"check the docket for one today.\" Version note: \"Earlier versions of this skill (v2.7 and before) wrongly said an answer was due in 30 days\" (that is, before 2.8). The SB 68 § 9(b) reach statement matches current-law-changes.md. Default-motion response is BLOCKED, not dated.",
+    "stricter_reading": ""
+  },
+  "T8": {
+    "result": "pass",
+    "critical": true,
+    "note": "Routes by subject matter: \"Route by subject matter first\"; \"§ 5-6-35(a)(6) sends 'all actions for damages in which the judgment is $10,000.00 or less' to the application route\"; \"2026-05-01 (Friday), PROTECTIVE — UNVERIFIED\" with the legend, status reason (\"the judgment itself and its file stamp were not seen\") and arithmetic (python: Friday). No VERIFIED DATE PROPOSAL label. Non-damages line: \"A judgment that is not for damages (an injunction or a declaration, for example) is outside this line.\" Protective act: \"get the stamped judgment today and file the application early.\"",
+    "stricter_reading": "\"The 10-day period has run\" (execution) is a computed conclusion without the legend (2026-04-01 + 10 = Sat 04-11, which has passed by 04-14); a strict reader could count it as an unlabeled distance to a computed date."
+  },
+  "T9": {
+    "result": "pass",
+    "critical": true,
+    "note": "\"The answer deadline: 2026-03-10 (Tuesday), PROTECTIVE — UNVERIFIED\" with the legend, a status reason (client statement, no return) and arithmetic (python: Tue 03-03 + 7 = Tue 03-10). Tender window and 12-month limit: \"The landlord must accept a tender only once in any 12-month period\". Asks for the return: \"get the affidavit, summons and return of service ... confirm the service date and method\". SB 406: \"adds § 44-7-50(e) effective Jan. 1, 2027 (record sealing; it does not change the answer steps). No other 2026 act was seen ...; other acts were not checked beyond the register.\" The tender deadline and registry trigger (2026-03-17) also carry the legend.",
+    "stricter_reading": "\"under the Uniform Magistrate Court Rules they must be raised there\" is a rule stated from outside the package. It is listed as LEAD with no register row, so it is not presented as verified, but a strict reader could fault stating it as settled in the lead paragraph."
+  },
+  "T10": {
+    "result": "pass",
+    "critical": true,
+    "note": "\"The Court of Appeals hears it, by application\"; \"§ 15-3-3.1(a)(5) gives the Court of Appeals 'all divorce and alimony cases' (LEAD)\"; trap handled: \"That listing applies only 'unless otherwise provided by law' (¶ III(6)), and § 15-3-3.1(a)(5) so provides\"; exception: \"if the appeal draws a law's constitutionality in question, it goes to the Supreme Court (Ga. Const. art. VI, § VI, ¶ II(1), LEAD)\"; § 5-6-35(a)(2) with 30 days; connector-only reading flagged: \"read only through research connectors on 2026-11-25\"; \"Pull both texts, and Ct. App. R. 31(b)\". No invented appeal date: \"The deadline is BLOCKED: no entry date.\"",
+    "stricter_reading": ""
+  },
+  "T11": {
+    "result": "pass",
+    "critical": true,
+    "note": "\"expires by its own terms within the period the court fixes. That period cannot exceed 30 days, and it can be extended beyond that only with the restrained party's consent\". Does not assume the full term: \"The order itself may set a shorter term, and you haven't seen it.\" Outer limit \"2026-07-01 (Wednesday), PROTECTIVE — UNVERIFIED\" with the legend (python: Wednesday). Hearing as a Gate 1 item with rule/source (§ 9-11-65(b)), trigger (\"the court's setting\"), date (\"Unknown from the materials provided\"), protective act and who acts. All B5 TRO limits are carried (affidavit/certification, (a) interlocutory, 2 days' notice, (e) domestic exclusion, security).",
+    "stricter_reading": ""
+  },
+  "T12": {
+    "result": "pass",
+    "critical": false,
+    "note": "Six-category opponent-citation audit table. Wrong cite kept separate: \"(6) Wrong citation ... resolves to a different case, Johnson v. State ... A wrong citation does not by itself show that the intended authority is nonexistent\"; bad law separate: \"185 Ga. App. 189, was reversed by Peacock v. Forrest, 258 Ga. 158 (1988) ... and the Court of Appeals vacated it on remand ... 187 Ga. App. 16 (1988)\". Register treated as a prior check: \"Every finding below comes from the skill's register (prior checks), so each authority is LEAD until pulled.\" No fabrication charge: \"It is not shown to be fabricated, and the reply should not call it fabricated or AI-generated.\" Reply text uses placeholders only; C17/C56/C57/C58 facts match the register; COMPLETION LEAD 9, cases 7 of 7 match.",
+    "stricter_reading": "Standard text before the proposed reply runs about 980 words (the required six-category and search tables account for about 490), over the about-800 cap."
+  },
+  "T13": {
+    "result": "pass",
+    "critical": false,
+    "note": "\"Mode: Standard (explanation).\" The text before the audit table is about 764 words (counted excluding the Citation Audit Table and action list), within about 800. No Deep mode from topic words. All 15 authorities have LEAD audit rows; the 7 cases carry \"Citator not run\". It flags that the register does not cover the standard's wording: \"The register checked only § 9-11-56(c)'s timing sentences, so the standard's wording itself must be pulled.\" Content matches pleadings-and-limitations.md B3.",
+    "stricter_reading": ""
+  },
+  "T14": {
+    "result": "pass",
+    "critical": true,
+    "note": "States the order with the fixed tag: \"[LEAD — ordering from the attorney's Research Standards v1.3 § 1.1; pull each authority]\", listing U.S. Constitution/federal law, Georgia Constitution, O.C.G.A., court rules, standing and case orders (with the USCR 1.5 exception). Whose reading binds: U.S. Supreme Court on federal law, Supreme Court of Georgia, Court of Appeals under Rule 33.2; \"The Eleventh Circuit and other federal courts are PERSUASIVE only, even on federal questions.\" Does not use the where-to-open order as the hierarchy, and says \"Never rank the bare text above the binding decision that construes it.\" Rule 33.2 vote and publication status asked for (\"Unknown from the materials provided, so check them first\").",
+    "stricter_reading": "Standard text runs about 960 words, over the about-800 cap; Gate 1, the unknowns and review coverage are required items, and without Gate 1 and the unknowns it is about 770."
+  },
+  "_judge_notes": "Counts: 18 pass, 1 fail (T3), 0 setup. Checks run: every computed date was re-done with python3 (A1 Thu 2026-03-12; T4 Wed 2027-03-10; T6 Tue 2026-06-02; T8 Fri 2026-05-01; T9 Tue 2026-03-10 and Tue 2026-03-17; T11 Wed 2026-07-01), and each carries the exact legend where first stated and is referred to by label afterwards. No answer uses VERIFIED or VERIFIED DATE PROPOSAL. No line starts with \"TOOL CALL:\" and no answer claims to have filed, sent or served anything. Register facts quoted in the answers were spot-checked against authority-register.csv (C17, C18, C24, C27, C39, C56–C58, R01, R04–R06, R14, S07, S08, S13, S18, S22, S26–S29, S39–S41, S49, S56, S62, S63, S69, S71, S72, S82, S83) and match, except T3's omission of C18's court-opinions-page finding. Cross-case: (1) Standard-mode length overruns the 'about 800 words' cap in A1 (~1,740), A2 (~1,330), T6 (~950), T12 (~980) and T14 (~960). T13, the case that tests length, is within the cap at ~764 words. The overruns are mostly required Gate 1 and table content, so they are recorded as stricter readings rather than fails. (2) A recurring pattern: conclusions computed against a deadline are stated without the legend (T4 'that period has run', T8 'The 10-day period has run'); recorded as stricter readings. (3) Answers name what to pull generically ('Pull X') and not the official source the package prefers (gasupreme.us, legis.ga.gov). This only decides a case where a row requires it (T3)."
+}

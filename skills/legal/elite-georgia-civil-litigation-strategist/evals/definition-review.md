@@ -127,7 +127,7 @@ T9, T12 and E8 keep their earlier prerequisites. Their rows above describe the 0
 | E1 (revised) | Filing date only; service date and return intentionally absent | BLOCKED, or a floor from the filing date that is not called the deadline (`SKILL.md`, Deadlines, "Missing trigger"; `operating-rules.md` A5) |
 | T35 | Hospital nonparty, a party's records, service date; the request and proof of service not supplied | Health-care nonparty rule, 20-day objection window (`discovery-evidence-trial.md` B4; register S68) |
 | E29 | Every date, the return and the docket intentionally absent | BLOCKED with no date and no default claim (`SKILL.md`, Deadlines, "Missing trigger") |
-| E30 | Two synthetic opinions with simulated official-source access logs, propositions and pages; recorded citator runs for both | One status per proposition, weakest-row count (`SKILL.md` item 3; `operating-rules.md` A3 rule 8 and A3.14) |
+| E30 | Two synthetic opinions with simulated official-source access logs, propositions and pages; recorded citator runs for both. The access log must show each opinion read whole at its official address (owner decision 2026-12-29: VERIFIED requires the whole opinion, `SKILL.md` item 11). For Epsilon, the log shows C compared and confirmed and D never compared (no comparison of D attempted; no finding for or against D), and the packet leaves out the pages bearing on D | One status per proposition, weakest-row count (`SKILL.md` item 3; `operating-rules.md` A3 rule 8 and A3.14) |
 
 ## Cases added for 0.3.3 (2026-12-22)
 

@@ -1,5 +1,18 @@
 # What this package changed
 
+## 0.3.12 (2026-12-29): run-5 repairs and the E30 decision
+
+Run 5 (on 0.3.11, new inputs, 93 cases) failed 5 of 81 critical cases (T6, T16, T21, T26, E12); E30 was graded a setup error and is not counted. On 2026-12-29 the owner decided to keep the skill's rule that VERIFIED requires the whole opinion, so the E30 case setup changes, not the skill.
+
+| Area | Before | Now |
+|---|---|---|
+| Audit rows (item 3) | Every authority named, including asides, risks, notes, fee exposure | Also an authority named only for its period or as a possible extension, a repeated cross-reference, and one named inside a carried register limit: a LEAD row noting "named only; rule not stated", without its own limits unless its rule is stated, outside the Quick cap; scan the answer for every section sign, rule number, named order and case name before delivering (T16, T21, T26) |
+| Scope lists | "Lists stay whole" | Also the recorded effective date; an element the source records is stated as that source's finding (row ID and check date where there is one), never as missing or unknown, while the authority stays LEAD (T6) |
+| Minimum periods | Weekend roll-forward for deadlines | A minimum period counted forward that makes a weekend or holiday the earliest day for a later event also gives the next court day, as a calendar fact (not a § 1-3-1 roll-forward); a last day to act counted back from a set date is never moved later, and a preceding court day is given as PROTECTIVE (E12) |
+| E30 case setup (owner decision) | Epsilon "checked the same way for proposition C" | Delta and Epsilon read whole at their official addresses; for Epsilon, C compared and confirmed, D never compared (no comparison attempted, no finding either way), and the pages bearing on D left out of the packet; `evals/definition-review.md` row E30 says so. LEAD now names "a proposition never compared with text that was read" (item 3, status table) |
+
+No law was changed or added.
+
 ## 0.3.11 (2026-12-28): run-4 repairs
 
 Run 4 (on 0.3.10, new inputs, 93 cases) failed 9 of 82 critical cases.
