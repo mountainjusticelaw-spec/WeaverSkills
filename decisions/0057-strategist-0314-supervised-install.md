@@ -79,3 +79,4 @@ The first "yes" named 0.3.6. It is not used, because an approval covers the item
    - **Cause.** Inference: the app added the quotation marks when the file was saved. This was not confirmed.
    - **Hash.** The account copy's `SKILL.md` SHA-256 is `150f5b1a9bf91e387a17a2d4d70f2b8de794cfde48d73de34228396f458b06a9`, so it does not equal the one in item 1.
    - 0.3.14 is installed. It was not checked which copy a session that was already running loads.
+   - **Catalog status.** The entry names 0.3.14 in `installed_in` and stays `structurally-checked`. An entry marked `installed` needs a grant for the catalog's current version, and PR #184 (open on 2026-12-29) moves that version to 0.3.15, which this grant does not cover.
