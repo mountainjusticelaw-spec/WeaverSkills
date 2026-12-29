@@ -1,5 +1,18 @@
 # What this package changed
 
+## 0.3.12 (2026-12-29): run-5 repairs and the E30 decision
+
+Run 5 (on 0.3.11, new inputs, 93 cases) failed 5 of 81 critical cases, with E30 a setup error. On 2026-12-29 the owner decided to keep the skill's rule that VERIFIED requires the whole opinion, so the E30 case setup changes, not the skill.
+
+| Area | Before | Now |
+|---|---|---|
+| Audit rows (item 3) | Every authority named, including asides, risks, notes, fee exposure | Also an authority named only for its period or as a possible extension, a repeated cross-reference, and one named inside a carried register limit; scan the answer for every section sign, rule number, order and case name before delivering (T16, T21, T26) |
+| Scope lists | "Lists stay whole" | Also the recorded effective date, and an element the row records is reported as the row's finding with its ID, never listed as unconfirmed (T6) |
+| Minimum periods | Weekend roll-forward for deadlines | A minimum period ending on a weekend or holiday also gives the first court day on or after it, as a computed date with the legend (E12) |
+| E30 case setup (owner decision) | Epsilon "checked the same way for proposition C" | Epsilon read whole at its official address, C compared and confirmed, D never compared, and the pages bearing on D left out of the packet; `evals/definition-review.md` row E30 says so |
+
+No law was changed or added.
+
 ## 0.3.11 (2026-12-28): run-4 repairs
 
 Run 4 (on 0.3.10, new inputs, 93 cases) failed 9 of 82 critical cases.
