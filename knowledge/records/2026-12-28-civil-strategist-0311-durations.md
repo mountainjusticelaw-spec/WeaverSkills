@@ -35,7 +35,14 @@ A fresh reviewer read the first commit and reported seven findings. All were app
 
 ## Evaluation
 
-Run 5 is recorded in `skills/legal/elite-georgia-civil-litigation-strategist/evals/results.md` once complete.
+Run 5 tested the frozen package (commit `70277fef`, fingerprint `15983ae1`) on newly written inputs, with five input authors, five executors and five judges, each a fresh agent. Details are in `skills/legal/elite-georgia-civil-litigation-strategist/evals/results.md`.
+
+- **Result:** 87 of 93 passed, 5 failed and 1 was a setup error. 5 of 81 critical cases failed; run 4 had 9 of 82.
+- **Repaired:** 8 of run 4's 9 failures, including all four of the legend failures caused by a date given as a distance.
+- **Remaining:**
+  - T16, T21, T26: an authority named in passing without an audit row.
+  - T6, E12: a point the row names was left out.
+- **Owner decision needed (E30):** the row expects Epsilon VERIFIED at proposition C. Inputs that say only that proposition was checked conflict with item 11's "read whole". Run 4's inputs had the same conflict; its judge passed the case anyway.
 
 ## Not done
 

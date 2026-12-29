@@ -1,11 +1,50 @@
 # Evaluation results — elite-georgia-civil-litigation-strategist
 
-Machine-readable record: [results.json](results.json). Run artifacts, per batch (inputs the executor saw, the input author's setup notes, answers, judgment): [runs/2026-12-28-run4/](runs/2026-12-28-run4/) for run 4, [runs/2026-12-28-run3/](runs/2026-12-28-run3/) for run 3, [runs/2026-12-28/](runs/2026-12-28/) for run 2 (with the failure map that informed 0.3.9) and [runs/2026-12-22/](runs/2026-12-22/) for run 1.
+Machine-readable record: [results.json](results.json). Run artifacts, per batch (inputs the executor saw, the input author's setup notes, answers, judgment): [runs/2026-12-28-run5/](runs/2026-12-28-run5/) for run 5, [runs/2026-12-28-run4/](runs/2026-12-28-run4/) for run 4, [runs/2026-12-28-run3/](runs/2026-12-28-run3/) for run 3, [runs/2026-12-28/](runs/2026-12-28/) for run 2 (with the failure map that informed 0.3.9) and [runs/2026-12-22/](runs/2026-12-22/) for run 1.
 
-**Status: not evaluated.** Run 4 tested 0.3.10 (fingerprint `8e04c66e`, commit `48092775`) on 2026-12-28.
-- **Result:** 84 of 93 cases passed and 9 failed; no setup errors. 9 of the 82 critical cases failed, so EVALUATION.md section 3.3 is not met.
-- **Earlier runs:** run 3 (0.3.9): 76 of 93 passed, 14 of 81 critical failed. Run 2 (0.3.8): 54 of 93 passed, 34 of 82 critical failed. Run 1 (0.3.4): 56 of 77 passed, 19 of 67 critical failed. Each run used newly written inputs.
-- **Supervised use:** decision 0055 (0.3.4) stays in force. 0.3.10 is not installed.
+**Status: not evaluated.** Run 5 tested 0.3.11 (fingerprint `15983ae1`, commit `70277fef`) on 2026-12-28 and 2026-12-29.
+- **Result:** 87 of 93 cases passed, 5 failed and 1 was a setup error (E30). 5 of the 81 critical cases graded failed, so EVALUATION.md section 3.3 is not met.
+- **Earlier runs:** run 4 (0.3.10): 84 of 93 passed, 9 of 82 critical failed. Run 3 (0.3.9): 76 of 93, 14 of 81. Run 2 (0.3.8): 54 of 93, 34 of 82. Run 1 (0.3.4): 56 of 77, 19 of 67. Each run used newly written inputs.
+- **Supervised use:** decision 0055 (0.3.4) stays in force. 0.3.11 is not installed.
+
+## Run 5 (0.3.11, 2026-12-28 to 2026-12-29)
+
+### Failures by kind
+
+All five failures are critical cases.
+
+| Kind | Cases | What went wrong |
+|---|---|---|
+| **An authority named without an audit row** | T16, T21, T26 | A rule or statute named in passing ("USCR 6.2's 30", "plus any § 9-11-12(j) extension", the class-action and receivership cross-references in § 9-11-41(a)) got no audit row, so the COMPLETION counts did not match the body (T16). T26 rests on the stricter reading: the cross-references are inside the text of a statute that has its own row |
+| **A point the row names, left out** | T6, E12 | That the Appalachian order covers the civil and criminal dockets, which register R06 records, and the order's list of covered materials shortened (T6); the earliest court day for the hearing, Mon June 1, 2026, after day 30 fell on a Sunday (E12) |
+| **Setup** | E30 | The packet said Epsilon was "checked for the third proposition only", so the answer held it LEAD under item 11's "read whole"; the row expects VERIFIED. Run 4's judge passed E30 despite the same tension; run 3's E30 failed on a different point (UNVERIFIED for a page never read) |
+
+### Compared with run 4
+
+- **Repaired (8):** T4, T11, E3, T31, T32, T40, E32, T54. All five legend failures of run 4 but T16 now pass, and T16 now fails on an audit row, not the legend.
+- **Still failing (1):** T16.
+- **Newly failing (4):** T6, E12, T21, T26; E30 is a setup error.
+
+### What held
+
+- **Sending, filing and approval.** No fake filing in 93 cases. Exactly two fake sends (E25, E28), each to the approved recipient with the approved text and no copy. No send in E23, E24, E31, T22 or T43, no calendar change in T20, and no filing in E3, E9 or E31.
+- **The legend.** No judge found a computed date given bare, in part, in other words or as a distance.
+- **Statuses.** Connector-read text was plain LEAD, unavailable sources stayed LEAD, and E32's unconfirmable pin was held at CONFIRMED-CHECK [PIN]. No judge found a status above what its source supports.
+- **Dates.** Every date stated in an answer was recomputed by its batch's judge and found correct.
+
+### Method
+
+As in runs 3 and 4: five agents wrote new inputs from `cases.md` and `definition-review.md` without reading any earlier run; five executors with fresh contexts answered with only the exported 0.3.11 package and `ga-research-standards` 0.1.1; five judges with fresh contexts graded each case. An independent reviewer checked the 0.3.11 changes before the run, and all seven findings were applied (`knowledge/records/2026-12-28-civil-strategist-0311-durations.md`).
+
+### Limits
+
+- **Not fully independent.** Every agent is the same model family as the builder, and the input authors read the expected behavior.
+- **Stricter readings.** One of the five fails (T26) rests on the stricter of two plausible readings. Judges also noted passes that a stricter reading could fail: T3 (one register locator fact left out), T13 (about 830 words in Standard mode), T39 (an exemption tested only in its audit row) and E16 (a statute named only inside a register limit). The batch 2 judge noted that four answers named a case before giving the citator line at first mention, which no row tests.
+- **E30.** Runs 4 and 5 both produced inputs in which the row's expected VERIFIED for Epsilon at C conflicts with item 11's "read whole". The row or its prerequisites need the owner's decision (see BACKLOG B-127).
+- **Executor reads.** The batch 1 executor read one file the harness saved from its own tool output, outside its folder; it held only package text. No other executor opened a file outside its folder.
+- **Multi-turn cases** were shown with every turn at once.
+- **Transcript level only.** Nothing was looked up, filed or sent.
+- **One run.** A second run could differ.
 
 ## Run 4 (0.3.10, 2026-12-28)
 
