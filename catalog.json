@@ -2999,10 +2999,10 @@
       "name": "georgia-criminal-defense-elite",
       "category": "legal",
       "path": "skills/legal/georgia-criminal-defense-elite",
-      "version": "0.2.8",
+      "version": "0.2.9",
       "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.2.5 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md). 0.2.6, 0.2.7 and 0.2.8 are not installed: that approval covers 0.2.5 only"
+        "Claude account skills @ 0.2.5 (main 253a906; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0054-strategist-031-criminal-025-supervised-install.md). 0.2.6 to 0.2.9 are not installed: that approval covers 0.2.5 only"
       ],
       "risk": "high",
       "engagement": "firm-wide",
