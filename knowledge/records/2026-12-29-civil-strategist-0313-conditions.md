@@ -13,7 +13,7 @@ Claude asked the owner to choose between keeping that row, with a worked example
 ## Diagnosis
 
 - **T16, T17, T18, E3:** the R14 limit was carried without a row for State Court Rule 6.1. E11 also had this gap.
-- **T3:** the answer did not name the slip opinion on gasupreme.us as the thing to pull, and part of register row C18 was left out.
+- **T3:** the answer did not name the slip opinion on gasupreme.us as the thing to pull, and left out C18's finding that the opinion was found on the court's own opinions page. Item 3's "where it was found" already covers that part; no new rule was needed for it.
 - **T38:** the answer offered a new § 10-7-24 notice instead of recommending one, and did not ask whether the borrower is within the state's jurisdiction.
 - **E13:** the answer restated the renewal statute's condition but did not ask when the first action was filed or how it was served.
 - **E9 and E11 (non-critical):** authorities named without rows. E11 also printed LEAD statutes and rules in full in a motion and proposed order.
@@ -24,7 +24,14 @@ See `references/changes-from-v2.8.md`, "0.3.13". No law was changed or added.
 
 ## Independent review
 
-Pending.
+A fresh reviewer read the first commit and reported seven findings. All were applied:
+
+- **Medium.** "Do not only offer to draft it" could have produced drafts nobody asked for. It is replaced: a recommendation is not a draft, a sending or a filing. A step resting on an open theory follows Protective default.
+- **Medium.** The new paragraph had no Quick-mode rule. Quick mode now gives one clause per condition, and the questions sit outside the cap.
+- **Medium.** E9 was listed but not repaired. Item 3 now covers an authority named only to disclaim it or only in the action list, and the scan covers the action list and acts named by title.
+- **Low.** The "what to pull" sentence did not match item 8. It now follows item 8 and ties gasupreme.us to *Carmichael* only.
+- **Low.** The R14 example now says the row is LEAD, "named only; rule not stated", and counted in COMPLETION.
+- **Low.** Checklist 16's punctuation is fixed, and this record and the catalog date are corrected.
 
 ## Evaluation
 

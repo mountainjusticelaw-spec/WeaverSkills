@@ -7,7 +7,8 @@ Run 6 (on 0.3.12, new inputs, 93 cases) failed 7 of 82 critical cases (T3, T16, 
 | Area | Before | Now |
 |---|---|---|
 | Item 3, carried limits | An authority named inside a carried register limit gets a row | Same, with the worked example: R14's "State Court Rule 6.1 not read" gives State Court Rule 6.1 its own row (T16, T17, T18, E3, E11) |
-| Item 3, what to pull | Register locator facts and limits reported | Also names the official source to pull: the slip opinion on gasupreme.us, gaappeals.gov, or the official compilation (T3) |
+| Item 3, what to pull | Register locator facts and limits reported | Also names the official source to pull, per item 8: the court's own copy of an opinion (for *Carmichael*, the slip opinion on gasupreme.us), gaappeals.gov, the free public O.C.G.A. or legis.ga.gov, the official rule compilation, or the court's own copy of an order (T3) |
+| Item 3, scope and scan | Rows for authorities named for a period, extension, cross-reference or inside a carried limit; scan for §, rule numbers, named orders, case names | Also an authority named only to disclaim it or only in the action list; the scan covers the action list and acts named by title (E9) |
 | Apply each condition (new paragraph) | Protective default only | Each condition of a stated rule applied to the facts; the fact an open condition needs asked for by name; a protective step still open recommended with its cost, not only offered (T38, E13) |
 | Checklist 9 and 16 | Unknowns stated; paste-ready text holds no LEAD in full | Conditions applied and facts asked for; motions and proposed orders, and statutes and court rules, named in item 16 (E11) |
 
