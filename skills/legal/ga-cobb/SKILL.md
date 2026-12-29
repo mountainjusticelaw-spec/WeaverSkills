@@ -9,15 +9,15 @@ description: >
   suit", "Cobb domestic standing order", "Marietta court", "Cobb
   magistrate small claims", "PeachCourt Cobb", "Cobb divorce", "Cobb
   dispossessory", or "Cobb continuing garnishment". Covers which Cobb
-  court hears a given matter, the Cobb caption variants, the two Cobb
-  domestic standing orders that attach automatically at filing, the
-  Domestic Relations Financial Affidavit deadlines, and Cobb's
-  e-filing platforms (PeachCourt; a second option reported in 2026
-  was not confirmed on the clerk's page on 2026-12-03; confirm before
-  filing). Layer on top of
+  court hears a given matter, the Cobb caption variants, the Cobb
+  Domestic Relations Standing Order and the Co-Parenting Seminar
+  standing order, the financial affidavit and worksheet filing
+  deadlines, and Cobb's e-filing platforms (PeachCourt, and Tyler's
+  eFileGA in Superior Court as announced for July 13, 2026; confirm
+  before filing). Layer on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.3.3"
+  version: "0.4.0"
 ---
 
 # Cobb County courts (Marietta, Georgia)
@@ -35,8 +35,8 @@ county seat, and all four trial courts sit there.
 
 The single most important Cobb-specific facts to get right are: (1)
 choosing the correct Cobb court for the subject matter, and (2)
-confirming which e-filing platform the Cobb court accepts (PeachCourt
-historically; see the note below), and that in domestic cases the **domestic standing order is
+confirming which e-filing platforms the Cobb court accepts (PeachCourt,
+and in Superior Court also Tyler's eFileGA as announced; see the note below), and that in domestic cases the **domestic standing order is
 already in force the moment the case is filed**.
 
 ## The four Cobb trial courts
@@ -136,101 +136,169 @@ COUNTY / STATE OF GEORGIA"**; everything else is the same.
   (court and county, title of the action, file number, and the
   pleading's designation).
 
-## E-filing — PeachCourt (confirm current options)
+## E-filing — PeachCourt and Tyler eFileGA (confirm current options)
 
-> **WeaverSkills note (verified 2026-11-17 against court and clerk websites).** Fulton Superior Court assigns civil e-filing to Tyler's Odyssey eFileGA (standing order filed Sept. 2, 2025); the statewide e-file chart lists PeachCourt as also available for Fulton Superior and State. Cobb Superior has used PeachCourt since Oct. 1, 2018 and added Tyler as a second option on July 13, 2026. Gwinnett State and Superior civil e-filing is mandatory through Odyssey eFileGA (Magistrate optional). Where this skill says otherwise, this note controls, except for the Cobb platform list, which the 2026-12-03 re-check below leaves open. Confirm the current platform at georgiacourts.gov/efile-court-records before filing.
->
-> **Re-checked 2026-12-03.** The clerk's civil e-filing page (https://superiorcourtclerk.cobbcounty.gov/courts/civil-e-filing/) named only PeachCourt ("We have partnered with PeachCourt to bring Superior Court eFiling to Cobb County"), described e-filing as mandatory "for any case that was initiated as an e-filed case," and said "Any member of the Georgia State Bar can register at no cost." The Tyler option was not found on that page, and the page does not say whether self-represented filers may register. Treat the platform list and pro se e-filing below as open until confirmed with the clerk.
+> **WeaverSkills note (checked 2026-12-29).** The Superior Court
+> Clerk's Courts page (https://superiorcourtclerk.cobbcounty.gov/courts/)
+> and the county's news release of July 7, 2026
+> (https://www.cobbcounty.gov/news/cobb-superior-court-clerks-office-e-file-update)
+> say that from **July 13, 2026** "attorneys, judges, legal agencies,
+> and self-represented litigants will have a choice of using either
+> PeachCourt or Tyler as an e-filing vendor"; Tyler's platform is
+> eFileGA and charges "a one-time fee of $25 per party per case." Both
+> are announcements written before that date; a Daily Report article of
+> July 16, 2026 is headed as saying lawyers can now file through both
+> (Source-reported, search result only). The
+> clerk's separate Civil E-Filing page still describes PeachCourt only,
+> and its FAQ says "Any member of the Georgia State Bar can register
+> at no cost"; the statewide chart at georgiacourts.gov/efile-court-records
+> (read the same day) still lists only PeachCourt for Cobb Superior and
+> Cobb State Court. Nothing read shows Tyler for **State Court**.
+> Confirm the platform for the specific Cobb court before filing.
 
-
-Cobb County has filed through **PeachCourt**, while many other
-Georgia counties use Odyssey eFileGA. **Do not assume either one** —
-confirm the platforms the Cobb court currently accepts before
-preparing an upload.
-
-- **Superior Court** civil e-filing has been **mandatory since
-  October 1, 2018** (upstream statement; the clerk's page read on
-  2026-12-03 says mandatory "for any case that was initiated as an
-  e-filed case").
-- **State Court** e-filing is also **mandatory** (the statewide chart
-  read on 2026-12-03 lists Cobb State Court as mandatory).
-- **Pro se** litigants **may** e-file through PeachCourt (upstream
-  statement; the clerk's page checked 2026-12-03 names only State Bar
-  members as registrants, so confirm with the clerk).
+- **Who must e-file.** On and after January 1, 2019, civil filings by
+  an **attorney** in superior court and in state court must be made
+  electronically (O.C.G.A. §§ 15-6-11(b)(1) and 15-7-5(b)(1), from
+  SB 407 (2018); the clerk's Courts page says the same). The mandate
+  does not reach a filing made at the courthouse by "an individual who
+  is not an attorney," a pauper's affidavit, or sealed filings
+  (§§ 15-6-11(b)(3), 15-7-5(b)(3)).
+- **Self-represented filers** may e-file through either vendor in
+  Superior Court (as the county's July 2026 announcement describes) or file on paper
+  at the clerk's office. Registration rules are each vendor's; check
+  them before relying on e-filing for a deadline.
+- **State Court** e-filing is listed as **mandatory** through PeachCourt
+  on the statewide chart (read 2026-12-29).
+- **Fees.** An e-filing provider's one-time fee may not exceed $30 per
+  filer, per party (§ 15-6-11(b)(2)(A)(i)).
 
 PeachCourt **auto-generates** several documents at filing rather than
-requiring the filer to supply them:
+requiring the filer to supply them (the clerk's Civil E-Filing page,
+read 2026-12-29):
 
 - the **Case Initiation Form**,
 - the **Disclosure Statement**,
 - the **Summons**, and
 - the **Sheriff's Entry of Service**.
 
-Critically, in a domestic case PeachCourt **auto-attaches the
-domestic standing order at the moment of filing** — see the next
-section.
+In a domestic case PeachCourt also includes **the standing order** at
+filing (same page). Whether a Tyler filing attaches it was not found in
+the sources read; when filing through Tyler, confirm that the standing
+order is attached and served.
 
-## The two Cobb domestic standing orders (a notable trap)
+## The Cobb domestic standing orders (a notable trap)
 
-> **WeaverSkills note (checked 2026-12-03).** The 15-day and 10-day
-> affidavit deadlines, the 30-days-after-judgment seminar deadline,
-> and the $50 fee below are upstream statements of Cobb standing-order
-> terms. They are not in Uniform Superior Court Rule 24.2 or 24.8 and
-> were not found in the Cobb divorce-with-children packet read on
-> 2026-12-03 (https://zen.cobbcountyga.gov/images/documents/superior-court-admin/FamilyLawForms/Divorce_With_Children/UPDATEDDivorceWithMinorChildrenPacket.pdf,
-> revision 2/2017; the last pages of the packet were not read).
-> USCR 24.2 itself requires each party to **serve** the financial
-> affidavit (and, with child support, the worksheet and schedules)
-> **at least 5 days** before a temporary or final hearing and before
-> mediation or other ADR, serve amendments at least 5 days before
-> final hearing or trial, and serve notice of a temporary hearing at
-> least 15 days before it unless the court orders otherwise. (Judgment:
-> the upstream "15 days" may come from that notice rule.) USCR 24.8
-> lets a circuit establish a parenting seminar; attendance and waiver
-> for good cause are by court order, a participant fee is allowed with
-> a waiver procedure for indigent parties, and a final decree may issue
-> before the seminar is completed. Quote the current Cobb
-> standing order before stating any Cobb-specific deadline or fee;
-> rule text is in `../ga-law-references/references/court-rules/uniform-superior-court-rules.md`.
+> **WeaverSkills note (read 2026-12-29).** This section follows the two
+> orders on the county's site: the **Domestic Relations Standing
+> Order**, revised March 9, 2022
+> (https://assets.cobbcounty.gov/files/2022-03/SCA-Forms-Domestic-Relations-Standing-Order-030922.pdf;
+> the date is from the file name and the search index's title for the
+> file; the one-page text read carries no date and an unsigned "SO
+> ORDERED" line), and the **Standing Order Establishing the Co-Parenting Seminar**,
+> signed July 1, 2024 and "Revised as of 5.14.24"
+> (https://assets.cobbcounty.gov/files/2024-11/CPS%20Standing%20Order%202024.pdf).
+> Upstream described an older version (a 15-day affidavit deadline, a
+> one-week child-removal limit); a copy of an older Cobb order hosted
+> elsewhere also says 15 days. Whether the March 2022 revision is the
+> one now attached at filing was not confirmed with the court; quote the
+> order served in the case, not this summary, and confirm with Court
+> Administration (ADR Office 770-528-1812) when it matters.
 
-Cobb attaches **two** standing orders in domestic-relations cases.
-Both bind the parties as soon as the case is filed — there is no
-separate hearing or service step that triggers them, and a filer
-unfamiliar with Cobb can violate them without realizing they exist.
+The order text does not say when it takes effect. Upstream says the
+domestic standing order binds from filing, and PeachCourt includes it
+with the filing (clerk's page), so treat the filer as bound from filing
+and the other party as bound and notified on service; the seminar order
+says the court notifies defendants "at the time of service." A filer
+unfamiliar with Cobb can violate it without realizing it exists.
 
-### 1. Domestic Relations Standing Order & Rule Nisi
+### 1. Domestic Relations Standing Order (revised March 9, 2022)
 
-Automatically restrains both parties, from filing, from:
+It binds the parties and "their agents, employees and all other persons
+acting in concert with the Parties":
 
-- **removing a child from Georgia for more than one week** —
-  **note this is NARROW**: it is a one-week out-of-state-removal
-  restraint, **not** a flat anti-relocation clause;
-- **harassing** the other party;
-- **disposing of assets**, except **in the ordinary course of
-  business or for an emergency / necessities**;
-- **changing insurance** coverage;
-- **disconnecting utilities**; and
-- **interfering with the other party's mail**.
+- **Child removal** (only "if this case involves a question of child
+  custody (excluding contempt actions)"): no removing the child from
+  Georgia except by agreement or court order. Exceptions: a vacation or
+  family trip **inside the United States** of **no more than 14 days**,
+  with **30 days' advance notice** to the other party and an itinerary
+  showing where the child will spend each night; and customary
+  activities such as camp, sporting events and other extracurricular
+  activities.
+- **No act, attempt or threat** that "injures, maltreats, vilifies,
+  molests, or harasses" the other party or the children, or that may be
+  found to be threats, harassment or stalking, and no act violating
+  other civil or criminal laws.
+- **No disposing of property** (selling, encumbering, contracting to
+  sell, or removing it from the court's jurisdiction) without the
+  court's permission, "except in the ordinary course of business or
+  except in an emergency which has been created by the other Party."
+- **No disconnecting the other party's utilities, no changing or
+  cancelling insurance** that protects the parties, the children or
+  property, and **no interfering with the other party's mail**.
+- **Co-Parenting Seminar**: "You must attend" (see the second order for
+  who and when).
+- **Family Law Workshop**: a party who is or becomes self-represented
+  must attend it **within 45 days** (the order does not say from which
+  event; count from filing, or from becoming self-represented, until the
+  ADR Office at 770-528-1812 says otherwise).
+- **Guardian ad litem**: where one is appointed, counsel may not
+  communicate with the children about the litigation without the
+  guardian's written consent.
+- **Filings with the clerk**: the financial affidavit (USCR 24.2) where
+  the case involves child support, alimony, property division, debt or
+  contempt of such an order, and the child support worksheet and
+  schedules where it involves child support or custody, each **filed at
+  least 5 days before** the hearing, mediation or other ADR proceeding;
+  updated versions, **filed and served at least 5 days before** the next
+  one, after a change in circumstances; and copies of the prior orders
+  attached to the initial pleading in a contempt or modification action.
+- **Documents to bring to each hearing**: current income records,
+  including the latest paystub and three years of tax returns, W-2s and
+  1099s; and, with child support, proof of the children's insurance cost
+  and insurance cards.
+- **Redaction**: all but the last four digits of Social Security,
+  taxpayer identification and financial account numbers, and all of a
+  date of birth but the year.
+- **Notice** that the court may rely on evidence from a temporary
+  hearing in its final custody decision (*Pace v. Pace*, 287 Ga. 899
+  (2010), as cited in the order).
 
-It also requires, as part of the domestic case:
+Failure to comply may be sanctioned or punished as contempt.
 
-- a **Domestic Relations Financial Affidavit (DRFA)** (form under
-  **USCR 24.2**), plus a **Child Support Worksheet**, which upstream
-  says the Cobb order requires **at least 15 days before the hearing**
-  and **updated at least 10 days before** (unverified; see the note
-  above); and
-- attendance at the divorcing-parents seminar (see the second order).
+USCR 24.2 itself requires each party to **serve** the financial
+affidavit (and, with child support, the worksheet and schedules) at
+least 5 days before a temporary or final hearing and before mediation or
+other ADR, and requires notice of a temporary hearing at least 15 days
+before it unless the court orders otherwise; rule text is in
+`../ga-law-references/references/court-rules/uniform-superior-court-rules.md`.
+The Cobb order adds **filing with the clerk** on the same 5-day
+schedule. A period under seven days excludes intermediate Saturdays,
+Sundays and legal holidays (O.C.G.A. § 1-3-1(d)(3)); count it with
+`ga-deadlines`.
 
-**Violating the standing order is punishable as contempt.**
+### 2. Standing Order Establishing the Co-Parenting Seminar (USCR 24.8)
 
-### 2. Co-Parenting Seminar Standing Order (program authorized by USCR 24.8)
-
-- Upstream says the parties must **complete the co-parenting /
-  divorcing-parents seminar within 30 days of the final judgment**
-  (unverified; see the note above and B-158).
-- Upstream says there is a **$50 fee**, which is **waivable**
-  (unverified; USCR 24.8(D) allows a fee with a waiver procedure for
-  indigent parties but sets no amount).
+- **Who**: all parties in domestic relations actions **involving the
+  interests of minor children** (divorce, separate maintenance,
+  legitimation, paternity, change of custody or visitation, among
+  others), except domestic violence and contempt actions.
+- **When**: within a reasonable time after service on the original
+  defendant, and **before the action is finalized**; a party who has not
+  completed it "shall be ordered to complete it within 30 days of entry
+  of the final judgment or order." A non-moving or responding party's
+  failure does not delay the case.
+- **Waiver or substitute**: the assigned judge may waive it for good
+  cause, or accept a program of similar educational value with written
+  verification.
+- **Fee**: **$50.00**, paid before attending; the ADR Office may waive
+  it on an application showing income under the Federal Poverty
+  Guidelines or other circumstances, and a denial may be appealed to the
+  assigned judge.
+- **Format**: a workshop of no more than four hours, conducted
+  virtually; registration required. The ADR Office files the
+  certificate of completion with the clerk.
+- **Non-completion**: the judge may act under USCR 24.8; a willful
+  failure may be punished as contempt.
 
 There is **no business court in Cobb** — Cobb operates accountability
 courts (e.g., drug/mental-health courts) but does not participate in a
@@ -260,24 +328,32 @@ order. Read the enrolled act before advising on that route.
 
 1. **The domestic standing order is already in force at filing.** It
    binds both parties immediately — conduct that is fine pre-filing
-   (selling property, changing insurance, taking a child out of state
-   for a trip) can become contempt the instant the case is filed.
+   (selling property, changing insurance, and in a custody case taking
+   a child out of Georgia other than on a trip inside the United States
+   of no more than 14 days with 30 days' notice and an itinerary) can
+   become contempt once the order binds.
 2. **There are TWO standing orders**, not one — the Domestic
-   Relations Standing Order & Rule Nisi *and* the Co-Parenting Seminar
-   Standing Order.
-3. **The financial-affidavit deadlines may be tighter than the
-   statewide rule** — upstream says DRFA + Child Support Worksheet at
-   least **15 days** before the hearing, updated at least **10 days**
-   before, against USCR 24.2's 5-day service rule. Confirm against the
-   current Cobb order.
-4. **The child-removal clause is NARROW** — it restrains taking a
-   child out of Georgia for more than a week; it is not a blanket bar
-   on relocation, and should not be paraphrased as one.
-5. **Confirm the Cobb e-filing platform before preparing a packet.**
-   PeachCourt is Cobb's long-standing platform and, per upstream,
-   auto-generates the case-initiation paperwork and auto-attaches the
-   standing order; a second option was reported in 2026 (see the
-   e-filing note). Do not assume another county's platform.
+   Relations Standing Order *and* the Co-Parenting Seminar standing
+   order (the second only where minor children are involved).
+3. **The Cobb order adds filing to the 5-day rule** — the financial
+   affidavit and child support worksheet must be **filed with the
+   clerk**, not only served, at least 5 days before the hearing,
+   mediation or ADR proceeding (March 2022 revision). Do not use the
+   15-day and 10-day figures found in older copies.
+4. **The child-removal clause is a bar with exceptions, not a
+   one-week rule** — in a custody case no child leaves Georgia without
+   agreement or an order, except a trip inside the United States of up
+   to 14 days on 30 days' notice with an itinerary, and customary
+   activities. Paraphrase it exactly.
+5. **A self-represented party must attend the Family Law Workshop
+   within 45 days.** Calendar it at intake, counting from filing.
+6. **Confirm the Cobb e-filing platform before preparing a packet.**
+   Superior Court takes PeachCourt and, as announced for July 13, 2026,
+   Tyler's eFileGA (the statewide chart still lists only PeachCourt for
+   both Cobb Superior and Cobb State Court).
+   PeachCourt auto-generates the case-initiation paperwork and includes
+   the standing order; confirm the standing order is attached when
+   filing through Tyler. Do not assume another county's platform.
 
 ## Composition
 
@@ -290,8 +366,8 @@ order. Read the enrolled act before advising on that route.
 - `ga-first-30-days` — answer, defenses, counterclaims
 - `ga-file-packet` — assembling and preflighting a Cobb filing
 - `ga-schedule-hearing` — Rule Nisi and hearing-setting mechanics
-- `ga-deadlines` — time computation (the Cobb 15-day/10-day DRFA
-  windows are unverified; see the standing-order note)
+- `ga-deadlines` — time computation (the Cobb 5-day filing deadline,
+  the 45-day Family Law Workshop and the 30-day seminar order)
 
 ## References
 
@@ -302,7 +378,8 @@ order. Read the enrolled act before advising on that route.
   random domestic assignment, local practices, addresses to verify
 - `references/cobb-standing-orders.md` — full text/summary of the two
   domestic standing orders and the DRFA / Child Support Worksheet
-  deadlines
+  deadlines (not shipped; this SKILL.md summarizes the orders read on
+  2026-12-29)
 - `references/cobb-efiling-peachcourt.md` — PeachCourt workflows,
   auto-generated documents, pro se e-filing
 - `references/cobb-magistrate-small-claims.md` — small-claims cap,
