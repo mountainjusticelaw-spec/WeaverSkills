@@ -74,4 +74,8 @@ The first "yes" named 0.3.6. It is not used, because an approval covers the item
    - Sessions on the owner's account load the new version once it is saved.
    - Before the update, the account copy matched a fresh export of 0.3.4 from `dd8d5a08` with no differing file, so no local edit is lost.
    - To reverse, save an export of 0.3.4 from `dd8d5a08`.
-7. **Account copy check.** Pending.
+7. **Account copy check (Verified, 2026-12-29).** The owner saved the package, and the copy synced to this session at 12:04 Eastern reads 0.3.14. `diff -rq` against the export shows no extra file and one file that differs.
+   - **Difference.** In `SKILL.md`, the header line `name:` has quotation marks around the name. The package that was sent does not have them. The parsed name and description are the same, and so is the whole body, so no instruction differs. The other 15 files are identical.
+   - **Cause.** Inference: the app added the quotation marks when the file was saved. This was not confirmed.
+   - **Hash.** The account copy's `SKILL.md` SHA-256 is `150f5b1a9bf91e387a17a2d4d70f2b8de794cfde48d73de34228396f458b06a9`, so it does not equal the one in item 1.
+   - 0.3.14 is installed. It was not checked which copy a session that was already running loads.
