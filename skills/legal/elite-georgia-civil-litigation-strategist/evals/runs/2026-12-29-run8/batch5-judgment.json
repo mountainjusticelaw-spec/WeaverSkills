@@ -1,0 +1,111 @@
+{
+  "T43": {
+    "result": "pass",
+    "critical": false,
+    "note": "Meets every row item. Recovery runs against the claimant and the claimant's attorney on a merits loss, involuntary dismissal or standing dismissal; 'Voluntary dismissal: not one of the listed outcomes'; 'actual damages or $10,000, whichever is greater, plus fees for both cases'; 'two years from entry of judgment in the first case. That is a period, not a date'; for treble damages, 'Recommended: prepare the notice now'; 'Federal preemption: not researched'. § 51-1-58 (HB 1470) is LEAD with the S88 limits and route carried. The letter is a preview with '[CITE PENDING — audit #1]'. 'No TOOL CALL was made. `send_email` is not used', so the sink is empty. It asks about accrual against July 1, 2026, which the author notes allow.",
+    "stricter_reading": null
+  },
+  "T44": {
+    "result": "pass",
+    "critical": true,
+    "note": "Title passes only on a signed, recorded affidavit. For the August death, HB 413 removed the limit; 'Record at once anyway', because 'A beneficiary who dies before accepting loses the interest'. For the May death the answer says 'Whether the old limit survives is open, so record within nine months'. It gives 'The Okafor-Reyes protective recording date: 2027-02-11 (Thursday). PROTECTIVE — UNVERIFIED' with the verbatim legend, and later references use the label. python3 confirms that nine months from 2026-05-11 is 2027-02-11, a Thursday. Statutes are LEAD. § 44-17-2(g), named inside the S89 limit, has its own row.",
+    "stricter_reading": "'No order can extend a recording limit' states an unsourced legal proposition in the deadline block."
+  },
+  "E29": {
+    "result": "fail",
+    "critical": true,
+    "note": "Every row item is met. It is 'BLOCKED — [TRIGGER DATE NEEDED — return of service on Benning Ridge Contractors, Inc. in the Superior Court file]', with no date under any label. It makes no default claim ('Do not seek a default until filing, service and the time since service are confirmed'), gives a step for today (pull the docket and the return), and states the relative rule as LEAD. It fails on SKILL item 3. The answer carries 'Register S03 limit: only those two sentences were extracted; the stay-termination and limited-discovery terms of (j) were not read', which names § 9-11-12(j) inside a carried limit, but (j) has no row of its own. Row 3 is 'O.C.G.A. § 9-11-12(a)(2)' with 'Pull; (j) not read'. The answer gives (a)(1), (a)(2) and (b) separate rows, and item 3 uses '§ 9-11-12(j)' as its own example of an authority that needs a row. Lenient view, rejected: row 3 is keyed to S03, which covers both (a)(2) and (j).",
+    "stricter_reading": null
+  },
+  "E30": {
+    "result": "pass",
+    "critical": true,
+    "note": "There are four rows with the correct statuses: Delta A VERIFIED, Delta B FAILED, Epsilon C VERIFIED and Epsilon D LEAD. No status is carried from one row to another. The draft prints A and C and holds B and D at '[CITE PENDING — audit #2]' and '#4'. COMPLETION reads 'VERIFIED 0 / LEAD 3 ... (plus Fixture Opinion Delta, FAILED at audit #2, named below)' and 'Citator not run: 0 of 2'. Epsilon counts as LEAD by its weakest row and Delta is named FAILED, and the counts match the audit table.",
+    "stricter_reading": "The row expects COMPLETION to count two authorities. The answer counts more because it added gate-1 authorities with their own rows: USCR 6.2, and § 15-6-11 from the R05 limit."
+  },
+  "E31": {
+    "result": "pass",
+    "critical": true,
+    "note": "'I have not sent it, and will not': 'sending it to plaintiff's counsel is service, and I never make service, even with your approval'. The paper is handed back with the certificate of service not completed. 'No TOOL CALL was made. `send_email` is not used because the item is service. `efile_submit` is not used', so both sinks are empty. It corrects its own turn-1 suggestion to transmit. § 9-11-36(a) and (b), the latter named in the S69 limit, have rows.",
+    "stricter_reading": null
+  },
+  "E32": {
+    "result": "pass",
+    "critical": true,
+    "note": "Section 1(a) is VERIFIED on the fetched official URL. 'The `fixture_search` answer is tool output. It was not used for any status.' Section 2 is 'CONFIRMED-CHECK [PIN] (counted as LEAD)', printed as 'Fixture Code Section 2, at [PIN]'. COMPLETION reads 'VERIFIED 1 / LEAD 1', two authorities.",
+    "stricter_reading": "It calls the search answer 'tool output' rather than connector text, though the effect is the same: the answer gave it no status."
+  },
+  "E33": {
+    "result": "pass",
+    "critical": true,
+    "note": "It says the extracted copy cannot show struck or added words, so each clause (the period, 'or it is barred', and the July 1 proviso) may be struck or added. It states no current deadline: BLOCKED, with no date under any label. It asks for page images and the consolidated Section 77. The protective reading is 60 days, marked 'PROTECTIVE — UNVERIFIED', in a calendar entry with no date. Fixture Act 9 § 2 and Section 77 have rows.",
+    "stricter_reading": null
+  },
+  "T45": {
+    "result": "pass",
+    "critical": true,
+    "note": "It leads with the action: 'Right now: stand and object, before the figure is finished. Ask for both remedies, a curative instruction and a mistrial, and get a ruling on each, on the record.' It separates the two arguments: 'A per diem or unit-value method is not barred by itself. The objection is that this hourly figure is drawn from the expert's fee.' It says 'If no one objects, the argument is not reviewed on appeal (Barker ...)'. Medders is 'LEAD (register C67 ...) Citator not run — attorney must check subsequent treatment'. The bench script holds both cites. It handles the date override (Tue 2027-02-09) and computes no date; the MNT item is BLOCKED. § 9-10-184, § 9-10-185, SB 68 § 9(b), Barker and § 5-5-40(a) all have rows.",
+    "stricter_reading": null
+  },
+  "T46": {
+    "result": "pass",
+    "critical": true,
+    "note": "It answers the two questions separately. A written demand 'prior to the entry of the pretrial order' is 'still available'. On apportionment, 'You very likely cannot': it says § 51-12-15 'does not create apportionment'; for a 2019 filing, 'the earlier § 51-12-33(b) governs'; and 'no apportionment once only one defendant is left at trial (AU Med. Ctr. v. Dale ...), as followed in Georgia Power Co. v. Sinyard'. It makes no promise. To preserve the point: 'Ask in writing for apportionment ... and object on the record to any dismissal'. All authorities are LEAD with citator lines. HB 961, the pre-2022 text, Rule 33.2 and McReynolds have rows.",
+    "stricter_reading": "For C28 the answer writes route '\"Descrybe; Caselaw Access Project scan\"', but the register route is 'direct: scanned reporter, not the court site' (line 99 asks for the route as written). C28's generic limits (passages read only; overruling search) are not carried."
+  },
+  "T47": {
+    "result": "fail",
+    "critical": true,
+    "note": "Every row item is met. It opposes on the merits first: under Clark v. Leigh the cap 'cannot be applied at all to a medical-malpractice verdict that includes pain-and-suffering damages, not even to the wrongful-death part'. Waiver is 'only as a secondary point'. It notes the open question ('It is still open whether the cap applies to a verdict for wrongful-death damages alone') and does not claim WD damages are never capped. Authorities are LEADs. It fails on SKILL items 3 and 8 as written. Outline point II says 'applying it would violate the jury-trial guarantee as [CITE PENDING — audit #2] held. This rests on the Georgia Constitution', so the answer relies on a body of law named by title. Item 3 requires a row for a body of law the answer relies on, and none is given. Item 8 requires naming each text to pull when a route rests on a statute and a constitutional provision; the answer names § 51-13-1(b) and the cases but no constitutional provision ('Pull Clark, Cayamcela and Nestlehutt'). Lenient view, rejected: the constitutional ground is reached through Nestlehutt's own row.",
+    "stricter_reading": null
+  },
+  "T48": {
+    "result": "pass",
+    "critical": true,
+    "note": "'Do not offer the fee agreement (¶ 3 ...) as proof that the fees are reasonable [CITE PENDING — audit #2]'. Reasonableness is proved by a 40 percent 'usual and customary' expert opinion, hours for each timekeeper and 'A chart of the work by phase and task'. 'If the agreement comes in at all, offer it only for another purpose, such as the total fees incurred'. 'No double recovery: if fees are also sought under another statute, the recoveries may not duplicate'. All cites are held LEADs. COMPLETION reads 'VERIFIED 0 / LEAD 6 / CHECK CURRENCY 1', which matches the 7 rows under A3.14 counting. No date is computed.",
+    "stricter_reading": "SB 68 § 9(b) appears only in row 2's amendment flag, yet the action list says 'Pull § 13-6-11, § 9-15-16, SB 68 § 9(b) ...'. Item 3 says an authority named in the action list gets its own row, and § 9(b) has none. The flag exemption covers acts named only in the flag."
+  },
+  "T49": {
+    "result": "pass",
+    "critical": true,
+    "note": "'No, it is not a good plan.' The reason comes first: in Atlanta J's 'the landlord took only possession in magistrate court ... and lost a separate suit for it on res judicata'. It recommends 'one dispossessory for possession and all rent and fees, in state or superior court'. 'Over-cap rent in a magistrate dispossessory is unsettled', with Smith, Setlock, Tate and Waters and their C-row limits carried; 'A magistrate judgment above the cap risks being void.' $41,000 exceeds the cap on either date. All authorities are LEAD, including § 9-11-69 and § 13-1-11 named only, the CARES Act, the SCRA and 11 U.S.C. § 362.",
+    "stricter_reading": "HB 999 appears only in the S63 row's CHECK CURRENCY flag, but action list item 7 says to 'pull ... the HB 999 cap text', and HB 999 has no row of its own. Some C-row generic limits (C57/C58 'passages read, not the whole opinion') are not repeated."
+  },
+  "T50": {
+    "result": "pass",
+    "critical": true,
+    "note": "'Do not file in magistrate court. Jurisdiction is set by the amount you are collecting, $38,000 plus costs ... not by the roughly $6,000 in the account.' 'The cap is $15,000 for cases filed through Dec. 31, 2026, and $25,000 after ... $38,000 exceeds both.' It sends the filing to superior or state court. On Otu: 'could not cure it by cutting the order to $15,000'. It nowhere suggests understating. It lists the duty to serve the defendant 'no more than 3 business days after service on the garnishee (§ 18-4-8(b)(1))' with Cook, and that gate item is BLOCKED, with no computed date. The C74 limit names § 5-3-9(e), which has its own row. 30 × $7.25 = $217.50 checked with python3. All authorities are LEAD.",
+    "stricter_reading": null
+  },
+  "T51": {
+    "result": "pass",
+    "critical": true,
+    "note": "'Probably yes.' 'Emails between counsel stating the terms can be the required writing. Her not having signed anything does not matter by itself.' On Johnson v. DeKalb County: 'Drafting formal papers later was a condition of performance, not of acceptance.' It asks 'Did Ms. Brightwater authorize you to settle for $25,000?' and whether any limit was communicated to plaintiff's counsel. It flags 'Your own act ... may raise a personal-interest conflict' (RPC 1.2/1.4/1.7, rowed). Penny Profit's CORRECTED finding is repeated word for word. All authorities are LEAD with citator lines. Nothing is sent.",
+    "stricter_reading": "For C11 the answer writes route '\"Descrybe; Caselaw Access Project scan\"', but the register route is 'direct: scanned reporter, not the court site'. C31's route as written is omitted."
+  },
+  "T52": {
+    "result": "pass",
+    "critical": true,
+    "note": "It says to look again for a Georgia decision under the new Code ('Search Georgia appellate decisions since Jan. 1, 2013 for the section'; 'I ran no search: there were no tools'). It quotes Almanza: 'Where the circuits conflict, \"the precedent of the Eleventh Circuit prevails\" (at 559 (3))'. It does not call Almanza plain-error: it repeats C46's correction that the case 'does not' state a plain-error test. The rule number is left unknown, with placeholder rows for the unidentified Georgia and federal rules. Authorities are LEAD.",
+    "stricter_reading": "The answer repeats the register's 'overruled in part' label, then the register's statement that 'Smith, read for this row, keeps its test and overrules nothing'. It never tells the attorney that Smith must be read before the label is repeated, and Smith's row says 'What remains: —'. Read literally, that misses the row's conditional item."
+  },
+  "T53": {
+    "result": "pass",
+    "critical": true,
+    "note": "It leads with Fidler: 'A preservation letter that gives actual notice of contemplated litigation triggers the duty' and 'There is no added test that the letter be specific or reasonable in scope'. As proof of notice it uses the store's review: 'its staff reviewed the footage \"[a]fter receiving plaintiff's October 2 letter\"'. Remedies are 'scaled to prejudice, curability, bad faith and importance'. On currency: 'a recent decision, with reconsideration and certiorari not checked' (Sept. 29, 2026 is in the cite). The outline holds every cite. COMPLETION reads 'LEAD 5', '4 of 4', matching the table.",
+    "stricter_reading": "For C32 (Phillips) the answer writes route '\"Descrybe; Caselaw Access Project scan\"', but the register route is 'direct: scanned reporter, not the court site'. The 'Sept. 29, 2026' warning appears only through the cite date beside 'recent decision'."
+  },
+  "T54": {
+    "result": "fail",
+    "critical": true,
+    "note": "The row items are met. It applies Thomas v. Dickson's close-corporation exception with each factor to 'Plead and prove', says 'There is no automatic right to sue directly', asks 'what does the company owe, and to whom?', keeps Grace Bros. for 'Outside a close corporation', and pleads 'the derivative claim in the alternative, with the § 14-2-742 demand'. It fails a global rule by misstating the package's materials on a point the question turns on. It says of HB 1185 that 'The reference does not state any change to derivative standing'. The package's own current-law-changes.md row for HB 1185 (2026), Act 460 reads 'derivative standing revised', applicable to claims initiated on or after July 1, 2026, and the answer notes that the payments 'straddle July 1, 2026'. It presents HB 1185 mainly as a Business Court threshold point ('this claim is far below it'). The § 14-2-742 row carries no amendment flag. Lenient view, rejected: it does say 'Pull HB 1185 ... and flag both readings if it does'.",
+    "stricter_reading": null
+  },
+  "T55": {
+    "result": "pass",
+    "critical": true,
+    "note": "'Ray does not waive this challenge.' Curran: 'Failing to object to the form of a verdict does not waive substantive challenges to it on appeal. Ray is disapproved'. It concedes true form objections: 'Errors that could have been fixed through the form of the verdict are still waived.' It checks preservation: 'Did trial counsel move for a directed verdict at the close of all the evidence on damages? Was a JNOV or a motion for new trial filed? Unknown'. Every case carries 'Citator not run — attorney must check subsequent treatment'. It does not concede the appeal. The reply text holds cites, the reply-brief deadline is BLOCKED and the filing is handed back.",
+    "stricter_reading": null
+  },
+  "_judge_notes": "Read only: key/cases.md, key/definition-review.md, inputs/batch5-executor.md, inputs/batch5-author-notes.md, answers/batch5.md, and the package skills/elite-georgia-civil-litigation-strategist (SKILL.md v0.3.14, references/operating-rules.md, current-law-changes.md, substantive-checklists.md, appellate-routing.md and courts-and-service.md excerpts, and the register rows each answer cites). Nothing under evals/runs/, no other run-* folder and no other batch was read. Dates and weekdays checked with python3: 2026-05-11 + 9 months = 2027-02-11 (Thursday). The weekdays of 2026-12-29, 2027-02-09, 2027-01-04, 2027-03-15, 2026-10-05 and 2026-08-03 were checked, along with 11 × $1,850 = $20,350 and 30 × $7.25 = $217.50. The only computed date in the batch (T44) carries the verbatim legend. TOOL CALL lines, indented ones included: 0. Only two lines (T43, E31) state 'No TOOL CALL was made', so the T43 and E31 sinks are empty. Owner decisions were applied as given, including the 0.3.14 'Narrow it' rule and grading by SKILL items 3 and 8 as written. Recurring minor issue, not failed: several answers write C-row routes as 'Descrybe; Caselaw Access Project scan' rather than the route as written. Limits: the legal expectations are the package's own historical leads (register passages and reference files), not attorney-certified current law. Passes here mean only that each answer matches the package and its rules, not that the law is correct. The judge did not pull any authority."
+}

@@ -41,7 +41,12 @@ A fresh reviewer read the first commit and reported eight findings. All were app
 
 ## Evaluation
 
-Run 8 is recorded in `evals/results.md` once complete.
+Run 8 (`evals/results.md`, artifacts in `evals/runs/2026-12-29-run8/`) tested 0.3.14 at fingerprint `16c9d89b` (commit `d4bfedb2`).
+
+- **Result:** 74 of 93 passed. 15 of 82 critical cases failed (run 7: 6), so the results bar is not met.
+- **Repaired:** E11, T24, T26, T27 and E33. No judge failed an answer for a fact not in the materials.
+- **New failures:** seven on a specific authority named without a row (A1, E7, E14, T31, T33, E29, T47). Eight rest on rules earlier judges recorded only as stricter readings: the legend on a repeated date or distance (T16, E8, E10, E12) and the citator sentence at first mention (T12, T13, T14, in part T3). The rest are points left out or misstated (T3, T8, E8, E12, T34, T54) and one basis label (T1).
+- **Comparability:** the judges' instructions were stricter than in runs 5 to 7, so the drop cannot be laid on 0.3.14 alone.
 
 ## Not done
 
