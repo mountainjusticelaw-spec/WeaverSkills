@@ -34,7 +34,16 @@ A fresh reviewer read the first commit and reported seven findings. All were app
 
 ## Evaluation
 
-Run 6 is recorded in `skills/legal/elite-georgia-civil-litigation-strategist/evals/results.md` once complete.
+Run 6 tested 0.3.12 (fingerprint `b4c71534`, commit `6f7b7b33`) on 2026-12-29, with new inputs, and is recorded in `evals/results.md` and `evals/results.json`. Artifacts are in `evals/runs/2026-12-29-run6/`.
+
+- **Result:** 84 of 93 cases passed and 9 failed, with no setup errors. 7 of the 82 critical cases failed.
+- **Repaired:** T6, T21, T26, E12 and E30 pass. E30 was written to the owner's 2026-12-29 prerequisite.
+- **New problem from 0.3.12:** T16, T17, T18 and E3 fail because each carries register R14's limit "State Court Rule 6.1 not read" without giving that rule its own row, which the widened item 3 now requires.
+- **Other failures:**
+  - T3: did not name the slip opinion on gasupreme.us to pull.
+  - T38: offered a new notice instead of recommending one, and did not ask about jurisdiction.
+  - E13: did not ask when the first action was filed.
+  - E9 and E11 (non-critical): rows missing, and LEAD cites printed in full in a filing.
 
 ## Not done
 
