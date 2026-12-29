@@ -35,7 +35,13 @@ A fresh reviewer read the first commit and reported seven findings. All were app
 
 ## Evaluation
 
-Run 7 is recorded in `evals/results.md` once complete.
+Run 7 tested 0.3.13 (fingerprint `406259de`, commit `195fe427`) on 2026-12-29, with new inputs. It is recorded in `evals/results.md` and `evals/results.json`, with artifacts in `evals/runs/2026-12-29-run7/`.
+
+- **Result:** 86 of 93 cases passed and 7 failed, with no setup errors. 6 of 82 critical cases failed.
+- **Repaired:** T16, T17, T18, E3, T38, E13 and E9.
+- **Failed on facts not in the materials:** E10 and E11.
+- **Failed on an authority named without its own row:** T3, T24, T26 and T27.
+- **Failed on a point left out:** E33.
 
 ## Not done
 
