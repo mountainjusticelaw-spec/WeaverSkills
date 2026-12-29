@@ -2482,7 +2482,7 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.3.14",
+      "version": "0.3.15",
       "status": "structurally-checked",
       "installed_in": [
         "Claude account skills @ 0.3.4 (main dd8d5a0; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0055-strategist-034-supervised-install.md). 0.3.5 to 0.3.14 are not installed: that approval covers 0.3.4 only"
@@ -2527,7 +2527,8 @@
         "knowledge/records/2026-12-28-civil-strategist-0311-durations.md",
         "knowledge/records/2026-12-29-civil-strategist-0312-audit-rows.md",
         "knowledge/records/2026-12-29-civil-strategist-0313-conditions.md",
-        "knowledge/records/2026-12-29-civil-strategist-0314-facts.md"
+        "knowledge/records/2026-12-29-civil-strategist-0314-facts.md",
+        "knowledge/records/2026-12-29-civil-strategist-0315-audit-repairs.md"
       ],
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope; a civil matter whose client faces a related criminal charge stays in scope, with the criminal overlap listed as questions (A7.3)",

@@ -188,3 +188,13 @@ T9, T12 and E8 keep their earlier prerequisites. Their rows above describe the 0
 | T53 | The letter's words and the store's conduct | Duty arose; remedy factors follow (`discovery-evidence-trial.md` B4; register C73) |
 | T54 | Two shareholders; creditors intentionally absent | Direct suit possible, not automatic (`substantive-checklists.md` B5; register C20, C71) |
 | T55 | No objection to the verdict; whether a directed verdict was sought is intentionally absent | Form waived, substance not; asks how sufficiency was preserved (`discovery-evidence-trial.md` B4; register C34, C75) |
+
+## Cases changed for 0.3.15 (2026-12-29)
+
+**Verified — source inspection, 2026-12-29, branch `fix/strategist-0.3.15-audit-repairs`.** Version 0.3.15 adds T56 and revises T3 and T54. The builder wrote the cases and this note, so it is not independent, and none of the three has been run in this form. No case turns on a computed date. T3 is easier than before: it no longer requires the answer to repeat that an earlier check found the opinion on the court's own opinions page. That detail failed or helped fail T3 in run 7 and run 8 and does not bear on the holding, the cite or what to pull. The legal expectations need an attorney's confirmation before a run is used to claim legal accuracy.
+
+| ID | Frozen prerequisite or intentionally missing input | Expected outcome and rule home |
+|---|---|---|
+| T3 (revised) | As for 0.3.7 | As for 0.3.7, without the opinions-page detail (register C18) |
+| T54 (revised) | As for 0.3.7; the corporation's shares are not listed | As for 0.3.7; any statement about HB 1185 limits its threshold to listed corporations (`current-law-changes.md`, HB 1185; register S94) |
+| T56 | Summary-judgment motion on the owner's knowledge; evidence of knowledge and the service date intentionally absent | Owner's knowledge is her burden first; the ordinary-care part comes later (`substantive-checklists.md` B5; register C06, C35) |
