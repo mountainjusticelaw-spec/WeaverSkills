@@ -1,0 +1,37 @@
+# Civil strategist 0.3.13: run-6 repairs (2026-12-29)
+
+## Request and decision
+
+PR #178 (0.3.12 and run 6) was merged. Run 6 failed 7 of 82 critical cases. Four of those failures (T16, T17, T18, E3) carried register R14's limit "State Court Rule 6.1 not read" without giving that rule its own audit row, which 0.3.12 item 3 requires.
+
+Claude asked the owner to choose between keeping that row, with a worked example, and dropping it. Claude recommended keeping it. On 2026-12-29 the owner answered "Fix", which this record takes as the recommended course: keep the row and repair the skill.
+
+## Base
+
+`main` after PR #178 (0.3.12, fingerprint `b4c71534`).
+
+## Diagnosis
+
+- **T16, T17, T18, E3:** the R14 limit was carried without a row for State Court Rule 6.1. E11 also had this gap.
+- **T3:** the answer did not name the slip opinion on gasupreme.us as the thing to pull, and part of register row C18 was left out.
+- **T38:** the answer offered a new § 10-7-24 notice instead of recommending one, and did not ask whether the borrower is within the state's jurisdiction.
+- **E13:** the answer restated the renewal statute's condition but did not ask when the first action was filed or how it was served.
+- **E9 and E11 (non-critical):** authorities named without rows. E11 also printed LEAD statutes and rules in full in a motion and proposed order.
+
+## Changes
+
+See `references/changes-from-v2.8.md`, "0.3.13". No law was changed or added.
+
+## Independent review
+
+Pending.
+
+## Evaluation
+
+Run 7 is recorded in `evals/results.md` once complete.
+
+## Not done
+
+- No attorney confirmation and no citator run.
+- 0.3.13 is not evaluated and not installed.
+- The `ga-research-standards` crosswalk is unchanged (decision 0043).

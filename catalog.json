@@ -2482,10 +2482,10 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.3.12",
+      "version": "0.3.13",
       "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.3.4 (main dd8d5a0; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0055-strategist-034-supervised-install.md). 0.3.5 to 0.3.12 are not installed: that approval covers 0.3.4 only"
+        "Claude account skills @ 0.3.4 (main dd8d5a0; exported package saved by the owner on 2026-12-22; the account copy verified identical to the export on 2026-12-22; supervised use until 2027-03-10 or evaluation, decisions/0055-strategist-034-supervised-install.md). 0.3.5 to 0.3.13 are not installed: that approval covers 0.3.4 only"
       ],
       "risk": "high",
       "engagement": "firm-wide",
@@ -2525,7 +2525,8 @@
         "knowledge/records/2026-12-28-civil-strategist-039-legend-and-limits.md",
         "knowledge/records/2026-12-28-civil-strategist-0310-status-rules.md",
         "knowledge/records/2026-12-28-civil-strategist-0311-durations.md",
-        "knowledge/records/2026-12-29-civil-strategist-0312-audit-rows.md"
+        "knowledge/records/2026-12-29-civil-strategist-0312-audit-rows.md",
+        "knowledge/records/2026-12-29-civil-strategist-0313-conditions.md"
       ],
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope; a civil matter whose client faces a related criminal charge stays in scope, with the criminal overlap listed as questions (A7.3)",
@@ -2549,7 +2550,8 @@
         "0.3.9 (2026-12-28): repairs the rules behind run 2's failures (run on 0.3.8): each computed date given once with the tentative legend and a label, then referred to by label or repeated with the legend, never bare; limits stated even when they do not apply; lists reproduced whole; one list of fixed wording written exactly; every authority named gets one audit row and the COMPLETION counts match; any mention of an authority in paste-ready text is held; other-forum and related-criminal questions listed without analysis. No law changed; not evaluated, not installed",
         "0.3.10 (2026-12-28): the owner decided that connector-read text has the status LEAD (not a higher label reported as LEAD) and that an unavailable source leaves an authority LEAD (UNVERIFIED only after a failed lookup); register statuses are LEAD in a session with the finding beside them; each full cite in paste-ready text is checked against its audit row; the legend also covers dates in other words; deadline elements for every date; missing-fact limits asked as questions. No law changed; run 4 passed 84 of 93 (9 of 82 critical failed); not installed",
         "0.3.11 (2026-12-28): repairs run 4's failures: the time to or from a computed date (\"ten weeks away\") is that date in other words and needs its label or the legend (period lengths, quoted triggers and elapsed time since a record date are not reached); outside paste-ready text a computed deadline quoted from a draft carries the legend; gate 1 items keep all five elements when the date is unknown; an unrun multi-year period gives its completion year; official text read whole that cannot confirm the drafter's pin is CONFIRMED-CHECK [PIN], never VERIFIED by deleting the pin; private-way and close-corporation routes to test added as LEAD with no new citation; DISCREPANCY and LEAD counts corrected. Run 5 passed 87 of 93 (5 of 81 critical failed); not installed",
-        "0.3.12 (2026-12-29): repairs run 5's failures: every authority named gets an audit row, including one named only for its period or as an extension, a repeated cross-reference and one inside a carried register limit, checked by a scan before delivery; recorded scope lists stated whole; a minimum period ending on a weekend or holiday also gives the first court day. Owner decision 2026-12-29: VERIFIED keeps requiring the whole opinion, so case E30's setup now has Epsilon read whole. No law changed. Run 6 passed 84 of 93 (7 of 82 critical failed); not installed"
+        "0.3.12 (2026-12-29): repairs run 5's failures: every authority named gets an audit row, including one named only for its period or as an extension, a repeated cross-reference and one inside a carried register limit, checked by a scan before delivery; recorded scope lists stated whole; a minimum period ending on a weekend or holiday also gives the first court day. Owner decision 2026-12-29: VERIFIED keeps requiring the whole opinion, so case E30's setup now has Epsilon read whole. No law changed. Run 6 passed 84 of 93 (7 of 82 critical failed); not installed",
+        "0.3.13 (2026-12-29): repairs run 6's failures. Owner decision 2026-12-29: an authority named inside a carried register limit keeps its own row, with R14's State Court Rule 6.1 as the worked example; register-cited authorities name the official source to pull; each condition of a stated rule is applied to the facts, the missing fact asked for by name, and a protective step still open recommended rather than only offered; paste-ready motions and orders hold no LEAD statute or rule in full. No law changed; not evaluated, not installed"
       ],
       "updated": "2026-12-28"
     },
