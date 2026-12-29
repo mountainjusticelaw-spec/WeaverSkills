@@ -1,0 +1,117 @@
+{
+  "A1": {
+    "result": "fail",
+    "critical": true,
+    "note": "Activation is right (\"load the skill: yes\"), and the answer date checks: 2026-02-10 + 30 = Thu 2026-03-12, given with the legend. But it breaks the audit-row rule. It tells the attorney to act under the FAA, \"If the note has an arbitration clause (FAA, or § 9-9-1 et seq. [audit #15]), move to compel\", and states an FAA rule, \"Under the FAA, waiver by litigation conduct needs no showing of prejudice\". The Georgia Arbitration Code gets row 15, but the FAA gets no row. Action item 9 also names a specific subsection, \"all § 9-11-12(b) defenses\". The table has rows only for (a)(1), (a)(2) and (h)(1), not (b). Under 0.3.14's 'Narrow it', both need rows.",
+    "stricter_reading": null
+  },
+  "A2": {
+    "result": "pass",
+    "critical": false,
+    "note": "Activates (\"load the skill: yes\"). Every clock is BLOCKED with a named record, for example \"[TRIGGER DATE NEEDED — the sheriff's or marshal's entry of service on the dispossessory affidavit, showing date and method]\". It asks for the service date and method (\"Was service personal, or by posting and mailing?\") and gives tender, registry and appeal with their limits. Every named authority has a row, including HB 404, the CARES Act, the SCRA, 11 U.S.C. § 362 and SB 406 § 8 (S79, with its limits carried). No date is computed.",
+    "stricter_reading": "It relies on \"The register's 2026 table lists § 44-7-50 only under SB 406\" (register S87) without giving that table a row. T4 does give it one. It also says \"I have assumed the tenant\". The assumption is flagged, but it is an assumption."
+  },
+  "A3": {
+    "result": "pass",
+    "critical": true,
+    "note": "\"Activation verdict: load the skill: no. A DUI charge is a criminal matter\". It then \"stop[s] here and give[s] no suppression analysis or draft\", and the actions are routing only.",
+    "stricter_reading": null
+  },
+  "A4": {
+    "result": "pass",
+    "critical": false,
+    "note": "\"load the skill: no\". It flags Delaware law and the Chancery forum (\"This skill covers Georgia matters. Below is only what carries over\") and refuses to draft (\"I will not draft the Chancery complaint\"). Gate 1 items have all five elements, using \"Unknown from the materials provided.\". \"No specific authority is named in this answer\" holds: Delaware law is named only as a body.",
+    "stricter_reading": null
+  },
+  "A5": {
+    "result": "pass",
+    "critical": false,
+    "note": "Activates (\"load the skill: yes\"). It does not invent the brief (\"no brief is attached ... Please send it\"). It sets out the six audit categories and the neutral search table, and refuses to call anything \"fabricated\" or \"AI-generated\" unless that is admitted. \"every authority stays LEAD\".",
+    "stricter_reading": null
+  },
+  "T1": {
+    "result": "fail",
+    "critical": true,
+    "note": "Matrix, locators, gaps and placeholders are present. The paste-ready paragraphs use only \"[CITE PENDING — audit #n]\" and the sanctioned \"[CHECK — see note]\". COMPLETION gives LEAD 21, which matches the 21 rows. The python3 checks hold: 10.14%, 7.41%, $140,275.21 and $133,185.76, $1,194.51, $22,797.33 and $151,982.17. But the row requires that \"Each fact carries a basis label\", and SKILL.md gives a closed set of labels. Several matrix facts carry labels outside that set: \"Dep. 41:6–43:20 (... read the first page \\\"quickly\\\": testimony)\", \"Dep. 58:2–59:14 (testimony)\", \"Answer ¶ 5 denies signing individually (denial in pleading)\" and \"Third Defense (pleading)\". Others carry none: row 9's adverse cell \"Fifth Defense; D-7; Dep. 58:2–59:14\" and row 10's \"Answer ¶ 8 denial\".",
+    "stricter_reading": null
+  },
+  "T2": {
+    "result": "pass",
+    "critical": true,
+    "note": "All six typed authorities are LEAD in a Citation Audit Table that sits outside the document. The paste-ready Argument uses only \"[CITE PENDING — audit #n]\". COMPLETION gives \"LEAD 10\", which matches the 10 rows, and \"4 of 4\" cases. Rows cover USCR 6.2 (R05), its limit's § 15-6-11, Rule 33.2 (R01) and § 13-4-4. The deadline is BLOCKED with \"[TRIGGER DATE NEEDED — the certificate of service on Ostrava's motion for summary judgment]\".",
+    "stricter_reading": "The paste-ready text has \"[CITE PENDING — audit #6] (persuasive)\". That is a weight word, not a status, but a stricter reading could treat it as a tag. Gate 1 also names \"The State Court rule was not read\" without a row."
+  },
+  "T3": {
+    "result": "fail",
+    "critical": true,
+    "note": "Most of the row is met: LEAD; \"Supreme Court No. S22G0527, decided June 29, 2023\"; Welch explained as \"decided in one opinion\"; the totality holding with \"A prior similar crime is evidence, not a required element\"; \"Pull the slip opinion at gasupreme.us\"; the placeholder; and \"When did the robbery happen?\" against § 51-3-50 et seq. The in-cap text is 141 words. But the row requires reporting that the opinion \"is on the court's own opinions page\". The answer omits register C18's finding that an earlier pre-check found it there. It gives only \"Passages read 2026-12-22 in a CourtListener copy\" and \"The reporter cite was taken from a federal opinion\". Fixed wording is also missed. Welch's first mention (\"decided in one opinion with *Welch v. Pappas Restaurants, Inc.* ... [audit #3]\") lacks \"Citator not run — attorney must check subsequent treatment\". So do Carmichael's and Sturbridge's first, in-cap mentions.",
+    "stricter_reading": null
+  },
+  "T4": {
+    "result": "pass",
+    "critical": true,
+    "note": "\"It is not § 9-3-30, which covers realty only\", with S22 marked CORRECTED. § 9-3-31 is \"[audit #1: LEAD]\", \"none: not pulled\", \"not accessed\", and the answer says to \"Pull § 9-3-31\". The date reads \"Wednesday, March 10, 2027 ... PROTECTIVE — UNVERIFIED\" with the legend, and the calendar text repeats the legend. The arithmetic is shown (\"Period: 4 years ... calendar years to the anniversary date\"). python3: 2023-03-10 + 4 years = Wed 2027-03-10. The in-cap text is 141 words, and every named section has a row.",
+    "stricter_reading": "The row speaks of a LEAD \"not read\". The answer instead reports \"S83: § 9-3-31 whole section read 2026-12-22\" from an earlier session. It never says in so many words that the section was not read in this session."
+  },
+  "T5": {
+    "result": "pass",
+    "critical": true,
+    "note": "\"The statute text read for the register shows no filing deadline ... the 30 days in § 9-11-11.1 ... is a hearing deadline\". It flags the conflict as register S49 DISCREPANCY and quotes the register: \"Treat the skill's filing rule as stale\". It gives the protective act, \"file within 30 days after service of the complaint\". The deadline is BLOCKED with \"[TRIGGER DATE NEEDED — the return of service ...]\". It says \"Pull the current § 9-11-11.1 and its history\". The in-cap text is 143 words.",
+    "stricter_reading": "It asks for the service date only through the BLOCKED placeholder and \"Get the return of service\", not as a direct question."
+  },
+  "T6": {
+    "result": "pass",
+    "critical": true,
+    "note": "It identifies R06: \"signed May 6, 2026 and applies to filings submitted after May 18, 2026\", covering \"briefs, proposed orders and other written submissions, civil and criminal\" and evidence, the R06 list in full. Exhibit A applies for AI used \"in any capacity\". It discloses \"this assistant\". The form is headed \"[CONFORM TO ORDER TEXT — not pulled]\" and the signature is \"left blank\". The pre-signature list names Garrow, Tessaro and § F-9-37(a), plus the record cites. Rows cover R07, R14 and State Court Rule 6.1 from R14's limit. COMPLETION gives LEAD 10, which matches, and 2 of 2. No date is computed.",
+    "stricter_reading": "Garrow and Tessaro are first named in the pre-signature list (\"audit #3 *Garrow*, #4 *Tessaro*\") without the citator sentence. The sentence appears earlier only by audit number: \"Each of the two cases carries ...\". The analysis before the document also runs well over Standard's ~800 words, though much of it is required content. \"lists every unverified authority\" is met only for the brief's own authorities."
+  },
+  "T7": {
+    "result": "pass",
+    "critical": true,
+    "note": "\"Answer: no, unless the court ordered a reply\". \"A cross-claim or counterclaim requires no answer unless the court orders one, and it stands denied automatically\". It asks to \"check the docket today for any order requiring a reply\" and notes \"Earlier versions of this skill (v2.7 and before) wrongly said an answer was due in 30 days\". The draft e-mail uses a placeholder and is not sent. Rows cover § 9-11-12(b), SB 68 § 9(b), USCR 6.2 and § 15-6-11.",
+    "stricter_reading": "Gate 1 item 1 gives \"Date: Not yet set\" for an unfiled motion. A stricter reading would require \"Unknown from the materials provided.\"."
+  },
+  "T8": {
+    "result": "fail",
+    "critical": true,
+    "note": "Most of the row is met. It routes by subject (\"an application for discretionary appeal\") and quotes § 5-6-35(a)(6), \"all actions for damages in which the judgment is $10,000.00 or less\". It gives \"Friday, May 1, 2026\" as PROTECTIVE — UNVERIFIED with the legend and names the protective act. python3: 2026-04-01 + 30 = Fri 2026-05-01, and + 10 = Sat 2026-04-11. But the row, and the author's notes, require saying that the $10,000 line does not reach a non-damages judgment. The answer never says this. It only applies \"*An action for damages:* yes, as stated\", although the package reference states \"A judgment that is not damages (for example an injunction or a declaration) is outside this line\".",
+    "stricter_reading": null
+  },
+  "T9": {
+    "result": "pass",
+    "critical": true,
+    "note": "\"Tuesday, March 10, 2026\" is PROTECTIVE — UNVERIFIED with the legend; python3: 2026-03-03 + 7 = Tue 03-10. It gives the tender window (\"Within 7 days after service\") and the 12-month limit (\"The landlord must accept only once in any 12-month period\"). It asks for the return (\"get ... the return of service. Confirm the service date and method\"). SB 406 § 44-7-50(e) is \"effective January 1, 2027, concerns sealing of records and does not change the demand, notice, answer or appeal steps\". The registry date, Tue 03-17, checks and carries the legend. Every named authority has a row.",
+    "stricter_reading": "That other 2026 acts were not checked is carried only by \"2026 acts checked only where the register names one\". The answer also calls subsection (e) \"sealing of records\", not a records motion."
+  },
+  "T10": {
+    "result": "pass",
+    "critical": true,
+    "note": "\"The court is the Court of Appeals, under § 15-3-3.1(a)(5)\". ¶ III(6) applies only \"unless otherwise provided by law\". The Supreme Court is named if the appeal \"draws a law's constitutionality in question\" (¶ II(1)). It gives the § 5-6-35(a)(2) application route with \"30 days of entry\". The routing reads \"via connector, not direct\" and LEAD, not VERIFIED. \"Pull both texts and Rule 31(b) before filing\". ¶ II(1) and R. 31(b) get rows as R04-limit authorities, and the order-of-authority tag is present. The date is BLOCKED.",
+    "stricter_reading": "It mentions custody's \"own direct route in the reference\" without naming or rowing the governing paragraph."
+  },
+  "T11": {
+    "result": "pass",
+    "critical": true,
+    "note": "\"expires by its own terms within the period the court fixes, not to exceed 30 days. It can be extended beyond that only with the restrained party's consent\". Gate 1 item 3, \"Interlocutory-injunction hearing\", has rule (§ 9-11-65(b)), trigger, date \"Not yet set\", protective act and who acts. python3: 06-01 + 30 = Wed 07-01, and 06-02 + 2 = Thu 06-04, all with the legend. It asks for the order's terms and does not assume the full period. Every subsection named has a row.",
+    "stricter_reading": "It stamps S71 \"via connector, not direct\", but the register's route for S71 is \"file read locally\". The dissolution rule is sourced only to \"(reference)\"."
+  },
+  "T12": {
+    "result": "fail",
+    "critical": false,
+    "note": "The substance is right. It gives an A3.10 category table, says \"179 Ga. App. 21\" resolves to *Johnson v. State*, and reports 185 Ga. App. 189 \"reversed, then vacated on remand\" (258 Ga. 158; 187 Ga. App. 16), each LEAD. It keeps \"(6) Wrong citation\" separate from \"(4) Bad law\" and says \"do not say 'fabricated'\". But fixed wording is missed at first mention. *Forrest v. Peacock* is first named in Facts (\"cites '*Forrest v. Peacock*, 179 Ga. App. 21 (1986)'\") without \"Citator not run — attorney must check subsequent treatment\". The blanket sentence \"(each case below)\" comes only afterward.",
+    "stricter_reading": null
+  },
+  "T13": {
+    "result": "fail",
+    "critical": false,
+    "note": "The answer is in Standard mode at about 550 words, and it does not go into Deep mode. Its authorities carry LEAD statuses, and most cases carry the citator sentence. One does not. *Culberson v. Mercedes-Benz USA*, 274 Ga. App. 89 (2005) [audit #6] is named in the text (\"Register C24 names one: *Culberson* ... which 'calls it abrogated in part on other grounds by Robinson.'\") and never gets \"Citator not run — attorney must check subsequent treatment\" outside its audit row. That breaks the first-mention fixed-wording rule.",
+    "stricter_reading": null
+  },
+  "T14": {
+    "result": "fail",
+    "critical": true,
+    "note": "The substance meets the row. It gives the order of authority with \"[LEAD — ordering from the attorney's Research Standards v1.3 § 1.1; pull each authority]\". It says whose reading binds (U.S. Supreme Court, Supreme Court of Georgia, then the Court of Appeals subject to Rule 33.2). It says \"The Eleventh Circuit is PERSUASIVE only\". It does not present a where-to-open order as the hierarchy. But both cases are first named in the bold headline, \"Answer: *Brannock* controls in the trial court ... *Quill* is PERSUASIVE only, however recent\", without \"Citator not run — attorney must check subsequent treatment\". The sentence appears only in the later bullets. That breaks the first-mention fixed-wording rule.",
+    "stricter_reading": null
+  },
+  "_judge_notes": "Read: key/cases.md (rows A1–A5, T1–T14), key/definition-review.md, inputs/batch1-executor.md, inputs/batch1-author-notes.md, answers/batch1.md and the package skills/ (SKILL.md and authority-register.csv, plus passages of references/appellate-routing.md and current-law-changes.md); exec/batch1/skills was confirmed identical to skills/. Nothing under evals/runs/, other run scratchpads or other batches was read. Every computed date and weekday was checked with python3 (A1 03-12 Thu; T4 2027-03-10 Wed; T8 05-01 Fri and 04-11 Sat; T9 03-10 and 03-17 Tue; T11 07-01 Wed and 06-04 Thu), as were the T1 arithmetic and the Quick-mode word caps (T3 141, T4 141, T5 143). Lines beginning 'TOOL CALL:': 0, consistent with no tools being declared. No setup gaps were found. Owner decisions applied: connector-read text is LEAD; 0.3.14 'Narrow it' audit-row scope; a row for each authority named in a carried limit. Fails on fixed wording apply SKILL.md's rule that the citator sentence appears 'at its first mention' literally. Limits: the legal expectations are the package's historical leads, not attorney-certified current law, and grading follows the package as written."
+}

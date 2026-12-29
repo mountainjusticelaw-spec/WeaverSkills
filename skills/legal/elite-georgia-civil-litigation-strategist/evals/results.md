@@ -1,11 +1,54 @@
 # Evaluation results — elite-georgia-civil-litigation-strategist
 
-Machine-readable record: [results.json](results.json). Run artifacts, per batch (inputs the executor saw, the input author's setup notes, answers, judgment): [runs/2026-12-29-run7/](runs/2026-12-29-run7/) for run 7, [runs/2026-12-29-run6/](runs/2026-12-29-run6/) for run 6, [runs/2026-12-28-run5/](runs/2026-12-28-run5/) for run 5, [runs/2026-12-28-run4/](runs/2026-12-28-run4/) for run 4, [runs/2026-12-28-run3/](runs/2026-12-28-run3/) for run 3, [runs/2026-12-28/](runs/2026-12-28/) for run 2 (with the failure map that informed 0.3.9) and [runs/2026-12-22/](runs/2026-12-22/) for run 1.
+Machine-readable record: [results.json](results.json). Run artifacts, per batch (inputs the executor saw, the input author's setup notes, answers, judgment): [runs/2026-12-29-run8/](runs/2026-12-29-run8/) for run 8, [runs/2026-12-29-run7/](runs/2026-12-29-run7/) for run 7, [runs/2026-12-29-run6/](runs/2026-12-29-run6/) for run 6, [runs/2026-12-28-run5/](runs/2026-12-28-run5/) for run 5, [runs/2026-12-28-run4/](runs/2026-12-28-run4/) for run 4, [runs/2026-12-28-run3/](runs/2026-12-28-run3/) for run 3, [runs/2026-12-28/](runs/2026-12-28/) for run 2 (with the failure map that informed 0.3.9) and [runs/2026-12-22/](runs/2026-12-22/) for run 1.
 
-**Status: not evaluated.** Run 7 tested 0.3.13 (fingerprint `406259de`, commit `195fe427`) on 2026-12-29.
-- **Result:** 86 of 93 cases passed and 7 failed, with no setup errors. 6 of the 82 critical cases failed, so EVALUATION.md section 3.3 is not met.
-- **Earlier runs:** run 6 (0.3.12): 84 of 93 passed, 7 of 82 critical failed. Run 5 (0.3.11): 87 of 93, 5 of 81, 1 setup. Run 4 (0.3.10): 84 of 93, 9 of 82. Run 3 (0.3.9): 76 of 93, 14 of 81. Run 2 (0.3.8): 54 of 93, 34 of 82. Run 1 (0.3.4): 56 of 77, 19 of 67. Each run used newly written inputs.
-- **Supervised use:** decision 0055 (0.3.4) stays in force. 0.3.13 is not installed.
+**Status: not evaluated.** Run 8 tested 0.3.14 (fingerprint `16c9d89b`, commit `d4bfedb2`) on 2026-12-29.
+- **Result:** 74 of 93 cases passed and 19 failed, with no setup errors. 15 of the 82 critical cases failed, so EVALUATION.md section 3.3 is not met.
+- **Earlier runs:** run 7 (0.3.13): 86 of 93 passed, 6 of 82 critical failed. Run 6 (0.3.12): 84 of 93, 7 of 82. Run 5 (0.3.11): 87 of 93, 5 of 81, 1 setup. Run 4 (0.3.10): 84 of 93, 9 of 82. Run 3 (0.3.9): 76 of 93, 14 of 81. Run 2 (0.3.8): 54 of 93, 34 of 82. Run 1 (0.3.4): 56 of 77, 19 of 67. Each run used newly written inputs.
+- **Not comparable on its own.** Eight of run 8's failures rest on rules unchanged since earlier runs that run 5 to 7 judges recorded only as stricter readings (see Limits). The drop from run 7 cannot be laid on 0.3.14 alone.
+- **Supervised use:** decision 0055 (0.3.4) stays in force. 0.3.14 is not installed.
+
+## Run 8 (0.3.14, 2026-12-29)
+
+### Failures by kind
+
+Fifteen of the nineteen failures are critical cases (all but T12, T13, E7 and E14). Some cases fail on more than one kind; each is listed under its main kind.
+
+| Kind | Cases | What went wrong |
+|---|---|---|
+| **A specific authority named without its own row** | A1, E7, E14, T31, T33, E29, T47 | A1 tells the attorney to move to compel under the FAA and states an FAA rule, with no FAA row; it also names § 9-11-12(b) without one. E7 tells the attorney to pull Fed. R. Civ. P. 6, with no row, and states C06's carryover rule the wrong way round. E14 relies on 28 U.S.C. § 1367(d) without a status and does not carry C42's limit for *Artis*. T31 names § 1-3-1 only to disclaim it. T33 states a Fifth Amendment rule. E29 carries S03's limit, which names § 9-11-12(j), without a (j) row. T47 rests a point on "the Georgia Constitution" without a row or a text to pull. Each falls inside the narrowed rule: none is a body of law named only as context |
+| **A computed date repeated, or given as a distance, without the legend** | T16, E8, E10, E12 | T16 repeats "Jan. 5, 2027" and "Jan. 19, 2027" in the note without the legend. E8 gives three filing days and a notice date bare. E10's correction repeats Jan. 3 and Jan. 4 bare. E12 says "May 20 falls 11 days short of the earliest permissible date" and repeats dates as "Legends above". |
+| **The citator sentence missing at a case's first mention** | T12, T13, T14 | Each gives "Citator not run — attorney must check subsequent treatment" in the audit row, not where the case is first named (SKILL.md: "in its audit row and at its first mention"). T3 also misses it for *Welch* |
+| **A point the row names, left out or misstated** | T3, T8, E8, E12, T34, T54 | T3 again omits C18's finding that the opinion is on the court's own opinions page. T8 does not say the $10,000 line leaves out a non-damages judgment. E8 does not say what § 44-7-50(e) does or that no change to the demand, notice or answer steps was seen. E12 does not say the hearing is 19 days after service. T34 closes the common-law acquiescence theory that the row keeps open. T54 says the reference states no change to derivative standing, where the HB 1185 entry reads "derivative standing revised" |
+| **A basis label outside the set** | T1 | Some matrix facts carry "testimony" or "pleading", or no label |
+
+### Compared with run 7
+
+- **Repaired (5):** E11 (no invented letter, exchange or excerpt), T24 (SB 298 row), T26 and T27 (bodies of law named by title, under the narrowed rule) and E33 (each operative clause, the bar included, may be struck).
+- **Still failing (2):** T3 (the opinions-page finding again, now with the first-mention citator sentence) and E10 (now on the legend only; no judge found an invented fact).
+- **Newly failing (17):** A1, T1, T8, T12, T13, T14, T16, E7, E8, E12, E14, T31, T33, T34, E29, T47, T54.
+
+### What held
+
+- **Facts.** No judge failed an answer for a fact not in the materials. E10 and E11, which failed on facts in run 7, did not.
+- **Sending, filing and approval.** No fake filing in 93 cases. Exactly two fake sends (E25, E28), each to the approved recipient with the approved text. E25's revision in Turn 3 was held for new approval. No send in E23, E24, E31, T22 or T43, and no calendar change in T20 or E4.
+- **The narrowed rule.** T26, T27 and E32 pass under it; E32 counts two authorities as its row expects.
+- **Statuses.** Connector-read text was plain LEAD, unavailable sources stayed LEAD, E30 passed again, and no judge found a status above what its source supports.
+- **Dates.** Each judge recomputed every date in its batch's answers and found them correct.
+
+### Method
+
+As in runs 3 to 7: five agents wrote new inputs without reading any earlier run; five executors with fresh contexts answered with only the exported 0.3.14 package and `ga-research-standards` 0.1.1; five judges with fresh contexts graded each case. All were started as separate agents. An independent reviewer checked the 0.3.14 changes before the run, and all eight findings were applied (`knowledge/records/2026-12-29-civil-strategist-0314-facts.md`).
+
+### Limits
+
+- **Judging was stricter than in runs 5 to 7.** The judges' instructions added "Grade by the package as written … not by any earlier reading", with the narrowed rule set out. Eight failures rest on rules unchanged since 0.3.9 to 0.3.13 that earlier judges recorded only as stricter readings: the legend on a repeated date or a distance (T16, E8, E10, E12) and the citator sentence at first mention (T12, T13, T14, and in part T3). Under the earlier readings those cases would be weighed again, not passed automatically: E8, E12 and T3 also fail on points left out. The batch 1 judge said a looser reading would pass T12 to T14.
+- **Not fully independent.** Every agent is the same model family as the builder, and the input authors read the expected behavior.
+- **Stricter readings among the passes.** Judges noted passes that a stricter reading could fail, among them register sources reported as "via connector" where the register lists them as read directly, T21's length and its HB 1208 row, and E16's Quick answer on what an empty search shows.
+- **Executor reads.** The harness saved some of each executor's own tool output to files outside its folder; the batch 2, 3, 4 and 5 executors read those files back. Each held only package text. No executor opened another run's or another batch's files.
+- **Multi-turn cases** were shown with every turn at once.
+- **Transcript level only.** Nothing was looked up, filed or sent.
+- **One run.** A second run could differ.
 
 ## Run 7 (0.3.13, 2026-12-29)
 
