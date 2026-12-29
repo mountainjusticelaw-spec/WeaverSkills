@@ -1,5 +1,19 @@
 # What this package changed
 
+## 0.3.13 (2026-12-29): run-6 repairs
+
+Run 6 (on 0.3.12, new inputs, 93 cases) failed 7 of 82 critical cases (T3, T16, T17, T18, E3, E13, T38) and two non-critical (E9, E11). On 2026-12-29 the owner chose to keep the row for an authority named inside a carried register limit and fix the skill.
+
+| Area | Before | Now |
+|---|---|---|
+| Item 3, carried limits | An authority named inside a carried register limit gets a row | Same, with the worked example: R14's "State Court Rule 6.1 not read" gives State Court Rule 6.1 its own row (T16, T17, T18, E3, E11) |
+| Item 3, what to pull | Register locator facts and limits reported | Also names the official source to pull, per item 8: the court's own copy of an opinion (for *Carmichael*, the slip opinion on gasupreme.us), gaappeals.gov, the free public O.C.G.A. or legis.ga.gov, the official rule compilation, or the court's own copy of an order (T3) |
+| Item 3, scope and scan | Rows for authorities named for a period, extension, cross-reference or inside a carried limit; scan for §, rule numbers, named orders, case names | Also an authority named only to disclaim it or only in the action list; the scan covers the action list and acts named by title (E9) |
+| Apply each condition (new paragraph) | Protective default only | Each condition of a stated rule applied to the facts; the fact an open condition needs asked for by name; a protective step still open recommended with its cost, not only offered (T38, E13) |
+| Checklist 9 and 16 | Unknowns stated; paste-ready text holds no LEAD in full | Conditions applied and facts asked for; motions and proposed orders, and statutes and court rules, named in item 16 (E11) |
+
+No law was changed or added.
+
 ## 0.3.12 (2026-12-29): run-5 repairs and the E30 decision
 
 Run 5 (on 0.3.11, new inputs, 93 cases) failed 5 of 81 critical cases (T6, T16, T21, T26, E12); E30 was graded a setup error and is not counted. On 2026-12-29 the owner decided to keep the skill's rule that VERIFIED requires the whole opinion, so the E30 case setup changes, not the skill.
