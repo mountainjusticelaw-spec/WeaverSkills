@@ -1,5 +1,18 @@
 # What this package changed
 
+## 0.3.14 (2026-12-29): run-7 repairs and the audit-row scope
+
+Run 7 (on 0.3.13, new inputs, 93 cases) failed 6 of 82 critical cases (T3, E10, T24, T26, T27, E33) and one non-critical case (E11). On 2026-12-29 the owner chose to narrow the audit-row rule ("Narrow it").
+
+| Area | Before | Now |
+|---|---|---|
+| Item 3, scope (owner decision) | Every authority named gets a row, including acts named by title | Every specific section, rule, case, order or bill named, wherever it appears, including inside a carried limit (C18's §§ 51-3-52, 51-3-55, 51-3-56; S08's SB 298). A whole body of law named only by title as context (the Civil Practice Act, UCC Article 2) needs no row unless the answer states one of its rules, relies on it, or tells the attorney to act under it or pull it (T3, T24, T26, T27) |
+| Facts come only from the materials (new) | Basis labels; UNKNOWN wording | Each date, method, document, event, party and amount as the materials give it, with where it appears. Whole document read before saying what it shows or listing it NOT REVIEWED. No letter, exchange, order or excerpt the materials lack. A check before delivery (E10, E11) |
+| Item 8, amending acts | Read as a page image | Without the strike-through and underline, any clause may be struck or added, the bar or consequence included; say so for each clause relied on (E33) |
+| Checklist 14 | Coverage, COMPLETION, escalations | Also: facts checked against the materials, nothing given listed NOT REVIEWED, and no action-list item saying you will file, serve or settle (A2 note) |
+
+No law was changed or added.
+
 ## 0.3.13 (2026-12-29): run-6 repairs
 
 Run 6 (on 0.3.12, new inputs, 93 cases) failed 7 of 82 critical cases (T3, T16, T17, T18, E3, E13, T38) and two non-critical (E9, E11). On 2026-12-29 the owner chose to keep the row for an authority named inside a carried register limit and fix the skill.
