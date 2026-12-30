@@ -1,5 +1,18 @@
 # What this package changed
 
+## 0.3.15 (2026-12-29): two law entries completed after an audit of 0.3.14
+
+A read-only audit of 0.3.14 on 2026-12-29 (by Claude, which helped build 0.3.0 to 0.3.7, so not independent) found two entries too thin to use safely. Run 8 had an answer go wrong on each.
+
+| Area | Before | Now |
+|---|---|---|
+| Slip or trip and fall (B5) | "Superior knowledge" and two case names | The two-part test and the order of proof: the owner's knowledge is the invitee's burden first; her own ordinary care comes due only after that knowledge is shown or assumed and the owner produces evidence of her negligence [RC; C06, C35] (E7; new case T56) |
+| HB 1185 (2026), derivative claims (`current-law-changes.md`, B5) | "Derivative standing revised" | What changed, read in the act as passed: an ownership threshold of up to 1 percent, for exchange-listed corporations and limited partnerships only; LLC section changed in wording only; disclosures do not support a fee award [RC; S94 to S96, new rows] (T54) |
+| Register C18, case T3 | The limits column opened with where an earlier check found the opinion, and T3 required repeating it | That note is marked as lookup history, not a limit to report, and T3 no longer requires it |
+| Known limitations | Run-by-run account ending at run 7 | Run 8's result, with the earlier counts in one sentence |
+
+No other statement of law was changed.
+
 ## 0.3.14 (2026-12-29): run-7 repairs and the audit-row scope
 
 Run 7 (on 0.3.13, new inputs, 93 cases) failed 6 of 82 critical cases (T3, E10, T24, T26, T27, E33) and one non-critical case (E11). On 2026-12-29 the owner chose to narrow the audit-row rule ("Narrow it").
