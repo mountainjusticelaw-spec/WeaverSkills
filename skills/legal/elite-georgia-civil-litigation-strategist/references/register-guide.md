@@ -1,6 +1,6 @@
 # How to read the authority register
 
-`authority-register.csv` lists statute, rule and case propositions that were looked up. The first rows date from 2026-11-25; others were re-read or added on 2026-12-21, 2026-12-22, 2026-12-28 and 2026-12-29 (`checked_on` says which). It is a record of a pre-check. It is not a verification, and it is not filing authority.
+`authority-register.csv` lists statute, rule and case propositions that were looked up. The first rows date from 2026-11-25; others were re-read or added on 2026-12-21, 2026-12-22, 2026-12-28, 2026-12-29 and 2026-12-30 (`checked_on` says which). It is a record of a pre-check. It is not a verification, and it is not filing authority.
 
 ## The rule that governs it
 
@@ -17,16 +17,16 @@ Inside a working session, every row is still a **LEAD**. A row tells you where t
 | `read_level` | How far the row was read. See below |
 | `source` | The connector or file used and where its text came from |
 | `limits` | What was not checked (history, pin cite, quotation, holding) |
-| `skill_section` | Where the skill relies on it. A1 to A9: `operating-rules.md`. B1: `current-law-changes.md`. B2: `courts-and-service.md`. B3: `pleadings-and-limitations.md`. B4: `discovery-evidence-trial.md`. B5: `substantive-checklists.md`. B6: `fees-sanctions-offers.md`. B7: `post-judgment.md`. B8: `appellate-routing.md`. B9 and B10: `local-practice-and-ai-orders.md` |
+| `skill_section` | Where the skill relies on it. A1 to A9: `operating-rules.md`. A10: `position-building.md`. B1: `current-law-changes.md`. B2: `courts-and-service.md`. B3: `pleadings-and-limitations.md`. B4: `discovery-evidence-trial.md`. B5: `substantive-checklists.md`. B6: `fees-sanctions-offers.md`. B7: `post-judgment.md`. B8: `appellate-routing.md`. B9 and B10: `local-practice-and-ai-orders.md` |
 | `checked_on` | Date of the lookup |
-| `route` | "via connector, not direct" for most rows. "direct: official PDF": an act, table or signed order opened from a State or court site. R10: a scan of the signed order from a law firm's page. R11: a news report. R12: a tracker page. "direct: scanned reporter": passages read in the Caselaw Access Project's scan of the printed reports. S71: a local copy of the author's ledger file |
+| `route` | "via connector, not direct" for most rows. "direct: official PDF": an act, table or signed order opened from a State or court site. R10: a scan of the signed order from a law firm's page. R11: a news report. R12: a tracker page. "direct: scanned reporter": passages read in the Caselaw Access Project's scan of the printed reports. "direct: State Bar of Georgia page": the Georgia Rules of Professional Conduct as the State Bar publishes them (R17 to R20). C91: the United States Reports on govinfo.gov. S131: a script's comparison with the acts' as-passed PDFs, not a reading. S71: a local copy of the author's ledger file |
 
 ## Status values
 
 | Status | Meaning |
 |---|---|
 | CONFIRMED-CHECK | The proposition in `proposition_checked` matched what was retrieved. **For an `exists-only` row that proposition is only that the case exists.** History, pin cite and quotation were not checked, and the retrieval was not from an official source unless `route` says so. This is a record of the lookup, not a session status: in a session the row is a LEAD |
-| CORRECTED | The skill's earlier statement was wrong, and the reference text now carries the corrected statement (S22: § 9-3-30 covers realty only; S68: § 9-11-34(c)(2) turns on the health-care nonparty, not on whose records are sought; S33: § 16-14-8 has no accrual alternative; S92: circuit counties; C13, C20, C31 and C36: the opinion does not say what the skill cited it for; C46: the row itself described the wrong rule) |
+| CORRECTED | The skill's earlier statement was wrong, and the reference text now carries the corrected statement (R17: the duty to disclose adverse authority is Ga. RPC 3.3(a)(3), not (a)(2); S22: § 9-3-30 covers realty only; S68: § 9-11-34(c)(2) turns on the health-care nonparty, not on whose records are sought; S33: § 16-14-8 has no accrual alternative; S92: circuit counties; C13, C20, C31 and C36: the opinion does not say what the skill cited it for; C46: the row itself described the wrong rule) |
 | DISCREPANCY | The retrieved text or index does not support the skill's earlier statement. The reference text says so where it appears (S49 § 9-11-11.1, C17 Forrest v. Peacock) |
 | LEAD | Could not be confirmed (C52 Henderson v. Gardner, read only as a web-page summary; R11 Cherokee County Magistrate Court AI order, known only from a news report; R12 individual judges' AI orders, known from a tracker page) |
 
@@ -41,13 +41,13 @@ Inside a working session, every row is still a **LEAD**. A row tells you where t
 | `exists-only` | The case was found, with its court and date | **That it holds what this skill says** |
 | `cite-unresolved` | The case was found by name, but the reporter cite was not confirmed | That the cite is right |
 
-No row is VERIFIED, because no row was run through a citator. Case rows whose `limits` say so were searched for overruling words in later Georgia appellate opinions through Dec. 21, 2026. That is a word search of a public data set with known gaps, not a citator: a later opinion can weaken a case without those words, and federal decisions were not searched. Lookups went through a research connector unless `route` says otherwise. Statute text came from an unofficial mirror (Georgia Commons) that is current through the 2025 Regular Session, so 2026 acts are not reflected except in the rows whose `source` names one. Case records came from Descrybe unless `route` names the scanned reporter or the public copy of the opinion. The text of the 2026-03-26 Court of Appeals rules and the Shahid and Payne decisions came from the earlier candor-gate check, which also used connectors.
+No row is VERIFIED, because no row was run through a citator. Case rows whose `limits` say so were searched for overruling words in later Georgia appellate opinions through Dec. 21, 2026. That is a word search of a public data set with known gaps, not a citator: a later opinion can weaken a case without those words, and federal decisions were not searched. Lookups went through a research connector unless `route` says otherwise. Statute text came from an unofficial mirror (Georgia Commons) that is current through the 2025 Regular Session, so 2026 acts are not reflected except in the rows whose `source` names one. Case records came from Descrybe unless `route` names the scanned reporter or the public copy of the opinion. The Shahid and Payne decisions came from the earlier candor-gate check, which used connectors. The Court of Appeals rules in R01, R02 and R16 were read on 2026-12-30 in the court's own file (rules effective March 26, 2026). The rows added on 2026-12-30 for `position-building.md` (S97 to S130, C76 to C90, C92 to C94) were read through connectors: statute text through the Georgia Commons API, and cases as passages in Descrybe, whose treatment flags are recorded in `limits` and are not a citator. Those case rows were not searched for overruling words in later opinions.
 
 ## Coverage
 
 - Statutes: most section numbers cited in the reference files have no row. A section without a row is a LEAD that nobody has looked up.
-- Cases: 62 of 75 case rows are `passages-read`, 6 `summary-read`, 5 `exists-only`, 1 `excerpt-read` and 1 `cite-unresolved`. Two cases have two rows, one for each lookup: *Trabue* (C01, C30) and *Dates* (C02, C29); use the later row. Later history was searched by word through Dec. 21, 2026 for every case with an official Georgia cite; that search is not a citator. One short opinion (C74) was read in full.
-- Rules and constitutional text: Ct. App. R. 33.2 and 7(e)(2), Sup. Ct. R. 7, Ga. Const. art. VI, § VI, ¶ III(6) and § II, ¶ VI, USCR 6.1 to 6.3, and five court AI orders (R06, R07, R09 and R10 read in full; R11 is a LEAD). R13 to R15 (USCR 4.3, the USCR 6.1 e-mail notice, and USCR 25.1) were read on 2026-12-28 in an unofficial copy of the uniform rules (`lexifina/united-states-georgia-law`), not the official compilation.
+- Cases: 81 of 94 case rows are `passages-read`, 6 `summary-read`, 5 `exists-only`, 1 `excerpt-read` and 1 `cite-unresolved`. Two cases have two rows, one for each lookup: *Trabue* (C01, C30) and *Dates* (C02, C29); use the later row. Later history was searched by word through Dec. 21, 2026 for every case with an official Georgia cite in rows C01 to C75; that search is not a citator, and rows C76 to C94 did not get it. One short opinion (C74) was read in full.
+- Rules and constitutional text: Ct. App. R. 25, 33.2 and 7(e)(2), Ga. RPC 1.2(a), 3.1, 3.3 and 3.4(h) (R16 to R20, added 2026-12-30), Sup. Ct. R. 7, Ga. Const. art. VI, § VI, ¶ III(6) and § II, ¶ VI, USCR 6.1 to 6.3, and five court AI orders (R06, R07, R09 and R10 read in full; R11 is a LEAD). R13 to R15 (USCR 4.3, the USCR 6.1 e-mail notice, and USCR 25.1) were read on 2026-12-28 in an unofficial copy of the uniform rules (`lexifina/united-states-georgia-law`), not the official compilation.
 
 ## What a row does not prove
 
@@ -101,6 +101,8 @@ A row records a lookup. It does not show that the reference text was fixed, so r
 | C18 | *Carmichael* cite reported as an index mismatch; it is a consolidated opinion (repaired in 0.3.7) | `current-law-changes.md` B1 |
 | C34, C75 | *Ray v. Stinson* cited for waiver by silence without *Curran v. Scharpf*, which limits it to objections of form (repaired in 0.3.7) | `discovery-evidence-trial.md` B4 |
 | C49 | Direct appeal stated for zoning decisions | `current-law-changes.md` B1, `appellate-routing.md` B8 |
+| R17 | The duty to disclose directly adverse controlling authority cited as Rule 3.3(a)(2), the ABA Model Rule's number; in Georgia it is Rule 3.3(a)(3) (repaired in 0.4.0; found while building the position method) | `operating-rules.md` A6 |
+| C82 | Premises entry had no decision on the plaintiff's knowledge as an affirmative defense at summary judgment (added in 0.4.0) | `substantive-checklists.md` B5 |
 
 A source edit does not establish that the skill behaves correctly. No test case has been run.
 

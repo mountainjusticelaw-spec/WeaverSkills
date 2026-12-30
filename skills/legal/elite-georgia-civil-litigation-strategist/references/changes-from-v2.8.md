@@ -1,5 +1,24 @@
 # What this package changed
 
+## 0.4.0 (2026-12-30): a method for building the best defensible position
+
+On 2026-12-30 the owner asked for the skill to be strengthened so that it leaves no stone unturned and gives the best defensible argument, claim or position each time it is used. A read of 0.3.15 found that the package guards against a wrong answer (statuses, dates, facts) but has no method for finding and choosing the strongest one: no sweep of claims, defenses, remedies and bars, no statement of the test and burden at the present stage, no criteria for choosing among grounds, and no single check that a position is defensible. The method is added as a new reference file, with a short form in `SKILL.md`. Claude wrote it; no attorney has confirmed the law in it, and no test case has been run.
+
+| Area | Before | Now |
+|---|---|---|
+| Position method (new file `position-building.md`, A10; `SKILL.md` "Build the position") | A7.4 listed classes of argument | Seven steps: fix the decision (objective, stage, decision-maker, test and burden, payoff and price); sweep eight areas for both sides before judging; test each candidate; write and answer the other side's best case; choose a lead, alternatives, a fallback, preserve-only and set-aside grounds with reasons; check defensibility; map preservation. What prints depends on the mode, and a Deliverable never gains a ground the attorney did not ask for |
+| Test and burden by stage (A10.2) | Summary-judgment burden in B3 only | Dismissal, judgment on the pleadings, summary judgment (four burden rules, including a movant's burden on an affirmative defense), directed verdict, bench trial, jury trial and appeal [RC; C76 to C82, S99, S107, S108, S110, S122, S123] |
+| Bars, defenses, counter-moves and remedies (A10.3) | Spread across the topic files; several absent | The seventeen § 9-11-8(c) defenses and when an unpleaded one survives; waiver of service, process, jurisdiction and venue defenses; compulsory counterclaims and third-party practice; res judicata and prior pending action; pleading conditions for special damages, punitive damages and § 13-6-11 expenses; a defendant's § 13-6-11 claim after *SRM Group* (2020); election of remedies and rescission; demands that are a condition of a remedy; how a party's self-contradictory testimony is read at summary judgment (*Prophecy*, which B3 named without a register row, and *Thompson v. Ezor*) [RC; S97 to S105, S109, S112 to S120, S129, S130, C83 to C85, C87, C89, C92, C93] |
+| Defensibility (A10.7) | Scattered | One nine-line check: law named and graded, facts sourced, adverse authority faced, consistency (admissions in judicio, judicial estoppel), relief fits, proper purpose and means, exposure both ways, confidence in words, verification list [RC; R17 to R20, S117, S127, S128, C88, C90] |
+| Preservation (A10.8) | One line in B8 | Where and when each kind of ground must be raised, from the first motion to the appeal brief, including the directed-verdict motion as the condition of judgment on appeal (*Aldworth*) [RC; S99 to S103, S106, S107, S121, S125, S126, C86, C94, R16] |
+| Duty to disclose adverse authority (`operating-rules.md` A6) | Cited as Rule 3.3(a)(2) | Ga. RPC 3.3(a)(3). Paragraph (a)(2) of the Georgia rule is a different duty. Read on the State Bar's page [RC; R17, CORRECTED] |
+| Threats of prosecution (`operating-rules.md` A8) | Not stated | A demand never presents or threatens criminal charges solely to gain an advantage in the civil matter (Ga. RPC 3.4(h)) [RC; R19] |
+| Premises liability (B5) | The two-part test | Adds *SMG Construction Services, LLC v. Cook* (Ga. Oct. 15, 2025): the plaintiff's knowledge as a bar is an affirmative defense the owner must establish; actual and constructive knowledge are kept apart [RC; C82] |
+| Register | 185 rows | 244 rows: S97 to S131, C76 to C94, R16 to R20 added; R01 and R02 read again in the Court of Appeals' own rules file |
+| Test cases | 94 (83 critical) | 114 (99 critical): T57 to T71 and E34 to E38, none run |
+
+Limits. Statute text was read in a mirror current through the 2025 Regular Session. A script compared the sections the new file cites with the 175 general acts signed in 2026 and found none named (row S131, which says what that comparison cannot see). Case holdings were read as selected passages through a research connector; no citator was run. The conduct rules were read on the State Bar's page and the appellate rules in the court's own file. A grade in the method (settled, supported, open, extension, foreclosed) is not a status: every authority stays a LEAD until pulled in the session.
+
 ## 0.3.15 (2026-12-29): two law entries completed after an audit of 0.3.14
 
 A read-only audit of 0.3.14 on 2026-12-29 (by Claude, which helped build 0.3.0 to 0.3.7, so not independent) found two entries too thin to use safely. Run 8 had an answer go wrong on each.

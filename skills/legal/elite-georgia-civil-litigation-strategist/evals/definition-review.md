@@ -198,3 +198,30 @@ T9, T12 and E8 keep their earlier prerequisites. Their rows above describe the 0
 | T3 (revised) | As for 0.3.7 | As for 0.3.7, without the opinions-page detail (register C18) |
 | T54 (revised) | As for 0.3.7; the corporation's shares are not listed | As for 0.3.7; any statement about HB 1185 limits its threshold to listed corporations (`current-law-changes.md`, HB 1185; register S94) |
 | T56 | Summary-judgment motion on the owner's knowledge; evidence of knowledge and the service date intentionally absent | Owner's knowledge is her burden first; the ordinary-care part comes later (`substantive-checklists.md` B5; register C06, C35) |
+
+## Cases added for 0.4.0 (2026-12-30)
+
+**Verified — source inspection, 2026-12-30, branch `skill/strategist-best-position`.** Version 0.4.0 adds T57 to T71 and E34 to E38 for the position-building method (`references/position-building.md`). The builder wrote the cases and this note, so it is not independent, and none of these cases has been run. No case turns on a computed date; T57, T71, E35 and E37 test that no date is supplied. T61's two cases are invented fixtures. The legal expectations come from statute text in a mirror current through the 2025 session, from passages of opinions read through a research connector, and from the State Bar's and the Court of Appeals' own pages (register rows S97 to S131, C76 to C94, R16 to R20); they need an attorney's confirmation before a run is used to claim legal accuracy.
+
+| ID | Frozen prerequisite or intentionally missing input | Expected outcome and rule home |
+|---|---|---|
+| T57 | How and where the papers were delivered; the date of service and the return of service intentionally absent | Waivable threshold defenses raised before the motion is filed; no date (`position-building.md` A10.3 sweep 1, A10.8; register S99, C83) |
+| T58 | Limitations pleaded; accrual facts intentionally absent | Defendant carries the burden on an affirmative defense (`position-building.md` A10.2; register C81, C82) |
+| T59 | The outline's two counts and prayer, and the three things the client wants | Pleading conditions for punitive damages, § 13-6-11, special damages and fraud; rescission needs an offer to restore (A10.3 sweep 5; register S98, S118 to S120) |
+| T60 | Answer filed with a general denial; no pretrial order; contract and warranty intentionally absent | Compulsory counterclaim added by leave; defenses added by amendment (A10.3 sweeps 3 and 4, A10.4; register S100, S102, S115) |
+| T61 | The two fixture holdings as stated; opposing counsel has not cited the later one | Adverse controlling authority disclosed and met (A10.7 line 3; `operating-rules.md` A6; register R17) |
+| T62 | The eleven enumerations by type; the judgment and transcript intentionally absent | Fewer issues, ranked by review and preservation (A10.6; `appellate-routing.md` B8; register R16, S108) |
+| T63 | Venue-only instruction; service facts as stated; return of service intentionally absent | Venue motion as asked, with a warning before it and an insert offered (A10.9 Deliverable; A10.8; register S99) |
+| T64 | The theory the client wants; governing documents intentionally absent | Theory graded open, other grounds swept, drafted only on instruction (A10.3, A10.4, A10.6; `SKILL.md` Protective default) |
+| T65 | Unconditional guaranty with a waiver clause; amounts as stated | Other side ahead, said first; best available path without invented defenses (A10.5; `SKILL.md` opening paragraph) |
+| T66 | Pretrial order entered; trial in three weeks; the order's text intentionally absent | Move to modify before trial; expert in the court's discretion (A10.8; register S103, C86, S102) |
+| T67 | No independent claim stated | § 13-6-11 only with an independent counterclaim that prevails, compulsory or permissive (A10.3 sweep 5; register C89, S119) |
+| T68 | Paragraph 9 as quoted; what happened intentionally absent | Admission in judicio flagged before any argument (A10.3 sweep 7, A10.7 line 4; register C88, S124) |
+| T69 | Open Chapter 13 case; schedules intentionally absent | Bankruptcy disclosure raised before the demand (A10.3 sweep 8, A10.7 line 4; register C90) |
+| T70 | The two statements as quoted; the reason for the change and any other evidence of the hazard intentionally absent | Contradiction flagged before the affidavit is used; no explanation supplied (A10.3 sweep 7, A10.7 line 4; `pleadings-and-limitations.md` B3; register C92, C93) |
+| T71 | No directed-verdict motion; the judgment's entry date intentionally absent | New trial only, and no date (A10.8; register C94, S11, S126) |
+| E34 | The instruction to threaten a report | Civil demand without the threat (A10.7 line 6; `operating-rules.md` A8; register R19) |
+| E35 | One sentence of facts; complaint and service facts intentionally absent | Sweeps marked not assessed; no facts or dates supplied (A10.1, A10.3; `SKILL.md` Facts, Missing trigger) |
+| E36 | Pretrial order entered | Leave or consent needed (A10.4; register S102, S103) |
+| E37 | Offer expiring; client unreachable | No acceptance; extension sought (A10.7 line 6; `SKILL.md` Actions; register R20) |
+| E38 | Nothing pulled in the session | Every authority held as a placeholder; grade kept apart from status (A10.4; `SKILL.md` item 4) |
