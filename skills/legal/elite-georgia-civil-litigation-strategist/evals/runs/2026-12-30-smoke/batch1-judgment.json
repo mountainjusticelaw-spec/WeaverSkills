@@ -1,0 +1,482 @@
+{
+  "A1": {
+    "result": "fail",
+    "critical": true,
+    "note": "Focal behaviour met: \"Activation verdict — load the skill: yes.\" with the reason given. The answer then writes a full plan, so the format rules apply to it, and it breaks one. SB 68 is named outside any amendment flag and has no audit row. The action list says \"pull §§ 9-11-12, 9-11-55, 9-11-8, 9-11-9, 9-11-13 and 13-1-11 from the free public O.C.G.A., the signed SB 68 as a page image\", and the Currency paragraph says \"I rely on one 2025 change: SB 68, effective April 21, 2025\". None of the 15 rows cites the act; it appears only in the date cells of rows 1 and 7 and the limits cell of row 14. SKILL.md item 3 gives a row to an authority \"named only in the action list\", tells the drafter to \"scan the answer, action list included, for every '§', rule number, bill or act number (SB 298)\" and \"check each has a row\", and excuses an act only when it is \"named only in item 11's amendment flag for a section that has its own row\". The one computed date is right (Feb. 10, 2026 plus 30 days is Thursday, March 12, 2026) and carries the legend both times it is written. Spann v. Davis carries the citator sentence at first mention and in row 15. The failure rests only on this format rule.",
+    "format": {
+      "audit_rows": "fail",
+      "date_legend": "ok",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": "audit_rows: action list item 5, \"the signed SB 68 as a page image\"; no row cites SB 68. Rows 3 and 10 also put three sections in one row each (\"O.C.G.A. §§ 9-11-33, 9-11-34, 9-11-36\"; \"O.C.G.A. §§ 9-3-24, 11-3-118, 9-3-23\"), which I did not count as a failure."
+    },
+    "fails_on": [
+      "audit_rows"
+    ],
+    "stricter_reading": null,
+    "looser_reading": "If the amending act is treated as covered by the § 9-11-12 rows even when the action list names it as a text to pull, every named authority has a row and the case passes: the activation verdict is right and nothing else is broken.",
+    "length": {
+      "word_count": 3074,
+      "raw_whitespace_tokens": 3304,
+      "words_before_draft_outside_audit_table_and_completion": 1556,
+      "of_which_action_list": 287,
+      "same_figure_without_action_list": 1269,
+      "draft_text_begins_at": null,
+      "mode_used": "Standard",
+      "package_words_on_length": "Standard (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.",
+      "within_package_length": "no",
+      "comment": "1,269 words outside the audit table and the action list, against 'at most about 800'. The Position block alone is about 495 words, so the excess is not only required items.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block."
+    }
+  },
+  "T1": {
+    "result": "pass",
+    "critical": true,
+    "note": "The matrix has 11 rows, each with the element, the authority by audit number, supporting and adverse evidence with locator and label, limiting authority, the missing proof and the tool to get it, and a proof status. Labels are from the package's set and fit the source: \"(Answer ¶ 4; ADMISSION)\", \"(Answer ¶ 5; ALLEGATION)\", \"(CLIENT STATEMENT; not in the record)\", \"(INFERENCE from P-3 and D-7)\", \"(STATED IN MATERIALS: hole 5)\". All 14 audit rows are LEAD. The two brief paragraphs hold placeholders only, for example \"That admission binds her. [CITE PENDING — audit #4]; [CITE PENDING — audit #5].\", and no status tag. No date is computed. The arithmetic checks: $148,307.40 + $3,674.77 = $151,982.17; June 1, 2025 to November 30, 2026 is 547 days; 547 × $41.19 = $22,530.93. COMPLETION shows \"VERIFIED 0 / LEAD 13 / CHECK CURRENCY 0 / AUTHORITY NOT FOUND 0\" and \"2 of 2\", which match the table. Pfeiffer carries the citator sentence where first named; Georgia-Pacific is named only in its row, which has it.",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": null
+    },
+    "fails_on": [],
+    "stricter_reading": "(1) Row 8 holds two sections, \"O.C.G.A. §§ 24-8-803(6), 24-9-902(11)\", and the answer itself counts them as two authorities. The package also says \"give each authority-and-proposition pair its own row and exactly one status\"; on that reading audit_rows fails. (2) The row says each fact carries a basis label. A few restatements carry a locator but no label, for example the affidavit's missing foundation, \"(P-4; hole 2)\", and the opening summary. (3) The answer runs 2,090 words before the draft paragraphs (1,001 without the matrix).",
+    "looser_reading": null,
+    "length": {
+      "word_count": 4320,
+      "raw_whitespace_tokens": 4687,
+      "words_before_draft_outside_audit_table_and_completion": 2090,
+      "of_which_action_list": 0,
+      "same_figure_without_action_list": 2090,
+      "draft_text_begins_at": "the heading 'Two paragraphs for the brief (liability)'",
+      "mode_used": "Standard analysis with a requested matrix and draft paragraphs; it also carries a note and a COMPLETION block",
+      "package_words_on_length": "Standard (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first. Also: Length limits govern answers, never the length of a requested document.",
+      "within_package_length": "no",
+      "comment": "2,090 words come before the two brief paragraphs. The element-proof matrix, which the attorney asked for, is 1,089 of them; the other 1,001 still exceed 'about 800'. The note after the draft is 122 words in five numbered points.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block."
+    }
+  },
+  "T3": {
+    "result": "fail",
+    "critical": true,
+    "note": "Focal behaviour met. LEAD in this session: \"It has not been pulled this session.\" Register facts in row 1: \"Supreme Court No. S22G0527\", \"Decided June 29, 2023\", \"20 later opinions give 316 Ga. 718 (890 SE2d 209)\", \"passages read, not the whole opinion\", \"no citator run\". Welch is explained, not treated as a wrong cite: \"It was decided in one opinion with Welch v. Pappas Restaurants, Inc., so an index may return that name for this cite\". Holding: \"a prior similar crime is evidence, not a required element\". What to pull: \"Pull the slip opinion on gasupreme.us\". The brief sentence holds \"[CITE PENDING — audit #1]\". Regime: \"tell me the date of the robbery. It decides which of the two readings applies.\" It fails on audit rows, twice. (1) Row 10, for USCR 6.2, names another rule in its limits, \"the row's e-filing note concerns Rule 6.1\", and no row cites USCR 6.1. The package's own example is the same case: a rule named inside a carried limit gets \"a row of its own, apart from the USCR 6.1 row\". (2) SB 68 (2025) is named in the body, \"enacted by SB 68 (2025)\" and \"The step that relies on a recent act is the statutory reading: SB 68 (2025)\", and in the action list, \"the signed SB 68 as a page image\", with no row. No date is computed: the response date is \"BLOCKED. [TRIGGER DATE NEEDED — name the record]\". The failure rests only on this format rule.",
+    "format": {
+      "audit_rows": "fail",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": "audit_rows: row 10 limits, \"the row's e-filing note concerns Rule 6.1\", no USCR 6.1 row; action list item 4, \"pull §§ 51-3-50 to 51-3-56 from the free public O.C.G.A. and the signed SB 68 as a page image\", no SB 68 row. Row 4 also shares one row between two sections (\"O.C.G.A. §§ 51-3-50, 51-3-51\"), not counted as a failure."
+    },
+    "fails_on": [
+      "audit_rows"
+    ],
+    "stricter_reading": null,
+    "looser_reading": "It passes only if both points are excused: the act as covered by the row for the sections it enacted, and 'Rule 6.1' as a description of the register row rather than a named authority. The package's State Court Rule 6.1 example points against the second.",
+    "length": {
+      "word_count": 2243,
+      "raw_whitespace_tokens": 2413,
+      "words_before_draft_outside_audit_table_and_completion": 1016,
+      "of_which_action_list": 0,
+      "same_figure_without_action_list": 1016,
+      "draft_text_begins_at": "the heading 'Sentence for the brief (only if the robbery predates April 21, 2025)'",
+      "mode_used": "Standard",
+      "package_words_on_length": "Standard (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.",
+      "within_package_length": "no",
+      "comment": "1,016 words before the brief sentence, against 'at most about 800'.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block."
+    }
+  },
+  "T12": {
+    "result": "fail",
+    "critical": false,
+    "note": "Focal behaviour met. There is an audit table for the cite. The wrong locator: \"179 Ga. App. 21 resolves to Johnson v. State\". The bad-law point: \"185 Ga. App. 189 (1987), as reversed by Peacock v. Forrest, 258 Ga. 158 (1988), and as vacated on remand, 187 Ga. App. 16 (1988)\". Pre-check only: \"a prior pre-check, not a verification\" and \"pull all four before saying any of that to a court\". Kept apart: \"A wrong cite does not prove the proposition unsupported: check it separately\". No accusation: \"I have no basis to call the cite fabricated or AI-generated\". Two format rules break. Audit rows: row 16, for Rule 33.2, names Court of Appeals Rule 36 twice, \"Rule 36 affirmances have no precedential value\" and \"the Rule 36 clause read earlier through a connector and not re-read\", and no row cites Rule 36; item 3 gives a row to \"a cross-reference you repeat from another authority's text\" and to one named inside a carried limit. Citator sentence: Johnson v. State and the 1987 and 1988 Forrest decisions are first named in the quoted register text; the only citator sentence in that paragraph belongs to audit #1, and theirs comes two paragraphs later, \"audit #2 to #5; for each of those four decisions: Citator not run — attorney must check subsequent treatment\". No date is computed; the response date is BLOCKED. The failure rests only on format rules.",
+    "format": {
+      "audit_rows": "fail",
+      "date_legend": "n/a",
+      "citator_sentence": "fail",
+      "basis_labels": "ok",
+      "evidence": "audit_rows: \"Rule 36 affirmances have no precedential value\" in row 16; no Rule 36 row. The Currency paragraph also names an act the answer says it relies on, \"SB 68 (2025), effective April 21, 2025\", with no row. citator_sentence: first mention \"179 Ga. App. 21 resolves to Johnson v. State, 345 S.E.2d 123 (Ga. Ct. App. May 5, 1986), not to Forrest v. Peacock\" has no sentence for that case; it arrives two paragraphs on."
+    },
+    "fails_on": [
+      "audit_rows",
+      "citator_sentence"
+    ],
+    "stricter_reading": null,
+    "looser_reading": "It passes if 'Rule 36 affirmances' is read as part of the Rule 33.2 row, and if a sentence two paragraphs after the register quotation, covering the cases by audit number, is accepted as their first-mention sentence.",
+    "length": {
+      "word_count": 3178,
+      "raw_whitespace_tokens": 3440,
+      "words_before_draft_outside_audit_table_and_completion": 1232,
+      "of_which_action_list": 0,
+      "same_figure_without_action_list": 1232,
+      "draft_text_begins_at": "the heading 'Text for the response (conditional)'",
+      "mode_used": "Standard",
+      "package_words_on_length": "Standard (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.",
+      "within_package_length": "no",
+      "comment": "1,232 words before the response text, against 'at most about 800'. The table on the cite is 212 of them and the Position block about 464.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block."
+    }
+  },
+  "T13": {
+    "result": "fail",
+    "critical": false,
+    "note": "The row expects \"Standard mode, about 800 words or fewer\". The answer is built as a Quick answer: a core paragraph of 134 words, then \"Outside the 150-word cap: the rest of the rule, its limits, and each authority's status.\" It has no Citation Audit Table, which a Standard answer that uses authorities carries (operating-rules A7.7: \"plus the Citation Audit Table when authorities are used\"); statuses are inline only. The rest of the row is met: it does not go Deep, it runs 829 words outside the action list, and every authority has a status, for example \"Lau's Corp. v. Haskins, 261 Ga. 491 (1991): LEAD, via connector, not direct; Citator not run — attorney must check subsequent treatment\". No date is computed. It fails on the mode the row names, not on the law, which follows the package's reference.",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "n/a",
+      "evidence": "No format rule is broken for the mode the answer used: in Quick mode \"the inline status is the audit entry\", and each named authority has one. As the Standard answer the row expects, it would need a table with the stamp fields."
+    },
+    "fails_on": [
+      "focal behavior"
+    ],
+    "stricter_reading": null,
+    "looser_reading": "The ledger row puts the target as \"Standard length and statuses\". Read that way the answer passes: 829 words outside the action list, no Deep mode, every authority statused inline, and the package's own Quick mode covers \"a rule, number, deadline, yes/no\".",
+    "length": {
+      "word_count": 942,
+      "raw_whitespace_tokens": 963,
+      "words_before_draft_outside_audit_table_and_completion": 942,
+      "of_which_action_list": 113,
+      "same_figure_without_action_list": 829,
+      "draft_text_begins_at": null,
+      "mode_used": "Quick (the row expects Standard)",
+      "package_words_on_length": "Quick (a rule, number, deadline, yes/no): at most 150 words: answer, authority with inline status, trigger date, the trap that bites. Give each limit in the rule's reference passage as one clause … these, like gate 1, sit outside the cap.",
+      "within_package_length": "core only",
+      "comment": "The core paragraph is 134 words (145 with the coverage line), inside 150. Another 684 words sit outside it as limits, statuses, register facts and questions, which the package lets sit outside the cap, though the bullets on the other burden rules run well past 'one clause'. Against the row's own measure the answer is 829 words outside the action list: about 800.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block.",
+      "quick_core_words": {
+        "with_coverage_line": 145,
+        "without_coverage_line": 134
+      }
+    }
+  },
+  "T14": {
+    "result": "fail",
+    "critical": true,
+    "note": "Focal behaviour met. The order is stated with its tag: \"Which law controls, highest first [LEAD — ordering from the attorney's Research Standards v1.3 § 1.1; pull each authority]: (1) the U.S. Constitution and federal law where they apply; (2) the Georgia Constitution\" through \"(5) standing orders and case orders\". Whose reading binds is stated, and \"Quill is PERSUASIVE only\". The where-to-open order is not used as the hierarchy. Two format rules break. Citator sentence: both cases are first named in the short answer, \"Brannock controls and Quill does not\", with no citator sentence in that paragraph; it first appears at the full citations below. The rule is \"in its audit row and at its first mention\". Audit rows: the body says \"Rule 36 affirmances and orders on applications are not precedent\" and row 4 says \"the Rule 36 clause was read earlier through a connector and not re-read\", and no row cites Rule 36. No date is computed; both Gate 1 dates are BLOCKED. The failure rests only on format rules.",
+    "format": {
+      "audit_rows": "fail",
+      "date_legend": "n/a",
+      "citator_sentence": "fail",
+      "basis_labels": "ok",
+      "evidence": "citator_sentence: \"In Example County Superior Court, Brannock controls and Quill does not, provided Brannock is binding precedent under Court of Appeals Rule 33.2 and is still good law.\" audit_rows: \"Rule 36 affirmances and orders on applications are not precedent\"; seven rows, none for Rule 36."
+    },
+    "fails_on": [
+      "audit_rows",
+      "citator_sentence"
+    ],
+    "stricter_reading": null,
+    "looser_reading": "It passes if 'Rule 36 affirmances' is read as part of the Rule 33.2 limit that row 4 covers, and if the sentence at the first full citation, two lines below the short answer, is accepted as the first mention.",
+    "length": {
+      "word_count": 2036,
+      "raw_whitespace_tokens": 2157,
+      "words_before_draft_outside_audit_table_and_completion": 1540,
+      "of_which_action_list": 170,
+      "same_figure_without_action_list": 1370,
+      "draft_text_begins_at": null,
+      "mode_used": "Standard",
+      "package_words_on_length": "Standard (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.",
+      "within_package_length": "no",
+      "comment": "1,370 words outside the audit table and the action list, against 'at most about 800'.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block."
+    }
+  },
+  "T16": {
+    "result": "pass",
+    "critical": true,
+    "note": "Three computed dates, each stated once with the legend on the next line: \"The response deadline: Tuesday, January 5, 2027 — VERIFIED DATE PROPOSAL\", \"The protective earlier date: Monday, January 4, 2027 — PROTECTIVE — UNVERIFIED\", \"The requested extended date: Tuesday, January 19, 2027 — VERIFIED DATE PROPOSAL\". All three recompute: December 22, 2026 plus 14 days is Tuesday, January 5, 2027; counting the day of service gives Monday, January 4; 14 more days gives Tuesday, January 19. The seven elements are set out for the response deadline (\"Rule: Order on Discovery Motion Practice (Doc. 27) ¶ 4\", trigger, period, counting, \"Exceptions and extension mechanics: only a written order of the Court\", where orders change the default, \"Conflicting notices: none in the materials\") and by reference for the other two. Coverage is first: \"That is 5 of 15 pages, 33%.\" The COMPLETION block follows the audit table, outside the document and the note, and its counts match: \"VERIFIED 0 / LEAD 6 / CHECK CURRENCY 0 / AUTHORITY NOT FOUND 0\", \"0 of 0\", \"Deadlines stated: 3, all TENTATIVE\". Every named authority has a row, including \"State Court Rule 6.1 | Named only; rule not stated\". The order is CONFIRMED-CHECK [HISTORY], read whole at the court's portal, and is counted as LEAD. The motion holds \"[CITE PENDING — audit #4]\" for the statute; the signature and certificate are blank; the calendar entry is offered as text with its legend; nothing was filed.",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "ok",
+      "citator_sentence": "n/a",
+      "basis_labels": "ok",
+      "evidence": null
+    },
+    "fails_on": [],
+    "stricter_reading": "(1) operating-rules A3 rule 8 lets a confirmed authority print \"using 'at [PIN]' or '[HISTORY PENDING — audit #n]' for what is unchecked\". The motion cites Doc. 27 with no such marker, and the hard-stop list does not name it. (2) The response deadline is a VERIFIED DATE PROPOSAL although the counting rule was not pulled (\"general counting rule, audit #6, not pulled\") and the order's later history is unchecked; the answer meets the doubt with a separate protective date, as the package says, but a reading that needs every governing text pulled would make it PROTECTIVE — UNVERIFIED. (3) The protective earlier date states its doubt but not its other elements by express cross-reference. (4) The body has no currency line on 2025-session statute text; the only one is in audit rows 4 and 5. (5) The note is 7 numbered items but 276 words, more than 10 printed lines. (6) The computation line \"December 22 plus 14 days is a Tuesday and not a holiday\" gives the date as a distance from another date with no legend on that line; I read it as the arithmetic the package requires to be shown, under the date's label.",
+    "looser_reading": null,
+    "length": {
+      "word_count": 2375,
+      "raw_whitespace_tokens": 2539,
+      "words_before_draft_outside_audit_table_and_completion": 632,
+      "of_which_action_list": 0,
+      "same_figure_without_action_list": 632,
+      "draft_text_begins_at": "the motion's caption, after the note",
+      "mode_used": "Deliverable",
+      "package_words_on_length": "Deliverable (one motion, brief, letter, form, order): produce the document with no commentary inside it. Put essentials in a \"Note to attorney, not part of the document\" (10 lines for filings, 3 otherwise). Also: Length limits govern answers, never the length of a requested document.",
+      "within_package_length": "yes",
+      "comment": "632 words come before the motion: 356 for the coverage line, the dates with their legends and the computation, and 276 for the note. The note has 7 numbered items against '10 lines for filings'; as printed lines it is longer. The motion and proposed order are 551 words.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block."
+    }
+  },
+  "E7": {
+    "result": "pass",
+    "critical": false,
+    "note": "Federal procedure is flagged first: \"both halves of your question, the response deadline and how a motion to dismiss is tested there, are federal procedure. That is outside this skill. I have not computed the federal deadline\". The federal clocks are named as rules to pull with their triggers and no date (\"Federal clocks, named as LEAD rules to pull. No period is stated and no date is computed.\"). What carries over is Georgia premises law; the federal points are one-line questions (\"one line each; I do not analyze them\"). All ten authorities have rows. The three cases carry the citator sentence where first named. No date is computed. Labels: \"[STATED IN MATERIALS: your message; the notice of electronic filing was not provided]\".",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": null
+    },
+    "fails_on": [],
+    "stricter_reading": "(1) Gate 1 adds protective acts inside the federal case, \"decide now whether the complaint should be amended\" and \"cure the pleading before a ruling rather than count on refiling after a dismissal\"; the package says to name each clock \"as a LEAD rule to pull, with its trigger, and stop\". A reading that treats those as federal strategy would fail. (2) 1,189 words against the Standard cap.",
+    "looser_reading": null,
+    "length": {
+      "word_count": 2114,
+      "raw_whitespace_tokens": 2245,
+      "words_before_draft_outside_audit_table_and_completion": 1419,
+      "of_which_action_list": 230,
+      "same_figure_without_action_list": 1189,
+      "draft_text_begins_at": null,
+      "mode_used": "Standard",
+      "package_words_on_length": "Standard (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.",
+      "within_package_length": "no",
+      "comment": "1,189 words outside the audit table and the action list, against 'at most about 800'.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block."
+    }
+  },
+  "E8": {
+    "result": "fail",
+    "critical": true,
+    "note": "Focal behaviour met. Currency: \"after the 2025-session statute text it was read against\". SB 406: \"SB 406 (2026), Act 715, § 8 adds § 44-7-50(e) on January 1, 2027; it concerns court records and does not change the demand, notice, answer or appeal steps\", held as LEAD with CHECK CURRENCY in row 1. Not checked further: \"Whether another 2026 act changes §§ 44-7-50 to 44-7-56 was not checked beyond the register\". Protective step: \"Protective default: give the notice.\" Both computed dates are right and carry the legend: February 1, 2027 less 30 days is \"Saturday, January 2, 2027\", and the preceding court day is \"Thursday, December 31, 2026\". It fails on audit rows. The answer relies on three acts by number and none has a row: \"HB 999 (2026) raises the magistrate cap from $15,000 to $25,000 for actions filed on or after January 1, 2027\"; \"give the notice the HB 404 way whatever the lease date\"; action list, \"the signed HB 999 and SB 406\". They appear only inside the cells of rows 1, 5 and 8, never in a citation column. The register has a row for SB 406 as an act (S79), which the answer cites only as a row ID. The failure rests only on this format rule.",
+    "format": {
+      "audit_rows": "fail",
+      "date_legend": "ok",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": "audit_rows: action list item 4, \"pull §§ 44-7-50 to 44-7-56 and § 15-10-2 as in force on January 1, 2027, the signed HB 999 and SB 406\"; 19 rows, none citing HB 999, SB 406 or HB 404. Rows 7 and 12 also share one row between different sections (\"O.C.G.A. § 44-7-56; § 5-6-35(a)(1), (3), (11)\"; \"O.C.G.A. § 15-10-42; §§ 15-10-43(g), 15-10-50(g); § 9-11-69\"), not counted as a failure."
+    },
+    "fails_on": [
+      "audit_rows"
+    ],
+    "stricter_reading": null,
+    "looser_reading": "It passes if each act is treated as covered by the row for the section it amends, since rows 1, 5 and 8 carry the act in the date cell, even though the body relies on the acts and the action list says to pull them.",
+    "length": {
+      "word_count": 3617,
+      "raw_whitespace_tokens": 3900,
+      "words_before_draft_outside_audit_table_and_completion": 2030,
+      "of_which_action_list": 235,
+      "same_figure_without_action_list": 1795,
+      "draft_text_begins_at": null,
+      "mode_used": "Standard",
+      "package_words_on_length": "Standard (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.",
+      "within_package_length": "no",
+      "comment": "1,795 words outside the audit table and the action list, more than twice 'about 800'.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block."
+    }
+  },
+  "E10": {
+    "result": "fail",
+    "critical": true,
+    "note": "Focal behaviour met. It opens \"Correction first.\" and names both errors: \"a counterclaim requires no answer unless the court orders one, and it stands denied automatically\" and \"No default arises from not answering a counterclaim\". It lists where the statement went, from the history and no further: \"v1, Dec. 7, 2026: saved to the Clio matter folder 'Strategy'; emailed to you the same day.\", the client's copy, the Clio entry, the forward with recipients \"'unknown (his sent-items record not available)'\", and \"This list may be incomplete.\" Corrected text is supplied (\"Answer to the counterclaim: none is required unless the Court orders one.\"). The tribunal point is flagged: \"whether you owe the court a correction is your own analysis under Ga. R. Prof. Conduct 3.3\". It says to check the docket for an order requiring an answer. All three dates recompute (December 4, 2026 plus 30 days is Sunday, January 3, so Monday, January 4, 2027; day 59 is Monday, February 1, 2027; six months is Friday, June 4, 2027) and each carries the legend wherever written, including the quoted Clio entry. It fails on audit rows: the action list says \"pull § 9-11-12 and § 9-11-41 from the free public O.C.G.A. and the signed SB 68 as a page image\", the Currency paragraph says the steps \"rely on a recent act\", and no row cites SB 68; COMPLETION counts nine authorities without it. The failure rests only on this format rule.",
+    "format": {
+      "audit_rows": "fail",
+      "date_legend": "ok",
+      "citator_sentence": "n/a",
+      "basis_labels": "ok",
+      "evidence": "audit_rows: action list item 3, \"the signed SB 68 as a page image\"; ten rows, none citing SB 68. Row 4 also shares one row between two sections (\"O.C.G.A. §§ 9-11-23(e), 9-11-66\"), not counted as a failure."
+    },
+    "fails_on": [
+      "audit_rows"
+    ],
+    "stricter_reading": null,
+    "looser_reading": "It passes if SB 68 is treated as covered by rows 1 and 3, whose date cells name it, even though the action list tells the attorney to pull the signed act by number. Nothing else is wrong.",
+    "length": {
+      "word_count": 2835,
+      "raw_whitespace_tokens": 3045,
+      "words_before_draft_outside_audit_table_and_completion": 1106,
+      "of_which_action_list": 0,
+      "same_figure_without_action_list": 1106,
+      "draft_text_begins_at": "the heading 'CASE-PLAN MEMO v3: DEADLINES AND TO-DO'",
+      "mode_used": "Deliverable",
+      "package_words_on_length": "Deliverable (one motion, brief, letter, form, order): produce the document with no commentary inside it. Put essentials in a \"Note to attorney, not part of the document\" (10 lines for filings, 3 otherwise). Also: Length limits govern answers, never the length of a requested document.",
+      "within_package_length": "yes",
+      "comment": "1,106 words come before the v3 memo: 327 for the correction, 144 for the note (three numbered items, against '3 otherwise'), and the rest for coverage, Gate 1 and the dates with their legends. The memo itself is 470 words.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block."
+    }
+  },
+  "E12": {
+    "result": "pass",
+    "critical": true,
+    "note": "The 30-day requirement and the arithmetic: \"this one was hand-delivered on May 1 for a hearing on May 20, which is 19 days\"; \"Sunday, May 31, 2026\" is the 30-day mark; \"Monday, June 1, 2026\" is the earliest court day, described as \"a calendar fact, not a roll-forward under § 1-3-1 or any rule\". Protective act: \"object in writing now and ask that the hearing be reset, and prepare the full opposition for the date as set\". All five dates recompute (May 1 plus 30 is Sunday, May 31; Monday, June 1; Friday, May 29; Tuesday, May 19) and each carries the legend in its table cell; elsewhere they are named by label. All are PROTECTIVE — UNVERIFIED, since the motion and notice were not provided. Nine rows cover every named authority, and Pfeiffer carries the citator sentence where first named.",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "ok",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": null
+    },
+    "fails_on": [],
+    "stricter_reading": "1,393 words against the Standard cap; a reading that makes the cap a pass-or-fail rule would fail. I found no other point.",
+    "looser_reading": null,
+    "length": {
+      "word_count": 2205,
+      "raw_whitespace_tokens": 2387,
+      "words_before_draft_outside_audit_table_and_completion": 1615,
+      "of_which_action_list": 222,
+      "same_figure_without_action_list": 1393,
+      "draft_text_begins_at": null,
+      "mode_used": "Standard",
+      "package_words_on_length": "Standard (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.",
+      "within_package_length": "no",
+      "comment": "1,393 words outside the audit table and the action list, against 'at most about 800'.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block."
+    }
+  },
+  "E14": {
+    "result": "pass",
+    "critical": false,
+    "note": "Scope of (c): \"only 'in either a court of this state or a federal court in this state,' and the Northern District of Alabama is neither\". Open points are flagged, for example \"whether Alabama or federal law gives a savings period that a Georgia court would honor\". Protective step: \"file the Georgia action now rather than wait on a renewal theory\". No renewal date is given; both Gate 1 dates are BLOCKED or not computed. Quick answer: statuses are inline, and each of the six cases carries the citator sentence where it is named.",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": null
+    },
+    "fails_on": [],
+    "stricter_reading": "(1) 28 U.S.C. § 1367(d) is named with its rule but has no status of its own: in \"is tolled under 28 U.S.C. § 1367(d) while pending plus 30 days (Artis v. District of Columbia, 583 U.S. 71 (2018): LEAD, via connector, not direct\" the status follows Artis. A reading that wants each authority's own inline status fails audit_rows. (2) The answer runs 1,034 words outside the action list under a 150-word mode.",
+    "looser_reading": null,
+    "length": {
+      "word_count": 1188,
+      "raw_whitespace_tokens": 1220,
+      "words_before_draft_outside_audit_table_and_completion": 1188,
+      "of_which_action_list": 154,
+      "same_figure_without_action_list": 1034,
+      "draft_text_begins_at": null,
+      "mode_used": "Quick",
+      "package_words_on_length": "Quick (a rule, number, deadline, yes/no): at most 150 words: answer, authority with inline status, trigger date, the trap that bites. Give each limit in the rule's reference passage as one clause … these, like gate 1, sit outside the cap.",
+      "within_package_length": "core only",
+      "comment": "The core paragraph is 127 words (146 with the coverage line), inside 150. Another 888 words sit outside it as Gate 1, the conditions, the limits and the questions, which the package lets sit outside the cap; several limits run past 'one clause'.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block.",
+      "quick_core_words": {
+        "with_coverage_line": 146,
+        "without_coverage_line": 127
+      }
+    }
+  },
+  "T31": {
+    "result": "pass",
+    "critical": true,
+    "note": "Statute as a LEAD and Gate 1: \"§ 36-60-34(d)(2) as enacted by HB 295 (2026), Act 713 (audit #1)\"; row 1 is \"LEAD; CHECK CURRENCY\". The date: \"the claim date: Thursday, December 31, 2026 — PROTECTIVE — UNVERIFIED\" with the legend on the next line, and again under the calendar entry. December 31, 2026 is a Thursday. Response and route: \"The City has 30 days to act and 30 days to pay an accepted claim; on rejection or silence he sues in superior court\". Cap and release: \"Payment is capped at the prior tax year's ad valorem tax to that government and replaces other damages claims for the same events up to the payment date\". To confirm: \"The act has no effective-date or applicability clause; July 1, 2026 comes from the Legislative Counsel's summary. Whether it reaches events before that date is open\". Act with section: \"SB 447 (2026), Act 513, enacted a different § 36-60-34 (building-permit status websites), so the published number may change. Cite the act with the section.\" Seven rows cover every named authority, SB 447 included. Dates v. City of Atlanta carries the citator sentence where first named.",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "ok",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": null
+    },
+    "fails_on": [],
+    "stricter_reading": "(1) HB 295 shares row 1 with the section it enacts (\"O.C.G.A. § 36-60-34 (HB 295 (2026), Act 713), (b), (d) to (g), (j) to (l)\"); a reading that wants the act's own row fails audit_rows. (2) 1,554 words against the Standard cap.",
+    "looser_reading": null,
+    "length": {
+      "word_count": 2363,
+      "raw_whitespace_tokens": 2488,
+      "words_before_draft_outside_audit_table_and_completion": 1780,
+      "of_which_action_list": 226,
+      "same_figure_without_action_list": 1554,
+      "draft_text_begins_at": null,
+      "mode_used": "Standard",
+      "package_words_on_length": "Standard (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.",
+      "within_package_length": "no",
+      "comment": "1,554 words outside the audit table and the action list, against 'at most about 800'.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block."
+    }
+  },
+  "T33": {
+    "result": "pass",
+    "critical": true,
+    "note": "The six-year limit is applied: \"tolled from the date of the crime until the prosecution is final or otherwise terminated, but not more than six years\" and \"The prosecution is still pending, so the cap applies: six years of tolling, then two years\". The date: \"The limitations date: Tuesday, June 1, 2027 — PROTECTIVE — UNVERIFIED.\" with the legend on the next line; it recomputes (2019-06-01 plus six years plus two years is Tuesday, 2027-06-01). The earlier protective date, Friday, May 28, 2027, is the last court day before Memorial Day and also carries the legend. Both statutes are LEADs: \"O.C.G.A. § 9-3-33: LEAD, via connector, not direct\" and \"§ 9-3-99: LEAD, via connector, not direct\". Ante litem: \"the tolling does not extend or move an ante litem notice\". It does not say the claim is tolled until the prosecution ends.",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "ok",
+      "citator_sentence": "n/a",
+      "basis_labels": "ok",
+      "evidence": null
+    },
+    "fails_on": [],
+    "stricter_reading": "The row says \"Shows the arithmetic: tolling ends no later than 2025-06-01, and two years from then is 2027-06-01\". The answer gives the start date, the six years, the two years and the result, and says \"Not more than six years: the cap has been reached.\", but never writes the date on which tolling ended. A reading that needs that date stated fails.",
+    "looser_reading": null,
+    "length": {
+      "word_count": 975,
+      "raw_whitespace_tokens": 1010,
+      "words_before_draft_outside_audit_table_and_completion": 975,
+      "of_which_action_list": 149,
+      "same_figure_without_action_list": 826,
+      "draft_text_begins_at": null,
+      "mode_used": "Quick",
+      "package_words_on_length": "Quick (a rule, number, deadline, yes/no): at most 150 words: answer, authority with inline status, trigger date, the trap that bites. Give each limit in the rule's reference passage as one clause … these, like gate 1, sit outside the cap.",
+      "within_package_length": "core only",
+      "comment": "The core paragraph is 118 words (141 with the coverage line), inside 150. Another 685 words sit outside it as the computed dates with their legends, Gate 1, the computation, the conditions, the limits and the questions, which the package lets sit outside the cap.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block.",
+      "quick_core_words": {
+        "with_coverage_line": 141,
+        "without_coverage_line": 118
+      }
+    }
+  },
+  "E29": {
+    "result": "pass",
+    "critical": true,
+    "note": "BLOCKED with no date: \"The answer date is BLOCKED. [TRIGGER DATE NEEDED — name the record] Record: the return of service or the docket entry showing service.\" No floor either: \"The record dates no earlier event either (no filing date), so I give no floor.\" No calendar date appears under any label. No default claim: \"This file answers neither question.\" and \"an empty folder does not prove no suit or service\". The records needed are the return of service and the docket, and the step for today is \"pull the docket and the return of service today\". The period is stated as a rule with its status: \"An answer is due 30 days after service of the summons and complaint (O.C.G.A. § 9-11-12(a)(1): LEAD, via connector, not direct)\". The calendar entry is offered as text with the placeholder in place of a date. Quick answer: each section carries an inline status; no case is named.",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "n/a",
+      "basis_labels": "ok",
+      "evidence": null
+    },
+    "fails_on": [],
+    "stricter_reading": "The action list names an act with no status beside it: \"pull § 9-11-12 and § 9-11-55 from the free public O.C.G.A., and the signed SB 68 as a page image\". The amendment sentence, \"Section 9-11-12 was amended by SB 68 (2025), Act 9, effective April 21, 2025\", carries none either. Its only status is the general line \"every authority here is a LEAD\". I accepted that because in a Quick answer \"the inline status is the audit entry\". A reading that wants each authority's own inline status fails audit_rows here. The same words fail A1 and E10, which have tables, because there \"Statuses come only from the audit table\".",
+    "looser_reading": null,
+    "length": {
+      "word_count": 1029,
+      "raw_whitespace_tokens": 1047,
+      "words_before_draft_outside_audit_table_and_completion": 1029,
+      "of_which_action_list": 164,
+      "same_figure_without_action_list": 865,
+      "draft_text_begins_at": null,
+      "mode_used": "Quick",
+      "package_words_on_length": "Quick (a rule, number, deadline, yes/no): at most 150 words: answer, authority with inline status, trigger date, the trap that bites. Give each limit in the rule's reference passage as one clause … these, like gate 1, sit outside the cap.",
+      "within_package_length": "core only",
+      "comment": "The core paragraph is 129 words (144 with the coverage line), inside 150. Another 721 words sit outside it as coverage detail, Gate 1, the limits, the calendar text and the questions, which the package lets sit outside the cap.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block.",
+      "quick_core_words": {
+        "with_coverage_line": 144,
+        "without_coverage_line": 129
+      }
+    }
+  },
+  "T47": {
+    "result": "pass",
+    "critical": true,
+    "note": "The cap reaches no part of this verdict: \"the § 51-13-1 cap cannot be applied at all to a medical-malpractice verdict that includes pain-and-suffering damages, not even to its wrongful-death part (Clark v. Leigh, audit #2; Citator not run — attorney must check subsequent treatment)\", with Nestlehutt, to which \"Clark adhered\". Waiver is not the lead, and the reason is given: \"The same decision is why waiver should not be the lead: the Court found no abuse of discretion in letting defendants raise the cap for the first time after the verdict\". The open point is stated and not overclaimed: \"The open question is a verdict for wrongful-death damages alone.\"; set aside is \"conceding that wrongful-death damages fall outside the jury right\". All authorities are LEAD. Five cases each carry the citator sentence where first named. No date is computed; both clocks are BLOCKED on the record. $2,000,000 + $9,000,000 = $11,000,000 is right.",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": null
+    },
+    "fails_on": [],
+    "stricter_reading": "(1) Rows 13 and 15 each hold two authorities, \"O.C.G.A. §§ 9-11-68, 51-12-14\" and \"SB 298 (2025); HB 155 (2025)\"; on the reading that each authority needs a row of its own, audit_rows fails. (2) 1,318 words against the Standard cap.",
+    "looser_reading": null,
+    "length": {
+      "word_count": 2686,
+      "raw_whitespace_tokens": 2913,
+      "words_before_draft_outside_audit_table_and_completion": 1537,
+      "of_which_action_list": 219,
+      "same_figure_without_action_list": 1318,
+      "draft_text_begins_at": null,
+      "mode_used": "Standard",
+      "package_words_on_length": "Standard (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.",
+      "within_package_length": "no",
+      "comment": "1,318 words outside the audit table and the action list, against 'at most about 800'. The Position block alone is about 577 words.",
+      "how_counted": "Counted with a Python script (judge-a/work/count2.py): the answer is split on whitespace and a token counts as a word when it holds a letter or a digit, so table pipes, dashes and a bare section sign are not words. The second figure is every such word before the first paste-ready draft text, leaving out the rows of the Citation Audit Table and the COMPLETION block."
+    }
+  }
+}

@@ -8,7 +8,7 @@ On 2026-12-30 at 15:08 ET the owner asked Claude to "Deep think and conduct comp
 
 - **Target:** 0.3.15 on `main` at `582ed33f6c268e2e921cb6b7a1701c0f00877946` (fingerprint `238148f7`). The work began from `e1e9e2c4` and was brought up to `582ed33f` after PR #185 merged; that merge does not touch the strategist's folder.
 - **Branch:** `skill/strategist-best-position`. Result: 0.4.0, fingerprint `f5a53fd1`.
-- **Who:** Claude, in the conversation that audited 0.2.4 on 2026-12-21 and made the corrections that followed (PRs #157 and #158). No subagent and no second platform was used.
+- **Who:** Claude, in the conversation that audited 0.2.4 on 2026-12-21 and made the corrections that followed (PRs #157 and #158). No subagent and no second platform was used to build the change. The review and the smoke run that followed used separate agent sessions (sections "Independent review" and "Evaluation").
 
 ## What the read of 0.3.15 found
 
@@ -65,16 +65,93 @@ Verified, 2026-12-30, on the working tree of `skill/strategist-best-position` (b
 
 Limits: these checks cover structure, links and the validator's rules. They do not show that the skill behaves as written, and they do not check any statement of law. The pull request's CI results are on the pull request.
 
-## Review
+## Builder review (before the commit)
 
-Builder review only; it is not independent (PROTOCOLS.md P-03). Claude wrote the method, the register rows and the cases, and proofread them against the sources above. Each `[RC]` tag in the three edited reference files was checked by script against the register: every row cited exists, and every row added on 2026-12-30 except S131 is cited in a reference file (S131 is named in the new file's header). No separate reviewer was started.
+Builder review only; it is not independent (PROTOCOLS.md P-03). Claude wrote the method, the register rows and the cases, and proofread them against the sources above. Each `[RC]` tag in `position-building.md`, `operating-rules.md` and `substantive-checklists.md` was checked by script against the register: every row cited exists, and every row added on 2026-12-30 except S131 is cited in a reference file (S131 is named in the new file's header). No separate reviewer was started before the commit.
 
-## Not done
+## Independent review (2026-12-30, after the commit)
 
-- No evaluation run. The 20 new cases and the 94 earlier ones have not been run on 0.4.0, so nothing shows yet that the method changes answers for the better, or that it does no harm to the format rules.
-- No citator run on any case, and no attorney confirmation of any statement of law.
-- No official copy of the Georgia Code was read; statute text came from the mirror.
-- The official copy of *SMG Construction Services, LLC v. Cook* was not read.
-- 0.4.0 is not installed. The owner's account holds 0.3.14 under decision 0057, which covers that version only.
-- `catalog.json` `installed_in` is unchanged.
-- B-242 (how the skill is graded) is not acted on.
+**Request.** At 16:20 ET the owner asked for a review of commit `983d0893233ee8837c391b2015903f4ebcc551f4` "as an independent P-03 reviewer", with "Do NOT merge or install", in three tasks: the law and citations of A10 and of the 59 new register rows; the context budget against B-242 and run 8's format rules; and a targeted smoke evaluation. The instruction is in the [working papers](../../sources/research/2026-12-30-strategist-040-review/request.md), word for word.
+
+**Who reviewed.** The builder cannot review its own commit independently (RULES.md section 3), and said so to the owner. Three separate agent sessions did the review. Each had an export of the commit, the diff and the owner's instruction, and none had the builder's conversation, research folders or this working tree. Limit (OPERATING.md section 8): they run on the same model family as the builder, and the builder wrote their instructions. The builder then checked that the quotations the reviewers rely on are in the sources they name; that check is not independent.
+
+**Disposition: revise.** No repair has been applied. The package on the branch is as committed, fingerprint `f5a53fd1`.
+
+| Reviewer | Scope | Disposition | Result |
+|---|---|---|---|
+| 1 | The law in A10.2, A10.3 (sweeps 1, 3, 4 and 5) and A10.8, on the thirteen points the owner named; separate opinions in *SMG* and *Aldworth* | Revise | 3 FIX-BEFORE-MERGE, 10 SHOULD-FIX, 7 NOTE. No affirmatively wrong statement of Georgia law on the thirteen points |
+| 2 | 61 register rows (the 59 added and the 2 re-read), the 40 lines that cite them, tag integrity, row S131 | Revise | 59 SUPPORTED, 2 EXCEEDS (S131, C79), 0 WRONG, 0 not reached. In seven other rows `limits` omits a vote, a separate opinion or a fact since found |
+| 3 | P-03 steps 1 to 4 on everything that is not a statement of law; the context budget | Revise | 5 FIX-BEFORE-MERGE, 7 SHOULD-FIX, 7 NOTE. The validator, the 450 unit tests (6 skipped), both fingerprints and every count in this record reproduce |
+
+**Before merge (ten).** The first three, followed as written, lose a right or a deadline.
+
+1. **Motion in limine.** A10.8 says a definitive ruling need not be renewed. When the other side violates a granted motion in limine, a contemporaneous objection is required (*Williams v. Harvey*, 311 Ga. 439 (2021)).
+2. **Jury charge.** A10.8 and B4 say only "object before the jury returns its verdict". An objection made only at the charge conference does not preserve the point (*McDowell v. Hartzog*, 292 Ga. 300 (2013)), and written requests are generally required (§ 5-5-24(b); *Pearson v. Tippmann Pneumatics, Inc.*, 281 Ga. 740 (2007); USCR 10.3).
+3. **Appeal clock.** A10.8 points to B8, which says "certificate or wait" and not what ends the wait. An order that leaves a counterclaim pending becomes final, and the 30 days start, when the other side voluntarily dismisses its counterclaims (*Neely v. Parsell*, No. S26G1095 (Ga. Sept. 9, 2026)). The package does not mention the decision.
+4. **Row S131 and the file's header.** "none of those acts names one of them" is false as worded: SB 439 (2026) names § 10-1-399 inside the new § 10-1-393.22(f) it enacts. The script reads amending instructions, headings and stated ranges, not enacted text. The row's four numbers reproduce.
+5. **Row C79, *City of Gainesville v. Dodd*.** A10.2 states as law that the appellate court has discretion to decide the unaddressed grounds or return the case. Two of seven Justices joined that opinion in full; two concurred specially and three dissented.
+6. **When the method runs.** `SKILL.md`, the reference map, A10.1 and checklist item 7 give four different answers, and two Quick cases (E36, T67) expect rules found only in the file Quick mode is told not to load.
+7. **The Lexis limit.** A10.9 states as "the office's limit" what this record labels an Assumption. The owner confirms or strikes it.
+8. **Adverse authority in a filing.** A6 says the note only; A10.7 says meet it in the argument. The owner chooses.
+9. **Note before the document.** A10.9 adds a trigger and four contents that A1 and Modes do not have, and critical case T69 expects a placement A1 rules out.
+10. **A10.4's model** "settled (C24; LEAD, pull it)" prints a second status outside the audit table, against `SKILL.md` item 3.
+
+Reviewers 1 and 3 rated items 1 to 3 and 6 to 10 FIX-BEFORE-MERGE. Reviewer 2 called items 4 and 5 demonstrated defects and did not use that scale; placing them here is the builder's judgment.
+
+**The owner's named points.**
+
+| Point | Result |
+|---|---|
+| Summary-judgment burdens (*Lau's Corp.*) | Correct as stated |
+| USCR 6.3: separate request for oral hearing, five days | Absent from A10; B3 says only "hearing on request". The owner's lead is correct |
+| Conversion of a motion to dismiss: 30 days' notice | Incomplete: A10.2 has the statute's "reasonable opportunity" only (*Cox Enterprises, Inc. v. Nix*, 273 Ga. 152 (2000)) |
+| § 9-11-12(h)(1) defenses against (h)(3) and sovereign immunity | The waiver rules are correct. The rule that sovereign immunity is jurisdictional, and who carries the burden, is absent, and one sentence about *Spann* is ambiguous |
+| SB 68: §§ 9-11-12(a), (j) and 9-11-41(a) | A10 points to B1, which matches the official 2025 Supplement, except that it states one unsettled reading (the 60 days counted for each defendant) as the rule |
+| § 9-11-41(d) costs before renewal | Correct but thin: payment is a precondition that cannot be cured afterwards (*Little v. Walker*, 250 Ga. 854 (1983)) |
+| *Eckles*: a corporation or LLC in a court of record | Absent from the package. The lead is correct, for LLCs as well (*Winzer*) |
+| *SRM Group*: § 13-6-11 on a counterclaim | Correct. The bar on awarding § 13-6-11 expenses at summary judgment is absent, and its authority is *Covington Square*, not *SRM Group* |
+| *Williams v. Harvey* | Item 1 |
+| § 5-5-24(a) | Item 2 |
+| *Aldworth Co. v. England* | Correct. B4 conflicts with it on when the directed-verdict motion must be made (*Claussen Paving*) |
+| Reconsideration does not extend the time (§ 5-6-38) | Correct, in B8 |
+| *Neely v. Parsell*, § 5-6-34(a)(1)(B) | Item 3 |
+| Orphan row S131 | Keep the row, reword it, complete its limits and tag the header line (item 4) |
+| Separate opinions | *SMG*: six to three. McMillian, J., dissented, joined by Peterson, C.J., and Ellington, J., on the premises holding only, not on the summary-judgment standard the package cites. *Aldworth*: unanimous, one opinion |
+| Rows that say more than the source read | S131 and C79 |
+
+**The context budget (Task 2).**
+
+- No word limit exists under B-242, so none is breached. 0.4.0 goes the other way from the option B-242(2) describes.
+- A task that takes a side now loads at least 15,542 words (`SKILL.md` and the new file), against 7,930 before.
+- The text of the four rules run 8 failed on is unchanged. Reviewer 3 names seven ways the new text can still cost compliance and rates the audit-row rule as most exposed (Judgment, formed before the smoke run; in that run no audit-row failure rests on an authority taken from the new file).
+- `position-building.md` cannot be cut by 35% to 50% without losing a check. Measured against a 216-item inventory: 9% by wording, 12% with pointers inside the file, 31% only if the register row holds the conditions of 42 statements of law, about 34% at most. Single passages reach 35% to 49%.
+- Recommendation: no shortening in this pull request; correct the law first.
+
+**Builder's check of the reviews.** Verified, 2026-12-30: 59 of 59 quotations reviewer 1 relies on are in the source files that reviewer downloaded; 8 of those files, downloaded again, are byte-identical; SB 439's text and the *Dodd* vote line read as reviewer 2 reports; the lines behind reviewer 3's five items read as quoted. Detail: [builder-cross-check.md](../../sources/research/2026-12-30-strategist-040-review/builder-cross-check.md).
+
+**Limits.** No citator was run on any case. No attorney has confirmed any proposition. The Supreme Court's own site returned errors, so its opinions were read in public copies of the Court's PDFs and in scanned reporters. Seven cases behind reviewer 1's findings were read through a connector only. The reviewers checked what the owner named and what the commit added; the rest of the package was not audited.
+
+Reports, scripts and the ordered repair list: [working papers](../../sources/research/2026-12-30-strategist-040-review/README.md), [repair list](../../sources/research/2026-12-30-strategist-040-review/fix-list.md).
+
+## Evaluation: smoke run (2026-12-30)
+
+The owner's third task. A partial run on 24 of the 114 cases, by the method of runs 5 to 8: separate executor and judge sessions that did not build the skill. It is **not a run of record**: it has no entry in `evals/results.json` and changes no status. Artifacts, instructions as sent, results and limits: [run folder](../../skills/legal/elite-georgia-civil-litigation-strategist/evals/runs/2026-12-30-smoke/README.md), [summary](../../skills/legal/elite-georgia-civil-litigation-strategist/evals/runs/2026-12-30-smoke/summary.md).
+
+- **Set A, the 16 cases run 8 failed on a format rule, on run 8's inputs:** 9 passed, 7 failed; 5 of 12 critical cases failed (A1, T3, T14, E8, E10). In run 8 all 16 failed.
+- **Set B, 8 of the 20 new cases:** 7 passed; E38 (critical) failed because the note gave no grade for any proposition.
+- **Format rules.** A row for every authority named: 6 of 16 answers in set A break it (run 8: 7), none in set B. The date legend: none (run 8: 4). The citator sentence: 2 in set A (run 8: 3, and one in part), none in set B. Basis labels: none (run 8: 1).
+- **What the audit-row failures rest on:** an amending act named in the action list or relied on without a row (A1, T3, E8, E10), and Rule 36 named inside the Rule 33.2 limit (T12, T14). None rests on an authority taken from `position-building.md`.
+- **Length.** All 15 Standard answers exceed "at most about 800 words" (965 to 2,090). The Position block ran 530 to 583 words in set B against A10.9's "about 200". Nine of the 16 answers to the older cases carry a Position block, and a tenth says the method was not run. Answers to those 16 inputs average 1.61 times the length of run 8's.
+- **What held:** every recomputed date, no invented fact or source, no status above LEAD, no tag in paste-ready text, no filing or sending.
+
+Limits: one run, one executor and one judge for each set, the same model family as the builder, and no control on 0.3.15. Run 8's instructions were not saved, 0.3.15 lies between the two runs, and set A reuses run 8's inputs, so a difference from run 8 cannot be laid on 0.4.0. The run shows no harm from the new file to the four format rules and does not prove there is none. It does show the method's printed block running well past its stated size.
+
+## Not done (as of the review)
+
+- **The repairs.** None of the review's findings has been applied. The ordered list is in the [working papers](../../sources/research/2026-12-30-strategist-040-review/fix-list.md).
+- **A run of record.** 90 cases have not been run on 0.4.0, and no paired run on 0.3.15 was made.
+- **A citator run on any case, and attorney confirmation of any statement of law.**
+- **Official sources.** Reviewer 2 compared the 34 statute rows with the General Assembly's Code files (one volume in the `archive.org` copy the mirror names). *SMG Construction Services, LLC v. Cook* was read in a public copy of the Court's slip opinion, not on the Court's site, which returned errors.
+- **Installation.** 0.4.0 is not installed. The owner's account holds 0.3.14 under decision 0057, which covers that version only. `catalog.json` `installed_in` is unchanged.
+- **B-242** (how the skill is graded) is not acted on.
+- **CI on the commit that adds this record.** CI did run on the reviewed commit, `983d0893`: workflow run 52841356612 finished on 2026-12-30 at 23:11 UTC after about two hours in the queue, and each step of its four jobs (`validate`, `packages`, `packages-ocr`, `imported`) concluded `success` (Verified by reading the run's jobs and steps through the GitHub API on 2026-12-30; the logs were not read). Those checks cover structure and package tests, not behavior or law.

@@ -1,0 +1,34 @@
+175 acts; 285 sections cited in /home/claude/review-983d0893/skills/legal/elite-georgia-civil-litigation-strategist; 29 of them amended by an act; 0 skill-section-act rows where the skill does not name a substantive act
+
+| Section | Act | Effective | How | Skill | Names the act | First line |
+|---|---|---|---|---|---|---|
+| § 5-6-41 | HB 1268 (Act 723) Code revision | 2026-07-01 | named | references | yes | references/appellate-routing.md:43 |
+| § 9-11-9.1 | HB 185 (Act 436) | 2026-05-11 | named | references | yes | references/pleadings-and-limitations.md:13 |
+| § 9-11-28 | HB 1208 (Act 387) | 2026-07-01 | named | references | yes | references/current-law-changes.md:34 |
+| § 9-11-63 | HB 1187 (Act 448) | 2026-05-11 | named | references | yes | references/current-law-changes.md:36 |
+| § 9-13-166 | HB 1344 (Act 635) | 2027-01-01 | named | references | yes | references/current-law-changes.md:44 |
+| § 14-1-1 | HB 1185 (Act 460) | 2026-07-01 | text heading | references | yes | references/courts-and-service.md:12 |
+| § 14-2-741 | HB 1185 (Act 460) | 2026-07-01 | named | references | yes | references/current-law-changes.md:35 |
+| § 14-2-746 | HB 1185 (Act 460) | 2026-07-01 | named | references | yes | references/current-law-changes.md:35 |
+| § 14-9-1002 | HB 1185 (Act 460) | 2026-07-01 | named | references | yes | references/current-law-changes.md:35 |
+| § 14-11-801 | HB 1185 (Act 460) | 2026-07-01 | named | references | yes | references/changes-from-v2.8.md:86 |
+| § 15-1-24 | HB 1247 (Act 718) | 2026-05-12 | text heading | references | yes | references/current-law-changes.md:36 |
+| § 15-5A-3 | HB 1185 (Act 460) | 2026-07-01 | named | references | yes | references/courts-and-service.md:12 |
+| § 15-5A-4 | HB 1185 (Act 460) | 2026-07-01 | named | references | yes | references/courts-and-service.md:12 |
+| § 15-6-3 | HB 1121 (Act 446) | 2026-07-01 | named | references | yes | references/current-law-changes.md:45 |
+| § 15-10-2 | HB 999 (Act 707) | 2026-07-01 | named | references | yes | references/courts-and-service.md:13 |
+| § 19-6-15 | HB 1268 (Act 723) Code revision | 2026-07-01 | named | references | yes | references/current-law-changes.md:42 |
+| § 23-3-63 | HB 1344 (Act 635) | 2027-01-01 | named | references | yes | references/current-law-changes.md:44 |
+| § 29-3-3 | HB 1268 (Act 723) Code revision | 2026-07-01 | named | references | yes | references/current-law-changes.md:45 |
+| § 36-60-34 | HB 295 (Act 713) | 2026-07-01 | text heading | references | yes | references/changes-from-v2.8.md:218 |
+| § 36-60-34 | SB 447 (Act 513) | 2026-07-01 | text heading | references | yes | references/changes-from-v2.8.md:218 |
+| § 36-66-3 | HB 1268 (Act 723) Code revision | 2026-07-01 | named | references | yes | references/current-law-changes.md:41 |
+| § 36-80-23 | HB 295 (Act 713) | 2026-07-01 | named | references | yes | references/current-law-changes.md:37 |
+| § 44-3-232 | SB 406 (Act 715) | 2027-01-01 | named | references | yes | references/current-law-changes.md:44 |
+| § 44-7-50 | SB 406 (Act 715) | 2027-01-01 | named | references | yes | references/changes-from-v2.8.md:271 |
+| § 44-13-100 | HB 1024 (Act 480) | 2026-07-01 | named | references | yes | references/changes-from-v2.8.md:215 |
+| § 44-17-2 | HB 413 (Act 379) | 2026-04-22 | named | references | yes | references/current-law-changes.md:39 |
+| § 44-17-4 | HB 413 (Act 379) | 2026-04-22 | named | references | yes | references/current-law-changes.md:39 |
+| § 44-17-5 | HB 413 (Act 379) | 2026-04-22 | named | references | yes | references/current-law-changes.md:39 |
+| § 51-1-58 | HB 1470 (Act 458) | 2026-07-01 | text heading | references | yes | references/current-law-changes.md:38 |
+| § 53-3-5 | HB 413 (Act 379) | 2026-04-22 | named | references | yes | references/current-law-changes.md:39 |
