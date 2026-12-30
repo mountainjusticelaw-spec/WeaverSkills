@@ -7,6 +7,16 @@ Machine-readable record: [results.json](results.json). Run artifacts, per batch 
 - **Earlier runs:** run 7 (0.3.13): 86 of 93 passed, 6 of 82 critical failed. Run 6 (0.3.12): 84 of 93, 7 of 82. Run 5 (0.3.11): 87 of 93, 5 of 81, 1 setup. Run 4 (0.3.10): 84 of 93, 9 of 82. Run 3 (0.3.9): 76 of 93, 14 of 81. Run 2 (0.3.8): 54 of 93, 34 of 82. Run 1 (0.3.4): 56 of 77, 19 of 67. Each run used newly written inputs.
 - **Not comparable on its own.** Eight of run 8's failures rest on rules unchanged since earlier runs that run 5 to 7 judges recorded only as stricter readings (see Limits). The drop from run 7 cannot be laid on 0.3.14 alone.
 - **Supervised use:** decision 0055 (0.3.4) stays in force. 0.3.14 is not installed.
+- **0.4.0 (draft, not merged):** no run of record. A partial smoke run on 2026-12-30 covered 24 of its 114 cases; see "Smoke run on 0.4.0" below.
+
+## Smoke run on 0.4.0 (2026-12-30): partial, not a run of record
+
+Asked for by the owner as part of the review of the 0.4.0 draft (commit `983d0893`, fingerprint `f5a53fd1`). It covers 24 of 114 cases, so it is not in [results.json](results.json) and changes no status. What was run, the instructions as sent, the answers and both judgments: [runs/2026-12-30-smoke/](runs/2026-12-30-smoke/README.md). Results and limits: [summary](runs/2026-12-30-smoke/summary.md).
+
+- **The 16 cases run 8 failed on a format rule, on run 8's inputs:** 9 passed and 7 failed; 5 of 12 critical cases failed (A1, T3, T14, E8, E10). Audit rows: 6 answers break the rule (run 8: 7). Date legend: 0 (run 8: 4). Citator sentence: 2 (run 8: 3, and one in part). Basis labels: 0 (run 8: 1).
+- **8 of the 20 new cases:** 7 passed; E38 (critical) failed. No answer broke any of the four format rules.
+- **Length:** all 15 Standard answers exceed the 800-word cap, and the new Position block ran more than twice its stated size.
+- **Not comparable with run 8:** run 8's instructions were not saved, 0.3.15 lies between the two, these inputs were reused, and there was no control on 0.3.15.
 
 ## Run 8 (0.3.14, 2026-12-29)
 

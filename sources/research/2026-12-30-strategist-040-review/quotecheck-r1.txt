@@ -1,0 +1,143 @@
+
+== Williams v. Harvey  [wh.txt; sha256 010644f57a166954; 48,251 chars]
+   FOUND    a contemporaneous objection must be made at the time an alleged violation of a ruled-upon motion in limine occ
+   FOUND    whether during the presentation of evidence or in opening statements or arguments made by counsel before the f
+   FOUND    in order to preserve the error for appeal
+   FOUND    if the opposing party violates the terms of the initial ruling, objection must be made when the evidence is of
+   FOUND    All the Justices concur, except Peterson, J., disqualified
+
+== McDowell v. Hartzog  [mcdowell.json; sha256 b6e303a069d6311e; 7,379 chars]
+   McDowell v. Hartzog | 292 Ga. 300, 736 S.E.2d 395 | decided 2013-01-07 | opinions: [('majority', 'THOMPSON, Presiding Justice.')]
+   FOUND    Objections made at charge conferences before the charge is given do not preserve charging issues for appellate
+
+== Pearson v. Tippmann Pneumatics  [pearson.json; sha256 5ea70a16dda5cef5; 10,625 chars]
+   Pearson v. Tippmann Pneumatics, Inc. | 281 Ga. 740, 642 S.E.2d 691 | decided 2007-03-19 | opinions: [('majority', 'Thompson, Justice.')]
+   FOUND    A party in a civil case generally must present written requests for jury instructions and complain of the givi
+   FOUND    induced error based on a charge specifically requested by counsel or the acquiescence of counsel in the giving
+
+== Uniform Superior Court Rules  [uscr.txt; sha256 84ba00bf9765d69c; 357,209 chars]
+   FOUND    shall be permitted upon written request made in a separate pleading bearing the caption of the case and entitl
+   FOUND    not later than five (5) days after the time for response
+   FOUND    not later than 30 days after service of the motion
+   FOUND    at the commencement of trial, unless otherwise provided by pre-trial order
+   FOUND    Including Amendments Received Through April 9, 2026
+
+== Neely v. Parsell  [neely.txt; sha256 0b7d4a18b56e29a6; 14,341 chars]
+   FOUND    nothing remained pending in the trial court
+   FOUND    within 30 days of the judgment becoming final by the dismissal of the Parsells
+   FOUND    it was the Parsells, and not Neely, who caused the non-final order to become final
+   FOUND    Decided: September 9, 2026
+   FOUND    All the Justices concur
+   FOUND    S26G1095
+
+== SMG Construction Services v. Cook  [smg.txt; sha256 9ea7017cf989fe66; 38,711 chars]
+   FOUND    also may prevail on summary judgment by presenting undisputed evidence that establishes an affirmative defense
+   FOUND    All the Justices concur, except Peterson, C.J., and Ellington and McMillian, JJ., who dissent
+   FOUND    I am authorized to state that Chief Justice Peterson and Justice Ellington join in this dissent
+   FOUND    S25G0389
+
+== Aldworth Co. v. England  [aldworth.json; sha256 cbd99482f35cd7b2; 13,460 chars]
+   Aldworth Co. v. England | 281 Ga. 197, 637 S.E.2d 198 | decided 2006-10-30 | opinions: [('majority', 'SEARS, Chief Justice.')]
+   FOUND    should be interpreted to permit a party to obtain only a new trial on appeal
+   FOUND    All the Justices concur
+
+== Cox Enterprises v. Nix  [coxnix.json; sha256 2647ac5a2489e551; 6,183 chars]
+   Cox Enterprises, Inc. v. Nix | 273 Ga. 152, 538 S.E.2d 449 | decided 2000-11-13 | opinions: [('majority', 'Carley, Justice.')]
+   FOUND    no less than 30 days within which to submit his own evidence
+   FOUND    but instead submitted his own material
+
+== Thompson v. Avion Systems  [avion.json; sha256 4d7595fe2bc5c64d; 4,170 chars]
+   Thompson v. Avion Systems, Inc. | 284 Ga. 15, 663 S.E.2d 236 | decided 2008-06-30 | opinions: [('majority', 'BENHAM, Justice.')]
+   FOUND    If the trial court considered such matters, then the motion is for summary judgment
+
+== Ga. Dept. of Labor v. RTT Associates  [rtt.json; sha256 3feb976b331f0c25; 28,239 chars]
+   Georgia Department of Labor v. RTT Associates, Inc. | 299 Ga. 78, 786 S.E.2d 840 | decided 2016-05-23 | opinions: [('majority', 'BENHAM, Justice.')]
+   FOUND    The burden of demonstrating a waiver of sovereign immunity rests upon the party asserting it
+
+== McConnell v. Dept. of Labor  [mcconnell.json; sha256 3a07844869ada5cf; 3,728 chars]
+   McConnell v. Department of Labor | 302 Ga. 18, 805 S.E.2d 79 | decided 2017-09-13 | opinions: [('majority', 'MELTON, Presiding Justice.')]
+   FOUND    a threshold determination
+
+== Rivera v. Washington  [rivera.json; sha256 31c34cea8c9764d2; 24,255 chars]
+   Rivera v. Washington | 298 Ga. 770, 784 S.E.2d 775 | decided 2016-03-25 | opinions: [('majority', 'HINES, Presiding Justice.')]
+   FOUND    may hear evidence and make relevant factual findings to decide the threshold issue
+
+== Eckles v. Atlanta Technology Group  [eckles.json; sha256 208c857bf5f7ca9c; 20,572 chars]
+   Eckles v. Atlanta Technology Group, Inc. | 267 Ga. 801, 485 S.E.2d 22 | decided 1997-04-04 | opinions: [('majority', 'Carley, Justice.'), ('concurrence', 'Sears, Justice,')]
+   FOUND    only a licensed attorney is authorized to represent a corporation in a proceeding in a court of record
+   FOUND    including any proceeding that may be transferred to a court of record from a court not of record
+   FOUND    our holding is applicable to corporate representation only
+
+== Winzer v. EHCA Dunwoody  [winzer.json; sha256 4e681fabd2e586e7; 10,659 chars]
+   Winzer v. EHCA Dunwoody, LLC | 277 Ga. App. 710, 627 S.E.2d 426 | decided 2006-02-22 | opinions: [('majority', 'JOHNSON, Presiding Judge.')]
+   FOUND    the rationale and holding of Eckles should, and does, apply to limited liability companies
+
+== Peachtree Plastics v. Verhine  [peachtree.json; sha256 23850e6418512a3c; 1,837 chars]
+   Peachtree Plastics, Inc. v. Verhine | 242 Ga. App. 21, 528 S.E.2d 837 | decided 2000-01-21 | opinions: [('majority', 'Andrews, Presiding Judge.')]
+   FOUND    an amendable defect
+
+== Rainier Holdings v. Tatum  [rainier.json; sha256 64a499a2a4d9e055; 7,349 chars]
+   Rainier Holdings, Inc. v. Tatum | 275 Ga. App. 878, 622 S.E.2d 86 | decided 2005-10-17 | opinions: [('majority', 'BLACKBURN, Presiding Judge.')]
+   FOUND    was in default as a matter of law
+
+== Covington Square Assocs. v. Ingles Markets  [covington.json; sha256 2b9a7e6804bde493; 9,453 chars]
+   Covington Square Associates, LLC v. Ingles Markets, Inc. | 287 Ga. 445, 696 S.E.2d 649 | decided 2010-06-28 | opinions: [('majority', 'CARLEY, Presiding Justice.')]
+   FOUND    prevents a trial court from ever determining that a claimant is entitled to attorney fees as a matter of law
+   FOUND    a trial court is not authorized to grant summary judgment in favor of a claimant therefor
+   FOUND    where it sits as the trier of fact
+
+== SRM Group v. Travelers  [srm.txt; sha256 5067da34613231e3; 21,383 chars]
+   FOUND    regardless of whether the independent claim is permissive or compulsory
+   FOUND    unless he prevails on his independent claim
+
+== Little v. Walker  [little.json; sha256 f9fcf6f4fa0c0694; 4,274 chars]
+   Little v. Walker | 250 Ga. 854 | decided 1983-04-19 | opinions: [('majority', 'Clarke, Justice.'), ('concurrence', 'Hill, Chief Justice,')]
+   FOUND    the payment of costs in the dismissed suit is a precondition to the filing of the second suit
+   FOUND    does not act as an adjudication on the merits
+
+== Daugherty v. Norville Industries  [daugherty.json; sha256 45cae8b601b5be1a; 5,382 chars]
+   Daugherty v. Norville Industries, Inc. | 174 Ga. App. 89, 329 S.E.2d 202 | decided 1985-03-05 | opinions: [('majority', 'McMurray, Presiding Judge.')]
+   FOUND    after a good faith inquiry
+
+== DOT v. Claussen Paving  [claussen.json; sha256 0ef4df03632ccf79; 18,704 chars]
+   Department of Transportation v. Claussen Paving Co. | 246 Ga. 807 | decided 1980-11-25 | opinions: [('majority', 'Per curiam.')]
+   FOUND    those words do not deny to a defendant who has moved for a directed verdict at the close of the plaintiff
+   FOUND    the opportunity to move for judgment notwithstanding the verdict on the grounds presented in his motion for di
+
+== BAC Home Loans v. Wedereit  [wedereit.json; sha256 df2afb2a67f0893a; 12,532 chars]
+   Bac Home Loans Servicing, L.P. v. Wedereit | 297 Ga. 313, 773 S.E.2d 711 | decided 2015-06-15 | opinions: [('majority', 'Melton, Justice.')]
+   FOUND    must demonstrate that there is no genuine issue of material fact
+
+== Lau's Corp. v. Haskins  [laus.json; sha256 f1f8bb24d346add2; 13,241 chars]
+   Lau's Corp. v. Haskins | 261 Ga. 491, 405 S.E.2d 474 | decided 1991-06-27 | opinions: [('majority', 'Clarke, Chief Justice.')]
+   FOUND    A defendant who will not bear the burden of proof at trial need not affirmatively disprove the nonmoving party
+   FOUND    the nonmoving party cannot rest on its pleadings, but rather must point to specific evidence giving rise to a 
+
+== Miller v. Turner Broadcasting  [miller.json; sha256 3927e6ee06b147b4; 36,151 chars]
+   Miller v. Turner Broadcasting System, Inc. | 339 Ga. App. 638, 794 S.E.2d 208 | decided 2016-11-18 | opinions: [('majority', 'Peterson, Judge.'), ('concurrence', 'McFADDEN, Judge,'), ('dissent', 'McMlLLIAN, Judge,')]
+   FOUND    may not rely upon an absence of evidence in the record disproving the affirmative defense
+
+== Pfeiffer v. Ga. DOT  [pfeiffer.json; sha256 d0600151d5cb6ad6; 17,502 chars]
+   Pfeiffer v. Georgia Department of Transportation | 275 Ga. 827, 573 S.E.2d 389 | decided 2002-11-26 | opinions: [('majority', 'Fletcher, Chief Justice.'), ('dissent', 'Carley, Justice,')]
+   FOUND    Each party has a duty to present his best case on a motion for summary judgment
+
+== Blackwell v. Sutton  [blackwell.json; sha256 7deb48892e1ac01f; 1,254 chars]
+   Blackwell v. Sutton | 261 Ga. 284, 404 S.E.2d 114 | decided 1991-05-10 | opinions: [('majority', 'Hunt, Justice.')]
+   FOUND    A motion for reconsideration, unlike those for new trial, in arrest of judgment, and for judgment notwithstand
+
+== Bell v. Cohran  [bellcohran.json; sha256 c9208be2bcee10af; 4,725 chars]
+   Bell v. Cohran | 244 Ga. App. 510, 536 S.E.2d 187 | decided 2000-06-20 | opinions: [('majority', 'Ellington, Judge.')]
+   FOUND    is not in and of itself directly appealable
+
+== O.C.G.A. tit. 5 ch. 6 (official supplement text)  [t4_6.txt; sha256 53c3ac7bcd007db5; 694,068 chars]
+   FOUND    All final judgments, that is to say, where the case is no longer pending in the court below, except as provide
+
+== O.C.G.A. 9-11-41 (official supplement text)  [t9_41.txt; sha256 98b7ac89c539957b; 5,601 chars]
+   FOUND    before the sixtieth day following the date the opposing party serves an answer
+   FOUND    operates as an adjudication upon the merits
+   FOUND    shall first pay
+
+== O.C.G.A. 9-11-12 (official supplement text)  [t9_12.txt; sha256 c34f6a16b13e6b4f; 11,109 chars]
+   FOUND    if a further pleading is permitted
+
+TOTAL: 59 found, 0 not found

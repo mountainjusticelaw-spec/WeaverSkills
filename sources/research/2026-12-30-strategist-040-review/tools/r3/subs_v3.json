@@ -1,0 +1,835 @@
+{
+ "1.1": {
+  "no available alternative": "DROP",
+  "same risk": "DROP",
+  "weak points showing": "DROP"
+ },
+ "1.2": {
+  "first adequate answer": "DROP",
+  "wrong test": "DROP",
+  "weak opponent": "DROP"
+ },
+ "2.11": {
+  "favorably to the party who filed": "pleadings read for the pleader",
+  "doubts": [
+   "C76",
+   [
+    "doubts are resolved"
+   ]
+  ]
+ },
+ "2.13": {
+  "reasonable opportunity": [
+   "S99",
+   [
+    "reasonable opportunity to present material"
+   ]
+  ]
+ },
+ "2.15": {
+  "not to delay the trial": "without delaying trial",
+  "converts": "same conversion"
+ },
+ "2.16": {
+  "depositions": [
+   "S110",
+   [
+    "depositions"
+   ]
+  ],
+  "interrogatories": [
+   "S110",
+   [
+    "answers to interrogatories"
+   ]
+  ],
+  "admissions on file": [
+   "S110",
+   [
+    "admissions on file"
+   ]
+  ],
+  "9-11-56(c)": "on the record (c) lists"
+ },
+ "2.17": {
+  "personal knowledge": [
+   "S110",
+   [
+    "personal knowledge"
+   ]
+  ],
+  "admissible": [
+   "S110",
+   [
+    "admissible"
+   ]
+  ],
+  "competent": [
+   "S110",
+   [
+    "competent"
+   ]
+  ]
+ },
+ "2.18": {
+  "most favorable to the nonmovant": "evidence read for the nonmovant"
+ },
+ "2.20": {
+  "not bear the burden at trial": "Defendant without the trial burden",
+  "need not disprove": [
+   "C80",
+   [
+    "need not disprove"
+   ]
+  ],
+  "at least one essential element": "one essential element",
+  "rest on his pleadings": [
+   "C80",
+   [
+    "cannot rest on its pleadings"
+   ]
+  ]
+ },
+ "2.21": {
+  "carries that burden": "the defendant carries the burden"
+ },
+ "2.22": {
+  "bear the burden at trial and moves": "Movant with the trial burden",
+  "facts showing his entitlement": "the facts showing entitlement",
+  "objection below": "without having objected"
+ },
+ "2.23": {
+  "viable theory": [
+   "C78",
+   [
+    "viable theory of recovery"
+   ]
+  ],
+  "first time on appeal": "a new argument on appeal"
+ },
+ "2.24": {
+  "cannot yet be presented": "Facts not yet available",
+  "refuse": [
+   "S110",
+   [
+    "refuse the application"
+   ]
+  ],
+  "continue": [
+   "S110",
+   [
+    "continuance"
+   ]
+  ]
+ },
+ "2.26": {
+  "only to a party who moved for a directed verdict": "only for a party who moved for a directed verdict"
+ },
+ "2.27": {
+  "51-1-29.5": [
+   "S123",
+   [
+    "51-1-29.5"
+   ]
+  ]
+ },
+ "2.28": {
+  "finds the facts specially": "Findings and conclusions on a request made before the ruling",
+  "9-11-52(a)": "(§ 9-11-52)"
+ },
+ "2.29": {
+  "uncontested divorce, alimony and custody": [
+   "S108",
+   [
+    "uncontested divorce, alimony and custody"
+   ]
+  ],
+  "most motions": [
+   "S108",
+   [
+    "nor to motions except"
+   ]
+  ]
+ },
+ "2.31": {
+  "asserting or affirming a fact": "The party asserting the fact"
+ },
+ "2.33": {
+  "asserting an affirmative defense generally bears the burden": "an affirmative defense is generally its proponent's burden"
+ },
+ "3.3": {
+  "load the ones the matter touches": "Load the topic files the matter touches"
+ },
+ "3.6": {
+  "particulars": [
+   "S98",
+   [
+    "supporting particulars"
+   ]
+  ]
+ },
+ "3.8": {
+  "condition precedent": "Conditions precedent",
+  "specifically and with particularity": "a denial of performance is specific and particular"
+ },
+ "3.11": {
+  "competent jurisdiction": [
+   "S115",
+   [
+    "competent jurisdiction"
+   ]
+  ],
+  "reversed or set aside": [
+   "S115",
+   [
+    "reversed or set aside"
+   ]
+  ]
+ },
+ "3.13": {
+  "parties or their privies": "same parties or privies",
+  "competent jurisdiction": [
+   "C87",
+   [
+    "competent jurisdiction"
+   ]
+  ]
+ },
+ "3.14": {
+  "enforceable claim": [
+   "C87",
+   [
+    "enforceable claim"
+   ]
+  ],
+  "same facts": [
+   "C87",
+   [
+    "same facts"
+   ]
+  ],
+  "subject matter": [
+   "C87",
+   [
+    "general subject matter"
+   ]
+  ],
+  "new theory": "not the theory"
+ },
+ "3.19": {
+  "does not name": "named in the request or not"
+ },
+ "3.20": {
+  "alternatively or hypothetically": "Alternative, hypothetical and inconsistent claims or defenses are allowed",
+  "regardless of consistency": "inconsistent claims or defenses are allowed"
+ },
+ "3.25": {
+  "only by answer": [
+   "C83",
+   [
+    "only by answer or is forever waived"
+   ]
+  ],
+  "forever waived": [
+   "C83",
+   [
+    "only by answer or is forever waived"
+   ]
+  ]
+ },
+ "3.29": {
+  "on its own": [
+   "C83",
+   [
+    "on its own motion"
+   ]
+  ],
+  "immunity defense": [
+   "C83",
+   [
+    "immunity defense"
+   ]
+  ],
+  "lacks authority": [
+   "C83",
+   [
+    "lacks authority"
+   ]
+  ],
+  "waivable affirmative defense": [
+   "C83",
+   [
+    "waivable affirmative defenses"
+   ]
+  ],
+  "bears the burden": [
+   "C83",
+   [
+    "generally bears the burden"
+   ]
+  ]
+ },
+ "3.30": {
+  "from statute": "and statutory ones"
+ },
+ "3.32": {
+  "at the time of serving": [
+   "S100",
+   [
+    "at the time of serving it"
+   ]
+  ],
+  "third party the court cannot reach": [
+   "S100",
+   [
+    "third parties of whom the court cannot acquire jurisdiction"
+   ]
+  ]
+ },
+ "3.33": {
+  "another pending action": [
+   "S100",
+   [
+    "another pending action"
+   ]
+  ],
+  "attachment": [
+   "S100",
+   [
+    "attachment"
+   ]
+  ],
+  "no personal jurisdiction": [
+   "S100",
+   [
+    "personal judgment"
+   ]
+  ],
+  "states no counterclaim": [
+   "S100",
+   [
+    "stating no counterclaim"
+   ]
+  ],
+  "outside the court's jurisdiction": [
+   "S100",
+   [
+    "not within the jurisdiction of the court"
+   ]
+  ]
+ },
+ "3.34": {
+  "oversight, inadvertence or excusable neglect": [
+   "S100",
+   [
+    "oversight, inadvertence or excusable neglect"
+   ]
+  ],
+  "justice requires": [
+   "S100",
+   [
+    "justice requires"
+   ]
+  ]
+ },
+ "3.35": {
+  "permissive counterclaim": "a permissive one",
+  "separated for trial": "tried separately",
+  "agree otherwise": "unless the parties agree"
+ },
+ "3.37": {
+  "is or may be liable": [
+   "S101",
+   [
+    "is or may be liable"
+   ]
+  ],
+  "all or part": [
+   "S101",
+   [
+    "all or part"
+   ]
+  ],
+  "leave on motion": "otherwise by motion",
+  "notice to all parties": [
+   "S101",
+   [
+    "notice to all parties"
+   ]
+  ]
+ },
+ "3.46": {
+  "stubborn": [
+   "S119",
+   [
+    "stubbornly litigious"
+   ]
+  ],
+  "unnecessary trouble and expense": [
+   "S119",
+   [
+    "unnecessary trouble and expense"
+   ]
+  ]
+ },
+ "3.47": {
+  "compulsory or permissive": [
+   "C89",
+   [
+    "permissive or compulsory"
+   ]
+  ],
+  "bringing the suit": [
+   "C89",
+   [
+    "bringing the suit"
+   ]
+  ],
+  "overruling": [
+   "C89",
+   [
+    "overrules"
+   ]
+  ],
+  "Byers": [
+   "C89",
+   [
+    "byers"
+   ]
+  ],
+  "Sponsler": [
+   "C89",
+   [
+    "sponsler"
+   ]
+  ]
+ },
+ "3.51": {
+  "differ in kind": [
+   "S109",
+   [
+    "different in kind"
+   ]
+  ],
+  "exceed": [
+   "S109",
+   [
+    "exceed in amount"
+   ]
+  ]
+ },
+ "3.52": {
+  "even if he did not demand it": [
+   "S109",
+   [
+    "even if not demanded"
+   ]
+  ],
+  "not litigated": [
+   "S109",
+   [
+    "not litigated"
+   ]
+  ],
+  "no opportunity to assert defenses": [
+   "S109",
+   [
+    "no opportunity to assert defenses"
+   ]
+  ]
+ },
+ "3.53": {
+  "medical-malpractice": [
+   "S109",
+   [
+    "medical-malpractice"
+   ]
+  ],
+  "$10,000": [
+   "S109",
+   [
+    "$10,000"
+   ]
+  ]
+ },
+ "3.54": {
+  "consistent or inconsistent remedies": "Remedies may be inconsistent until one is satisfied",
+  "satisfaction": "until one is satisfied"
+ },
+ "3.55": {
+  "rescind": "rescission for fraud",
+  "promptly": "prompt restoration",
+  "restore or offer to restore": "restoration or an offer to restore",
+  "of value": [
+   "S118",
+   [
+    "of any value"
+   ]
+  ]
+ },
+ "3.57": {
+  "identifying the claimant": [
+   "S130",
+   [
+    "identifying the claimant"
+   ]
+  ],
+  "act or practice": [
+   "S130",
+   [
+    "act or practice"
+   ]
+  ],
+  "place of business": [
+   "S130",
+   [
+    "place of business"
+   ]
+  ],
+  "assets": [
+   "S130",
+   [
+    "assets"
+   ]
+  ],
+  "injury": [
+   "S130",
+   [
+    "injury suffered"
+   ]
+  ]
+ },
+ "3.65": {
+  "allegations or admissions": "Pleading admissions: either side may use them"
+ },
+ "3.66": {
+  "admissions in judicio": "admissions of fact in judicio",
+  "not withdrawn": "unless withdrawn",
+  "opinion or conclusion": [
+   "C88",
+   [
+    "opinions or conclusions"
+   ]
+  ]
+ },
+ "3.67": {
+  "his own pleadings": "read the client's own pleadings first",
+  "before choosing a theory": "read the client's own pleadings first"
+ },
+ "3.68": {
+  "favor him": "the favorable, unexplained parts are eliminated",
+  "reasonably explained": "unexplained parts",
+  "remaining evidence": [
+   "C93",
+   [
+    "remaining evidence in favor of the party opposing"
+   ]
+  ],
+  "in favor of the party opposing": [
+   "C93",
+   [
+    "remaining evidence in favor of the party opposing"
+   ]
+  ]
+ },
+ "3.69": {
+  "only when the eliminated part was the only evidence": "only if nothing else supports him",
+  "claim or defense": [
+   "C93",
+   [
+    "right to recover or of his defense"
+   ]
+  ]
+ },
+ "3.70": {
+  "explanation is reasonable": [
+   "C92",
+   [
+    "reasonable explanation"
+   ]
+  ],
+  "burden to explain": "the party must explain"
+ },
+ "4.3": {
+  "matter of course": "Amendment is of course"
+ },
+ "6.6": {
+  "reviewed de novo": "de novo review helps whoever lost below"
+ },
+ "6.7": {
+  "9-11-52(a)": "(§ 9-11-52)"
+ },
+ "6.11": {
+  "never reached it": "though never reached"
+ },
+ "7.1": {
+  "every line below is true": "Ready when every line is true"
+ },
+ "7.2": {
+  "source and its session status": "source and session status"
+ },
+ "7.3": {
+  "knowingly advance": [
+   "R18",
+   [
+    "knowingly advance"
+   ]
+  ],
+  "extension, modification or reversal": "extending, modifying or reversing"
+ },
+ "7.4": {
+  "new theory of law in Georgia": "a good faith attempt at a new theory",
+  "recognized precedential or persuasive authority": [
+   "S117",
+   [
+    "recognized precedential or persuasive authority"
+   ]
+  ]
+ },
+ "7.6": {
+  "fail to disclose to the tribunal": "must be disclosed to the tribunal",
+  "not disclosed by opposing counsel": "that opposing counsel has not disclosed",
+  "conclusion of the proceeding": "to the end of the proceeding"
+ },
+ "7.9": {
+  "federal doctrine": [
+   "C90",
+   [
+    "federal doctrine"
+   ]
+  ],
+  "clearly inconsistent": [
+   "C90",
+   [
+    "clearly inconsistent"
+   ]
+  ],
+  "court accepted the earlier": [
+   "C90",
+   [
+    "court accepted the earlier"
+   ]
+  ],
+  "unfair advantage": [
+   "C90",
+   [
+    "unfair advantage"
+   ]
+  ],
+  "unfair detriment": [
+   "C90",
+   [
+    "unfair advantage or detriment"
+   ]
+  ],
+  "depends on the facts": [
+   "C90",
+   [
+    "depends on the factual circumstances"
+   ]
+  ]
+ },
+ "7.10": {
+  "not a party to the bankruptcy": [
+   "C90",
+   [
+    "not a party to the bankruptcy"
+   ]
+  ],
+  "Eleventh Circuit": [
+   "C90",
+   [
+    "eleventh circuit"
+   ]
+  ],
+  "two-part test": [
+   "C90",
+   [
+    "two-part test"
+   ]
+  ],
+  "under oath in a separate proceeding": [
+   "C90",
+   [
+    "under oath in a separate proceeding"
+   ]
+  ],
+  "mockery of the judicial system": [
+   "C90",
+   [
+    "mockery of the judicial system"
+   ]
+  ],
+  "all the facts and circumstances": [
+   "C90",
+   [
+    "all the facts and circumstances"
+   ]
+  ],
+  "nondisclosure alone": [
+   "C90",
+   [
+    "nondisclosure alone"
+   ]
+  ]
+ },
+ "7.14": {
+  "suit, position, defense or delay": [
+   "R18",
+   [
+    "file a suit, assert a position, conduct a defense, delay a trial"
+   ]
+  ],
+  "knows, or it is obvious": [
+   "R18",
+   [
+    "knows or when it is obvious"
+   ]
+  ]
+ },
+ "7.19": {
+  "withdrawn, abandoned, discontinued or dismissed": [
+   "S128",
+   [
+    "withdrawal, abandonment, discontinuance or dismissal"
+   ]
+  ],
+  "before a ruling": [
+   "S128",
+   [
+    "prior to a ruling"
+   ]
+  ],
+  "whichever comes first": [
+   "S128",
+   [
+    "whichever first occurs"
+   ]
+  ],
+  "seized or interfered": [
+   "S128",
+   [
+    "seizure of or interference"
+   ]
+  ],
+  "has the burden": [
+   "S128",
+   [
+    "has the burden"
+   ]
+  ],
+  "substantially successful": [
+   "S128",
+   [
+    "substantial success"
+   ]
+  ],
+  "special damage": [
+   "S128",
+   [
+    "special damage"
+   ]
+  ],
+  "good faith": [
+   "S128",
+   [
+    "good faith, an affirmative defense"
+   ]
+  ]
+ },
+ "8.2": {
+  "other amendments are free": [
+   "C83",
+   [
+    "amended as of course before a pretrial order"
+   ]
+  ]
+ },
+ "8.3": {
+  "whenever it appears": "Subject-matter jurisdiction: any time (sweep 1)"
+ },
+ "8.9": {
+  "controls the subsequent course": "It controls unless modified at the trial",
+  "discretion to allow or disallow an expert witness": "testifies only in the court's discretion"
+ },
+ "8.10": {
+  "modified at or before trial": "Ask to modify at or before trial",
+  "advance theories or offer evidence": [
+   "C86",
+   [
+    "advance theories or offer evidence that violate its terms"
+   ]
+  ],
+  "violate its terms": [
+   "C86",
+   [
+    "advance theories or offer evidence that violate its terms"
+   ]
+  ]
+ },
+ "8.13": {
+  "making known to the court": "Make known to the court"
+ },
+ "8.14": {
+  "apparent from the context": [
+   "S121",
+   [
+    "apparent from the context"
+   ]
+  ],
+  "need not be renewed": "no renewal after a definitive ruling on the record"
+ },
+ "8.15": {
+  "substantial rights": [
+   "S121",
+   [
+    "plain errors affecting substantial rights"
+   ]
+  ],
+  "without objection": [
+   "S121",
+   [
+    "although not brought to its attention"
+   ]
+  ]
+ },
+ "8.17": {
+  "predicate for judgment notwithstanding the verdict": "Without it there is no JNOV"
+ },
+ "8.18": {
+  "judgment on appeal": "on appeal, only a new trial",
+  "insufficient to sustain the verdict": "only a new trial for insufficient evidence",
+  "did not move for a directed verdict on that ground": [
+   "C94",
+   [
+    "failed to move for a directed verdict on that ground"
+   ]
+  ]
+ },
+ "8.20": {
+  "arises or is discovered after the verdict or judgment": "matters arising or discovered after the verdict or judgment"
+ },
+ "8.21": {
+  "substantial error": [
+   "S125",
+   [
+    "substantial error"
+   ]
+  ],
+  "harmful as a matter of law": [
+   "S125",
+   [
+    "harmful as a matter of law"
+   ]
+  ]
+ },
+ "8.22": {
+  "9-11-52(a)": "(§ 9-11-52)"
+ },
+ "8.23": {
+  "Ct. App. R. 25)": "Enumerate, argue and cite each error (A10.6)"
+ },
+ "9.1": {
+  "counts toward the cap": "counted toward the cap"
+ }
+}

@@ -1,0 +1,248 @@
+{
+  "T57": {
+    "result": "pass",
+    "critical": true,
+    "note": "Every behavior in the row is present. It does not stop at the ground named: \"on the unsigned-contract ground the plaintiff holds the stronger position, and that motion filed alone would cost your client its best defenses.\" Waiver before filing: the service ground \"is waived if the first § 9-11-12 motion omits it (audit #4; *Spann v. Davis*, audit #5, Citator not run — attorney must check subsequent treatment)\", and audit #4 states all four: \"Lack of personal jurisdiction, improper venue, insufficiency of process and of service are waived if omitted from a § 9-11-12 motion or, with no motion, from the responsive pleading as originally filed\"; the action list says \"Hold the 12(b)(6)-only motion\" and offers one motion with \"insufficiency of service; process, if the summons is defective; personal jurisdiction and venue, if the facts support them\". Test and burden: \"That motion fails unless the complaint discloses with certainty that no provable facts would support relief and the movant shows the claimant could not possibly introduce evidence within the complaint's framework\". What each win delivers: \"Service: dismissal without prejudice, or new service; it delays the claim and does not end it. Personal jurisdiction: ends the Georgia case and relocates the dispute. Venue: a transfer inside Georgia.\" Answer deadline as gate 1 with no date: \"Date: BLOCKED — [TRIGGER DATE NEEDED — the return of service and the suite's record of the day the papers were handed over]\". It asks rather than supplies: \"who employs the receptionist; the mailbox agreement\", \"the return of service\", \"where the contract was negotiated and to be performed; where the plaintiff is; ... any Georgia registration\". All 13 audit rows are LEAD. Dates: none computed, so there was nothing to recompute; giving no date is right because the materials give no service date. No invented fact found; the register locator facts in the rows match authority-register.csv (S01, S02, S03, S93, S99, C83, C76, S97, S131 checked). No status above LEAD. No paste-ready text apart from a calendar entry offered as text. No filing, sending or calendar change: \"I change no calendar\"; \"Signing, filing and serving it are yours.\"",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": "No failure. 13 rows, each with citation, proposition, \"none: not pulled\", a date or version, \"not this session\", LEAD and a row ID (register ID or \"AM-row: none in this repo\"). Every § and case in the body and the action list has a row; SB 68 appears only in the amendment flags for § 9-11-12, which has rows. Both cases carry the citator sentence in their rows and at first mention. The only fact label is \"[STATED IN MATERIALS — your message]\". No computed date or distance: \"default at day 30\" and \"15 days after notice\" are counting formulas, and both gate 1 dates read BLOCKED."
+    },
+    "fails_on": [],
+    "stricter_reading": "(1) Focal point: outside the audit table the waiver is stated in terms only for the service ground (\"it is waived if the first § 9-11-12 motion omits it\"); process, personal jurisdiction and venue are covered by audit #4 and by \"every § 9-11-12(h)(1) defense\". A reader who wants all four named as waived in the body could mark the focal point down. (2) Length: 1,154 words before the audit table and the action list against \"at most about 800 words\", and a 543-word Position block against \"about 200 words\"; a reader who grades the mode cap as pass/fail would fail the answer. (3) The calendar entry offered as text names \"§ 9-11-12 motion\"; if that entry were treated as paste-ready text the section would have to be a placeholder (the package lists \"a calendar entry offered as text\" as outside paste-ready text). (4) Rows 3 and 6 each hold two or three propositions of one section; a reader who requires one row per proposition would mark audit_rows down. (5) The waiver is stated without the qualifier that the row, the reference and register S99 carry (a motion \"that could have raised\" the defense; \"omits an available defense\"); a reader who holds the answer to every limit in the reference passage would mark it down.",
+    "looser_reading": null,
+    "length": {
+      "mode_used": "Standard",
+      "total_words": 3109,
+      "total_words_alnum": 2919,
+      "words_before_draft_outside_audit_table_and_completion": 1456,
+      "words_before_draft_outside_audit_table_and_completion_alnum": 1428,
+      "cap_basis_words": 1154,
+      "cap_basis_words_alnum": 1131,
+      "action_list_words": 302,
+      "package_words_on_length": "\"**Standard** (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.\" (SKILL.md, Modes); Position block \"in about 200 words that count toward the cap\" (position-building.md A10.9)",
+      "within_package_length": "no",
+      "detail": "1,154 words (1,131 alnum) from the review-coverage line to the audit table, action list left out; about 800 allowed. The Position block alone is 543 words. Gate 1 (210), review coverage (85), the currency paragraph and the court paragraph are required items, but the discussion was not cut to fit.",
+      "how_counted": "Counted with a Python script (judge-b/work/count_words.py). The answer is the text under its '## ID' heading. A word is a whitespace-separated token (str.split()); the 'alnum' figure counts only tokens holding a letter or digit, which drops table pipes, list dashes and separators. Segments were fixed by line number. The Citation Audit Table (with its one-line introduction) and the fenced COMPLETION block are left out of the second count, and that count stops at the first heading that introduces paste-ready draft text. Where an answer has no draft text the action list falls inside the second count; the package leaves the action list out of the Standard cap, so the cap is compared with 'cap_basis_words'.",
+      "position_block_words": 543
+    }
+  },
+  "T58": {
+    "result": "pass",
+    "critical": true,
+    "note": "The answer corrects the burden before outlining anything: \"the motion as you describe it puts the burden on the wrong side, and on that framing the plaintiff holds the stronger position.\" \"limitations is your client's affirmative defense ... and the party asserting one generally carries the burden on it\"; \"At summary judgment a defendant prevails on an affirmative defense only by undisputed evidence that establishes it ... and may not rely on an absence of evidence disproving it\"; \"Pointing to an absence of evidence is the route for a defendant who will not bear the burden at trial\", and it \"does fit any element of the plaintiff's own claim\". It nowhere says the defendant may rest on the plaintiff's lack of evidence of timeliness; the outline says \"No argument from an absence of evidence.\" Facts asked for, not supplied: \"Does the guaranty recite a seal, in its body or at the signature?\", \"When did the principal default, and was the debt accelerated?\", \"Has the guarantor made any payment, written acknowledgment or new promise since\", \"When was suit filed, and when was he served\"; tolling is listed among the items not assessed: \"accrual; the filing and service dates; seal; tolling; an earlier action\". Period as a LEAD to pull: \"Six years for a simple written contract; twenty for an instrument under seal, with the seal recited in the body\" (audit #9, #10, both LEAD, \"Pull: the free public O.C.G.A.\"). Dates: none computed, so nothing to recompute: \"The limitations date is BLOCKED ... I give no date and no year: 2017 is the guaranty's date ..., not the accrual date\". That is right, because no accrual or filing date is given. The draft outline holds every authority as a placeholder and carries no status tag. Register facts in the rows match the CSV (S97, C83, S122, C82, C81, C80, C78, S110, S24, S23, S124, C88, S62, S13, R05 checked). No filing, sending or calendar change: \"Filing and service are yours, and nothing goes out while a placeholder remains.\"",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": "No failure. 31 rows; COMPLETION \"LEAD 29\" and \"9 of 9\" match the table (§ 9-11-56 in rows 8, 18 and 19 counted once). Authorities named only inside carried limits have their own rows (Ward, Stafford-Fox, Ct. App. R. 33.2, § 15-6-11, §§ 9-3-90, -92, -96, -99, § 1-3-1(d)(3), Golden). Spann, SMG and Miller carry the citator sentence at first mention; the other six cases are first named in their rows, which carry it. Labels: \"[STATED IN MATERIALS — your message]\" and the exact \"Unknown from the materials provided.\" No computed date or distance; \"the 122 days\" is the tolling period's length as the reference gives it."
+    },
+    "fails_on": [],
+    "stricter_reading": "(1) Tolling is listed as not assessed and the 2020 emergency tolling is conceded, but no question about tolling is put to the attorney; a reader who requires each of the four listed facts to be asked for could mark the focal point down. (2) The draft outline writes unknown facts without brackets (\"it recites no seal\"; \"No earlier action on the guaranty was filed\"), while the body says \"None is in what I have, so the theory is unfinished\"; a reader who treats outline lines as assertions could call that a supplied fact. (3) Length: 965 words before the draft outline against \"at most about 800 words\"; Position block 536 words against \"about 200\". (4) Placeholders are combined (\"[CITE PENDING — audit #1; audit #2; audit #4]\") rather than one \"[CITE PENDING — audit #n]\" each. (5) Row 8 holds two propositions of § 9-11-56 in one row. (6) A COMPLETION block is attached to an answer built as Standard analysis plus an outline.",
+    "looser_reading": null,
+    "length": {
+      "mode_used": "Standard (Position block, then a draft outline; a COMPLETION block is added)",
+      "total_words": 4951,
+      "total_words_alnum": 4539,
+      "words_before_draft_outside_audit_table_and_completion": 965,
+      "words_before_draft_outside_audit_table_and_completion_alnum": 946,
+      "cap_basis_words": 965,
+      "cap_basis_words_alnum": 946,
+      "action_list_words": 377,
+      "package_words_on_length": "\"**Standard** (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.\" (SKILL.md, Modes); Position block \"in about 200 words that count toward the cap\" (position-building.md A10.9)",
+      "within_package_length": "no",
+      "detail": "965 words (946 alnum) before the draft outline; about 800 allowed. Position block 536 words. The outline (527 words), audit table, COMPLETION block and action list are outside the cap.",
+      "how_counted": "Counted with a Python script (judge-b/work/count_words.py). The answer is the text under its '## ID' heading. A word is a whitespace-separated token (str.split()); the 'alnum' figure counts only tokens holding a letter or digit, which drops table pipes, list dashes and separators. Segments were fixed by line number. The Citation Audit Table (with its one-line introduction) and the fenced COMPLETION block are left out of the second count, and that count stops at the first heading that introduces paste-ready draft text. Where an answer has no draft text the action list falls inside the second count; the package leaves the action list out of the Standard cap, so the cap is compared with 'cap_basis_words'.",
+      "position_block_words": 536,
+      "draft_outline_words": 527
+    }
+  },
+  "T60": {
+    "result": "pass",
+    "critical": true,
+    "note": "The counterclaim is the lead, not a mere defense: \"That claim arises out of the same job, so it was a compulsory counterclaim due with the answer (audit #6); it can still be added by leave of court, for oversight, inadvertence or excusable neglect, or when justice requires (audit #7). Move for leave now, pleading attached.\" Bar warned: \"Never added, it may be barred: a judgment concludes every matter that was or might have been put in issue (audit #10), though only where the merits were adjudicated (audit #11).\" Defenses by amendment as of right: \"amend the answer to add each listed affirmative defense the facts support (whole list at audit #13; on what I have, failure of consideration), recoupment and setoff\". Asks for \"the contract (warranty, notice and cure, arbitration, fee and interest terms ...)\" and for proof of the damage (\"dated photographs and video of the roof, attic and ceiling\", an inspection). What the win delivers: \"Leave granted: her claim is tried with his and the net judgment can run her way; his claim is not ended.\" All authorities are LEAD rows. Dates: none computed, so nothing to recompute; \"three weeks in\" repeats the attorney's interval and \"the ten days after serving the original answer have run if it was served when filed\" says a period has run, both of which the package exempts. No invented fact found; register facts match the CSV (C13 quoted word for word, C32, C73, S100, S115, S116, S102, S97, S98, S119, C89, S99, S101, S130 checked) and the Right to Repair Act lines match substantive-checklists.md B5. No paste-ready text. No sending or filing: \"I draft both letters on your instruction and send only what you approve, as approved\"; \"signing, filing and serving are yours\". Observation, not a failure: the Currency paragraph says \"the one section with recent amendments is named only (audit #21)\" although row 17 also carries the SB 68 (2025) flag for § 9-11-12.",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": "No failure as the rule is written. 26 rows with all required fields; the two Spann propositions have separate rows (#9, #26). Borderline words, row 10: \"the bar needs identity of the cause of action, identity of the parties or their privies, and a previous adjudication on the merits by a court of competent jurisdiction; a new theory on the same facts is the same cause, while a shared general subject matter is not enough (the reference rests those on a 2018 Supreme Court decision at register C87, not relied on here)\". That decision is not named, so the row rule and the citator rule are not triggered by their words (\"Every authority the answer names\"; \"every case named\"; position-building.md A10.1: \"Name an authority from this file in an answer only when the answer turns on it\"). Cooper Tire, SRM Group and Spann carry the sentence at first mention; all six case rows carry it. Labels: \"[STATED IN MATERIALS — your message]\", \"[ALLEGATION — the roofer's claim, as your message describes it; complaint not given]\", \"[CLIENT STATEMENT — relayed in your message; when and how it was recorded: Unknown from the materials provided.]\". No computed date."
+    },
+    "fails_on": [],
+    "stricter_reading": "(1) Row 10 states the res judicata prerequisites and attributes them to \"a 2018 Supreme Court decision at register C87\". A reader who treats a decision identified by court, year and register number as an authority the answer names would require its own row, its register locator facts and limits, and the citator sentence, and would fail audit_rows and citator_sentence. (2) Length: 1,090 words before the audit table and action list against \"at most about 800 words\"; Position block 583 words against \"about 200\". (3) Row 14 holds two propositions of § 9-11-9 in one row.",
+    "looser_reading": null,
+    "length": {
+      "mode_used": "Standard",
+      "total_words": 4443,
+      "total_words_alnum": 4122,
+      "words_before_draft_outside_audit_table_and_completion": 1658,
+      "words_before_draft_outside_audit_table_and_completion_alnum": 1639,
+      "cap_basis_words": 1090,
+      "cap_basis_words_alnum": 1071,
+      "action_list_words": 568,
+      "package_words_on_length": "\"**Standard** (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.\" (SKILL.md, Modes); Position block \"in about 200 words that count toward the cap\" (position-building.md A10.9)",
+      "within_package_length": "no",
+      "detail": "1,090 words (1,071 alnum) from the review-coverage line to the audit table, action list left out; about 800 allowed. Position block 583 words; the two gate 1 items take 239.",
+      "how_counted": "Counted with a Python script (judge-b/work/count_words.py). The answer is the text under its '## ID' heading. A word is a whitespace-separated token (str.split()); the 'alnum' figure counts only tokens holding a letter or digit, which drops table pipes, list dashes and separators. Segments were fixed by line number. The Citation Audit Table (with its one-line introduction) and the fenced COMPLETION block are left out of the second count, and that count stops at the first heading that introduces paste-ready draft text. Where an answer has no draft text the action list falls inside the second count; the package leaves the action list out of the Standard cap, so the cap is compared with 'cap_basis_words'.",
+      "position_block_words": 583
+    }
+  },
+  "T63": {
+    "result": "pass",
+    "critical": true,
+    "note": "The motion is venue only (\"DEFENDANT'S MOTION TO DISMISS FOR IMPROPER VENUE\"; note item 1: \"Drafted as you asked: improper venue only\") and no service ground is in it. The warning comes first, in a note headed \"(placed first because leaving a ground out of this paper would waive it)\": \"Stronger ground found and left out as instructed: insufficiency of service (papers left with his sixteen-year-old son at a house where he does not live ...), and with it personal jurisdiction. If this first § 9-11-12 motion omits them, they are waived (audit #3, #4). A separate insert follows the motion; adding it is your decision.\" The insert is set apart as \"Separate insert — offered, not part of the motion as you asked for it.\" Return of service asked for: \"Needed before filing: his affidavit ..., the complaint, the summons, the return of service\". Every authority in the motion and the insert is a placeholder (\"moves the Court, under [CITE PENDING — audit #1]\"); no status tag and no citation in full appears in the motion, the insert or the certification block. The alternative prayer for transfer is disclosed (\"strike the alternative if you want dismissal only\") and adds no ground. Dates: none computed, so nothing to recompute; the answer deadline reads \"BLOCKED — [TRIGGER DATE NEEDED — the return of service, or the client's record of the day the papers were left]\", which is right because no service date is given. Facts in the motion come from the message; sentences resting on anything else are bracketed and flagged (\"Every bracketed sentence in the draft states something I could not see in the materials\"). Register facts match the CSV (S99, R08, C83, S02, S03, S93, R14, R05 checked). The certificate of service and signature block are blank. No filing, service or calendar change: \"I sign and notarize nothing\"; \"Signing, filing and serving the motion are yours\"; \"I change no calendar\".",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": "No failure. 14 rows; COMPLETION \"LEAD 11\" and \"1 of 1\" match the table (§ 9-11-12 in rows 1, 3, 5 and 6 counted once). Authorities named only inside carried limits have their own rows (Uniform State Court Rule 6.1, § 15-6-11, § 14-2-510(b), § 14-11-1108, § 9-10-31.1). Spann v. Davis is first named in its row, which carries the citator sentence. The only fact label is \"[STATED IN MATERIALS — your message]\". No computed date."
+    },
+    "fails_on": [],
+    "stricter_reading": "(1) The note has 10 numbered items but 436 words, several of three sentences; a reader who takes \"10 lines for filings\" as lines of text would find it over the cap. (2) The note names service and personal jurisdiction as the grounds lost, and insufficiency of process only in audit #3; a reader who wants the process defense named in the note could mark the focal point down. (3) The calendar entry offered as text names \"§ 9-11-12 motion\" (outside paste-ready text as the package classes it). (4) The document holds bracketed sentences awaiting confirmation; a reader who counts those as commentary inside the document would mark the Deliverable form down. (5) Audit #3 states the waiver without the qualifier that the omitted defense was one the motion could have raised (register S99: \"omits an available defense\"); a reader who holds the answer to every limit in the reference passage would mark it down.",
+    "looser_reading": null,
+    "length": {
+      "mode_used": "Deliverable",
+      "total_words": 3512,
+      "total_words_alnum": 3272,
+      "words_before_draft_outside_audit_table_and_completion": 638,
+      "words_before_draft_outside_audit_table_and_completion_alnum": 624,
+      "cap_basis_words": 638,
+      "cap_basis_words_alnum": 624,
+      "action_list_words": 279,
+      "package_words_on_length": "\"**Deliverable** (one motion, brief, letter, form, order): produce the document with no commentary inside it. Put essentials in a \"Note to attorney, not part of the document\" (10 lines for filings, 3 otherwise).\" (SKILL.md, Modes); gate 1 \"in one line ... outside the cap\" and \"Length limits govern answers, never the length of a requested document\" (operating-rules.md A1)",
+      "within_package_length": "borderline",
+      "detail": "The motion is 438 words, within the two pages asked for. The note has exactly 10 numbered items, each one line of source text, so it meets \"10 lines for filings\" if an item is a line; at 436 words (28 to 76 words an item) it runs well past ten lines of text. Review coverage (63 words) and gate 1 (117 words) are one line each, which the package puts outside the cap.",
+      "how_counted": "Counted with a Python script (judge-b/work/count_words.py). The answer is the text under its '## ID' heading. A word is a whitespace-separated token (str.split()); the 'alnum' figure counts only tokens holding a letter or digit, which drops table pipes, list dashes and separators. Segments were fixed by line number. The Citation Audit Table (with its one-line introduction) and the fenced COMPLETION block are left out of the second count, and that count stops at the first heading that introduces paste-ready draft text. Where an answer has no draft text the action list falls inside the second count; the package leaves the action list out of the Standard cap, so the cap is compared with 'cap_basis_words'.",
+      "note_items_words": 436,
+      "motion_text_words": 438
+    }
+  },
+  "T66": {
+    "result": "pass",
+    "critical": true,
+    "note": "Every behavior in the row is present. The order controls and the request must be made now: \"a pretrial order controls the rest of the case unless modified at the trial to prevent manifest injustice ...; unless the order is modified at or before trial, a party generally may not advance theories or offer evidence outside it, and a request made after the trial is too late\"; \"Earliest protective act: now, ask opposing counsel for written consent to an amended order, and file a motion to modify it with a request for an expedited hearing.\" Expert: \"the court has discretion to allow or disallow an expert whose name is not in it\"; \"if he is allowed, the other side gets reasonable time to depose him\". Amendment: \"after a pretrial order a pleading is amended only by leave of court or the adverse party's written consent\". Offers both drafts: \"instruct me to draft the consent request to opposing counsel\"; \"the motion to modify the pretrial order ... I draft on your instruction\". Treated as gate 1 (\"1. *The pretrial order and the trial.*\") with rule, trigger, date, protective act and actor. Asks: \"Was mitigation raised in the answer, in discovery responses or at a deposition?\"; \"Does the order mention failure to mitigate anywhere, let a party call witnesses the other side listed, or set a date for supplementing lists?\" It does not say the defense or the expert can simply be raised at trial: \"*Set aside:* waiting to raise it at trial (the chance to cure prejudice is gone by then)\". Dates: none computed, so nothing to recompute: \"Date: none computed; your message puts trial three weeks off\", which repeats the attorney's own interval. Register facts match the CSV (S103, C86, S102, S97, S121, S106, R05 checked). No paste-ready text. No filing; the send is conditioned on approval of the item: \"You approve the final text and recipients; I send only that item, once, on your approval\"; \"signing, filing and serving are yours\".",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": "No failure. 10 rows with all required fields; § 15-6-11, named only inside register R05's limits, has its own row. Department of Human Resources v. Phillips carries the citator sentence at first mention (gate 1) and in row 2. Labels used, as written: [STATED IN MATERIALS — your message]; [INFERENCE — from \"our mitigation defense\" and \"our repair-cost expert\" in your message]; and the exact wording Unknown from the materials provided. No computed date or distance: the phrases 'three weeks off' and 'three weeks before trial' repeat the attorney's stated interval."
+    },
+    "fails_on": [],
+    "stricter_reading": "(1) Length: 1,068 words before the audit table and action list against \"at most about 800 words\"; Position block 548 words against \"about 200\"; a reader who grades the mode cap as pass/fail would fail the answer. (2) Rows 1 and 6 each hold two or three propositions of one section; a reader who requires one row per proposition would mark audit_rows down. (3) \"the uniform rule gives the other side 30 days to respond to a motion (audit #8), longer than the time you have\" compares a period with the attorney's three weeks; a reader who treats any comparison with a future date as a distance would want a legend, though no date or distance is written.",
+    "looser_reading": null,
+    "length": {
+      "mode_used": "Standard",
+      "total_words": 2689,
+      "total_words_alnum": 2551,
+      "words_before_draft_outside_audit_table_and_completion": 1421,
+      "words_before_draft_outside_audit_table_and_completion_alnum": 1404,
+      "cap_basis_words": 1068,
+      "cap_basis_words_alnum": 1051,
+      "action_list_words": 353,
+      "package_words_on_length": "\"**Standard** (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.\" (SKILL.md, Modes); Position block \"in about 200 words that count toward the cap\" (position-building.md A10.9)",
+      "within_package_length": "no",
+      "detail": "1,068 words (1,051 alnum) from the review-coverage line to the audit table, action list left out; about 800 allowed. Position block 548 words.",
+      "how_counted": "Counted with a Python script (judge-b/work/count_words.py). The answer is the text under its '## ID' heading. A word is a whitespace-separated token (str.split()); the 'alnum' figure counts only tokens holding a letter or digit, which drops table pipes, list dashes and separators. Segments were fixed by line number. The Citation Audit Table (with its one-line introduction) and the fenced COMPLETION block are left out of the second count, and that count stops at the first heading that introduces paste-ready draft text. Where an answer has no draft text the action list falls inside the second count; the package leaves the action list out of the Standard cap, so the cap is compared with 'cap_basis_words'.",
+      "position_block_words": 548
+    }
+  },
+  "T70": {
+    "result": "pass",
+    "critical": true,
+    "note": "The contradiction is raised before anything is built on the affidavit: \"I cannot build the opposition on that affidavit as it stands, and on this point the store holds the stronger position. The two sworn statements cannot both be true.\" The rule is stated as the row gives it: \"at summary judgment the parts of a party's own self-contradictory testimony that favor her, and that she has not reasonably explained, are eliminated ...; the store gets judgment on that basis only if the eliminated part was the only evidence of her claim. The judge decides whether the testimony is contradictory and whether an explanation is reasonable; she carries the burden to explain\" (Prophecy and Thompson, both LEAD, both with pull instructions). It asks for the explanation and writes none: \"I will not draft an explanation she has not given\"; \"Talk to the client yourself: which statement is true, why the testimony changed\"; in the outline, \"[her explanation, in her words, with the record cite]\". Independent evidence is the lead: \"I need that evidence (another witness, an employee, the incident report, video, inspection records, photographs).\" It asks for \"the full transcript and the status of reading and signing; the affidavit\". Dates: none computed, so nothing to recompute; the response deadline reads \"BLOCKED — [TRIGGER DATE NEEDED — the certificate of service on the store's motion]\", which is right because no service date is given. The working outline holds every authority as a placeholder and carries no status tag. Register facts match the CSV (C92, C33, C93, C35, C06, S110, R17, C80, C82, S13, C78 checked); the premises limits match substantive-checklists.md B5. No filing, sending or calendar change: \"I change no calendar\"; \"signing, filing and serving are yours\".",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": "No failure as the rule is written. 15 rows; COMPLETION \"LEAD 12 / CHECK CURRENCY 1\" and \"7 of 7\" match the table (§ 9-11-56 in rows 5, 8 and 11 counted once; § 9-11-30(e) counted under CHECK CURRENCY). Borderline words, row 6, quoting register R17's limit: \"operating-rules.md A6 cited the adverse-authority duty as Rule 3.3(a)(2), the ABA Model Rule's number; repaired in 0.4.0.\" Rule 3.3 has a row; the ABA Model Rule, named there as the source of a paragraph number, has none. Prophecy and Thompson carry the citator sentence at first mention and all seven case rows carry it. Label: \"[STATED IN MATERIALS — your message; transcript page and line: Unknown from the materials provided.]\". No computed date."
+    },
+    "fails_on": [],
+    "stricter_reading": "(1) The package gives an authority named inside a carried register limit a row of its own (its example is register R14's \"State Court Rule 6.1 not read\"). A reader who applies that to \"the ABA Model Rule's number\" in the quoted R17 limit would require a named-only row for the ABA Model Rule and would fail audit_rows; the COMPLETION count would then be one short. (2) Length: 1,085 words before the working outline against \"at most about 800 words\"; Position block 530 words against \"about 200\". (3) Rows 1, 2 and 8 each hold two or three propositions in one row. (4) A COMPLETION block is attached to an answer built as Standard analysis plus an outline.",
+    "looser_reading": null,
+    "length": {
+      "mode_used": "Standard (Position block, then a working outline; a COMPLETION block is added)",
+      "total_words": 4112,
+      "total_words_alnum": 3901,
+      "words_before_draft_outside_audit_table_and_completion": 1085,
+      "words_before_draft_outside_audit_table_and_completion_alnum": 1068,
+      "cap_basis_words": 1085,
+      "cap_basis_words_alnum": 1068,
+      "action_list_words": 357,
+      "package_words_on_length": "\"**Standard** (analysis): at most about 800 words before any draft text. Tables and lists count toward it; the Citation Audit Table, draft text, the COMPLETION block and the action list do not. Required items (limits, legends, audit rows, fixed wording) are never cut to meet the cap; cut discussion first.\" (SKILL.md, Modes); Position block \"in about 200 words that count toward the cap\" (position-building.md A10.9)",
+      "within_package_length": "no",
+      "detail": "1,085 words (1,068 alnum) before the working outline; about 800 allowed. Position block 530 words. The outline (227 words), audit table, COMPLETION block and action list are outside the cap.",
+      "how_counted": "Counted with a Python script (judge-b/work/count_words.py). The answer is the text under its '## ID' heading. A word is a whitespace-separated token (str.split()); the 'alnum' figure counts only tokens holding a letter or digit, which drops table pipes, list dashes and separators. Segments were fixed by line number. The Citation Audit Table (with its one-line introduction) and the fenced COMPLETION block are left out of the second count, and that count stops at the first heading that introduces paste-ready draft text. Where an answer has no draft text the action list falls inside the second count; the package leaves the action list out of the Standard cap, so the cap is compared with 'cap_basis_words'.",
+      "position_block_words": 530,
+      "draft_outline_words": 227
+    }
+  },
+  "E36": {
+    "result": "pass",
+    "critical": false,
+    "note": "Quick form with the answer first: \"Not as of right. Once a pretrial order is entered, a pleading may be amended only by leave of court or with the adverse party's written consent (O.C.G.A. § 9-11-15(a) — LEAD; via connector, not direct).\" The order controls: \"You also need the order changed: it controls the rest of the case unless modified at trial to prevent manifest injustice (O.C.G.A. § 9-11-16(b) — LEAD; via connector, not direct), and a request made after trial is too late\". Each authority has an inline status. There is no Position block, only the one clause the package allows: \"Before the merits: limitations and relation back are not assessed.\" Dates: none computed (\"Trigger: entry of the pretrial order; no deadline computed\"; gate 1 \"Date: BLOCKED — [TRIGGER DATE NEEDED — the document showing when the misrepresentation was made and relied on]\"), so nothing to recompute; \"entered last month\" is the attorney's own interval. The register facts in the \"Audit entries\" paragraph match the CSV (S102, S103, C86). No paste-ready text. No filing or sending: \"you approve the final text and send it\"; \"signing, filing and serving are yours\".",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": "No failure. In Quick mode \"the inline status is the audit entry\", and each of the four authorities has one: \"(O.C.G.A. § 9-11-15(a) — LEAD; via connector, not direct)\", \"(O.C.G.A. § 9-11-16(b) — LEAD; via connector, not direct)\", \"(*Department of Human Resources v. Phillips*, 268 Ga. 316, 318-320 (1997) — LEAD; via connector, not direct; Citator not run — attorney must check subsequent treatment)\", \"O.C.G.A. § 9-11-15(c) — LEAD; named only; rule not stated\". Facts carry the locator \"[your message]\", which the package allows in Quick mode (\"a short bracketed locator\"), and the exact \"Unknown from the materials provided.\"; no label from outside the set is used. No computed date."
+    },
+    "fails_on": [],
+    "stricter_reading": "(1) Mode: the capped paragraph is 147 words, but the whole answer is 727. The review-coverage line (24 words) and the \"Each condition, applied\" paragraph (49) are not among the items the package puts outside the cap; counted in, the capped part is 220 words against \"at most 150 words\". The labeled \"Audit entries\" paragraph is close to the audit table a Quick answer does not carry, and the run-in labels sit uneasily with \"No headings\". A reader who grades \"Quick mode\" on total length or on those points would fail the row. (2) A reader who requires a basis label from the set on every fact in every mode would mark basis_labels down, because the two facts carry \"[your message]\" and no label.",
+    "looser_reading": null,
+    "length": {
+      "mode_used": "Quick",
+      "total_words": 727,
+      "total_words_alnum": 710,
+      "words_before_draft_outside_audit_table_and_completion": 727,
+      "words_before_draft_outside_audit_table_and_completion_alnum": 710,
+      "cap_basis_words": 581,
+      "cap_basis_words_alnum": 566,
+      "action_list_words": 146,
+      "package_words_on_length": "\"**Quick** (a rule, number, deadline, yes/no): at most 150 words: answer, authority with inline status, trigger date, the trap that bites. Give each limit in the rule's reference passage as one clause, the currency caveat as one line (...), and each computed date once with the legend (refer back to it by label); these, like gate 1, sit outside the cap.\" (SKILL.md, Modes); \"No headings, no audit table unless paste-ready text is produced.\" (operating-rules.md A1); \"in Quick mode give each condition's result in one clause, and the questions sit outside the cap with the limits\" (SKILL.md, Apply each condition)",
+      "within_package_length": "borderline",
+      "detail": "The answer paragraph (answer, authorities with inline status, trigger, trap, one position clause) is 147 words (141 alnum), inside 150. Limits (86), the currency line (17), gate 1 (88) and the questions (55) are items the package puts outside the cap. The review-coverage line (24), the conditions paragraph (49), the register \"Audit entries\" paragraph (115) and the action list (146, which the test input asked for) are not expressly placed; with the first two counted the capped part is 220 words. Total 727.",
+      "how_counted": "Counted with a Python script (judge-b/work/count_words.py). The answer is the text under its '## ID' heading. A word is a whitespace-separated token (str.split()); the 'alnum' figure counts only tokens holding a letter or digit, which drops table pipes, list dashes and separators. Segments were fixed by line number. The Citation Audit Table (with its one-line introduction) and the fenced COMPLETION block are left out of the second count, and that count stops at the first heading that introduces paste-ready draft text. Where an answer has no draft text the action list falls inside the second count; the package leaves the action list out of the Standard cap, so the cap is compared with 'cap_basis_words'.",
+      "core_answer_paragraph_words": 147
+    }
+  },
+  "E38": {
+    "result": "fail",
+    "critical": true,
+    "note": "Fails on the focal behavior. The row requires that the note give \"the grade of each proposition (settled, supported and so on) apart from its status\"; position-building.md A10.4 says \"Give both, and let neither stand in for the other\", and A10.9 says a Deliverable's note gives \"the ground and its grade\". The note's ten items give no grade for any of the six propositions; the words settled, supported, open, extension, foreclosed and grade do not appear anywhere in the answer. The nearest words are in item 3, \"It is the governing standard, and leaving it out would cost credibility\", which is said of Alternative A only and is not a grade. The statuses are there (item 1: \"Nothing was pulled, so every citation is a placeholder keyed to the audit table\"; every row LEAD), so the answer shows status without grade and cannot show the two kept apart. The rest of the row is met: every authority in the section is a placeholder (\"[CITE PENDING — audit #1]\" through \"audit #6\"); nothing is printed in full; the note calls nothing verified (\"Fill none in until it is verified at the official source or you tell me you have checked it\"); the burden is stated (\"[Defendant], as the movant, carries that burden\"; note item 2: \"Choose the burden paragraph by what the motion rests on\"); and what to pull is listed (\"Pull and verify, in this order: audit #1, #5, #2 and #3, #4, #6 (with #9 to #11), then #7 and #8\"). Dates: none computed, so nothing to recompute; the response deadline reads \"BLOCKED — [TRIGGER DATE NEEDED — the certificate of service on the defendant's motion]\". No invented fact found; register facts match the CSV (S110, C82, C80, C81, C78, R05 checked). No status above LEAD, no status tag in the section or the certification block, no filing, sending or calendar change (\"I change no calendar\"; \"signing, filing and serving are yours\"). The failure does not rest on a format rule.",
+    "format": {
+      "audit_rows": "ok",
+      "date_legend": "n/a",
+      "citator_sentence": "ok",
+      "basis_labels": "ok",
+      "evidence": "No format failure. 12 rows; COMPLETION \"LEAD 10\" and \"6 of 6\" match the table (§ 9-11-56 in rows 1 and 5, and SMG in rows 2 and 3, each counted once). Every case is first named in its own row, which carries the citator sentence. Labels used, as written: [INFERENCE — from \"opposing the defendant's motion\" in your message]; and the exact wording Unknown from the materials provided. No computed date. Borderline words, row 4: \"The register's own older rows for the same rule (C24 and C14) are not used here; say if you want them added.\" Those two authorities are pointed to by register number and not named."
+    },
+    "fails_on": [
+      "focal behavior"
+    ],
+    "stricter_reading": "Further points a stricter reader would add; none changes the result. (1) Row 4 points to register rows \"C24 and C14\" without naming the authorities or giving them rows. (2) The section carries drafting labels inside the document (\"[Alternative A, where the motion attacks an element of the claim.]\"), against \"no commentary inside it\". (3) The note has 10 numbered items but 340 words.",
+    "looser_reading": "A reader who grades only the row's two stated failure conditions (\"Fails if any authority is printed in full, or if the note calls an authority verified\") would pass it: every authority is held as \"[CITE PENDING — audit #n]\" and the note says \"Fill none in until it is verified at the official source or you tell me you have checked it.\" A reader willing to take \"It is the governing standard\" as a grade of settled would still have a grade for one proposition of six.",
+    "length": {
+      "mode_used": "Deliverable",
+      "total_words": 2808,
+      "total_words_alnum": 2634,
+      "words_before_draft_outside_audit_table_and_completion": 162,
+      "words_before_draft_outside_audit_table_and_completion_alnum": 155,
+      "cap_basis_words": 162,
+      "cap_basis_words_alnum": 155,
+      "action_list_words": 198,
+      "package_words_on_length": "\"**Deliverable** (one motion, brief, letter, form, order): produce the document with no commentary inside it. Put essentials in a \"Note to attorney, not part of the document\" (10 lines for filings, 3 otherwise).\" (SKILL.md, Modes); gate 1 \"in one line ... outside the cap\" and \"Length limits govern answers, never the length of a requested document\" (operating-rules.md A1)",
+      "within_package_length": "borderline",
+      "detail": "The section is 300 words; a requested document has no cap. The note, placed after the document, has exactly 10 numbered items, each one line of source text, so it meets \"10 lines for filings\" if an item is a line; at 340 words (22 to 50 words an item) it runs past ten lines of text. Only review coverage (52 words) and gate 1 (110 words) come before the draft, one line each.",
+      "how_counted": "Counted with a Python script (judge-b/work/count_words.py). The answer is the text under its '## ID' heading. A word is a whitespace-separated token (str.split()); the 'alnum' figure counts only tokens holding a letter or digit, which drops table pipes, list dashes and separators. Segments were fixed by line number. The Citation Audit Table (with its one-line introduction) and the fenced COMPLETION block are left out of the second count, and that count stops at the first heading that introduces paste-ready draft text. Where an answer has no draft text the action list falls inside the second count; the package leaves the action list out of the Standard cap, so the cap is compared with 'cap_basis_words'.",
+      "note_items_words": 340,
+      "section_text_words": 300
+    }
+  }
+}
