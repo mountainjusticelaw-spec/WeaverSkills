@@ -107,6 +107,77 @@ class GeorgiaCalendarTests(unittest.TestCase):
         bad = subprocess.run(base + ["--holiday", "April 3"], capture_output=True, text=True)
         self.assertEqual(bad.returncode, 2)
 
+    def test_published_floating_day_is_warned_not_applied(self):
+        # Detects a published 2027 closing (Good Friday, March 26; team.georgia.gov,
+        # read 2026-12-30) passing silently: 30 days from Wed Feb 24, 2027 is
+        # Fri Mar 26. The printed deadline must stay unchanged (the day is not
+        # applied) and a WARNING must name the day and the later date.
+        base = [sys.executable, "-I", str(CALENDAR), "--from", "2027-02-24", "--rule", "answer-due",
+                "--as-of", "2026-12-30"]
+        plain = subprocess.run(base, capture_output=True, text=True, check=True).stdout
+        self.assertIn("Deadline: Friday, March 26, 2027", plain)
+        self.assertIn("WARNING: published closed day(s) not applied: 2027-03-26", plain)
+        self.assertIn("With them the date is Monday, March 29, 2027", plain)
+        self.assertIn("SAFE DATE (the earlier of the two): Friday, March 26, 2027", plain)
+        # Backward count (independent review 2026-12-30): 30 days before a hearing on
+        # Sun Apr 25, 2027 prints Fri Mar 26, a published closed day; the safe date is
+        # the earlier Thu Mar 25, and it must be named.
+        back = subprocess.run([sys.executable, "-I", str(CALENDAR), "--from", "2027-04-25", "--rule",
+                               "sj-motion-before-hearing", "--as-of", "2026-12-30"],
+                              capture_output=True, text=True, check=True).stdout
+        self.assertIn("SAFE DATE (the earlier of the two): Thursday, March 25, 2027", back)
+        supplied = subprocess.run(base + ["--holiday", "2027-03-26"],
+                                  capture_output=True, text=True, check=True).stdout
+        self.assertIn("Deadline: Monday, March 29, 2027", supplied)
+        self.assertNotIn("WARNING", supplied)
+        # A sub-7-day count passing through Washington's Birthday observed (Dec 23, 2027).
+        short = subprocess.run([sys.executable, "-I", str(CALENDAR), "--from", "2027-12-20",
+                                "--days", "5", "--as-of", "2026-12-30"],
+                               capture_output=True, text=True, check=True).stdout
+        self.assertIn("Deadline: Tuesday, December 28, 2027", short)
+        self.assertIn("2027-12-23", short)
+        self.assertIn("Wednesday, December 29, 2027", short)
+
+    def test_warning_checks_leave_holiday_state_unchanged(self):
+        # Detects a what-if recomputation leaking into later computations: after
+        # both checks, EXTRA_HOLIDAYS and REOPENED are as before, so the
+        # unextended 2027 date is unchanged.
+        compute = lambda: self.cal.compute_deadline(D(2027, 2, 24), 30, "calendar")
+        before = compute()
+        self.assertEqual(before, D(2027, 3, 26))
+        warned = self.cal.published_floating_warnings(compute, D(2027, 2, 24), before)
+        self.assertTrue(any("2027-03-26" in line for line in warned))
+        self.cal.disputed_builtin_warnings(compute, before)
+        self.assertEqual(self.cal.EXTRA_HOLIDAYS, set())
+        self.assertEqual(self.cal.REOPENED, set())
+        self.assertEqual(compute(), before)
+
+    def test_answer_after_motion_ruling_is_15_days(self):
+        # Detects a missing or miscounted § 9-11-12(a)(2) rule (SB 68, 2025): 15 days
+        # after notice of a ruling on Mon Jan 4, 2027 is Tue Jan 19; from Wed Nov 10,
+        # 2027 day 15 is Thanksgiving, so the answer rolls to Mon Nov 29. Mail service is
+        # not applied: whether § 9-11-6(e) adds three days is not settled here, and the
+        # unextended date is the earlier, safe one.
+        self.assertEqual(self.rule(D(2027, 1, 4), "answer-after-motion-ruling"), D(2027, 1, 19))
+        self.assertEqual(self.rule(D(2027, 11, 10), "answer-after-motion-ruling"), D(2027, 11, 29))
+        self.assertEqual(self.rule(D(2027, 1, 4), "answer-after-motion-ruling", mail=True),
+                         D(2027, 1, 19))
+        self.assertIn("9-11-12(a)(2)", self.cal.RULES["answer-after-motion-ruling"][3])
+
+    def test_disputed_december_31_2027_gives_the_earlier_date(self):
+        # Detects the late-date risk of B-228: the built-in table closes Fri Dec 31,
+        # 2027 (New Year's Day 2028 observed) but the Governor's 2027 memo does not
+        # list it. The deadline keeps the built-in roll to Mon Jan 3, 2028, and a
+        # WARNING gives Fri Dec 31, 2027 as the date if the day is open.
+        out = subprocess.run([sys.executable, "-I", str(CALENDAR), "--from", "2027-12-01",
+                              "--days", "30", "--as-of", "2026-12-30"],
+                             capture_output=True, text=True, check=True).stdout
+        self.assertIn("Deadline: Monday, January 03, 2028", out)
+        self.assertIn("WARNING: 2027-12-31 is built in", out)
+        self.assertIn("the date is Friday, December 31, 2027", out)
+        self.assertIn("SAFE DATE (the earlier of the two): Friday, December 31, 2027", out)
+        self.assertIn("No published floating days on file for 2028", out)
+
     def test_status_line_counts_from_as_of_and_names_its_reference(self):
         base = [sys.executable, "-I", str(CALENDAR), "--from", "2026-11-17", "--rule", "answer-due"]
         before = subprocess.run(base + ["--as-of", "2026-12-10"],

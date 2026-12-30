@@ -2,6 +2,18 @@
 
 **Status: structurally checked. No behavioral evaluation of the SKILL.md instructions has been run.** The runs below test the scripts, by their builder. They are regression evidence, not an evaluation under the firm's evaluation standard (no independent judge, no agent run against `evals/cases.md`).
 
+## 0.4.1 script regression tests — 2026-12-30
+
+Builder-run, daily skill review (`reviews/daily/2026-12-30.md`); no change to `scripts/evidence_ingest.py` (extractor 0.3.1). 0.4.1 raises the pypdf floor to 7.4.2 and adds boundary case E14.
+
+| Environment | pypdf | tesseract | pdftoppm | Result |
+|---|---|---|---|---|
+| Isolated venv, Python 3.13.18, `REQUIRE_OCR=1` | 7.4.2 | 5.3.4 (eng) | 24.02.0 | 96 tests, OK, 27.2s |
+
+`tests/mutation_check.py` on the same venv: 26 mutant checks killed, survivors and setup errors 0. This is the first recorded run of the package tests under pypdf 7 with OCR required. pypdf 7.3.1, 7.4.0, 7.4.1 and 7.4.2 list security fixes in text extraction and stream decoding (pypdf `CHANGELOG.md` on `main`, read 2026-12-30): CMap/`/ToUnicode` work limits, no stored encoded stream data for text extraction, and ASCII85 memory limits.
+
+Not evaluated: no agent has run `evals/cases.md`; E13 and E14 are unrun (B-050).
+
 ## 0.3.1 script regression tests — 2026-11-02
 
 Builder: this session, which also made the 0.3.1 changes. Baseline on `main` `9904b6bd4eb8fc77199a49349d68a988ed86baba` was 90 core tests and 33 legal tests, both OK, and it reproduced two defects (unknown image count treated as complete; Bates only in the OCR supplement reported absent). Record: `sources/research/2026-11-02-evidence-ingest-0.3.1/README.md`.

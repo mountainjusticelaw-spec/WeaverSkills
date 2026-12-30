@@ -17,7 +17,7 @@ description: >
   period, protective orders, supplementation, motions to compel with
   expenses, and subpoenas.
 metadata:
-  version: "0.3.3"
+  version: "0.3.4"
 ---
 
 # Georgia Discovery
@@ -41,7 +41,7 @@ Court Rules.
 | Written-discovery responses | **30 days** after service of the requests | O.C.G.A. §§ 9-11-33(a)(2), 9-11-34(b)(2), 9-11-36(a)(2) |
 | Defendant's responses | may take until **45 days** after service of the **summons and complaint** on that defendant; the later of the two dates governs (in terms for admissions; the firm's reading for interrogatories and production) | same sections |
 | Extension / shortening of the discovery period | by stipulation or court order | USCR 5 |
-| Pre-answer motion to dismiss | stays discovery until the ruling (ends for a defendant who answers); deadlines extend by the stay | O.C.G.A. § 9-11-12(j) (SB 68, 2025), as recorded in `ga-personal-injury/references/deadlines.md` |
+| Pre-answer motion to dismiss | stays discovery until the ruling; the stay ends at once for a defendant who answers first; the discovery period and all discovery deadlines extend by the length of the stay; limited discovery is still allowed (below) | O.C.G.A. § 9-11-12(j)(1), (2), (4) (SB 68, 2025) |
 
 > **WeaverSkills note (0.3.0, 2026-12-04).** Upstream said the 45 days
 > apply to requests "served with the summons" and run from service of
@@ -52,6 +52,26 @@ Court Rules.
 > Example: complaint served March 2, requests served March 10 — the
 > defendant's responses are due on the later of 30 days after March 10
 > and 45 days after March 2, each rolled under § 1-3-1(d)(3).
+
+> **Discovery stay, § 9-11-12(j) (2025 Code on Justia, read
+> 2026-12-30).** "If a party files a motion to dismiss before filing an
+> answer ... discovery shall be stayed until the ruling of the court on
+> such motion." The court "shall decide the motion to dismiss within 90
+> days following the conclusion of briefing"; if it has not, a party may
+> move, for good cause, to terminate or modify the stay ((j)(1), (3)).
+> Even during the stay, "limited discovery needed to respond to such
+> defenses" (or to identify parties or establish jurisdiction) "shall be
+> permitted" when the motion raises lack of personal jurisdiction, improper venue,
+> insufficiency of service of process or failure to join a party
+> (§ 9-11-12(b)(2), (3), (5), (7)), or when a party needs discovery to
+> identify persons to join or substitute or to establish jurisdiction
+> ((j)(4)). The stay does not limit § 9-11-23(f)(2) or the court's other
+> powers to stay discovery ((j)(5)). A pre-answer motion also moves the
+> answer date: 15 days after notice of a denial or postponement
+> (§ 9-11-12(a)(2); `ga-deadlines` rule `answer-after-motion-ruling`).
+> The 90-day period was held directory under the earlier text (*Hawkins
+> v. Blair*, 334 Ga. App. 898 (2015), from Justia's annotation;
+> Source-reported, not read).
 
 > Frame day counts and the period start with cites; defer the exact
 > calendar arithmetic (weekend / § 1-4-1 holiday roll-forward under
@@ -64,6 +84,24 @@ Parties may obtain discovery of any matter, not privileged, that is
 § 9-11-26(b)). It need not be admissible if it appears reasonably
 calculated to lead to admissible evidence. The scope governs every
 device below.
+
+- **Insurance agreements** are discoverable: their existence and
+  contents, but disclosure does not make them admissible
+  (§ 9-11-26(b)(2)).
+- **Litigation financing agreements** (as defined in § 7-10-1) whose
+  subject is or includes the action: a party may discover their
+  existence and terms and conditions; against a non-party only when the
+  agreement is for $25,000.00 or more in funding. Disclosure does not
+  by itself make the information admissible, and "nothing in this
+  subparagraph shall be construed to limit the admissibility of such
+  information as evidence of a party's claim or defense" (§ 9-11-26(b)(2.1), added by SB 69,
+  the "Georgia Courts Access and Consumer Protection Act", effective
+  April 21, 2025). Under SB 69 § 5, as Justia's editor's note quotes it,
+  the paragraph applies to proceedings commenced on or after that date
+  and to contracts entered into on or after it (Source-reported: the
+  note, not the act, was read). Whether a funder is a "nonparty" for a
+  request served on a party is not addressed by the text (Open
+  question).
 
 ## Interrogatories — O.C.G.A. § 9-11-33
 
