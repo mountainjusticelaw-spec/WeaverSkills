@@ -17,7 +17,7 @@ description: >
   weekends and holidays, and maps named civil rules and statutes of
   limitation to days plus authority via the bundled calendar script.
 metadata:
-  version: "0.3.4"
+  version: "0.3.5"
 ---
 
 # Georgia Case Deadlines
@@ -140,9 +140,27 @@ does **not** include them:
 
 - **Washington's Birthday** — a February federal holiday whose Georgia
   observance the schedule moves to late December (2026: Thursday,
-  December 24).
+  December 24; 2027: Thursday, December 23).
 - **The spring "State Holiday"** — no fixed date (2026: Good Friday,
-  April 3).
+  April 3; 2027: Good Friday, March 26).
+
+The 2026 and 2027 dates are from the Governor's published schedules
+(team.georgia.gov "State of Georgia Holiday Schedule", read 2026-12-30;
+the 2027 memo is dated September 4, 2026). The script keeps them in
+`PUBLISHED_FLOATING` but does **not** apply them. When one of them would
+change a result, the output prints a `WARNING` naming the day, the
+date you get with it, and the earlier of the two as the `SAFE DATE`;
+pass `--holiday` for each day to apply it. For a forward count the
+correct date is the later one; for a backward count ("at least 30 days
+before") it is the earlier one. A deadline in a year with no schedule on
+file says so.
+
+**Friday, December 31, 2027.** The script treats it as closed (the
+federal observance of New Year's Day 2028), but the Governor's 2027
+schedule does not list it. When that changes a result, the output keeps
+the later date and prints a `WARNING` with the earlier one as the
+`SAFE DATE`. Use the earlier date unless the closure is confirmed; the 2028 schedule
+(expected about September 2027) should settle it (BACKLOG B-228).
 
 Pass each of these days for the year, and any local court closure
 (weather, standing order), with `--holiday YYYY-MM-DD` (repeatable):
@@ -176,6 +194,7 @@ Most commonly invoked (the script holds the exact day counts):
 | Rule key | What it computes | Authority |
 |---|---|---|
 | `answer-due` | Answer after service of summons & complaint | O.C.G.A. § 9-11-12(a) |
+| `answer-after-motion-ruling` | Answer 15 days after notice that a § 9-11-12 motion was denied or postponed to trial, or after a more definite statement is served | O.C.G.A. § 9-11-12(a)(2) |
 | `open-default-as-of-right` | Open the default as of right (pay costs) | O.C.G.A. § 9-11-55(a) |
 | `amended-pleading-response` | Plead to an amended pleading when the court orders it | O.C.G.A. § 9-11-15(a) |
 | `interrogatory-response` | Interrogatory answers due | O.C.G.A. § 9-11-33(a) |
@@ -198,7 +217,20 @@ Most commonly invoked (the script holds the exact day counts):
 
 Key qualitative points the day counts encode:
 
-- **Answer**: due 30 days after service (O.C.G.A. § 9-11-12(a)).
+- **Answer**: due 30 days after service (O.C.G.A. § 9-11-12(a)(1)).
+  Unless the court sets a different time, serving a motion under
+  § 9-11-12 alters that time: if the court denies the motion or postpones
+  it until trial, the answer is due "within 15 days after notice of the
+  court's action"; if it grants a more definite statement, within 15
+  days after that statement is served (§ 9-11-12(a)(2), added by SB 68,
+  effective April 21, 2025; 2025 Code on Justia, read 2026-12-30). Run
+  `answer-after-motion-ruling` from that date; it does not add the
+  § 9-11-6(e) three days, which may apply when the notice or the more
+  definite statement is served by mail (not settled here; the date
+  without them is the safe one). A pre-answer motion to
+  dismiss also stays discovery (§ 9-11-12(j); see `ga-discovery`). Read
+  the motion against the statute before relying on the extension: a
+  motion that is not under § 9-11-12 does not alter the time (Judgment).
 - **Amended pleading**: a response is optional unless the court orders
   one; when ordered, it is due within 15 days after service of the
   amended pleading unless the order says otherwise (O.C.G.A.
@@ -221,9 +253,19 @@ Key qualitative points the day counts encode:
   (O.C.G.A. § 9-11-36(a)).
 - **Summary judgment**: the motion must be served **at least 30 days
   before the hearing** (O.C.G.A. § 9-11-56(c)).
-- **Dispossessory**: the tenant has **7 days** from service to answer
-  (O.C.G.A. § 44-7-51(b)) — a sub-7-day-adjacent window where weekend
-  / holiday handling matters.
+- **Dispossessory**: the tenant must answer "within seven days from the
+  date of the actual service unless the seventh day is a Saturday, a
+  Sunday, or a legal holiday", in which case the next day that is none
+  of those (O.C.G.A. § 44-7-51(b)). On a judgment for the landlord, the
+  writ is "effective at the expiration of seven days after the date such
+  judgment was entered, except as otherwise provided in Code Section
+  44-7-56" (§ 44-7-55(a)). Both read in the 2025 Code on Justia,
+  2026-12-30; neither section is amended by a 2026 Act (the firm's
+  2026-acts check of 2026-12-28 lists only § 44-7-50, SB 406, for this
+  article). `dispossessory-writ` rolls a holiday day 7 forward like a
+  filing deadline, but § 44-7-55(a) has no roll-forward words: a tenant
+  should treat the unrolled seventh day as the earliest effective date
+  (Judgment; Open question for counsel, BACKLOG B-243).
 - **Post-judgment**: motion for new trial, JNOV, and notice of appeal
   are each **30 days** (O.C.G.A. §§ 5-5-40, 9-11-50(b), 5-6-38(a)).
 - **Dormancy / revival**: a judgment goes **dormant** when 7 years
@@ -338,6 +380,10 @@ The skill body above is the reference. The arithmetic lives in
 - Implements the § 1-3-1(d)(3) roll-forward and the sub-7-day
   exclusion of intermediate weekends and holidays
 - Treats each `--holiday` date as a closed day (`EXTRA_HOLIDAYS`)
+- Recomputes each result with the published floating days it was not
+  given (`PUBLISHED_FLOATING`) and with December 31, 2027 open
+  (`DISPUTED_BUILTIN`), and prints a `WARNING` when either changes the
+  date; neither recomputation changes the printed deadline
 - Provides `is_court_day(d)`, `add_calendar_days`, `add_court_days`
 - Exposes a `RULES` dictionary mapping named keys to
   `(days, mode, description, authority)`

@@ -1,7 +1,7 @@
 # evidence-ingest runtime dependencies. Install into an isolated environment, not globally:
 #   python3 -m venv .venv && .venv/bin/python -m pip install -r scripts/requirements.txt
 # (keep .venv outside the skill folder; packages must not ship installed dependencies)
-pypdf>=7.2.0,<8
+pypdf>=7.4.2,<8
 # Optional system tools for OCR (not pip packages): tesseract 5.x with the needed
 # language data, and pdftoppm from poppler-utils. Without them, pages that need OCR
 # are recorded as not_extracted with a precise reason.

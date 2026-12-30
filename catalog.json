@@ -82,7 +82,7 @@
       "name": "evidence-ingest",
       "category": "research",
       "path": "skills/research/evidence-ingest",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "status": "structurally-checked",
       "risk": "moderate",
       "installed_in": [
@@ -95,7 +95,7 @@
       "dependencies": {
         "required": [
           "Python 3.10+",
-          "pypdf>=7.2.0,<8 (isolated environment; scripts/requirements.txt; raised from >=6,<7 by dependabot PR #95)",
+          "pypdf>=7.4.2,<8 (isolated environment; scripts/requirements.txt; floor raised from 7.2.0 on 2026-12-30 for the 7.3.1 to 7.4.2 security fixes)",
           "shell to run scripts"
         ],
         "optional": [
@@ -117,7 +117,8 @@
         "decisions/0007-evidence-ingest-0.3.1-refresh-approved.md",
         "sources/research/2026-11-01-evidence-ingest-0.3.0-repairs/README.md",
         "sources/research/2026-11-02-evidence-ingest-0.3.1/README.md",
-        "knowledge/records/2026-12-10-skill-audit.md"
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "reviews/daily/2026-12-30.md"
       ],
       "limitations": [
         "PDF only; batch records other formats as unsupported and does not extract them; quotes matched within one page",
@@ -127,9 +128,10 @@
         "Reviews bind to the exact extraction and location, so reviews recorded under 0.2.0 or for an earlier extraction must be re-recorded",
         "Script regressions and one builder-run baseline only; no behavioral evaluation",
         "0.3.1 extraction ids differ from 0.3.0 because the extractor version is part of the id",
-        "The pypdf version is part of the extraction id (tools in _extraction_identity), so extractions made under pypdf 6 and pypdf 7 get different ids and reviews bound to a pypdf 6 extraction must be re-recorded"
+        "The pypdf version is part of the extraction id (tools in _extraction_identity), so extractions made under pypdf 6 and pypdf 7 get different ids and reviews bound to a pypdf 6 extraction must be re-recorded",
+        "0.4.1 (2026-12-30): pypdf floor 7.4.2; package tests 96 OK with OCR under pypdf 7.4.2 (builder-run); critical boundary case E14 added, unrun; extractor still 0.3.1"
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-30"
     },
     {
       "name": "evidence-ingest-legal",
@@ -1370,7 +1372,7 @@
       "name": "ga-deadlines",
       "category": "legal",
       "path": "skills/legal/ga-deadlines",
-      "version": "0.3.4",
+      "version": "0.3.5",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1402,7 +1404,8 @@
         "scripts/test_ga_court_docs.py",
         "knowledge/records/2026-12-10-skill-audit.md",
         "reviews/daily/2026-12-15.md",
-        "reviews/daily/2026-12-18.md"
+        "reviews/daily/2026-12-18.md",
+        "reviews/daily/2026-12-30.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1413,15 +1416,16 @@
         "0.3.0 (2026-12-04): amended-pleading rule restated to the Georgia text and the 45-day defendant discovery rules clarified; holiday statements corrected against the 2026 schedule; not evaluated",
         "0.3.2 (2026-12-15): warns that the three added days are not safe to use after service through an e-filing portal (Speckhals, 320 Ga. 523 (2024)); no date computation changed; not evaluated",
         "0.3.3 (2026-12-18): --as-of sets the date the status line counts from, and the line names it; deadline computation unchanged; not evaluated",
-        "0.3.4 (2026-12-22): § 1-4-1 restated from the 2025 supplement; deadline computation unchanged; not evaluated"
+        "0.3.4 (2026-12-22): § 1-4-1 restated from the 2025 supplement; deadline computation unchanged; not evaluated",
+        "0.3.5 (2026-12-30): published 2026 and 2027 floating closed days are warned about with a SAFE DATE, not applied (pass --holiday); December 31, 2027 (omitted from the 2027 memo) is warned with the earlier date; new rule answer-after-motion-ruling (§ 9-11-12(a)(2)); dispossessory bullets quote §§ 44-7-51(b), 44-7-55(a); evals/cases.md added (15 cases, 10 critical), not run; not evaluated"
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-30"
     },
     {
       "name": "ga-discovery",
       "category": "legal",
       "path": "skills/legal/ga-discovery",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1447,16 +1451,18 @@
       },
       "evidence": [
         "skills/legal/ga-discovery/INSPECTION.md",
-        "skills/legal/ga-discovery/CHANGES.md"
+        "skills/legal/ga-discovery/CHANGES.md",
+        "reviews/daily/2026-12-30.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
-        "0.3.0 (2026-12-04): 45-day defendant response rule stated as the statute gives it and non-party requests under § 9-11-34(c) added; not evaluated"
+        "0.3.0 (2026-12-04): 45-day defendant response rule stated as the statute gives it and non-party requests under § 9-11-34(c) added; not evaluated",
+        "0.3.4 (2026-12-30): § 9-11-12(j) stay restated from the 2025 Code with its limited-discovery exception; litigation-financing discovery (§ 9-11-26(b)(2.1), SB 69) added; evals/cases.md added (11 cases, 6 critical), not run; not evaluated"
       ],
-      "updated": "2026-12-12"
+      "updated": "2026-12-30"
     },
     {
       "name": "ga-draft-declaration",

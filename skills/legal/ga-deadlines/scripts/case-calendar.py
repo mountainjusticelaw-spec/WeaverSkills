@@ -51,6 +51,12 @@ NOT computed:
     (2026: Good Friday, April 3).
 Pass each such day, and any local court closure, with --holiday
 YYYY-MM-DD; check every computed date against that year's schedule.
+(WeaverSkills 0.3.5: the published 2026 and 2027 floating days are kept in
+PUBLISHED_FLOATING. They are not applied; a WARNING names any of them that
+would change the result and gives the earlier, safe date, and a deadline in
+another year says no schedule is on file. Friday, December 31, 2027 stays closed as the observed New Year's
+Day 2028, with a WARNING giving the earlier date, because the 2027 memo omits
+it.)
 (WeaverSkills 0.3.4: § 1-4-1(a)(2) requires at least one of January 19,
 April 26 or June 3 "or a suitable date in lieu thereof", so none of the
 three is a fixed holiday and none is computed here.)
@@ -98,6 +104,17 @@ RULES = {
         30, "calendar",
         "Answer due — 30 days after service of summons and complaint",
         "O.C.G.A. § 9-11-12(a)",
+    ),
+    # § 9-11-12(a)(2), as amended by SB 68 (2025): unless the court sets a
+    # different time, a § 9-11-12 motion alters the answer time. Run --from the
+    # date of notice of the ruling (denial or postponement to trial) or the date
+    # the more definite statement is served. --mail-service is not applied.
+    "answer-after-motion-ruling": (
+        15, "calendar",
+        "Answer after a § 9-11-12 motion is denied or postponed to trial — 15 days "
+        "after notice of the ruling (or after a more definite statement is served), "
+        "unless the court sets a different time",
+        "O.C.G.A. § 9-11-12(a)(2)",
     ),
     "open-default-as-of-right": (
         15, "calendar",
@@ -435,11 +452,38 @@ def ga_holidays(year: int) -> set:
 # days, the moved Washington's Birthday, and local court closures.
 EXTRA_HOLIDAYS: set = set()
 
+# Floating closed days in the Governor's published schedules (team.georgia.gov,
+# "State of Georgia Holiday Schedule", read 2026-12-30; the 2027 list is the
+# memo dated September 4, 2026). They are NOT applied to a deadline: main()
+# recomputes with them and prints a WARNING when the date would change, so the
+# caller decides and passes --holiday. Add a year only from its published memo.
+PUBLISHED_FLOATING: dict = {
+    datetime.date(2026, 4, 3): "2026 schedule: State Holiday (Good Friday)",
+    datetime.date(2026, 12, 24): "2026 schedule: Washington's Birthday observed",
+    datetime.date(2027, 3, 26): "2027 schedule: State Holiday (Good Friday)",
+    datetime.date(2027, 12, 23): "2027 schedule: Washington's Birthday observed",
+}
+PUBLISHED_YEARS = frozenset(d.year for d in PUBLISHED_FLOATING)
+
+# Built-in closed days that a published schedule does not list. Friday,
+# December 31, 2027 is the federal observance of New Year's Day 2028, but the
+# 2027 memo omits it (BACKLOG B-228, open). main() recomputes as if it were open
+# and prints the earlier date when the deadline changes.
+DISPUTED_BUILTIN: dict = {
+    datetime.date(2027, 12, 31): "built in as New Year's Day 2028 observed; "
+                                 "the Governor's 2027 schedule does not list it",
+}
+
+# Days treated as open for a what-if recomputation (see disputed_builtin_warnings).
+REOPENED: set = set()
+
 
 def is_court_day(d: datetime.date) -> bool:
     """True if d is a court day (not a weekend or Georgia legal holiday)."""
     if d.weekday() >= 5:
         return False
+    if d in REOPENED:
+        return True
     if d in EXTRA_HOLIDAYS:
         return False
     if d in ga_holidays(d.year):
@@ -579,6 +623,72 @@ def compute_with_service(start: datetime.date, days: int, mode: str, mail: bool)
     return compute_deadline(start, days, mode), False
 
 
+def fmt_date(d: datetime.date) -> str:
+    return d.strftime('%A, %B %d, %Y')
+
+
+def published_floating_warnings(compute, start: datetime.date, deadline: datetime.date) -> list:
+    """Return WARNING lines when a published floating closed day that was not
+    passed with --holiday would change the deadline.
+
+    `compute` is a no-argument function that recomputes the deadline from the
+    current EXTRA_HOLIDAYS. The published days are added to EXTRA_HOLIDAYS only
+    for the recomputation and removed afterwards, so the printed deadline is
+    never changed by this check. Also returns a line when the deadline falls
+    in a year with no published schedule on file."""
+    lines = []
+    missing = {d for d in PUBLISHED_FLOATING if d not in EXTRA_HOLIDAYS}
+
+    def with_closed(days: set) -> datetime.date:
+        EXTRA_HOLIDAYS.update(days)
+        try:
+            return compute()
+        finally:
+            EXTRA_HOLIDAYS.difference_update(days)
+
+    if missing:
+        alternative = with_closed(missing)
+        if alternative != deadline:
+            # Name only the days that change the result on their own; if none
+            # does alone (several together), name every one inside the span.
+            relevant = sorted(d for d in missing if with_closed({d}) != deadline)
+            if not relevant:
+                low, high = sorted((start, deadline, alternative))[::2]
+                relevant = sorted(d for d in missing if low <= d <= high)
+            named = "; ".join(f"{d.isoformat()} ({PUBLISHED_FLOATING[d]})" for d in relevant)
+            lines.append(f"  WARNING: published closed day(s) not applied: {named}.")
+            lines.append(f"  With them the date is {fmt_date(alternative)}. "
+                         "Pass --holiday for each to apply them.")
+            lines.append(f"  SAFE DATE (the earlier of the two): {fmt_date(min(deadline, alternative))}.")
+    # A closure matters where the count ends (and, for periods under 7 days,
+    # just before it), so the notice looks at the deadline's year.
+    if deadline.year < min(PUBLISHED_YEARS) or deadline.year > max(PUBLISHED_YEARS):
+        lines.append(f"  No published floating days on file for {deadline.year}; "
+                     "read that year's schedule at georgia.gov.")
+    return lines
+
+
+def disputed_builtin_warnings(compute, deadline: datetime.date) -> list:
+    """Return WARNING lines when treating a disputed built-in closed day as open
+    changes the deadline. REOPENED is set only for the recomputation."""
+    lines = []
+    candidates = {d for d in DISPUTED_BUILTIN if d not in EXTRA_HOLIDAYS}
+    if not candidates:
+        return lines
+    REOPENED.update(candidates)
+    try:
+        alternative = compute()
+    finally:
+        REOPENED.difference_update(candidates)
+    if alternative != deadline:
+        for d in sorted(candidates):
+            lines.append(f"  WARNING: {d.isoformat()} is {DISPUTED_BUILTIN[d]}.")
+        lines.append(f"  If that day is open, the date is {fmt_date(alternative)}.")
+        lines.append(f"  SAFE DATE (the earlier of the two): {fmt_date(min(deadline, alternative))}; "
+                     "use it unless the closure is confirmed.")
+    return lines
+
+
 def main():
     parser = argparse.ArgumentParser(description="Compute Georgia court deadlines")
     parser.add_argument("--from", dest="from_date", help="Triggering date (YYYY-MM-DD)")
@@ -650,8 +760,16 @@ def main():
             span = f"  {months} calendar month{'s' if months != 1 else ''} after"
         print(format_result(start, days, mode, deadline, desc, auth, span, as_of))
         print(holiday_note)
+        recompute = lambda: compute_rule(start, args.rule, args.mail_service)[0]
+        for line in (published_floating_warnings(recompute, start, deadline)
+                     + disputed_builtin_warnings(recompute, deadline)):
+            print(line)
         if applied:
             print(mail_note)
+        elif args.mail_service and args.rule == "answer-after-motion-ruling":
+            print("  --mail-service not applied: whether § 9-11-6(e) adds three days to the 15 days "
+                  "(notice of the ruling,\n  or a more definite statement served by mail) is not settled "
+                  "here; the date without them is the safe one")
         elif args.mail_service:
             print(MAIL_NOT_APPLIED_NOTE)
         if (args.rule in YEAR_RULES and start.month == 2 and start.day == 29
@@ -665,6 +783,10 @@ def main():
     deadline, applied = compute_with_service(start, args.days, args.mode, args.mail_service)
     print(format_result(start, args.days, args.mode, deadline, as_of=as_of))
     print(holiday_note)
+    recompute = lambda: compute_with_service(start, args.days, args.mode, args.mail_service)[0]
+    for line in (published_floating_warnings(recompute, start, deadline)
+                 + disputed_builtin_warnings(recompute, deadline)):
+        print(line)
     if applied:
         print(mail_note)
     return 0

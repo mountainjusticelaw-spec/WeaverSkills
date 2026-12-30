@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated: 2026-12-29. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
+Last updated: 2026-12-30. The tables below describe the current state; dated changes are in the [change log](#change-log-newest-first) at the end.
 
 ## In place
 
@@ -57,6 +57,10 @@ Last updated: 2026-12-29. The tables below describe the current state; dated cha
 **Evaluated skills are recorded (B-003).** Three of the six packages named above are `evaluated` (`security-and-hardening` returned to `structurally-checked` on 2026-12-02 when 0.3.0 failed critical T1 and T2, B-156; `systematic-debugging` on 2026-12-27 when 0.2.0 failed critical T1 and E2, B-236; `two-axis-code-review` on 2026-12-28 with its re-pin to 0.2.0, B-238); they were evaluated on Cursor, model Grok 4.7, judged by an agent that did not build or adapt them. Those packages passed every critical case on their single run. `idea-assessment`'s first run failed critical T1 and T2; a later run the same day passed them, and that later run is the one the status uses. They are not installed. `ga-statute-authority-ledger` 0.1.0 is `evaluated` as of 2026-11-26 (B-093) on the same platform and model; the run does not make any row VERIFIED. `independent-technical-auditor` 1.9.18 was `evaluated` on 2026-12-02 on Claude (2.0.0 is not), judged by two separate Claude agents (a case judge and an integrity-only judge) in fresh contexts (PR #104). The next evaluation queue is B-050 (`evidence-ingest` and `evidence-ingest-legal`) and B-047.
 
 ## Change log (newest first)
+
+### 2026-12-30
+
+- Daily review (branch `research/daily-skill-review-2026-12-30`, from `main` at `e1e9e2c4`; [record](reviews/daily/2026-12-30.md)): `ga-deadlines` 0.3.5 warns, with a safe date, when a published 2026 or 2027 floating State Holiday it was not given (March 26 and December 23, 2027) would change a result, and when the built-in December 31, 2027 closure (not in the Governor's 2027 memo) does; it adds `answer-after-motion-ruling` (§ 9-11-12(a)(2)) and quotes §§ 44-7-51(b) and 44-7-55(a). `ga-discovery` 0.3.4 restates the § 9-11-12(j) stay with its limited-discovery exception and adds litigation-financing discovery (§ 9-11-26(b)(2.1)). Both gain `evals/cases.md`, not run. `evidence-ingest` 0.4.1 raises the pypdf floor to 7.4.2 and adds critical boundary case E14; its 96 package tests pass with OCR under pypdf 7.4.2 (builder-run). All three stay structurally checked.
 
 ### 2026-12-29
 
