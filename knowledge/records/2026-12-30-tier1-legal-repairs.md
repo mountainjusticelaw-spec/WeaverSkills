@@ -41,3 +41,39 @@ All through research connectors, not direct. Every authority stays a LEAD. Citat
 - No evaluation case was run on any of the eight versions. No citator run and no attorney confirmation.
 - PR #186 was read, not changed.
 - Nothing was merged, installed, tagged or stored in Dropbox.
+
+## Check evidence (STANDARDS.md section 5.2)
+
+**Verified — run 2026-12-30 at `bd3d18727a9b6c68532b3d5a85272dacc364ff8d`**, clean working tree, Claude cloud session, Python 3.13.18, PyYAML 6.0.3. Data class: repository content and synthetic fixtures. The commit that adds this section changes only this record.
+
+```
+$ python3 scripts/validate.py
+validate: OK (/home/claude/weaverskills)
+exit 0
+
+$ python3 -m unittest discover -s scripts -p "test_*.py"
+(last lines)
+Ran 454 tests in 28.315s
+
+OK (skipped=6)
+exit 0
+
+$ python3 -I -B -m unittest discover -s tests    (in skills/legal/georgia-criminal-defense-elite)
+Ran 52 tests in 1.105s
+
+OK
+
+$ python3 -I -B scripts/package_check.py    (same folder)
+OK: hub 3678/4000 characters; 18 modules with all ten sections; links resolve; no runtime files.
+```
+
+Skipped, not passed: six tests in `scripts/test_mcp_builder.py`, reason "install mcp-builder requirements for offline SDK tests":
+
+- `test_actual_evaluation_module_mocked_tool_roundtrip`
+- `test_cancellation_closes_http_client`
+- `test_http_roundtrip_headers_and_client_cleanup`
+- `test_initialization_failure_closes_http_client`
+- `test_sdk_http_factory_keeps_transport_timeouts`
+- `test_unchanged_stdio_and_sse_factories`
+
+Not run: evaluation cases for any of the eight skills, a citator, the other packages' own test suites, and CI (the workflow is configured for pull requests and pushes to `main`; this branch has no pull request). P-03 independent review is open. These results show package structure and the asserted text and dates; they do not show that the law stated is current.
