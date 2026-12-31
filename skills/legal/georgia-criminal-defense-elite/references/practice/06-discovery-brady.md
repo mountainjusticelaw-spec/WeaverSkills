@@ -12,12 +12,12 @@
 - Witness statements (§ 17-16-7) — after witness testifies? [K — confirm timing].
 - Alibi (§ 17-16-5) [V]: State's written demand within 10 days after arraignment (or as permitted); defense notice within 10 days of demand or 10 days before trial, **whichever is later**; State's rebuttal within 5 days of notice but no later than 5 days before trial. Notice required even if State already knows (State v. Charbonneau, 281 Ga. 46 (2006)); exclusion for bad faith + prejudice (Huckabee v. State, 287 Ga. 728 (2010)); defendant's own testimony needs no notice (Johnson v. State, 272 Ga. 468 (2000)) [A].
 - Witness lists (§ 17-16-8) [V]: State ≥ 10 days before trial; defense within 10 days after State compliance, no later than 5 days before trial; officers may list work contact info (2023 HB 139).
-- 2026: § 17-16-2(d.1) (HB 1283, eff. July 1, 2026) — Family Justice Center partner records not deemed in State's possession merely by co-location [V].
+- 2026: § 17-16-2(d.1) (HB 1283, eff. July 1, 2026) — Family Justice Center partner records not deemed in State's possession merely by co-location [V act text; A effective date, DV-6].
 - Lab reports: **object in writing ≥ 10 days before trial** to require the analyst (§ 35-3-154.1(e)) — see module 17.
 
 ## 2. Misdemeanor discovery (§ 17-16-20 et seq.) [K]
 Separate scheme; request in writing; State provides statements, scientific reports, witness list on request. Read the article for timing.
-- 2026: § 17-16-20 is now (a), and new (b) (HB 1283, Act 719, eff. July 1, 2026) applies the same Family Justice Center rule as § 17-16-2(d.1) to this article: records created, received or kept only by a partner or participating agency in a Family Justice Center are not in the State's, the prosecution's or a law enforcement agency's possession, custody or control merely because that agency shares a facility with the prosecutor or police [V act text, read 2026-12-28].
+- 2026: § 17-16-20 is now (a), and new (b) (HB 1283, Act 719, eff. July 1, 2026) applies the same Family Justice Center rule as § 17-16-2(d.1) to this article: records created, received or kept only by a partner or participating agency in a Family Justice Center are not in the State's, the prosecution's or a law enforcement agency's possession, custody or control merely because that agency shares a facility with the prosecutor or police [V act text, read 2026-12-28; A effective date, DV-6].
 
 ## 3. Constitutional disclosure [K]
 - Brady v. Maryland, 373 U.S. 83 (1963): favorable, material evidence (exculpatory or impeachment) — no opt-in needed; prosecution team includes police.

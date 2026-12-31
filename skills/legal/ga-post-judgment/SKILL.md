@@ -17,7 +17,7 @@ description: >
   federal-benefit protection in bank accounts, and judgment dormancy
   and revival under §§ 9-12-60 and 9-12-61.
 metadata:
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # Georgia Post-Judgment Procedure
@@ -36,7 +36,7 @@ against collection, or collecting on it.
 1. **Attack the judgment** — open or set aside a default under
    O.C.G.A. § 9-11-55, set aside under § 9-11-60(d), move for new
    trial under § 5-5-40, move for JNOV under § 9-11-50(b), or appeal
-   under § 5-6-38.
+   (30 days in most cases, **7 in a dispossessory case**; see below).
 2. **Defend collection or collect** — respond to and challenge
    garnishment under O.C.G.A. §§ 18-4-1 to 18-4-90, assert exemptions
    (§ 18-4-6, § 44-13-1, federal benefit protections), and track the
@@ -116,11 +116,27 @@ the default-judgment attack template.
 - **Motion for judgment notwithstanding the verdict (JNOV) —
   O.C.G.A. § 9-11-50(b)**: file **within 30 days** of entry of
   judgment, predicated on a prior motion for directed verdict.
-- **Notice of appeal — O.C.G.A. § 5-6-38**: file **within 30 days**
-  of entry of the judgment, or within 30 days of the order disposing
-  of a timely motion for new trial or JNOV. Track whether the appeal
-  is a direct appeal or requires an application (discretionary or
-  interlocutory).
+- **Appeal: pick the route before the date.** There is no flat 30 days.
+  - **Dispossessory judgment — 7 days** from entry: a copy of the
+    petition for review or notice of appeal must be filed with the
+    trial court's clerk in that time (§ 44-7-56(b)(1)). The tenant's
+    rent-registry duties are in § 44-7-56(b)(3)–(5).
+  - **Direct appeal**: notice of appeal **within 30 days** of entry, or
+    of the order disposing of a timely motion for new trial, in arrest
+    of judgment, or for JNOV (§ 5-6-38(a)). A motion for
+    reconsideration or a § 9-11-60(d) motion does not extend the time.
+  - **Discretionary appeal**: application within 30 days (§ 5-6-35(d)),
+    including an order denying a § 9-11-60(d) motion and a damages
+    judgment of $10,000 or less (§ 5-6-35(a)(6), (a)(8)).
+  - **Interlocutory order**: certificate of immediate review entered
+    within 10 days, then application within 10 days (§ 5-6-34(b)).
+  - **From magistrate or another lower court**: petition for review, 30
+    days (§ 5-3-7(b)), 7 in a dispossessory case; a magistrate default
+    judgment has no appeal, only that review (§ 15-10-41(b)(2)).
+  - If the route is in doubt, meet the shortest period that could
+    apply. Compute with `ga-deadlines`. These are LEADs, §§ 44-7-56 and
+    5-3-7 read 2026-12-30 via connector, not direct.
+    Citator not run — attorney must check subsequent treatment.
 
 ## Defending collection — garnishment
 

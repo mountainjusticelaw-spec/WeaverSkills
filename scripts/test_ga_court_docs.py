@@ -224,6 +224,26 @@ class GeorgiaCalendarTests(unittest.TestCase):
         # 7 days from Fri Dec 18 is Fri Dec 25 (holiday) -> Mon Dec 28
         self.assertEqual(self.rule(D(2026, 12, 18), "dispossessory-answer"), D(2026, 12, 28))
 
+    def test_dispossessory_appeal_is_seven_days_with_an_unrolled_safe_date(self):
+        # Asserts 7 days from entry (§ 44-7-56(b)(1)), no mail days, and a safe date inside
+        # the seven days when day 7 is closed. Detects the earlier gap, where the only appeal
+        # rule was 30 days. It does not decide whether § 1-3-1(d)(3) rolls the period.
+        self.assertEqual(self.rule(D(2027, 1, 12), "dispossessory-appeal", mail=True), D(2027, 1, 19))
+        # Day 7 from Fri Dec 18, 2026 is Christmas; Thu Dec 24 is a published floating day.
+        self.assertEqual(self.rule(D(2026, 12, 18), "dispossessory-appeal"), D(2026, 12, 28))
+        self.assertEqual(self.cal.last_open_day_within(D(2026, 12, 18), 7), D(2026, 12, 23))
+        base = [sys.executable, "-I", str(CALENDAR), "--as-of", "2026-12-30", "--rule"]
+        rolled = subprocess.run(base + ["dispossessory-appeal", "--from", "2026-12-18"],
+                                capture_output=True, text=True, check=True).stdout
+        self.assertIn("SEVEN-DAY SAFE DATE (last open day within the seven days): Wednesday, December 23, 2026", rolled)
+        plain = subprocess.run(base + ["dispossessory-appeal", "--from", "2027-01-12"],
+                               capture_output=True, text=True, check=True).stdout
+        self.assertNotIn("SEVEN-DAY SAFE DATE", plain)
+        self.assertIn("TRIAL court's clerk", plain)
+        appeal = subprocess.run(base + ["notice-of-appeal", "--from", "2027-01-12"],
+                                capture_output=True, text=True, check=True).stdout
+        self.assertIn("NOT for a dispossessory judgment", appeal)
+
     # --- periods under 7 days exclude intermediate weekends and holidays ---
     def test_five_day_period_skips_weekend_and_thanksgiving(self):
         # From Fri Nov 20: Mon 23, Tue 24, Wed 25, (Thu 26, Fri 27 holidays), Mon 30, Tue Dec 1
@@ -597,7 +617,7 @@ class GeorgiaDraftingTextTests(unittest.TestCase):
         # 237 Ga. App. 415 (1999). Smith v. Bell, 346 Ga. App. 152 (2018), treats that case
         # as implicitly overruled on the cap.
         for skill in ("ga-magistrate", "ga-file-packet", "ga-pro-se", "ga-fulton",
-                      "ga-gwinnett", "ga-hearings"):
+                      "ga-gwinnett", "ga-hearings", "ga-cobb"):
             with self.subTest(skill=skill):
                 text = re.sub(r"\s+", " ", self.read(skill))
                 self.assertTrue(re.search(r"cap limits (?:the landlord's|a) rent judgment is unsettled", text),
@@ -615,6 +635,36 @@ class GeorgiaDraftingTextTests(unittest.TestCase):
         # and a summary of "3 PASS / 2 WARN / 3 FAIL" over four FAIL rows.
         self.assertNotIn("bundled **CourtListener**", text)
         self.assertIn("3 PASS / 2 WARN / 4 FAIL", text)
+
+    # 2026-12-30, B-245.
+
+    def test_appeal_periods_are_not_stated_as_a_flat_thirty_days(self):
+        # Asserts that both skills give the 7-day dispossessory period. Detects the return of
+        # the earlier text, which gave every appeal 30 days.
+        for skill in ("ga-deadlines", "ga-post-judgment"):
+            with self.subTest(skill=skill):
+                text = re.sub(r"\s+", " ", self.read(skill))
+                self.assertIn("§ 44-7-56(b)(1)", text)
+                self.assertIsNone(re.search(r"JNOV, and notice of appeal are each", text))
+                self.assertIsNone(re.search(r"Notice of appeal — O\.C\.G\.A\. § 5-6-38\*\*: file \*\*within 30", text))
+
+    def test_fact_check_does_not_claim_good_law_from_an_existence_check(self):
+        # Asserts the existence verdict is not named VERIFIED (the firm status that needs a
+        # citator run). Detects the earlier table row and the connector good-law claim.
+        text = re.sub(r"\s+", " ", self.read("ga-fact-check"))
+        self.assertNotIn("| VERIFIED |", text)
+        self.assertIn("| EXISTS |", text)
+        self.assertNotIn("check subsequent-history / good-law status", text)
+        self.assertIn("Citator not run — attorney must check subsequent treatment", text)
+
+    def test_consumer_debt_body_does_not_send_the_reader_to_missing_files(self):
+        # Asserts that every references/ path before the "## References" list exists. The list
+        # itself discloses files upstream never shipped and is not checked here.
+        body = self.read("ga-consumer-debt").split("\n## References\n")[0]
+        root = LEGAL / "ga-consumer-debt"
+        for path in re.findall(r"`((?:\.\./[\w-]+/)?references/[^`]+)`", body):
+            with self.subTest(path=path):
+                self.assertTrue((root / path).exists(), f"missing: {path}")
 
     def test_cobb_page_setup_is_not_attributed_to_9_11_10(self):
         text = self.read("ga-cobb")

@@ -17,7 +17,7 @@ description: >
   weekends and holidays, and maps named civil rules and statutes of
   limitation to days plus authority via the bundled calendar script.
 metadata:
-  version: "0.3.5"
+  version: "0.3.6"
 ---
 
 # Georgia Case Deadlines
@@ -207,9 +207,10 @@ Most commonly invoked (the script holds the exact day counts):
 | `motion-response` | Response to a motion (typical) | USCR 6.2 |
 | `dispossessory-answer` | Answer a dispossessory (eviction) summons | O.C.G.A. § 44-7-51(b) |
 | `dispossessory-writ` | Writ of possession effective after judgment | O.C.G.A. § 44-7-55(a) |
+| `dispossessory-appeal` | Petition for review or notice of appeal from a dispossessory judgment: **7 days**, copy to the trial court's clerk | O.C.G.A. § 44-7-56(b)(1) |
 | `motion-new-trial` | Motion for new trial | O.C.G.A. § 5-5-40(a) |
 | `motion-jnov` | Motion for JNOV | O.C.G.A. § 9-11-50(b) |
-| `notice-of-appeal` | Notice of appeal | O.C.G.A. § 5-6-38(a) |
+| `notice-of-appeal` | Notice of appeal, direct appeal (**not** dispossessory, discretionary or interlocutory) | O.C.G.A. § 5-6-38(a) |
 | `set-aside-judgment` | Motion to set aside (certain grounds) | O.C.G.A. § 9-11-60(f) |
 | `judgment-dormancy` | Earliest dormancy if nothing is entered on the execution docket (rerun from the latest entry; not for support judgments) | O.C.G.A. § 9-12-60 |
 | `revive-dormant-judgment` | Revive a dormant judgment | O.C.G.A. § 9-12-61 |
@@ -266,8 +267,25 @@ Key qualitative points the day counts encode:
   filing deadline, but § 44-7-55(a) has no roll-forward words: a tenant
   should treat the unrolled seventh day as the earliest effective date
   (Judgment; Open question for counsel, BACKLOG B-243).
-- **Post-judgment**: motion for new trial, JNOV, and notice of appeal
-  are each **30 days** (O.C.G.A. §§ 5-5-40, 9-11-50(b), 5-6-38(a)).
+- **Post-judgment**: motion for new trial and JNOV are each **30 days**
+  (O.C.G.A. §§ 5-5-40, 9-11-50(b)). **There is no single appeal
+  period; pick the route first:**
+  - *Dispossessory judgment*: **7 days** from entry. A copy of the
+    petition for review or notice of appeal "shall be filed with the
+    clerk of the trial court within seven days" (§ 44-7-56(b)(1)). Run
+    `dispossessory-appeal`; when day 7 is a closed day, use its
+    `SEVEN-DAY SAFE DATE`. Rent-registry conditions: § 44-7-56(b)(3)–(5).
+  - *Direct appeal*: notice of appeal in 30 days, or 30 days from the
+    order disposing of a timely motion for new trial, in arrest of
+    judgment, or for JNOV (§ 5-6-38(a)). Reconsideration does not
+    extend it.
+  - *Discretionary appeal*: application in 30 days (§ 5-6-35(d)).
+  - *Interlocutory order*: certificate of immediate review entered
+    within 10 days, application within 10 days after that (§ 5-6-34(b)).
+  - *Lower court to superior or state court*: petition for review in 30
+    days (§ 5-3-7(b)), or 7 in a dispossessory case.
+  These are LEADs (§§ 44-7-56 and 5-3-7 read 2026-12-30 via connector,
+  not direct). Citator not run — attorney must check subsequent treatment.
 - **Dormancy / revival**: a judgment goes **dormant** when 7 years
   pass after it is rendered before execution issues and is entered on
   the general execution docket, or 7 years pass between later

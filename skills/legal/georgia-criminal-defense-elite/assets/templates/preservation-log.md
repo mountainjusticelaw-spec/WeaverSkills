@@ -7,6 +7,6 @@
 
 Rules of thumb (verify per issue):
 - Rulings in limine: renew at trial when the evidence is offered unless the ruling was definitive [K — confirm current Georgia rule].
-- Jury charge: request in writing before argument (USCR 10.3) — **a request alone does not preserve** (Alvarez); object after the charge and **before the jury retires to deliberate** (§ 17-8-58(a)) or review is plain error only (§ 17-8-58(b)) [V — AP/TR rows].
+- Jury charge: submit written requests **at the commencement of trial**, unless the pretrial order says otherwise; later requests only for points that could not be anticipated (USCR 10.3; LEAD, read 2026-12-30 via connector, not direct) — **a request alone does not preserve** (Alvarez); object after the charge and **before the jury retires to deliberate** (§ 17-8-58(a)) or review is plain error only (§ 17-8-58(b)) [V — AP/TR rows].
 - Directed verdict at close of State's case and close of all evidence (§ 17-9-1) [K].
 - Excluded defense evidence: make an offer of proof (§ 24-1-103(a)(2)) [K].

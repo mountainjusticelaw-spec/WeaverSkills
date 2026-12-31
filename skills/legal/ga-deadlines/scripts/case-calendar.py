@@ -203,6 +203,13 @@ RULES = {
         "landlord",
         "O.C.G.A. § 44-7-55(a)",
     ),
+    "dispossessory-appeal": (
+        7, "calendar",
+        "Dispossessory judgment: petition for review or notice of appeal, "
+        "copy filed with the trial court's clerk — 7 days after the "
+        "judgment was entered",
+        "O.C.G.A. § 44-7-56(b)(1)",
+    ),
 
     # --- Post-judgment ---
     "motion-new-trial": (
@@ -218,8 +225,9 @@ RULES = {
     ),
     "notice-of-appeal": (
         30, "calendar",
-        "Notice of appeal — 30 days after entry of the appealable order "
-        "or judgment",
+        "Notice of appeal (direct appeal) — 30 days after entry of the "
+        "appealable order or judgment; 7 days in a dispossessory case "
+        "(use dispossessory-appeal)",
         "O.C.G.A. § 5-6-38(a)",
     ),
     "set-aside-judgment": (
@@ -353,6 +361,34 @@ YEAR_RULES = {
 # the same day of the later month; when that month is shorter, to its last
 # day; then rolled forward off a weekend or holiday.
 MONTH_RULES = {"discovery-period": 6}
+
+# Dispossessory judgments have their own seven-day filing time, § 44-7-56(b)(1).
+# The section does not say what happens when the seventh day is a closed day, so
+# main() prints the last open day inside the seven days as a SAFE DATE next to
+# the date rolled forward under § 1-3-1(d)(3). It treats the built-in, --holiday
+# and PUBLISHED_FLOATING days as closed; it cannot know of a local closure that
+# was not passed with --holiday.
+UNROLLED_SAFE_RULES = {"dispossessory-appeal"}
+
+NOTICE_OF_APPEAL_NOTE = (
+    "  NOT for a dispossessory judgment (use dispossessory-appeal: 7 days, § 44-7-56).\n"
+    "  NOT for a discretionary application (§ 5-6-35), an interlocutory order (§ 5-6-34(b): 10-day\n"
+    "  certificate, then 10 days to apply) or a petition for review from a lower court (§ 5-3-7).\n"
+    "  A motion for reconsideration does not extend the time (§ 5-6-38(a) lists what does).")
+
+DISPOSSESSORY_APPEAL_NOTE = (
+    "  A copy of the petition for review or notice of appeal must be filed with the TRIAL court's clerk\n"
+    "  within this time (§ 44-7-56(b)(1)). No appeal lies from a magistrate default judgment; review is\n"
+    "  by petition for review (§ 15-10-41(b)(2)). Check the rent-registry conditions, § 44-7-56(b).")
+
+
+def last_open_day_within(start: datetime.date, days: int) -> datetime.date:
+    """Latest court day, published floating days excluded, no later than `days` calendar days after `start`."""
+    end = start + datetime.timedelta(days=days)
+    while not is_court_day(end) or end in PUBLISHED_FLOATING:
+        end -= datetime.timedelta(days=1)
+    return end
+
 
 LEAP_DAY_NOTE = ("  NOTE: the period starts on February 29 and ends in a year without one; it was counted to March 1. "
                  "Verify the correct anniversary before relying on it.")
@@ -764,6 +800,15 @@ def main():
         for line in (published_floating_warnings(recompute, start, deadline)
                      + disputed_builtin_warnings(recompute, deadline)):
             print(line)
+        if args.rule in UNROLLED_SAFE_RULES:
+            safe = last_open_day_within(start, days)
+            if safe != deadline:
+                print("  WARNING: day 7 is a closed day and § 44-7-56 has no roll-forward words of its own.\n"
+                      f"  SEVEN-DAY SAFE DATE (last open day within the seven days): {fmt_date(safe)}.\n"
+                      "  Use it over any later SAFE DATE above.")
+            print(DISPOSSESSORY_APPEAL_NOTE)
+        elif args.rule == "notice-of-appeal":
+            print(NOTICE_OF_APPEAL_NOTE)
         if applied:
             print(mail_note)
         elif args.mail_service and args.rule == "answer-after-motion-ruling":

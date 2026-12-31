@@ -1,5 +1,15 @@
 # Changes — georgia-criminal-defense-elite
 
+## 0.2.10 (2026-12-30) — charge-request timing in the template; HB 1283 conflict resolved
+
+| File | Change |
+|---|---|
+| `assets/templates/preservation-log.md` | Written charge requests are due at the commencement of trial unless the pretrial order says otherwise (USCR 10.3), not "before argument". Module 23 already said so; the template had not been changed with it |
+| `references/practice/quarantine.json`, `00-authority-ledger.md` (C-4, DV-6), `06-discovery-brady.md` | The quarantine said "Do not apply" while module 06 stated HB 1283 as law in force. The act as passed was read again on 2026-12-30: Act 719, no effective-date section. `Q-HB1283` is marked resolved, and the act text is [V] while the enactment and July 1, 2026 date are [A]. The HB 535 quarantines are unchanged |
+| `evals/cases.md` | Cases E17 and E18 added; not run |
+
+USCR 10.3 was read in the compilation dated 2026-04-09 through a research connector. LEAD. Citator not run — attorney must check subsequent treatment. The account copy is 0.2.7.
+
 ## 0.2.9 (2026-12-28) — two more 2026 act changes (B-224 follow-up)
 
 | File | Change |

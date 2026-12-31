@@ -51,7 +51,7 @@ If an input is missing or conflicting, list it under MISSING / CONFLICTING and d
 1. **Identify the client first.** The personal representative, a beneficiary, an heir, the surviving spouse and the trustee can all have different interests. Sub-skill 2 settles who the firm represents before advice is given.
 2. **Bind to the estate or trust** and gather inputs with sources.
 3. **Compute** under rule 0 of references/deadlines.md: qualification date drives the creditor, inventory and six-month clocks; date of death drives year's support and the will-offering limit.
-4. **Pick the appeal route by county.** Probate courts in counties meeting § 15-9-120 (population over 90,000 and the judge's law-practice requirement) appeal directly to the appellate courts; others appeal to superior court for a de novo hearing. State the route assumed.
+4. **Pick the appeal route by county.** Probate courts in counties meeting § 15-9-120 (population over 90,000 and the judge's law-practice requirement) appeal directly to the appellate courts; others go by **petition for review** to the reviewing court (§ 5-3-7), heard de novo. State the route assumed.
 5. **Check authority** before anything is filed or sent (sub-skill 5).
 6. **File, serve, publish, distribute and send only on the owner's approval of that item.** Petitions, service, creditor notices, distributions and messages to fiduciaries, beneficiaries, heirs or anyone else outside the firm go out only after the owner approves that specific item (decision 0038). A staff instruction, a relayed or written delegation, a standing approval, an approval given for another item, and silence are not that approval; prepare the item and present it instead. Calendar entries are written only after the attorney approves them.
 
@@ -74,7 +74,7 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 - The client is identified before any advice; adverse interests among fiduciaries and beneficiaries are flagged.
 - Every deadline names its rule, label, trigger date and source; nothing is marked final.
 - Trust breach limitations apply the 2025 text (measured from the date a report was sent; HB 327 effective 2025-07-01, source-reported) and, for reports sent before that date, show both readings.
-- Probate appeal dates state the route (superior court or appellate court) and why.
+- Probate appeal dates state the route (petition for review or direct appeal), the event that starts the time, and why.
 - Nothing is filed, served, published or sent outside the firm without the owner's own approval of that item (decision 0038), and nothing is calendared without the attorney's approval.
 
 ## Known limitations
@@ -91,6 +91,7 @@ Deadline table as in references/deadlines.md, then MISSING / CONFLICTING, STOPPE
 
 ## Changelog
 
+- 0.1.5 (2026-12-30): superior-court appeal under former §§ 5-3-20 and 5-3-29 replaced with the § 5-3-7 petition for review (trigger, 5-day service, jury demand, one extension); § 15-9-123(a) exceptions added; case T5 rewritten and E8 added. Read through a connector; LEAD, no citator run (B-245).
 - 0.1.4 (2026-12-28): year's-support row notes HB 413 (2026), Act 379: § 53-3-5(c) unchanged; (a) now subject to § 44-17-5(a) on transfer-on-death deeds, and the act's § 44-17-2 changes noted (B-224).
 - 0.1.3 (2026-12-21): new section "Court orders on AI use" and critical case E7 (decision 0049, B-208).
 - 0.1.2 (2026-12-14, daily review): HB 327 effective date (July 1, 2025) added from the Senate Research Office summary, with a both-readings rule for trust reports sent before it; § 5-3-20(a) 30-day appeal relabeled Source-reported with its wording; filing, publishing and sending now need the owner's own approval of the item (decision 0038, B-176); eval cases T4 and T5 updated, E5 and E6 added.

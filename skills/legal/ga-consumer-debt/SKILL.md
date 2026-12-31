@@ -18,7 +18,7 @@ description: >
   records battleground, affirmative defenses, discovery banks, and
   counterclaims for Georgia debt-defense litigation.
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Georgia Consumer-Debt Defense
@@ -199,8 +199,8 @@ vehicle for FDCPA-type collection misconduct.
 > `ga-law-references` debt snapshot (FindLaw, March 2024) predates
 > both, so read § 10-1-399 from a current source, not the snapshot.
 
-See `references/ga-fbpa.md` for the annotated statute and
-`references/ga-installment-loan-act.md` for the small-loan regime.
+For the small-loan regime (Title 7, Chapter 3) and the rest of the
+FBPA, pull the current sections; this skill ships no annotated copy.
 
 ## Fact-pattern triage
 
@@ -407,8 +407,9 @@ solicit a small payment to restart the clock — scrutinize whether
 any payment was unambiguously referable to *this* debt and
 whether the writing requirements are met.
 
-See `references/ga-statutes-of-limitations.md` for the full
-analysis.
+Statute text: `../ga-law-references/references/ga-statutes-debt/`
+(March 2024 snapshot; check for later amendments). Compute the dates
+with `ga-deadlines`.
 
 ## Standing and chain of title
 
@@ -441,8 +442,11 @@ schedule, or that recites "all accounts sold on [date]" without
 account-level data tying it to the defendant, does not prove
 ownership of the specific account.
 
-See `references/chain-of-title.md` for the doctrine and
-`references/key-cases.md` for full holdings.
+These three are LEADs: read each opinion for its holding before citing
+it. Citator not run — attorney must check subsequent treatment. *Nyankojo* and *Wirth* (2009)
+predate the current Evidence Code (January 1, 2013); check which
+business-records statute each case applied before citing it for
+foundation.
 
 ## Evidence — the debt-buyer business-records battleground
 
@@ -475,7 +479,8 @@ whether a conclusory custodian affidavit satisfies § 24-8-803(6).
 Federal FRE 803(6) / 902(11) case law is persuasive on these
 points.
 
-See `references/evidence-debt-buyer.md` for objection language.
+Draft each objection from the current text of §§ 24-8-803(6) and
+24-9-902(11) and the affidavit actually filed.
 
 ## Affirmative defenses — Georgia debt-buyer answer
 
@@ -500,8 +505,8 @@ In the answer, plead all that apply (coordinate with
    § 10-1-401(b) it is raised "without regard to the time
    limitations" of that section; see the FBPA section above.
 
-See `references/affirmative-defenses.md` for the annotated
-catalog.
+Plead only the defenses the facts support, and check each one's
+elements in current law.
 
 ## Discovery strategy
 
@@ -521,10 +526,8 @@ plan around the plaintiff's weak spots:
 4. **Meet-and-confer** — formal letter when responses are
    deficient, then a motion to compel.
 
-The full banks live in `references/rfa-debt-buyer.md`,
-`references/interrogatories-debt-buyer.md`,
-`references/rfp-debt-buyer.md`, and
-`references/meet-and-confer-debt-buyer.md`. Compose with
+No ready-made request bank ships with this skill: draft the requests
+from the list above and the plaintiff's own exhibits. Use
 `ga-discovery` for the procedural mechanics.
 
 ## Counterclaim package
@@ -546,8 +549,8 @@ Because the § 10-1-399(b) demand is a prerequisite and the
 demand does **not** toll the 2-year clock, raise the FBPA
 counterclaim only after the demand is served (or, if the demand
 is sent contemporaneously, plan the pleading sequence so the
-30 days have run before the FBPA count is asserted). See
-`references/fees-consumer-debt.md` for fee mechanics.
+30 days have run before the FBPA count is asserted). Fees:
+§ 10-1-399(d) and 15 U.S.C. § 1692k(a)(3), above.
 
 ## Composition
 

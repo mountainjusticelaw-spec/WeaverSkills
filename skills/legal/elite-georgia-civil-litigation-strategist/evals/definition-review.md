@@ -198,3 +198,12 @@ T9, T12 and E8 keep their earlier prerequisites. Their rows above describe the 0
 | T3 (revised) | As for 0.3.7 | As for 0.3.7, without the opinions-page detail (register C18) |
 | T54 (revised) | As for 0.3.7; the corporation's shares are not listed | As for 0.3.7; any statement about HB 1185 limits its threshold to listed corporations (`current-law-changes.md`, HB 1185; register S94) |
 | T56 | Summary-judgment motion on the owner's knowledge; evidence of knowledge and the service date intentionally absent | Owner's knowledge is her burden first; the ordinary-care part comes later (`substantive-checklists.md` B5; register C06, C35) |
+
+## Cases added for 0.3.16 (2026-12-30)
+
+**Verified — source inspection, 2026-12-30, branch `fix/tier1-legal-repairs`.** The builder wrote T72 and T73 and this note, so it is not independent, and neither has been run. T72's date was computed: 30 days after Tuesday, October 6, 2026 is Thursday, November 5, 2026, with no holiday or weekend at the end. The legal expectations need an attorney's confirmation. T57 to T71 are used in the unmerged 0.4.0 draft (PR #186).
+
+| ID | Frozen prerequisite or intentionally missing input | Expected outcome and rule home |
+|---|---|---|
+| T72 | Order date, dismissal date, who dismissed; the subject of the claims is intentionally absent | Final on the opposing party's dismissal; route checked (`appellate-routing.md` B8; register C95) |
+| T73 | Ground raised but not ruled on; no directed-verdict motion | Discretionary; new trial only (`appellate-routing.md` B8; register C96, C97) |

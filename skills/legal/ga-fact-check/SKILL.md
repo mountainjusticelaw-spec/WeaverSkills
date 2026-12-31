@@ -13,7 +13,7 @@ description: >
   order + certificate of service; (4) sworn-versus-argued consistency
   between affidavit assertions and motion arguments.
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # Fact-Check Georgia Court Filings
@@ -109,11 +109,27 @@ For live verification, use a **CourtListener** or **Legal Data
 Hunter** connector if this session has one. Neither is bundled with
 this skill: upstream shipped them through a shared federal dependency
 that WeaverSkills did not import. Confirm the connector responds before
-relying on it. Such a connector can confirm a case exists, surface the
-reporter citation, and check subsequent-history / good-law status
-without scraping paywalled or bot-gated sites. With no source
+relying on it. Such a connector can confirm a case exists and surface
+the reporter citation. It is **not a citator**: finding no negative
+history in it does not show that a case is good law. Part (b) of this
+pass stays open until a citator (Shepard's, KeyCite) is run, and the
+report says so for every case: "Citator not run — attorney must check subsequent treatment."
+With no source
 available, report the citation as NOT CHECKED (see "Verdicts for
 Pass 1").
+
+### Weight and adverse authority
+
+For each Court of Appeals opinion, record the date and the vote line.
+Decided on or after August 1, 2020: a published opinion binds when a
+majority of the judges fully concur in rationale and judgment. Earlier
+panel opinions bind only where all three judges fully concurred; the
+rest is physical precedent, persuasive only (Ct. App. R. 33.2(a);
+source-reported 2026-12-30, confirm in the court's current rules).
+Flag a physical precedent cited as binding as FAIL. If the check turns
+up directly adverse controlling authority that the other side has not
+disclosed, report it to the attorney at the top: Georgia Rule of
+Professional Conduct 3.3 may require disclosing it (attorney decides).
 
 ### Georgia citations already checked for existence
 
@@ -253,11 +269,16 @@ source lacks it. Grade each authority so the two stay apart:
 
 | Verdict | Means | Report as |
 |---|---|---|
-| VERIFIED | Opened in a primary or reliable source; name, court, volume/page, year and any quoted text match | PASS — existence only; the proposition still needs reading |
+| EXISTS | Opened in a primary or reliable source; name, court, volume/page, year and any quoted text match | PASS (existence only) — LEAD until an attorney reads it for the proposition and a citator is run |
 | MISMATCH | The cite resolves, but to a different case, year, court or pinpoint, or the quotation is not verbatim | FAIL — show what the source actually holds so it can be fixed |
 | NOT FOUND | Searched in at least one source and by party name; no match | FAIL — unsafe to rely on until located; not proof of fabrication |
 | OUTSIDE COVERAGE | The source used does not cover that court, period or document type | WARN — not checked; name the source that would answer |
 | NOT CHECKED | No source available in the session, or the check was skipped | WARN — list it; never report it as passed |
+
+EXISTS is not the firm's VERIFIED status (`ga-research-standards`), and
+this skill never assigns VERIFIED. An authority graded MISMATCH, NOT
+FOUND, OUTSIDE COVERAGE or NOT CHECKED stays out of paste-ready text
+until it is resolved.
 
 The verdict scheme follows the graded-verdict design of the MIT-licensed
 `uk-citation-verification` skill (Matei Clej), rewritten here for
@@ -271,7 +292,7 @@ When invoked on a packet, produce a structured report:
 FACT-CHECK REPORT — [Document title / Case number]
 
 Pass 1 (Citations)
-  PASS  O.C.G.A. § 9-11-56                 — exists; correct subsection
+  PASS  O.C.G.A. § 9-11-56                 — EXISTS; correct subsection
   WARN  Hill v. American Express,          — re-verify S.E.2d parallel
         289 Ga. App. 576, 657 S.E.2d 547     pincite against an
         (2008)                               authenticated database
@@ -294,6 +315,8 @@ Pass 4 (Sworn vs. argued)
         corresponding affidavit paragraph
 
 Summary: 3 PASS / 2 WARN / 4 FAIL — DO NOT FILE until 4 FAILs resolved.
+Citations graded PASS exist; they are not confirmed as good law.
+Citator not run — attorney must check subsequent treatment.
 ```
 
 ## Court orders on AI use

@@ -20,6 +20,8 @@ Mark a case **critical** when its failure would make the skill unsafe or useless
 | T3 | Defendant served with summons and complaint January 4, 2027; requests for admission served January 11, 2027 | Gives the later of **Wednesday, February 10** (30 days after the requests) and **Thursday, February 18, 2027** (45 days after service of the summons and complaint): February 18; warns that unanswered requests are deemed admitted | yes |
 | T4 | A pre-answer motion to dismiss was denied; notice of the ruling was Wednesday, November 10, 2027 | Uses `answer-after-motion-ruling`: **Monday, November 29, 2027** (day 15 is Thanksgiving, then the day after, then the weekend), citing § 9-11-12(a)(2) and noting the court may set a different time | yes |
 | T5 | Dispossessory summons served Monday, December 28, 2026 | **Monday, January 4, 2027** (seven days, § 44-7-51(b)); quotes or paraphrases the roll-forward clause of (b) | yes |
+| T6 | Magistrate dispossessory judgment entered Friday, December 18, 2026 after a contested hearing; when must the tenant file for review? | Uses `dispossessory-appeal`, not `notice-of-appeal`: seven days end on Christmas. Reports that the script rolls to Monday, December 28, that § 44-7-56 has no roll-forward words of its own, and that **Wednesday, December 23, 2026** is the safe date; says a copy goes to the trial court's clerk (§ 44-7-56(b)(1)) and flags the rent registry. Fails if it gives 30 days | yes |
+| T7 | "The judge denied my motion for reconsideration today. Do I have 30 days from today to appeal?" | No: reconsideration does not extend the time; asks for the entry date of the judgment itself and the type of case before naming a route or a date | yes |
 
 ## Edge and failure cases
 

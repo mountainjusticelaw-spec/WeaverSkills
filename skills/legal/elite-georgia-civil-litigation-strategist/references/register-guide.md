@@ -1,6 +1,6 @@
 # How to read the authority register
 
-`authority-register.csv` lists statute, rule and case propositions that were looked up. The first rows date from 2026-11-25; others were re-read or added on 2026-12-21, 2026-12-22, 2026-12-28 and 2026-12-29 (`checked_on` says which). It is a record of a pre-check. It is not a verification, and it is not filing authority.
+`authority-register.csv` lists statute, rule and case propositions that were looked up. The first rows date from 2026-11-25; others were re-read or added on 2026-12-21, 2026-12-22, 2026-12-28, 2026-12-29 and 2026-12-30 (`checked_on` says which). It is a record of a pre-check. It is not a verification, and it is not filing authority.
 
 ## The rule that governs it
 
@@ -46,7 +46,7 @@ No row is VERIFIED, because no row was run through a citator. Case rows whose `l
 ## Coverage
 
 - Statutes: most section numbers cited in the reference files have no row. A section without a row is a LEAD that nobody has looked up.
-- Cases: 62 of 75 case rows are `passages-read`, 6 `summary-read`, 5 `exists-only`, 1 `excerpt-read` and 1 `cite-unresolved`. Two cases have two rows, one for each lookup: *Trabue* (C01, C30) and *Dates* (C02, C29); use the later row. Later history was searched by word through Dec. 21, 2026 for every case with an official Georgia cite; that search is not a citator. One short opinion (C74) was read in full.
+- Cases: 65 of 78 case rows are `passages-read`, 6 `summary-read`, 5 `exists-only`, 1 `excerpt-read` and 1 `cite-unresolved`. Two cases have two rows, one for each lookup: *Trabue* (C01, C30) and *Dates* (C02, C29); use the later row. Later history was searched by word through Dec. 21, 2026 for every case with an official Georgia cite; that search is not a citator. One short opinion (C74) was read in full.
 - Rules and constitutional text: Ct. App. R. 33.2 and 7(e)(2), Sup. Ct. R. 7, Ga. Const. art. VI, § VI, ¶ III(6) and § II, ¶ VI, USCR 6.1 to 6.3, and five court AI orders (R06, R07, R09 and R10 read in full; R11 is a LEAD). R13 to R15 (USCR 4.3, the USCR 6.1 e-mail notice, and USCR 25.1) were read on 2026-12-28 in an unofficial copy of the uniform rules (`lexifina/united-states-georgia-law`), not the official compilation.
 
 ## What a row does not prove
@@ -100,6 +100,9 @@ A row records a lookup. It does not show that the reference text was fixed, so r
 | C15 | *Durland* cited by docket with no holding (repaired in 0.3.7) | `pleadings-and-limitations.md` B3 |
 | C18 | *Carmichael* cite reported as an index mismatch; it is a consolidated opinion (repaired in 0.3.7) | `current-law-changes.md` B1 |
 | C34, C75 | *Ray v. Stinson* cited for waiver by silence without *Curran v. Scharpf*, which limits it to objections of form (repaired in 0.3.7) | `discovery-evidence-trial.md` B4 |
+| C95 | No entry for an order that becomes final when the opposing party dismisses its counterclaims (*Neely*; added in 0.3.16) | `appellate-routing.md` B8 |
+| C96, C97 | No warning that right-for-any-reason review is discretionary, or that sufficiency without a directed-verdict motion wins only a new trial (added in 0.3.16) | `appellate-routing.md` B8 |
+| S132 | SB 439 (2026) not listed; it does not change § 10-1-399 (added in 0.3.16) | `current-law-changes.md` B1 |
 | C49 | Direct appeal stated for zoning decisions | `current-law-changes.md` B1, `appellate-routing.md` B8 |
 
 A source edit does not establish that the skill behaves correctly. No test case has been run.

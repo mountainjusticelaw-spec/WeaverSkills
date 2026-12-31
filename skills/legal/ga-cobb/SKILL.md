@@ -17,7 +17,7 @@ description: >
   before filing). Layer on top of
   `ga-statewide-format`.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Cobb County courts (Marietta, Georgia)
@@ -75,8 +75,14 @@ already in force the moment the case is filed**.
   December 31, 2026, and up to **$25,000** for cases filed on or after
   January 1, 2027 (O.C.G.A. § 15-10-2(a)(5), as amended by HB 999
   (2026), Act 707, §§ 3 and 4(b)).
-- **Dispossessory** (eviction) — the civil cap does **not** apply
-  to a dispossessory money judgment.
+- **Dispossessory** (eviction) — § 15-10-2(a)(6) states no dollar
+  limit, but whether the paragraph (5) cap limits a rent judgment is unsettled
+  (*Smith v. Bell*, 346 Ga. App. 152 (2018), against *Atlanta J's,
+  Inc. v. Houston Foods, Inc.*, 237 Ga. App. 415 (1999)). Plan as if it
+  does: when rent and charges exceed the cap, file for possession and
+  the money together in State or Superior Court. Do not split the case.
+  Both sides and *Setlock*: `ga-magistrate`. LEAD.
+  Citator not run — attorney must check subsequent treatment.
 - **Continuing garnishment** — a garnishment runs for **1,095 days**
   once issued.
 - A writ of **fieri facias (FiFa)** issues on default (or after **10
@@ -87,9 +93,12 @@ already in force the moment the case is filed**.
   provides, but the rules of evidence do apply (O.C.G.A. § 24-1-2(b);
   see `ga-hearings`), parties may
   appear pro se, and a corporation may appear through an officer or
-  employee.
-- A losing party gets a **de novo appeal** to the State or Superior
-  Court (O.C.G.A. § 15-10-41(b)).
+  full-time employee who proves that status (UMCR 31; `ga-magistrate`).
+- A losing party gets **de novo review** in the State or Superior
+  Court (O.C.G.A. § 15-10-41(b)): 30 days (§ 5-3-7(b)), but **7 days
+  from entry in a dispossessory case** (§ 44-7-56(b)(1)). A default
+  judgment has no appeal, only a petition for review
+  (§ 15-10-41(b)(2)).
 
 ### Probate and Juvenile
 

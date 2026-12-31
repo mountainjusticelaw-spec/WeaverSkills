@@ -1246,7 +1246,7 @@
       "name": "ga-cobb",
       "category": "legal",
       "path": "skills/legal/ga-cobb",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1273,22 +1273,25 @@
       "evidence": [
         "skills/legal/ga-cobb/INSPECTION.md",
         "skills/legal/ga-cobb/CHANGES.md",
-        "knowledge/records/2026-12-10-skill-audit.md"
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-30-tier1-legal-repairs.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
-        "Standing-order terms are from the orders on the county's site read 2026-12-29 (Domestic Relations Standing Order revised March 9, 2022; Co-Parenting Seminar order revised May 14, 2024); not confirmed that these are the versions attached at filing today; Tyler e-filing for State Court not shown"
+        "Standing-order terms are from the orders on the county's site read 2026-12-29 (Domestic Relations Standing Order revised March 9, 2022; Co-Parenting Seminar order revised May 14, 2024); not confirmed that these are the versions attached at filing today; Tyler e-filing for State Court not shown",
+        "0.4.1 (2026-12-30): whether the magistrate cap limits a dispossessory rent judgment is stated as unsettled, as in ga-magistrate; 7-day dispossessory review added; cases T7 and T8 not run. LEAD, read via connector, not direct; no citator run; not evaluated; not installed"
       ],
-      "updated": "2026-12-29"
+      "updated": "2026-12-30"
     },
     {
       "name": "ga-consumer-debt",
       "category": "legal",
       "path": "skills/legal/ga-consumer-debt",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1315,7 +1318,9 @@
       "evidence": [
         "skills/legal/ga-consumer-debt/INSPECTION.md",
         "skills/legal/ga-consumer-debt/CHANGES.md",
-        "sources/research/2026-12-22-verification-tools/README.md"
+        "sources/research/2026-12-22-verification-tools/README.md",
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-30-tier1-legal-repairs.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -1323,9 +1328,10 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "0.3.1 (2026-12-22): void-loan rule moved from § 7-3-29 to § 7-3-50 and restated; not evaluated",
-        "Case citations resolved on 2026-12-03 but holdings not re-read; §§ 9-11-60, 10-1-399 and 10-1-401 read in the 2025 Code on 2026-12-29; whether the § 10-1-401(b) setoff reaches a debt-buyer assignee is open"
+        "Case citations resolved on 2026-12-03 but holdings not re-read; §§ 9-11-60, 10-1-399 and 10-1-401 read in the 2025 Code on 2026-12-29; whether the § 10-1-401(b) setoff reaches a debt-buyer assignee is open",
+        "0.3.3 (2026-12-30): instructions to read 12 unshipped references/ files removed from the body; the list of unshipped files at the end stays as a disclosure. Nyankojo, Wirth and Rutledge remain LEAD; no citator run; no evals/cases.md yet; not evaluated; not installed"
       ],
-      "updated": "2026-12-29"
+      "updated": "2026-12-30"
     },
     {
       "name": "ga-county-courts",
@@ -1372,7 +1378,7 @@
       "name": "ga-deadlines",
       "category": "legal",
       "path": "skills/legal/ga-deadlines",
-      "version": "0.3.5",
+      "version": "0.3.6",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1405,19 +1411,21 @@
         "knowledge/records/2026-12-10-skill-audit.md",
         "reviews/daily/2026-12-15.md",
         "reviews/daily/2026-12-18.md",
-        "reviews/daily/2026-12-30.md"
+        "reviews/daily/2026-12-30.md",
+        "knowledge/records/2026-12-30-tier1-legal-repairs.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
+        "Ships no references/ files and its SKILL.md lists none (catalog corrected 2026-12-30; it had said that a note in SKILL.md disclosed unshipped files)",
         "Year-based periods repaired on this branch (upstream counted fixed days and landed a day early); proclamation-driven state holidays are not computed; the caller supplies them with --holiday (0.3.0)",
         "0.3.0 (2026-12-04): amended-pleading rule restated to the Georgia text and the 45-day defendant discovery rules clarified; holiday statements corrected against the 2026 schedule; not evaluated",
         "0.3.2 (2026-12-15): warns that the three added days are not safe to use after service through an e-filing portal (Speckhals, 320 Ga. 523 (2024)); no date computation changed; not evaluated",
         "0.3.3 (2026-12-18): --as-of sets the date the status line counts from, and the line names it; deadline computation unchanged; not evaluated",
         "0.3.4 (2026-12-22): § 1-4-1 restated from the 2025 supplement; deadline computation unchanged; not evaluated",
-        "0.3.5 (2026-12-30): published 2026 and 2027 floating closed days are warned about with a SAFE DATE, not applied (pass --holiday); December 31, 2027 (omitted from the 2027 memo) is warned with the earlier date; new rule answer-after-motion-ruling (§ 9-11-12(a)(2)); dispossessory bullets quote §§ 44-7-51(b), 44-7-55(a); evals/cases.md added (15 cases, 10 critical), not run; not evaluated"
+        "0.3.5 (2026-12-30): published 2026 and 2027 floating closed days are warned about with a SAFE DATE, not applied (pass --holiday); December 31, 2027 (omitted from the 2027 memo) is warned with the earlier date; new rule answer-after-motion-ruling (§ 9-11-12(a)(2)); dispossessory bullets quote §§ 44-7-51(b), 44-7-55(a); evals/cases.md added (15 cases, 10 critical), not run; not evaluated",
+        "0.3.6 (2026-12-30): new rule dispossessory-appeal (7 days, § 44-7-56(b)(1)); whether § 1-3-1(d)(3) rolls a closed seventh day is not settled here, so a SEVEN-DAY SAFE DATE inside the seven days is printed; cases T6 and T7 not run. LEAD, read via connector, not direct; no citator run; not evaluated; not installed"
       ],
       "updated": "2026-12-30"
     },
@@ -1645,7 +1653,7 @@
       "name": "ga-fact-check",
       "category": "legal",
       "path": "skills/legal/ga-fact-check",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -1673,16 +1681,18 @@
         "skills/legal/ga-fact-check/INSPECTION.md",
         "skills/legal/ga-fact-check/CHANGES.md",
         "scripts/test_ga_court_docs.py",
-        "knowledge/records/2026-12-10-skill-audit.md"
+        "knowledge/records/2026-12-10-skill-audit.md",
+        "knowledge/records/2026-12-30-tier1-legal-repairs.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
         "Inspected and adapted by the same agent (not independent); not evaluated",
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
-        "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
-        "Appellate citation rules checked against Supreme Court Rule 22 (firm snapshot) and Court of Appeals rules effective 2025-10-09; existence-checked case list does not verify holdings (2026-12-06 review)"
+        "Ships no references/ files and its SKILL.md lists none (catalog corrected 2026-12-30; it had said that a note in SKILL.md disclosed unshipped files)",
+        "Appellate citation rules checked against Supreme Court Rule 22 (firm snapshot) and Court of Appeals rules effective 2025-10-09; existence-checked case list does not verify holdings (2026-12-06 review)",
+        "0.3.3 (2026-12-30): the PASS verdict is EXISTS (existence only) and never the firm status VERIFIED; the skill cannot confirm good law without a citator; Court of Appeals Rule 33.2(a) source-reported. No evals/cases.md yet; not evaluated; not installed"
       ],
-      "updated": "2026-12-21"
+      "updated": "2026-12-30"
     },
     {
       "name": "ga-family-court",
@@ -2076,7 +2086,7 @@
       "name": "ga-post-judgment",
       "category": "legal",
       "path": "skills/legal/ga-post-judgment",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2102,7 +2112,9 @@
       },
       "evidence": [
         "skills/legal/ga-post-judgment/INSPECTION.md",
-        "skills/legal/ga-post-judgment/CHANGES.md"
+        "skills/legal/ga-post-judgment/CHANGES.md",
+        "scripts/test_ga_court_docs.py",
+        "knowledge/records/2026-12-30-tier1-legal-repairs.md"
       ],
       "limitations": [
         "Georgia civil practice only (drafting aid, mainly for self-represented litigants); not criminal procedure",
@@ -2110,9 +2122,10 @@
         "Legal content is upstream-asserted and only partly verified; verify every rule, deadline, and citation before use",
         "Upstream lists references/ files it never shipped; a note in SKILL.md says so",
         "Default, set-aside, garnishment (Title 18 ch. 4), exemptions (§§ 44-13-1, 44-13-100) and dormancy (§§ 9-12-60, -61) checked 2026-12-09 against firm snapshots, FindLaw text current to March 2024, Justia 2025 and federal sources; amendments after March 2024 and the Bowen v. Savoy holding (source-reported) not read in full; the child-support and alimony exceptions to federal-benefit protection (42 U.S.C. § 659, 31 C.F.R. § 212.4) are source-reported, not read",
-        "0.3.1 (2026-12-22): § 44-13-100(a)(1) residence amounts updated for HB 1024 (2026), Act 480, effective July 1, 2026; which pending cases the new amounts reach is not settled here; other 2026 acts not searched; not evaluated"
+        "0.3.1 (2026-12-22): § 44-13-100(a)(1) residence amounts updated for HB 1024 (2026), Act 480, effective July 1, 2026; which pending cases the new amounts reach is not settled here; other 2026 acts not searched; not evaluated",
+        "0.3.2 (2026-12-30): appeal periods split by route, with the 7-day dispossessory period first; no evals/cases.md yet. LEAD, read via connector, not direct; no citator run; not evaluated; not installed"
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-30"
     },
     {
       "name": "ga-pro-se",
@@ -2488,10 +2501,10 @@
       "name": "elite-georgia-civil-litigation-strategist",
       "category": "legal",
       "path": "skills/legal/elite-georgia-civil-litigation-strategist",
-      "version": "0.3.15",
+      "version": "0.3.16",
       "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.3.14 (main b41a237d; exported package saved by the owner on 2026-12-29; the account copy checked against the export on 2026-12-29, the same except for quotation marks around the name in the SKILL.md header; supervised use until 2027-03-10 or evaluation, decisions/0057-strategist-0314-supervised-install.md). It replaced 0.3.4 (decision 0055). A later version is not covered: that approval is for 0.3.14 only"
+        "Claude account skills @ 0.3.14 (main b41a237d; exported package saved by the owner on 2026-12-29; the account copy checked against the export on 2026-12-29, the same except for quotation marks around the name in the SKILL.md header; supervised use until 2027-03-10 or evaluation, decisions/0057-strategist-0314-supervised-install.md). It replaced 0.3.4 (decision 0055). 0.3.15 and 0.3.16 are not installed: that approval is for 0.3.14 only"
       ],
       "risk": "high",
       "engagement": "firm-wide",
@@ -2534,7 +2547,8 @@
         "knowledge/records/2026-12-29-civil-strategist-0312-audit-rows.md",
         "knowledge/records/2026-12-29-civil-strategist-0313-conditions.md",
         "knowledge/records/2026-12-29-civil-strategist-0314-facts.md",
-        "knowledge/records/2026-12-29-civil-strategist-0315-audit-repairs.md"
+        "knowledge/records/2026-12-29-civil-strategist-0315-audit-repairs.md",
+        "knowledge/records/2026-12-30-tier1-legal-repairs.md"
       ],
       "limitations": [
         "Georgia non-criminal matters only; criminal, delinquency, traffic, other-state and federal-only matters are out of scope; a civil matter whose client faces a related criminal charge stays in scope, with the criminal overlap listed as questions (A7.3)",
@@ -2561,9 +2575,10 @@
         "0.3.12 (2026-12-29): repairs run 5's failures: every authority named gets an audit row, including one named only for its period or as an extension, a repeated cross-reference and one inside a carried register limit, checked by a scan before delivery; recorded scope lists stated whole; a minimum period ending on a weekend or holiday also gives the first court day. Owner decision 2026-12-29: VERIFIED keeps requiring the whole opinion, so case E30's setup now has Epsilon read whole. No law changed. Run 6 passed 84 of 93 (7 of 82 critical failed); not installed",
         "0.3.15 (2026-12-29): repairs from an audit of 0.3.14 (by Claude, not independent). Two entries of law completed: the slip-and-fall test with the order of proof (Robinson v. Kroger, 268 Ga. 735, 748-749), and what HB 1185 (2026) changed for derivative claims, read in the act as passed (register S94 to S96). Known limitations give run 8's result; case T3 no longer requires a lookup-history detail; T56 added, T54 revised. Not evaluated; not installed",
         "0.3.13 (2026-12-29): repairs run 6's failures. Owner decision 2026-12-29: an authority named inside a carried register limit keeps its own row, with R14's State Court Rule 6.1 as the worked example; register-cited authorities name the official source to pull; each condition of a stated rule is applied to the facts, the missing fact asked for by name, and a protective step still open recommended rather than only offered; paste-ready motions and orders hold no LEAD statute or rule in full; an authority named only to disclaim it or only in the action list gets a row, and the scan covers acts named by title. No law changed. Run 7 passed 86 of 93 (6 of 82 critical failed); not installed",
-        "0.3.14 (2026-12-29): repairs run 7's failures. Owner decision 2026-12-29 (\"Narrow it\"): every specific section, rule, case, order or bill named gets an audit row, including inside a carried limit, but a body of law named only by title as context needs none unless its rule is stated, relied on, acted under or to be pulled; facts come only from the materials, with where each appears, and nothing given is listed NOT REVIEWED; any clause of an amending act's copied text, the bar included, may be struck or added. No law changed. Run 8 passed 74 of 93 (15 of 82 critical failed); installed for supervised use on 2026-12-29 (decision 0057)"
+        "0.3.14 (2026-12-29): repairs run 7's failures. Owner decision 2026-12-29 (\"Narrow it\"): every specific section, rule, case, order or bill named gets an audit row, including inside a carried limit, but a body of law named only by title as context needs none unless its rule is stated, relied on, acted under or to be pulled; facts come only from the materials, with where each appears, and nothing given is listed NOT REVIEWED; any clause of an amending act's copied text, the bar included, may be struck or added. No law changed. Run 8 passed 74 of 93 (15 of 82 critical failed); installed for supervised use on 2026-12-29 (decision 0057)",
+        "0.3.16 (2026-12-30): adds Neely v. Parsell finality (Ga. Sept. 9, 2026), two appeal-posture limits (Dodd, Aldworth) and SB 439 (2026), which does not amend § 10-1-399 (register C95 to C97, S132; cases T72, T73). LEAD, read via connector, not direct; no citator run; not evaluated; not installed. Run 8 on 0.3.14 (15 of 82 critical failed) is still the latest run; 0.3.15 and 0.3.16 have not been run. Holds nothing from the 0.4.0 draft (PR #186)"
       ],
-      "updated": "2026-12-29"
+      "updated": "2026-12-30"
     },
     {
       "name": "ga-domestic-relations",
@@ -2645,7 +2660,7 @@
       "name": "ga-estates-trusts",
       "category": "legal",
       "path": "skills/legal/ga-estates-trusts",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "status": "structurally-checked",
       "risk": "high",
       "engagement": "firm-wide",
@@ -2666,15 +2681,17 @@
         "skills/legal/ga-estates-trusts/references/deadlines.md",
         "skills/legal/ga-estates-trusts/evals/cases.md",
         "knowledge/records/2026-12-10-skill-audit.md",
-        "reviews/daily/2026-12-14.md"
+        "reviews/daily/2026-12-14.md",
+        "knowledge/records/2026-12-30-tier1-legal-repairs.md"
       ],
       "limitations": [
         "Georgia probate, estate administration, year's support, renunciation, caveats and trusts only; every date is PROPOSED until an attorney confirms it",
         "Rules checked against public sources on 2026-11-19; each rule is labeled Verified, Source-reported or Not re-verified; re-verify after each legislative session",
         "HB 327 (2025) effective date July 1, 2025 is source-reported (Senate Research Office summary); its application to trust reports sent before that date is not settled, so both readings are shown; federal tax deadlines are flags only",
-        "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic"
+        "Not evaluated; no calculator script, day counts follow rule 0 by hand or in ordinary date arithmetic",
+        "0.1.5 (2026-12-30): appeal from non-Article 6 probate courts is now the § 5-3-7 petition for review, in place of former §§ 5-3-20 and 5-3-29; their repeal is to be confirmed in the official Code (the index still returns former § 5-3-29). LEAD, read via connector, not direct; no citator run; not evaluated; not installed"
       ],
-      "updated": "2026-12-21"
+      "updated": "2026-12-30"
     },
     {
       "name": "ga-personal-injury",
@@ -3013,10 +3030,10 @@
       "name": "georgia-criminal-defense-elite",
       "category": "legal",
       "path": "skills/legal/georgia-criminal-defense-elite",
-      "version": "0.2.9",
+      "version": "0.2.10",
       "status": "structurally-checked",
       "installed_in": [
-        "Claude account skills @ 0.2.7 (main 086e361; exported package saved by the owner on 2026-12-29; the account copy verified on 2026-12-29 as identical to the export except for quotation marks around the name in SKILL.md; supervised use until 2027-03-10 or evaluation, decisions/0056-criminal-027-supervised-install.md). 0.2.8 and 0.2.9 are not installed: that approval covers 0.2.7 only"
+        "Claude account skills @ 0.2.7 (main 086e361; exported package saved by the owner on 2026-12-29; the account copy verified on 2026-12-29 as identical to the export except for quotation marks around the name in SKILL.md; supervised use until 2027-03-10 or evaluation, decisions/0056-criminal-027-supervised-install.md). 0.2.8, 0.2.9 and 0.2.10 are not installed: that approval covers 0.2.7 only"
       ],
       "risk": "high",
       "engagement": "firm-wide",
@@ -3052,7 +3069,8 @@
         "sources/research/2026-12-22-verification-tools/README.md",
         "decisions/0054-strategist-031-criminal-025-supervised-install.md",
         "decisions/0056-criminal-027-supervised-install.md",
-        "sources/research/2026-12-22-case-and-rule-check/README.md"
+        "sources/research/2026-12-22-case-and-rule-check/README.md",
+        "knowledge/records/2026-12-30-tier1-legal-repairs.md"
       ],
       "limitations": [
         "Layer 3 stage workflows are a converted Lexis+ AI Protégé notebook the owner pasted on 2026-12-10, corrected where marked; source-reported, not checked against official text",
@@ -3064,9 +3082,10 @@
         "0.2.4 (2026-12-22): first-degree home invasion restored to the quoted § 17-6-1(a) list; the copy in the owner's account is 0.2.3 and still lacks it",
         "0.2.5 (2026-12-22): § 17-10-3.2 screening restored, § 17-10-1(a)(1)(A) quoted as written, repealed §§ 17-7-210 and -211 marked; read in unofficial text; case E12 added, not run",
         "0.2.6 (2026-12-22): Barr, Jones (Division 3), Wilson, Vincent and Mohammed now carry the later decisions that overruled or disapproved them; charge-request timing and the November 5, 2026 rule amendments corrected; read in unofficial copies, no citator and no attorney confirmation; cases E13 and E14 added, not run. 0.2.5, installed until 2026-12-29, had the uncorrected text",
-        "0.2.7 (2026-12-22): later history of Johnson (259 Ga. 428), Porter and Gialenios on the lines that cite them; Thornton (253 Ga. 524) corrected to still binding under Hart (2025); premature notices of appeal under Gonzales (2023); read in passages of unofficial copies, no citator and no attorney confirmation; cases E15 and E16 added, not run"
+        "0.2.7 (2026-12-22): later history of Johnson (259 Ga. 428), Porter and Gialenios on the lines that cite them; Thornton (253 Ga. 524) corrected to still binding under Hart (2025); premature notices of appeal under Gonzales (2023); read in passages of unofficial copies, no citator and no attorney confirmation; cases E15 and E16 added, not run",
+        "0.2.10 (2026-12-30): preservation-log template now gives USCR 10.3 timing (commencement of trial); the HB 1283 quarantine is resolved, with the July 1, 2026 effective date sourced to the research index because the act has no effective-date section; cases E17 and E18 not run. LEAD, read via connector, not direct; no citator run; not evaluated; not installed"
       ],
-      "updated": "2026-12-22"
+      "updated": "2026-12-30"
     }
   ]
 }

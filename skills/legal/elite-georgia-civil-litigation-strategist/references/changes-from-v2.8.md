@@ -1,5 +1,19 @@
 # What this package changed
 
+## 0.3.16 (2026-12-30): appeal finality and two posture corrections
+
+From a read-only audit of the repository on 2026-12-30 (by Claude; not independent). Built on 0.3.15. It holds none of the 0.4.0 draft in PR #186.
+
+| Area | Before | Now |
+|---|---|---|
+| Finality with counterclaims pending (`appellate-routing.md`, B8) | No entry | *Neely v. Parsell*, No. S26G1095 (Ga. Sept. 9, 2026): the order becomes final when the opposing party dismisses the counterclaims, and the 30 days run from then; earlier routes stay calendared [RC; C95] (T72) |
+| Right for any reason; sufficiency with no directed-verdict motion (B8) | No entry | *Dodd*: discretionary. *Aldworth*: only a new trial [RC; C96, C97] (T73) |
+| SB 439 (2026) (`current-law-changes.md`, B1) | No entry | Adds § 10-1-393.22, enforced only by the Attorney General; § 10-1-399 is not amended [RC; S132] |
+
+Row IDs C95 to C97 and S132 and case numbers T72 and T73 skip those used in PR #186. That draft has its own rows for *Dodd* (C79) and *Aldworth* (C94); when it is reconciled, keep one row for each case.
+
+No other statement of law was changed. Not run: run 8 (0.3.14) remains the latest result, with 15 of 82 critical cases failed.
+
 ## 0.3.15 (2026-12-29): two law entries completed after an audit of 0.3.14
 
 A read-only audit of 0.3.14 on 2026-12-29 (by Claude, which helped build 0.3.0 to 0.3.7, so not independent) found two entries too thin to use safely. Run 8 had an answer go wrong on each.
